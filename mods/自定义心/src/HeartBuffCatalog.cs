@@ -6,6 +6,7 @@
 //   · 排除运行时生成的状态（自定义心 / 自定义BGM 的 Comment 标记），避免自我引用。
 
 using System;
+using DepersonalModUI;
 using System.Collections;
 using System.Collections.Generic;
 using Game;
@@ -137,7 +138,7 @@ namespace XinEditor
                         continue;
                     }
                     result.Add(new HeartBuffChoice(
-                        XinText.T("【状态】", "[Buff] ") + name,
+                        XinText.T("【状态】", "[Status] ") + name,
                         HeartConstants.EffectBuffOffset + cfg.Id));
                 }
                 XinEditorPlugin.LogInfo("心效果状态缓存：状态表共 " + total +
@@ -258,6 +259,29 @@ namespace XinEditor
             return XinText.T("未知效果", "Unknown effect");
         }
 
+        internal static BuffPreviewInfo GetPreview(int effectType, bool clearsWithHeart)
+        {
+            string heartRemoval = clearsWithHeart
+                ? XinText.T("「心」解除时清理", "Removed when Shin ends")
+                : null;
+            if (HeartEffectPreset.IsSupported(effectType))
+            {
+                EBuffEffectType type = HeartEffectPreset.IsNegative(effectType)
+                    ? EBuffEffectType.Negative : EBuffEffectType.Positive;
+                string description = HeartEffectPreset.Description(effectType, 1) + XinText.T("（每层）", " per stack");
+                string battleEnd = XinText.T("战斗结束时解除", "Removed at battle end");
+                string lifecycle = heartRemoval == null ? battleEnd : battleEnd + "\n" + heartRemoval;
+                return BuffPreviewInfo.Classified(type, description, XinText.T, lifecycle);
+            }
+
+            BuffTableData config = null;
+            if (effectType >= HeartConstants.EffectBuffOffset)
+            {
+                TryGetBuff(effectType - HeartConstants.EffectBuffOffset, out config);
+            }
+            return BuffPreviewInfo.FromStatus(config, XinText.T, heartRemoval);
+        }
+
         private static bool IsUsableStatic(BuffTableData cfg)
         {
             if (cfg == null || cfg.Id <= 0)
@@ -277,25 +301,8 @@ namespace XinEditor
 
         private static string ResolveBuffName(BuffTableData cfg)
         {
-            try
-            {
-                if (cfg.Name != null)
-                {
-                    if (!string.IsNullOrEmpty(cfg.Name.InputText))
-                    {
-                        return cfg.Name.InputText;
-                    }
-                    string value = cfg.Name.GetValue();
-                    if (!string.IsNullOrEmpty(value))
-                    {
-                        return value;
-                    }
-                }
-            }
-            catch (Exception)
-            {
-            }
-            return cfg.Id > 0 ? XinText.T("状态 " + cfg.Id, "Buff " + cfg.Id) : "";
+            string fallback = cfg.Id > 0 ? XinText.T("状态 " + cfg.Id, "Status " + cfg.Id) : "";
+            return BuffPreviewInfo.ReadGameText(cfg.Name, fallback);
         }
 
         /// <summary>已加载的状态 + 按清单触发的按需加载，按 id 去重。</summary>

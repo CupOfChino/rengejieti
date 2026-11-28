@@ -20,7 +20,7 @@ namespace CustomBattleBg
         internal static void PickBackground(Action<string> onPicked, Action<string> onHint, AskOverwriteHandler ask)
         {
             PickFile(
-                "战斗背景 (*.mp4;*.png;*.jpg)\0*.mp4;*.png;*.jpg",
+                DomainText.T("战斗背景", "Battle background") + " (*.mp4;*.png;*.jpg)\0*.mp4;*.png;*.jpg",
                 DomainConstants.BackgroundExtensions,
                 DomainConstants.BackgroundFolderName,
                 CustomBattleBgPlugin.Store.BackgroundDir,
@@ -34,7 +34,7 @@ namespace CustomBattleBg
         internal static void PickBgm(Action<string> onPicked, Action<string> onHint, AskOverwriteHandler ask)
         {
             PickFile(
-                "战斗BGM (*.ogg;*.mp3)\0*.ogg;*.mp3",
+                DomainText.T("战斗BGM", "Battle BGM") + " (*.ogg;*.mp3)\0*.ogg;*.mp3",
                 DomainConstants.BgmExtensions,
                 DomainConstants.BgmFolderName,
                 CustomBattleBgPlugin.Store.BgmDir,
@@ -48,7 +48,7 @@ namespace CustomBattleBg
         internal static void PickSfx(Action<string> onPicked, Action<string> onHint, AskOverwriteHandler ask)
         {
             PickFile(
-                "领域音效 (*.ogg;*.mp3;*.wav)\0*.ogg;*.mp3;*.wav",
+                DomainText.T("领域音效", "Domain sound") + " (*.ogg;*.mp3;*.wav)\0*.ogg;*.mp3;*.wav",
                 DomainConstants.SfxExtensions,
                 DomainConstants.SfxFolderName,
                 CustomBattleBgPlugin.Store.SfxDir,

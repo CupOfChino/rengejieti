@@ -4,6 +4,7 @@
 // 输入关键词就过滤选项（技能几十个，不搜索不好找）；顶部还常驻一个搜索框方便聚焦。
 
 using System;
+using DepersonalModUI;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -28,6 +29,8 @@ namespace CustomBattleBg
         private readonly RectTransform _viewportRt;
         private readonly RectTransform _barRt;
         private readonly ScrollRect _scroll;
+        private readonly BuffPreview _preview;
+        private readonly Func<int, BuffPreviewInfo> _getPreview;
         private readonly List<ActionOption> _options;
         private readonly List<Button> _items = new List<Button>();
         private readonly float _width;
@@ -56,8 +59,11 @@ namespace CustomBattleBg
         }
 
         public SearchDropdown(Transform owner, string name, List<ActionOption> options,
-            float x, float y, float width, float height)
+            float x, float y, float width, float height, BuffPreview preview = null,
+            Func<int, BuffPreviewInfo> getPreview = null)
         {
+            _preview = preview;
+            _getPreview = getPreview;
             _options = options ?? new List<ActionOption>();
             _width = width;
             _index = 0;
@@ -123,6 +129,10 @@ namespace CustomBattleBg
             _scroll.verticalScrollbar = scrollbar;
             _scroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.Permanent;
             _scroll.verticalNormalizedPosition = 1f;
+            if (_preview != null)
+            {
+                _scroll.onValueChanged.AddListener(delegate { _preview.ListScrolled(_listRt); });
+            }
 
             _listRoot.SetActive(false);
         }
@@ -130,6 +140,7 @@ namespace CustomBattleBg
         /// <summary>换一批选项（不同调查员的法术列表不一样，打开编辑窗时重建）。</summary>
         public void SetOptions(List<ActionOption> options)
         {
+            _preview?.ClearList(_listRt);
             for (int i = 0; i < _items.Count; i++)
             {
                 if (_items[i] != null)
@@ -145,7 +156,7 @@ namespace CustomBattleBg
             }
             if (_options.Count == 0)
             {
-                _options.Add(new ActionOption("（不挂载）", 0, 0));
+                _options.Add(new ActionOption(DomainText.L("（不挂载）"), 0, 0));
             }
             _built = false;   // 换了一批选项：下次打开列表时再重建
             RelayoutListHeight();
@@ -190,6 +201,12 @@ namespace CustomBattleBg
                 label.alignment = TextAnchor.MiddleLeft;
                 label.horizontalOverflow = HorizontalWrapMode.Overflow;
                 UIFactory.Stretch(label.rectTransform, 10f, 6f, 2f, 2f);
+                ActionOption option = _options[i];
+                if (_preview != null && option.Type != DomainEffectPreset.None)
+                {
+                    item.gameObject.AddComponent<BuffPreviewRow>().Bind(_preview, _listRt, rt,
+                        option.Label, option.Type, _getPreview);
+                }
                 _items.Add(item);
             }
             if (_contentRt != null)
@@ -243,6 +260,7 @@ namespace CustomBattleBg
 
         private void OnSearchChanged(string text)
         {
+            _preview?.ClearList(_listRt);
             _filter = string.IsNullOrEmpty(text) ? "" : text.Trim();
             LayoutItems();
         }
@@ -291,7 +309,7 @@ namespace CustomBattleBg
             }
             if (_opened != null && _opened != this)
             {
-                _opened._listRoot.SetActive(false);
+                _opened.Close();
             }
             _opened = this;
             _listRoot.transform.SetAsLastSibling();
@@ -311,6 +329,7 @@ namespace CustomBattleBg
 
         private void Close()
         {
+            _preview?.ClearList(_listRt);
             _listRoot.SetActive(false);
             if (_opened == this)
             {

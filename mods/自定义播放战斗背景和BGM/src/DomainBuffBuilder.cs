@@ -7,6 +7,7 @@
 // BuffTableData、清掉缓存，游戏就能按编号取到——名字、描述、效果全都能运行时决定。
 
 using System;
+using DepersonalModUI;
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
@@ -596,27 +597,63 @@ namespace CustomBattleBg
         /// 单个效果状态的描述：只讲这个状态自己的事（用户口径：
         /// "伤害强化"就写"造成的物理伤害 +20%"，不是整个领域的摘要）。
         /// </summary>
-        private static string BuildEffectDescription(int type, int value)
+        internal static BuffPreviewInfo GetPreview(int effectType)
+        {
+            if (DomainEffectPreset.IsBuff(effectType))
+            {
+                int buffId = DomainEffectPreset.BuffIdOf(effectType);
+                BuffTableData config = null;
+                try
+                {
+                    if (Singleton<ResManager>.HasInstance)
+                    {
+                        config = Singleton<ResManager>.Instance.BuffFactory.GetConfig(buffId);
+                    }
+                }
+                catch (Exception)
+                {
+                    // 选项对应的资源卸载后，预览会显示缺省说明。
+                }
+                string domainRemoval = config != null && !IsDecayingBuff(buffId)
+                    ? DomainText.T("领域结束时清理", "Removed when the Domain ends") : null;
+                return BuffPreviewInfo.FromStatus(config, DomainText.T, domainRemoval);
+            }
+
+            if (DomainEffectPreset.IsPersistent(effectType))
+            {
+                EBuffEffectType type = IsNegativeEffect(effectType)
+                    ? EBuffEffectType.Negative : EBuffEffectType.Positive;
+                string description = BuildEffectDescription(effectType, 1, DomainText.IsEnglish) +
+                    DomainText.T("（每层）", " per stack");
+                return BuffPreviewInfo.Classified(type, description, DomainText.T,
+                    DomainText.T("本轮结束时解除", "Removed at the end of the round"));
+            }
+
+            return new BuffPreviewInfo(DomainText.T("即时效果", "Instant effect"),
+                DomainText.T("每轮开始按配置数值结算。", "Resolves at round start using the configured amount."));
+        }
+
+        private static string BuildEffectDescription(int type, int value, bool english = false)
         {
             int percent = Math.Abs(value) * 10;   // 每层 10%
             switch (type)
             {
                 case DomainEffectPreset.PhysicalDamageBonus:
-                    return "造成的物理伤害 +" + percent + "%";
+                    return (english ? "Physical damage dealt +" : "造成的物理伤害 +") + percent + "%";
                 case DomainEffectPreset.PhysicalDamageReduce:
-                    return "受到的物理伤害 -" + percent + "%";
+                    return (english ? "Physical damage taken -" : "受到的物理伤害 -") + percent + "%";
                 case DomainEffectPreset.PhysicalDamageDown:
-                    return "造成的物理伤害 -" + percent + "%";
+                    return (english ? "Physical damage dealt -" : "造成的物理伤害 -") + percent + "%";
                 case DomainEffectPreset.PhysicalVulnerable:
-                    return "受到的物理伤害 +" + percent + "%";
+                    return (english ? "Physical damage taken +" : "受到的物理伤害 +") + percent + "%";
                 case DomainEffectPreset.MagicDamageBonus:
-                    return "造成的法术伤害 +" + percent + "%";
+                    return (english ? "Magic damage dealt +" : "造成的法术伤害 +") + percent + "%";
                 case DomainEffectPreset.MagicDamageReduce:
-                    return "受到的法术伤害 -" + percent + "%";
+                    return (english ? "Magic damage taken -" : "受到的法术伤害 -") + percent + "%";
                 case DomainEffectPreset.MagicDamageDown:
-                    return "造成的法术伤害 -" + percent + "%";
+                    return (english ? "Magic damage dealt -" : "造成的法术伤害 -") + percent + "%";
                 case DomainEffectPreset.MagicVulnerable:
-                    return "受到的法术伤害 +" + percent + "%";
+                    return (english ? "Magic damage taken +" : "受到的法术伤害 +") + percent + "%";
                 case DomainEffectPreset.PhysicalDamage:
                     return "每回合造成 " + Math.Abs(value) + " 点物理伤害";
                 case DomainEffectPreset.MagicDamage:

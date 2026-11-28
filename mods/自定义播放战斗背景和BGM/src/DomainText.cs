@@ -6,6 +6,7 @@
 
 using System;
 using System.Collections.Generic;
+using DepersonalModUI;
 using MOD;
 using UnityEngine;
 
@@ -67,6 +68,7 @@ namespace CustomBattleBg
         /// <summary>按编号取状态（buff）的名字；取不到就返回"状态 编号"。</summary>
         internal static string BuffName(int buffId)
         {
+            string fallback = T("状态 " + buffId, "Status " + buffId);
             try
             {
                 if (Singleton<ResManager>.HasInstance)
@@ -87,9 +89,9 @@ namespace CustomBattleBg
                                 }
                             }
                         }
-                        if (cfg != null && cfg.Name != null && !string.IsNullOrEmpty(cfg.Name.InputText))
+                        if (cfg != null)
                         {
-                            return cfg.Name.InputText;
+                            return BuffPreviewInfo.ReadGameText(cfg.Name, fallback);
                         }
                     }
                 }
@@ -97,7 +99,7 @@ namespace CustomBattleBg
             catch (Exception)
             {
             }
-            return "状态 " + buffId;
+            return fallback;
         }
 
         // ---------------- 数据文案（英文）----------------
@@ -276,9 +278,44 @@ namespace CustomBattleBg
         private static readonly Dictionary<string, string> ExactMap = new Dictionary<string, string>
         {
             { "编辑「领域」", "Edit Domain" },
+            { "命名", "Name" },
+            { "挂载行动", "Mount action" },
+            { "（不挂载）", "(No action)" },
+            { "【任意法术】释放任何法术时触发", "[Any Spell] Trigger on any spell" },
+            { "领域效果（自定义数据，出问题后果自负）", "Domain effects (use custom data with care)" },
+            { "作用于友方", "Apply to allies" },
+            { "作用于敌方", "Apply to foes" },
+            { "友方效果", "Ally effect" },
+            { "敌方效果", "Foe effect" },
+            { "支付代价", "Cost" },
+            { "（每轮开始与展开时）", "(On expansion and at round start)" },
+            { "搜索关键词…", "Search..." },
+            { "从资源库选择", "Choose from library" },
+            { "无", "None" },
+            { "自身", "Self" },
+            { "所有友方", "All allies" },
+            { "扣除生命值", "Lose HP" },
+            { "扣除精神值", "Lose SAN" },
+            { "扣除魔法值", "Lose MP" },
+            { "已选择背景：", "Background selected: " },
+            { "已选择BGM：", "BGM selected: " },
+            { "已取消保存（数据没有改动）。", "Save cancelled. No changes were made." },
+            { "（无）", "(None)" },
+            { "造成物理伤害", "Deal physical damage" },
+            { "造成法术伤害", "Deal magic damage" },
+            { "物理伤害强化", "Physical damage up" },
+            { "物理守护", "Physical guard" },
+            { "法术伤害强化", "Magic damage up" },
+            { "法术守护", "Magic guard" },
+            { "物理伤害弱化", "Physical damage down" },
+            { "物理易损", "Physical vulnerability" },
+            { "法术伤害弱化", "Magic damage down" },
+            { "法术易损", "Magic vulnerability" },
+            { "恢复魔法值", "Restore MP" },
+            { "恢复精神值", "Restore SAN" },
             { "名称", "Name" },
             { "后缀（必填）", "Suffix (required)" },
-            { "战斗背景", "Battle background" },
+            { "战斗背景", "Background" },
             { "战斗BGM", "Battle BGM" },
             { "循环播放", "Loop" },
             { "只占上半屏（仅视频生效，下方保留原来的背景）",
@@ -352,6 +389,7 @@ namespace CustomBattleBg
             "已删除「", "Deleted ",
             "」，这个角色以后不再展开领域。", "; this investigator no longer expands a domain.",
             "已保存：", "Saved: ",
+            "\n改动在下一场战斗生效。", "\nChanges apply from the next battle.",
             "」获得了【领域】特质。", " gained the Domain trait.",
             "」已经有【领域】特质了。", " already has the Domain trait.",
             "」还没有【领域】特质，先用「添加「领域」」。", " has no Domain trait yet; use \"Add Domain\" first.",

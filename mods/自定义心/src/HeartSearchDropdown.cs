@@ -2,6 +2,7 @@
 // 结构照搬「自定义播放战斗背景和BGM」的 SearchDropdown；状态有几百条，没有搜索很难找。
 
 using System;
+using DepersonalModUI;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -26,6 +27,8 @@ namespace XinEditor
         private readonly RectTransform _viewportRt;
         private readonly RectTransform _barRt;
         private readonly ScrollRect _scroll;
+        private readonly BuffPreview _preview;
+        private readonly Func<int, BuffPreviewInfo> _getPreview;
         private readonly List<HeartBuffChoice> _options;
         private readonly List<Button> _items = new List<Button>();
         private readonly float _width;
@@ -55,8 +58,10 @@ namespace XinEditor
         }
 
         public HeartSearchDropdown(Transform owner, string name, List<HeartBuffChoice> options,
-            float x, float y, float width, float height)
+            BuffPreview preview, float x, float y, float width, float height, Func<int, BuffPreviewInfo> getPreview)
         {
+            _preview = preview;
+            _getPreview = getPreview;
             _options = options ?? new List<HeartBuffChoice>();
             if (_options.Count == 0)
             {
@@ -125,6 +130,7 @@ namespace XinEditor
             _scroll.verticalScrollbar = scrollbar;
             _scroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.Permanent;
             _scroll.verticalNormalizedPosition = 1f;
+            _scroll.onValueChanged.AddListener(delegate { _preview.ListScrolled(_listRt); });
 
             _listRoot.SetActive(false);
         }
@@ -187,6 +193,7 @@ namespace XinEditor
 
         private void OnSearchChanged(string text)
         {
+            _preview.ClearList(_listRt);
             _filter = string.IsNullOrEmpty(text) ? "" : text.Trim();
             LayoutItems();
         }
@@ -228,6 +235,12 @@ namespace XinEditor
             label.alignment = TextAnchor.MiddleLeft;
             label.horizontalOverflow = HorizontalWrapMode.Overflow;
             UIFactory.Stretch(label.rectTransform, 10f, 6f, 2f, 2f);
+            if (_options[index].Value != 0)
+            {
+                HeartBuffChoice choice = _options[index];
+                item.gameObject.AddComponent<BuffPreviewRow>().Bind(_preview, _listRt, rt,
+                    choice.Label, choice.Value, _getPreview);
+            }
             _items.Add(item);
             if (_contentRt != null)
             {
@@ -288,7 +301,7 @@ namespace XinEditor
             }
             if (_opened != null && _opened != this)
             {
-                _opened._listRoot.SetActive(false);
+                _opened.Close();
             }
             _opened = this;
             _listRoot.transform.SetAsLastSibling();
@@ -316,6 +329,7 @@ namespace XinEditor
 
         private void Close()
         {
+            _preview.ClearList(_listRt);
             _listRoot.SetActive(false);
             try
             {

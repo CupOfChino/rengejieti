@@ -360,14 +360,15 @@ namespace CustomBattleBg
         {
             if (type == None)
             {
-                return "（无）";
+                return DomainText.T("（无）", "(None)");
             }
             if (IsBuff(type))
             {
-                return "【状态】" + DomainText.BuffName(BuffIdOf(type));
+                return DomainText.T("【状态】", "[Status] ") + DomainText.BuffName(BuffIdOf(type));
             }
             // 增减益类的数值按"层"填（每层 10%），界面上标清楚，免得和百分比混淆
-            return IsPercent(type) ? (Name(type) + "（层）") : Name(type);
+            string name = DomainText.L(Name(type));
+            return IsPercent(type) ? name + DomainText.T("（层）", " (stacks)") : name;
         }
 
         /// <summary>层数换算成实际百分比（每层 10%）。</summary>

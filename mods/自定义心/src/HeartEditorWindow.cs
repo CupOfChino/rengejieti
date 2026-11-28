@@ -4,6 +4,7 @@
 // 每行带删除。界面是纯代码搭的，字体借用游戏 UI 的那套。
 
 using System;
+using DepersonalModUI;
 using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
@@ -304,6 +305,7 @@ namespace XinEditor
                 XinText.T("行动后", "After an action")
             };
 
+            BuffPreview buffPreview = panel.gameObject.AddComponent<BuffPreview>();
             for (int i = 0; i < HeartConstants.MaxEffects; i++)
             {
                 int row = i;
@@ -324,7 +326,9 @@ namespace XinEditor
                     "施加/获得", 18, TextAnchor.MiddleLeft);
                 UIFactory.Place(buffLabel.rectTransform, 352f, y, 92f, 42f);
                 _effectBuffs[i] = new HeartSearchDropdown(panel, "EffectBuff" + i,
-                    new List<HeartBuffChoice>(buffOptions), 446f, y, 256f, 42f);
+                    new List<HeartBuffChoice>(buffOptions), buffPreview, 446f, y, 256f, 42f,
+                    effectType => HeartBuffCatalog.GetPreview(effectType,
+                        _effectTargets[row].Index <= (int)HeartEffectTarget.AlliesOnly));
                 _effectBuffs[i].OnChanged = delegate(int index) { OnEffectBuffChanged(row); };
 
                 Text layerLabel = UIFactory.Label(panel, "EffectLayerLabel" + i,
@@ -464,7 +468,7 @@ namespace XinEditor
                     string label = HeartEffectText.EffectName(type);
                     if (type >= HeartConstants.EffectBuffOffset)
                     {
-                        label = XinText.T("【状态】", "[Buff] ") + label;
+                        label = XinText.T("【状态】", "[Status] ") + label;
                     }
                     _effectBuffs[i].EnsureOption(label, type);
                 }
@@ -765,7 +769,7 @@ namespace XinEditor
             sb.Append(XinText.L("抽到："));
             for (int i = 0; i < _pendingStats.Count; i++)
             {
-                if (i > 0) { sb.Append("、"); }
+                if (i > 0) { sb.Append(XinText.T("、", ", ")); }
                 sb.Append(XinText.StatName(_pendingStats[i]));
             }
             sb.Append(XinText.L("。"));
@@ -777,7 +781,7 @@ namespace XinEditor
             ask.Append(XinText.L("本次抽到：")).Append('\n');
             for (int i = 0; i < _pendingStats.Count; i++)
             {
-                if (i > 0) { ask.Append("、"); }
+                if (i > 0) { ask.Append(XinText.T("、", ", ")); }
                 ask.Append(XinText.StatName(_pendingStats[i]));
             }
             ask.Append('\n').Append('\n').Append(XinText.L("要给它们掷骰决定数值吗？"));
@@ -857,7 +861,7 @@ namespace XinEditor
                 sb.Append(XinText.L("掷骰结果：速度 ")).Append(speed);
                 for (int i = 0; i < chosen.Count; i++)
                 {
-                    sb.Append("，").Append(XinText.StatName(chosen[i])).Append(' ')
+                    sb.Append(XinText.T("，", ", ")).Append(XinText.StatName(chosen[i])).Append(' ')
                       .Append(values[i]).Append(HeartConstants.UnitSuffix(chosen[i]));
                 }
                 sb.Append(XinText.L("。确认无误后点保存。"));

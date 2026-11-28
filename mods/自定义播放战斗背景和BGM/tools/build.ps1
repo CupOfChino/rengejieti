@@ -71,7 +71,7 @@ New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 $TempDir = Join-Path $ModRoot 'temp'
 New-Item -ItemType Directory -Force -Path $TempDir | Out-Null
 
-$cscArgs = @('-target:library', '-nostdlib+', '-noconfig', '-langversion:latest', "-out:$OutDll")
+$cscArgs = @('-target:library', '-nostdlib+', '-noconfig', '-langversion:latest', '-define:CUSTOM_BATTLE_BG', "-out:$OutDll")
 
 # 游戏程序集 + BepInEx 程序集全量引用；0Harmony20 和 0Harmony 里的类型会撞车，排掉旧的
 foreach ($dir in @($GameManaged, $BepInExCore)) {
@@ -81,6 +81,8 @@ foreach ($dir in @($GameManaged, $BepInExCore)) {
   }
 }
 foreach ($s in $sources) { $cscArgs += $s.FullName }
+$cscArgs += Join-Path $RepoRoot 'tools\shared\BuffPreview.cs'
+$cscArgs += Join-Path $RepoRoot 'tools\shared\BuffPreviewInfo.cs'
 
 # 参数太多（游戏程序集两百多个），直接怼命令行会超 Windows 的长度上限，
 # 所以写进响应文件，用 csc @file 的方式传。

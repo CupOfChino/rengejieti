@@ -5,6 +5,7 @@
 // 界面是纯代码搭的，字体借用游戏 UI 的那套（照抄「自定义心」的做法）。
 
 using System;
+using DepersonalModUI;
 using System.Collections.Generic;
 using System.IO;
 using Game;
@@ -257,7 +258,7 @@ namespace CustomBattleBg
             Text label4 = UIFactory.Label(panel, "Label_Mount", "挂载行动", 24, TextAnchor.MiddleLeft);
             UIFactory.Place(label4.rectTransform, 24f, y, 120f, 42f);
             List<ActionOption> mountOptions = new List<ActionOption>();
-            mountOptions.Add(new ActionOption("（不挂载）", 0, 0));
+            mountOptions.Add(new ActionOption(DomainText.L("（不挂载）"), 0, 0));
             _mountDropdown = new SearchDropdown(panel, "MountDropdown", mountOptions, 148f, y, PanelWidth - 300f, 42f);
             y += 46f;
             Text mountTip = UIFactory.Label(panel, "MountTip",
@@ -286,9 +287,9 @@ namespace CustomBattleBg
             Text labelAlly = UIFactory.Label(panel, "Label_AllyTarget", "作用于友方", 20, TextAnchor.MiddleLeft);
             UIFactory.Place(labelAlly.rectTransform, 24f, y, 120f, 40f);
             List<ActionOption> allyTargetOptions = new List<ActionOption>();
-            allyTargetOptions.Add(new ActionOption("无", 0, 0));
-            allyTargetOptions.Add(new ActionOption("自身", 1, 0));
-            allyTargetOptions.Add(new ActionOption("所有友方", 2, 0));
+            allyTargetOptions.Add(new ActionOption(DomainText.L("无"), 0, 0));
+            allyTargetOptions.Add(new ActionOption(DomainText.L("自身"), 1, 0));
+            allyTargetOptions.Add(new ActionOption(DomainText.L("所有友方"), 2, 0));
             _allyTargetDropdown = new SearchDropdown(panel, "AllyTarget", allyTargetOptions, 148f, y, 140f, 40f);
             // 作用于敌方：文字在前、勾选框在后
             Text enemyLabel = UIFactory.Label(panel, "EnemyLabel", "作用于敌方", 20, TextAnchor.MiddleLeft);
@@ -318,16 +319,19 @@ namespace CustomBattleBg
             UIFactory.Place(sfxClear.GetComponent<RectTransform>(), 708f, y + 1f, 80f, 38f);
             y += 52f;
 
+            BuffPreview buffPreview = panel.gameObject.AddComponent<BuffPreview>();
             Text labelAllyEff = UIFactory.Label(panel, "Label_AllyEffect", "友方效果", 20, TextAnchor.MiddleLeft);
             UIFactory.Place(labelAllyEff.rectTransform, 24f, y, 120f, 40f);
-            _allyEffectDropdown = new SearchDropdown(panel, "AllyEffect", new List<ActionOption>(), 148f, y, 470f, 40f);
+            _allyEffectDropdown = new SearchDropdown(panel, "AllyEffect", new List<ActionOption>(),
+                148f, y, 470f, 40f, buffPreview, DomainBuffBuilder.GetPreview);
             _allyEffectValue = UIFactory.TextInput(panel, "AllyEffectValue", "0", false);
             UIFactory.Place(_allyEffectValue.GetComponent<RectTransform>(), 628f, y, 120f, 40f);
             y += 46f;
 
             Text labelEnemyEff = UIFactory.Label(panel, "Label_EnemyEffect", "敌方效果", 20, TextAnchor.MiddleLeft);
             UIFactory.Place(labelEnemyEff.rectTransform, 24f, y, 120f, 40f);
-            _enemyEffectDropdown = new SearchDropdown(panel, "EnemyEffect", new List<ActionOption>(), 148f, y, 470f, 40f);
+            _enemyEffectDropdown = new SearchDropdown(panel, "EnemyEffect", new List<ActionOption>(),
+                148f, y, 470f, 40f, buffPreview, DomainBuffBuilder.GetPreview);
             _enemyEffectValue = UIFactory.TextInput(panel, "EnemyEffectValue", "0", false);
             UIFactory.Place(_enemyEffectValue.GetComponent<RectTransform>(), 628f, y, 120f, 40f);
             y += 46f;
@@ -335,10 +339,10 @@ namespace CustomBattleBg
             Text labelCost = UIFactory.Label(panel, "Label_Cost", "支付代价", 20, TextAnchor.MiddleLeft);
             UIFactory.Place(labelCost.rectTransform, 24f, y, 120f, 40f);
             List<ActionOption> costOptions = new List<ActionOption>();
-            costOptions.Add(new ActionOption("无", 0, 0));
-            costOptions.Add(new ActionOption("扣除生命值", 1, 0));
-            costOptions.Add(new ActionOption("扣除精神值", 2, 0));
-            costOptions.Add(new ActionOption("扣除魔法值", 3, 0));
+            costOptions.Add(new ActionOption(DomainText.L("无"), 0, 0));
+            costOptions.Add(new ActionOption(DomainText.L("扣除生命值"), 1, 0));
+            costOptions.Add(new ActionOption(DomainText.L("扣除精神值"), 2, 0));
+            costOptions.Add(new ActionOption(DomainText.L("扣除魔法值"), 3, 0));
             _costDropdown = new SearchDropdown(panel, "CostType", costOptions, 148f, y, 180f, 40f);
             _costValue = UIFactory.TextInput(panel, "CostValue", "0", false);
             UIFactory.Place(_costValue.GetComponent<RectTransform>(), 338f, y, 120f, 40f);
@@ -394,7 +398,7 @@ namespace CustomBattleBg
             }
 
             _title.text = DomainText.L("编辑「领域」—— " + _def.RoleName);
-            _namePrefix.text = DomainText.L(_def.RoleName + "——");
+            _namePrefix.text = _def.RoleName + DomainText.T("——", " - ");
             _suffix.text = _def.Suffix;
             _bgFile = _def.BgFile;
             _bgmFile = _def.BgmFile;
@@ -431,9 +435,9 @@ namespace CustomBattleBg
             try
             {
                 List<ActionOption> allyTargets = new List<ActionOption>();
-                allyTargets.Add(new ActionOption("无", 0, 0));
-                allyTargets.Add(new ActionOption("自身", 1, 0));
-                allyTargets.Add(new ActionOption("所有友方", 2, 0));
+                allyTargets.Add(new ActionOption(DomainText.L("无"), 0, 0));
+                allyTargets.Add(new ActionOption(DomainText.L("自身"), 1, 0));
+                allyTargets.Add(new ActionOption(DomainText.L("所有友方"), 2, 0));
                 _allyTargetDropdown.SetOptions(allyTargets);
                 _allyTargetDropdown.SelectByTypeAndId(_def.AllyTarget, 0);
 
@@ -450,10 +454,10 @@ namespace CustomBattleBg
                 _enemyEffectValue.text = _def.EnemyEffectValue.ToString();
 
                 List<ActionOption> costs = new List<ActionOption>();
-                costs.Add(new ActionOption("无", 0, 0));
-                costs.Add(new ActionOption("扣除生命值", 1, 0));
-                costs.Add(new ActionOption("扣除精神值", 2, 0));
-                costs.Add(new ActionOption("扣除魔法值", 3, 0));
+                costs.Add(new ActionOption(DomainText.L("无"), 0, 0));
+                costs.Add(new ActionOption(DomainText.L("扣除生命值"), 1, 0));
+                costs.Add(new ActionOption(DomainText.L("扣除精神值"), 2, 0));
+                costs.Add(new ActionOption(DomainText.L("扣除魔法值"), 3, 0));
                 _costDropdown.SetOptions(costs);
                 _costDropdown.SelectByTypeAndId(_def.CostType, 0);
                 _costValue.text = _def.CostValue.ToString();
@@ -472,8 +476,8 @@ namespace CustomBattleBg
                 return;
             }
             List<ActionOption> list = new List<ActionOption>();
-            list.Add(new ActionOption("（不挂载）", 0, 0));
-            list.Add(new ActionOption("【任意法术】释放任何法术时触发", 2, 0));
+            list.Add(new ActionOption(DomainText.L("（不挂载）"), 0, 0));
+            list.Add(new ActionOption(DomainText.L("【任意法术】释放任何法术时触发"), 2, 0));
 
             // 战斗技能：从运行时数据表读（mod 加的技能也在里面，比如自定义心的「激活「心」」）
             try
@@ -497,10 +501,8 @@ namespace CustomBattleBg
                             {
                                 continue;   // 不列自己的「领域展开」
                             }
-                            string name = s.Name != null && !string.IsNullOrEmpty(s.Name.InputText)
-                                ? s.Name.InputText
-                                : ("技能 " + s.Id);
-                            list.Add(new ActionOption("【行动】" + name, 1, s.Id));
+                            string name = BuffPreviewInfo.ReadGameText(s.Name, DomainText.T("技能 " + s.Id, "Skill " + s.Id));
+                            list.Add(new ActionOption(DomainText.T("【行动】", "[Action] ") + name, 1, s.Id));
                         }
                     }
                 }
@@ -529,11 +531,9 @@ namespace CustomBattleBg
                         {
                             continue;
                         }
-                        string name = m.Config != null && m.Config.Name != null &&
-                                      !string.IsNullOrEmpty(m.Config.Name.InputText)
-                            ? m.Config.Name.InputText
-                            : ("法术 " + m.Id);
-                        list.Add(new ActionOption("【法术】" + name, 3, m.Id));
+                        string name = BuffPreviewInfo.ReadGameText(m.Config?.Name,
+                            DomainText.T("法术 " + m.Id, "Spell " + m.Id));
+                        list.Add(new ActionOption(DomainText.T("【法术】", "[Spell] ") + name, 3, m.Id));
                     }
                 }
             }
@@ -885,7 +885,7 @@ namespace CustomBattleBg
                             {
                                 continue;
                             }
-                            list.Add(new ActionOption("【状态】" + name,
+                            list.Add(new ActionOption(DomainText.T("【状态】", "[Status] ") + name,
                                 DomainEffectPreset.BuffOffset + cfg.Id, 0));
                             usable++;
                         }
@@ -901,28 +901,11 @@ namespace CustomBattleBg
             return list;
         }
 
-        /// <summary>取状态的名字：InputText 为空就用本地化表的值，再不行按编号显示。</summary>
+        /// <summary>取当前语言的状态名，未提供译文时用原文或编号。</summary>
         private static string ResolveBuffName(BuffTableData cfg)
         {
-            try
-            {
-                if (cfg.Name != null)
-                {
-                    if (!string.IsNullOrEmpty(cfg.Name.InputText))
-                    {
-                        return cfg.Name.InputText;
-                    }
-                    string v = cfg.Name.GetValue();
-                    if (!string.IsNullOrEmpty(v))
-                    {
-                        return v;
-                    }
-                }
-            }
-            catch (Exception)
-            {
-            }
-            return cfg.Id > 0 ? ("状态 " + cfg.Id) : "";
+            string fallback = cfg.Id > 0 ? DomainText.T("状态 " + cfg.Id, "Status " + cfg.Id) : "";
+            return BuffPreviewInfo.ReadGameText(cfg.Name, fallback);
         }
 
         /// <summary>
@@ -1083,9 +1066,12 @@ namespace CustomBattleBg
                 if (_def.HasAnyEffectData && !_effectWarningConfirmed)
                 {
                     ShowConfirm(
-                        DomainText.L("你自定义了领域效果（数据相关）。\n\n" +
+                        DomainText.T("你自定义了领域效果（数据相关）。\n\n" +
                                      "这些数据不保证正确：如果导致游戏出错，本模组只会把效果部分自动失效" +
-                                     "（背景与BGM不受影响），不会帮你修复。\n\n确定保存吗？"),
+                                     "（背景与BGM不受影响），不会帮你修复。\n\n确定保存吗？",
+                                     "You have configured custom Domain effects.\n\n" +
+                                     "If an effect causes an error, the mod disables the effects. " +
+                                     "Background and BGM still work.\n\nSave this Domain?"),
                         delegate
                         {
                             _effectWarningConfirmed = true;

@@ -79,6 +79,8 @@ foreach ($dir in @($GameManaged, $BepInExCore)) {
   }
 }
 foreach ($s in $sources) { $cscArgs += $s.FullName }
+$cscArgs += Join-Path $RepoRoot 'tools\shared\BuffPreview.cs'
+$cscArgs += Join-Path $RepoRoot 'tools\shared\BuffPreviewInfo.cs'
 
 # 全量引用的绝对路径会超过 Windows 命令行长度限制，改用 Roslyn 响应文件。
 $responseDir = Join-Path $ModRoot 'temp\build'

@@ -14,7 +14,7 @@
 			"KeyValueTags" : {
 			},
 			"MetaData" : null,
-			"ChangeNote" : "首版：多行动槽 + 速战速决；对外接口与边界说明见模组内文档"
+			"ChangeNote" : "优化了多行动槽指向逻辑"
 		}
 	}
 }

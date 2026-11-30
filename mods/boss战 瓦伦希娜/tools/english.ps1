@@ -1,4 +1,4 @@
-﻿# 外层键为生成表的相对路径（不含扩展名）。内层键支持点分路径（数组下标用数字段）。
+# 外层键为生成表的相对路径（不含扩展名）。内层键支持点分路径（数组下标用数字段）。
 $ValennaEnglish = @{}
 function Add-ValennaEnglish([string]$Path, [string]$NameField, [string]$Name, [string]$DescriptionField, [string]$Description) {
     $ValennaEnglish[$Path] = @{ $NameField = $Name; $DescriptionField = $Description }
@@ -102,6 +102,8 @@ $traitText = @{
     885145 = @('War Hero - Valencina', "Willpower +10.`nMaximum SP +15.")
     885146 = @('Chronic Drunkard', "Brawl -5, Ranged Attack -5, Strength -5.`nConstitution -10, Craft -10.")
     885147 = @('Golden Ticket from a Dream', 'Observation +5, Perception +5.')
+    885202 = @('Boss Battle - Finish It Quickly', ("Attacks cannot be cancelled. Dodge checks gain 1 bonus die. Immune to Stun, Charm, and Fear.`nGain 1 action slot, plus 1 per enemy present at battle start. The slot count is fixed for the battle.`n[Battle Start] The first enemy in action order gains 1 action slot for this battle.`n[Turn Start] Eye of Precognition recovers 10 charge while it is not overheated.`nCharge costs depend on the number of enemies still in battle. Against three or more, spend 1 charge for an assisted dodge and lose 2 when damaged by an attack. Against two, both cost 3. Against one, both cost 5."))
+    885203 = @('Famiglia Purger', "Earn this trait by winning the Reception in the Thumb Hall.`n[On Entering a Scenario] Receive the Famiglia Purger set in your inventory.")
     885155 = @('Shin (心) - Valencina', (
         "Speed +$([ValennaBattle.StrikeProfiles]::HeartSpeed).",
         '[While Awakened] When a combat skill inflicts Tremor, inflict 1 extra stack.',
@@ -143,17 +145,28 @@ $itemText = @{
     885115 = @('High-Proof Vodka', 'A drunkard''s favorite. Valencina always keeps a bottle for herself.', (
         'Carries 1 bottle.',
         '[Drink] Restore 1D4 SP and become Drunk.',
-        'Drunk lasts 12 hours and adds 1 penalty die to every check.' -join "`n"))
+        'Drunk lasts 8 rounds, counting both combat and exploration. Action checks gain 1 penalty die.' -join "`n"))
     885116 = @('Commander''s Hat', 'A deep-red, wide-brimmed hat with gold trim on the crown and brim. Standard issue for the family''s second-rank commanders.', '[While Equipped] Diplomacy +5.')
+}
+foreach ($originalId in 885111, 885113, 885114, 885115, 885116) {
+    $copy = @($itemText[$originalId].Clone())
+    $copy[2] = "Famiglia Purger set.`n" + $copy[2]
+    $copy[2] += switch ($originalId) {
+        885111 { "`n[On Hit] On a successful Shoot check with ammo available, spend 1 Acceleration Round to deal 1D6 shot damage and trigger Tremor Burst once.`nUsing this weapon in the off hand incurs no off-hand penalty die." }
+        885113 { "`n[On Hit] Inflict 2 Tremor.`n[Counter after Dodge] Convert the target's Tremor to Tremor - Scorch and trigger Tremor Burst once.`nUsing this weapon in the off hand incurs no off-hand penalty die." }
+        885116 { "`n[While Equipped] Constitution +10." }
+        default { '' }
+    }
+    $itemText[$originalId + 100] = $copy
 }
 foreach ($entry in $itemText.GetEnumerator()) {
     $id = [int]$entry.Key
     $translation = $entry.Value
     $fields = @{ ItemName = $translation[0]; ItemDes = $translation[1]; ItemEffectDes = $translation[2] }
     switch ($id) {
-        { $_ -in 885111, 885113 } { $fields['EquipmentConfigData.OverrideDesc'] = "Weapon damage: $($translation[3]).`n$($translation[2])" }
-        { $_ -in 885112, 885116 } { $fields['EquipmentConfigData.OverrideDesc'] = $translation[2] }
-        { $_ -in 885114, 885115 } { $fields['ConfigData.0.OverrideDesc'] = $translation[2] }
+        { $_ -in 885111, 885113, 885211, 885213 } { $fields['EquipmentConfigData.OverrideDesc'] = "Weapon damage: $($translation[3]).`n$($translation[2])" }
+        { $_ -in 885112, 885116, 885216 } { $fields['EquipmentConfigData.OverrideDesc'] = $translation[2] }
+        { $_ -in 885114, 885115, 885214, 885215 } { $fields['ConfigData.0.OverrideDesc'] = $translation[2] }
     }
     $ValennaEnglish["Item/$id"] = $fields
 }
@@ -169,7 +182,7 @@ $buffText = @{
         'With more than 10 Poise when you roll for the critical, deal 1.4 times damage and spend 1 additional stack.',
         '[Turn End] Lose 1 stack.' -join "`n"))
     885132 = @('Tremor', (
-        '[On Burst] Increase the Stagger meter by one third of the Tremor stacks, rounded up, then consume 1 Tremor.',
+        '[On Burst] Increase the Stagger meter by half of the Tremor stacks, rounded up, then consume 1 Tremor.',
         'Each increase is capped at one third of the target''s Willpower, rounded down. If Willpower is positive, the cap is at least 1.',
         'The Stagger meter fills at the target''s Willpower. At full, the target falls into a Coma for 1 action round. Afterward, the meter resets to zero.',
         'The meter cannot build while the target is in a Coma.',
@@ -185,7 +198,8 @@ $buffText = @{
         '[Turn Start] Recover 5 charge in combat and exploration.',
         '[When Hit] Lose 5 charge.',
         '[Assisted Dodge] Spend 5 charge.',
-        'At zero charge, enter Eye of Precognition - Overheat.')) -join "`n"))
+        'At zero charge, enter Eye of Precognition - Overheat.',
+        'For the boss charge costs and recovery, see Boss Battle - Finish It Quickly.')) -join "`n"))
     885136 = @('Eye of Precognition - Overheat', (
         '[While Overheated] Dodge checks receive 1 penalty die.',
         '[Turn Start] Build 10 stacks in combat and exploration.',
@@ -208,7 +222,10 @@ $buffText = @{
         'Disposal can only select the Game Target.' -join "`n"))
     885140 = @('Shin (心) - Valencina', ($traitText[885155][1].Replace('[While Awakened] ', '')))
     885148 = @('Tremor Burst', 'Trigger the target''s Tremor Burst and resolve each burst separately. If the status has become Tremor - Scorch, also resolve its explosion.')
-    885150 = @('Drunk', "Lasts 12 hours.`n[On Check] Receive 1 penalty die in combat and exploration.")
+    885150 = @('Drunk', "Lasts 8 rounds, counting both combat and exploration.`n[On Check] Action checks gain 1 penalty die.")
+    885204 = @('Blood Shield', "Armor +1.`n[Battle Start] Gain 300 stacks solo, 200 each in a duo, or 150 each in a trio.`nWhile stacks remain, take 50% less damage and lose 1 stack per point of damage absorbed in place of HP.`n[Turn Start] Restore 5 stacks.`n[On Hit] Apply 1 Bind next round.`nEven though Vergilius isn't here, he still gave you a one-use shield.")
+    885205 = @('Bind', "Each stack reduces Speed by 10, to a minimum of 10.`n[Turn End] Clear all stacks.")
+    885206 = @('The Reception Continues', "[On Gain] Start the battle with 80% of your current HP.`nTake 75% less damage from debuffs.`nWhen a skill inflicts Tremor, inflict 1 additional stack of Tremor.")
     885153 = @('Damage Up', "Deal +10% normal damage per stack.`n[Turn End] Clear all stacks.")
     885154 = @('Mang', 'The fifth hit of this Disposal gains +2 base damage.')
 }
@@ -222,12 +239,16 @@ function Format-ValennaEnglishRule([string]$Text) {
         'Accelerating Future' = '77D1DC'; 'Game Target' = 'E76160'; 'Time to Hunt' = 'E76160'
         'Damage Up' = 'EABA6D'; 'Poise' = 'EBC556'; 'Acceleration Round' = '79CAD7'; 'Acceleration Rounds' = '79CAD7'
         'Burn' = 'F35D50'; 'Tremor' = 'FFA15E'; 'Drunk' = 'CBB1DD'; 'Coma' = 'D196C7'; 'Fear' = 'D196C7'
+        'Stun' = 'D196C7'; 'Charm' = 'D196C7'
+        'Blood Shield' = 'E76160'; 'Bind' = '8CD6EB'; 'The Reception Continues' = 'E76160'
+        'Famiglia Purger' = 'EABA6D'
         'armor' = 'AAC4D2'; 'Disposal' = 'EE827B'; 'Sezionatura di Coniglio' = 'FFA15E'; 'Mang' = 'F9CA75'
         'Precognition' = '8CD6EB'
     }
     $triggers = @{
         'On Use' = '55D8EF'; 'While Equipped' = '55D8EF'; 'On Hit' = 'A8E96D'; 'On Critical Hit' = 'B3F26E'
         'On Hit After Spending Ammo' = 'A8E96D'
+        'Counter after Dodge' = 'A8E96D'; 'On Gain' = '55D8EF'
         'On Dodge' = 'A8E96D'; 'After Attack' = 'A8E96D'; 'On Kill' = 'A8E96D'; 'On Killing the Game Target' = 'A8E96D'
         'Battle Start' = '55D8EF'; 'On Entering a Scenario' = '55D8EF'; 'While Awakened' = '55D8EF'
         'Turn Start' = '55D8EF'; 'Turn End' = '55D8EF'; 'Battle End' = '55D8EF'

@@ -60,7 +60,7 @@ namespace ValennaBattle
 
             BuffData eye = role.GetBuff(StrikeProfiles.EyeChargeId);
             if (eye != null)
-                await eye.ChangeLayer(role, StrikeProfiles.ChargeRecovery);
+                await eye.ChangeLayer(role, ValennaBossEncounter.IsBoss(role) ? 10 : StrikeProfiles.ChargeRecovery);
         }
 
         private static bool CanDefend(BattleRole role) => CanTrackDodge(role) && ValennaEyeEquipment.IsWorn(role);
@@ -68,9 +68,11 @@ namespace ValennaBattle
         private static bool CanTrackDodge(BattleRole role) => StrikeSequence.CanHit(role) && !role.IsUnableAct &&
             (ValennaEyeEquipment.IsWorn(role) || ValennaEyeEquipment.HasPrescience(role));
 
-        private static async Task SpendEye(BattleRole role, BuffData eye)
+        private static async Task SpendEye(BattleRole role, BuffData eye, bool receivedHit = false)
         {
-            await eye.ChangeLayer(role, -Math.Min(StrikeProfiles.EyeUseCost, eye.CurLayer));
+            int cost = ValennaBossBattle.EyeCost(role, receivedHit);
+            if (cost == 0) return;
+            await eye.ChangeLayer(role, -Math.Min(cost, eye.CurLayer));
             if (eye.CurLayer <= 0 && role.GetBuff(StrikeProfiles.EyeOverheatId) == null)
                 await role.AddBuff(role, StrikeProfiles.EyeOverheatId, showChangeTip: false);
         }
@@ -306,7 +308,7 @@ namespace ValennaBattle
                     if (state.Bonus == 0 && !state.RollOverheated)
                     {
                         BuffData eye = defender.GetBuff(StrikeProfiles.EyeChargeId);
-                        if (eye != null && !eye.DisableBuff && eye.CurLayer >= StrikeProfiles.EyeUseCost)
+                        if (eye != null && !eye.DisableBuff && eye.CurLayer >= ValennaBossBattle.EyeCost(defender))
                         {
                             int before = eye.CurLayer;
                             await SpendEye(defender, eye);
@@ -520,6 +522,7 @@ namespace ValennaBattle
             internal bool Executing;
             internal bool EnhancedCritical;
             internal bool CriticalApplied;
+            internal bool TookDamage;
         }
 
         private static readonly AsyncLocal<HitContext> ActiveHit = new AsyncLocal<HitContext>();
@@ -564,7 +567,8 @@ namespace ValennaBattle
                 await hit.Breath.ChangeLayer(hit.Attacker, hit.EnhancedCritical ? -2 : -1);
             if (hit.HitPrey && role.IsDeath)
                 await ValennaHunt.PreyDefeated(hit.Attacker, role, hit.Executing);
-            if (IsAttackContact(hit.AddData)) await DrainAfterHit(Task.CompletedTask, role);
+            if (IsAttackContact(hit.AddData) && (hit.TookDamage || !ValennaBossEncounter.IsBoss(role)))
+                await DrainAfterHit(Task.CompletedTask, role);
         }
 
         private static async Task DrainAfterHit(Task original, BattleRole role)
@@ -575,7 +579,7 @@ namespace ValennaBattle
             BuffData eye = role.GetBuff(StrikeProfiles.EyeChargeId);
             if (eye == null || eye.DisableBuff || eye.CurLayer <= 0) return;
             int before = eye.CurLayer;
-            await SpendEye(role, eye);
+            await SpendEye(role, eye, receivedHit: true);
             ValennaPlugin.Instance.Report($"预知眼受击 {before}→{Math.Max(0, eye.CurLayer)} 层");
         }
 
@@ -636,15 +640,17 @@ namespace ValennaBattle
                 }
                 __0 = (uint)damage;
                 __3.Damage = damage;
+                if (matchingHit && damage > 0) hit.TookDamage = true;
             }
 
-            private static void Postfix(BattleRole __instance, RoleHitData __3, CriticalDamageNumbers.Scope __state,
+            private static void Postfix(BattleRole __instance, uint __0, RoleHitData __3, CriticalDamageNumbers.Scope __state,
                 ref Task __result)
             {
                 CriticalDamageNumbers.Current = __state;
                 BattleRole attacker = __3?.Attacker;
                 if (attacker == null || attacker == __instance || !ValennaEyeEquipment.IsWorn(__instance) ||
                     !IsAttackContact(__3.AddData)) return;
+                if (__0 == 0 && ValennaBossEncounter.IsBoss(__instance)) return;
                 for (HitContext hit = ActiveHit.Value; hit != null; hit = hit.Previous)
                     if (hit.Target == __instance && hit.Attacker == attacker) return;
                 __result = DrainAfterHit(__result, __instance);
@@ -869,13 +875,17 @@ namespace ValennaBattle
         internal static PrescienceDisplay Show(BattleRole role, BattleRole attacker, float minimumPoseTime = 0f)
         {
             RoleModel model = role.Model;
-            SpriteRenderer body = model?.SpriteRender;
-            Camera camera = BattleHelper.BattleCam ?? Camera.main;
-            if (body == null || camera == null || !model.isActiveAndEnabled) return null;
+            BattleFightContent fight = BattleHelper.FightContent;
+            if (!StrikeSequence.CanContinueBattle(fight) || !StrikeSequence.HasSprite(model)) return null;
+            Camera camera = BattleHelper.BattleCam;
+            if (camera == null) camera = Camera.main;
+            if (camera == null) return null;
 
+            SpriteRenderer body = model.SpriteRender;
             PrescienceDisplay display = body.GetComponent<PrescienceDisplay>();
             if (display != null && display._effects != null &&
-                ReferenceEquals(display._fight, BattleHelper.FightContent))
+                ReferenceEquals(display._fight, fight) && display._model == model &&
+                ReferenceEquals(display._role, role))
             {
                 display.Refresh(minimumPoseTime);
                 return display;
@@ -883,14 +893,15 @@ namespace ValennaBattle
 
             display = body.gameObject.AddComponent<PrescienceDisplay>();
             display._role = role;
-            display._fight = BattleHelper.FightContent;
+            display._fight = fight;
             display._model = model;
             display._body = body;
-            Vector3 right = camera.transform.right * (body.flipX ? 1f : -1f);
+            Vector3 cameraRight = camera.transform.right;
+            Vector3 right = cameraRight * ValennaAppearance.ScreenFacing(body, cameraRight);
             if (attacker?.Model != null)
             {
-                float side = Vector3.Dot(attacker.Model.transform.position - model.transform.position, camera.transform.right);
-                if (Mathf.Abs(side) > 0.001f) right = camera.transform.right * Mathf.Sign(side);
+                float side = Vector3.Dot(attacker.Model.transform.position - model.transform.position, cameraRight);
+                if (Mathf.Abs(side) > 0.001f) right = cameraRight * Mathf.Sign(side);
             }
             float height = Mathf.Clamp(body.bounds.size.y, 0.45f, 2.2f);
             display._effects = new StrikeEffects(display._fight.Room?.RoomEntity?.SceneTipRoot,
@@ -902,7 +913,7 @@ namespace ValennaBattle
 
         private void LateUpdate()
         {
-            if (!BattleHelper.IsInBattle || !ReferenceEquals(BattleHelper.FightContent, _fight) ||
+            if (!StrikeSequence.CanContinueBattle(_fight) ||
                 !StrikeSequence.CanHit(_role) || _role.Model != _model || _body == null)
             {
                 Close();
@@ -949,7 +960,7 @@ namespace ValennaBattle
 
         private void ReturnToIdle()
         {
-            if (_dodge && ReferenceEquals(BattleHelper.FightContent, _fight) &&
+            if (_dodge && StrikeSequence.CanContinueBattle(_fight) &&
                 _model != null && _model.SpriteAnim?.CurrentPlayAnimKey == DodgeAnimation &&
                 _role.Model == _model && StrikeSequence.CanHit(_role))
                 _model.PlayIdle(isFight: true);
@@ -964,6 +975,21 @@ namespace ValennaBattle
             _effects.Dispose();
             _effects = null;
             Destroy(this);
+        }
+
+        internal static void StopForRestart(BattleFightContent fight)
+        {
+            fight.AllAllies?.ForEach(CloseForRole);
+            fight.AllEnemies?.ForEach(CloseForRole);
+            fight.TmpEnemies?.ForEach(CloseForRole);
+        }
+
+        private static void CloseForRole(BattleRole role)
+        {
+            RoleModel model = role?.Model;
+            if (model == null || model.SpriteRender == null) return;
+            var display = model.SpriteRender.GetComponent<PrescienceDisplay>();
+            if (display != null) display.Close();
         }
 
         private void OnDestroy()

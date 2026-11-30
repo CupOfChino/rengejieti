@@ -91,6 +91,11 @@
             "Ext": ".png"
           },
           {
+              "Key": "valenna_bind_icon",
+              "Path": "Resources/Texture/BuffIcon/valenna_bind_icon",
+              "Ext": ".png"
+            },
+            {
             "Key": "valenna_hunting_prey_icon",
             "Path": "Resources/Texture/BuffIcon/valenna_hunting_prey_icon",
             "Ext": ".png"
@@ -108,6 +113,27 @@
           {
             "Key": "valenna_tremor_icon",
             "Path": "Resources/Texture/BuffIcon/valenna_tremor_icon",
+            "Ext": ".png"
+          }
+        ],
+        1009: [
+          {
+            "Key": "valenna_thumb_hall",
+            "Path": "Resources/Texture/CG/valenna_thumb_hall",
+            "Ext": ".png"
+          }
+        ],
+        1013: [
+          {
+            "Key": "valenna_thumb_hall",
+            "Path": "Resources/Texture/CG/valenna_thumb_hall",
+            "Ext": ".png"
+          }
+        ],
+        1019: [
+          {
+            "Key": "valenna_thumb_hall",
+            "Path": "Resources/Texture/CG/valenna_thumb_hall",
             "Ext": ".png"
           }
         ],

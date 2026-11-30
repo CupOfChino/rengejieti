@@ -223,7 +223,7 @@ foreach ($weapon in @(
 
 foreach ($supply in @(
     @{ Id = 885114; Key = 'valenna_cigars'; Name = '上等雪茄'; Count = 3; Restore = '1D2'; Source = 10640; Lore = '烟鬼的最爱。「这个烟鬼哪里的钱用定制的子弹和名贵雪茄？」'; Desc = ('满装3支。', '[品味雪茄] 消耗1支，花费1小时，恢复1D2点精神值。', '[叼在嘴里] 保留雪茄，精神值不变。' -join "`n") },
-    @{ Id = 885115; Key = 'valenna_vodka'; Name = '高浓度伏特加'; Count = 1; Restore = '1D4'; Source = 10410; Lore = '酒鬼的最爱。瓦伦希娜总会为自己留上一瓶。'; Desc = ('携带1瓶。', '[饮用时] 恢复1D4点精神值，进入醉酒。', '醉酒持续12小时，期间每次检定获得1颗惩罚骰。' -join "`n") }
+    @{ Id = 885115; Key = 'valenna_vodka'; Name = '高浓度伏特加'; Count = 1; Restore = '1D4'; Source = 10410; Lore = '酒鬼的最爱。瓦伦希娜总会为自己留上一瓶。'; Desc = ('携带1瓶。', '[饮用时] 恢复1D4点精神值，进入醉酒。', '醉酒持续8个回合，战斗轮和探索回合均计入。期间行动检定获得1颗惩罚骰。' -join "`n") }
 )) {
     $item = Read-Table "Item/$($supply.Source)"
     $template = (Read-Table 'Item/10410').ConfigData[0]
@@ -608,7 +608,7 @@ for ($index = 0; $index -lt $names.Count; $index++) {
     $description = switch ($id) {
         885131 { ('[命中时] 各段独立判定暴击。每层提供5%暴击率，上限100%。', '[暴击时] 本段伤害按1.2倍结算，消耗1层。', '若暴击判定时呼吸法超过10层，本段伤害改为1.4倍，额外消耗1层。', '[回合结束时] 减少1层。' -join "`n") }
         885132 { (@(
-            '[引爆时] 混乱值增加震颤层数的三分之一，向上取整，再消耗1层震颤。'
+            '[引爆时] 混乱值增加震颤层数的一半，向上取整，再消耗1层震颤。'
             '单次增量上限为目标意志的三分之一，向下取整；意志大于零时，上限至少为1点。'
             '混乱条上限等于目标意志。填满后昏迷1个行动轮，解除后从零开始。'
             '昏迷期间暂停积累混乱值。'
@@ -625,7 +625,7 @@ for ($index = 0; $index -lt $names.Count; $index++) {
         885137 { ('最多储存10发。', '[消耗时] 每段只掷1次射击暗骰。', '检定失败也会扣弹。', '[检定成功时] 本段伤害+10%。', '每消耗1发，获得1层呼吸法。' -join "`n") }
         885139 { ('受到标记者的伤害+20%。', '速度高于10时：', '速度-50，最低降至10。', '处置只能锁定狩猎目标。' -join "`n") }
         ([ValennaBattle.StrikeProfiles]::EyeChargeId) {
-            ('充能上限30层。', '每层使所有检定的成功区间+1。', '[回合开始] 未过热时，以[预知]替换闪避。', '[回合开始时] 战斗与探索均恢复5层充能。', '[受击时] 损失5层充能。', '[辅助闪避] 消耗5层充能。', '耗尽后转为预知眼·过热。' -join "`n")
+            ('充能上限30层。', '每层使所有检定的成功区间+1。', '[回合开始] 未过热时，以[预知]替换闪避。', '[回合开始时] 战斗与探索均恢复5层充能。', '[受击时] 损失5层充能。', '[辅助闪避] 消耗5层充能。', '耗尽后转为预知眼·过热。', 'Boss 的充能消耗和恢复见「boss战——速战速决」。' -join "`n")
         }
         ([ValennaBattle.StrikeProfiles]::EyeOverheatId) {
             ('[过热期间] 闪避检定获得1颗惩罚骰。', '[回合开始时] 战斗与探索均积累10层。', '达到30层时转回预知眼。' -join "`n")
@@ -699,7 +699,7 @@ for ($index = 0; $index -lt $names.Count; $index++) {
 foreach ($definition in @(
     @{ Id = 885148; Name = '震颤引爆'; Des = '引爆目标的震颤，每次分别结算。若已转为震颤·灼热，同时结算其爆炸效果。'; Visible = $false; Duration = 0
        Icon = [ordered]@{ ReferenceType = 1007; Key = 'valenna_tremor_burst_icon' } },
-    @{ Id = 885150; Name = '醉酒'; Des = ('持续12小时。', '[检定时] 战斗与探索均获得1颗惩罚骰。' -join "`n"); Visible = $true; Duration = 0
+    @{ Id = 885150; Name = '醉酒'; Des = ('持续8个回合，战斗轮和探索回合均计入。', '[检定时] 行动获得1颗惩罚骰。' -join "`n"); Visible = $true; Duration = 8
        Icon = $stockStatus.IconPathReference }
 )) {
     Add-Table "Buff/$($definition.Id)" 'BaseSheetData' ([ordered]@{
@@ -735,6 +735,7 @@ Add-Table "Buff/$([ValennaBattle.StrikeProfiles]::FocusId)" 'BaseSheetData' ([or
     Arrts = @(); Events = @()
 })
 
+. (Join-Path $PSScriptRoot 'boss_data.ps1')
 . (Join-Path $mod 'tools/format_rules.ps1')
 $ruleFormatting = Format-ValennaRules $tables
 Write-Output ("规则说明 {0} 条，已格式化 {1} 条，补齐状态链接 {2} 个" -f $ruleFormatting.RuleFields, $ruleFormatting.StyledFields, $ruleFormatting.BuffLinks)
@@ -759,13 +760,15 @@ try {
     foreach ($entry in $tables.GetEnumerator()) {
         $target = Join-Path $project $entry.Key
         $body = ($entry.Value | ConvertTo-Json -Depth 64) + [Environment]::NewLine
-        if ($entry.Key -match '/Item/88511[45]\.txt$') {
+        if ($entry.Key -match '/Item/885[12]1[45]\.txt$') {
             # ES3 的 ResultFuncs 字典用枚举作键，读档时直接按整数读取。
             $body = $body -replace '("ResultFuncs": \{\r?\n[ \t]*)"2"(?=\s*:)', '${1}2'
         }
         if ([IO.File]::Exists($target) -and [string]::Equals([IO.File]::ReadAllText($target), $body, [StringComparison]::Ordinal)) { continue }
         $check = $body | ConvertFrom-Json -AsHashtable
-        if (-not $check.Data.__type -or -not $check.Data.value) { throw "配置无效 $($entry.Key)" }
+        foreach ($section in $check.Values) {
+            if (-not $section.__type -or -not $section.value) { throw "配置无效 $($entry.Key)" }
+        }
         $backup = Join-Path $scratch $entry.Key
         $existing = [IO.File]::Exists($target)
         if ($existing) {

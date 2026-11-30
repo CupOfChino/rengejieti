@@ -17,7 +17,7 @@ namespace ValennaBattle
         private const string EnglishEyeMarkup = "<color=#8CD6EB>Eye of Precognition</color>";
         private static List<int> _shownBuffs;
 
-        private static bool IsOurs(int id) => id >= 885101 && id <= 885155;
+        private static bool IsOurs(int id) => id is (>= 885101 and <= 885155) or (>= 885202 and <= 885216);
 
         private static void Style(Text label, string text, bool activeSkill = false)
         {
@@ -328,7 +328,8 @@ namespace ValennaBattle
             { "加速的未来", StrikeProfiles.AcceleratedFutureId },
             { "加速弹", StrikeProfiles.AccelBulletId }, { "狩猎目标", StrikeProfiles.HuntingPreyId },
             { "伤害强化", ValennaKit.DamageUpId }, { "醉酒", StrikeProfiles.DrunkId },
-            { "恐惧", 128 }, { "昏迷", StrikeProfiles.StunnedId }, { "「望」", StrikeProfiles.FocusId },
+            { "鲜血护盾", ValennaBossBattle.ShieldId }, { "束缚", 885205 }, { "接待继续", 885206 },
+            { "恐惧", 128 }, { "魅惑", 113 }, { "昏迷", StrikeProfiles.StunnedId }, { "「望」", StrikeProfiles.FocusId },
             { "Burn", StrikeProfiles.BurnId }, { "Tremor", StrikeProfiles.TremorId },
             { "Tremor - Scorch", StrikeProfiles.ScorchTremorId }, { "Tremor Burst", StrikeProfiles.TremorBurstId },
             { "Poise", StrikeProfiles.BreathId }, { "Eye of Precognition", StrikeProfiles.EyeChargeId },
@@ -336,7 +337,8 @@ namespace ValennaBattle
             { "Accelerating Future", StrikeProfiles.AcceleratedFutureId },
             { "Acceleration Round", StrikeProfiles.AccelBulletId }, { "Acceleration Rounds", StrikeProfiles.AccelBulletId },
             { "Game Target", StrikeProfiles.HuntingPreyId }, { "Damage Up", ValennaKit.DamageUpId },
-            { "Drunk", StrikeProfiles.DrunkId }, { "Fear", 128 },
+            { "Drunk", StrikeProfiles.DrunkId }, { "Fear", 128 }, { "Charm", 113 }, { "Stun", StrikeProfiles.StunnedId },
+            { "Blood Shield", ValennaBossBattle.ShieldId }, { "Bind", 885205 }, { "The Reception Continues", 885206 },
             { "Coma", StrikeProfiles.StunnedId }, { "Stunned", StrikeProfiles.StunnedId }, { "Mang", StrikeProfiles.FocusId }
         };
         private static readonly Dictionary<int, Task<Sprite>> Icons = new Dictionary<int, Task<Sprite>>();
@@ -515,6 +517,7 @@ namespace ValennaBattle
         private void LayoutIcons()
         {
             int index = 0;
+            Vector2 pivot = _label.rectTransform.pivot;
             if (_run.Count > 0 && _pixels > 0.001f &&
                 _generator.Populate(_label.text, _label.GetGenerationSettings(_size)))
             {
@@ -530,6 +533,8 @@ namespace ValennaBattle
                     Image image = GetImage(index);
                     bool stage = _run[index].name.StartsWith("valenna_stage_", StringComparison.Ordinal);
                     float edge = Mathf.Min(max.x - min.x, _label.fontSize * (stage ? 1.25f : 0.9f));
+                    // 同一份正文会在滚动视口和普通悬浮框间切换。字形坐标相对于当前正文轴心。
+                    image.rectTransform.anchorMin = image.rectTransform.anchorMax = pivot;
                     image.rectTransform.anchoredPosition = (min + max) * 0.5f;
                     image.rectTransform.sizeDelta = new Vector2(edge, edge);
                     image.sprite = _run[index++];
@@ -556,7 +561,6 @@ namespace ValennaBattle
             var child = new GameObject("ValennaInlineBuff", typeof(RectTransform), typeof(Image));
             child.transform.SetParent(transform, false);
             Image image = child.GetComponent<Image>();
-            image.rectTransform.anchorMin = image.rectTransform.anchorMax = _label.rectTransform.pivot;
             image.preserveAspect = true;
             image.raycastTarget = false;
             _images.Add(image);
@@ -577,6 +581,8 @@ namespace ValennaBattle
             _run.Clear();
             HideFrom(0);
         }
+
+        private void OnRectTransformDimensionsChange() => _needsLayout = true;
 
         private void OnEnable() => _needsLayout = true;
     }

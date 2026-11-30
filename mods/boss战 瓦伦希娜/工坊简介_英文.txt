@@ -1,5 +1,13 @@
-I originally wanted to make a Reception for Valencina, but I ended up spending days just getting her effects to feel right. They’re finally close to what I had in mind, and I’m pretty worn out, so I’m putting the companion version out for you to play in the meantime.
+[limbus] Valencina Reception (Companion & Boss Fight)
 
-She’s playable! I’m sure there are still a few bugs hiding in there, though. Some skill descriptions could read better, some effects land a beat too early or too late, and a few animations could flow better into the next move. I’ll work through those a bit at a time.
+To start the Reception, open the scenario list, go to Mod Modules, filter by Narrative, and select “拇指大厅 · 瓦伦希娜” (Thumb Hall · Valencina). Once inside, choose “Begin the Reception.” The boss fight requires Extra Action Slots.
 
-I’ve tried to keep her power level in check for this release. I’m planning a toggle so you can choose for yourself whether you want her overpowered. That’ll come with the next round of fixes in the next update.
+Remember, you can’t bring Valencina to fight Valencina.
+
+Win the Reception and your party leader earns the Famiglia Purger trait. From then on, any character with the trait gets a full set of Valencina’s upgraded gear in their inventory every time they enter a scenario. I’ll add the Eye of Precognition to the Reception rewards once I’ve finished tuning it.
+
+You can still recruit Valencina as a companion and put her to work even if you skip the Reception.
+
+There’s a fair bit of luck involved. If you can break through the Eye of Precognition once or twice, you’re in pretty good shape.
+
+Next time I’ll make Lucio and finish the Thumb fight. Phase 2 is ready to play in this release.

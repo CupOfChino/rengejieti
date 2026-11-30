@@ -1,0 +1,229 @@
+{
+  "Room": {
+    "__type": "BaseRoomConfig,Assembly-CSharp",
+    "value": {
+      "__type": "TextRoomConfig,Assembly-CSharp",
+      "ResTrigger": {
+        "DefaultRoomCover": {
+          "ReferenceType": 1013,
+          "Key": "valenna_thumb_hall"
+        },
+        "CoverYOffest": 0,
+        "DefaultIcon": {
+          "ReferenceType": 0,
+          "Key": null
+        },
+        "DefaultNormalDesc": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "拇指大厅已为接待做好准备。",
+          "Characteristic": null
+        },
+        "DefaultEffectDesc": {
+          "TarKey": null,
+          "InputText": null
+        },
+        "TriggerDatas": []
+      },
+      "ModuleKey": "VALENNABOSS",
+      "RoomKey": "VALENNAARENA",
+      "Localization_RoomName": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "拇指大厅",
+        "Characteristic": null
+      },
+      "Auido": {
+        "DefaultAudio": {
+          "AudioRes": "Sound/Audio/BGM/Soundimage/Urban-Assault",
+          "AudioReference": {
+            "ReferenceType": 1,
+            "Key": "The-Island-of-Horribleness"
+          },
+          "Volume": 1,
+          "FadeTime": 1
+        },
+        "AudioTriggers": []
+      },
+      "Battlefield": null,
+      "NodeKeys": [],
+      "NpcKeys": [],
+      "DoorKeys": [],
+      "WayKeys": [],
+      "PerformaceStatusKeys": [],
+      "DefaultBattleScene": "教堂",
+      "OverrideBattleScenes": null
+    }
+  },
+  "Art": {
+    "__type": "GameObject",
+    "value": {
+      "_ES3Ref": "2190914167045271305",
+      "transformID": 7127177137685917957,
+      "layer": 0,
+      "tag": "Untagged",
+      "name": "ArtRoot",
+      "hideFlags": 0,
+      "active": true,
+      "children": [],
+      "components": [
+        {
+          "__type": "Transform",
+          "_ES3Ref": "7127177137685917957",
+          "goID": "2190914167045271305",
+          "parent": {
+            "_ES3Ref": "6893130118923035141"
+          },
+          "localPosition": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "localRotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "localScale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        }
+      ]
+    }
+  },
+  "Design": {
+    "__type": "GameObject",
+    "value": {
+      "_ES3Ref": "3199209087968073123",
+      "transformID": 6101485266378359665,
+      "layer": 0,
+      "tag": "Untagged",
+      "name": "DesignRoot",
+      "hideFlags": 0,
+      "active": true,
+      "children": [
+        {
+          "_ES3Ref": "1401538346166178857",
+          "transformID": 8290128702891309000,
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "Common",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8290128702891309000",
+              "goID": "1401538346166178857",
+              "parent": {
+                "_ES3Ref": "6101485266378359665"
+              },
+              "localPosition": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              }
+            }
+          ]
+        },
+        {
+          "_ES3Ref": "4961289229399737621",
+          "transformID": 3795238181996389555,
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "Branch01",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "3795238181996389555",
+              "goID": "4961289229399737621",
+              "parent": {
+                "_ES3Ref": "6101485266378359665"
+              },
+              "localPosition": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              }
+            }
+          ]
+        }
+      ],
+      "components": [
+        {
+          "__type": "Transform",
+          "_ES3Ref": "6101485266378359665",
+          "goID": "3199209087968073123",
+          "parent": {
+            "_ES3Ref": "6893130118923035141"
+          },
+          "localPosition": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "localRotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "localScale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        {
+          "__type": "MapRoomDesignRoot,Assembly-CSharp",
+          "_ES3Ref": "237921100349732451",
+          "goID": "3199209087968073123",
+          "Common": {
+            "_ES3Ref": "8290128702891309000"
+          },
+          "Branchs": [],
+          "BranchDatas": [
+            {
+              "Index": 0,
+              "CanLoopActive": false,
+              "IsJoinCheck": false,
+              "Checks": [],
+              "Node": {
+                "_ES3Ref": "3795238181996389555"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

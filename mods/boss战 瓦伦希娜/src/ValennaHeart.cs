@@ -92,12 +92,14 @@ namespace ValennaBattle
             }
         }
 
-        internal static int SkillLayers(BattleRole source, int layers)
+        internal static int SkillLayers(BattleRole source, int layers, bool isTremor = false)
         {
             if (layers <= 0 || layers == int.MaxValue || !BattleHelper.IsInBattle || source?.Data == null)
                 return layers;
             var heart = source.GetTraitData(StrikeProfiles.HeartTraitId);
-            return heart?.Config != null && heart.CurrentState == ETraitState.Wake ? layers + 1 : layers;
+            if (heart?.Config != null && heart.CurrentState == ETraitState.Wake) layers++;
+            if (isTremor && layers < int.MaxValue && ValennaBossBattle.CanEnhanceSkillTremor(source)) layers++;
+            return layers;
         }
 
         private static int NativeLayers(int layers, BuffChangeOption effect, BattleActiveBehaviorData action,
@@ -109,7 +111,7 @@ namespace ValennaBattle
                 action.ActionType is not (EBattleActionType.Attack or EBattleActionType.Skill))
                 return layers;
             BattleRole bearer = effect.BuffId == StrikeProfiles.BreathId ? targets[targetIndex] : action.Self;
-            return SkillLayers(bearer, layers);
+            return SkillLayers(bearer, layers, isTremor: effect.BuffId == StrikeProfiles.TremorId);
         }
 
         // 只调整技能事件本身的增加次数。通用 AddBuff 也供物品、转换和被动调用。

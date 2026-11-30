@@ -140,7 +140,7 @@ namespace ValennaBattle
                 BuffData status = Singleton<ResManager>.Instance.BuffFactory.GetData(StrikeProfiles.TremorId);
                 if (status?.Config != null)
                 {
-                    status.CurLayer = ValennaHeart.SkillLayers(_actor, tremor);
+                    status.CurLayer = ValennaHeart.SkillLayers(_actor, tremor, isTremor: true);
                     await _target.AddBuff(_actor, status);
                 }
             }

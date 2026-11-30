@@ -42,8 +42,10 @@ namespace ValennaBattle
         internal static bool CanExecute(BattleRole owner, BattleRole target) =>
             IsMarkedBy(owner, target) && target.CheckCanBeSelectedAsTarget(owner);
 
-        private static bool HasMark(BattleRole prey) =>
-            StrikeSequence.CanHit(prey) && !prey.IsRemoved && prey.GetBuff(StrikeProfiles.HuntingPreyId) != null;
+        private static BuffData FindMark(BattleRole prey) =>
+            StrikeSequence.CanHit(prey) && !prey.IsRemoved ? prey.GetBuff(StrikeProfiles.HuntingPreyId) : null;
+
+        private static bool HasMark(BattleRole prey) => FindMark(prey) != null;
 
         internal static BattleRole TargetFor(BattleRole owner)
         {
@@ -62,6 +64,8 @@ namespace ValennaBattle
             hunt.Owner = owner;
             await Assign(hunt);
         }
+
+        internal static void ResetForRestart(BattleFightContent fight) => Hunts.Remove(fight);
 
         internal static async Task BeforeRound(BattleRole owner)
         {
@@ -156,9 +160,9 @@ namespace ValennaBattle
             hunt.Prey = target;
             hunt.Remainder = 0;
             await target.AddBuff(owner, StrikeProfiles.HuntingPreyId);
-            if (HasMark(target))
+            if (ReferenceEquals(Current, hunt) && hunt.Prey == target && FindMark(target) is BuffData status)
             {
-                HuntDisplay.Attach(target, fight);
+                HuntDisplay.Attach(target, hunt, status);
                 ValennaPlugin.Instance.Report($"狩猎目标：{target.Data.Name}，第 {fight.Round} 行动轮");
             }
         }
@@ -252,13 +256,14 @@ namespace ValennaBattle
         private sealed class HuntDisplay : MonoBehaviour
         {
             private BattleRole _role;
-            private BattleFightContent _fight;
+            private Hunt _hunt;
+            private BuffData _status;
             private SpriteRenderer _body;
             private SpriteRenderer _swords;
             private SpriteRenderer _glow;
             private float _time;
 
-            internal static void Attach(BattleRole role, BattleFightContent fight)
+            internal static void Attach(BattleRole role, Hunt hunt, BuffData status)
             {
                 SpriteRenderer body = role.Model?.SpriteRender;
                 if (body == null || StrikeArt.HuntSwords == null || StrikeArt.HuntGlow == null) return;
@@ -266,7 +271,8 @@ namespace ValennaBattle
                 var mark = new GameObject("ValennaHuntingPrey").AddComponent<HuntDisplay>();
                 mark.transform.SetParent(body.transform, false);
                 mark._role = role;
-                mark._fight = fight;
+                mark._hunt = hunt;
+                mark._status = status;
                 mark._body = body;
                 mark._swords = mark.AddLayer(StrikeArt.HuntSwords, 2);
                 mark._glow = mark.AddLayer(StrikeArt.HuntGlow, 1);
@@ -285,8 +291,8 @@ namespace ValennaBattle
 
             private void LateUpdate()
             {
-                if (_body == null || !ReferenceEquals(BattleHelper.FightContent, _fight) ||
-                    !BattleHelper.IsInBattle || !HasMark(_role))
+                if (_body == null || !ReferenceEquals(Current, _hunt) || _hunt.Prey != _role ||
+                    !ReferenceEquals(FindMark(_role), _status))
                 {
                     Destroy(gameObject);
                     return;

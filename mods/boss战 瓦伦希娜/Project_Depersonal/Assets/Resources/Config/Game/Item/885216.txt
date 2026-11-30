@@ -1,0 +1,236 @@
+{
+  "Data": {
+    "__type": "MOD.ItemData,Assembly-CSharp",
+    "value": {
+      "IconPath": "UI/Textures/Icon/Item/valenna_cap_icon",
+      "ItemId": 885216,
+      "UniqueKey": "valenna_captain_hat_reception",
+      "ItemName": {
+        "TarKey": "valenna.Item.885216.ItemName",
+        "SheetKey": "",
+        "InputText": "指挥官的帽子",
+        "Characteristic": null
+      },
+      "ItemDes": {
+        "TarKey": "valenna.Item.885216.ItemDes",
+        "SheetKey": "",
+        "InputText": "深红宽檐，帽身和帽檐镶着金色饰带。家族二级指挥官的标配。",
+        "Characteristic": null
+      },
+      "ItemEffectDes": {
+        "TarKey": "valenna.Item.885216.ItemEffectDes",
+        "SheetKey": "",
+        "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n<color=#55D8EF>[装备时]</color> ⁣交涉+5⁤。\n<color=#55D8EF>[装备时]</color> ⁣体质+10⁤。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1004,
+        "Key": "valenna_cap_icon"
+      },
+      "Price": 10,
+      "ChargingCount": 0,
+      "ReplaceChargingConfig": [],
+      "AutoDestruct": false,
+      "Disassemble": {
+        "Items": {
+          "Type": 7,
+          "Ids": []
+        },
+        "PartsCount": 0
+      },
+      "IsCantDisboard": false,
+      "DesignTag": 1,
+      "TagList": [],
+      "ItemAttrValue": [],
+      "MythicalId": 0,
+      "ItemType": 3,
+      "ItemStaticAffixList": [],
+      "ItemDynamicAffixList": [],
+      "IsBindCharacter": false,
+      "BuffsLink": [],
+      "Terms": [],
+      "ConfigData": [],
+      "EquipmentConfigData": {
+        "__type": "MOD.EquipConfigData,Assembly-CSharp",
+        "EquipType": 0,
+        "ShowConfirmEquipPopup": false,
+        "ConfirmEquipDesc": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "InfoDatas": [],
+        "EnableOverrideDesc": true,
+        "OverrideDesc": {
+          "TarKey": "valenna.Item.885216.EquipmentConfigData.OverrideDesc",
+          "SheetKey": "",
+          "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n<color=#55D8EF>[装备时]</color> ⁣交涉+5⁤。\n<color=#55D8EF>[装备时]</color> ⁣体质+10⁤。",
+          "Characteristic": null
+        },
+        "Arrts": [
+          {
+            "IsTrackSource": true,
+            "RoleAttr": {
+              "Type": 0,
+              "Value": null,
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "RoleExAttr": {
+              "Type": 0,
+              "Value": null,
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "RoleSkill": {
+              "Type": 403,
+              "Value": "5",
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "RoleSystemAttr": {
+              "Type": 0,
+              "Value": null,
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "ExDiceData": {
+              "ExploreSkill": {
+                "Type": 0,
+                "ChangeAll": false,
+                "IsTemp": false,
+                "Value": 0
+              },
+              "HeroAttribute": {
+                "Type": 0,
+                "ChangeAll": false,
+                "IsTemp": false,
+                "Value": 0
+              },
+              "ExtraAttribute": {
+                "Type": 0,
+                "ChangeAll": false,
+                "IsTemp": false,
+                "Value": 0
+              }
+            }
+          },
+          {
+            "IsTrackSource": true,
+            "RoleAttr": {
+              "Type": 6,
+              "Value": "10",
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "RoleExAttr": {
+              "Type": 0,
+              "Value": null,
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "RoleSkill": {
+              "Type": 0,
+              "Value": null,
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "RoleSystemAttr": {
+              "Type": 0,
+              "Value": null,
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "ExDiceData": {
+              "ExploreSkill": {
+                "Type": 0,
+                "ChangeAll": false,
+                "IsTemp": false,
+                "Value": 0
+              },
+              "HeroAttribute": {
+                "Type": 0,
+                "ChangeAll": false,
+                "IsTemp": false,
+                "Value": 0
+              },
+              "ExtraAttribute": {
+                "Type": 0,
+                "ChangeAll": false,
+                "IsTemp": false,
+                "Value": 0
+              }
+            }
+          }
+        ],
+        "Skills": [],
+        "Def": {
+          "FxPath": null,
+          "PointType": 0,
+          "AudioClip": {
+            "AudioRes": null,
+            "AudioReference": {
+              "ReferenceType": 0,
+              "Key": null
+            },
+            "Volume": 1,
+            "FadeTime": 1
+          },
+          "ArmorValue": 0
+        }
+      },
+      "ThrowConfigData": {
+        "CanThrowOnNoCharge": false,
+        "PlayThrowAnim": false,
+        "ThrowAnimtorName": null,
+        "ThrowSpriteAnimName": null,
+        "DiceCheckType": 1,
+        "ResultCheckType": 1,
+        "ExploreSkill": 201,
+        "UseTag": 1002,
+        "LimitType": 1,
+        "TargetSelect": 0,
+        "CanSelectDeathRole": false,
+        "TargetFilter": {
+          "RoleFilter": [],
+          "EnableMaxMinFilter": false,
+          "Attribute": 0,
+          "Skill": 0,
+          "ExtraAttr": 0,
+          "MaxMinType": 0,
+          "EnableDistanceFilter": false,
+          "DistanceFilterType": 0,
+          "EnableBuffLayerFilter": false,
+          "BuffId": 0,
+          "BuffLayerMaxMinType": 0
+        },
+        "FxPath": null,
+        "PointType": 0,
+        "AudioClip": {
+          "AudioRes": null,
+          "AudioReference": {
+            "ReferenceType": 0,
+            "Key": null
+          },
+          "Volume": 1,
+          "FadeTime": 1
+        },
+        "UsageCheck": [],
+        "ConfigResultFuncs": null,
+        "ResultFuncs": {},
+        "EnableOverrideDesc": false,
+        "OverrideDesc": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": null,
+          "Characteristic": null
+        },
+        "IgnoreInfoDesc": false
+      },
+      "GetItemOpts": [],
+      "EndingOpts": [],
+      "EditorSheetKey": null
+    }
+  }
+}

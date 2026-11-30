@@ -1,0 +1,190 @@
+# 正式文字剧本和敌方角色。
+$bossKey = 'VALENNABOSS'
+$bossRoomKey = 'VALENNAARENA'
+$bossName = '瓦伦希娜'
+$storyName = '拇指大厅 · 瓦伦希娜'
+$storyPreview = '穿过长廊，进入拇指大厅，挑战瓦伦希娜。'
+$thumbArt = 'valenna_thumb_hall'
+$boss = Read-Table 'Charator/406'
+$boss.CharacterId = 885201
+$boss.CharacterName = Text-Data $bossName
+$boss.CharacterDes = Text-Data ''
+$boss.CharacterIconReference = $partner.CharacterIconReference
+$boss.ModelPathReference = $partner.ModelPathReference
+$boss.RoleModeName = $partner.RoleModeName
+$boss.BattleTips = @()
+$boss.CharacterType = 0 # 人类
+$boss.CanControlInBattle = $false
+$boss.Strength = $partner.Strength - 5
+$boss.Dexterity = $partner.Dexterity
+$boss.Intelligence = $partner.Intelligence
+$boss.Constitution = $partner.Constitution - 10
+$boss.WillPower = $partner.WillPower + 110
+$boss.Luck = $partner.Luck
+$boss.HP_Extra = 80
+$boss.MP_Extra = 15
+$boss.Dodge_Extra = 0
+$boss.Armor = 1
+$boss.SkillSets = @($partner.SkillSets | ForEach-Object {
+    $change = switch ($_.Id) { 101 { -5 }; 102 { -5 }; 301 { 5 }; 302 { 5 }; 601 { -10 }; default { 0 } }
+    [ordered]@{ Id = $_.Id; Value = $_.Value + $change }
+})
+foreach ($field in 'ItemBagList', 'ItemEquipmentList', 'ItemWeaponList', 'ItemBagBindList',
+    'ItemEquipmentBindList', 'ItemPoolList') {
+    $boss[$field] = Ids 7 @()
+}
+$boss.ItemWeaponBindList = Ids 7 @(885111, 885113)
+$boss.BaseWeapon = 885111
+$boss.Bufflist = Ids 5 @()
+$boss.Specialist = Ids 2 @(885141, 885142, 885143, 885155, 885202)
+$boss.CustomTags = @('手指', '拇指', '蜘蛛巢')
+$boss.Magiclist = Ids 6 @()
+$boss.CharacterSkillList = Ids 8 @($moves.Id)
+$boss.MonsterSkillList = Ids 9 @()
+$boss.AI = [ordered]@{
+    CommonActions = @(foreach ($move in $moves) {
+        [ordered]@{
+            IsMonster = $false; IsMagic = $false; IsItemUsage = $false; IsThrowItem = $false
+            Name = $move.Name; Id = $move.Id; Priority = 0
+            RandomUseItem = $false; ItemId = 0; ItemConfigIndex = -1; PreferData = $null
+        }
+    })
+    FixedOrderAction = $true; RandomAction = $false; ReserveAfterSelect = $false; Strategys = @()
+}
+Add-Table "Charator/$($boss.CharacterId)" 'MOD.CharacterData' $boss
+
+foreach ($definition in @(
+    @{ Id = 885202; Name = 'boss战——速战速决'; Rule = ("攻击无法被取消。闪避检定获得1颗奖励骰。免疫昏迷（眩晕）、魅惑和恐惧。`n行动槽+1。开战时每有一名敌人再增加1槽，战斗中槽数不随敌人数变化。`n[战斗开始时] 敌方行动顺位第一的角色本场行动槽+1。`n[回合开始时] 未过热的预知眼恢复10层。`n按在场敌人数计算消耗。三人及以上时，辅助闪避消耗1层，受到攻击伤害消耗2层。两人时各消耗3层，一人时各消耗5层。") },
+    @{ Id = 885203; Name = '家族肃清者'; Rule = "赢得拇指大厅的「接待」后获得。`n[进入剧本时] 持有者的背包获得一套「家族肃清者」套装。" }
+)) {
+    $bossTrait = [ordered]@{}
+    foreach ($entry in $prescience.GetEnumerator()) { $bossTrait[$entry.Key] = $entry.Value }
+    $bossTrait.Id = $definition.Id
+    $bossTrait.Localization_Name = Text-Data $definition.Name
+    $bossTrait.Localization_Des = Text-Data $definition.Rule
+    if ($definition.Id -eq 885202) {
+        $dodgeReward = (Read-Table 'Buff/132').Arrts[0]
+        $dodgeReward.ExDiceData.ExtraAttribute.Value = 1
+        $immunity = [ordered]@{
+            __type = 'MOD.TraitEvent.Trait_ImmuneBuffOption,Assembly-CSharp'
+            Data = [ordered]@{ IsOpen = $true; BuffType = 0; BuffEffectType = 0; BuffList = @(101,113,128) }
+        }
+        $bossTrait.CreateEvent = Trait-Effects @($dodgeReward) @($immunity)
+    }
+    Add-Table "Trait/$($definition.Id)" 'BaseSheetData' $bossTrait
+}
+
+Add-Table 'Buff/885204' 'BaseSheetData' ([ordered]@{
+    __type = 'MOD.BuffTableData,Assembly-CSharp'; Id = 885204
+    Name = Text-Data '鲜血护盾'
+    Des = Text-Data ("护甲+1。`n[战斗开始时] 单人300层，双人每人200层，三人每人150层。`n层数大于0时，扣除相应层数代替扣除生命值，受到的伤害-50%。`n[回合开始时] 恢复5层。`n[命中时] 下回合对目标施加1层束缚。`n虽然维吉尔不在，但是维吉尔还是给你套上了一次性的盾")
+    IconPathReference = (Read-Table 'Buff/103').IconPathReference
+    BuffType = 4; BuffEffectType = 1; OverlayType = 1; IsShowUI = $true; IsDeathClear = $true
+    InitLayer = 300; OverrideInitLayer = $true; LayerCount = [ordered]@{ Value = '1' }; MaxLayer = 300; Duration = 0
+    PlayFxInBattle = $false; PlayFxInExplore = $false
+    UseFxPrefab = [ordered]@{ UseFrameEffect = $false; FxPath = $null }
+    Arrts = @((Attr-Change 'RoleExAttr' 112 '1')); Events = @()
+})
+Add-Table 'Buff/885205' 'BaseSheetData' ([ordered]@{
+    __type = 'MOD.BuffTableData,Assembly-CSharp'; Id = 885205
+    Name = Text-Data '束缚'; Des = Text-Data ("每层速度-10，最低降至10。`n[回合结束时] 清除全部层数。")
+    IconPathReference = [ordered]@{ ReferenceType = 1007; Key = 'valenna_bind_icon' }
+    BuffType = 4; BuffEffectType = 2; OverlayType = 1; IsShowUI = $true; IsDeathClear = $true
+    InitLayer = 1; OverrideInitLayer = $true; LayerCount = [ordered]@{ Value = '1' }; MaxLayer = 0; Duration = 1
+    PlayFxInBattle = $false; PlayFxInExplore = $false
+    UseFxPrefab = [ordered]@{ UseFrameEffect = $false; FxPath = $null }
+    Arrts = @(); Events = @()
+})
+Add-Table 'Buff/885206' 'BaseSheetData' ([ordered]@{
+    __type = 'MOD.BuffTableData,Assembly-CSharp'; Id = 885206
+    Name = Text-Data '接待继续'; Des = Text-Data ("[获得时] 以当时生命值的80%开始战斗。`n受到的负面状态伤害-75%。`n技能施加震颤时，额外施加1层震颤。")
+    IconPathReference = [ordered]@{ ReferenceType = 1007; Key = 'icon_buff_xuruo' }
+    BuffType = 4; BuffEffectType = 2; OverlayType = 2; IsShowUI = $true; IsDeathClear = $true
+    Duration = 0; PlayFxInBattle = $false; PlayFxInExplore = $false
+    UseFxPrefab = [ordered]@{ UseFrameEffect = $false; FxPath = $null }
+    Arrts = @(); Events = @()
+})
+
+foreach ($originalId in 885111, 885113, 885114, 885115, 885116) {
+    $copy = $tables["Assets/Resources/Config/Game/Item/$originalId.txt"].Data.value |
+        ConvertTo-Json -Depth 64 | ConvertFrom-Json -AsHashtable
+    $copy.ItemId = $originalId + 100
+    $copy.UniqueKey += '_reception'
+    $add = switch ($originalId) {
+        885111 { "`n[命中时] 射击检定成功且有加速弹时，消耗1发加速弹，对目标造成1D6点射击伤害，并触发1次震颤引爆。`n副手使用时免除副手惩罚骰。" }
+        885113 { "`n[命中时] 对目标施加2层震颤。`n[闪避成功后反击] 将目标的震颤转化为震颤·灼热，再触发1次震颤引爆。`n副手使用时免除副手惩罚骰。" }
+        885116 { "`n[装备时] 体质+10。" }
+        default { '' }
+    }
+    if ($originalId -eq 885116) { $copy.EquipmentConfigData.Arrts += (Attr-Change 'RoleAttr' 6 '10') }
+    $setLabel = "「家族肃清者」套装。`n"
+    $copy.ItemEffectDes = Text-Data ($setLabel + $copy.ItemEffectDes.InputText + $add)
+    if ($copy.EquipmentConfigData.OverrideDesc) {
+        $copy.EquipmentConfigData.OverrideDesc = Text-Data ($setLabel + $copy.EquipmentConfigData.OverrideDesc.InputText + $add)
+    }
+    foreach ($use in $copy.ConfigData) {
+        if ($use.OverrideDesc) { $use.OverrideDesc = Text-Data ($setLabel + $use.OverrideDesc.InputText) }
+    }
+    Add-Table "Item/$($copy.ItemId)" 'MOD.ItemData' $copy
+}
+
+# 覆盖旧测试版的幕间登记，防止已安装过该表的目录继续显示旧入口。
+Add-Table "TextModule/$bossKey" 'MOD.InterludeData' ([ordered]@{
+    ModuleKey = $bossKey; IsLock = $true
+    Localization_ModuleName = [ordered]@{ TarKey = 'valenna.boss.story'; InputText = $storyName }
+    StartInterludeInfo = [ordered]@{ TarKey = 'valenna.boss.preview'; InputText = $storyPreview }
+    BGM = [ordered]@{ AudioReference = [ordered]@{ ReferenceType = 1; Key = 'BGM_09' }; Volume = 1; FadeTime = 1 }
+    NoProfNameList = @(); LockCheckList = @(); InterludeCoverPath = ''
+    Config = [ordered]@{ All = @() }
+})
+
+$streamingAssets = Split-Path -Parent $GameTables
+$modulePath = "Assets/Resources/Config/GameModules/$bossKey"
+$module = Get-Content -LiteralPath (Join-Path $streamingAssets 'GameModules/TOUZIWUDAOHUI/ModuleForm.txt') -Raw -Encoding UTF8 |
+    ConvertFrom-Json -AsHashtable
+$module.Module.value.ModuleKey = $bossKey
+$module.Module.value.IsLock = $false
+$module.Module.value.Type = 1
+$module.Module.value.TeamLimit = 3
+$module.ModuleRecord.value.ModuleKey = $bossKey
+$module.Module.value.IntroduceConfig.Localization_Name = Text-Data $storyName
+$module.Module.value.IntroduceConfig.Localization_Des = Text-Data $storyPreview
+$module.Module.value.IntroduceConfig.ModuleCover = $null
+$module.Module.value.IntroduceConfig.ModuleCoverReference = [ordered]@{ ReferenceType = 1009; Key = $thumbArt }
+$module.Module.value.Stages = @([ordered]@{
+    Name = $bossKey
+    Rooms = @([ordered]@{ IsBornRoom = $true; ModuleKey = $bossKey; DataKey = $bossRoomKey; ActiveBranchId = 0 })
+})
+$stockPath = Join-Path $streamingAssets 'GameModules/KASENDELADEHEISEJIANIANHUA/ModuleForm.txt'
+$stockSource = ((Get-Content -LiteralPath $stockPath -Raw -Encoding UTF8) -replace '\\([“”])', '$1' |
+    ConvertFrom-Json -AsHashtable).Module.value.Shop
+$module.Module.value.Shop = @(foreach ($stock in $stockSource | Where-Object ShopKey -in @('哈里森军火店', '医院药店')) {
+    foreach ($field in 'OpenOpt', 'CloseOpt', 'TouchRoleCheck', 'TouchRoleOpt', 'ItemOptDatas') {
+        $stock[$field] = @()
+    }
+    foreach ($field in 'PriceSucOpt', 'PriceFailOpt') {
+        $stock[$field] = [ordered]@{ Checks = @(); options = @() }
+    }
+    $stock.IsUseSceneRole = $false
+    $stock.RoleImgReference = [ordered]@{ ReferenceType = 1019; Key = $thumbArt }
+    $stock
+})
+if ($module.Module.value.Shop.Count -ne 2) { throw '正式剧本缺少商店配置。' }
+$tables["$modulePath/ModuleForm.txt"] = $module
+
+# 原版空房提供场景节点，文字房配置提供原生叙事页面。
+$room = Get-Content -LiteralPath (Join-Path $streamingAssets 'GameModules/ZHUSHENKONGJIAN/Room/ZHONGZHUAIFANGJIAN.txt') -Raw -Encoding UTF8 |
+    ConvertFrom-Json -AsHashtable
+$textRoomPath = Join-Path $streamingAssets 'GameModules/SHUOYUEHEIDA/Room/HAITAN.txt'
+$textRoom = ((Get-Content -LiteralPath $textRoomPath -Raw -Encoding UTF8) -replace '\\([“”])', '$1' |
+    ConvertFrom-Json -AsHashtable).Room.value
+$room.Room.value = $textRoom
+$room.Room.value.ModuleKey = $bossKey
+$room.Room.value.RoomKey = $bossRoomKey
+$room.Room.value.Localization_RoomName = Text-Data '拇指大厅'
+$room.Room.value.ResTrigger.DefaultNormalDesc = Text-Data '拇指大厅已为接待做好准备。'
+$room.Room.value.ResTrigger.DefaultRoomCover = [ordered]@{ ReferenceType = 1013; Key = $thumbArt }
+$room.Room.value.Auido.AudioTriggers = @()
+foreach ($field in 'NodeKeys', 'NpcKeys', 'DoorKeys', 'WayKeys', 'PerformaceStatusKeys') { $room.Room.value[$field] = @() }
+$room.Room.value.DefaultBattleScene = '教堂'
+$tables["$modulePath/Room/$bossRoomKey.txt"] = $room

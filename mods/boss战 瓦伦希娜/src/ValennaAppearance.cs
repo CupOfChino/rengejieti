@@ -20,6 +20,15 @@ namespace ValennaBattle
         internal static Vector3? LightPoint(SpriteRenderer body, bool eye) =>
             PosePoint(body, eye ? (pose => pose.Eye) : (pose => pose.Sheath));
 
+        internal static float ScreenFacing(SpriteRenderer body, Vector3 cameraRight) =>
+            ScreenFacing(Vector3.Dot(body.transform.TransformVector(Vector3.right), cameraRight), body.flipX);
+
+        private static float ScreenFacing(float modelRight, bool flipX)
+        {
+            // 切图原始朝左，屏幕方向同时受精灵镜像和原版阵位旋转影响。
+            return (modelRight < 0f ? -1f : 1f) * (flipX ? 1f : -1f);
+        }
+
         internal static Vector3? GunPoint(SpriteRenderer body) => PosePoint(body, pose => pose.Gun);
 
         // 先用平剑切图的剑尖算好落点，再连续移动到该位置。
@@ -118,9 +127,52 @@ namespace ValennaBattle
             if (!isAlly || role?.Data == null) return;
             SpriteRenderer body = role.Model?.SpriteRender;
             if (body == null) return;
-            if (role.Data.Custom_RoleModelName == ModelKey ||
-                (body.sprite != null && Poses.ContainsKey(body.sprite.name)))
+            if (UsesValennaModel(role.Data, body))
                 body.flipX = true;
+        }
+
+        private static bool UsesValennaModel(RoleData data, SpriteRenderer body) =>
+            data != null && (data.Custom_RoleModelName == ModelKey ||
+                (body.sprite != null && Poses.ContainsKey(body.sprite.name)));
+
+        [HarmonyPatch(typeof(RoleModel), nameof(RoleModel.PlayHit))]
+        private static class HitReaction
+        {
+            private const string HitPose = "gethit";
+
+            private static void Postfix(RoleModel __instance)
+            {
+                BattleFightContent fight = BattleHelper.FightContent;
+                if (!StrikeSequence.CanContinueBattle(fight) || !StrikeSequence.HasSprite(__instance)) return;
+                BattleRole role = __instance.Role;
+                SpriteRenderer body = __instance.SpriteRender;
+                if (role == null || role.Model != __instance || role.IsDeath || !UsesValennaModel(role.Data, body))
+                    return;
+                _ = Play(__instance, role, body, fight);
+            }
+
+            private static async Task Play(RoleModel model, BattleRole role, SpriteRenderer body, BattleFightContent fight)
+            {
+                try
+                {
+                    PlaySpriteAnimation anim = model.SpriteAnim;
+                    if (anim == null || !anim.isActiveAndEnabled || !anim.CheckExitAnim(HitPose) ||
+                        anim.CurrentPlayAnimKey == HitPose || anim.CurrentPlayAnimKey == "death" ||
+                        anim.CurrentPlayAnimKey == "coma") return;
+
+                    body.flipX = StrikeSequence.StandingFlipX(model, body);
+                    float duration = model.PlaySpriteAnim(HitPose, 1f);
+                    if (duration <= 0f) return;
+                    await new WaitForSeconds(duration);
+                    if (StrikeSequence.CanContinueBattle(fight) && model != null && role.Model == model &&
+                        !role.IsDeath && anim != null && anim.CurrentPlayAnimKey == HitPose)
+                        model.PlayIdle(isFight: true);
+                }
+                catch (System.Exception error)
+                {
+                    ValennaPlugin.Instance.Warn($"瓦伦希娜受击演出失败。{error.Message}");
+                }
+            }
         }
 
         [HarmonyPatch(typeof(MOD_Entity_BattleRoom), nameof(MOD_Entity_BattleRoom.SetRole),

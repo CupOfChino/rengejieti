@@ -18,8 +18,8 @@ namespace ValennaBattle
         private readonly Material _ribbonMaterial;
         private readonly Material _ribbonGlowMaterial;
         private readonly int _layer;
-        private readonly int _sortLayer;
-        private readonly int _sortOrder;
+        private int _sortLayer;
+        private int _sortOrder;
         private readonly Vector3 _right;
         private readonly Vector3 _up;
         private readonly Quaternion _viewRotation;
@@ -42,13 +42,17 @@ namespace ValennaBattle
         internal bool HasTextured => StrikeArt.Sweep != null;
 
         internal StrikeEffects(Transform scene, SpriteRenderer body, Vector3 right, Transform view,
-            float height, bool useRibbon)
+            float height, bool useRibbon, StrikeSorting sorting = null)
         {
             _root = new GameObject("ValennaStrike");
             _root.transform.SetParent(scene, false);
+            if (sorting != null)
+            {
+                Transform outside = StrikeSorting.OutsideGroups(scene);
+                if (outside != scene) _root.transform.SetParent(outside, true);
+            }
             _layer = body.gameObject.layer;
-            _sortLayer = body.sortingLayerID;
-            _sortOrder = body.sortingOrder;
+            (_sortLayer, _sortOrder) = sorting?.Current ?? (body.sortingLayerID, body.sortingOrder);
             _right = right;
             _up = view.up;
             _viewRotation = view.rotation;
@@ -93,6 +97,19 @@ namespace ValennaBattle
             }
             Segment(_guard, grip - normal * (length * 0.10f), grip + normal * (length * 0.10f),
                 _height * 0.045f, _height * 0.025f, Ember, opacity);
+        }
+
+        internal void SetSorting((int Layer, int Order) order)
+        {
+            if (_sortLayer == order.Layer && _sortOrder == order.Order) return;
+            int shift = order.Order - _sortOrder;
+            _sortLayer = order.Layer;
+            _sortOrder = order.Order;
+            foreach (Renderer renderer in _root.GetComponentsInChildren<Renderer>(true))
+            {
+                renderer.sortingLayerID = _sortLayer;
+                renderer.sortingOrder += shift;
+            }
         }
 
         private static readonly float[] WeaponStations = { 0f, 0.18f, 0.70f, 0.96f };
@@ -426,16 +443,19 @@ namespace ValennaBattle
                 Vector3 eye = ValennaAppearance.LightPoint(body, true) ??
                     body.bounds.center + _up * (0.27f * _height);
                 float grow = Mathf.SmoothStep(0f, 1f, age / 0.085f);
-                Vector3 facing = (_viewRotation * Vector3.right) * (body.flipX ? 1f : -1f);
-                Vector3 point = eye + (facing * 0.55f + _up * 0.10f) * _height;
+                Vector3 cameraRight = _viewRotation * Vector3.right;
+                float facing = ValennaAppearance.ScreenFacing(body, cameraRight);
+                Vector3 direction = cameraRight * facing;
+                Vector3 point = eye + (direction * 0.55f + _up * 0.10f) * _height;
                 const float size = StrikeProfiles.ForeseenMarkSize;
-                mark.flipX = body.flipX;
+                mark.flipX = facing > 0f;
                 Place(mark, point, size, size, 0f);
                 mark.color = Tint(Color.white, _foretellOpacity);
                 Place(halo, point, size * 1.29f, size * 1.29f, 0f);
                 halo.color = Tint(new Color(1f, 0.23f, 0.23f), 0.24f * _foretellOpacity);
                 int index = Mathf.Min((int)(age / StrikeProfiles.SweepInterval), 5);
                 glare.sprite = StrikeArt.Eye[index];
+                glare.flipX = facing < 0f;
                 Place(glare, eye, 2.20f, 0.30f, 0f);
                 glare.color = Tint(Color.white, 0.90f * grow * _foretellOpacity);
             };

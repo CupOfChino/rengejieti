@@ -19,7 +19,12 @@ function Format-ValennaRules([System.Collections.IDictionary]$Tables) {
         '震颤' = @{ Color = 'FFA15E'; Buff = 885132 }
         '醉酒' = @{ Color = 'CBB1DD'; Buff = [ValennaBattle.StrikeProfiles]::DrunkId }
         '昏迷' = @{ Color = 'D196C7'; Buff = [ValennaBattle.StrikeProfiles]::StunnedId }
+        '魅惑' = @{ Color = 'D196C7'; Buff = 113 }
         '恐惧' = @{ Color = 'D196C7'; Buff = 128 }
+        '鲜血护盾' = @{ Color = 'E76160'; Buff = 885204 }
+        '束缚' = @{ Color = '8CD6EB'; Buff = 885205 }
+        '接待继续' = @{ Color = 'E76160'; Buff = 885206 }
+        '家族肃清者' = @{ Color = 'EABA6D' }
         '护甲' = @{ Color = 'AAC4D2' }
         '处置' = @{ Color = 'EE827B' }
         '解兔' = @{ Color = 'FFA15E' }
@@ -43,6 +48,7 @@ function Format-ValennaRules([System.Collections.IDictionary]$Tables) {
     $timingColors = @{
         '[使用时]' = '55D8EF'; '[装备时]' = '55D8EF'; '[命中时]' = 'A8E96D'; '[暴击命中时]' = 'B3F26E'
         '[消耗加速弹并命中时]' = 'A8E96D'
+        '[闪避成功后反击]' = 'A8E96D'; '[获得时]' = '55D8EF'
         '[闪避成功时]' = 'A8E96D'; '[攻击后]' = 'A8E96D'; '[击杀时]' = 'A8E96D'; '[回合开始]' = '55D8EF'
         '[战斗开始时]' = '55D8EF'; '[进入剧本时]' = '55D8EF'; '[击杀猎物时]' = 'A8E96D'; '[苏醒时]' = '55D8EF'
         '[苏醒期间]' = '55D8EF'; '[回合开始时]' = '55D8EF'; '[行动轮结束时]' = '55D8EF'; '[回合结束时]' = '55D8EF'; '[战斗结束时]' = '55D8EF'
@@ -55,6 +61,7 @@ function Format-ValennaRules([System.Collections.IDictionary]$Tables) {
 
     foreach ($entry in $Tables.GetEnumerator()) {
         $row = $entry.Value.Data.value
+        if ($row -isnot [System.Collections.IDictionary]) { continue }
         $category = [IO.Path]::GetFileName([IO.Path]::GetDirectoryName($entry.Key))
         $fields = @(switch ($category) {
             'BattleSkill' { $row.Description; $row.EffectDesc }

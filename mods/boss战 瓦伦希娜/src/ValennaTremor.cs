@@ -148,7 +148,7 @@ namespace ValennaBattle
             int burning = Math.Max(0, burn?.CurLayer ?? 0);
             BattleFightContent battle = BattleHelper.FightContent;
             int threshold = Math.Max(0, target.Data.GetAttributeValue(EHeroAttribute.POW));
-            int gain = threshold == 0 ? 0 : (int)Math.Min(((long)layers + 2) / 3, Math.Max(1, threshold / 3));
+            int gain = BurstStaggerGain(layers, threshold);
             int increase = Accumulate(fight, target, gain, threshold, holdThreshold: false, out bool full);
             TremorBurstDisplay.Show(target, scorch != null, increase);
             if (full) await ApplyStun(fight, source, target, battle);
@@ -171,6 +171,9 @@ namespace ValennaBattle
             var hit = new RoleHitData(fire, additional, result, 0, false) { Attacker = source, Target = target };
             await target.SetDamage((uint)Math.Max(0, result), hitData: hit);
         }
+
+        private static int BurstStaggerGain(int layers, int willpower) =>
+            willpower <= 0 ? 0 : (int)Math.Min(((long)layers + 1) / 2, Math.Max(1, willpower / 3));
 
         [HarmonyPatch(typeof(Buff_RoleAttrOption), nameof(Buff_RoleAttrOption.OnAction))]
         private static class LeiBurstApplied

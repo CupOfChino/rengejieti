@@ -208,6 +208,22 @@ Steamworks.NET 控制台上传器：先修正 `Uploader`（合法 JSON、FileId 
 5. 反编译参考 `workshop\...\2925170762\BepInEx\DumpedAssemblies\Depersonalization-Release\Assembly-CSharp.dll`
    （字符串里能挖路径常量，如 `\Project_Depersonal/Assets\`、`Game/Trait`）
 
+敌对 Boss 的角色模板、入战事件、行动轮时点和原版案例见 [原版敌对 Boss 制作调研](原版敌对Boss制作调研.md)。
+
+幕间「故事」读取 `Game/TextModule` 的 `InterludeData`，度假页面读取 `Game/InterludeVacat`。当前 UGC 加载路径使用 `Data` 作顶层键，原版旧故事文件可能仍使用 `TextModule`。瓦伦希娜正式剧本通过 `GameModules/VALENNABOSS/ModuleForm` 登记到众创列表的文字模组分类，旧幕间表设为锁定以覆盖早期安装。接待的 80% 当前生命值由战斗标识附加的「接待继续」状态触发，见 [瓦伦希娜模组说明](../mods/boss战%20瓦伦希娜/README.md#文字模组-boss-战)。
+
+- 商店的 `PriceSucOpt` 和 `PriceFailOpt` 是含 `Checks`、`options` 的对象。写成数组会让 ES3 丢弃整张剧本表，启动日志会报 `Expected '{' or "null", found '['`。
+- Harmony 扫描补丁类时会识别 `Prepare`、`Cleanup` 等方法名。异步辅助方法使用描述用途的名称，例如 `PrepareReception`，以免在 `PatchAll` 阶段被当作生命周期方法调用。
+- 文字房里的商店要配置可读取的 `RoleImgReference`。参见工坊 `3252047536` 的文字房 `AGEERJIUDIAN` 与「欧吉的黑点」商店。展示图为空时，原生开店会试图设置探索摄像机跟随，在文字房触发空引用并停在黑幕。拇指大厅用同一张原图登记剧本封面、文字场景图和商店展示图。
+- 瓦伦希娜新增或复制的装备、状态和特质说明统一沿用中英文规则染色及状态图标。先生成全部原始规则，再执行 `Format-ValennaRules` 和双语生成。复制已经带数量排版标记的旧文本后再拼规则会漏掉新段的染色。检查触发标签的颜色、状态关键词、`BuffsLink` 和 `ValennaRuleVisuals.cs` 的图标映射，并覆盖物品面板和使用说明。
+- 接待的鲜血护盾用原版 `CalculationDamage` 的受伤倍率在护甲前结算，`BattleRole.SetDamage` 按结算值扣盾和跳字。束缚说明图标从副本备用状态 `885205` 取图，该图沿用茉莉的束缚资源。查主动闪避是否可见时，先看原生战斗技能 10 的主手装备 `ShowCheck`。
+- 战斗敌方详情用 `UINewCharacterInfoPanel`。瓦伦希娜由 `ValennaBossSkillPool.cs` 添加「特殊技能」页，沿用原版卡片池，展示处置、解象、解鹿。`AI.CommonActions` 是 AI 的选招配置。
+- 多行动槽的头顶技能牌是克隆体。原版的悬停说明使用单槽缓存，多槽按悬停的实际槽位读行为数据，再打开原版提示。长说明由 `SlotSkillTooltip.cs` 按画布高度限制背景，用遮罩裁切正文并自动滚动。提示关闭时复原共享面板的布局。Boss 在选招、原版确认和目标倒下时按每槽检查目标，避免原版重选写到当前槽导致误指。
+- 原版提示复用同一个正文控件。长说明进入滚动视口时会改正文的轴心，`ValennaInlineRules.LayoutIcons` 按每次排版的正文轴心更新小图标锚点。排查错位时先测长说明滚动后再切到加速弹或灼热震颤。
+- 原版重开复用 `BattleFightContent`。在 `UninstallOnRestart` 清理 `ValennaHunt` 的旧记录，使入战能重新标记。战场双剑标记跟踪当次狩猎记录和实际状态实例。
+- 瓦伦希娜出招要用贴图节点的局部轴判断翻转，原版会把敌方模型转 180 度。诱敌使用 `ClearCurrentActionOption`，通常读取技能的 `CanBeCancelled`。瓦伦希娜在这个属性上保护 Boss 的攻击，并在强制清理攻击目标的入口同样保护。
+- 「巴勒莫之剑」为基础套装，「家族肃清者」为强化套装。两套共用图标和外观，按物品 ID 区分效果。接待胜利时由剧本授予队长「家族肃清者」特质，正常结算把特质带回角色库。以后持有该特质的角色进入任意剧本时，由 `ValennaKit.EnterModule` 按角色检查并向自己的背包发放。主角和随队角色各自收到原生 `EnterModule` 事件。拇指大厅允许已取得特质的调查员再次开团，见 [Boss 制作调研](原版敌对Boss制作调研.md#副本赠装和胜利奖励)。
+
 ## 7. 工具
 
 装在 `tools-external\`（不进 git，可重装）：
@@ -1101,7 +1117,7 @@ num += OffHandWeapon.ExtraContinuousAttackCount.Value + OffHandWeapon.ExtraConti
 
 - 0.5.4 在 BepInEx 声明自定义心、领域两个硬前置。心的展示状态 885140 只引用 880901 的外观。领域按配置动态生成伤害强化；铳剑保留 885153 以兼容旧档，`ValennaDomainDamage.cs` 调用现有领域程序集的构建器获取稳定效果，再按装备自己的叠层与战斗期管理生命周期。构建瓦伦希娜只引用前置 DLL，工坊包只分发自己的插件。
 
-- 发布从仓库根的 `工坊待上传/瓦伦希娜` 选择目录；包内需带 `resource/skill-audio`、`resource/sound` 与 `resource/voice-subtitles.json`。开发目录的 `temp/特效浏览器` 保存实际分镜，逐帧图与对照图还用于后续调参。更新其他既有条目若要求保留多语言介绍，只向 Steam 提交内容路径，并核对新 manifest 和原描述。
+- 瓦伦希娜发布包从当前工程复制，运行资源范围见模组 README。Steam 标题和正文分别用 `SetItemUpdateLanguage` 指定 `schinese` 和 `english`，同一次内容更新的改动说明写中英文两行。多行动槽只更新内容和改动说明时，仅提交内容路径，保留条目现有双语标题和介绍。开发目录的 `temp/特效浏览器` 保存实际分镜和对照图。
 
 - 排查「选完判定后没有攻击」，先查本机游戏日志里的 Harmony 补丁加载异常。0.5.2 的 `StrikePlayback.Prepare(Task, …)` 被识别为补丁初始化方法，攻击挂钩整体跳过。已把业务方法改名。攻击栏列出 7/7 招只说明菜单生成成功，仍须核对成功事件回退和分段伤害入口。
 - 伙伴资料用 `PartnerData/885101`，基础体质 80，酒鬼特质扣 10。旧档在 `ValennaKit.RefreshPartnerProfile` 迁移，原生体质变更入口重算 HP 上限。游戏内显示「瓦伦希娜」，旧的立绘名、磁盘路径与桌面角色卡原名仍可用于查找。简介有七项标签，其中「二老板」「七大家族」绘制红色删除线。
@@ -1109,7 +1125,8 @@ num += OffHandWeapon.ExtraContinuousAttackCount.Value + OffHandWeapon.ExtraConti
 - 预知眼扣费前为本次闪避记录充能与过热状态。战斗成功区间、探索检定、满层未来奖励骰，以及主动技能面板的概率明细各有自己的原生入口，见 `ValennaPrescience.cs` 和 `AcceleratedFuture.cs`。验证补丁注册可以在 Windows .NET Framework 下使用游戏随附的 Harmony 执行整个 `PatchAll`，这与运行 Unity 战斗、观察界面排版是两项验证。
 
 - 入本前的伙伴神话栏走 `PartnerData/885101 → MythicalItem/885112 → Item/885112`，玩家角色的候选列表是另一条入口。专属限制和旧档迁移在 `ValennaEyeEquipment.cs`。神话卡采用原生 1005 资源类型，128×194 大图和 166×54 横幅各自有单独资源键；工坊原版示例和本体「不死者吊坠」可供核对。角色卡的八项特质由 `build_data.ps1` 生成，其中「心——瓦伦希娜」885155 使用原生战斗速度 119；技能层数加成在 `ValennaHeart.cs`。
-- `ValennaEventAudio.cs` 独立处理闪避和引爆声音。以每次闪避开骰前的过热状态选取语音资格，未过热时的成功池 2 条、失败池 5 条；按原字幕表取词。对照引爆时，检查 `ValennaTremor.cs` 的真实增长、图标和数字，与 `BurstBatch` 传出的有效次数。五声的音频起点相隔 20 毫秒。
+- `ValennaEventAudio.cs` 独立处理闪避和引爆声音。以闪避开骰前的过热状态判断语音资格，成功池 2 条、失败池 5 条，字幕来自原字幕表。按原生音频句柄判断预知语音是否仍在播放，期间跳过下一句和对应字幕。对照引爆时，检查 `ValennaTremor.cs` 的实际混乱增长、图标和数字，以及 `BurstBatch` 传出的有效次数。五声的音频起点相隔 20 毫秒。
+- 原版重开会复用战斗对象，并通过 `SwitchRoleModel` 换上禁用 `RoleModel` 组件的新模型，独立的精灵和动画组件仍可工作。`PrescienceDisplay` 按当前精灵判断能否播放，在 `UninstallOnRestart` 清理旧演出。眼标根据站位旋转和精灵镜像计算屏幕方向。`ValennaAppearance.HitReaction` 从原生 `RoleModel.PlayHit` 接入 `gethit`，首帧取 `resource/dmg_#100.png`。有出招演出时取其记录的站立镜像，下一次换出招姿势时恢复出招方向。
 - 排查攻击菜单常亮的感叹号时，用原版 `UIBattlePanel.UpdateNewSkillTips` 核对。它查询 `IsMachiningSkill`、角色绑定与 `ShowCheck`，不看 `HideInSkillSelectList`。退役表须同时隐藏并关闭新技提示资格。保留原版已读记录，玩家仍能正常发现其他新技能。
 - 技能说明先列整招规则，再用【I】至【V】逐段列骰和命中效果。用户用来交代数值的简写转成与现有技能一致的完整文案，如「施加1层震颤」。耗弹命中等局部效果写在对应骰段，中英文同步。有歧义时先向用户确认。`tools/build_data.ps1` 写规则，`tools/format_rules.ps1` 写颜色与状态链接，`ValennaRuleVisuals.cs` 显示段号徽章、词条图标与预知眼下划线。神话卡面由原生界面绘制标题与背景，投影只画右侧物品。
 - 处置与预知的技能框见 `ValennaSkillFrame.cs`。双侧警标和顶边滚动贴图取自 `resource/skill-ui`，由 `ValennaWarningArt.cs` 绘制。行动槽徽标在 `ValennaActionWarning.cs`，多行动槽按各格绑定的技能刷新。两个界面都复用对象，换技时须清除旧装饰。
@@ -1137,6 +1154,7 @@ num += OffHandWeapon.ExtraContinuousAttackCount.Value + OffHandWeapon.ExtraConti
 - 0.2.3 挂载用户提供的立绘和首领目录 `1314_Thumb_FatherAppearance` 的 SD 帧。头像键为 `valenna_portrait`，模型仍用 `valenna_test_model`。原图映射在 `tools/build_presentation.ps1`，脚下落点、朝向、头像显示范围及读档时的默认头像刷新在 `src/ValennaAppearance.cs`。
 - 0.3.0 以 `video/39860503251-1-192.mp4` 从 00:23 起的八条演出为准。人物动作直接切换已有姿势。工坊 1379 侧参数用于对照图层和帧时序，制作用 `E:\lim` 的刀光、噪声、闪光及烟火遮罩。
 - `src/StrikeProfiles.cs` 是招式顺序、阶段和测试伤害的共同数据源。`tools/SlashFramePainter.cs` 生成 `valenna_arc_preview` 序列，同一批帧嵌入 DLL。先按本地特效浏览器自查指南核对亮刃、余弧、交叉闪光与色彩，再在实机确认位移、受击和清理。[招式演出分段](../mods/boss战%20瓦伦希娜/招式演出分段.md) [特效浏览器自查](../tools/vfx-editor/Agent自查指南.md)
+- 攻击演出中由 `StrikeSorting.cs` 读取目标整棵模型里生效的渲染顺序，比较时使用原生外层排序组。人物抬到目标前，残影依旧在人物后，刀光等按原有偏移绘制。`StrikeSequence.StopPresentation` 统一恢复顺序，检查神之血等大模型时重点看连刺近身、处置穿身和战斗重开。
 - 0.3.1 接入模组 `resource` 的 30 张用户整理单图，并从已有首领素材补齐「处置」的 6 张回撤与举枪帧。姿势对应文件与脚下落点在 `src/ValennaPoses.cs`，构建脚本把同一份坐标输出到模型目录的 `pose-pivots.json`，供本地特效浏览器对齐逐帧切图。修改切图时同时检查游戏材质引用、动作轨和原片对照。
 - 0.3.2 按用户逐帧指正调整三招。切割攻击约 1.00 秒保持挑斩收势。尖端打击 1.01 秒后仰、1.08 秒中段直刺、1.41 秒末段直刺。处置约 2.50 秒至少三束，中束粗亮，两侧快进快退。突刺、举枪蓄光和枪刃余光的帧在 `tools/SlashFramePainter.cs`，浏览器工程中的重点分镜在 `temp/特效浏览器/原片对照`。
 - 0.3.3 优先使用模组内 `resource/可能的粒子和材质` 生成外围剑气、红色碎片、白火星和命中序列。切割攻击 0.20 秒沿用握柄起手，0.64 秒用 `skill1_3.png`。人物周围的黄色火焰由现有「心」状态绘制，末段的枪口蓄光是独立序列。反手斩在浏览器里用同一序列开启纵向镜像。

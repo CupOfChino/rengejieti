@@ -456,6 +456,7 @@ Write-Picture (Join-Path $assets "$huntTexture/valenna_hunt_glow_00.png") $huntS
     ([ValennaBattle.HuntingMarkArt]::Glow($swords))
 Stage-Image 'Resources/Texture/BuffIcon/valenna_damage_up_icon.png' (Join-Path $sourceDirectory '装备与头像/伤害强化.png')
 Stage-Image 'Resources/Texture/BuffIcon/valenna_hunting_prey_icon.png' (Join-Path $sourceDirectory '装备与头像/狩猎目标.png')
+Stage-Image 'Resources/Texture/BuffIcon/valenna_bind_icon.png' (Join-Path $sourceDirectory '装备与头像/束缚.png')
 Save-EffectSequence 'valenna_hunt_swords' 'valenna_hunt_swords_' 1 0.825 0.825
 Save-EffectSequence 'valenna_hunt_glow' 'valenna_hunt_glow_' 1 0.825 0.825
 Write-Picture (Join-Path $assets "$huntTexture/valenna_execution_frame.png") `
@@ -617,6 +618,8 @@ if (Test-Path -LiteralPath $skillIconFolder) {
     }
 }
 
+$hallArt = 'Resources/Texture/CG/valenna_thumb_hall'
+Stage-Image "$hallArt.png" (Join-Path $mod 'resource/battle-scene/battle_thumb.png')
 $resourceMap = [ordered]@{}
 foreach ($group in ([ordered]@{ '1001' = 'HeadIcon'; '1004' = 'ItemIcon'; '1005' = 'MythologicalObj'; '1006' = 'SkillIcon'; '1007' = 'BuffIcon'; '1018' = 'Charator'; '1023' = 'Effect' }).GetEnumerator()) {
     $folder = Join-Path $texture $group.Value
@@ -627,13 +630,16 @@ foreach ($group in ([ordered]@{ '1001' = 'HeadIcon'; '1004' = 'ItemIcon'; '1005'
             [ordered]@{ Key = $_.BaseName; Path = $path.Substring(0, $path.Length - 4); Ext = '.png' }
         })
 }
+foreach ($resourceType in '1009', '1013', '1019') {
+    $resourceMap[$resourceType] = @([ordered]@{ Key = 'valenna_thumb_hall'; Path = $hallArt; Ext = '.png' })
+}
 $mapEnvelope = [ordered]@{
     ResourceReferenceConfigure = [ordered]@{
         __type = 'ResourceReferenceConfigure,Assembly-CSharp'
         value = [ordered]@{ ResourceMap = $resourceMap }
     }
 }
-$mapJson = ($mapEnvelope | ConvertTo-Json -Depth 8) -replace '(?m)^(\s*)"(1001|1004|1005|1006|1007|1018|1023)"(?=\s*:)', '$1$2'
+$mapJson = ($mapEnvelope | ConvertTo-Json -Depth 8) -replace '(?m)^(\s*)"(1001|1004|1005|1006|1007|1009|1013|1018|1019|1023)"(?=\s*:)', '$1$2'
 Save-Text 'Resources/Config/InternalConfigure.txt' $mapJson
 
 Copy-Item -LiteralPath (Join-Path $project 'Project.rtmeta') -Destination (Join-Path $stagedProject 'Project.rtmeta')

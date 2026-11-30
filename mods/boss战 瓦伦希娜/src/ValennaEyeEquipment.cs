@@ -23,7 +23,7 @@ namespace ValennaBattle
             (data is PartnerRoleData || data.ConfigData is PartnerData);
 
         internal static bool IsWorn(BattleRole role) =>
-            IsOwner(role?.Data) && role.Data.Equips?.Exists(IsEye) == true;
+            ValennaBossEncounter.IsBoss(role) || (IsOwner(role?.Data) && role.Data.Equips?.Exists(IsEye) == true);
 
         private static MOD_Dynamic_Item Find(BattleRole role) =>
             role.Data.Equips?.Find(IsEye) ?? role.Data.BagItems?.Find(IsEye);

@@ -28,6 +28,7 @@ namespace ValennaBattle
         private readonly bool _originalFacing;
 
         private StrikeEffects _effects;
+        private StrikeSorting _sorting;
         private readonly StrikeAudio _audio = new StrikeAudio();
         private float _audioTime;
         private StrikeFootwork _footwork;
@@ -121,13 +122,21 @@ namespace ValennaBattle
         }
 
         // 原版换模型会停用 RoleModel 组件，SpriteAnim 仍从独立的组件播放。
-        private static bool HasSprite(RoleModel model) =>
+        internal static bool HasSprite(RoleModel model) =>
             model != null && model.SpriteRender != null && model.SpriteRender.gameObject.activeInHierarchy;
+
+        internal static bool StandingFlipX(RoleModel model, SpriteRenderer body)
+        {
+            foreach (StrikeSequence clip in Playing)
+                if (clip._source.Model == model && clip._source.IsCurrent)
+                    return clip._originalFacing;
+            return body.flipX;
+        }
 
         private static bool IsCurrentBattle(BattleFightContent fight) =>
             fight != null && BattleHelper.IsInBattle && ReferenceEquals(BattleHelper.FightContent, fight);
 
-        private static bool CanContinueBattle(BattleFightContent fight) =>
+        internal static bool CanContinueBattle(BattleFightContent fight) =>
             IsCurrentBattle(fight) && !fight.IsRestartBattleBreak && !fight.IsGiveUpBattleBreak;
 
         private bool UsesModel(RoleModel model) =>
@@ -157,9 +166,12 @@ namespace ValennaBattle
                     spacing = Mathf.Max(spacing, Mathf.Min(_size * 1.12f, distance));
                 }
                 Vector3 close = _target.OriginalWorld - _forward * spacing;
+                _sorting = new StrikeSorting(body, _target.Model.transform);
+                _sorting.Refresh();
                 _effects = new StrikeEffects(_fight.Room?.RoomEntity?.SceneTipRoot, body, _forward, _view,
-                    _size, _show.Id == 885121);
-                body.flipX = Vector3.Dot(_forward, _view.right) > 0f;
+                    _size, _show.Id == 885121, _sorting);
+                // 原始切图朝模型局部左侧。敌方的原版站位会把整个模型转 180 度。
+                body.flipX = Vector3.Dot(body.transform.TransformVector(Vector3.right), _forward) > 0f;
                 string style = _effects.HasTextured ? "贴图扫斩"
                     : _effects.HasRibbon ? "分节网格"
                     : (_effects.HasStrokeMaterial ? "线条着色器" : "序列帧");
@@ -265,9 +277,9 @@ namespace ValennaBattle
                 UnityEngine.Object.Destroy(_footwork);
             }
 
-            if (_effects == null) return;
-            _effects.Dispose();
-            if (!IsCurrentBattle(_fight)) return;
+            try { _effects?.Dispose(); }
+            finally { _sorting?.Dispose(); }
+            if (_effects == null || !IsCurrentBattle(_fight)) return;
 
             _source.Restore();
             _target.Restore();
@@ -544,6 +556,8 @@ namespace ValennaBattle
         private void UpdateDisplayedPose()
         {
             if (!CanAnimate()) return;
+            _sorting.Refresh();
+            _effects.SetSorting(_sorting.Current);
             SpriteRenderer body = _source.Model.SpriteRender;
             Sprite current = body.sprite;
             if (current == null) return;
@@ -581,11 +595,13 @@ namespace ValennaBattle
 
         private static float Ease(float t) => t * t * (3f - 2f * t);
 
-        private static bool TryPose(RoleModel model, params string[] keys)
+        private bool TryPose(RoleModel model, params string[] keys)
         {
             foreach (string key in keys)
             {
                 if (!model.CheckSpriteAnimExist(key)) continue;
+                SpriteRenderer body = model.SpriteRender;
+                body.flipX = Vector3.Dot(body.transform.TransformVector(Vector3.right), _forward) > 0f;
                 float duration = model.PlaySpriteAnim(key, StrikeProfiles.PlaybackRate);
                 PlaySpriteAnimation anim = model.SpriteAnim;
                 SpriteAnimationData clip = anim?.CurrentAnimation;

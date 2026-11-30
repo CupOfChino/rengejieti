@@ -12,19 +12,7 @@ namespace ValennaBattle
     internal static class ValennaSupplies
     {
         private const float Hour = 1f / 24f;
-        private const string ExpiryKey = "valenna_drunk_until";
-
-        private static bool TryDrunk(BattleRole role, out BuffData drunk)
-        {
-            drunk = role?.Data?.BuffList != null ? role.GetBuff(StrikeProfiles.DrunkId) : null;
-            return drunk != null && !drunk.DisableBuff;
-        }
-
-        private static bool Expired(BuffData drunk)
-        {
-            var end = drunk.BuffRecords.Find(record => record?.Key == ExpiryKey);
-            return end != null && BattleHelper.Record != null && BattleHelper.Record.GameTime >= end.Value;
-        }
+        private const string LegacyDrunkExpiryKey = "valenna_drunk_until";
 
         private static readonly ConditionalWeakTable<RoleData, MOD_Dynamic_Item> HeldCigars =
             new ConditionalWeakTable<RoleData, MOD_Dynamic_Item>();
@@ -40,7 +28,7 @@ namespace ValennaBattle
                 RoleData role = __instance.CurSelectRole?.Data;
                 MOD_Dynamic_Item cigar = __0?.ItemData;
                 if (__instance.IsCommonPanelMode && !BattleHelper.IsInBattle && role != null &&
-                    ValennaKit.IsItem(cigar, StrikeProfiles.CigarId) && cigar.GetCharge(role) > 0)
+                    ValennaKit.IsCigar(cigar) && cigar.GetCharge(role) > 0)
                     _cigarMenu = (role, cigar);
             }
 
@@ -77,7 +65,7 @@ namespace ValennaBattle
         {
             private static void Prefix(BattleRole __0, MOD_Dynamic_Item __1, out int __state)
             {
-                __state = ValennaKit.IsItem(__1, StrikeProfiles.CigarId) && __0?.Data != null
+                __state = ValennaKit.IsCigar(__1) && __0?.Data != null
                     ? __1.GetCharge(__0.Data) : 0;
             }
 
@@ -99,58 +87,58 @@ namespace ValennaBattle
             }
         }
 
-        [HarmonyPatch(typeof(BuffData), nameof(BuffData.AddBuff))]
-        private static class StoreExpiry
-        {
-            private static void Prefix(BuffData __instance)
-            {
-                if (__instance.Id != StrikeProfiles.DrunkId || BattleHelper.Record == null) return;
-
-                __instance.BuffRecords.RemoveAll(record => record?.Key == ExpiryKey);
-                __instance.BuffRecords.Add(new MapRecordValue
-                {
-                    Key = ExpiryKey, Value = BattleHelper.Record.GameTime + 12f * Hour
-                });
-            }
-        }
-
         [HarmonyPatch(typeof(BuffData), nameof(BuffData.TriggerRoundStartEffectOnRoundChangeInMap))]
-        private static class SoberOnTime
+        private static class DrunkExploreRounds
         {
+            private static bool Prefix(BuffData __instance, ref Task __result)
+            {
+                if (__instance.Id != StrikeProfiles.DrunkId || !BattleHelper.IsInBattle) return true;
+                __result = Task.CompletedTask;
+                return false;
+            }
+
             private static void Postfix(BuffData __instance, ref Task __result)
             {
-                if (__instance.Id == StrikeProfiles.DrunkId && Expired(__instance))
-                    __result = Sober(__result, __instance);
+                if (__instance.Id == StrikeProfiles.DrunkId && !BattleHelper.IsInBattle)
+                    __result = CheckDuration(__result, __instance);
             }
 
-            private static async Task Sober(Task original, BuffData drunk)
+            private static async Task CheckDuration(Task original, BuffData drunk)
             {
                 await original;
+                // 探索回合使用原生的次数记录，由这里补做回合结束时的到期检查。
                 if (ReferenceEquals(drunk.TargetRole?.GetBuff(StrikeProfiles.DrunkId), drunk))
-                    await drunk.TargetRole.RemoveBuff(StrikeProfiles.DrunkId, showChangeTip: false);
+                    await drunk.CheckBuffRound();
             }
         }
 
-        [HarmonyPatch(typeof(DiceResultData), "_GetExDice")]
-        private static class InBattlePenalty
+        [HarmonyPatch(typeof(BuffData), nameof(BuffData.TriggerBuff))]
+        private static class MigrateDrunkDuration
         {
-            private static void Prefix(DiceResultData __instance)
+            private static void Prefix(BuffData __instance, EBuffTriggerType __1)
             {
-                BattleRole role = __instance.Role;
-                if (BattleHelper.IsInBattle && TryDrunk(role, out BuffData drunk) && !Expired(drunk))
-                    __instance.TmpPunishDice++;
+                if (__1 != EBuffTriggerType.RoundStart || __instance.Id != StrikeProfiles.DrunkId) return;
+                if (__instance.BuffRecords.RemoveAll(record => record?.Key == LegacyDrunkExpiryKey) > 0)
+                    __instance.EffectRounds = 0;
             }
         }
 
-        [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.GetDiceData),
-            new[] { typeof(BattleRole), typeof(EExploreSkill), typeof(EHeroAttribute), typeof(ERoleExtraAttribute), typeof(bool) })]
-        private static class InExplorePenalty
+        [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.GetDiceChangeDetailList))]
+        private static class DrunkPenalty
         {
-            private static void Postfix(BattleRole __0, CheckDiceData __result)
+            private static void Postfix(BattleRole __0, EDiceValueType __1, int __2, List<CheckDetailData> __result)
             {
-                if (!BattleHelper.IsInBattle && __result != null &&
-                    TryDrunk(__0 ?? BattleHelper.SceneHeroInfo, out BuffData drunk) && !Expired(drunk))
-                    __result.PunishDiceCount++;
+                if (__result == null || __0?.Data?.BuffList == null ||
+                    __0.Data.CheckDisablePunishDice(__1, __2)) return;
+                BuffData drunk = __0.GetBuff(StrikeProfiles.DrunkId);
+                if (drunk == null || drunk.DisableBuff) return;
+                __result.Add(new CheckDetailData
+                {
+                    SourceType = ESourceType.Buff,
+                    BuffData = drunk,
+                    Id = StrikeProfiles.DrunkId,
+                    ChangeValue = -1
+                });
             }
         }
     }

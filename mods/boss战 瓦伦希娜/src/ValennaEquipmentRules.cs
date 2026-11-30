@@ -67,16 +67,15 @@ namespace ValennaBattle
             return shot.IsSuccess;
         }
 
-        private static bool Wields(BattleRole source, int id)
+        private static bool Wields(BattleRole source, Predicate<MOD_Dynamic_Item> matches)
         {
             var weapon = source.CurrentBehaviourData?.BattleSkillData?.CurrentWeapon;
-            return weapon != null ? IsItem(weapon, id) :
-                source.Data.Weapons?.Exists(item => IsItem(item, id)) == true;
+            return weapon != null ? matches(weapon) : source.Data.Weapons?.Exists(matches) == true;
         }
 
         internal static async Task ApplyShotHit(BattleRole source, BattleRole target)
         {
-            if (!Wields(source, StrikeProfiles.GunbladeId) || !StrikeSequence.CanHit(target)) return;
+            if (!Wields(source, IsGunblade) || !StrikeSequence.CanHit(target)) return;
             await ValennaTremor.AddLayers(source, target, StrikeProfiles.BurnId, 1, true, null);
             await target.AddBuff(source, StrikeProfiles.TremorId);
         }
@@ -89,7 +88,12 @@ namespace ValennaBattle
 
         internal static int BoostBlade(BattleRole source, BattleRole target, int damage)
         {
-            if (damage <= 0 || !Wields(source, StrikeProfiles.CutlassId)) return damage;
+            return Wields(source, IsCutlass) ? BoostCutlass(target, damage) : damage;
+        }
+
+        private static int BoostCutlass(BattleRole target, int damage)
+        {
+            if (damage <= 0) return damage;
             int layers = (int)Math.Min(20L, (long)Layers(target, StrikeProfiles.BurnId) +
                 ValennaTremor.CountLayers(target));
             int percent = layers * (target.HaveArmor() && target.GetArmorValue() > 0 ? 10 : 5);
@@ -98,7 +102,7 @@ namespace ValennaBattle
 
         internal static void RewardBurst(BattleRole source)
         {
-            if (!StrikeSequence.CanHit(source) || !Wields(source, StrikeProfiles.GunbladeId)) return;
+            if (!StrikeSequence.CanHit(source) || !Wields(source, IsGunblade)) return;
             EquipmentRound state = EquipmentState(source);
             if (state == null || state.DamageUpGained >= 3) return;
             if (ValennaNextRoundBuffs.Queue(source, source, DamageUpId)) state.DamageUpGained++;
@@ -136,9 +140,9 @@ namespace ValennaBattle
             private static void Postfix(BattleRole __1, BattleRole __2, DamageAdditionalData __3, ref int __result)
             {
                 if (!BattleHelper.IsInBattle || __1 == null || __2 == null || __3 is StrikeResolution.SegmentHit ||
-                    __3?.IsWeaponDamage != true || !IsItem(__3.Weapon, StrikeProfiles.CutlassId) ||
+                    __3?.IsWeaponDamage != true || !IsCutlass(__3.Weapon) ||
                     StrikeSequence.Clips.ContainsKey(__1.CurrentBehaviourData?.BattleSkillData?.Id ?? 0)) return;
-                __result = BoostBlade(__1, __2, __result);
+                __result = BoostCutlass(__2, __result);
             }
         }
 

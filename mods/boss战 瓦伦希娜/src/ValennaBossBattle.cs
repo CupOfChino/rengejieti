@@ -1,0 +1,580 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Threading;
+using System.Threading.Tasks;
+using BattleSkillEvent;
+using Game;
+using Game.Role.AI;
+using Game.SkillData;
+using HarmonyLib;
+using MOD;
+using UnityEngine;
+
+namespace ValennaBattle
+{
+    internal static class ValennaBossBattle
+    {
+        internal const int ShieldId = 885204;
+        private const int BindId = 880050;
+        private const int LocalBindId = 885205;
+        private const int ContinueId = 885206;
+        private const string SlotsKey = "ttrpg.valenna-battle.reception";
+        private const string ShieldDamageKey = "ttrpg.valenna-battle.reception.shield";
+        private static readonly List<EDamageType> ShieldDamageTypes =
+            Enum.GetValues(typeof(EDamageType)).Cast<EDamageType>().ToList();
+        private static readonly int[][] Normal = {
+            new[] { 885129, 885128, 885121 },
+            new[] { 885128, 885127, 885124 },
+            new[] { 885128, 885126, 885121 },
+            new[] { 885126, 885126, 885121 }
+        };
+        private static readonly int[][] Overheat = {
+            new[] { 885127, 885124, 885124 },
+            new[] { 885126, 885121, 885121 }
+        };
+        private static Func<BattleRole, int> _editIndex;
+        private static Action<string> _unregister;
+        private static Action<BattleRole> _syncSharedBind;
+        internal static bool HasSlots => _editIndex != null;
+
+        private sealed class Encounter
+        {
+            internal BattleRole Boss;
+            internal int Foes;
+            internal int ShieldLayers;
+            internal BattleRole OpeningOpponent;
+            internal int Round = -1;
+            internal int NormalIndex = 1;
+            internal int OverheatIndex;
+            internal int[] Moves;
+            internal BattleRole Prey;
+            internal readonly Dictionary<int, BattleRole> SlotTargets = new();
+            internal readonly Dictionary<BattleActiveBehaviorData, int> PlannedActions = new();
+        }
+
+        private static readonly ConditionalWeakTable<BattleFightContent, Encounter> Encounters =
+            new ConditionalWeakTable<BattleFightContent, Encounter>();
+
+        internal static void RegisterSlots()
+        {
+            var bind = AccessTools.Method("AttackTargetVisualizer.JingJi:SyncShufuSpeed");
+            if (bind != null) _syncSharedBind = (Action<BattleRole>)bind.CreateDelegate(typeof(Action<BattleRole>));
+            var api = AccessTools.TypeByName("DuoActionSlot.ExtraActionSlotApi");
+            if (api == null) return;
+            var register = (Action<string, Func<BattleRole, int>>)AccessTools.Method(api, "RegisterSlotCountProvider")
+                ?.CreateDelegate(typeof(Action<string, Func<BattleRole, int>>));
+            _unregister = (Action<string>)AccessTools.Method(api, "UnregisterSlotCountProvider")
+                ?.CreateDelegate(typeof(Action<string>));
+            if (register == null) return;
+            _editIndex = (Func<BattleRole, int>)AccessTools.Method(api, "GetEditingIndex")
+                ?.CreateDelegate(typeof(Func<BattleRole, int>));
+            if (HasSlots) register(SlotsKey, ExtraSlots);
+        }
+
+        internal static void UnregisterSlots() => _unregister?.Invoke(SlotsKey);
+
+        private static Encounter FindEncounter()
+        {
+            var fight = BattleHelper.FightContent;
+            if (fight == null || BattleHelper.Record?.ModuleKey != ValennaBossEncounter.ModuleKey) return null;
+            if (Encounters.TryGetValue(fight, out Encounter state)) return state;
+            BattleRole boss = fight.CurWaveEnemies?.Find(role => ValennaBossEncounter.IsBoss(role));
+            if (boss == null) return null;
+            state = new Encounter
+            {
+                Boss = boss,
+                Foes = fight.Allies.Count(IsActiveFoe),
+                ShieldLayers = StartingShieldLayers(fight.Allies.Count(role => IsActiveFoe(role) && Investigator(role))),
+                OpeningOpponent = FirstOpponentInOrder(fight.Allies)
+            };
+            Encounters.Add(fight, state);
+            return state;
+        }
+
+        private static bool Investigator(BattleRole role) =>
+            role?.Data?.RoleType == ERoleType.Investigator && role.IsAlly && !role.IsSummonRole;
+
+        private static bool IsActiveFoe(BattleRole role) => StrikeSequence.CanHit(role) && !role.IsRemoved;
+
+        private static int StartingShieldLayers(int investigators) => investigators switch
+        {
+            >= 3 => 150,
+            2 => 200,
+            _ => 300
+        };
+
+        private static int ExtraSlots(BattleRole role)
+        {
+            Encounter encounter = FindEncounter();
+            if (encounter == null) return 0;
+            if (ReferenceEquals(encounter.Boss, role)) return 1 + encounter.Foes;
+            return role != null && ReferenceEquals(encounter.OpeningOpponent, role) ? 1 : 0;
+        }
+
+        // 原版行动顺位按速度降序，同速时沿用 ActionStage 的己方站位顺序。
+        private static BattleRole FirstOpponentInOrder(IEnumerable<BattleRole> allies) => allies
+            .Where(role => IsActiveFoe(role) && !role.IsUnableAct)
+            .OrderByDescending(role => role.Data.Speed)
+            .ThenByDescending(role => role.PositionInBattle)
+            .FirstOrDefault();
+
+        internal static int EyeCost(BattleRole role, bool receivedHit = false) =>
+            ValennaBossEncounter.IsBoss(role)
+                ? EyeCost(BattleHelper.FightContent?.Allies?.Count(IsActiveFoe) ?? 1, receivedHit)
+                : StrikeProfiles.EyeUseCost;
+
+        private static int EyeCost(int foes, bool receivedHit) => foes switch
+        {
+            >= 3 => receivedHit ? 2 : 1,
+            2 => 3,
+            _ => 5
+        };
+
+        internal static async Task StartBoss(BattleRole role)
+        {
+            FindEncounter();
+            var heart = role.GetTraitData(StrikeProfiles.HeartTraitId);
+            if (heart != null) heart.CurrentState = ETraitState.Wake;
+            if (BattleHelper.FightContent?.CreateInfo?.BattleTriggerKeys?.Contains(ValennaBossEncounter.ContinueReception) == true &&
+                role.GetBuff(ContinueId) == null)
+                await role.AddBuff(role, ContinueId, showChangeTip: false);
+            await ValennaPrescience.InstallEye(role);
+            ValennaBattleScene.Play();
+            ValennaEventAudio.PlayBossEntrance(role);
+        }
+
+        internal static bool CanEnhanceSkillTremor(BattleRole role) =>
+            ValennaBossEncounter.IsBoss(role) && StatusOf(role, ContinueId) != null;
+
+        private static bool IsProtectedAttack(BattleSkillData skill)
+        {
+            var config = skill?.Config;
+            return config != null &&
+                (config.ActionType == EBattleActionType.Attack ||
+                 (config.ActionType == EBattleActionType.None && config.SkillType is ESkillType.Attack or ESkillType.All)) &&
+                ValennaBossEncounter.IsBoss(skill.Role);
+        }
+
+        [HarmonyPatch(typeof(BattleSkillData), nameof(BattleSkillData.CanBeCancelled), MethodType.Getter)]
+        private static class KeepBossAttack
+        {
+            private static void Postfix(BattleSkillData __instance, ref bool __result)
+            {
+                if (__result && IsProtectedAttack(__instance)) __result = false;
+            }
+        }
+
+        [HarmonyPatch(typeof(BattleSkillBaseOption), nameof(BattleSkillBaseOption.GetTargets))]
+        private static class KeepBossAttackAgainstForcedClear
+        {
+            private static void Postfix(BattleSkillBaseOption __instance, List<BattleRole> __result)
+            {
+                if (__instance is ClearCurrentActionOption { IsForce: true })
+                    __result?.RemoveAll(role => IsProtectedAttack(role?.CurrentBehaviourData?.BattleSkillData));
+            }
+        }
+
+        [HarmonyPatch(typeof(BuffData), nameof(BuffData.AddBuff))]
+        private static class ContinueAtReducedHealth
+        {
+            private static void Postfix(BuffData __instance, BattleRole __0, ref Task __result)
+            {
+                if (__instance.Id == ContinueId)
+                    __result = Apply(__result, __instance, __0);
+            }
+
+            private static async Task Apply(Task original, BuffData buff, BattleRole role)
+            {
+                await original;
+                if (!BattleHelper.IsInBattle || !StrikeSequence.CanHit(role) ||
+                    !ReferenceEquals(role.GetBuff(ContinueId), buff) || buff.DisableBuff) return;
+
+                int before = role.Data.GetRoleExtraAttrValue(ERoleExtraAttribute.CurrentHp);
+                if (before <= 1) return;
+                int after = Math.Max(1, (int)(before * 4L / 5));
+                await role.Data.ChangeAttr(true, new ChangeAttrData(ERoleExtraAttribute.CurrentHp,
+                    (after - before).ToString()), playAnim: false, showChangeTip: false);
+                ValennaPlugin.Instance.Report($"接待继续：生命值 {before}→{after}");
+            }
+        }
+
+        [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.TriggerBuffs), new[] { typeof(EBuffTriggerType), typeof(object[]) })]
+        private static class Status
+        {
+            private static void Postfix(BattleRole __instance, EBuffTriggerType __0, ref Task __result)
+            {
+                if (BattleHelper.Record?.ModuleKey != ValennaBossEncounter.ModuleKey) return;
+                if (__0 == EBuffTriggerType.BattleStart && Investigator(__instance) && FindEncounter() is Encounter encounter)
+                    __result = StartShield(__result, __instance, encounter.ShieldLayers);
+                else if (__0 == EBuffTriggerType.BeforeRoundStart && ValennaBossEncounter.IsBoss(__instance))
+                    __result = FillAmmo(__result, __instance);
+                else if (__0 == EBuffTriggerType.RoundStart && Investigator(__instance) &&
+                    StatusOf(__instance, ShieldId) is BuffData shield)
+                    __result = RecoverShield(__result, __instance, shield);
+                else if (__0 == EBuffTriggerType.BattleEnd && __instance.Data?.BuffList != null &&
+                    __instance.GetBuff(ShieldId) != null)
+                    __result = ClearStatus(__result, __instance, ShieldId);
+                else if (__0 == EBuffTriggerType.BattleEnd && __instance.Data?.BuffList != null &&
+                    __instance.GetBuff(ContinueId) != null)
+                    __result = ClearStatus(__result, __instance, ContinueId);
+            }
+
+            private static async Task StartShield(Task original, BattleRole role, int layers)
+            {
+                await original;
+                if (role.GetBuff(ShieldId) != null) return;
+
+                var shield = Singleton<ResManager>.Instance.BuffFactory.GetData(ShieldId);
+                if (shield?.Config == null) return;
+                shield.CurLayer = layers;
+                await role.AddBuff(role, shield, showChangeTip: false);
+            }
+
+            private static async Task FillAmmo(Task original, BattleRole role)
+            {
+                await original;
+                var ammo = role.GetBuff(StrikeProfiles.AccelBulletId);
+                if (ammo != null && ammo.CurLayer < StrikeProfiles.MaxAccelBullets)
+                    await ammo.ChangeLayer(role, 5);
+            }
+
+            private static async Task RecoverShield(Task original, BattleRole role, BuffData shield)
+            {
+                await original;
+                if (!role.IsDeath && ReferenceEquals(StatusOf(role, ShieldId), shield))
+                    await shield.ChangeLayer(role, 5);
+            }
+
+            private static async Task ClearStatus(Task original, BattleRole role, int id)
+            {
+                await original;
+                await role.RemoveBuff(id, showChangeTip: false);
+            }
+        }
+
+        [HarmonyPatch(typeof(BattleFightContent), nameof(BattleFightContent.UninstallOnRestart))]
+        private static class Restart
+        {
+            private static void Postfix(BattleFightContent __instance, ref Task __result)
+            {
+                if (!Encounters.TryGetValue(__instance, out _)) return;
+                Encounters.Remove(__instance);
+                __result = Clear(__result, __instance.Allies.ToArray());
+            }
+
+            private static async Task Clear(Task original, BattleRole[] allies)
+            {
+                foreach (var role in allies)
+                    if (role.Data?.BuffList != null && role.GetBuff(ShieldId) != null)
+                        await role.RemoveBuff(ShieldId, showChangeTip: false);
+                await original;
+            }
+        }
+
+        [HarmonyPatch(typeof(BattleBaseAI), nameof(BattleBaseAI.OnSelectAction))]
+        private static class SelectBossSkill
+        {
+            private static bool Prefix(BattleBaseAI __instance, ref Task __result)
+            {
+                if (!ValennaBossEncounter.IsBoss(__instance.Self)) return true;
+                Encounter encounter = FindEncounter();
+                if (encounter == null) return true;
+                __result = Choose(__instance, encounter);
+                return false;
+            }
+
+            private static async Task Choose(BattleBaseAI ai, Encounter encounter)
+            {
+                BattleRole role = ai.Self;
+                var fight = BattleHelper.FightContent;
+                if (encounter.Round != fight.Round)
+                {
+                    encounter.Round = fight.Round;
+                    encounter.Prey = null;
+                    encounter.SlotTargets.Clear();
+                    encounter.PlannedActions.Clear();
+                    if (ValennaPrescience.IsOverheated(role))
+                    {
+                        encounter.Moves = Overheat[encounter.OverheatIndex];
+                        encounter.OverheatIndex = (encounter.OverheatIndex + 1) % Overheat.Length;
+                    }
+                    else
+                    {
+                        encounter.OverheatIndex = 0;
+                        BattleRole prey = ValennaHunt.TargetFor(role);
+                        if (CanTarget(role, prey)) encounter.Prey = prey;
+                        if (encounter.Prey != null) encounter.Moves = Normal[0];
+                        else
+                        {
+                            encounter.Moves = Normal[encounter.NormalIndex];
+                            encounter.NormalIndex = 1 + encounter.NormalIndex % (Normal.Length - 1);
+                        }
+                    }
+                }
+
+                int slot = Math.Max(0, _editIndex?.Invoke(role) ?? 0);
+                var action = role.CurrentBehaviourData;
+                var targetRole = PickTarget(encounter, slot, role);
+                if (targetRole == null) return;
+                // 同名技能可能同时出现在多槽。各槽保存自己的选招和武器状态。
+                var skill = new BattleSkillData { Id = encounter.Moves[Math.Min(slot, encounter.Moves.Length - 1)], Role = role };
+                skill.Reload(role);
+                if (skill.Config == null) return;
+                await action.EquipSkill(skill);
+                action.ActionType = EBattleActionType.Attack;
+                skill.UpdateValidTargetSelectData(role);
+                action.TargetSelectType = ETargetSelect.Enemy_Single;
+                action.Targets.Clear();
+                action.Targets.Add(targetRole);
+                encounter.PlannedActions[action] = slot;
+            }
+
+        }
+
+        private static bool CanTarget(BattleRole boss, BattleRole target) =>
+            IsActiveFoe(target) && target.Data.GetRoleExtraAttrValue(ERoleExtraAttribute.CurrentHp) > 0 &&
+            target.CheckCanBeSelectedAsTarget(boss);
+
+        private static BattleRole PickTarget(Encounter encounter, int slot, BattleRole boss) =>
+            CanTarget(boss, encounter.Prey) ? encounter.Prey : BalancedTarget(encounter, slot,
+                BattleHelper.FightContent.Allies.FindAll(target => CanTarget(boss, target)));
+
+        private static BattleRole BalancedTarget(Encounter encounter, int slot, List<BattleRole> targets)
+        {
+            if (targets.Count == 0) return null;
+            if (encounter.SlotTargets.TryGetValue(slot, out var planned) && targets.Contains(planned))
+                return planned;
+
+            var counts = encounter.SlotTargets.Values
+                .GroupBy(target => target).ToDictionary(group => group.Key, group => group.Count());
+            var leastTargeted = targets.GroupBy(target => counts.TryGetValue(target, out int count) ? count : 0)
+                .OrderBy(group => group.Key).First().ToArray();
+            BattleRole chosen = leastTargeted[BattleHelper.RandomRange(0, leastTargeted.Length)];
+            encounter.SlotTargets[slot] = chosen;
+            return chosen;
+        }
+
+        private static void Retarget(Encounter encounter, BattleActiveBehaviorData action, int slot)
+        {
+            BattleRole boss = encounter.Boss;
+            if (action.Targets.Count == 1 && CanTarget(boss, action.Targets[0])) return;
+            action.Targets.Clear();
+            BattleRole target = PickTarget(encounter, slot, boss);
+            if (target != null) action.Targets.Add(target);
+        }
+
+        [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.ConfirmNPCFinalTargets))]
+        private static class ConfirmBossSlotTarget
+        {
+            private static bool Prefix(BattleActiveBehaviorData __instance)
+            {
+                if (!ValennaBossEncounter.IsBoss(__instance.Self) || FindEncounter() is not Encounter encounter ||
+                    !encounter.PlannedActions.TryGetValue(__instance, out int slot)) return true;
+
+                // 原版重选会写角色当前槽。多槽确认时应只写传进来的这个槽。
+                Retarget(encounter, __instance, slot);
+                return false;
+            }
+        }
+
+        [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.SetLiftState))]
+        private static class ReplaceFallenTarget
+        {
+            private static void Postfix(BattleRole __instance, ELifeState __0, ref Task __result)
+            {
+                if (__0 is not (ELifeState.Death or ELifeState.SevereWound) ||
+                    FindEncounter() is not Encounter encounter || !__instance.IsAlly) return;
+                __result = Refresh(__result, encounter, __instance);
+            }
+
+            private static async Task Refresh(Task original, Encounter encounter, BattleRole fallen)
+            {
+                await original;
+                if (!ReferenceEquals(FindEncounter(), encounter) || CanTarget(encounter.Boss, fallen)) return;
+                foreach (var entry in encounter.PlannedActions.OrderBy(entry => entry.Value))
+                {
+                    var action = entry.Key;
+                    if (!action.IsRunning && !action.ActionFinish && action.BattleSkillData != null &&
+                        action.Targets.Contains(fallen)) Retarget(encounter, action, entry.Value);
+                }
+            }
+        }
+
+        private static BuffData ActiveShield(BattleRole target) =>
+            Investigator(target) && target.Data.BuffList != null && StatusOf(target, ShieldId) is BuffData shield &&
+            shield.CurLayer > 0 ? shield : null;
+
+        private static BuffData StatusOf(BattleRole role, int id) =>
+            role?.Data?.BuffList != null && role.GetBuff(id) is BuffData buff && !buff.DisableBuff ? buff : null;
+
+        [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.CalculationDamage))]
+        private static class ApplyShieldReduction
+        {
+            private static void Prefix(BattleRole __2, out DamageChangePercentData __state)
+            {
+                __state = null;
+                if (BattleHelper.Record?.ModuleKey != ValennaBossEncounter.ModuleKey || ActiveShield(__2) == null)
+                    return;
+
+                // 沿用原版的受伤倍率、减伤禁用和后续护甲结算。
+                var damage = __2.Data.BeDamageChangePercentData;
+                if (damage == null || damage.Records.Exists(record => record.SourceKey == ShieldDamageKey)) return;
+                damage.Add(ShieldDamageKey, false, -0.5f, 0, 0, ShieldDamageTypes);
+                __state = damage;
+            }
+
+            private static void Finalizer(DamageChangePercentData __state) => __state?.Remove(ShieldDamageKey);
+        }
+
+        private sealed class BuffDamage
+        {
+            internal EBuffEffectType Effect;
+        }
+
+        private static readonly ConditionalWeakTable<DamageAdditionalData, BuffDamage> DamageBuffs = new();
+
+        [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.OnHit))]
+        private static class ReadDamageBuff
+        {
+            private static void Prefix(DamageAdditionalData __3, DamageSourceRecord __4)
+            {
+                if (BattleHelper.Record?.ModuleKey != ValennaBossEncounter.ModuleKey ||
+                    __3?.SourceType != EDamageSourceType.Buff || __4?.Buff?.Config == null) return;
+                DamageBuffs.GetValue(__3, _ => new BuffDamage()).Effect = __4.Buff.Config.BuffEffectType;
+            }
+        }
+
+        private sealed class ShieldNumber
+        {
+            internal HUDElement Hud;
+            internal int HpDamage;
+            internal int TotalDamage;
+            internal bool Shown;
+        }
+
+        private static readonly AsyncLocal<ShieldNumber> DisplayingShieldDamage = new();
+
+        [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.SetDamage),
+            new[] { typeof(uint), typeof(bool), typeof(bool), typeof(RoleHitData) })]
+        private static class ReceptionDamage
+        {
+            [HarmonyPriority(Priority.Last)]
+            private static void Prefix(BattleRole __instance, ref uint __0, bool __1, RoleHitData __3,
+                out ShieldNumber __state)
+            {
+                __state = DisplayingShieldDamage.Value;
+                DisplayingShieldDamage.Value = null;
+                if (__0 == 0 || BattleHelper.Record?.ModuleKey != ValennaBossEncounter.ModuleKey) return;
+
+                uint original = __0;
+                if (StatusOf(__instance, ContinueId) != null && __3?.AddData?.SourceType == EDamageSourceType.Buff &&
+                    (!DamageBuffs.TryGetValue(__3.AddData, out BuffDamage buff) || buff.Effect == EBuffEffectType.Negative))
+                    __0 = (uint)((__0 + 3ul) / 4);
+
+                // 这里只吸收原版完成减伤和护甲计算后的伤害。
+                BuffData shield = ActiveShield(__instance);
+                if (__3 != null && __0 != original) __3.Damage = (int)__0;
+                if (shield == null) return;
+
+                int displayed = (int)__0;
+                int absorb = Math.Min(displayed, shield.CurLayer);
+                shield.CurLayer -= absorb;
+                __0 -= (uint)absorb;
+                if (PrefabSingleton<UIBattlePanel>.HasInstance)
+                    PrefabSingleton<UIBattlePanel>.Instance.UpdateRoleBuffShow(__instance);
+
+                var model = __instance.Model;
+                if (!__1 || model == null) return;
+                if (__0 == 0)
+                {
+                    model.PlayHit();
+                    model.Hud?.ShowHudNum(displayed, model.transform, isHit: true);
+                }
+                else
+                {
+                    DisplayingShieldDamage.Value = new ShieldNumber
+                    {
+                        Hud = model.Hud, HpDamage = (int)__0, TotalDamage = displayed
+                    };
+                }
+            }
+
+            private static void Postfix(ShieldNumber __state) => DisplayingShieldDamage.Value = __state;
+
+            private static void Finalizer(Exception __exception, ShieldNumber __state)
+            {
+                if (__exception != null) DisplayingShieldDamage.Value = __state;
+            }
+        }
+
+        [HarmonyPatch(typeof(HUDElement), nameof(HUDElement.ShowHudNum))]
+        private static class ShowShieldDamage
+        {
+            private static void Prefix(HUDElement __instance, ref int __0, bool __2)
+            {
+                var damage = DisplayingShieldDamage.Value;
+                if (!__2 || damage == null || damage.Shown || damage.Hud != __instance || damage.HpDamage != __0)
+                    return;
+                __0 = damage.TotalDamage;
+                damage.Shown = true;
+            }
+        }
+
+
+        [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.OnHit))]
+        private static class BindOnHit
+        {
+            private static void Prefix(BattleRole __instance, BattleRole __0, DamageAdditionalData __3)
+            {
+                if (!Investigator(__0) || __0.IsAlly == __instance.IsAlly || __3 == null ||
+                    BattleHelper.Record?.ModuleKey != ValennaBossEncounter.ModuleKey ||
+                    __0.GetBuff(ShieldId) == null)
+                    return;
+                if (__3.IsWeaponDamage || (__0.CurrentBehaviourData?.IsAttackAction == true &&
+                    __0.CurrentBehaviourData.IsRunning))
+                {
+                    bool share = _syncSharedBind != null &&
+                        Singleton<ResManager>.Instance.BuffFactory.GetConfig(BindId) != null;
+                    ValennaNextRoundBuffs.Queue(__0, __instance, share ? BindId : LocalBindId);
+                }
+            }
+        }
+
+        [HarmonyPatch(typeof(BuffData), nameof(BuffData.TriggerBuff))]
+        private static class ApplyBindSpeed
+        {
+            private static void Postfix(BuffData __instance, BattleRole __0, EBuffTriggerType __1, ref Task __result)
+            {
+                if (__instance.Id != LocalBindId && (__instance.Id != BindId || _syncSharedBind == null)) return;
+                if (__1 is not (EBuffTriggerType.Stable or EBuffTriggerType.LayerChanged or EBuffTriggerType.RoundStart) ||
+                    __0?.Data?.ExtraSpeed == null || BattleHelper.Record?.ModuleKey != ValennaBossEncounter.ModuleKey) return;
+                __result = Sync(__result, __instance, __0);
+            }
+
+            private static async Task Sync(Task original, BuffData bind, BattleRole target)
+            {
+                await original;
+                if (bind.Id == BindId)
+                {
+                    _syncSharedBind(target);
+                    return;
+                }
+                target.Data.ExtraSpeed.Remove(bind.SourceKey);
+                int speed = target.Data.GetRoleExtraAttrValue(ERoleExtraAttribute.Speed);
+                int cut = Math.Min(Math.Max(0, speed - 10), Math.Max(0, bind.CurLayer) * 10);
+                if (cut > 0) target.Data.ExtraSpeed.Add(bind.SourceKey, -cut);
+            }
+        }
+
+        [HarmonyPatch(typeof(BuffData), nameof(BuffData.RemoveBuff))]
+        private static class ClearBindSpeed
+        {
+            private static void Prefix(BuffData __instance, BattleRole __0)
+            {
+                if (__instance.Id == LocalBindId) __0?.Data?.ExtraSpeed?.Remove(__instance.SourceKey);
+            }
+        }
+    }
+}

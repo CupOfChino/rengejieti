@@ -1,0 +1,222 @@
+{
+  "Data": {
+    "__type": "MOD.ItemData,Assembly-CSharp",
+    "value": {
+      "IconPath": "UI/Textures/Icon/Item/valenna_cigar_icon",
+      "ItemId": 885214,
+      "UniqueKey": "valenna_cigars_reception",
+      "ItemName": {
+        "TarKey": "valenna.Item.885214.ItemName",
+        "SheetKey": "",
+        "InputText": "上等雪茄",
+        "Characteristic": null
+      },
+      "ItemDes": {
+        "TarKey": "valenna.Item.885214.ItemDes",
+        "SheetKey": "",
+        "InputText": "烟鬼的最爱。「这个烟鬼哪里的钱用定制的子弹和名贵雪茄？」",
+        "Characteristic": null
+      },
+      "ItemEffectDes": {
+        "TarKey": "valenna.Item.885214.ItemEffectDes",
+        "SheetKey": "",
+        "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n满装⁣3支⁤。\n<color=#55D8EF>[品味雪茄]</color> 消耗⁣1支⁤，花费⁣1小时⁤，恢复⁣1D2点精神值⁤。\n<color=#55D8EF>[叼在嘴里]</color> 保留雪茄，精神值不变。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1004,
+        "Key": "valenna_cigar_icon"
+      },
+      "Price": 10,
+      "ChargingCount": 3,
+      "ReplaceChargingConfig": [],
+      "AutoDestruct": true,
+      "Disassemble": {
+        "Items": {
+          "Type": 7,
+          "Ids": []
+        },
+        "PartsCount": 0
+      },
+      "IsCantDisboard": false,
+      "DesignTag": 1,
+      "TagList": [],
+      "ItemAttrValue": [],
+      "MythicalId": 0,
+      "ItemType": 1,
+      "ItemStaticAffixList": [],
+      "ItemDynamicAffixList": [],
+      "IsBindCharacter": false,
+      "BuffsLink": [],
+      "Terms": [],
+      "ConfigData": [
+        {
+          "ExploreSkill": 0,
+          "UseTag": 1002,
+          "LimitType": 2,
+          "TargetSelect": 1,
+          "CanSelectDeathRole": false,
+          "TargetFilter": {
+            "RoleFilter": [],
+            "EnableMaxMinFilter": false,
+            "Attribute": 0,
+            "Skill": 0,
+            "ExtraAttr": 0,
+            "MaxMinType": 0,
+            "EnableDistanceFilter": false,
+            "DistanceFilterType": 0,
+            "EnableBuffLayerFilter": false,
+            "BuffId": 0,
+            "BuffLayerMaxMinType": 0
+          },
+          "FxPath": null,
+          "PointType": 0,
+          "AudioClip": {
+            "AudioRes": null,
+            "AudioReference": {
+              "ReferenceType": 0,
+              "Key": null
+            },
+            "Volume": 1,
+            "FadeTime": 1
+          },
+          "UsageCheck": [
+            {
+              "__type": "ItemEvent.ItemCharingCheck,Assembly-CSharp",
+              "CharingCount": 0,
+              "CompareType": 3
+            }
+          ],
+          "ConfigResultFuncs": null,
+          "ResultFuncs": {
+            2: [
+              {
+                "__type": "MOD.Item_ChargingOption,Assembly-CSharp",
+                "IsSelf": true,
+                "ItemId": 0,
+                "CalculateType": 3,
+                "Value": 1,
+                "EnableReplaceConfig": false,
+                "SourceKey": null
+              },
+              {
+                "__type": "MOD.Item_RoleAttrOption,Assembly-CSharp",
+                "Datas": [
+                  {
+                    "IsTrackSource": false,
+                    "RoleAttr": {
+                      "Type": 0,
+                      "Value": null,
+                      "IsRatio": false,
+                      "Ratio": 0
+                    },
+                    "RoleExAttr": {
+                      "Type": 102,
+                      "Value": "1D2",
+                      "IsRatio": false,
+                      "Ratio": 0
+                    },
+                    "RoleSkill": {
+                      "Type": 0,
+                      "Value": null,
+                      "IsRatio": false,
+                      "Ratio": 0
+                    },
+                    "RoleSystemAttr": {
+                      "Type": 0,
+                      "Value": null,
+                      "IsRatio": false,
+                      "Ratio": 0
+                    },
+                    "ExDiceData": {
+                      "ExploreSkill": {
+                        "Type": 0,
+                        "ChangeAll": false,
+                        "IsTemp": false,
+                        "Value": 0
+                      },
+                      "HeroAttribute": {
+                        "Type": 0,
+                        "ChangeAll": false,
+                        "IsTemp": false,
+                        "Value": 0
+                      },
+                      "ExtraAttribute": {
+                        "Type": 0,
+                        "ChangeAll": false,
+                        "IsTemp": false,
+                        "Value": 0
+                      }
+                    }
+                  }
+                ],
+                "IsRemove": false,
+                "SourceKey": null
+              }
+            ]
+          },
+          "EnableOverrideDesc": true,
+          "OverrideDesc": {
+            "TarKey": "valenna.Item.885214.ConfigData.0.OverrideDesc",
+            "SheetKey": "",
+            "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n满装⁣3支⁤。\n<color=#55D8EF>[品味雪茄]</color> 消耗⁣1支⁤，花费⁣1小时⁤，恢复⁣1D2点精神值⁤。\n<color=#55D8EF>[叼在嘴里]</color> 保留雪茄，精神值不变。",
+            "Characteristic": null
+          },
+          "IgnoreInfoDesc": false
+        }
+      ],
+      "EquipmentConfigData": null,
+      "ThrowConfigData": {
+        "CanThrowOnNoCharge": false,
+        "PlayThrowAnim": false,
+        "ThrowAnimtorName": null,
+        "ThrowSpriteAnimName": null,
+        "DiceCheckType": 1,
+        "ResultCheckType": 1,
+        "ExploreSkill": 201,
+        "UseTag": 1002,
+        "LimitType": 1,
+        "TargetSelect": 0,
+        "CanSelectDeathRole": false,
+        "TargetFilter": {
+          "RoleFilter": [],
+          "EnableMaxMinFilter": false,
+          "Attribute": 0,
+          "Skill": 0,
+          "ExtraAttr": 0,
+          "MaxMinType": 0,
+          "EnableDistanceFilter": false,
+          "DistanceFilterType": 0,
+          "EnableBuffLayerFilter": false,
+          "BuffId": 0,
+          "BuffLayerMaxMinType": 0
+        },
+        "FxPath": null,
+        "PointType": 0,
+        "AudioClip": {
+          "AudioRes": null,
+          "AudioReference": {
+            "ReferenceType": 0,
+            "Key": null
+          },
+          "Volume": 1,
+          "FadeTime": 1
+        },
+        "UsageCheck": [],
+        "ConfigResultFuncs": null,
+        "ResultFuncs": {},
+        "EnableOverrideDesc": false,
+        "OverrideDesc": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": null,
+          "Characteristic": null
+        },
+        "IgnoreInfoDesc": false
+      },
+      "GetItemOpts": [],
+      "EndingOpts": [],
+      "EditorSheetKey": null
+    }
+  }
+}

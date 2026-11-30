@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Threading.Tasks;
 using Game;
 using MOD;
@@ -12,6 +13,7 @@ namespace ValennaBattle
     internal sealed class ValennaEventAudio
     {
         private const string BurstFile = "震颤引爆.ogg";
+        private static readonly string[] BossEntrance = { "技能音频/2阶段中 拇指子辈 无法战斗并独自战斗时.ogg" };
         private static readonly string[] Success = {
             "技能音频/使用 闪避技能 成功闪避时.ogg",
             "技能音频/使用 闪避技能 成功闪避时 若对方为维吉里乌斯 1.ogg"
@@ -22,6 +24,8 @@ namespace ValennaBattle
             "技能音频/闪避技能 失败（9SV-BAT8-11-2）.ogg"
         };
         private static readonly System.Random Random = new System.Random();
+        private static readonly FieldInfo ActiveSounds = typeof(AudioManager).GetField("_usingSoundList",
+            BindingFlags.Instance | BindingFlags.NonPublic);
         private static ValennaEventAudio _current;
         private readonly BattleFightContent _fight;
         private readonly Dictionary<string, StrikeAudio.SubtitleLine> _subtitles;
@@ -30,8 +34,9 @@ namespace ValennaBattle
         private readonly List<(AudioSource Source, double FreeAt)> _burstSources = new List<(AudioSource, double)>();
         private GameObject _burstNode;
         private readonly List<AudioClip> _owned = new List<AudioClip>();
-        private readonly List<(AudioManager Manager, uint Handle, double Ends)> _playing =
-            new List<(AudioManager, uint, double)>();
+        private readonly List<(AudioManager Manager, uint Handle)> _playing =
+            new List<(AudioManager, uint)>();
+        private (AudioManager Manager, uint Handle) _dodgeVoice;
 
         private ValennaEventAudio(BattleFightContent fight, string resource)
         {
@@ -49,7 +54,7 @@ namespace ValennaBattle
             string root = Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(ValennaPlugin.Instance.Info.Location)), "resource");
             var bank = new ValennaEventAudio(fight, root);
             _current = bank;
-            foreach (string file in new[] { BurstFile }.Concat(Success).Concat(Failure))
+            foreach (string file in new[] { BurstFile }.Concat(Success).Concat(Failure).Concat(BossEntrance))
                 bank._files[file] = bank.Load(Path.Combine(root, "sound", file));
             return bank._files[BurstFile];
         }
@@ -69,20 +74,27 @@ namespace ValennaBattle
         internal static void PlayDodge(BattleRole role, bool evaded)
         {
             _ = Prepare();
-            if (_current != null) _ = _current.PlayVoice(role, evaded ? Success : Failure);
+            if (_current != null) _ = _current.PlayVoice(role, evaded ? Success : Failure, isDodge: true);
         }
 
-        private async Task PlayVoice(BattleRole role, string[] pool)
+        internal static void PlayBossEntrance(BattleRole role)
+        {
+            _ = Prepare();
+            if (_current != null) _ = _current.PlayVoice(role, BossEntrance);
+        }
+
+        private async Task PlayVoice(BattleRole role, string[] pool, bool isDodge = false)
         {
             try
             {
+                if (isDodge && IsPlaying(_dodgeVoice)) return;
                 await Task.WhenAll(pool.Select(file => _files[file]));
-                if (!IsActive() || role?.Model == null) return;
+                if (!IsActive() || role?.Model == null || (isDodge && IsPlaying(_dodgeVoice))) return;
                 string[] playable = pool.Where(file => _files[file].Result != null && _subtitles.ContainsKey(file)).ToArray();
                 if (playable.Length == 0) return;
                 string chosen = playable[Random.Next(playable.Length)];
                 AudioClip clip = _files[chosen].Result;
-                if (Play(clip)) StrikeVoiceCaption.Show(role, _subtitles[chosen].ForLanguage(), clip.length);
+                if (Play(clip, isDodge)) StrikeVoiceCaption.Show(role, _subtitles[chosen].ForLanguage(), clip.length);
             }
             catch (Exception error) { ValennaPlugin.Instance.Warn($"预知眼语音播放失败。{error.Message}"); }
         }
@@ -127,24 +139,32 @@ namespace ValennaBattle
             catch (Exception error) { ValennaPlugin.Instance.Warn($"震颤引爆音效播放失败。{error.Message}"); }
         }
 
-        private bool Play(AudioClip clip)
+        private bool Play(AudioClip clip, bool isDodge)
         {
             if (!PrefabSingleton<AudioManager>.HasInstance) return false;
             var manager = PrefabSingleton<AudioManager>.Instance;
             uint handle = manager.PlaySound(clip, 1f, false);
             if (handle == 0) return false;
-            _playing.Add((manager, handle, AudioSettings.dspTime + clip.length + .05));
+            var voice = (manager, handle);
+            _playing.Add(voice);
+            if (isDodge) _dodgeVoice = voice;
             return true;
         }
+
+        private static bool IsPlaying((AudioManager Manager, uint Handle) voice) =>
+            voice.Handle != 0 && voice.Manager != null && HasActiveSound(voice.Manager, voice.Handle);
+
+        // 原版播放列表包含等待起播的句子，播放结束后会移除相应句柄。
+        private static bool HasActiveSound(AudioManager manager, uint handle) =>
+            ActiveSounds?.GetValue(manager) is List<AudioManager.AudioHandle> sounds &&
+            sounds.Exists(sound => sound.HandleId == handle);
 
         internal static void Update()
         {
             var bank = _current;
             if (bank == null) return;
             if (!bank.IsActive()) { Clear(); return; }
-            double now = AudioSettings.dspTime;
-            for (int i = bank._playing.Count - 1; i >= 0; i--)
-                if (bank._playing[i].Ends <= now) bank._playing.RemoveAt(i);
+            bank._playing.RemoveAll(voice => !IsPlaying(voice));
         }
 
         internal static void Clear()

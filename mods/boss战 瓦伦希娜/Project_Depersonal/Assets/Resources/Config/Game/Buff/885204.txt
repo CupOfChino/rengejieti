@@ -1,0 +1,93 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 885204,
+      "Name": {
+        "TarKey": "valenna.Buff.885204.Name",
+        "SheetKey": "",
+        "InputText": "鲜血护盾",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "valenna.Buff.885204.Des",
+        "SheetKey": "",
+        "InputText": "<color=#AAC4D2>护甲</color>⁣+1⁤。\n<color=#55D8EF>[战斗开始时]</color> 单人⁣300层⁤，双人每人⁣200层⁤，三人每人⁣150层⁤。\n层数大于0时，扣除相应层数代替扣除生命值，受到的⁣伤害-50%⁤。\n<color=#55D8EF>[回合开始时]</color> 恢复⁣5层⁤。\n<color=#A8E96D>[命中时]</color> 下回合对目标施加⁣1层<color=#8CD6EB>束缚</color>⁤。\n虽然维吉尔不在，但是维吉尔还是给你套上了一次性的盾",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "icon_buff_liuxue"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 1,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "InitLayer": 300,
+      "OverrideInitLayer": true,
+      "LayerCount": {
+        "Value": "1"
+      },
+      "MaxLayer": 300,
+      "Duration": 0,
+      "PlayFxInBattle": false,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [
+        {
+          "IsTrackSource": true,
+          "RoleAttr": {
+            "Type": 0,
+            "Value": null,
+            "IsRatio": false,
+            "Ratio": 0
+          },
+          "RoleExAttr": {
+            "Type": 112,
+            "Value": "1",
+            "IsRatio": false,
+            "Ratio": 0
+          },
+          "RoleSkill": {
+            "Type": 0,
+            "Value": null,
+            "IsRatio": false,
+            "Ratio": 0
+          },
+          "RoleSystemAttr": {
+            "Type": 0,
+            "Value": null,
+            "IsRatio": false,
+            "Ratio": 0
+          },
+          "ExDiceData": {
+            "ExploreSkill": {
+              "Type": 0,
+              "ChangeAll": false,
+              "IsTemp": false,
+              "Value": 0
+            },
+            "HeroAttribute": {
+              "Type": 0,
+              "ChangeAll": false,
+              "IsTemp": false,
+              "Value": 0
+            },
+            "ExtraAttribute": {
+              "Type": 0,
+              "ChangeAll": false,
+              "IsTemp": false,
+              "Value": 0
+            }
+          }
+        }
+      ],
+      "Events": []
+    }
+  }
+}

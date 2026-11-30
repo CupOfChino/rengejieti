@@ -1,0 +1,31 @@
+{
+  "Data": {
+    "__type": "MOD.InterludeData,Assembly-CSharp",
+    "value": {
+      "ModuleKey": "VALENNABOSS",
+      "IsLock": true,
+      "Localization_ModuleName": {
+        "TarKey": "valenna.boss.story",
+        "InputText": "拇指大厅 · 瓦伦希娜"
+      },
+      "StartInterludeInfo": {
+        "TarKey": "valenna.boss.preview",
+        "InputText": "穿过长廊，进入拇指大厅，挑战瓦伦希娜。"
+      },
+      "BGM": {
+        "AudioReference": {
+          "ReferenceType": 1,
+          "Key": "BGM_09"
+        },
+        "Volume": 1,
+        "FadeTime": 1
+      },
+      "NoProfNameList": [],
+      "LockCheckList": [],
+      "InterludeCoverPath": "",
+      "Config": {
+        "All": []
+      }
+    }
+  }
+}

@@ -59,7 +59,7 @@ namespace ValennaBattle
             BattleHelper.IsInBattle && !BattleHelper.GameOptionIsBreak &&
             attacker != null && CanDefend(defender) && defender.IsAlly != attacker.IsAlly &&
             !IsOverheated(defender) && defender.GetBuff(StrikeProfiles.EyeChargeId) is BuffData eye &&
-            !eye.DisableBuff && eye.CurLayer >= StrikeProfiles.EyeUseCost;
+            !eye.DisableBuff && eye.CurLayer >= ValennaBossBattle.EyeCost(defender);
 
         // 直接追加伤害时，原版传入 ignorePursueCheck。目标骰列表仍保留上一击的骰子。
         private static bool HasNativeDodge(BattleRole target, List<DiceResultData> targetDices, bool directFollowUp) =>

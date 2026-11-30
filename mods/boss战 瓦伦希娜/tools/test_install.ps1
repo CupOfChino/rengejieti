@@ -92,6 +92,7 @@ foreach ($asset in 'battle_thumb.png', 'Battle_Cp9_Boss_1_2.ogg') {
     $files += (Get-Item -LiteralPath (Join-Path $mod "resource/battle-scene/$asset")).FullName
 }
 $files += @(Get-ChildItem -LiteralPath $data -Recurse -File -Filter '*.txt' | ForEach-Object FullName)
+$files += @(Get-ChildItem -LiteralPath (Join-Path $assets 'Config/GameModules') -Recurse -File -Filter '*.txt' | ForEach-Object FullName)
 $files += @((Get-Item -LiteralPath (Join-Path $assets 'Config/InternalConfigure.txt')).FullName)
 $files += @(Get-ChildItem -LiteralPath (Join-Path $assets 'Texture') -Recurse -File |
     Where-Object { $_.Extension -in '.png', '.rtmeta', '.rtview' -or $_.Name -eq 'pose-pivots.json' } | ForEach-Object FullName)

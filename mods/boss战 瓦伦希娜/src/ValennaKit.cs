@@ -20,6 +20,11 @@ namespace ValennaBattle
             StrikeProfiles.HuntTraitId, StrikeProfiles.HeartTraitId
         };
         private static readonly int[] InitialWeapons = { StrikeProfiles.GunbladeId, StrikeProfiles.CutlassId };
+        private static readonly int[] PurgerKit =
+        {
+            ValennaBossEncounter.Gunblade, ValennaBossEncounter.Cutlass, ValennaBossEncounter.Cigars,
+            ValennaBossEncounter.Vodka, ValennaBossEncounter.Hat
+        };
         private static readonly HashSet<RoleData> Upgrading = new HashSet<RoleData>();
         private static readonly ConditionalWeakTable<ModuleRecordData, HashSet<RoleData>> ModuleStarts =
             new ConditionalWeakTable<ModuleRecordData, HashSet<RoleData>>();
@@ -49,7 +54,16 @@ namespace ValennaBattle
 
         internal static bool HasStartingAmmo(BattleRole role) =>
             Has(role, StrikeProfiles.DisgraceTraitId) ||
-            role?.Data?.Weapons?.Exists(item => IsItem(item, StrikeProfiles.GunbladeId)) == true;
+            role?.Data?.Weapons?.Exists(IsGunblade) == true;
+
+        internal static bool IsGunblade(MOD_Dynamic_Item item) =>
+            IsItem(item, StrikeProfiles.GunbladeId) || IsItem(item, ValennaBossEncounter.Gunblade);
+
+        internal static bool IsCutlass(MOD_Dynamic_Item item) =>
+            IsItem(item, StrikeProfiles.CutlassId) || IsItem(item, ValennaBossEncounter.Cutlass);
+
+        internal static bool IsCigar(MOD_Dynamic_Item item) =>
+            IsItem(item, StrikeProfiles.CigarId) || IsItem(item, ValennaBossEncounter.Cigars);
 
         internal static async Task UpgradePartner(BattleRole role, bool equipStartingGear = false)
         {
@@ -277,10 +291,20 @@ namespace ValennaBattle
         internal static async Task EnterModule(BattleRole role)
         {
             await UpgradePartner(role, equipStartingGear: true);
-            if (!Has(role, StrikeProfiles.DisgraceTraitId) || role.IsDeath) return;
+            bool isPurger = Has(role, ValennaBossEncounter.VictoryTraitId);
+            bool hasFamilySupplies = Has(role, StrikeProfiles.DisgraceTraitId);
+            if ((!isPurger && !hasFamilySupplies) || role.IsDeath) return;
 
             ModuleRecordData record = BattleHelper.Record;
-            if (record != null && ModuleStarts.GetOrCreateValue(record).Add(role.Data))
+            bool firstEntry = record != null && ModuleStarts.GetOrCreateValue(record).Add(role.Data);
+            if (firstEntry && isPurger)
+            {
+                foreach (int item in PurgerKit)
+                    await role.Data.AddItem(item, triggerAutoEquip: false);
+                ValennaPlugin.Instance.Report($"家族肃清者套装发放到 {role.Data.Name} 的背包");
+            }
+            if (!hasFamilySupplies) return;
+            if (firstEntry)
                 await role.Data.ChangeAttr(true, new ChangeAttrData(ERoleExtraAttribute.Gold, "1000"),
                     playAnim: false, showChangeTip: false);
             await Restock(role);

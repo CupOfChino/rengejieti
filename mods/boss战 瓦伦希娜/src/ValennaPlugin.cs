@@ -14,8 +14,9 @@ namespace ValennaBattle
 {
     [BepInDependency("codex.depersonal.xineditor", BepInDependency.DependencyFlags.HardDependency)]
     [BepInDependency("codex.depersonal.custombattlebg", BepInDependency.DependencyFlags.HardDependency)]
-    [BepInPlugin("ttrpg.valenna-battle", "boss战 瓦伦希娜", "0.5.17")]
+    [BepInPlugin("ttrpg.valenna-battle", "boss战 瓦伦希娜", "0.5.31")]
     [BepInDependency("codex.depersonal.duoactionslot", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("codex.depersonal.attacktargetvisualizer", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class ValennaPlugin : BaseUnityPlugin
     {
         internal const int PartnerId = 885101;
@@ -30,6 +31,7 @@ namespace ValennaBattle
             Instance = this;
             StrikeArt.Load();
             new Harmony("ttrpg.valenna-battle").PatchAll(typeof(ValennaPlugin).Assembly);
+            ValennaBossBattle.RegisterSlots();
             ValennaBattleScene.Register(Info.Location);
             if (Singleton<LocalizationHandler>.HasInstance && Singleton<LocalizationHandler>.Instance.Data?.LocalizationMaps.Count > 0)
                 ValennaText.Register(Singleton<LocalizationHandler>.Instance);
@@ -45,6 +47,7 @@ namespace ValennaBattle
         private void OnDestroy()
         {
             ValennaEyeEquipment.StopListening();
+            ValennaBossBattle.UnregisterSlots();
             ValennaEventAudio.Clear();
             StrikeArt.Clear();
         }
@@ -197,15 +200,17 @@ namespace ValennaBattle
                     }
 
                     await ValennaEyeEquipment.EnsureEquipped(role);
-                    if (ValennaKit.HasStartingAmmo(role)) await ValennaBattleStatus.StartAmmo(role);
+                    bool isBoss = ValennaBossEncounter.IsBoss(role);
+                    if (isBoss || ValennaKit.HasStartingAmmo(role)) await ValennaBattleStatus.StartAmmo(role);
                     if (!HasPalermo(role)) return;
+                    if (isBoss) await ValennaBossBattle.StartBoss(role);
                     await BindAttacks(role);
                     await ValennaHunt.BattleStart(role);
                     int ready = role.Data.BattleSkills.Count(skill =>
                         skill?.Config != null && StrikeSequence.Clips.ContainsKey(skill.Id));
                     Instance.Report($"巴勒莫之剑攻击栏已准备 {ready}/{StrikeSequence.Clips.Count} 条");
 
-                    if (!IsValennaPartner(role) || role.IsDeath || role.GetBuff(HeartPreviewId) != null)
+                    if ((!isBoss && !IsValennaPartner(role)) || role.IsDeath || role.GetBuff(HeartPreviewId) != null)
                         return;
 
                     var factory = Singleton<ResManager>.Instance.BuffFactory;
@@ -233,7 +238,9 @@ namespace ValennaBattle
         {
             private static void Prefix(BattleFightContent __instance)
             {
+                ValennaHunt.ResetForRestart(__instance);
                 StrikeSequence.StopForRestart(__instance);
+                PrescienceDisplay.StopForRestart(__instance);
                 ValennaEventAudio.Clear();
             }
         }

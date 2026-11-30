@@ -1,0 +1,236 @@
+{
+  "Module": {
+    "__type": "ModuleConfig,Assembly-CSharp",
+    "value": {
+      "EditionKey": 0,
+      "ShowOrder": 999,
+      "IsLock": false,
+      "IsGuide": false,
+      "ModuleKey": "VALENNABOSS",
+      "Type": 1,
+      "IntroduceConfig": {
+        "Localization_Name": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "拇指大厅 · 瓦伦希娜",
+          "Characteristic": null
+        },
+        "Localization_Des": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "穿过长廊，进入拇指大厅，挑战瓦伦希娜。",
+          "Characteristic": null
+        },
+        "ModuleCover": null,
+        "ModuleCoverReference": {
+          "ReferenceType": 1009,
+          "Key": "valenna_thumb_hall"
+        },
+        "Audio": {
+          "AudioRes": "Sound/Audio/BGM/Soundimage/Tick-Tock-Game_Looping",
+          "AudioReference": {
+            "ReferenceType": 1,
+            "Key": "Tick-Tock-Game_Looping"
+          },
+          "Volume": 1,
+          "FadeTime": 1
+        },
+        "Year": 0,
+        "Freedom": 2,
+        "Duration": 2,
+        "PrefabRoleId": 0,
+        "ItemList": {
+          "Type": 0,
+          "Names": [],
+          "Ids": []
+        },
+        "BeforeStartConfig": null
+      },
+      "Stages": [
+        {
+          "Name": "VALENNABOSS",
+          "Rooms": [
+            {
+              "IsBornRoom": true,
+              "ModuleKey": "VALENNABOSS",
+              "DataKey": "VALENNAARENA",
+              "ActiveBranchId": 0
+            }
+          ]
+        }
+      ],
+      "Map": {
+        "BigMapKey": null,
+        "MapKeys": []
+      },
+      "MeshMap": {
+        "Configs": []
+      },
+      "Shop": [
+        {
+          "ShopKey": "哈里森军火店",
+          "ShopRoleId": 613,
+          "RoleImgPath": null,
+          "IsUseSceneRole": false,
+          "RoleImgReference": {
+            "ReferenceType": 1019,
+            "Key": "valenna_thumb_hall"
+          },
+          "CanSell": false,
+          "ShopMoney": 100000,
+          "ShopItemData": [
+            {
+              "ItemId": 10630,
+              "Price": 5000,
+              "Count": 1
+            },
+            {
+              "ItemId": 10632,
+              "Price": 7500,
+              "Count": 1
+            },
+            {
+              "ItemId": 10633,
+              "Price": 6000,
+              "Count": 1
+            },
+            {
+              "ItemId": 10634,
+              "Price": 5500,
+              "Count": 1
+            },
+            {
+              "ItemId": 10635,
+              "Price": 3000,
+              "Count": 3
+            },
+            {
+              "ItemId": 10636,
+              "Price": 1000,
+              "Count": 3
+            },
+            {
+              "ItemId": 10637,
+              "Price": 2000,
+              "Count": 3
+            },
+            {
+              "ItemId": 10639,
+              "Price": 1200,
+              "Count": 3
+            },
+            {
+              "ItemId": 30002,
+              "Price": 120,
+              "Count": 10
+            }
+          ],
+          "OpenOpt": [],
+          "CloseOpt": [],
+          "TouchRoleCheck": [],
+          "TouchRoleOpt": [],
+          "ItemOptDatas": [],
+          "OverridePriceConfig": false,
+          "PriceSucOpt": {
+            "Checks": [],
+            "options": []
+          },
+          "PriceFailOpt": {
+            "Checks": [],
+            "options": []
+          }
+        },
+        {
+          "ShopKey": "医院药店",
+          "ShopRoleId": 628,
+          "RoleImgPath": null,
+          "IsUseSceneRole": false,
+          "RoleImgReference": {
+            "ReferenceType": 1019,
+            "Key": "valenna_thumb_hall"
+          },
+          "CanSell": false,
+          "ShopMoney": 100000,
+          "ShopItemData": [
+            {
+              "ItemId": 30060,
+              "Price": 25,
+              "Count": 10
+            },
+            {
+              "ItemId": 30055,
+              "Price": 50,
+              "Count": 5
+            },
+            {
+              "ItemId": 30052,
+              "Price": 50,
+              "Count": 5
+            },
+            {
+              "ItemId": 30058,
+              "Price": 100,
+              "Count": 5
+            },
+            {
+              "ItemId": 30059,
+              "Price": 100,
+              "Count": 5
+            },
+            {
+              "ItemId": 30057,
+              "Price": 200,
+              "Count": 5
+            },
+            {
+              "ItemId": 10658,
+              "Price": 200,
+              "Count": 5
+            },
+            {
+              "ItemId": 3012,
+              "Price": 500,
+              "Count": 5
+            },
+            {
+              "ItemId": 30056,
+              "Price": 500,
+              "Count": 5
+            },
+            {
+              "ItemId": 1024,
+              "Price": 500,
+              "Count": 5
+            }
+          ],
+          "OpenOpt": [],
+          "CloseOpt": [],
+          "TouchRoleCheck": [],
+          "TouchRoleOpt": [],
+          "ItemOptDatas": [],
+          "OverridePriceConfig": false,
+          "PriceSucOpt": {
+            "Checks": [],
+            "options": []
+          },
+          "PriceFailOpt": {
+            "Checks": [],
+            "options": []
+          }
+        }
+      ],
+      "PersonDialog": {
+        "PersonDialogs": []
+      },
+      "TeamLimit": 3
+    }
+  },
+  "ModuleRecord": {
+    "__type": "RecordSignConfig,Assembly-CSharp",
+    "value": {
+      "ChaptRecordConfigs": [],
+      "ChaptClueConfigs": [],
+      "ModuleKey": "VALENNABOSS"
+    }
+  }
+}

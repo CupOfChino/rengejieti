@@ -21,7 +21,7 @@ using UnityEngine;
 
 namespace DuoActionSlot
 {
-    [BepInPlugin(Guid, "多行动槽", "0.2.1")]
+    [BepInPlugin(Guid, "多行动槽", "0.2.4")]
     public class DuoActionSlotPlugin : BaseUnityPlugin
     {
         public const string Guid = "codex.depersonal.duoactionslot";

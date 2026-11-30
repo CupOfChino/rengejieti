@@ -20,7 +20,9 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Game;
+using HarmonyLib;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace DuoActionSlot
@@ -563,6 +565,15 @@ namespace DuoActionSlot
             }
             if (visual.Button != null)
             {
+                var events = visual.Button.GetComponent<EventTrigger>() ?? visual.Button.gameObject.AddComponent<EventTrigger>();
+                events.triggers.RemoveAll(entry => entry.eventID == EventTriggerType.PointerEnter ||
+                    entry.eventID == EventTriggerType.PointerExit);
+                var enter = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
+                enter.callback.AddListener(_ => ShowSlotTip(index, visual));
+                events.triggers.Add(enter);
+                var exit = new EventTrigger.Entry { eventID = EventTriggerType.PointerExit };
+                exit.callback.AddListener(_ => SlotSkillTooltip.Close(visual.Button.gameObject));
+                events.triggers.Add(exit);
                 visual.Button.onClick.RemoveAllListeners();
                 visual.Button.onClick.AddListener(delegate
                 {
@@ -582,6 +593,40 @@ namespace DuoActionSlot
             }
             _visuals.Add(visual);
             return true;
+        }
+
+        private static readonly System.Reflection.FieldInfo SkillTipOffset =
+            AccessTools.Field(typeof(HUDElement), "_skillDetailOffset");
+
+        private void ShowSlotTip(int index, SlotVisual visual)
+        {
+            var action = SlotManager.Peek(Role)?.GetData(index);
+            if (action == null || action.ActionFinish || visual.Icon == null) return;
+
+            LocalizationKeyData name;
+            LocalizationKeyData details;
+            LocalizationKeyData description;
+            var skill = action.BattleSkillData;
+            var magic = action.MagicData;
+            if (skill != null)
+            {
+                var item = skill.IsItemSkill && skill.SelectItems?.Count == 1 ? skill.SelectItems[0] : null;
+                name = item?.NameKey ?? skill.NameKey;
+                details = item?.Config?.ItemDes ?? skill.EffectDesc;
+                description = skill.NormalDesc;
+            }
+            else if (magic != null)
+            {
+                name = magic.NameKey;
+                details = magic.EffectDesc;
+                description = magic.NormalDesc;
+            }
+            else return;
+
+            var text = string.IsNullOrEmpty(details?.InputText) ? description : details;
+            if (text == null) return;
+            Vector3 offset = SkillTipOffset?.GetValue(_hud) is Vector3 nativeOffset ? nativeOffset : Vector3.zero;
+            SlotSkillTooltip.Open(visual.Button.gameObject, text, visual.Icon.transform.position + offset, name);
         }
 
         private float Step()

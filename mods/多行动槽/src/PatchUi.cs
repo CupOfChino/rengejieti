@@ -491,6 +491,13 @@ namespace DuoActionSlot
         }
     }
 
+    [HarmonyPatch(typeof(UIDetailedTipPanel), nameof(UIDetailedTipPanel.Close))]
+    internal static class Patch_SlotTooltipClose
+    {
+        private static void Prefix(UIDetailedTipPanel __instance) =>
+            __instance.GetComponent<SlotSkillTooltip>()?.RestoreLayout();
+    }
+
     internal static class PatchUi
     {
         internal static void Register(Harmony harmony)
@@ -502,6 +509,7 @@ namespace DuoActionSlot
             PatchOne(harmony, typeof(Patch_HudShowActionOrder));
             PatchOne(harmony, typeof(Patch_HudActiveSkillIcon));
             PatchOne(harmony, typeof(Patch_HudCloseSkillIcon));
+            PatchOne(harmony, typeof(Patch_SlotTooltipClose));
             PatchOne(harmony, typeof(Patch_HudEditorAction));
         }
 

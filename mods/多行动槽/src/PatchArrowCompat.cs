@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Text;
 using Game;
 using HarmonyLib;
@@ -18,6 +19,8 @@ namespace DuoActionSlot
         private static float _retryAt;
         private static Bridge _bridge;
         private static bool _drawErrorLogged;
+        private static readonly ConditionalWeakTable<Graphic, Dictionary<(Vector2 From, Vector2 To), Vector2>>
+            DuelControls = new ConditionalWeakTable<Graphic, Dictionary<(Vector2, Vector2), Vector2>>();
 
         internal static void Tick()
         {
@@ -31,7 +34,14 @@ namespace DuoActionSlot
                 var bridge = new Bridge(type);
                 MethodInfo collect = AccessTools.Method(type, "Collect", Type.EmptyTypes) ??
                     throw new MissingMethodException(type.FullName, "Collect");
-                new Harmony("codex.depersonal.duoactionslot.arrowcompat").Patch(collect,
+                Type graphic = type.Assembly.GetType(Visualizer + "ArrowGraphic", true);
+                MethodInfo sample = AccessTools.Method(graphic, "SampleCurve",
+                    new[] { typeof(Vector2), typeof(Vector2), typeof(Vector2), typeof(float) }) ??
+                    throw new MissingMethodException(graphic.FullName, "SampleCurve");
+                var harmony = new Harmony("codex.depersonal.duoactionslot.arrowcompat");
+                harmony.Patch(sample,
+                    prefix: new HarmonyMethod(AccessTools.Method(typeof(PatchArrowCompat), nameof(UseDuelControl))));
+                harmony.Patch(collect,
                     prefix: new HarmonyMethod(AccessTools.Method(typeof(PatchArrowCompat), nameof(Collect))));
                 _bridge = bridge;
                 DuoActionSlotPlugin.LogInfo("多槽战斗将按各槽实际目标绘制箭头，单向落在目标整排顶部，对抗按角色配对。");
@@ -45,9 +55,11 @@ namespace DuoActionSlot
 
         private static bool Collect(object __instance)
         {
-            if (_bridge == null || !DuoActionSlotPlugin.ModEnabled) return true;
+            if (_bridge == null) return true;
             try
             {
+                if (_bridge.Graphic.GetValue(__instance) is Graphic graphic) DuelControls.Remove(graphic);
+                if (!DuoActionSlotPlugin.ModEnabled) return true;
                 var fight = BattleHelper.FightContent;
                 if (fight == null) return true;
                 var roles = new List<BattleRole>();
@@ -75,6 +87,12 @@ namespace DuoActionSlot
                 }
                 return true;
             }
+        }
+
+        private static void UseDuelControl(Graphic __instance, Vector2 __0, ref Vector2 __1, Vector2 __2)
+        {
+            if (DuelControls.TryGetValue(__instance, out var controls) &&
+                controls.TryGetValue((__0, __2), out Vector2 control)) __1 = control;
         }
 
         private static bool IsPresent(BattleRole role) =>
@@ -193,10 +211,16 @@ namespace DuoActionSlot
                 Vector2 offset = toTop - fromTop;
                 float distance = offset.magnitude;
                 if (distance < 4f) continue;
-                Vector2 normal = new Vector2(-offset.y, offset.x) / distance;
-                if (normal.y < 0f) normal = -normal;
                 float arc = Mathf.Clamp(distance * _bridge.ArcFactor, _bridge.ArcMin, _bridge.ArcMax);
-                Vector2 meeting = (fromTop + toTop) * 0.5f + normal * (arc * 0.5f);
+                float highest = Mathf.Max(entry.Value.Max(slot => slot.Top.y), returning.Max(slot => slot.Top.y));
+                float ceiling = Mathf.Max(highest, batch.TopLimit);
+                bool fromLeft = fromTop.x <= toTop.x;
+                var left = fromLeft ? entry.Value : returning;
+                var right = fromLeft ? returning : entry.Value;
+                float leftEdge = left.Max(slot => slot.Top.x);
+                float rightEdge = right.Min(slot => slot.Top.x);
+                float center = rightEdge > leftEdge ? (leftEdge + rightEdge) * 0.5f : (fromTop.x + toTop.x) * 0.5f;
+                Vector2 meeting = new Vector2(center, Mathf.Min(ceiling, highest + arc * 0.6f));
 
                 DrawDuelSide(batch, entry.Value, returning, meeting, fromTop);
                 DrawDuelSide(batch, returning, entry.Value, meeting, toTop);
@@ -221,7 +245,7 @@ namespace DuoActionSlot
                 Color color = slot.Kind == DuelAction.Attack && opposingAttack ? _bridge.Clash :
                     slot.Kind == DuelAction.Technique && opposingTechnique ? _bridge.TechniqueClash :
                     _bridge.DuelColor(slot.Data);
-                batch.Add(slot.Top, meeting, color, false, slot == lead);
+                batch.AddDuel(slot.Top, meeting, color, slot == lead);
                 slot.InDuel = true;
             }
         }
@@ -254,6 +278,8 @@ namespace DuoActionSlot
             private readonly Camera _camera, _selfCamera;
             private readonly List<object> _main = new List<object>();
             private readonly List<object> _self = new List<object>();
+            private readonly Dictionary<(Vector2, Vector2), Vector2> _duelControls =
+                new Dictionary<(Vector2, Vector2), Vector2>();
 
             internal ArrowBatch(Bridge style, object layer)
             {
@@ -271,8 +297,17 @@ namespace DuoActionSlot
             internal bool TryLocal(Vector2 screen, out Vector2 local) =>
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(_graphic.rectTransform, screen, _camera, out local);
 
+            internal float TopLimit => _graphic.rectTransform.rect.yMax - 12f;
+
             internal void Add(Vector2 from, Vector2 to, Color color, bool dashed, bool head) =>
                 _main.Add(_style.Spec(from, to, color, dashed, head, false));
+
+            internal void AddDuel(Vector2 from, Vector2 meeting, Color color, bool head)
+            {
+                // 两边在同一个弧顶以水平方向接合，各槽仍从自身顶边中心出发。
+                _duelControls[(from, meeting)] = new Vector2((from.x + meeting.x) * 0.5f, meeting.y);
+                Add(from, meeting, color, false, head);
+            }
 
             internal void AddSelf(BattleRole role, Vector2 from)
             {
@@ -292,6 +327,7 @@ namespace DuoActionSlot
                     foreach (var spec in _main) _arrows.Add(spec);
                     foreach (var spec in _self) _selfArrows.Add(spec);
                     _description.Append("多行动槽 ").Append(slots).Append(" 个动作，").Append(duels).Append(" 组对抗");
+                    if (_duelControls.Count != 0) DuelControls.Add(_graphic, _duelControls);
                 }
                 catch
                 {

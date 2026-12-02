@@ -130,6 +130,10 @@ namespace ValennaBattle
     public static class StrikeProfiles
     {
         public const int TraitId = 885141;
+        public const int PartnerStrengthIncrease = 20;
+        public const int PartnerWillpowerIncrease = 10;
+        public const float AttackDbMultiplier = 1f;
+        public const string VodkaFullHealOption = "valenna_vodka_full_heal";
         public const float PlaybackRate = 5f / 3f;
         public const int PrescienceTraitId = 885142;
         public const int EyeItemId = 885112;
@@ -167,7 +171,7 @@ namespace ValennaBattle
         public const int MaxEyeCharge = 30;
         public const int DoubleDodgeRewardCharge = 10;
         public const int EyeUseCost = 5;
-        public const int ChargeRecovery = 5;
+        public const int ChargeRecovery = 10;
         public const int OverheatRecovery = 10;
         public const int SweepPixels = 360;
         public const int SweepFrames = 26;

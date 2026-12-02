@@ -139,7 +139,7 @@
         "AttackType": 0,
         "AddAttrs": [],
         "Value": "1",
-        "DB_Bonus": 0,
+        "DB_Bonus": 1.0,
         "UseCommonEffect": false,
         "EffectShow": {
           "Duration": 0,

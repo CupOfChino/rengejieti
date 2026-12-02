@@ -89,9 +89,9 @@ namespace ValennaBattle
 
             DamageData damage = _skill.Config.CustomDamage?.Clone();
             if (damage == null) return;
-            // 武器身份供原生词缀和命中效果识别。基础伤害使用本段骰，DB 系数固定为零。
+            // 武器身份供原生词缀和命中效果识别。每段基础骰与角色 DB 交给原版合并结算。
             damage.Value = amount.ToString();
-            damage.DB_Bonus = 0f;
+            damage.DB_Bonus = StrikeProfiles.AttackDbMultiplier;
             var weapon = _skill.CurrentWeapon ?? _actor.Data.Weapons?.Find(item =>
                 item?.Config?.Weapon?.AttackType == EAttackType.Melee);
             var additional = new SegmentHit

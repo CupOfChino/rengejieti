@@ -5,7 +5,7 @@
       "CharacterId": 885201,
       "UseNamePool": false,
       "CharacterName": {
-        "TarKey": "",
+        "TarKey": "valenna.Charator.885201.CharacterName",
         "SheetKey": "",
         "InputText": "瓦伦希娜",
         "Characteristic": null
@@ -31,10 +31,10 @@
       "MoonLightStone": 0,
       "Components": 0,
       "Luck": 50,
-      "Strength": 55,
+      "Strength": 75,
       "Dexterity": 60,
       "Intelligence": 50,
-      "WillPower": 160,
+      "WillPower": 170,
       "Constitution": 70,
       "HP_Extra": 80,
       "MP_Extra": 15,

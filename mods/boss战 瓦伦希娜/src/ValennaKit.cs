@@ -13,6 +13,7 @@ namespace ValennaBattle
     internal static partial class ValennaKit
     {
         private const string LegacyStats = "valenna_legacy_bases";
+        private const string PartnerStatBonus = "valenna_partner_stat_bonus";
         private static readonly int[] InitialTraits =
         {
             StrikeProfiles.TraitId, StrikeProfiles.PrescienceTraitId, StrikeProfiles.DisgraceTraitId,
@@ -111,10 +112,17 @@ namespace ValennaBattle
                         changed = true;
                     }
                 }
+                if (RepairOrphanedDrinkers(data))
+                {
+                    await data.UpdateValueOnAttrChanged(EHeroAttribute.CON, showChangeTip: false);
+                    await data.UpdateValueOnAttrChanged(EHeroAttribute.STR, showChangeTip: false);
+                }
                 await RefreshPartnerProfile(data);
+                await ApplyPartnerStatBonus(data);
                 bool equip = equipStartingGear || missingGear;
                 foreach (int weapon in InitialWeapons) await GiveStartingWeapon(role, weapon, equip);
                 await GiveStartingHat(role, equip);
+                RepairOrphanedHats(data);
                 if (missingGear || changed) await Restock(role);
                 if (!Has(role, StrikeProfiles.HuntTraitId))
                 {
@@ -180,7 +188,7 @@ namespace ValennaBattle
 
         private static async Task RefreshPartnerProfile(RoleData data)
         {
-            if (data.Attribute?.AttrDict == null || data.Hp == null ||
+            if (data.ConfigData == null || data.Attribute?.AttrDict == null || data.Hp == null ||
                 !data.Attribute.AttrDict.TryGetValue(EHeroAttribute.CON, out DiceVariableData con)) return;
             int previousOffset = con._sources?.Where(source => source.Key == LegacyStats)
                 .Sum(source => source.Value) ?? 0;
@@ -191,6 +199,66 @@ namespace ValennaBattle
             if (con._baseValue >= nextBase) return;
             con.Assign(nextBase);
             await data.UpdateValueOnAttrChanged(EHeroAttribute.CON, showChangeTip: false);
+        }
+
+        private static async Task ApplyPartnerStatBonus(RoleData data)
+        {
+            foreach (var bonus in new[] {
+                (Attr: EHeroAttribute.STR, Amount: StrikeProfiles.PartnerStrengthIncrease),
+                (Attr: EHeroAttribute.POW, Amount: StrikeProfiles.PartnerWillpowerIncrease)
+            })
+            {
+                if (data.Attribute?.AttrDict == null || !data.Attribute.AttrDict.TryGetValue(bonus.Attr, out var value) ||
+                    value._sources.Exists(entry => entry.Key == PartnerStatBonus)) continue;
+                await data.ChangeAttr(true, new ChangeAttrData(bonus.Attr, bonus.Amount.ToString(), true),
+                    PartnerStatBonus, playAnim: false, showChangeTip: false);
+            }
+        }
+
+        private static HashSet<string> ActiveSourceKeys(RoleData data) =>
+            data.Weapons.Concat(data.Equips).Select(item => item?.SourceKey)
+                .Concat(data.Traits.Select(trait => trait?.SourceKey))
+                .Concat(data.BuffList.Select(buff => buff?.SourceKey))
+                .ToHashSet();
+
+        private static bool HasTrackedValue(VariableData<int> stat, string key, int amount) =>
+            stat._sources.Exists(entry => entry.Key == key && entry.Value == amount);
+
+        private static void RepairOrphanedHats(RoleData data)
+        {
+            var active = ActiveSourceKeys(data);
+            var persuade = data.GetVariableData(skill: EExploreSkill.Persuade);
+            // 老伙伴留下过不同实例的穿戴记录。只有三项属性都与帽子吻合、且已无来源时才撤销。
+            var stale = data.Hp._maxSources.Where(entry => entry.Value == 4 && !active.Contains(entry.Key) &&
+                HasTrackedValue(data.Armor, entry.Key, 1) && HasTrackedValue(persuade, entry.Key, 5))
+                .Select(entry => entry.Key).Distinct().ToArray();
+            foreach (string key in stale)
+            {
+                data.Hp.RemoveMax(key);
+                data.Armor.Remove(key);
+                persuade.Remove(key);
+            }
+        }
+
+        private static bool RepairOrphanedDrinkers(RoleData data)
+        {
+            var active = ActiveSourceKeys(data);
+            var con = data.GetVariableData(EHeroAttribute.CON);
+            var affected = new[] {
+                (Stat: data.GetVariableData(EHeroAttribute.STR), Value: -5),
+                (Stat: data.GetVariableData(skill: EExploreSkill.Combat), Value: -5),
+                (Stat: data.GetVariableData(skill: EExploreSkill.LongRange), Value: -5),
+                (Stat: data.GetVariableData(skill: EExploreSkill.SleightOfHand), Value: -10)
+            };
+            var stale = con._sources.Where(entry => entry.Value == -10 && !active.Contains(entry.Key) &&
+                affected.All(stat => HasTrackedValue(stat.Stat, entry.Key, stat.Value)))
+                .Select(entry => entry.Key).Distinct().ToArray();
+            foreach (string key in stale)
+            {
+                con.Remove(key);
+                foreach (var stat in affected) stat.Stat.Remove(key);
+            }
+            return stale.Length > 0;
         }
 
         private static async Task<bool> RepairExistingTraits(RoleData data)
@@ -236,7 +304,12 @@ namespace ValennaBattle
             }
             if (item == null) return;
             item.IsLockedOnNpc = true;
-            if (!equip || data.Weapons.Contains(item) || data.Weapons.Any(weapon => weapon?.IsNeedBoth == true)) return;
+            if (data.Weapons.Contains(item))
+            {
+                await RefreshEquippedBonuses(data, item);
+                return;
+            }
+            if (!equip || data.Weapons.Any(weapon => weapon?.IsNeedBoth == true)) return;
             int slot = data.Weapons.FindIndex(weapon => weapon == null);
             if (slot < 0) slot = data.Weapons.Count;
             if (slot >= 2) return;
@@ -256,17 +329,50 @@ namespace ValennaBattle
             if (item == null) return;
             item.IsLockedOnNpc = true;
             if (data.Equips.Contains(item))
-            {
-                // 老档的帽子已在装备栏，读档不会再触发原生穿戴事件。
-                var persuade = data.RoleSkills.Find(skill => skill.SkillType == EExploreSkill.Persuade);
-                var bonus = item.Config?.Equip?.Arrts?.Find(attr => attr.RoleSkill.Type == EExploreSkill.Persuade);
-                if (bonus != null && persuade != null && !string.IsNullOrEmpty(item.SourceKey) &&
-                    !persuade.SkillValue._sources.Exists(entry => entry.Key == item.SourceKey))
-                    await data.ChangeAttr(true, bonus, item.SourceKey, playAnim: false, showChangeTip: false);
-            }
+                await RefreshEquippedBonuses(data, item);
             else if (equip &&
                 data.Equips.Count(gear => gear?.Config?.Equip != null && gear.EquipType == EEquipType.None) < 4)
                 await item.EquipItem(role, false);
+        }
+
+        private static bool IsHat(MOD_Dynamic_Item item) =>
+            IsItem(item, StrikeProfiles.HatId) || IsItem(item, ValennaBossEncounter.Hat);
+
+        private static async Task RefreshEquippedBonuses(RoleData data, MOD_Dynamic_Item item)
+        {
+            var config = item?.Config?.EquipmentConfigData;
+            if (config == null || data.Role == null || string.IsNullOrEmpty(item.SourceKey)) return;
+
+            // 原版读档只恢复当前装备和已有来源。缺少的装备属性沿用原版穿戴来源补发。
+            foreach (var bonus in config.Arrts)
+            {
+                var value = data.GetVariableData(bonus.RoleAttr.Type, bonus.RoleSkill.Type, bonus.RoleExAttr.Type);
+                if (value != null && !value._sources.Exists(entry => entry.Key == item.SourceKey))
+                    await data.ChangeAttr(true, bonus, item.SourceKey, playAnim: false, showChangeTip: false);
+            }
+            if (!IsHat(item) || data.Hp._maxSources.Exists(entry => entry.Key == item.SourceKey)) return;
+            var equip = config.InfoDatas.Find(trigger => trigger.TriggerType == EUseTriggerType.Equipe);
+            var maxHp = equip?.BaseOptions.OfType<Item_AddAttrMaxValueOption>().FirstOrDefault(option =>
+                !option.IsRemove && option.ExtraAttr == ERoleExtraAttribute.CurrentHp);
+            if (maxHp != null) await maxHp.Run(item, data.Role, data.Role);
+        }
+
+        [HarmonyPatch(typeof(RoleData), nameof(RoleData.FreshData))]
+        private static class RestoreOldEquippedBonuses
+        {
+            private static void Postfix(RoleData __instance, bool __0, ref Task __result)
+            {
+                if (__0) __result = AfterReload(__result, __instance);
+            }
+
+            private static async Task AfterReload(Task original, RoleData data)
+            {
+                await original;
+                foreach (var item in data.Weapons.Where(item => IsGunblade(item) || IsCutlass(item)).ToArray())
+                    await RefreshEquippedBonuses(data, item);
+                foreach (var item in data.Equips.Where(IsHat).ToArray())
+                    await RefreshEquippedBonuses(data, item);
+            }
         }
 
         [HarmonyPatch(typeof(HallWorld), nameof(HallWorld.FreshLibPartner))]

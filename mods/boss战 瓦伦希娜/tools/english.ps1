@@ -80,6 +80,7 @@ Add-ValennaEnglish 'BattleSkill/885123' 'Name' 'Crossflash Pursuit' 'Description
 Add-ValennaEnglish 'BattleSkill/885130' 'Name' 'Precognition' 'Description' 'Prepare Precognition. After dodging every hit of one enemy attack, counter with Sezionatura di Coniglio.'
 
 Add-ValennaEnglish 'PartnerData/885101' 'CharacterName' 'Valencina' 'CharacterDes' '<color=#FF4040>Underboss</color> · The Fingers · The Thumb · House of Spiders · War Hero · <color=#FF4040>Seven Great Families</color> · Smoke War'
+$ValennaEnglish['Charator/885201'] = @{ CharacterName = 'Valencina' }
 $ValennaEnglish['PartnerData/885101']['AI.CommonActions.0.Name'] = 'Colpi di Taglio'
 $ValennaEnglish['PartnerData/885101']['CustomTags'] = @('The Fingers', 'The Thumb', 'House of Spiders', 'War Hero', 'Smoke War')
 
@@ -120,13 +121,14 @@ $eyeRangeRule = 'Each stack of charge increases the success range of all checks 
 $eyeFutureRule = 'If you successfully dodge while not overheated, gain 1 [Accelerating Future].'
 $itemText = @{
     885111 = @('Palermo - Gunblade', 'Valencina carries this gunblade slung across her back. Famiglia Bognatelli custom Acceleration Rounds fire the instant she strikes at close range.', (
+        '[While Equipped] Dodge +5, Sport +5.',
         '[Battle Start] Refill Acceleration Rounds to 10.',
         '[On Hit] If this hit spent an Acceleration Round and passed the Shoot check, inflict 1 Burn and 1 Tremor.',
         '[On Burst] Gain 1 Damage Up at the start of the next round. Queue up to 3 stacks per action round.',
         '[Turn End] Clear all Damage Up stacks.' -join "`n"), '1D6')
     885112 = @($eyeName, $eyeLore, ((@($eyeDodgeRule,
         "$eyeRangeRule This stacks with the extra bonus from [Precognition].") + @(
-        '[Turn Start] Recover 5 charge in combat and exploration, up to 30.',
+        "[Turn Start] Recover $([ValennaBattle.StrikeProfiles]::ChargeRecovery) charge in combat and exploration, up to 30.",
         '[When Hit] Lose 5 charge.',
         '[Assisted Dodge] Spend 5 charge to gain 1 bonus die. Gain 1 additional bonus die if you had at least 10 charge before spending it.',
         'Within one attack, a successful dodge carries the bonus dice to the next hit. After a failed dodge, assistance can activate again on the next hit.',
@@ -135,18 +137,19 @@ $itemText = @{
         'At zero charge, enter Eye of Precognition - Overheat. Dodge checks receive 1 penalty die.',
         'While overheated, build 10 stacks at the start of each turn. Recover at 30 stacks.')) -join "`n"))
     885113 = @('Palermo - Cutlass', 'Valencina wears the other Palermo blade at her hip. She uses this one-handed sword for Colpi di Taglio.', (
+        '[While Equipped] Brawl +5, Strength +5.',
         '[On Attack] Count the target''s combined Burn and Tremor stacks.',
         'Deal +5% damage per stack, up to +100%.',
         'If the target still has armor, deal +10% damage per stack instead, up to +200%.' -join "`n"), '2D4')
     885114 = @('Fine Cigars', 'A chain smoker''s favorite. “Where does that chain smoker get the money for custom rounds and expensive cigars?”', (
         'Holds up to 3 cigars.',
-        '[Savor the Cigar] Spend 1 cigar and 1 hour to restore 1D2 SP.',
-        '[Hold It in Your Mouth] Keep the cigar. SP stays the same.' -join "`n"))
+        '[While Equipped] Restore 1 SP per exploration round.',
+        '[On Use] Spend 1 charge to restore 4 SP. Can be used in battle.' -join "`n"))
     885115 = @('High-Proof Vodka', 'A drunkard''s favorite. Valencina always keeps a bottle for herself.', (
         'Carries 1 bottle.',
-        '[Drink] Restore 1D4 SP and become Drunk.',
+        '[Drink] Restore all HP and 1D4 SP, then become Drunk. Can be used in battle.',
         'Drunk lasts 8 rounds, counting both combat and exploration. Action checks gain 1 penalty die.' -join "`n"))
-    885116 = @('Commander''s Hat', 'A deep-red, wide-brimmed hat with gold trim on the crown and brim. Standard issue for the family''s second-rank commanders.', '[While Equipped] Diplomacy +5.')
+    885116 = @('Commander''s Hat', 'A deep-red, wide-brimmed hat with gold trim on the crown and brim. Standard issue for the family''s second-rank commanders.', '[While Equipped] Diplomacy +5, Armor +1, maximum HP +4.')
 }
 foreach ($originalId in 885111, 885113, 885114, 885115, 885116) {
     $copy = @($itemText[$originalId].Clone())
@@ -168,6 +171,8 @@ foreach ($entry in $itemText.GetEnumerator()) {
         { $_ -in 885112, 885116, 885216 } { $fields['EquipmentConfigData.OverrideDesc'] = $translation[2] }
         { $_ -in 885114, 885115, 885214, 885215 } { $fields['ConfigData.0.OverrideDesc'] = $translation[2] }
     }
+    if ($id -in 885114, 885214) { $fields['EquipmentConfigData.OverrideDesc'] = $translation[2] }
+    if ($id -eq 885215) { $fields['EquipmentConfigData.OverrideDesc'] = 'Famiglia Purger set.' }
     $ValennaEnglish["Item/$id"] = $fields
 }
 $ValennaEnglish['MythicalItem/885112'] = @{
@@ -183,6 +188,8 @@ $buffText = @{
         '[Turn End] Lose 1 stack.' -join "`n"))
     885132 = @('Tremor', (
         '[On Burst] Increase the Stagger meter by half of the Tremor stacks, rounded up, then consume 1 Tremor.',
+        'With at least 5 Tremor stacks before the burst, consume an additional third of those stacks, rounded down, up to 3 extra stacks.',
+        'This increases the Stagger gain by 25%, rounded up.',
         'Each increase is capped at one third of the target''s Willpower, rounded down. If Willpower is positive, the cap is at least 1.',
         'The Stagger meter fills at the target''s Willpower. At full, the target falls into a Coma for 1 action round. Afterward, the meter resets to zero.',
         'The meter cannot build while the target is in a Coma.',
@@ -191,15 +198,16 @@ $buffText = @{
     885134 = @('Tremor - Scorch', (
         'Converted from Tremor. Retains existing stacks and absorbs new Tremor stacks.',
         '[On Burst] Resolve a normal Tremor Burst, then deal explosion damage.',
-        'Explosion damage equals half of the combined Burn and Tremor stacks before the burst, rounded down.',
-        'Burn and Tremor each lose an additional third of their original stacks, rounded down separately.',
+        'Explosion damage equals half of the combined Burn and Tremor stacks before the burst.',
+        'With at least 5 Tremor stacks before the burst, increase this explosion damage by 25%. Round down the result.',
+        'Also consume 1 Burn stack.',
         '[Turn End] Lose 1 stack.' -join "`n"))
     885135 = @($eyeName, ((@('Maximum charge is 30.', $eyeRangeRule, $eyeDodgeRule) + @(
-        '[Turn Start] Recover 5 charge in combat and exploration.',
+        "[Turn Start] Recover $([ValennaBattle.StrikeProfiles]::ChargeRecovery) charge in combat and exploration.",
         '[When Hit] Lose 5 charge.',
         '[Assisted Dodge] Spend 5 charge.',
         'At zero charge, enter Eye of Precognition - Overheat.',
-        'For the boss charge costs and recovery, see Boss Battle - Finish It Quickly.')) -join "`n"))
+        'For the boss charge costs, see Boss Battle - Finish It Quickly.')) -join "`n"))
     885136 = @('Eye of Precognition - Overheat', (
         '[While Overheated] Dodge checks receive 1 penalty die.',
         '[Turn Start] Build 10 stacks in combat and exploration.',
@@ -224,7 +232,7 @@ $buffText = @{
     885148 = @('Tremor Burst', 'Trigger the target''s Tremor Burst and resolve each burst separately. If the status has become Tremor - Scorch, also resolve its explosion.')
     885150 = @('Drunk', "Lasts 8 rounds, counting both combat and exploration.`n[On Check] Action checks gain 1 penalty die.")
     885204 = @('Blood Shield', "Armor +1.`n[Battle Start] Gain 300 stacks solo, 200 each in a duo, or 150 each in a trio.`nWhile stacks remain, take 50% less damage and lose 1 stack per point of damage absorbed in place of HP.`n[Turn Start] Restore 5 stacks.`n[On Hit] Apply 1 Bind next round.`nEven though Vergilius isn't here, he still gave you a one-use shield.")
-    885205 = @('Bind', "Each stack reduces Speed by 10, to a minimum of 10.`n[Turn End] Clear all stacks.")
+    885205 = @('Bind', "Speed -10 per stack. Cannot reduce Speed below 10.`n[Turn End] Clear all stacks.")
     885206 = @('The Reception Continues', "[On Gain] Start the battle with 80% of your current HP.`nTake 75% less damage from debuffs.`nWhen a skill inflicts Tremor, inflict 1 additional stack of Tremor.")
     885153 = @('Damage Up', "Deal +10% normal damage per stack.`n[Turn End] Clear all stacks.")
     885154 = @('Mang', 'The fifth hit of this Disposal gains +2 base damage.')
@@ -252,7 +260,7 @@ function Format-ValennaEnglishRule([string]$Text) {
         'On Dodge' = 'A8E96D'; 'After Attack' = 'A8E96D'; 'On Kill' = 'A8E96D'; 'On Killing the Game Target' = 'A8E96D'
         'Battle Start' = '55D8EF'; 'On Entering a Scenario' = '55D8EF'; 'While Awakened' = '55D8EF'
         'Turn Start' = '55D8EF'; 'Turn End' = '55D8EF'; 'Battle End' = '55D8EF'
-        'On Spending' = '55D8EF'; 'Savor the Cigar' = '55D8EF'; 'Hold It in Your Mouth' = '55D8EF'; 'Drink' = '55D8EF'
+        'On Spending' = '55D8EF'; 'Drink' = '55D8EF'
         'Assisted Dodge' = '55D8EF'; 'On Check' = '55D8EF'; 'On Successful Check' = 'A8E96D'
         'On Critical' = 'B3F26E'; 'On Attack' = '55D8EF'; 'On Burst' = 'FFA15E'; 'When Hit' = 'EE827B'
         'While Overheated' = 'E77167'
@@ -276,13 +284,20 @@ function Format-ValennaEnglishRule([string]$Text) {
 
 function Add-ValennaTableLocalization([System.Collections.IDictionary]$Tables) {
     $lexicon = [ordered]@{
-        'valenna.cigar.savor' = [ordered]@{ zh = '品味雪茄'; en = 'Savor the Cigar' }
-        'valenna.cigar.remove' = [ordered]@{ zh = '取下雪茄'; en = 'Put the Cigar Away' }
-        'valenna.cigar.hold' = [ordered]@{ zh = '叼在嘴里'; en = 'Hold It in Your Mouth' }
         'valenna.damageUp.total' = [ordered]@{ zh = '当前普通伤害加成：+{0}%。'; en = 'Current normal damage bonus: +{0}%.' }
         'valenna.buff.nextRound' = [ordered]@{ zh = '下回合开始时生效。'; en = 'Activates at the start of the next round.' }
         'valenna.profession' = [ordered]@{ zh = '蜘蛛巢 拇指父辈'; en = 'House of Spiders · The Thumb Nursefather' }
         'valenna.fixedHeart' = [ordered]@{ zh = '瓦伦希娜已固定装备专属「心」。'; en = 'Valencina has her exclusive Shin permanently equipped.' }
+    }
+    $module = $Tables['Assets/Resources/Config/GameModules/VALENNABOSS/ModuleForm.txt'].Module.value.IntroduceConfig
+    $room = $Tables['Assets/Resources/Config/GameModules/VALENNABOSS/Room/VALENNAARENA.txt'].Room.value
+    foreach ($entry in @(
+        @{ Text = $module.Localization_Name; English = 'Thumb Hall · Valencina' }
+        @{ Text = $module.Localization_Des; English = 'Head down the corridor into the Thumb Hall and challenge Valencina.' }
+        @{ Text = $room.Localization_RoomName; English = 'Thumb Hall' }
+        @{ Text = $room.ResTrigger.DefaultNormalDesc; English = 'The Thumb Hall is ready for the Reception.' }
+    )) {
+        $lexicon[$entry.Text.TarKey] = [ordered]@{ zh = $entry.Text.InputText; en = $entry.English }
     }
     foreach ($tablePath in ($ValennaEnglish.Keys | Sort-Object)) {
         $fullPath = "Assets/Resources/Config/Game/$tablePath.txt"

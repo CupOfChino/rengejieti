@@ -188,16 +188,18 @@ $traitCheck = New-TraitCheck $traitId
 
 foreach ($weapon in @(
     @{ Id = 885111; Key = 'valenna_stage_blade'; Icon = 'valenna_gunblade_icon'; Name = '巴勒莫——铳剑'; Damage = '1D6'; Lore = '瓦伦希娜斜挎在背后的铳剑。伯纳特利家族的定制加速弹用在贴身出剑的一瞬。'; Extra = (@(
+        '[装备时] 闪避+5，运动+5。'
         '[战斗开始时] 加速弹补至10发。'
         '[命中时] 若本段消耗了加速弹且射击检定成功，施加1层燃烧和1层震颤。'
         '[引爆时] 下回合开始时获得1层伤害强化，每行动轮最多为下回合累积3层。'
         '[回合结束时] 清除伤害强化。'
-    ) -join "`n"); Buffs = @(885137) },
+    ) -join "`n"); Buffs = @(885137); Stats = @((Attr-Change 'RoleExAttr' 118 '5'), (Attr-Change 'RoleSkill' 201 '5')) },
     @{ Id = 885113; Key = 'valenna_cutlass'; Icon = 'valenna_cutlass_icon'; Name = '巴勒莫——切斩刀'; Damage = '2D4'; Lore = '巴勒莫的另一把刀，刀鞘系在瓦伦希娜腰侧。她以这把单手刀使出切割攻击。'; Extra = (@(
+        '[装备时] 斗殴+5，力量+5。'
         '[攻击时] 合计目标的燃烧与震颤层数。'
         '每层使伤害+5%，上限100%。'
         '目标尚有护甲时，每层改为伤害+10%，上限200%。'
-    ) -join "`n"); Buffs = @() }
+    ) -join "`n"); Buffs = @(); Stats = @((Attr-Change 'RoleSkill' 101 '5'), (Attr-Change 'RoleAttr' 1 '5')) }
 )) {
     $item = Read-Table 'Item/10502'
     $item.ItemId = $weapon.Id
@@ -212,7 +214,7 @@ foreach ($weapon in @(
     $item.BuffsLink = @($weapon.Buffs)
     $item.Price = 0
     $item.ThrowConfigData = $null
-    $item.EquipmentConfigData.Arrts = @()
+    $item.EquipmentConfigData.Arrts = $weapon.Stats
     $item.EquipmentConfigData.Damage.Value = $weapon.Damage
     $item.EquipmentConfigData.Damage.DB_Bonus = 0
     $item.EquipmentConfigData.Damage.AddAttrs = @()
@@ -222,8 +224,8 @@ foreach ($weapon in @(
 }
 
 foreach ($supply in @(
-    @{ Id = 885114; Key = 'valenna_cigars'; Name = '上等雪茄'; Count = 3; Restore = '1D2'; Source = 10640; Lore = '烟鬼的最爱。「这个烟鬼哪里的钱用定制的子弹和名贵雪茄？」'; Desc = ('满装3支。', '[品味雪茄] 消耗1支，花费1小时，恢复1D2点精神值。', '[叼在嘴里] 保留雪茄，精神值不变。' -join "`n") },
-    @{ Id = 885115; Key = 'valenna_vodka'; Name = '高浓度伏特加'; Count = 1; Restore = '1D4'; Source = 10410; Lore = '酒鬼的最爱。瓦伦希娜总会为自己留上一瓶。'; Desc = ('携带1瓶。', '[饮用时] 恢复1D4点精神值，进入醉酒。', '醉酒持续8个回合，战斗轮和探索回合均计入。期间行动检定获得1颗惩罚骰。' -join "`n") }
+    @{ Id = 885114; Key = 'valenna_cigars'; Name = '上等雪茄'; Count = 3; Restore = '4'; Source = 10640; Lore = '烟鬼的最爱。「这个烟鬼哪里的钱用定制的子弹和名贵雪茄？」'; Desc = ('满装3支。', '[装备时] 探索每回合恢复1点精神值。', '[使用时] 消耗1点充能，恢复4点精神值。战斗中也可使用。' -join "`n") },
+    @{ Id = 885115; Key = 'valenna_vodka'; Name = '高浓度伏特加'; Count = 1; Restore = '1D4'; Source = 10410; Lore = '酒鬼的最爱。瓦伦希娜总会为自己留上一瓶。'; Desc = ('携带1瓶。', '[饮用时] 恢复全部生命值和1D4点精神值，进入醉酒。战斗中也可使用。', '醉酒持续8个回合，战斗轮和探索回合均计入。期间行动检定获得1颗惩罚骰。' -join "`n") }
 )) {
     $item = Read-Table "Item/$($supply.Source)"
     $template = (Read-Table 'Item/10410').ConfigData[0]
@@ -231,10 +233,15 @@ foreach ($supply in @(
     $options[1].Datas[0].RoleExAttr.Value = $supply.Restore
     $use = @($options[0], $options[1])
     if ($supply.Id -eq 885115) {
+        $use += [ordered]@{
+            __type = 'MOD.Item_RoleAttrOption,Assembly-CSharp'
+            IsRemove = $false; SourceKey = [ValennaBattle.StrikeProfiles]::VodkaFullHealOption
+            Datas = @((Attr-Change 'RoleExAttr' 101 '1' $false))
+        }
         $options[2].BuffList = @(885150)
         $use += $options[2]
     }
-    $template.LimitType = 2
+    $template.LimitType = 3 # 战斗与探索
     $template.TargetSelect = 1
     $template.ResultFuncs['2'] = $use
     $template.OverrideDesc = Text-Data $supply.Desc
@@ -255,6 +262,25 @@ foreach ($supply in @(
     $item.EndingOpts = @()
     $item.Terms = @()
     $item.BuffsLink = @(if ($supply.Id -eq 885115) { 885150 })
+    if ($supply.Id -eq 885114) {
+        $item.ItemType = 3
+        $item.EquipmentConfigData = (Read-Table 'Item/10135').EquipmentConfigData
+        $item.EquipmentConfigData.EquipType = 0
+        $item.EquipmentConfigData.Arrts = @()
+        $item.EquipmentConfigData.Skills = @()
+        $item.EquipmentConfigData.InfoDatas = @([ordered]@{
+            DisableTrigger = $false; TriggerType = 21; ItemCheckList = @() # 探索回合变化
+            BaseOptions = @([ordered]@{
+                __type = 'MOD.Item_RoleAttrOption,Assembly-CSharp'
+                IsRemove = $false; SourceKey = $null
+                Datas = @((Attr-Change 'RoleExAttr' 102 '1' $false))
+            })
+        })
+        $item.EquipmentConfigData.EnableOverrideDesc = $true
+        $item.EquipmentConfigData.OverrideDesc = Text-Data $supply.Desc
+        $item.EquipmentConfigData.ConfirmEquipDesc = Text-Data ''
+        $item.EquipmentConfigData.ShowConfirmEquipPopup = $false
+    }
     Add-Table "Item/$($item.ItemId)" 'MOD.ItemData' $item
 }
 $cap = Read-Table 'Item/10640'
@@ -262,7 +288,7 @@ $cap.ItemId = 885116
 $cap.UniqueKey = 'valenna_captain_hat'
 $cap.ItemName = Text-Data '指挥官的帽子'
 $cap.ItemDes = Text-Data '深红宽檐，帽身和帽檐镶着金色饰带。家族二级指挥官的标配。'
-$capRules = '[装备时] 交涉+5。'
+$capRules = '[装备时] 交涉+5，护甲+1，最大生命值+4。'
 $cap.ItemEffectDes = Text-Data $capRules
 $cap.IconPath = 'UI/Textures/Icon/Item/valenna_cap_icon'
 $cap.IconPathReference = [ordered]@{ ReferenceType = 1004; Key = 'valenna_cap_icon' }
@@ -279,9 +305,18 @@ $cap.ItemType = 3
 $cap.ItemAttrValue = @()
 $cap.EquipmentConfigData = (Read-Table 'Item/10135').EquipmentConfigData
 $cap.EquipmentConfigData.EquipType = 0
-$cap.EquipmentConfigData.Arrts = @((Attr-Change 'RoleSkill' 403 '5'))
+$cap.EquipmentConfigData.Arrts = @((Attr-Change 'RoleSkill' 403 '5'), (Attr-Change 'RoleExAttr' 112 '1'))
 $cap.EquipmentConfigData.Skills = @()
-$cap.EquipmentConfigData.InfoDatas = @()
+$cap.EquipmentConfigData.InfoDatas = @(foreach ($trigger in 2, 7) {
+    [ordered]@{
+        DisableTrigger = $false; TriggerType = $trigger; ItemCheckList = @()
+        BaseOptions = @([ordered]@{
+            __type = 'MOD.Item_AddAttrMaxValueOption,Assembly-CSharp'
+            IsConversionBuff = $false; Attribute = 0; Skill = 0; ExtraAttr = 101
+            AddValue = '4'; IsRemove = ($trigger -eq 7); SourceKey = $null
+        })
+    }
+})
 $cap.EquipmentConfigData.EnableOverrideDesc = $true
 $cap.EquipmentConfigData.OverrideDesc = Text-Data $capRules
 $cap.EquipmentConfigData.ConfirmEquipDesc = Text-Data ''
@@ -299,7 +334,7 @@ $eyeFutureRule = '只要闪避成功，且未处于过热状态，获得1层[加
 $eyeText = @(
     '[回合开始] 未处于过热状态，则以[预知]替换你的闪避。'
     '每层充能使所有检定的成功区间+1。与[预知]的额外加成叠加。'
-    '[回合开始时] 战斗与探索均恢复5层充能，上限30层。'
+    "[回合开始时] 战斗与探索均恢复$([ValennaBattle.StrikeProfiles]::ChargeRecovery)层充能，上限30层。"
     '[受击时] 损失5层充能。'
     '[辅助闪避] 闪避时，消耗5层充能，获得1颗奖励骰。若扣费前预知眼至少10层，额外获得1颗。'
     '同一次攻击中，闪避成功可继承奖励骰，失败后下一段可再次发动。'
@@ -533,7 +568,7 @@ for ($index = 0; $index -lt $moves.Length; $index++) {
     $skill.UseWeaponDamage = $false
     $skill.DisableOffhandWeapon = $true
     $skill.CustomDamage = [ordered]@{
-        DamageType = 0; AttackType = 0; AddAttrs = @(); Value = '1'; DB_Bonus = 0
+        DamageType = 0; AttackType = 0; AddAttrs = @(); Value = '1'; DB_Bonus = [ValennaBattle.StrikeProfiles]::AttackDbMultiplier
         UseCommonEffect = $false; EffectShow = [ordered]@{ Duration = 0; EffectShows = @() }
     }
     $skill.EffectList = @([ordered]@{ Trigger = 5; EffectChecks = @(); EffectOption = @(); AnyCheckReach = $false })
@@ -609,6 +644,8 @@ for ($index = 0; $index -lt $names.Count; $index++) {
         885131 { ('[命中时] 各段独立判定暴击。每层提供5%暴击率，上限100%。', '[暴击时] 本段伤害按1.2倍结算，消耗1层。', '若暴击判定时呼吸法超过10层，本段伤害改为1.4倍，额外消耗1层。', '[回合结束时] 减少1层。' -join "`n") }
         885132 { (@(
             '[引爆时] 混乱值增加震颤层数的一半，向上取整，再消耗1层震颤。'
+            '引爆前至少有5层震颤时，额外消耗其三分之一，向下取整，最多3层。'
+            '本次混乱值增量提高25%，向上取整。'
             '单次增量上限为目标意志的三分之一，向下取整；意志大于零时，上限至少为1点。'
             '混乱条上限等于目标意志。填满后昏迷1个行动轮，解除后从零开始。'
             '昏迷期间暂停积累混乱值。'
@@ -618,14 +655,15 @@ for ($index = 0; $index -lt $names.Count; $index++) {
         885134 { (@(
             '由震颤转化，保留已有层数。后续施加的震颤并入此状态。'
             '[引爆时] 结算普通震颤引爆，再造成爆炸伤害。'
-            '爆炸伤害为引爆前燃烧与震颤总层数的一半，向下取整。'
-            '燃烧与震颤各额外减少原层数的三分之一，分别向下取整。'
+            '爆炸伤害为引爆前燃烧与震颤总层数的一半。'
+            '引爆前至少有5层震颤时，爆炸伤害提高25%。最后向下取整。'
+            '额外消耗1层燃烧。'
             '[回合结束时] 减少1层。'
         ) -join "`n") }
         885137 { ('最多储存10发。', '[消耗时] 每段只掷1次射击暗骰。', '检定失败也会扣弹。', '[检定成功时] 本段伤害+10%。', '每消耗1发，获得1层呼吸法。' -join "`n") }
         885139 { ('受到标记者的伤害+20%。', '速度高于10时：', '速度-50，最低降至10。', '处置只能锁定狩猎目标。' -join "`n") }
         ([ValennaBattle.StrikeProfiles]::EyeChargeId) {
-            ('充能上限30层。', '每层使所有检定的成功区间+1。', '[回合开始] 未过热时，以[预知]替换闪避。', '[回合开始时] 战斗与探索均恢复5层充能。', '[受击时] 损失5层充能。', '[辅助闪避] 消耗5层充能。', '耗尽后转为预知眼·过热。', 'Boss 的充能消耗和恢复见「boss战——速战速决」。' -join "`n")
+            ('充能上限30层。', '每层使所有检定的成功区间+1。', '[回合开始] 未过热时，以[预知]替换闪避。', "[回合开始时] 战斗与探索均恢复$([ValennaBattle.StrikeProfiles]::ChargeRecovery)层充能。", '[受击时] 损失5层充能。', '[辅助闪避] 消耗5层充能。', '耗尽后转为预知眼·过热。', 'Boss 的充能消耗见「boss战——速战速决」。' -join "`n")
         }
         ([ValennaBattle.StrikeProfiles]::EyeOverheatId) {
             ('[过热期间] 闪避检定获得1颗惩罚骰。', '[回合开始时] 战斗与探索均积累10层。', '达到30层时转回预知眼。' -join "`n")

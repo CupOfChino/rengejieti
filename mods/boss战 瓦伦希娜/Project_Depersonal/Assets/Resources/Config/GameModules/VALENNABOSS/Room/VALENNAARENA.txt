@@ -14,7 +14,7 @@
           "Key": null
         },
         "DefaultNormalDesc": {
-          "TarKey": "",
+          "TarKey": "valenna.boss.roomIntro",
           "SheetKey": "",
           "InputText": "拇指大厅已为接待做好准备。",
           "Characteristic": null
@@ -28,7 +28,7 @@
       "ModuleKey": "VALENNABOSS",
       "RoomKey": "VALENNAARENA",
       "Localization_RoomName": {
-        "TarKey": "",
+        "TarKey": "valenna.boss.roomName",
         "SheetKey": "",
         "InputText": "拇指大厅",
         "Characteristic": null

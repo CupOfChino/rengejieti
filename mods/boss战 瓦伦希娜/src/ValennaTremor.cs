@@ -20,6 +20,8 @@ namespace ValennaBattle
         private const int LeiScorch = 68614495;
         private const int LeiBurst = 68612256;
         private const int RetiredBurn = 885133;
+        private const int EnhancedBurstLayers = 5;
+        private const int MaxExtraBurstCost = 3;
 
         private static readonly AsyncLocal<BuffData> InternalGrant = new AsyncLocal<BuffData>();
         private static readonly ConditionalWeakTable<BattleFightContent, StunMeters> Meters =
@@ -144,23 +146,25 @@ namespace ValennaBattle
 
             ValennaEventAudio.PlayBurst(target);
             int layers = tremor.CurLayer;
+            int extraCost = BurstExtraCost(layers);
+            bool enhanced = extraCost > 0;
             BuffData burn = scorch == null ? null : target.GetBuff(StrikeProfiles.BurnId);
             int burning = Math.Max(0, burn?.CurLayer ?? 0);
             BattleFightContent battle = BattleHelper.FightContent;
             int threshold = Math.Max(0, target.Data.GetAttributeValue(EHeroAttribute.POW));
-            int gain = BurstStaggerGain(layers, threshold);
+            int gain = BurstStaggerGain(layers, threshold, enhanced);
             int increase = Accumulate(fight, target, gain, threshold, holdThreshold: false, out bool full);
             TremorBurstDisplay.Show(target, scorch != null, increase);
             if (full) await ApplyStun(fight, source, target, battle);
             ValennaKit.RewardBurst(source);
 
-            await tremor.ChangeLayer(target, -1 - (scorch == null ? 0 : layers / 3));
-            if (burning >= 3 && ReferenceEquals(target.GetBuff(StrikeProfiles.BurnId), burn))
-                await burn.ChangeLayer(target, -(burning / 3));
+            await tremor.ChangeLayer(target, -1 - extraCost);
+            if (burning > 0 && ReferenceEquals(target.GetBuff(StrikeProfiles.BurnId), burn))
+                await burn.ChangeLayer(target, -1);
 
             if (scorch == null || target.IsDeath) return;
 
-            int damage = (int)(((long)burning + layers) / 2);
+            int damage = ScorchBurstDamage(layers, burning, enhanced);
             if (damage <= 0) return;
             var fire = new DamageData { DamageType = EDamageType.Explosion, Value = damage.ToString() };
             var additional = new DamageAdditionalData
@@ -172,8 +176,23 @@ namespace ValennaBattle
             await target.SetDamage((uint)Math.Max(0, result), hitData: hit);
         }
 
-        private static int BurstStaggerGain(int layers, int willpower) =>
-            willpower <= 0 ? 0 : (int)Math.Min(((long)layers + 1) / 2, Math.Max(1, willpower / 3));
+        private static int BurstExtraCost(int layers) =>
+            layers >= EnhancedBurstLayers ? Math.Min(layers / 3, MaxExtraBurstCost) : 0;
+
+        private static int BurstStaggerGain(int layers, int willpower, bool enhanced)
+        {
+            if (willpower <= 0) return 0;
+            long gain = ((long)layers + 1) / 2;
+            if (enhanced) gain = (5 * gain + 3) / 4;
+            return (int)Math.Min(gain, Math.Max(1, willpower / 3));
+        }
+
+        private static int ScorchBurstDamage(int layers, int burning, bool enhanced)
+        {
+            long total = (long)layers + burning;
+            long damage = enhanced ? total * 5 / 8 : total / 2;
+            return (int)Math.Min(damage, int.MaxValue);
+        }
 
         [HarmonyPatch(typeof(Buff_RoleAttrOption), nameof(Buff_RoleAttrOption.OnAction))]
         private static class LeiBurstApplied

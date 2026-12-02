@@ -2,8 +2,10 @@
 $bossKey = 'VALENNABOSS'
 $bossRoomKey = 'VALENNAARENA'
 $bossName = '瓦伦希娜'
-$storyName = '拇指大厅 · 瓦伦希娜'
-$storyPreview = '穿过长廊，进入拇指大厅，挑战瓦伦希娜。'
+$storyName = Text-Data '拇指大厅 · 瓦伦希娜'
+$storyName.TarKey = 'valenna.boss.story'
+$storyPreview = Text-Data '穿过长廊，进入拇指大厅，挑战瓦伦希娜。'
+$storyPreview.TarKey = 'valenna.boss.preview'
 $thumbArt = 'valenna_thumb_hall'
 $boss = Read-Table 'Charator/406'
 $boss.CharacterId = 885201
@@ -15,11 +17,11 @@ $boss.RoleModeName = $partner.RoleModeName
 $boss.BattleTips = @()
 $boss.CharacterType = 0 # 人类
 $boss.CanControlInBattle = $false
-$boss.Strength = $partner.Strength - 5
+$boss.Strength = $partner.Strength - 5 + [ValennaBattle.StrikeProfiles]::PartnerStrengthIncrease
 $boss.Dexterity = $partner.Dexterity
 $boss.Intelligence = $partner.Intelligence
 $boss.Constitution = $partner.Constitution - 10
-$boss.WillPower = $partner.WillPower + 110
+$boss.WillPower = $partner.WillPower + 110 + [ValennaBattle.StrikeProfiles]::PartnerWillpowerIncrease
 $boss.Luck = $partner.Luck
 $boss.HP_Extra = 80
 $boss.MP_Extra = 15
@@ -87,7 +89,7 @@ Add-Table 'Buff/885204' 'BaseSheetData' ([ordered]@{
 })
 Add-Table 'Buff/885205' 'BaseSheetData' ([ordered]@{
     __type = 'MOD.BuffTableData,Assembly-CSharp'; Id = 885205
-    Name = Text-Data '束缚'; Des = Text-Data ("每层速度-10，最低降至10。`n[回合结束时] 清除全部层数。")
+    Name = Text-Data '束缚'; Des = Text-Data ("每层速度-10；不会令速度低于10。`n[回合结束时] 清除全部层数。")
     IconPathReference = [ordered]@{ ReferenceType = 1007; Key = 'valenna_bind_icon' }
     BuffType = 4; BuffEffectType = 2; OverlayType = 1; IsShowUI = $true; IsDeathClear = $true
     InitLayer = 1; OverrideInitLayer = $true; LayerCount = [ordered]@{ Value = '1' }; MaxLayer = 0; Duration = 1
@@ -131,8 +133,8 @@ foreach ($originalId in 885111, 885113, 885114, 885115, 885116) {
 # 覆盖旧测试版的幕间登记，防止已安装过该表的目录继续显示旧入口。
 Add-Table "TextModule/$bossKey" 'MOD.InterludeData' ([ordered]@{
     ModuleKey = $bossKey; IsLock = $true
-    Localization_ModuleName = [ordered]@{ TarKey = 'valenna.boss.story'; InputText = $storyName }
-    StartInterludeInfo = [ordered]@{ TarKey = 'valenna.boss.preview'; InputText = $storyPreview }
+    Localization_ModuleName = $storyName
+    StartInterludeInfo = $storyPreview
     BGM = [ordered]@{ AudioReference = [ordered]@{ ReferenceType = 1; Key = 'BGM_09' }; Volume = 1; FadeTime = 1 }
     NoProfNameList = @(); LockCheckList = @(); InterludeCoverPath = ''
     Config = [ordered]@{ All = @() }
@@ -147,8 +149,8 @@ $module.Module.value.IsLock = $false
 $module.Module.value.Type = 1
 $module.Module.value.TeamLimit = 3
 $module.ModuleRecord.value.ModuleKey = $bossKey
-$module.Module.value.IntroduceConfig.Localization_Name = Text-Data $storyName
-$module.Module.value.IntroduceConfig.Localization_Des = Text-Data $storyPreview
+$module.Module.value.IntroduceConfig.Localization_Name = $storyName
+$module.Module.value.IntroduceConfig.Localization_Des = $storyPreview
 $module.Module.value.IntroduceConfig.ModuleCover = $null
 $module.Module.value.IntroduceConfig.ModuleCoverReference = [ordered]@{ ReferenceType = 1009; Key = $thumbArt }
 $module.Module.value.Stages = @([ordered]@{
@@ -182,7 +184,9 @@ $room.Room.value = $textRoom
 $room.Room.value.ModuleKey = $bossKey
 $room.Room.value.RoomKey = $bossRoomKey
 $room.Room.value.Localization_RoomName = Text-Data '拇指大厅'
+$room.Room.value.Localization_RoomName.TarKey = 'valenna.boss.roomName'
 $room.Room.value.ResTrigger.DefaultNormalDesc = Text-Data '拇指大厅已为接待做好准备。'
+$room.Room.value.ResTrigger.DefaultNormalDesc.TarKey = 'valenna.boss.roomIntro'
 $room.Room.value.ResTrigger.DefaultRoomCover = [ordered]@{ ReferenceType = 1013; Key = $thumbArt }
 $room.Room.value.Auido.AudioTriggers = @()
 foreach ($field in 'NodeKeys', 'NpcKeys', 'DoorKeys', 'WayKeys', 'PerformaceStatusKeys') { $room.Room.value[$field] = @() }

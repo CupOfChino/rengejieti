@@ -10,13 +10,13 @@
       "Type": 1,
       "IntroduceConfig": {
         "Localization_Name": {
-          "TarKey": "",
+          "TarKey": "valenna.boss.story",
           "SheetKey": "",
           "InputText": "拇指大厅 · 瓦伦希娜",
           "Characteristic": null
         },
         "Localization_Des": {
-          "TarKey": "",
+          "TarKey": "valenna.boss.preview",
           "SheetKey": "",
           "InputText": "穿过长廊，进入拇指大厅，挑战瓦伦希娜。",
           "Characteristic": null

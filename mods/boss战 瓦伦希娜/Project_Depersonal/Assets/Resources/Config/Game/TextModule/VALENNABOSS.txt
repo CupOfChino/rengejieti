@@ -6,11 +6,15 @@
       "IsLock": true,
       "Localization_ModuleName": {
         "TarKey": "valenna.boss.story",
-        "InputText": "拇指大厅 · 瓦伦希娜"
+        "SheetKey": "",
+        "InputText": "拇指大厅 · 瓦伦希娜",
+        "Characteristic": null
       },
       "StartInterludeInfo": {
         "TarKey": "valenna.boss.preview",
-        "InputText": "穿过长廊，进入拇指大厅，挑战瓦伦希娜。"
+        "SheetKey": "",
+        "InputText": "穿过长廊，进入拇指大厅，挑战瓦伦希娜。",
+        "Characteristic": null
       },
       "BGM": {
         "AudioReference": {

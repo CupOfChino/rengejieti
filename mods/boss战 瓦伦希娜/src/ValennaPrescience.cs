@@ -47,7 +47,10 @@ namespace ValennaBattle
             BuffData overheat = role.GetBuff(StrikeProfiles.EyeOverheatId);
             if (overheat != null)
             {
+                bool firstOverheatRound = overheat.CurLayer == 0;
                 await overheat.ChangeLayer(role, StrikeProfiles.OverheatRecovery);
+                if (firstOverheatRound && overheat.CurLayer == StrikeProfiles.OverheatRecovery)
+                    ValennaEventAudio.PlayOverheat(role);
                 if (overheat.CurLayer >= StrikeProfiles.MaxEyeCharge)
                 {
                     if (role.GetBuff(StrikeProfiles.EyeChargeId) == null)
@@ -60,7 +63,7 @@ namespace ValennaBattle
 
             BuffData eye = role.GetBuff(StrikeProfiles.EyeChargeId);
             if (eye != null)
-                await eye.ChangeLayer(role, ValennaBossEncounter.IsBoss(role) ? 10 : StrikeProfiles.ChargeRecovery);
+                await eye.ChangeLayer(role, StrikeProfiles.ChargeRecovery);
         }
 
         private static bool CanDefend(BattleRole role) => CanTrackDodge(role) && ValennaEyeEquipment.IsWorn(role);

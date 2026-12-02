@@ -472,8 +472,7 @@ namespace ValennaBattle
             Vector3 direction = -_forward;
             _effects.BraceWind(_source.Center, reverse: true);
             if (!await Animate(StrikeProfiles.SweepPoseLead)) return false;
-            body.flipX = Vector3.Dot(direction, _view.right) > 0f;
-            TryPose(_source.Model, "valenna_finish_brace", "valenna_finish_volley");
+            TryPoseFacing(_source.Model, direction, "valenna_finish_brace", "valenna_finish_volley");
             if (!await Animate(StrikeProfiles.BeatPause)) return false;
 
             Vector3 from = _source.World;
@@ -484,9 +483,12 @@ namespace ValennaBattle
             Vector3 contact = center + _up * Mathf.Clamp(Vector3.Dot(tip - center, _up), -torso, torso);
             float depth = Mathf.Min(_size * 0.08f, targetBounds.extents.x * 0.27f);
             Vector3 correction = contact + direction * depth - tip;
-            Vector3 finish = from + direction * Vector3.Dot(correction, direction) + _up * Vector3.Dot(correction, _up);
+            // 剑尖可以插入目标，脚下落点仍要留在目标背后。
+            float rearGap = Vector3.Dot(from - _target.World, _forward);
+            float advance = Mathf.Min(Vector3.Dot(correction, direction), rearGap - _size * 0.12f);
+            Vector3 finish = from + direction * advance + _up * Vector3.Dot(correction, _up);
 
-            TryPose(_source.Model, "valenna_finish_insert", "valenna_finish_volley");
+            TryPoseFacing(_source.Model, direction, "valenna_finish_insert", "valenna_finish_volley");
             _effects.ExecutionInsert(_source.Center, contact, cue.Scale);
             if (!await Animate(cue.Windup, t =>
             {
@@ -494,15 +496,15 @@ namespace ValennaBattle
                 DrawBlade(0f, 1f, 1f, reverse: true);
             })) return false;
 
-            TryPose(_source.Model, "valenna_finish_pin", "valenna_finish_volley");
+            TryPoseFacing(_source.Model, direction, "valenna_finish_pin", "valenna_finish_volley");
             _effects.PinBlade(body, contact, cue.Scale);
             _effects.LeadCue(cue, () => _source.Center, StrikeProfiles.BeatPause, reverse: true);
-            ValennaPlugin.Instance.Report($"处置从身后推进 {Vector3.Dot(finish - from, direction):F2}，刺入后蓄光");
+            ValennaPlugin.Instance.Report($"处置从身后推进 {advance:F2}，距目标背后 {rearGap - advance:F2}，刺入后蓄光");
             if (!await Animate(StrikeProfiles.BeatPause)) return false;
 
             Vector3 targetBeforeHit = _target.World;
             Vector3 origin = ValennaAppearance.GunPoint(body) ?? Muzzle(direction, true);
-            TryPose(_source.Model, StrikeProfiles.ActionPose(cue), "valenna_muzzle", "attack");
+            TryPoseFacing(_source.Model, direction, StrikeProfiles.ActionPose(cue), "valenna_muzzle", "attack");
             _effects.ReleaseMuzzleRing(body, cue.Scale);
             _effects.Impact(cue, origin, contact, 0f, 0f, null, direction, leaveScar: true);
             _pendingImpact = _resolution.Hit();
@@ -595,13 +597,15 @@ namespace ValennaBattle
 
         private static float Ease(float t) => t * t * (3f - 2f * t);
 
-        private bool TryPose(RoleModel model, params string[] keys)
+        private bool TryPose(RoleModel model, params string[] keys) => TryPoseFacing(model, _forward, keys);
+
+        private static bool TryPoseFacing(RoleModel model, Vector3 direction, params string[] keys)
         {
             foreach (string key in keys)
             {
                 if (!model.CheckSpriteAnimExist(key)) continue;
                 SpriteRenderer body = model.SpriteRender;
-                body.flipX = Vector3.Dot(body.transform.TransformVector(Vector3.right), _forward) > 0f;
+                body.flipX = Vector3.Dot(body.transform.TransformVector(Vector3.right), direction) > 0f;
                 float duration = model.PlaySpriteAnim(key, StrikeProfiles.PlaybackRate);
                 PlaySpriteAnimation anim = model.SpriteAnim;
                 SpriteAnimationData clip = anim?.CurrentAnimation;

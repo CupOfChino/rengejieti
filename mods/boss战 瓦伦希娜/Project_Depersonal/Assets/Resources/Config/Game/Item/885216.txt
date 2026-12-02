@@ -20,7 +20,7 @@
       "ItemEffectDes": {
         "TarKey": "valenna.Item.885216.ItemEffectDes",
         "SheetKey": "",
-        "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n<color=#55D8EF>[装备时]</color> ⁣交涉+5⁤。\n<color=#55D8EF>[装备时]</color> ⁣体质+10⁤。",
+        "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n<color=#55D8EF>[装备时]</color> ⁣交涉+5⁤，<color=#AAC4D2>护甲</color>⁣+1⁤，⁣最大生命值+4⁤。\n<color=#55D8EF>[装备时]</color> ⁣体质+10⁤。",
         "Characteristic": null
       },
       "IconPathReference": {
@@ -60,12 +60,47 @@
           "InputText": "",
           "Characteristic": null
         },
-        "InfoDatas": [],
+        "InfoDatas": [
+          {
+            "DisableTrigger": false,
+            "TriggerType": 2,
+            "ItemCheckList": [],
+            "BaseOptions": [
+              {
+                "__type": "MOD.Item_AddAttrMaxValueOption,Assembly-CSharp",
+                "IsConversionBuff": false,
+                "Attribute": 0,
+                "Skill": 0,
+                "ExtraAttr": 101,
+                "AddValue": "4",
+                "IsRemove": false,
+                "SourceKey": null
+              }
+            ]
+          },
+          {
+            "DisableTrigger": false,
+            "TriggerType": 7,
+            "ItemCheckList": [],
+            "BaseOptions": [
+              {
+                "__type": "MOD.Item_AddAttrMaxValueOption,Assembly-CSharp",
+                "IsConversionBuff": false,
+                "Attribute": 0,
+                "Skill": 0,
+                "ExtraAttr": 101,
+                "AddValue": "4",
+                "IsRemove": true,
+                "SourceKey": null
+              }
+            ]
+          }
+        ],
         "EnableOverrideDesc": true,
         "OverrideDesc": {
           "TarKey": "valenna.Item.885216.EquipmentConfigData.OverrideDesc",
           "SheetKey": "",
-          "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n<color=#55D8EF>[装备时]</color> ⁣交涉+5⁤。\n<color=#55D8EF>[装备时]</color> ⁣体质+10⁤。",
+          "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n<color=#55D8EF>[装备时]</color> ⁣交涉+5⁤，<color=#AAC4D2>护甲</color>⁣+1⁤，⁣最大生命值+4⁤。\n<color=#55D8EF>[装备时]</color> ⁣体质+10⁤。",
           "Characteristic": null
         },
         "Arrts": [
@@ -86,6 +121,53 @@
             "RoleSkill": {
               "Type": 403,
               "Value": "5",
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "RoleSystemAttr": {
+              "Type": 0,
+              "Value": null,
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "ExDiceData": {
+              "ExploreSkill": {
+                "Type": 0,
+                "ChangeAll": false,
+                "IsTemp": false,
+                "Value": 0
+              },
+              "HeroAttribute": {
+                "Type": 0,
+                "ChangeAll": false,
+                "IsTemp": false,
+                "Value": 0
+              },
+              "ExtraAttribute": {
+                "Type": 0,
+                "ChangeAll": false,
+                "IsTemp": false,
+                "Value": 0
+              }
+            }
+          },
+          {
+            "IsTrackSource": true,
+            "RoleAttr": {
+              "Type": 0,
+              "Value": null,
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "RoleExAttr": {
+              "Type": 112,
+              "Value": "1",
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "RoleSkill": {
+              "Type": 0,
+              "Value": null,
               "IsRatio": false,
               "Ratio": 0
             },

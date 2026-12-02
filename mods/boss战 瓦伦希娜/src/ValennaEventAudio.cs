@@ -14,6 +14,7 @@ namespace ValennaBattle
     {
         private const string BurstFile = "震颤引爆.ogg";
         private static readonly string[] BossEntrance = { "技能音频/2阶段中 拇指子辈 无法战斗并独自战斗时.ogg" };
+        private static readonly string[] Overheat = { "技能音频/带有过热的预知眼(buff)，回合开始时.ogg" };
         private static readonly string[] Success = {
             "技能音频/使用 闪避技能 成功闪避时.ogg",
             "技能音频/使用 闪避技能 成功闪避时 若对方为维吉里乌斯 1.ogg"
@@ -36,7 +37,7 @@ namespace ValennaBattle
         private readonly List<AudioClip> _owned = new List<AudioClip>();
         private readonly List<(AudioManager Manager, uint Handle)> _playing =
             new List<(AudioManager, uint)>();
-        private (AudioManager Manager, uint Handle) _dodgeVoice;
+        private (AudioManager Manager, uint Handle) _prescienceVoice;
 
         private ValennaEventAudio(BattleFightContent fight, string resource)
         {
@@ -54,7 +55,7 @@ namespace ValennaBattle
             string root = Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(ValennaPlugin.Instance.Info.Location)), "resource");
             var bank = new ValennaEventAudio(fight, root);
             _current = bank;
-            foreach (string file in new[] { BurstFile }.Concat(Success).Concat(Failure).Concat(BossEntrance))
+            foreach (string file in new[] { BurstFile }.Concat(Success).Concat(Failure).Concat(BossEntrance).Concat(Overheat))
                 bank._files[file] = bank.Load(Path.Combine(root, "sound", file));
             return bank._files[BurstFile];
         }
@@ -74,7 +75,13 @@ namespace ValennaBattle
         internal static void PlayDodge(BattleRole role, bool evaded)
         {
             _ = Prepare();
-            if (_current != null) _ = _current.PlayVoice(role, evaded ? Success : Failure, isDodge: true);
+            if (_current != null) _ = _current.PlayVoice(role, evaded ? Success : Failure, isPrescience: true);
+        }
+
+        internal static void PlayOverheat(BattleRole role)
+        {
+            _ = Prepare();
+            if (_current != null) _ = _current.PlayVoice(role, Overheat, isPrescience: true);
         }
 
         internal static void PlayBossEntrance(BattleRole role)
@@ -83,18 +90,18 @@ namespace ValennaBattle
             if (_current != null) _ = _current.PlayVoice(role, BossEntrance);
         }
 
-        private async Task PlayVoice(BattleRole role, string[] pool, bool isDodge = false)
+        private async Task PlayVoice(BattleRole role, string[] pool, bool isPrescience = false)
         {
             try
             {
-                if (isDodge && IsPlaying(_dodgeVoice)) return;
+                if (isPrescience && IsPlaying(_prescienceVoice)) return;
                 await Task.WhenAll(pool.Select(file => _files[file]));
-                if (!IsActive() || role?.Model == null || (isDodge && IsPlaying(_dodgeVoice))) return;
+                if (!IsActive() || role?.Model == null || (isPrescience && IsPlaying(_prescienceVoice))) return;
                 string[] playable = pool.Where(file => _files[file].Result != null && _subtitles.ContainsKey(file)).ToArray();
                 if (playable.Length == 0) return;
                 string chosen = playable[Random.Next(playable.Length)];
                 AudioClip clip = _files[chosen].Result;
-                if (Play(clip, isDodge)) StrikeVoiceCaption.Show(role, _subtitles[chosen].ForLanguage(), clip.length);
+                if (Play(clip, isPrescience)) StrikeVoiceCaption.Show(role, _subtitles[chosen].ForLanguage(), clip.length);
             }
             catch (Exception error) { ValennaPlugin.Instance.Warn($"预知眼语音播放失败。{error.Message}"); }
         }
@@ -139,7 +146,7 @@ namespace ValennaBattle
             catch (Exception error) { ValennaPlugin.Instance.Warn($"震颤引爆音效播放失败。{error.Message}"); }
         }
 
-        private bool Play(AudioClip clip, bool isDodge)
+        private bool Play(AudioClip clip, bool isPrescience)
         {
             if (!PrefabSingleton<AudioManager>.HasInstance) return false;
             var manager = PrefabSingleton<AudioManager>.Instance;
@@ -147,7 +154,7 @@ namespace ValennaBattle
             if (handle == 0) return false;
             var voice = (manager, handle);
             _playing.Add(voice);
-            if (isDodge) _dodgeVoice = voice;
+            if (isPrescience) _prescienceVoice = voice;
             return true;
         }
 

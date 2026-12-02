@@ -20,7 +20,7 @@
       "ItemEffectDes": {
         "TarKey": "valenna.Item.885214.ItemEffectDes",
         "SheetKey": "",
-        "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n满装⁣3支⁤。\n<color=#55D8EF>[品味雪茄]</color> 消耗⁣1支⁤，花费⁣1小时⁤，恢复⁣1D2点精神值⁤。\n<color=#55D8EF>[叼在嘴里]</color> 保留雪茄，精神值不变。",
+        "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n满装⁣3支⁤。\n<color=#55D8EF>[装备时]</color> 探索每回合恢复⁣1点精神值⁤。\n<color=#55D8EF>[使用时]</color> 消耗⁣1点充能⁤，恢复⁣4点精神值⁤。战斗中也可使用。",
         "Characteristic": null
       },
       "IconPathReference": {
@@ -43,7 +43,7 @@
       "TagList": [],
       "ItemAttrValue": [],
       "MythicalId": 0,
-      "ItemType": 1,
+      "ItemType": 3,
       "ItemStaticAffixList": [],
       "ItemDynamicAffixList": [],
       "IsBindCharacter": false,
@@ -53,7 +53,7 @@
         {
           "ExploreSkill": 0,
           "UseTag": 1002,
-          "LimitType": 2,
+          "LimitType": 3,
           "TargetSelect": 1,
           "CanSelectDeathRole": false,
           "TargetFilter": {
@@ -112,7 +112,7 @@
                     },
                     "RoleExAttr": {
                       "Type": 102,
-                      "Value": "1D2",
+                      "Value": "4",
                       "IsRatio": false,
                       "Ratio": 0
                     },
@@ -159,13 +159,109 @@
           "OverrideDesc": {
             "TarKey": "valenna.Item.885214.ConfigData.0.OverrideDesc",
             "SheetKey": "",
-            "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n满装⁣3支⁤。\n<color=#55D8EF>[品味雪茄]</color> 消耗⁣1支⁤，花费⁣1小时⁤，恢复⁣1D2点精神值⁤。\n<color=#55D8EF>[叼在嘴里]</color> 保留雪茄，精神值不变。",
+            "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n满装⁣3支⁤。\n<color=#55D8EF>[装备时]</color> 探索每回合恢复⁣1点精神值⁤。\n<color=#55D8EF>[使用时]</color> 消耗⁣1点充能⁤，恢复⁣4点精神值⁤。战斗中也可使用。",
             "Characteristic": null
           },
           "IgnoreInfoDesc": false
         }
       ],
-      "EquipmentConfigData": null,
+      "EquipmentConfigData": {
+        "__type": "MOD.EquipConfigData,Assembly-CSharp",
+        "EquipType": 0,
+        "ShowConfirmEquipPopup": false,
+        "ConfirmEquipDesc": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "InfoDatas": [
+          {
+            "DisableTrigger": false,
+            "TriggerType": 21,
+            "ItemCheckList": [],
+            "BaseOptions": [
+              {
+                "__type": "MOD.Item_RoleAttrOption,Assembly-CSharp",
+                "IsRemove": false,
+                "SourceKey": null,
+                "Datas": [
+                  {
+                    "IsTrackSource": false,
+                    "RoleAttr": {
+                      "Type": 0,
+                      "Value": null,
+                      "IsRatio": false,
+                      "Ratio": 0
+                    },
+                    "RoleExAttr": {
+                      "Type": 102,
+                      "Value": "1",
+                      "IsRatio": false,
+                      "Ratio": 0
+                    },
+                    "RoleSkill": {
+                      "Type": 0,
+                      "Value": null,
+                      "IsRatio": false,
+                      "Ratio": 0
+                    },
+                    "RoleSystemAttr": {
+                      "Type": 0,
+                      "Value": null,
+                      "IsRatio": false,
+                      "Ratio": 0
+                    },
+                    "ExDiceData": {
+                      "ExploreSkill": {
+                        "Type": 0,
+                        "ChangeAll": false,
+                        "IsTemp": false,
+                        "Value": 0
+                      },
+                      "HeroAttribute": {
+                        "Type": 0,
+                        "ChangeAll": false,
+                        "IsTemp": false,
+                        "Value": 0
+                      },
+                      "ExtraAttribute": {
+                        "Type": 0,
+                        "ChangeAll": false,
+                        "IsTemp": false,
+                        "Value": 0
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "EnableOverrideDesc": true,
+        "OverrideDesc": {
+          "TarKey": "valenna.Item.885214.EquipmentConfigData.OverrideDesc",
+          "SheetKey": "",
+          "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n满装⁣3支⁤。\n<color=#55D8EF>[装备时]</color> 探索每回合恢复⁣1点精神值⁤。\n<color=#55D8EF>[使用时]</color> 消耗⁣1点充能⁤，恢复⁣4点精神值⁤。战斗中也可使用。",
+          "Characteristic": null
+        },
+        "Arrts": [],
+        "Skills": [],
+        "Def": {
+          "FxPath": null,
+          "PointType": 0,
+          "AudioClip": {
+            "AudioRes": null,
+            "AudioReference": {
+              "ReferenceType": 0,
+              "Key": null
+            },
+            "Volume": 1,
+            "FadeTime": 1
+          },
+          "ArmorValue": 0
+        }
+      },
       "ThrowConfigData": {
         "CanThrowOnNoCharge": false,
         "PlayThrowAnim": false,

@@ -130,6 +130,7 @@ namespace ValennaBattle
     public static class StrikeProfiles
     {
         public const int TraitId = 885141;
+        public const int PartnerBaseStrength = 55;
         public const int PartnerStrengthIncrease = 20;
         public const int PartnerWillpowerIncrease = 10;
         public const float AttackDbMultiplier = 1f;

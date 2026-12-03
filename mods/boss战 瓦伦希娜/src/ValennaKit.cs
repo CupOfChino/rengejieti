@@ -14,6 +14,8 @@ namespace ValennaBattle
     {
         private const string LegacyStats = "valenna_legacy_bases";
         private const string PartnerStatBonus = "valenna_partner_stat_bonus";
+        private const string PartnerStrengthBonus = "valenna_partner_strength_bonus";
+        private const int PreviousPartnerBaseStrength = 60;
         private static readonly int[] InitialTraits =
         {
             StrikeProfiles.TraitId, StrikeProfiles.PrescienceTraitId, StrikeProfiles.DisgraceTraitId,
@@ -82,7 +84,6 @@ namespace ValennaBattle
                     // 旧伙伴的基础面板已经计入这些数值，先还原特质加减值。
                     var offsets = new List<ChangeAttrData>
                     {
-                        new ChangeAttrData(EHeroAttribute.STR, "5", true),
                         new ChangeAttrData(EHeroAttribute.CON, "10", true),
                         new ChangeAttrData(EHeroAttribute.POW, "-10", true),
                         new ChangeAttrData(EExploreSkill.Combat, "5", true),
@@ -203,16 +204,36 @@ namespace ValennaBattle
 
         private static async Task ApplyPartnerStatBonus(RoleData data)
         {
-            foreach (var bonus in new[] {
-                (Attr: EHeroAttribute.STR, Amount: StrikeProfiles.PartnerStrengthIncrease),
-                (Attr: EHeroAttribute.POW, Amount: StrikeProfiles.PartnerWillpowerIncrease)
-            })
+            var attributes = data.Attribute?.AttrDict;
+            if (attributes == null) return;
+
+            if (attributes.TryGetValue(EHeroAttribute.STR, out var strength) && MigratePartnerStrength(strength))
             {
-                if (data.Attribute?.AttrDict == null || !data.Attribute.AttrDict.TryGetValue(bonus.Attr, out var value) ||
-                    value._sources.Exists(entry => entry.Key == PartnerStatBonus)) continue;
-                await data.ChangeAttr(true, new ChangeAttrData(bonus.Attr, bonus.Amount.ToString(), true),
-                    PartnerStatBonus, playAnim: false, showChangeTip: false);
+                await data.ChangeAttr(true,
+                    new ChangeAttrData(EHeroAttribute.STR, StrikeProfiles.PartnerStrengthIncrease.ToString(), true),
+                    PartnerStrengthBonus, playAnim: false, showChangeTip: false);
             }
+            if (attributes.TryGetValue(EHeroAttribute.POW, out var will) &&
+                !will._sources.Exists(entry => entry.Key == PartnerStatBonus))
+                await data.ChangeAttr(true,
+                    new ChangeAttrData(EHeroAttribute.POW, StrikeProfiles.PartnerWillpowerIncrease.ToString(), true),
+                    PartnerStatBonus, playAnim: false, showChangeTip: false);
+        }
+
+        private static bool MigratePartnerStrength(DiceVariableData strength)
+        {
+            if (strength._sources.Exists(entry => entry.Key == PartnerStrengthBonus)) return false;
+
+            // 最旧的存档从 55 起算，额外 +5 来自旧迁移。后续旧模板把这 5 点写进了基础力量。
+            bool hadLegacyOffset = HasTrackedValue(strength, LegacyStats, 5);
+            bool hadPreviousBonus = HasTrackedValue(strength, PartnerStatBonus, StrikeProfiles.PartnerStrengthIncrease);
+            if (!hadLegacyOffset && (hadPreviousBonus || strength._baseValue == PreviousPartnerBaseStrength))
+                strength.Assign(Math.Max(strength._minValue,
+                    strength._baseValue + StrikeProfiles.PartnerBaseStrength - PreviousPartnerBaseStrength));
+
+            strength.Remove(LegacyStats);
+            strength.Remove(PartnerStatBonus);
+            return true;
         }
 
         private static HashSet<string> ActiveSourceKeys(RoleData data) =>

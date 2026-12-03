@@ -133,7 +133,10 @@ namespace ValennaBattle
                 if (stun?.Config == null) return;
                 await target.AddBuff(source, stun);
                 if (ReferenceEquals(target.GetBuff(StrikeProfiles.StunnedId), stun))
+                {
                     fight.Stuns[target] = (stun, battle.Round + 1);
+                    TremorBurstDisplay.TrackStun(target, stun);
+                }
             }
             finally { fight.Values.Remove(target); }
         }
@@ -144,7 +147,6 @@ namespace ValennaBattle
             BuffData tremor = scorch ?? target.GetBuff(StrikeProfiles.TremorId);
             if (tremor == null || tremor.CurLayer <= 0 || tremor.DisableBuff || target.IsDeath) return;
 
-            ValennaEventAudio.PlayBurst(target);
             int layers = tremor.CurLayer;
             int extraCost = BurstExtraCost(layers);
             bool enhanced = extraCost > 0;
@@ -154,7 +156,6 @@ namespace ValennaBattle
             int threshold = Math.Max(0, target.Data.GetAttributeValue(EHeroAttribute.POW));
             int gain = BurstStaggerGain(layers, threshold, enhanced);
             int increase = Accumulate(fight, target, gain, threshold, holdThreshold: false, out bool full);
-            TremorBurstDisplay.Show(target, scorch != null, increase);
             if (full) await ApplyStun(fight, source, target, battle);
             ValennaKit.RewardBurst(source);
 
@@ -162,18 +163,33 @@ namespace ValennaBattle
             if (burning > 0 && ReferenceEquals(target.GetBuff(StrikeProfiles.BurnId), burn))
                 await burn.ChangeLayer(target, -1);
 
-            if (scorch == null || target.IsDeath) return;
+            if (scorch == null || target.IsDeath)
+            {
+                PresentBurst(target, increase, scorch == null ? null : 0);
+                return;
+            }
 
             int damage = ScorchBurstDamage(layers, burning, enhanced);
-            if (damage <= 0) return;
+            if (damage <= 0)
+            {
+                PresentBurst(target, increase, 0);
+                return;
+            }
             var fire = new DamageData { DamageType = EDamageType.Explosion, Value = damage.ToString() };
             var additional = new DamageAdditionalData
             {
                 SourceType = EDamageSourceType.Buff, EnableChangeDamageValue = true
             };
-            int result = BattleHelper.CalculationDamage(fire, source, target, additional);
+            int result = Math.Max(0, BattleHelper.CalculationDamage(fire, source, target, additional));
+            PresentBurst(target, increase, result);
             var hit = new RoleHitData(fire, additional, result, 0, false) { Attacker = source, Target = target };
-            await target.SetDamage((uint)Math.Max(0, result), hitData: hit);
+            await target.SetDamage((uint)result, hitData: hit);
+        }
+
+        private static void PresentBurst(BattleRole target, int increase, int? scorchDamage)
+        {
+            ValennaEventAudio.PlayBurst(target);
+            TremorBurstDisplay.Show(target, increase, scorchDamage);
         }
 
         private static int BurstExtraCost(int layers) =>
@@ -198,7 +214,7 @@ namespace ValennaBattle
         private static class LeiBurstApplied
         {
             private static void Prefix(Buff_RoleAttrOption __instance, BuffData __0, BattleRole __1,
-                out (BattleFightContent Battle, BattleRole Source, RoleData Data, int Willpower) __state)
+                out (BattleFightContent Battle, BattleRole Source, RoleData Data, int Willpower, int Hp) __state)
             {
                 __state = default;
                 if (!BattleHelper.IsInBattle || __1?.Data == null || __0 == null || __0.CurLayer <= 0) return;
@@ -215,20 +231,19 @@ namespace ValennaBattle
                 BuffData mark = __1.GetBuff(LeiBurst);
                 if (mark == null || !fight.LeiBursts.TryGetValue(mark, out BattleRole source)) return;
 
-                ValennaEventAudio.PlayBurst(__1);
-                __state = (battle, source, __1.Data, __1.Data.GetAttributeValue(EHeroAttribute.POW));
+                __state = (battle, source, __1.Data, __1.Data.GetAttributeValue(EHeroAttribute.POW), __1.Data.Hp.Value);
             }
 
             private static void Postfix(BuffData __0, BattleRole __1,
-                (BattleFightContent Battle, BattleRole Source, RoleData Data, int Willpower) __state, ref Task __result)
+                (BattleFightContent Battle, BattleRole Source, RoleData Data, int Willpower, int Hp) __state, ref Task __result)
             {
                 if (__state.Data == null) return;
                 __result = RecordAfter(__result, __state.Source, __1, __0.Id == LeiScorch, __state.Battle,
-                    __state.Data, __state.Willpower);
+                    __state.Data, __state.Willpower, __state.Hp);
             }
 
             private static async Task RecordAfter(Task original, BattleRole source, BattleRole target, bool scorching,
-                BattleFightContent battle, RoleData data, int willpowerBefore)
+                BattleFightContent battle, RoleData data, int willpowerBefore, int hpBefore)
             {
                 await original;
                 if (battle == null || !ReferenceEquals(BattleHelper.FightContent, battle) ||
@@ -237,7 +252,7 @@ namespace ValennaBattle
                 int gain = Math.Max(0, willpowerBefore - data.GetAttributeValue(EHeroAttribute.POW));
                 StunMeters fight = Meters.GetValue(battle, _ => new StunMeters());
                 int increase = Accumulate(fight, target, gain, willpowerBefore, holdThreshold: true, out bool full);
-                TremorBurstDisplay.Show(target, scorching, increase);
+                PresentBurst(target, increase, scorching ? Math.Max(0, hpBefore - data.Hp.Value) : null);
                 if (full) await ApplyStun(fight, source, target, battle);
             }
         }
@@ -385,10 +400,17 @@ namespace ValennaBattle
 
     internal sealed class TremorBurstDisplay : MonoBehaviour
     {
-        private const float IconDuration = 0.50f;
-        private const float GainDuration = 0.68f;
-        private const float GainSpacing = 0.075f;
+        private const float GainDuration = 1.03f;
+        private const float GainSpacing = 0.14f;
+        private const float BurstRowGap = 6f;
+        private const float NumberColumnGap = 10f;
+        private const float NumberColumnWidth = 168f;
+        private const float NoticeHalfHeight = 12f;
+        private const float NoticeGap = 2f;
+        private static readonly Color Gold = new Color32(255, 214, 69, 255);
+        private static readonly Color Ink = new Color32(19, 13, 9, 255);
         private static Font _font;
+        private static Font _numberFont;
         private readonly List<GainPopup> _gains = new List<GainPopup>();
         private BattleRole _target;
         private BattleFightContent _fight;
@@ -400,16 +422,24 @@ namespace ValennaBattle
         private SpriteRenderer _gaugeFill;
         private bool _scorching;
         private BattleRole _opposingValenna;
+        private RectTransform _overlay;
+        private RectTransform _numbersOverlay;
+        private RectTransform _stunBadge;
+        private BuffData _burstStun;
 
         private sealed class GainPopup
         {
             internal int Value;
-            internal int Lane;
             internal float Starts;
-            internal bool Scorching;
-            internal SpriteRenderer Icon;
-            internal Text Text;
-            internal Outline Outline;
+            internal int? ScorchDamage;
+            internal RectTransform Numbers;
+            internal RectTransform Notice;
+            internal CanvasGroup NumberFade;
+            internal CanvasGroup NoticeFade;
+            internal float HalfWidth;
+            internal float NumberHalfHeight;
+            internal float NoticeOffset => NumberHalfHeight + NoticeGap + NoticeHalfHeight;
+            internal float Height => NumberHalfHeight + NoticeOffset + NoticeHalfHeight;
         }
 
         internal static void RefreshCombatants(BattleFightContent fight)
@@ -439,22 +469,26 @@ namespace ValennaBattle
 
         internal static void Watch(BattleRole target) => GetDisplay(target);
 
-        internal static void Show(BattleRole target, bool scorching, int increase)
+        internal static void TrackStun(BattleRole target, BuffData stun)
+        {
+            TremorBurstDisplay display = GetDisplay(target);
+            if (display != null) display._burstStun = stun;
+        }
+
+        internal static void Show(BattleRole target, int increase, int? scorchDamage)
         {
             TremorBurstDisplay burst = GetDisplay(target);
             if (burst == null) return;
 
-            burst._scorching = scorching;
+            burst._scorching = scorchDamage.HasValue;
             float now = Time.unscaledTime;
             GainPopup previous = burst._gains.Count == 0 ? null : burst._gains[burst._gains.Count - 1];
             burst._gains.Add(new GainPopup
             {
                 Value = increase,
-                Scorching = scorching,
-                Lane = previous == null ? 0 : (previous.Lane + 1) % 5,
+                ScorchDamage = scorchDamage,
                 Starts = previous == null ? now : Mathf.Max(now, previous.Starts + GainSpacing)
             });
-            if (burst.isActiveAndEnabled) burst.LateUpdate();
         }
 
         private static TremorBurstDisplay GetDisplay(BattleRole target)
@@ -486,111 +520,255 @@ namespace ValennaBattle
         {
             if (!BattleHelper.IsInBattle || !Matches(BattleHelper.FightContent, _target) ||
                 _fight.IsRestartBattleBreak || _fight.IsGiveUpBattleBreak || _target.Model != _model ||
-                !IsTargetable(_target))
+                _target.IsRemoved)
             {
                 Close();
                 return;
             }
 
-            float progress = ValennaTremor.StunProgress(_fight, _target);
-            bool showGauge = progress > 0f || ValennaTremor.CountLayers(_target) > 0 || IsTargetable(_opposingValenna);
+            bool alive = IsTargetable(_target);
+            float progress = alive ? ValennaTremor.StunProgress(_fight, _target) : 0f;
+            bool showGauge = alive &&
+                (progress > 0f || ValennaTremor.CountLayers(_target) > 0 || IsTargetable(_opposingValenna));
             if (showGauge) UpdateGauge(progress);
             else HideGauge();
-            UpdateGains();
-            if (!showGauge && _gains.Count == 0) Close();
+            // 看本次引爆实际挂上的昏迷。其它来源的昏迷和移除后重挂的昏迷各自独立。
+            bool stunned = alive && _burstStun != null && !_burstStun.DisableBuff &&
+                ReferenceEquals(_target.GetBuff(StrikeProfiles.StunnedId), _burstStun);
+            if (_gains.Count > 0 || stunned || _stunBadge != null) UpdatePopups(stunned);
+            if (!showGauge && _gains.Count == 0 && !stunned) Close();
         }
 
-        private void UpdateGains()
+        private void UpdatePopups(bool stunned)
         {
-            HUDElement hud = _model.Hud;
-            RectTransform bar = hud?.Image_HPBG?.rectTransform;
+            float now = Time.unscaledTime;
             for (int index = _gains.Count - 1; index >= 0; index--)
             {
                 GainPopup popup = _gains[index];
-                float age = Time.unscaledTime - popup.Starts;
-                if (age < 0f) continue;
-                if (age >= GainDuration)
-                {
-                    if (popup.Icon != null) Destroy(popup.Icon.gameObject);
-                    if (popup.Text != null) Destroy(popup.Text.gameObject);
-                    _gains.RemoveAt(index);
-                    continue;
-                }
-                if (popup.Text != null) popup.Text.enabled = true;
-                int lane = (popup.Lane + 1) / 2 * (popup.Lane % 2 == 0 ? 1 : -1);
-                if (age < IconDuration) UpdateIcon(popup, age, lane);
-                else if (popup.Icon != null)
-                {
-                    Destroy(popup.Icon.gameObject);
-                    popup.Icon = null;
-                }
-                if (bar == null || bar.parent == null) continue;
-                if (popup.Text == null)
-                {
-                    var obj = new GameObject("ValennaTremorGain", typeof(RectTransform), typeof(CanvasRenderer),
-                        typeof(Text), typeof(Outline));
-                    var rect = (RectTransform)obj.transform;
-                    rect.SetParent(bar.parent, false);
-                    rect.SetAsLastSibling();
-                    rect.sizeDelta = new Vector2(96f, 56f);
-                    popup.Text = obj.GetComponent<Text>();
-                    if (_font == null && hud.Text_HP?.font == null)
-                        _font = Font.CreateDynamicFontFromOSFont("Arial", 54);
-                    popup.Text.font = hud.Text_HP?.font ?? _font;
-                    popup.Text.fontSize = 44;
-                    popup.Text.fontStyle = FontStyle.Bold;
-                    popup.Text.alignment = TextAnchor.MiddleCenter;
-                    popup.Text.raycastTarget = false;
-                    popup.Text.text = popup.Value.ToString(CultureInfo.InvariantCulture);
-                    popup.Outline = obj.GetComponent<Outline>();
-                    popup.Outline.effectDistance = new Vector2(2f, -2f);
-                }
-                Rect health = bar.rect;
-                float scale = Mathf.Clamp(health.width, 52f, 310f) / 150f;
-                float progress = Mathf.Clamp01(age / GainDuration);
-                popup.Text.rectTransform.position = bar.TransformPoint(new Vector3(
-                    health.center.x + 43f * scale * lane,
-                    health.yMax + scale * (30f + 34f * progress + 9f * (popup.Lane % 2))));
-                float pop = Mathf.Lerp(1.18f, 0.9f, Mathf.Clamp01(age / 0.14f));
-                popup.Text.rectTransform.localScale = Vector3.one * scale * pop;
-                float alpha = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.36f, GainDuration, age));
-                popup.Text.color = new Color(0.06f, 0.04f, 0.02f, alpha);
-                popup.Outline.useGraphicAlpha = false;
-                popup.Outline.effectColor = new Color(1f, 0.81f, 0.20f, alpha);
+                if (now - popup.Starts < GainDuration) continue;
+                if (popup.Numbers != null) Destroy(popup.Numbers.gameObject);
+                if (popup.Notice != null) Destroy(popup.Notice.gameObject);
+                _gains.RemoveAt(index);
             }
-        }
 
-        private void UpdateIcon(GainPopup popup, float elapsed, int lane)
-        {
+            if (!stunned && _stunBadge != null && _stunBadge.gameObject.activeSelf)
+                _stunBadge.gameObject.SetActive(false);
+            if (_gains.Count == 0 && !stunned) return;
+
             SpriteRenderer body = _model.SpriteRender;
-            Sprite art = popup.Scorching ? StrikeArt.ScorchBurstIcon : StrikeArt.TremorBurstIcon;
-            if (body == null || body.sprite == null || art == null)
+            Camera camera = BattleHelper.BattleCam ?? Camera.main;
+            if (body == null || body.sprite == null || !body.enabled || camera == null)
             {
-                if (popup.Icon != null) popup.Icon.enabled = false;
+                if (_overlay != null) _overlay.gameObject.SetActive(false);
                 return;
             }
 
-            if (popup.Icon == null) popup.Icon = new GameObject("ValennaTremorBurstIcon").AddComponent<SpriteRenderer>();
-            SpriteRenderer icon = popup.Icon;
-            if (icon.transform.parent != body.transform) icon.transform.SetParent(body.transform, false);
-            icon.gameObject.layer = body.gameObject.layer;
-            icon.sprite = art;
-            icon.sortingLayerID = body.sortingLayerID;
-            icon.sortingOrder = body.sortingOrder + 4 + popup.Lane;
-            icon.enabled = true;
+            if (_overlay == null) BuildOverlay();
+            Vector3 bodyPoint = _model.Trans_Center != null ? _model.CenterPos : body.bounds.center;
+            Vector3 projected = camera.WorldToScreenPoint(bodyPoint);
+            Vector2 center = default;
+            bool visible = projected.z > 0f &&
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(_overlay, projected, null, out center);
+            if (_overlay.gameObject.activeSelf != visible) _overlay.gameObject.SetActive(visible);
+            if (!visible) return;
 
-            Bounds bounds = body.bounds;
-            float height = Mathf.Clamp(bounds.size.y, 0.45f, 2.45f);
-            icon.transform.position = bounds.center + Vector3.right * (0.135f * lane * height);
-            float pop = Mathf.Lerp(1.15f, 1f, Mathf.Clamp01(elapsed / 0.14f));
-            Vector3 artSize = art.bounds.size;
-            float scale = height * 0.29f * pop /
-                Mathf.Max(artSize.x, artSize.y);
-            Vector3 parentScale = body.transform.lossyScale;
-            icon.transform.localScale = new Vector3(scale / Mathf.Max(0.001f, Mathf.Abs(parentScale.x)),
-                scale / Mathf.Max(0.001f, Mathf.Abs(parentScale.y)), 1f);
-            float alpha = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.18f, IconDuration, elapsed));
-            icon.color = new Color(1f, 1f, 1f, alpha);
+            if (stunned) UpdateStunBadge(center);
+            UpdateBurstStack(center, now);
+        }
+
+        private void UpdateBurstStack(Vector2 center, float now)
+        {
+            int count = 0;
+            while (count < _gains.Count && _gains[count].Starts <= now) count++;
+            if (count == 0) return;
+
+            // 用图标和数字的实际占位排紧每行，保留引爆提示的晃动空间。
+            const float margin = 12f;
+            Rect limits = _overlay.rect;
+            if (limits.width <= 2f * margin || limits.height <= 2f * margin) return;
+            float height = (count - 1) * BurstRowGap;
+            float halfWidth = 0f;
+            for (int index = 0; index < count; index++)
+            {
+                GainPopup popup = _gains[index];
+                if (popup.Numbers == null) BuildGain(popup);
+                height += popup.Height;
+                halfWidth = Mathf.Max(halfWidth, popup.HalfWidth);
+            }
+            float scale = Mathf.Min(1f, Mathf.Min(
+                (limits.width - 2f * margin) / (2f * halfWidth),
+                (limits.height - 2f * margin) / height));
+            float x = Mathf.Clamp(center.x, limits.xMin + halfWidth * scale + margin,
+                limits.xMax - halfWidth * scale - margin);
+            GainPopup newest = _gains[count - 1];
+            float rise = 28f * Mathf.Clamp01((now - newest.Starts) / GainDuration);
+            float bottomY = Mathf.Clamp(center.y + 86f + rise - (newest.Height - newest.NumberHalfHeight) * scale,
+                limits.yMin + margin, limits.yMax - height * scale - margin);
+            float rowTop = bottomY + height * scale;
+            for (int index = 0; index < count; index++)
+            {
+                GainPopup popup = _gains[index];
+                float age = now - popup.Starts;
+                Vector2 position = new Vector2(x, rowTop - popup.NumberHalfHeight * scale);
+                float wobble = Mathf.Sin(age * 63f) * 8f * (1f - Mathf.Clamp01(age / 0.44f));
+                popup.Numbers.anchoredPosition = position;
+                popup.Notice.anchoredPosition = position + new Vector2(wobble, -popup.NoticeOffset) * scale;
+                popup.NumberFade.alpha = popup.NoticeFade.alpha =
+                    1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.56f, GainDuration, age));
+                popup.Numbers.localScale = popup.Notice.localScale = Vector3.one * scale;
+                rowTop -= (popup.Height + BurstRowGap) * scale;
+            }
+        }
+
+        private void BuildOverlay()
+        {
+            var node = new GameObject("ValennaTremorOverlay", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
+            _overlay = (RectTransform)node.transform;
+            Canvas canvas = node.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingLayerName = "UI";
+            canvas.sortingOrder = 29980;
+            var scaler = node.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.matchWidthOrHeight = 0.5f;
+
+            _numbersOverlay = NewRect("TremorNumberOverlay", _overlay);
+            _numbersOverlay.anchorMin = Vector2.zero;
+            _numbersOverlay.anchorMax = Vector2.one;
+            _numbersOverlay.offsetMin = _numbersOverlay.offsetMax = Vector2.zero;
+            var numberCanvas = _numbersOverlay.gameObject.AddComponent<Canvas>();
+            numberCanvas.overrideSorting = true;
+            numberCanvas.sortingLayerID = canvas.sortingLayerID;
+            numberCanvas.sortingOrder = short.MaxValue;
+        }
+
+        private void BuildGain(GainPopup popup)
+        {
+            popup.Numbers = NewRect("ValennaTremorNumbers", _numbersOverlay);
+            popup.NumberFade = FadeGroup(popup.Numbers);
+            float availableWidth = popup.ScorchDamage.HasValue ? NumberColumnWidth : 2f * NumberColumnWidth;
+            var gain = BuildNumber(popup.Numbers, popup.Value, 66, Ink, Gold, StrikeArt.StaggerNib, availableWidth);
+            Vector2 size = gain.Size;
+            if (popup.ScorchDamage is int damage)
+            {
+                var heat = BuildNumber(popup.Numbers, damage, 54, new Color32(142, 36, 30, 255), Color.white,
+                    StrikeArt.ScorchBurstIcon, availableWidth);
+                gain.Row.anchoredPosition = new Vector2(-(heat.Size.x + NumberColumnGap) * 0.5f, 0f);
+                heat.Row.anchoredPosition = new Vector2((gain.Size.x + NumberColumnGap) * 0.5f, 0f);
+                size = new Vector2(gain.Size.x + NumberColumnGap + heat.Size.x, Mathf.Max(gain.Size.y, heat.Size.y));
+            }
+
+            popup.Notice = NewRect("BurstNotice", _overlay);
+            popup.NoticeFade = FadeGroup(popup.Notice);
+            Text notice = NewLabel(popup.Notice, ValennaText.IsEnglish ? "Tremor Burst!" : "震颤引爆！",
+                PopupFont(), 25, Gold, Ink, 1.6f);
+            PositionWithIcon(notice, StrikeArt.TremorBurstIcon, 24f, 0f);
+            popup.NumberHalfHeight = size.y * 0.5f;
+            popup.HalfWidth = Mathf.Max(size.x * 0.5f, (notice.rectTransform.sizeDelta.x + 28f) * 0.5f + 8f);
+        }
+
+        private static CanvasGroup FadeGroup(RectTransform node)
+        {
+            var group = node.gameObject.AddComponent<CanvasGroup>();
+            group.blocksRaycasts = false;
+            group.interactable = false;
+            return group;
+        }
+
+        private static (RectTransform Row, Vector2 Size) BuildNumber(RectTransform parent, int value, int size,
+            Color fill, Color border, Sprite icon, float availableWidth)
+        {
+            // 血条字体可能是定尺寸的位图字体。大号数字单独用可缩放的动态字体。
+            if (_numberFont == null)
+                _numberFont = Font.CreateDynamicFontFromOSFont(new[] { "Arial", "Segoe UI", "Tahoma" }, 64);
+            RectTransform row = NewRect("Number", parent);
+            Text label = NewLabel(row, value.ToString(CultureInfo.InvariantCulture), _numberFont ?? PopupFont(),
+                size, fill, border, 4.0f);
+            float iconSize = size * 0.85f;
+            PositionWithIcon(label, icon, iconSize, 0f);
+            float width = label.rectTransform.sizeDelta.x + (icon == null ? 0f : iconSize + 4f) + 8f;
+            float height = Mathf.Max(size * 0.78f + 8f, iconSize);
+            float scale = Mathf.Min(availableWidth / width, Mathf.Lerp(1f, CriticalDamageNumbers.ScaleFor(value), 0.30f));
+            row.localScale = Vector3.one * scale;
+            return (row, new Vector2(width, height) * scale);
+        }
+
+        private void UpdateStunBadge(Vector2 center)
+        {
+            if (_stunBadge == null)
+            {
+                _stunBadge = NewRect("ValennaStaggered", _overlay);
+                NewIcon(_stunBadge, StrikeArt.StaggerBadge, Vector2.zero, new Vector2(144f, 144f));
+                Text caption = NewLabel(_stunBadge, ValennaText.IsEnglish ? "STAGGERED" : "陷入混乱",
+                    PopupFont(), 26, Color.white, Ink, 1.8f);
+                caption.rectTransform.anchoredPosition = new Vector2(0f, 1f);
+                caption.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 12f);
+            }
+            _stunBadge.anchoredPosition = center;
+            if (!_stunBadge.gameObject.activeSelf) _stunBadge.gameObject.SetActive(true);
+        }
+
+        private static Font PopupFont()
+        {
+            if (_font != null) return _font;
+            var candidates = MODToolConfig.Instance?.LocalizationFonts;
+            if (candidates != null)
+                foreach (Font font in candidates)
+                    if (font != null && font.HasCharacter('颤') && font.HasCharacter('混')) return _font = font;
+            return _font = Font.CreateDynamicFontFromOSFont(new[] { "Microsoft YaHei", "SimHei", "SimSun" }, 32);
+        }
+
+        private static RectTransform NewRect(string name, RectTransform parent)
+        {
+            var rect = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
+            rect.SetParent(parent, false);
+            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+            rect.sizeDelta = Vector2.zero;
+            return rect;
+        }
+
+        private static Text NewLabel(RectTransform parent, string value, Font font, int size,
+            Color color, Color border, float thickness)
+        {
+            var rect = NewRect("Label", parent);
+            var text = rect.gameObject.AddComponent<Text>();
+            text.font = font;
+            text.fontSize = size;
+            text.fontStyle = FontStyle.Bold;
+            text.color = color;
+            text.text = value;
+            text.supportRichText = false;
+            text.raycastTarget = false;
+            text.horizontalOverflow = HorizontalWrapMode.Overflow;
+            text.verticalOverflow = VerticalWrapMode.Overflow;
+            text.alignment = TextAnchor.MiddleCenter;
+            rect.sizeDelta = new Vector2(Mathf.Max(20f, text.preferredWidth + 4f), size + 8f);
+            var outline = rect.gameObject.AddComponent<Outline>();
+            outline.effectColor = border;
+            outline.effectDistance = new Vector2(thickness, -thickness);
+            return text;
+        }
+
+        private static void PositionWithIcon(Text text, Sprite sprite, float size, float y)
+        {
+            RectTransform label = text.rectTransform;
+            float offset = sprite == null ? 0f : size * 0.5f + 2f;
+            label.anchoredPosition = new Vector2(offset, y);
+            NewIcon((RectTransform)label.parent, sprite,
+                new Vector2(-label.sizeDelta.x * 0.5f - 2f, y), new Vector2(size, size));
+        }
+
+        private static void NewIcon(RectTransform parent, Sprite sprite, Vector2 position, Vector2 size)
+        {
+            if (sprite == null) return;
+            RectTransform rect = NewRect("Icon", parent);
+            rect.anchoredPosition = position;
+            rect.sizeDelta = size;
+            var image = rect.gameObject.AddComponent<Image>();
+            image.sprite = sprite;
+            image.preserveAspect = true;
+            image.raycastTarget = false;
         }
 
         private void UpdateGauge(float progress)
@@ -691,11 +869,7 @@ namespace ValennaBattle
         private void OnDisable()
         {
             HideGauge();
-            foreach (GainPopup popup in _gains)
-            {
-                if (popup.Icon != null) popup.Icon.enabled = false;
-                if (popup.Text != null) popup.Text.enabled = false;
-            }
+            if (_overlay != null) _overlay.gameObject.SetActive(false);
         }
 
         private void OnDestroy()
@@ -703,11 +877,7 @@ namespace ValennaBattle
             if (_gaugeBorder != null) Destroy(_gaugeBorder.gameObject);
             if (_gaugeTrack != null) Destroy(_gaugeTrack.gameObject);
             if (_gaugeFill != null) Destroy(_gaugeFill.gameObject);
-            foreach (GainPopup popup in _gains)
-            {
-                if (popup.Icon != null) Destroy(popup.Icon.gameObject);
-                if (popup.Text != null) Destroy(popup.Text.gameObject);
-            }
+            if (_overlay != null) Destroy(_overlay.gameObject);
         }
     }
 }

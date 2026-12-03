@@ -166,7 +166,7 @@ namespace ValennaBattle
                     spacing = Mathf.Max(spacing, Mathf.Min(_size * 1.12f, distance));
                 }
                 Vector3 close = _target.OriginalWorld - _forward * spacing;
-                _sorting = new StrikeSorting(body, _target.Model.transform);
+                _sorting = new StrikeSorting(body, _target.Model);
                 _sorting.Refresh();
                 _effects = new StrikeEffects(_fight.Room?.RoomEntity?.SceneTipRoot, body, _forward, _view,
                     _size, _show.Id == 885121, _sorting);

@@ -42,7 +42,7 @@
       },
       "RoleModeName": "valenna_test_model",
       "BattleTips": [],
-      "Strength": 60,
+      "Strength": 55,
       "Dexterity": 60,
       "Intelligence": 50,
       "WillPower": 50,

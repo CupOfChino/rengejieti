@@ -13,6 +13,7 @@ namespace ValennaBattle
     internal sealed class ValennaEventAudio
     {
         private const string BurstFile = "震颤引爆.ogg";
+        private const float BurstGain = 2f;
         private static readonly string[] BossEntrance = { "技能音频/2阶段中 拇指子辈 无法战斗并独自战斗时.ogg" };
         private static readonly string[] Overheat = { "技能音频/带有过热的预知眼(buff)，回合开始时.ogg" };
         private static readonly string[] Success = {
@@ -56,20 +57,33 @@ namespace ValennaBattle
             var bank = new ValennaEventAudio(fight, root);
             _current = bank;
             foreach (string file in new[] { BurstFile }.Concat(Success).Concat(Failure).Concat(BossEntrance).Concat(Overheat))
-                bank._files[file] = bank.Load(Path.Combine(root, "sound", file));
+                bank._files[file] = bank.Load(Path.Combine(root, "sound", file), file == BurstFile);
             return bank._files[BurstFile];
         }
 
         private bool IsActive() => ReferenceEquals(_current, this) && BattleHelper.IsInBattle &&
             ReferenceEquals(BattleHelper.FightContent, _fight) && !_fight.IsRestartBattleBreak && !_fight.IsGiveUpBattleBreak;
 
-        private async Task<AudioClip> Load(string path)
+        private async Task<AudioClip> Load(string path, bool amplifyBurst)
         {
             AudioClip clip = await StrikeAudio.ReadClip(path, Time.realtimeSinceStartup + 5f, IsActive);
             if (clip == null) return null;
             if (!IsActive()) { UnityEngine.Object.Destroy(clip); return null; }
             _owned.Add(clip);
+            if (amplifyBurst) AmplifyBurst(clip);
             return clip;
+        }
+
+        private static void AmplifyBurst(AudioClip clip)
+        {
+            var samples = new float[clip.samples * clip.channels];
+            if (clip.GetData(samples, 0))
+            {
+                for (int i = 0; i < samples.Length; i++)
+                    samples[i] = Mathf.Clamp(samples[i] * BurstGain, -1f, 1f);
+                if (clip.SetData(samples, 0)) return;
+            }
+            ValennaPlugin.Instance.Warn("震颤引爆音量调整失败，使用原音量。");
         }
 
         internal static void PlayDodge(BattleRole role, bool evaded)

@@ -20,6 +20,9 @@ namespace ValennaBattle
 
         internal static Scope Current { get => Active.Value; set => Active.Value = value; }
 
+        internal static float ScaleFor(int value) =>
+            1f + Mathf.Clamp01(Mathf.Abs((float)value) / DamageAtDoubleSize);
+
         internal sealed class Scope
         {
             internal readonly HUDElement Hud;
@@ -84,8 +87,7 @@ namespace ValennaBattle
                 style.OriginalScale = text.rectTransform.localScale;
                 style.OriginalColor = text.color;
                 style.Applied = true;
-                float scale = 1f + Mathf.Clamp01(Mathf.Abs((float)__0) / DamageAtDoubleSize);
-                text.rectTransform.localScale = style.OriginalScale * scale;
+                text.rectTransform.localScale = style.OriginalScale * ScaleFor(__0);
                 text.color = CriticalGold;
                 style.Outline.enabled = true;
                 _drawing.Used = true;

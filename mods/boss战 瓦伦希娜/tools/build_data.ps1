@@ -70,7 +70,7 @@ $partner.HeadCoverIcon = [ordered]@{ ReferenceType = 1001; Key = 'valenna_portra
 $partner.CharacterIconReference = $partner.HeadCoverIcon
 $partner.RoleModeName = 'valenna_test_model'
 $partner.ModelPathReference = [ordered]@{ ReferenceType = 10002; Key = 'valenna_test_model' }
-$partner.Strength = 60
+$partner.Strength = [ValennaBattle.StrikeProfiles]::PartnerBaseStrength
 $partner.Dexterity = 60
 $partner.Intelligence = 50
 $partner.WillPower = 50

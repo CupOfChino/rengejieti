@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Game;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Object = UnityEngine.Object;
@@ -12,7 +13,7 @@ namespace ValennaBattle
         private const int TargetClearance = 2;
 
         private readonly SpriteRenderer _body;
-        private readonly Transform _target;
+        private readonly RoleModel _target;
         private readonly SortingGroup _bodyGroup;
         private readonly bool _createdGroup;
         private readonly (int Layer, int Order, bool AtRoot, bool Enabled) _originalGroup;
@@ -22,7 +23,7 @@ namespace ValennaBattle
 
         internal (int Layer, int Order) Current { get; private set; }
 
-        internal StrikeSorting(SpriteRenderer body, Transform target)
+        internal StrikeSorting(SpriteRenderer body, RoleModel target)
         {
             _body = body;
             _target = target;
@@ -42,7 +43,7 @@ namespace ValennaBattle
 
         internal void Refresh()
         {
-            if (_body == null || _target == null) return;
+            if (_body == null || _target == null || _target.SpriteRender == null) return;
             if (_bodyGroup == null)
             {
                 // 原版可以在动作中改排序，记下它最近一次写入的值供收招恢复。
@@ -51,7 +52,7 @@ namespace ValennaBattle
             }
             var desired = _native;
             int rank = SortingLayer.GetLayerValueFromID(desired.Layer);
-            _target.GetComponentsInChildren(false, _targetRenderers);
+            CollectTargetModelRenderers();
             foreach (Renderer renderer in _targetRenderers)
             {
                 if (renderer == null || !renderer.enabled || renderer.forceRenderingOff) continue;
@@ -84,6 +85,15 @@ namespace ValennaBattle
                 if (_body.sortingLayerID != Current.Layer) _body.sortingLayerID = Current.Layer;
                 if (_body.sortingOrder != Current.Order) _body.sortingOrder = Current.Order;
             }
+        }
+
+        private void CollectTargetModelRenderers()
+        {
+            // 原版在模型根部另挂受击和恢复等特效。它们可能在 Front，不能把人物一起带出角色照明层。
+            Transform scale = _target.Scale;
+            Transform model = scale != null && scale != _target.transform ? scale : _target.SpriteRender.transform;
+            model.GetComponentsInChildren(false, _targetRenderers);
+            if (!_targetRenderers.Contains(_target.SpriteRender)) _targetRenderers.Add(_target.SpriteRender);
         }
 
         private static (int Layer, int Order) EffectiveOrder(Renderer renderer)

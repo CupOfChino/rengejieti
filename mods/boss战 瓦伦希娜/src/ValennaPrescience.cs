@@ -100,10 +100,12 @@ namespace ValennaBattle
             internal int Bonus;
             internal bool Evaded;
             internal bool Incomplete;
+            internal bool HasScriptedDamage;
             internal int Contacts;
             internal DiceResultData PendingRoll;
             internal bool RollOverheated;
             internal bool RollEyeReady;
+            internal bool RollWasOpposed;
             internal int RollRangeBonus;
             internal int RollReward;
             internal bool VoiceEligible;
@@ -230,7 +232,7 @@ namespace ValennaBattle
                 try
                 {
                     if (watch.AttackExecuted && watch.Future != null)
-                        await watch.Future.Consume(action.Self);
+                        await AcceleratedFuture.Clear(action.Self);
 
                     if (!CanCounterAction(action)) return;
 
@@ -297,6 +299,7 @@ namespace ValennaBattle
                     if (state.PendingRoll == dice) continue;
                     state.ClearRoll();
                     state.PendingRoll = dice;
+                    state.RollWasOpposed = false;
                     state.RollOverheated = IsOverheated(defender);
                     state.RollEyeReady = ValennaEyeEquipment.IsWorn(defender) && !state.RollOverheated;
                     state.RollRangeBonus = CheckBonus(defender, withPrescience: true);
@@ -336,34 +339,78 @@ namespace ValennaBattle
         }
 
         [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.UpdateDiceResultData))]
-        private static class ReadDodgeVoiceDice
+        private static class ReadOpposedDice
         {
             private static void Postfix(List<DiceResultData> __0, ref Task __result)
             {
-                if (!BattleHelper.IsInBattle || __0 == null || __0.Count < 2 || Attacks.Count == 0) return;
+                if (!BattleHelper.IsInBattle || __0 == null || __0.Count < 2 ||
+                    __0[0]?.Role == null || __0[0].IsNoRoll) return;
                 DiceResultData attack = __0[0];
                 BattleActiveBehaviorData action = ActiveAttack.Value?.Action;
-                if (action?.Self != attack?.Role) action = attack?.Role?.CurrentBehaviourData;
-                if (action == null || !ReferenceEquals(action.RollDice, attack) || attack.IsNoRoll ||
-                    !Attacks.TryGetValue(action, out IncomingAttack watch)) return;
+                if (action?.Self != attack.Role) action = attack.Role.CurrentBehaviourData;
+                if (action?.IsRunning != true || !ReferenceEquals(action.RollDice, attack)) return;
 
-                __result = Capture(__result, __0, attack, watch);
+                Attacks.TryGetValue(action, out IncomingAttack watch);
+                __result = Capture(__result, __0, attack, action, watch);
             }
 
+            private static bool WasRolled(DiceResultData dice) =>
+                dice?.Role != null && !dice.IsNoRoll && dice.CheckType != EDiceValueType.None &&
+                dice.FixedResult == EDiceResult.None;
+
             private static async Task Capture(Task original, List<DiceResultData> diceList,
-                DiceResultData attack, IncomingAttack watch)
+                DiceResultData attack, BattleActiveBehaviorData action, IncomingAttack watch)
             {
+                BattleFightContent fight = BattleHelper.FightContent;
                 await original;
+                if (!BattleHelper.IsInBattle || BattleHelper.GameOptionIsBreak ||
+                    !ReferenceEquals(fight, BattleHelper.FightContent)) return;
+
+                bool attackerReady = AcceleratedFuture.EyeReady(attack.Role);
+                bool attackerRolled = WasRolled(attack);
+                int attackLevel = attack.Result.GetLevel();
+                int successLevel = EDiceResult.Success.GetLevel();
+                int wins = 0;
+                bool lost = false;
                 for (int index = 1; index < diceList.Count; index++)
                 {
-                    DiceResultData dodge = diceList[index];
-                    if (dodge?.Role != null && watch.Defenders.TryGetValue(dodge.Role, out Defence state) &&
-                        ReferenceEquals(state.PendingRoll, dodge))
+                    DiceResultData defence = diceList[index];
+                    BattleRole target = defence?.Role;
+                    Defence state = null;
+                    if (target != null && watch != null && watch.Defenders.TryGetValue(target, out Defence current) &&
+                        ReferenceEquals(current.PendingRoll, defence))
                     {
+                        state = current;
                         state.VoiceAttackRoll = attack.Result;
-                        state.VoiceDodgeRoll = dodge.Result;
+                        state.VoiceDodgeRoll = defence.Result;
                     }
+
+                    // 只认来自本战斗行动的双方骰，排除暗骰、单人检定和追加伤害的单独补闪。
+                    if (!attackerRolled || !WasRolled(defence) ||
+                        attack.Result == EDiceResult.None || defence.Result == EDiceResult.None ||
+                        target.IsAlly == attack.Role.IsAlly || !action.Targets.Contains(target) ||
+                        !(defence.IsSkillCompareDice || attack.IsSkillCompareDice ||
+                          (IsDodge(defence) && IsHostileAction(action)))) continue;
+                    if (state != null) state.RollWasOpposed = true;
+
+                    int defenceLevel = defence.Result.GetLevel();
+                    if (attackLevel > defenceLevel) wins++;
+                    else lost = true;
+                    if (defenceLevel >= attackLevel && (defenceLevel >= successLevel || !IsDodge(defence)))
+                        await AcceleratedFuture.Grant(target, state?.RollEyeReady ?? AcceleratedFuture.EyeReady(target));
+                    else
+                        await AcceleratedFuture.Clear(target);
                 }
+
+                // 同一颗攻击骰对上多个目标时，有一场输就清层。
+                if (lost)
+                {
+                    watch?.Future?.LoseOpposition();
+                    await AcceleratedFuture.Clear(attack.Role);
+                }
+                else
+                    for (int win = 0; win < wins; win++)
+                        await AcceleratedFuture.Grant(attack.Role, attackerReady);
             }
         }
 
@@ -385,7 +432,7 @@ namespace ValennaBattle
                 _state = state;
                 _contacts = state.Contacts;
                 _evaded = evaded;
-                StartedWithEyeReady = state.RollEyeReady;
+                StartedWithEyeReady = state.RollEyeReady && !state.RollWasOpposed;
                 _voiceSuccess = voiceSuccess;
                 _voiceFailure = voiceFailure;
             }

@@ -96,7 +96,8 @@ $partner.ItemWeaponBindList = Ids 7 @(885111, 885113)
 $partner.ItemBagBindList = Ids 7 @(885114, 885115)
 $partner.ItemEquipmentBindList = Ids 7 @(885116)
 $partner.MythicalItemList = @([ordered]@{ Grade = 1; Index = [ValennaBattle.StrikeProfiles]::EyeItemId })
-$partner.Specialist = Ids 2 @((885141..885147) + [ValennaBattle.StrikeProfiles]::HeartTraitId)
+$partner.Specialist = Ids 2 @((885141..885147) + [ValennaBattle.StrikeProfiles]::HeartTraitId +
+    [ValennaBattle.StrikeProfiles]::AcceleratedFutureTraitId)
 $partner.Magiclist = Ids 6 @()
 $partner.Bufflist = Ids 5 @()
 $partner.CharacterSkillList = Ids 8 @($moves.Id)
@@ -158,6 +159,11 @@ foreach ($definition in @(
         (Attr-Change 'RoleAttr' 6 '-10'), (Attr-Change 'RoleSkill' 601 '-10')) },
     @{ Id = 885147; Name = '梦中的黄金票券'; Desc = '侦察+5，感知+5。'
        Changes = @((Attr-Change 'RoleSkill' 301 '5'), (Attr-Change 'RoleSkill' 302 '5')) },
+    @{ Id = [ValennaBattle.StrikeProfiles]::AcceleratedFutureTraitId; Name = '加速的未来'; Desc = (@(
+       '战斗中进行对抗时，获得1层加速的未来。'
+       '对抗失败时，移除所有层数。'
+       '预知眼未过热时可获得层数，单独闪避成功也可获得1层。'
+    ) -join "`n"); Links = @([ValennaBattle.StrikeProfiles]::AcceleratedFutureId) },
     @{ Id = [ValennaBattle.StrikeProfiles]::HeartTraitId; Name = '心——瓦伦希娜';
        Desc = $heartRules;
        Changes = @((Attr-Change 'RoleExAttr' 119 ([string]$heartSpeed))) }
@@ -224,8 +230,8 @@ foreach ($weapon in @(
 }
 
 foreach ($supply in @(
-    @{ Id = 885114; Key = 'valenna_cigars'; Name = '上等雪茄'; Count = 3; Restore = '4'; Source = 10640; Lore = '烟鬼的最爱。「这个烟鬼哪里的钱用定制的子弹和名贵雪茄？」'; Desc = ('满装3支。', '[装备时] 探索每回合恢复1点精神值。', '[使用时] 消耗1点充能，恢复4点精神值。战斗中也可使用。' -join "`n") },
-    @{ Id = 885115; Key = 'valenna_vodka'; Name = '高浓度伏特加'; Count = 1; Restore = '1D4'; Source = 10410; Lore = '酒鬼的最爱。瓦伦希娜总会为自己留上一瓶。'; Desc = ('携带1瓶。', '[饮用时] 恢复全部生命值和1D4点精神值，进入醉酒。战斗中也可使用。', '醉酒持续8个回合，战斗轮和探索回合均计入。期间行动检定获得1颗惩罚骰。' -join "`n") }
+    @{ Id = 885114; Key = 'valenna_cigars'; Name = '上等雪茄'; Count = 3; Restore = '4'; Source = 10640; Lore = '烟鬼的最爱。「这个烟鬼哪里的钱用定制的子弹和名贵雪茄？」'; Equip = '[装备时] 探索每回合恢复1点精神值。'; Use = ('满装3支。', '[使用时] 消耗1点充能，恢复4点精神值。战斗中也可使用。' -join "`n") },
+    @{ Id = 885115; Key = 'valenna_vodka'; Name = '高浓度伏特加'; Count = 1; Restore = '1D4'; Source = 10410; Lore = '酒鬼的最爱。瓦伦希娜总会为自己留上一瓶。'; Equip = ('瓦伦希娜喝大了。', '[装备时] 造成的伤害-90%。' -join "`n"); Use = ('携带1瓶。', '[饮用时] 恢复全部生命值和1D4点精神值，进入醉酒。战斗中也可使用。', '醉酒持续8个回合，战斗轮和探索回合均计入。期间行动检定获得1颗惩罚骰。' -join "`n") }
 )) {
     $item = Read-Table "Item/$($supply.Source)"
     $template = (Read-Table 'Item/10410').ConfigData[0]
@@ -244,7 +250,7 @@ foreach ($supply in @(
     $template.LimitType = 3 # 战斗与探索
     $template.TargetSelect = 1
     $template.ResultFuncs['2'] = $use
-    $template.OverrideDesc = Text-Data $supply.Desc
+    $template.OverrideDesc = Text-Data $supply.Use
     $item.ConfigData = @($template)
     $item.ItemId = $supply.Id
     $item.UniqueKey = $supply.Key
@@ -255,19 +261,20 @@ foreach ($supply in @(
     $item.AutoDestruct = $true
     $item.ItemName = Text-Data $supply.Name
     $item.ItemDes = Text-Data $supply.Lore
-    $item.ItemEffectDes = Text-Data $supply.Desc
+    $item.ItemEffectDes = Text-Data ($supply.Equip + "`n" + $supply.Use)
     $item.ItemStaticAffixList = @()
     $item.ItemDynamicAffixList = @()
     $item.GetItemOpts = @()
     $item.EndingOpts = @()
     $item.Terms = @()
     $item.BuffsLink = @(if ($supply.Id -eq 885115) { 885150 })
+    $item.ItemType = 3
+    $item.EquipmentConfigData = (Read-Table 'Item/10135').EquipmentConfigData
+    $item.EquipmentConfigData.EquipType = 0
+    $item.EquipmentConfigData.Arrts = @()
+    $item.EquipmentConfigData.Skills = @()
+    $item.EquipmentConfigData.InfoDatas = @()
     if ($supply.Id -eq 885114) {
-        $item.ItemType = 3
-        $item.EquipmentConfigData = (Read-Table 'Item/10135').EquipmentConfigData
-        $item.EquipmentConfigData.EquipType = 0
-        $item.EquipmentConfigData.Arrts = @()
-        $item.EquipmentConfigData.Skills = @()
         $item.EquipmentConfigData.InfoDatas = @([ordered]@{
             DisableTrigger = $false; TriggerType = 21; ItemCheckList = @() # 探索回合变化
             BaseOptions = @([ordered]@{
@@ -276,11 +283,11 @@ foreach ($supply in @(
                 Datas = @((Attr-Change 'RoleExAttr' 102 '1' $false))
             })
         })
-        $item.EquipmentConfigData.EnableOverrideDesc = $true
-        $item.EquipmentConfigData.OverrideDesc = Text-Data $supply.Desc
-        $item.EquipmentConfigData.ConfirmEquipDesc = Text-Data ''
-        $item.EquipmentConfigData.ShowConfirmEquipPopup = $false
     }
+    $item.EquipmentConfigData.EnableOverrideDesc = $true
+    $item.EquipmentConfigData.OverrideDesc = Text-Data $supply.Equip
+    $item.EquipmentConfigData.ConfirmEquipDesc = Text-Data ''
+    $item.EquipmentConfigData.ShowConfirmEquipPopup = $false
     Add-Table "Item/$($item.ItemId)" 'MOD.ItemData' $item
 }
 $cap = Read-Table 'Item/10640'
@@ -330,7 +337,6 @@ $eye.ItemId = [ValennaBattle.StrikeProfiles]::EyeItemId
 $eye.UniqueKey = 'valenna_precognition_eye'
 $eye.ItemName = Text-Data '预知眼'
 $eye.ItemDes = Text-Data '并非像魔法那样预测未来。这只眼睛更接近于通过分析进入视野的一切，预测即将到来的瞬间的计算机。'
-$eyeFutureRule = '只要闪避成功，且未处于过热状态，获得1层[加速的未来]。'
 $eyeText = @(
     '[回合开始] 未处于过热状态，则以[预知]替换你的闪避。'
     '每层充能使所有检定的成功区间+1。与[预知]的额外加成叠加。'
@@ -339,7 +345,6 @@ $eyeText = @(
     '[辅助闪避] 闪避时，消耗5层充能，获得1颗奖励骰。若扣费前预知眼至少10层，额外获得1颗。'
     '同一次攻击中，闪避成功可继承奖励骰，失败后下一段可再次发动。'
     '[闪避成功时] 恢复1点精神值。'
-    $eyeFutureRule
     '充能耗尽时转为预知眼·过热，闪避获得1颗惩罚骰。'
     '过热期间，每回合开始积累10层，满30层恢复。'
 ) -join "`n"
@@ -355,7 +360,7 @@ $eye.ItemAttrValue = @(3, 6)
 $eye.MythicalId = $eye.ItemId
 $eye.ItemStaticAffixList = @()
 $eye.ItemDynamicAffixList = @()
-$eye.BuffsLink = @([ValennaBattle.StrikeProfiles]::EyeChargeId, [ValennaBattle.StrikeProfiles]::EyeOverheatId, [ValennaBattle.StrikeProfiles]::AcceleratedFutureId)
+$eye.BuffsLink = @([ValennaBattle.StrikeProfiles]::EyeChargeId, [ValennaBattle.StrikeProfiles]::EyeOverheatId)
 $eye.Terms = @()
 $eye.ConfigData = @()
 $eye.GetItemOpts = @()
@@ -380,7 +385,7 @@ $eyeMythical.IconReference = [ordered]@{ ReferenceType = 1005; Key = 'valenna_ey
 $eyeMythical.ProjectionIconReference = [ordered]@{ ReferenceType = 1005; Key = 'valenna_eye_mythical_projection' }
 $eyeMythical.Localization_Name = $eye.ItemName
 $eyeMythical.Localization_Des = Text-Data '被称为奥丁之眼的这件遗物，实际上是被分为三份的某件遗物的碎片。'
-$eyeMythical.Localization_Effct = Text-Data ("每层充能使所有检定的成功区间+1。`n闪避成功时恢复1点精神值。`n$eyeFutureRule")
+$eyeMythical.Localization_Effct = Text-Data ("每层充能使所有检定的成功区间+1。`n闪避成功时恢复1点精神值。")
 $eyeMythical.DefaultUnLock = $false
 $eyeMythical.TriggerEven.Opts[0].ItemList = @($eye.ItemId)
 $eyeMythical.TriggerEven.Opts[0]._baseKey = [string]$eye.ItemId
@@ -670,10 +675,10 @@ for ($index = 0; $index -lt $names.Count; $index++) {
         }
         ([ValennaBattle.StrikeProfiles]::AcceleratedFutureId) {
             (@(
-                '[闪避成功时] 若预知眼未处于过热状态，获得1层，上限5层。'
-                '每层提供斗殴+2、运动+2。'
+                '最多5层。每层提供斗殴+1、运动+1。'
                 '满5层时，非法术行动的检定获得1颗奖励骰。'
-                '[攻击时] 每层使下次主动攻击伤害+5%，攻击后清空。'
+                '对抗失败时，移除所有层数。'
+                '[攻击时] 每层使下次主动攻击伤害+2.5%，攻击后清空。'
                 '解兔保留层数，也不触发这项增伤。'
             ) -join "`n")
         }
@@ -780,6 +785,7 @@ Write-Output ("规则说明 {0} 条，已格式化 {1} 条，补齐状态链接 
 
 . (Join-Path $mod 'tools/english.ps1')
 $lexicon = Add-ValennaTableLocalization $tables
+. (Join-Path $PSScriptRoot 'flavor.ps1')
 $localizationPath = Join-Path $mod 'resource/localization.json'
 $localizationBody = ($lexicon | ConvertTo-Json -Depth 4) + [Environment]::NewLine
 $parsedLocalization = $localizationBody | ConvertFrom-Json -AsHashtable

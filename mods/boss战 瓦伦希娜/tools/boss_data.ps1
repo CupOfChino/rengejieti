@@ -10,7 +10,7 @@ $thumbArt = 'valenna_thumb_hall'
 $boss = Read-Table 'Charator/406'
 $boss.CharacterId = 885201
 $boss.CharacterName = Text-Data $bossName
-$boss.CharacterDes = Text-Data ''
+$boss.CharacterDes = $partner.CharacterDes
 $boss.CharacterIconReference = $partner.CharacterIconReference
 $boss.ModelPathReference = $partner.ModelPathReference
 $boss.RoleModeName = $partner.RoleModeName
@@ -38,8 +38,8 @@ foreach ($field in 'ItemBagList', 'ItemEquipmentList', 'ItemWeaponList', 'ItemBa
 $boss.ItemWeaponBindList = Ids 7 @(885111, 885113)
 $boss.BaseWeapon = 885111
 $boss.Bufflist = Ids 5 @()
-$boss.Specialist = Ids 2 @(885141, 885142, 885143, 885155, 885202)
-$boss.CustomTags = @('手指', '拇指', '蜘蛛巢')
+$boss.Specialist = Ids 2 @(885141, 885142, 885143, 885155, [ValennaBattle.StrikeProfiles]::AcceleratedFutureTraitId, 885202)
+$boss.CustomTags = @($partner.CustomTags)
 $boss.Magiclist = Ids 6 @()
 $boss.CharacterSkillList = Ids 8 @($moves.Id)
 $boss.MonsterSkillList = Ids 9 @()
@@ -99,7 +99,7 @@ Add-Table 'Buff/885205' 'BaseSheetData' ([ordered]@{
 })
 Add-Table 'Buff/885206' 'BaseSheetData' ([ordered]@{
     __type = 'MOD.BuffTableData,Assembly-CSharp'; Id = 885206
-    Name = Text-Data '接待继续'; Des = Text-Data ("[获得时] 以当时生命值的80%开始战斗。`n受到的负面状态伤害-75%。`n技能施加震颤时，额外施加1层震颤。")
+    Name = Text-Data '接待继续'; Des = Text-Data ("[获得时] 以当时生命值的80%开始战斗。`n造成的伤害-25%。`n受到的负面状态伤害-75%。`n技能施加震颤时，额外施加1层震颤。")
     IconPathReference = [ordered]@{ ReferenceType = 1007; Key = 'icon_buff_xuruo' }
     BuffType = 4; BuffEffectType = 2; OverlayType = 2; IsShowUI = $true; IsDeathClear = $true
     Duration = 0; PlayFxInBattle = $false; PlayFxInExplore = $false
@@ -125,7 +125,9 @@ foreach ($originalId in 885111, 885113, 885114, 885115, 885116) {
         $copy.EquipmentConfigData.OverrideDesc = Text-Data ($setLabel + $copy.EquipmentConfigData.OverrideDesc.InputText + $add)
     }
     foreach ($use in $copy.ConfigData) {
-        if ($use.OverrideDesc) { $use.OverrideDesc = Text-Data ($setLabel + $use.OverrideDesc.InputText) }
+        if ($use.OverrideDesc -and $originalId -notin 885114, 885115) {
+            $use.OverrideDesc = Text-Data ($setLabel + $use.OverrideDesc.InputText)
+        }
     }
     Add-Table "Item/$($copy.ItemId)" 'MOD.ItemData' $copy
 }

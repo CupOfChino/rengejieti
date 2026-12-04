@@ -152,7 +152,7 @@ namespace ValennaBattle
         public const int MaxAccelBullets = 10;
         public const int AcceleratedFutureId = 885138;
         public const int AcceleratedFutureMax = 5;
-        public const int AcceleratedFuturePercent = 5;
+        public const int AcceleratedFutureDamagePerMille = 25;
         public const int HuntingPreyId = 885139;
         public const int HuntTraitId = 885143;
         public const int DisgraceTraitId = 885144;
@@ -160,6 +160,7 @@ namespace ValennaBattle
         public const int DrinkerTraitId = 885146;
         public const int GoldenTicketTraitId = 885147;
         public const int HeartTraitId = 885155;
+        public const int AcceleratedFutureTraitId = 885156;
         public const int HeartSpeed = 50;
         public const int CigarId = 885114;
         public const int VodkaId = 885115;

@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "valenna.Buff.885206.Des",
         "SheetKey": "",
-        "InputText": "<color=#55D8EF>[获得时]</color> 以当时生命值的⁣80%⁤开始战斗。\n受到的负面状态⁣伤害-75%⁤。\n技能施加<color=#FFA15E>震颤</color>时，额外施加⁣1层<color=#FFA15E>震颤</color>⁤。",
+        "InputText": "<color=#55D8EF>[获得时]</color> 以当时生命值的⁣80%⁤开始战斗。\n造成的⁣伤害-25%⁤。\n受到的负面状态⁣伤害-75%⁤。\n技能施加<color=#FFA15E>震颤</color>时，额外施加⁣1层<color=#FFA15E>震颤</color>⁤。",
         "Characteristic": null
       },
       "IconPathReference": {

@@ -80,9 +80,13 @@ Add-ValennaEnglish 'BattleSkill/885123' 'Name' 'Crossflash Pursuit' 'Description
 Add-ValennaEnglish 'BattleSkill/885130' 'Name' 'Precognition' 'Description' 'Prepare Precognition. After dodging every hit of one enemy attack, counter with Sezionatura di Coniglio.'
 
 Add-ValennaEnglish 'PartnerData/885101' 'CharacterName' 'Valencina' 'CharacterDes' '<color=#FF4040>Underboss</color> · The Fingers · The Thumb · House of Spiders · War Hero · <color=#FF4040>Seven Great Families</color> · Smoke War'
-$ValennaEnglish['Charator/885201'] = @{ CharacterName = 'Valencina' }
 $ValennaEnglish['PartnerData/885101']['AI.CommonActions.0.Name'] = 'Colpi di Taglio'
 $ValennaEnglish['PartnerData/885101']['CustomTags'] = @('The Fingers', 'The Thumb', 'House of Spiders', 'War Hero', 'Smoke War')
+$ValennaEnglish['Charator/885201'] = @{
+    CharacterName = $ValennaEnglish['PartnerData/885101']['CharacterName']
+    CharacterDes = $ValennaEnglish['PartnerData/885101']['CharacterDes']
+    CustomTags = $ValennaEnglish['PartnerData/885101']['CustomTags']
+}
 
 $traitText = @{
     885141 = @('La Spada di Palermo', "Stealth -10.`nUse the seven Palermo sword techniques in the attack menu.`nWith Time to Hunt, automatically designate a Game Target at the start of battle.")
@@ -103,6 +107,9 @@ $traitText = @{
     885145 = @('War Hero - Valencina', "Willpower +10.`nMaximum SP +15.")
     885146 = @('Chronic Drunkard', "Brawl -5, Ranged Attack -5, Strength -5.`nConstitution -10, Craft -10.")
     885147 = @('Golden Ticket from a Dream', 'Observation +5, Perception +5.')
+    885156 = @('Accelerating Future', ('[On Clash] Gain 1 stack of Accelerating Future.',
+        '[On Clash Loss] Lose all stacks.',
+        'You can gain stacks while the Eye of Precognition is not overheated. A successful standalone dodge also grants 1 stack.' -join "`n"))
     885202 = @('Boss Battle - Finish It Quickly', ("Attacks cannot be cancelled. Dodge checks gain 1 bonus die. Immune to Stun, Charm, and Fear.`nGain 1 action slot, plus 1 per enemy present at battle start. The slot count is fixed for the battle.`n[Battle Start] The first enemy in action order gains 1 action slot for this battle.`n[Turn Start] Eye of Precognition recovers 10 charge while it is not overheated.`nCharge costs depend on the number of enemies still in battle. Against three or more, spend 1 charge for an assisted dodge and lose 2 when damaged by an attack. Against two, both cost 3. Against one, both cost 5."))
     885203 = @('Famiglia Purger', "Earn this trait by winning the Reception in the Thumb Hall.`n[On Entering a Scenario] Receive the Famiglia Purger set in your inventory.")
     885155 = @('Shin (心) - Valencina', (
@@ -118,7 +125,16 @@ $eyeName = 'Eye of Precognition'
 $eyeLore = 'This eye does not see the future through magic. It works more like a computer, analyzing everything in its field of view to predict what will happen next.'
 $eyeDodgeRule = '[Turn Start] If the Eye of Precognition is not overheated, replace your Dodge with [Precognition].'
 $eyeRangeRule = 'Each stack of charge increases the success range of all checks by 1.'
-$eyeFutureRule = 'If you successfully dodge while not overheated, gain 1 [Accelerating Future].'
+$supplyEquipText = @{
+    885114 = '[While Equipped] Restore 1 SP per exploration round.'
+    885115 = "Valencina has had too much to drink.`n[While Equipped] Deal 90% less damage."
+}
+$supplyUseText = @{
+    885114 = ('Holds up to 3 cigars.', '[On Use] Spend 1 charge to restore 4 SP. Can be used in battle.' -join "`n")
+    885115 = ('Carries 1 bottle.',
+        '[Drink] Restore all HP and 1D4 SP, then become Drunk. Can be used in battle.',
+        'Drunk lasts 8 rounds, counting both combat and exploration. Action checks gain 1 penalty die.' -join "`n")
+}
 $itemText = @{
     885111 = @('Palermo - Gunblade', 'Valencina carries this gunblade slung across her back. Famiglia Bognatelli custom Acceleration Rounds fire the instant she strikes at close range.', (
         '[While Equipped] Dodge +5, Sport +5.',
@@ -133,7 +149,6 @@ $itemText = @{
         '[Assisted Dodge] Spend 5 charge to gain 1 bonus die. Gain 1 additional bonus die if you had at least 10 charge before spending it.',
         'Within one attack, a successful dodge carries the bonus dice to the next hit. After a failed dodge, assistance can activate again on the next hit.',
         '[On Dodge] Restore 1 SP.',
-        $eyeFutureRule,
         'At zero charge, enter Eye of Precognition - Overheat. Dodge checks receive 1 penalty die.',
         'While overheated, build 10 stacks at the start of each turn. Recover at 30 stacks.')) -join "`n"))
     885113 = @('Palermo - Cutlass', 'Valencina wears the other Palermo blade at her hip. She uses this one-handed sword for Colpi di Taglio.', (
@@ -141,14 +156,10 @@ $itemText = @{
         '[On Attack] Count the target''s combined Burn and Tremor stacks.',
         'Deal +5% damage per stack, up to +100%.',
         'If the target still has armor, deal +10% damage per stack instead, up to +200%.' -join "`n"), '2D4')
-    885114 = @('Fine Cigars', 'A chain smoker''s favorite. “Where does that chain smoker get the money for custom rounds and expensive cigars?”', (
-        'Holds up to 3 cigars.',
-        '[While Equipped] Restore 1 SP per exploration round.',
-        '[On Use] Spend 1 charge to restore 4 SP. Can be used in battle.' -join "`n"))
-    885115 = @('High-Proof Vodka', 'A drunkard''s favorite. Valencina always keeps a bottle for herself.', (
-        'Carries 1 bottle.',
-        '[Drink] Restore all HP and 1D4 SP, then become Drunk. Can be used in battle.',
-        'Drunk lasts 8 rounds, counting both combat and exploration. Action checks gain 1 penalty die.' -join "`n"))
+    885114 = @('Fine Cigars', 'A chain smoker''s favorite. “Where does that chain smoker get the money for custom rounds and expensive cigars?”',
+        ($supplyEquipText[885114] + "`n" + $supplyUseText[885114]))
+    885115 = @('High-Proof Vodka', 'A drunkard''s favorite. Valencina always keeps a bottle for herself.',
+        ($supplyEquipText[885115] + "`n" + $supplyUseText[885115]))
     885116 = @('Commander''s Hat', 'A deep-red, wide-brimmed hat with gold trim on the crown and brim. Standard issue for the family''s second-rank commanders.', '[While Equipped] Diplomacy +5, Armor +1, maximum HP +4.')
 }
 foreach ($originalId in 885111, 885113, 885114, 885115, 885116) {
@@ -169,16 +180,19 @@ foreach ($entry in $itemText.GetEnumerator()) {
     switch ($id) {
         { $_ -in 885111, 885113, 885211, 885213 } { $fields['EquipmentConfigData.OverrideDesc'] = "Weapon damage: $($translation[3]).`n$($translation[2])" }
         { $_ -in 885112, 885116, 885216 } { $fields['EquipmentConfigData.OverrideDesc'] = $translation[2] }
-        { $_ -in 885114, 885115, 885214, 885215 } { $fields['ConfigData.0.OverrideDesc'] = $translation[2] }
+        { $_ -in 885114, 885115, 885214, 885215 } {
+            $baseId = if ($id -in 885214, 885215) { $id - 100 } else { $id }
+            $prefix = if ($baseId -ne $id) { "Famiglia Purger set.`n" } else { '' }
+            $fields['ConfigData.0.OverrideDesc'] = $supplyUseText[$baseId]
+            $fields['EquipmentConfigData.OverrideDesc'] = $prefix + $supplyEquipText[$baseId]
+        }
     }
-    if ($id -in 885114, 885214) { $fields['EquipmentConfigData.OverrideDesc'] = $translation[2] }
-    if ($id -eq 885215) { $fields['EquipmentConfigData.OverrideDesc'] = 'Famiglia Purger set.' }
     $ValennaEnglish["Item/$id"] = $fields
 }
 $ValennaEnglish['MythicalItem/885112'] = @{
     Localization_Name = $eyeName
     Localization_Des = 'The relic known as Odin''s Eye is one fragment of an artifact split into three pieces.'
-    Localization_Effct = "$eyeRangeRule`nRestore 1 SP after a successful dodge.`n$eyeFutureRule"
+    Localization_Effct = "$eyeRangeRule`nRestore 1 SP after a successful dodge."
 }
 $buffText = @{
     885131 = @('Poise', (
@@ -219,10 +233,10 @@ $buffText = @{
         '[On Successful Check] This hit deals +10% damage.',
         'Gain 1 Poise per round spent.' -join "`n"))
     885138 = @('Accelerating Future', (
-        '[On Dodge] Gain 1 stack if the Eye of Precognition is not overheated, up to 5.',
-        'Each stack grants Brawl +2 and Sport +2.',
+        'Maximum 5 stacks. Each stack grants Brawl +1 and Sport +1.',
         'At 5 stacks, gain 1 bonus die on checks for actions other than spells.',
-        '[On Attack] The next attack you initiate deals +5% damage per stack. Clear all stacks afterward.',
+        '[On Clash Loss] Lose all stacks.',
+        '[On Attack] The next attack you initiate deals +2.5% damage per stack. Clear all stacks afterward.',
         'Sezionatura di Coniglio neither consumes the stacks nor gains their damage bonus.' -join "`n"))
     885139 = @('Game Target', (
         'Take +20% damage from whoever marked you.',
@@ -233,7 +247,7 @@ $buffText = @{
     885150 = @('Drunk', "Lasts 8 rounds, counting both combat and exploration.`n[On Check] Action checks gain 1 penalty die.")
     885204 = @('Blood Shield', "Armor +1.`n[Battle Start] Gain 300 stacks solo, 200 each in a duo, or 150 each in a trio.`nWhile stacks remain, take 50% less damage and lose 1 stack per point of damage absorbed in place of HP.`n[Turn Start] Restore 5 stacks.`n[On Hit] Apply 1 Bind next round.`nEven though Vergilius isn't here, he still gave you a one-use shield.")
     885205 = @('Bind', "Speed -10 per stack. Cannot reduce Speed below 10.`n[Turn End] Clear all stacks.")
-    885206 = @('The Reception Continues', "[On Gain] Start the battle with 80% of your current HP.`nTake 75% less damage from debuffs.`nWhen a skill inflicts Tremor, inflict 1 additional stack of Tremor.")
+    885206 = @('The Reception Continues', "[On Gain] Start the battle with 80% of your current HP.`nDeal 25% less damage.`nTake 75% less damage from debuffs.`nWhen a skill inflicts Tremor, inflict 1 additional stack of Tremor.")
     885153 = @('Damage Up', "Deal +10% normal damage per stack.`n[Turn End] Clear all stacks.")
     885154 = @('Mang', 'The fifth hit of this Disposal gains +2 base damage.')
 }
@@ -264,6 +278,7 @@ function Format-ValennaEnglishRule([string]$Text) {
         'Assisted Dodge' = '55D8EF'; 'On Check' = '55D8EF'; 'On Successful Check' = 'A8E96D'
         'On Critical' = 'B3F26E'; 'On Attack' = '55D8EF'; 'On Burst' = 'FFA15E'; 'When Hit' = 'EE827B'
         'While Overheated' = 'E77167'
+        'On Clash' = '55D8EF'; 'On Clash Loss' = 'EE827B'
     }
     $keywords = (($colors.Keys + @('Eye of Precognition - Overheat')) | Sort-Object Length -Descending |
         ForEach-Object { [regex]::Escape($_) }) -join '|'

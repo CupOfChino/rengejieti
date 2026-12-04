@@ -216,13 +216,17 @@ Steamworks.NET 控制台上传器：先修正 `Uploader`（合法 JSON、FileId 
 - Harmony 扫描补丁类时会识别 `Prepare`、`Cleanup` 等方法名。异步辅助方法使用描述用途的名称，例如 `PrepareReception`，以免在 `PatchAll` 阶段被当作生命周期方法调用。
 - 文字房里的商店要配置可读取的 `RoleImgReference`。参见工坊 `3252047536` 的文字房 `AGEERJIUDIAN` 与「欧吉的黑点」商店。展示图为空时，原生开店会试图设置探索摄像机跟随，在文字房触发空引用并停在黑幕。拇指大厅用同一张原图登记剧本封面、文字场景图和商店展示图。
 - 瓦伦希娜新增或复制的装备、状态和特质说明统一沿用中英文规则染色及状态图标。先生成全部原始规则，再执行 `Format-ValennaRules` 和双语生成。复制已经带数量排版标记的旧文本后再拼规则会漏掉新段的染色。检查触发标签的颜色、状态关键词、`BuffsLink` 和 `ValennaRuleVisuals.cs` 的图标映射，并覆盖物品面板和使用说明。
-- 接待的鲜血护盾用原版 `CalculationDamage` 的受伤倍率在护甲前结算，`BattleRole.SetDamage` 按结算值扣盾和跳字。束缚说明图标从副本备用状态 `885205` 取图，该图沿用茉莉的束缚资源。查主动闪避是否可见时，先看原生战斗技能 10 的主手装备 `ShowCheck`。
+- 接待的鲜血护盾给开战时在场的调查员和随队伙伴，召唤物不领盾，也不计入初始层数。伙伴配置的角色类型可填「人类」，例如吱咿，所以资格判断还识别 `PartnerRoleData` 和 `PartnerData`。护盾用原版 `CalculationDamage` 的受伤倍率在护甲前结算，`BattleRole.SetDamage` 按结算值扣盾和跳字。束缚说明图标从副本备用状态 `885205` 取图，该图沿用茉莉的束缚资源。查主动闪避是否可见时，先看原生战斗技能 10 的主手装备 `ShowCheck`。
 - 接待剧本的标题、简介、房名和正文通过 `boss_data.ps1` 设置固定语言键，由 `english.ps1` 生成双语词条。检查英语覆盖时同时遍历 `Game` 和 `GameModules` 的非空 `InputText`，用 `TarKey` 核对生成的本地化，商店存档等内部键保留原值。
 - 两套装备共用 `build_data.ps1` 的穿戴属性，强化套装复制后在 `boss_data.ps1` 追加专属效果。帽子的生命上限走原生穿戴与卸下的 `Item_AddAttrMaxValueOption`。`ValennaKit` 在旧档加载后沿用物品来源键补齐缺失属性和最大生命值。
 - 「荒野」复仇者的炽刃 `-10018` 可在斩击或冲锋中触发直接追击。伙伴日志里普通闪避和追击补掷分别扣 5 层。过热转换后，首次回合开始从 0 层恢复时触发 `9SV-BAT8-12`，该语音与闪避共用播放限制。
 - 战斗敌方详情用 `UINewCharacterInfoPanel`。瓦伦希娜由 `ValennaBossSkillPool.cs` 添加「特殊技能」页，沿用原版卡片池，展示处置、解象、解鹿。`AI.CommonActions` 是 AI 的选招配置。
+- Boss 简介和标签由 `tools/boss_data.ps1` 沿用伙伴数据。`UINewCharacterInfoPanel.InitTitleView` 会在敌方页用种族名覆盖职业栏，`ValennaRuleVisuals.cs` 在原版初始化完成后为瓦伦希娜显示 `RoleData.ProfessionName`，沿用双语职业称号。敌方职业成长由角色表的 `Career` 另行决定。
 - 多行动槽的头顶技能牌是克隆体。原版的悬停说明使用单槽缓存，多槽按悬停的实际槽位读行为数据，再打开原版提示。长说明由 `SlotSkillTooltip.cs` 按画布高度限制背景，用遮罩裁切正文并自动滚动。提示关闭时复原共享面板的布局。Boss 在选招、原版确认和目标倒下时按每槽检查目标，避免原版重选写到当前槽导致误指。
 - 原版提示复用同一个正文控件。长说明进入滚动视口时会改正文的轴心，`ValennaInlineRules.LayoutIcons` 按每次排版的正文轴心更新小图标锚点。排查错位时先测长说明滚动后再切到加速弹或灼热震颤。
+- 特质长说明由 `ValennaRuleVisuals.cs` 在原版详情视口中自动下翻。角色特质详情会在鼠标离开列表项时关闭，正文的滚动不能依赖从列表移入悬浮框。状态悬浮说明仍由 `ValennaBuffTooltip.cs` 限高，超出时自动滚动，退出提示后复原共用面板。
+- 特质警戒等级在 `ValennaSkillFrame.SetTraitWarning`。`UICharacterTraitInfoElement.FreshData` 将警戒效果绑定在选中和未选中的 `ImageSwitch` 按钮底图，分别随对应状态显示。列表中两侧三角保持常亮，边框及滚动警戒条随亮度闪动，回收条目时清除。预知为橙色二级，狩猎时刻和加速的未来为红色三级。
+- 风味文本在 `tools/flavor.ps1`，中文逐字取本地 9-42 页面同条目的棕色斜体，英文忠实翻译，放在描述末尾。被动和状态分别核对。缺风味的条目不补写，遇到弯双引号仅在 ES3 表的回退文本使用直角引号，嵌入词库保留原标点。
 - 原版重开复用 `BattleFightContent`。在 `UninstallOnRestart` 清理 `ValennaHunt` 的旧记录，使入战能重新标记。战场双剑标记跟踪当次狩猎记录和实际状态实例。
 - 瓦伦希娜出招要用贴图节点的局部轴判断翻转，原版会把敌方模型转 180 度。诱敌使用 `ClearCurrentActionOption`，通常读取技能的 `CanBeCancelled`。瓦伦希娜在这个属性上保护 Boss 的攻击，并在强制清理攻击目标的入口同样保护。
 - 「巴勒莫之剑」为基础套装，「家族肃清者」为强化套装。两套共用图标和外观，按物品 ID 区分效果。接待胜利时由剧本授予队长「家族肃清者」特质，正常结算把特质带回角色库。以后持有该特质的角色进入任意剧本时，由 `ValennaKit.EnterModule` 按角色检查并向自己的背包发放。主角和随队角色各自收到原生 `EnterModule` 事件。拇指大厅允许已取得特质的调查员再次开团，见 [Boss 制作调研](原版敌对Boss制作调研.md#副本赠装和胜利奖励)。
@@ -1189,13 +1193,16 @@ num += OffHandWeapon.ExtraContinuousAttackCount.Value + OffHandWeapon.ExtraConti
 - 0.5.13 的辅助闪避在扣费前至少有 10 层充能时获得 2 颗奖励骰，普通与特殊闪避共用 `AssistedDodgeReward`。预知眼的装备风味和神话卡面分别取 `Item/885112.ItemDes`、`MythicalItem/885112.Localization_Des`。加速弹和预知眼状态的数字排版由 `format_rules.ps1` 将数值与关联词一起标记后交给原悬浮框测量。
 - 0.5.14 的「装填子弹、切换背景」沿用技能 885151，补弹后通过 `ValennaBattleScene` 调用自定义背景的 `DomainApi.PlayVisual`。`resource/battle-scene` 包含 2000×1200 的用户提供背景和 199.5 秒的长版 BGM。背景放大由本模组针对该路径覆盖铺图 UV 实现，战斗结束的恢复由依赖处理。发布或挂测试时同时带齐两份素材。
 - 原生 `Item_PursueAttack` 直接追加效果时传 `ignorePursueCheck`，其 `_targetDices` 可能保留首击的原生防御骰。`ValennaPrescienceSpecialDodge.cs` 在这条路径重新判断预知闪避，追加一击的结果与技能 ID 会写入日志。普通攻击的原生与补掷闪避都计入整次攻击的解兔判定，奖励骰独立于成功记录。敌人的闪避回击独立于它随后主动攻击的记录。
+- 「边狱巴士二合一」等配置会在行动开始执行 `DirectDamageOption.Run`，即使 `IsDirectDamage=false` 也绕过普通防御骰。`ValennaPrescienceSpecialDodge.cs` 通过伤害动画回调保留施招来源，在 `OnHit` 前逐段补掷，并排除已走 `ActionEffectProcess` 的伤害和分段结束后的空成功回调。独立施加状态的事件仍按技能配置执行，受击附带效果随命中一起跳过。
 - 0.5.15 的拇指大厅在原 2 倍放大的基础上下移可见高度的 10%，用背景模组的铺图范围和晃动幅度重算 UV，周期延长为背景配置的 2 倍。缩放、下移和半速摇晃只挂在这张图的 `RawImage` 上，换图时卸下。
-- 预知眼装备和神话物品效果共用「只要闪避成功，且未处于过热状态，获得1层[加速的未来]。」这条简写。结算仍取该次闪避扣费前的状态，因此用掉最后 5 层的闪避成功时仍可获得，加速的未来上限 5 层。
+- 「加速的未来」是伙伴与 Boss 自带的特质 `885156`，链接状态 `885138`。已有伙伴在补齐初始特质时取得，旧战斗记录在 Boss 入战时补齐。预知眼的装备与神话图鉴说明只展示预知眼本身的规则。判定读取当前行动的双方检定，防守取扣除预知眼充能前的状态。对抗获胜加 1 层，失败清层，单独闪避成功仍可加层，原生闪避在同一组对抗里只累计一次。主动攻击使用开招快照，期间输掉对抗时取消快照的剩余增伤，攻击结束清掉现存层数。
+- 补给悬浮框会同时拼接装备和使用两份说明。雪茄与伏特加在 `build_data.ps1` 中分别生成两段，家族肃清者的套装字样在装备段呈现一次。伏特加穿戴期间的伤害倍率和「接待继续」的输出倍率由 `ValennaSupplies.OutgoingDamage` 临时接入原生伤害计算。
 - 0.5.16 的分段加状态在 `StrikeResolution.ApplyEffects`。尖端打击和子弹贯穿前两段各有基础震颤 1，实际耗弹后再加燃烧 1。解鹿第一段为燃烧、震颤各 1。解象的耗弹燃烧与该段的基础燃烧相加。0.5.17 将耗弹命中词条分别放入解象第 I 至 III 段，并统一各招的震颤施加文案。处置五段各施加燃烧、震颤各 1，第四段随后转灼热，第五段随后引爆。
 - 本机挂载以瓦伦希娜的工坊目录 `3845388588` 为准。编译并运行 `tools/test_install.ps1` 后，可核对正式目录、工程与待上传包的插件哈希。启动日志的「0.5.5 已载入」包含实际 DLL 路径。旧宿主 `3813306323` 的 `-Remove` 只处理旧哈希清单记录的文件。编辑器应用音轨时也会同步本机瓦伦希娜目录。
 - `ValennaPrescience.cs` 等全部分段的后处理完成才统计本次闪避和攻击。原版部分 `ActionEffectProcess` 调用按回调推进。攻击、呼吸法和狩猎伤害改在实际 `SetDamage` 取值，狩猎与未来累计小数，避免 1 点测试分段被逐段向上取整。暴击数字按命中范围定位 HUD，池化数字重置字号。其余装备、初始特质和旧伙伴升级见 `ValennaKit.cs` 与 `tools/build_data.ps1`。
 - 0.4.2 把扫刃、气流、碎屑与收势余风错开。最外侧暗红尖弧随原刀光向外卷，在亮刃消失后继续渐隐。`SweepFrames` 从 24 改为 26 时同步更新了浏览器素材 ID 和各层时长。浏览器大小输入上限为 650，长直刺用现有横纵比例保持实际尺寸。调参和修改前后关键帧见[招式演出分段](../mods/boss战%20瓦伦希娜/招式演出分段.md#042-逐帧复查)。
 - 0.4.3 由 `tools/IdleBreathPainter.cs` 生成原生待机图帧，`src/ValennaPoses.cs` 共用呼吸变形和眼、鞘、脚点坐标。`pose-pivots.json` 中的 `referenceIdle` 保留浏览器旧工程的模型引用。切割攻击保留 1.47 秒的举刀与外圈，之后才接下放和回握。`StrikeEffects.Advance` 先推进人物位移再重算已有挂件，保持新刀光的起扫年龄。 [待机与出招衔接](../mods/boss战%20瓦伦希娜/招式演出分段.md#043-待机与出招衔接)
+- 探索 `idle` 和战斗 `battle_idle` 共用这套 3 秒待机循环。披风摆动在 `IdleBreathPainter.CapeWeight` 按原站姿像素定位下摆，腰部、鞘口和脚底固定。改动图帧时同步更新 `.rtview`，复用原有的 `.rtmeta` 编号。
 - 0.4.4 收势首帧匹配对应招式的末帧，提前结束的连段接通用回握。处置的 `gun` 像素坐标由 `ValennaPoses.cs` 写进 `pose-pivots.json`。运行时和浏览器用同一挂点在举枪后播放蓄光。调举枪停留时长时核对 `AimLead` 以及开火时人物是否已切到持枪帧。[其余招式的收势](../mods/boss战%20瓦伦希娜/招式演出分段.md#044-其余招式的收势)
 
 - 0.4.6 修复了启动和入本。Harmony 补丁类中的 `Prepare` 会被识别为初始化钩子，普通异步方法用业务名称。特质的 `CreateEvent.Inherent` 不能有空项，补给 `ResultFuncs` 的枚举键按 ES3 原样写裸整数。带 `UniqueKey` 的装备实例用派生 ID，去重与识别使用配置 `ItemId`。幕间和入本按实有资料修复旧伙伴，移除重复特质时撤销其独立来源的数值。

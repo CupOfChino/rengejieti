@@ -4,6 +4,8 @@ using UnityEngine.UI;
 
 namespace ValennaBattle
 {
+    internal enum ValennaWarningStyle { Skill, TraitRow, TraitDetail }
+
     internal static class ValennaWarningArt
     {
         private static readonly Dictionary<string, Sprite> Sprites = new Dictionary<string, Sprite>();
@@ -24,6 +26,26 @@ namespace ValennaBattle
         };
 
         internal static Sprite Badge(int level) => GetSprite(level == 2 ? "danger_2" : "danger_3");
+
+        internal static void SetTraitHeadingBadge(Text heading, int level)
+        {
+            const string name = "ValennaTraitDanger";
+            RectTransform rect = heading.rectTransform;
+            var icon = rect.Find(name)?.GetComponent<Image>();
+            if (level == 0)
+            {
+                if (icon != null) icon.enabled = false;
+                return;
+            }
+
+            var right = new Vector2(1f, 0.5f);
+            if (icon == null) icon = AddBadge(rect, name, right, right);
+            icon.sprite = Badge(level);
+            float edge = Mathf.Clamp(heading.fontSize * 0.8f, 10f, 18f);
+            icon.rectTransform.sizeDelta = new Vector2(edge, edge);
+            icon.rectTransform.anchoredPosition = new Vector2(-4f, 0f);
+            icon.enabled = true;
+        }
 
         internal static void SetSlot(RectTransform parent, int level)
         {
@@ -67,14 +89,18 @@ namespace ValennaBattle
     {
         private Image _left, _right;
         private RawImage _strip;
+        private CanvasRenderer _border;
         private RectTransform _rect;
         private float _tileWidth;
+        private ValennaWarningStyle _style;
 
-        internal void Bind(int level, bool masked)
+        internal void Bind(int level, bool masked, ValennaWarningStyle style)
         {
+            _style = style;
             if (_strip == null)
             {
                 _rect = (RectTransform)transform;
+                _border = GetComponent<CanvasRenderer>();
                 _left = ValennaWarningArt.AddBadge(_rect, "DangerLeft", new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
                 _right = ValennaWarningArt.AddBadge(_rect, "DangerRight", new Vector2(1f, 0.5f), new Vector2(1f, 0.5f));
                 var bar = new GameObject("WarningStrip", typeof(RectTransform), typeof(CanvasRenderer), typeof(RawImage), typeof(LayoutElement));
@@ -92,7 +118,8 @@ namespace ValennaBattle
             _strip.texture = texture;
             Color tint = new Color(1f, 1f, 1f, masked ? 0.57f : 1f);
             _left.color = _right.color = _strip.color = tint;
-            _left.enabled = _right.enabled = _strip.enabled = enabled = true;
+            _left.enabled = _right.enabled = style != ValennaWarningStyle.TraitDetail;
+            _strip.enabled = enabled = true;
             Fit();
         }
 
@@ -106,18 +133,29 @@ namespace ValennaBattle
 
         private void Fit()
         {
-            float edge = Mathf.Clamp(_rect.rect.height * 0.55f, 12f, 30f);
+            bool skill = _style == ValennaWarningStyle.Skill;
+            float edge = skill ? Mathf.Clamp(_rect.rect.height * 0.55f, 12f, 30f) :
+                2f * Mathf.Clamp(_rect.rect.height * 0.32f, 8f, 15f);
             _left.rectTransform.sizeDelta = _right.rectTransform.sizeDelta = new Vector2(edge, edge);
-            _left.rectTransform.anchoredPosition = new Vector2(3f, 0f);
-            _right.rectTransform.anchoredPosition = new Vector2(-3f, 0f);
-            float height = Mathf.Clamp(_rect.rect.height * 0.21f, 5f, 12f);
+            float inset = skill ? 3f : 5f;
+            _left.rectTransform.anchoredPosition = new Vector2(inset, 0f);
+            _right.rectTransform.anchoredPosition = new Vector2(-inset, 0f);
+            float height = skill ? Mathf.Clamp(_rect.rect.height * 0.21f, 5f, 12f) :
+                Mathf.Clamp(_rect.rect.height * 0.15f, 3f, 7f);
             _strip.rectTransform.sizeDelta = new Vector2(-8f, height);
             _strip.rectTransform.anchoredPosition = Vector2.zero;
             _tileWidth = height * _strip.texture.width / _strip.texture.height;
             Scroll();
         }
 
-        private void Update() => Scroll();
+        private void Update()
+        {
+            Scroll();
+            if (_style != ValennaWarningStyle.TraitRow) return;
+            float pulse = 0.8f + 0.2f * Mathf.Cos(Time.unscaledTime * 5f);
+            _border.SetAlpha(pulse);
+            _strip.canvasRenderer.SetAlpha(pulse);
+        }
 
         private void Scroll()
         {

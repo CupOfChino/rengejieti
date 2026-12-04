@@ -17,6 +17,7 @@ namespace ValennaBattle
         private bool _warning;
         private bool _selected;
         private bool _masked;
+        private ValennaWarningStyle _warningStyle;
 
         internal static bool TryColor(int skillId, out Color32 accent)
         {
@@ -46,7 +47,8 @@ namespace ValennaBattle
             Show(element.ImageSwitch_Bg.transform, accent, level, selected, element.Masked);
         }
 
-        private static void Show(Transform parent, Color accent, int level, bool selected, bool masked)
+        private static void Show(Transform parent, Color accent, int level, bool selected, bool masked,
+            ValennaWarningStyle warningStyle = ValennaWarningStyle.Skill)
         {
             Transform existing = parent.Find(OverlayName);
             ValennaSkillFrame overlay;
@@ -70,13 +72,14 @@ namespace ValennaBattle
             overlay._warning = level > 0;
             overlay._selected = selected;
             overlay._masked = masked;
+            overlay._warningStyle = warningStyle;
             overlay.gameObject.SetActive(true);
             var art = overlay.GetComponent<ValennaMenuWarning>();
             if (level > 0)
             {
                 overlay.rectTransform.SetAsLastSibling();
                 if (art == null) art = overlay.gameObject.AddComponent<ValennaMenuWarning>();
-                art.Bind(level, masked);
+                art.Bind(level, masked, warningStyle);
             }
             else
             {
@@ -90,6 +93,20 @@ namespace ValennaBattle
         {
             Transform existing = parent?.Find(OverlayName);
             if (existing != null) existing.gameObject.SetActive(false);
+        }
+
+        internal static void SetTraitWarning(Transform background, int traitId, ValennaWarningStyle style, Text heading = null)
+        {
+            if (background == null) return;
+            int level = traitId switch
+            {
+                StrikeProfiles.PrescienceTraitId => 2,
+                StrikeProfiles.AcceleratedFutureTraitId or StrikeProfiles.HuntTraitId => 3,
+                _ => 0
+            };
+            if (heading != null) ValennaWarningArt.SetTraitHeadingBadge(heading, level);
+            if (level == 0) Hide(background);
+            else Show(background, level == 2 ? Orange : Red, level, selected: false, masked: false, warningStyle: style);
         }
 
         [HarmonyPatch(typeof(BattleSkillSelectElement), nameof(BattleSkillSelectElement.SetSkillElement))]
@@ -157,7 +174,8 @@ namespace ValennaBattle
             mesh.Clear();
             Rect box = GetPixelAdjustedRect();
             if (box.width < 10f || box.height < 5f) return;
-            float width = Mathf.Clamp(box.height * 0.054f, 1.5f, 3f);
+            float maxWidth = _warningStyle == ValennaWarningStyle.Skill ? 3f : 2f;
+            float width = Mathf.Clamp(box.height * 0.054f, 1.5f, maxWidth);
             float chamfer = _warning ? Mathf.Min(box.height * 0.22f, 8f) : 1.5f;
             Color border = _masked ? Color.Lerp(_accent, Color.gray, 0.69f) :
                 _selected ? Color.Lerp(_accent, Color.white, 0.32f) : _accent;

@@ -22,6 +22,63 @@ namespace ValennaBattle
         }
 
         private static readonly AsyncLocal<SpecialDodgeEffects> SpecialEffects = new AsyncLocal<SpecialDodgeEffects>();
+        private static readonly AsyncLocal<BattleActiveBehaviorData> NativeEffect = new();
+        private static readonly AsyncLocal<ScriptedHit> ScriptedDamage = new();
+
+        private sealed class ScriptedHit
+        {
+            internal readonly BattleActiveBehaviorData Action;
+            internal readonly BattleFightContent Fight = BattleHelper.FightContent;
+
+            internal ScriptedHit(BattleActiveBehaviorData action) => Action = action;
+
+            internal bool Matches(BattleRole attacker, DamageSourceRecord source) =>
+                Fight == BattleHelper.FightContent && Action.Self == attacker && source?.Source == attacker &&
+                ((source.BattleSkill != null && ReferenceEquals(source.BattleSkill, Action.BattleSkillData)) ||
+                 (source.MagicSkill != null && ReferenceEquals(source.MagicSkill, Action.MagicData)));
+
+            internal void BreakChain(BattleRole target)
+            {
+                if (Attacks.TryGetValue(Action, out IncomingAttack watch) &&
+                    watch.Defenders.TryGetValue(target, out Defence state))
+                    state.BreakChain();
+            }
+        }
+
+        // 原生判定仍覆盖 ActionEffectProcess 内的效果，只有绕过该入口的伤害事件需要补掷。
+        [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.ActionEffectProcess))]
+        private static class TrackNativeEffect
+        {
+            [HarmonyPriority(Priority.Last)]
+            private static void Prefix(BattleActiveBehaviorData __instance,
+                out (bool Entered, BattleActiveBehaviorData Previous) __state)
+            {
+                __state = (true, NativeEffect.Value);
+                NativeEffect.Value = __instance;
+            }
+
+            private static void Finalizer((bool Entered, BattleActiveBehaviorData Previous) __state)
+            {
+                if (__state.Entered) NativeEffect.Value = __state.Previous;
+            }
+        }
+
+        [HarmonyPatch(typeof(DirectDamageOption), nameof(DirectDamageOption.Run))]
+        private static class TrackScriptedDamage
+        {
+            private static void Prefix(BattleActiveBehaviorData __0, out (bool Entered, ScriptedHit Previous) __state)
+            {
+                __state = (true, ScriptedDamage.Value);
+                ScriptedDamage.Value = BattleHelper.IsInBattle && __0?.Self != null &&
+                    !ReferenceEquals(__0, NativeEffect.Value) && __0.BattleSkillData?.Id != StrikeProfiles.ExecutionId
+                    ? new ScriptedHit(__0) : null;
+            }
+
+            private static void Finalizer((bool Entered, ScriptedHit Previous) __state)
+            {
+                if (__state.Entered) ScriptedDamage.Value = __state.Previous;
+            }
+        }
 
         private static bool IsThrowAction(BattleActiveBehaviorData action) => action.ActionType == EBattleActionType.Throw;
 
@@ -36,21 +93,37 @@ namespace ValennaBattle
 
         [HarmonyPatch(typeof(DamageData), nameof(DamageData.Play),
             new[] { typeof(BattleRole), typeof(List<BattleRole>), typeof(EventModifier), typeof(bool), typeof(bool) })]
-        private static class PreserveSpecialDodgeCallback
+        private static class PreserveDodgeCallback
         {
             private static void Prefix(BattleRole __0, List<BattleRole> __1, ref EventModifier __2)
             {
+                if (__0 == null || __2 == null || __1 == null) return;
                 SpecialDodgeEffects effects = SpecialEffects.Value;
-                if (effects == null || effects.Action.Self != __0 || __2 == null ||
-                    __1?.Exists(effects.Evaded.Contains) != true) return;
+                if (effects?.Action.Self != __0 || !__1.Exists(effects.Evaded.Contains)) effects = null;
+
+                ScriptedHit scripted = ScriptedDamage.Value;
+                if (scripted?.Action.Self != __0) scripted = null;
+                if (scripted != null && Attacks.TryGetValue(scripted.Action, out IncomingAttack watch))
+                {
+                    foreach (BattleRole target in __1)
+                        if (CanTrackDodge(target) && target.IsAlly != __0.IsAlly)
+                            watch.For(target).HasScriptedDamage = true;
+                }
+                if (effects == null && scripted == null) return;
 
                 EventModifier callback = __2;
                 __2 = async () =>
                 {
                     SpecialDodgeEffects previous = SpecialEffects.Value;
+                    ScriptedHit previousScripted = ScriptedDamage.Value;
                     SpecialEffects.Value = effects;
+                    ScriptedDamage.Value = scripted;
                     try { await callback(); }
-                    finally { SpecialEffects.Value = previous; }
+                    finally
+                    {
+                        ScriptedDamage.Value = previousScripted;
+                        SpecialEffects.Value = previous;
+                    }
                 };
             }
         }
@@ -138,6 +211,10 @@ namespace ValennaBattle
                     __instance.BattleSkillData?.Id == StrikeProfiles.ExecutionId) return true;
 
                 var candidates = new List<BattleRole>();
+                // 只有分段事件有伤害的技能，也会走一次空的原生成功回调。
+                bool emptySuccess = __0 == EDiceResult.Success && !IsThrowAction(__instance) &&
+                    __instance.BattleSkillData?.Config is { NeedDamage: false, NeedDice: false } &&
+                    !__instance.HaveTriggerEffect(EBattleSkillTrigger.DiceSuccess);
                 foreach (BattleRole target in __1)
                 {
                     if (candidates.Contains(target) || !CanSpecialDodge(target, __instance.Self) ||
@@ -145,6 +222,8 @@ namespace ValennaBattle
                             !target.CheckCanBeSelectedAsTarget(__instance.Self)) ||
                         (__instance.MagicData != null && target.HaveRoleTag(ERoleTag.MagicImmu)) ||
                         HasNativeDodge(target, ____targetDices, __7)) continue;
+                    if (emptySuccess && watch.Defenders.TryGetValue(target, out Defence state) &&
+                        state.HasScriptedDamage) continue;
                     candidates.Add(target);
                 }
 
@@ -257,7 +336,7 @@ namespace ValennaBattle
         }
 
         [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.OnHit))]
-        private static class SpecialDodgeCounter
+        private static class SpecialDodgeOnHit
         {
             [ThreadStatic]
             private static BattleRole _resume;
@@ -280,26 +359,47 @@ namespace ValennaBattle
                     __result = Task.CompletedTask;
                     return false;
                 }
-                if (__3?.SourceType != EDamageSourceType.StrickBack || !CanSpecialDodge(__instance, __0)) return true;
-                __result = ResolveCounter(__instance, __0, __1, __2, __3, __4, __5, __6);
+                ScriptedHit scripted = ScriptedDamage.Value;
+                if (__3?.SourceType != EDamageSourceType.BattleSkill || scripted?.Matches(__0, __4) != true)
+                    scripted = null;
+                if (scripted == null && __3?.SourceType != EDamageSourceType.StrickBack) return true;
+                if (!CanSpecialDodge(__instance, __0))
+                {
+                    scripted?.BreakChain(__instance);
+                    return true;
+                }
+                __result = ResolveContact(__instance, __0, __1, __2, __3, __4, __5, __6, scripted);
                 return false;
             }
 
-            private static async Task ResolveCounter(BattleRole defender, BattleRole attacker, int damage,
+            private static async Task ResolveContact(BattleRole defender, BattleRole attacker, int damage,
                 DamageData damageData, DamageAdditionalData additional, DamageSourceRecord source,
-                BattleSkillEffectLogData log, UnityAction callback)
+                BattleSkillEffectLogData log, UnityAction callback, ScriptedHit scripted)
             {
-                if (await RollSpecialDodge(defender, attacker))
+                BattleFightContent fight = BattleHelper.FightContent;
+                ScriptedHit previous = ScriptedDamage.Value;
+                ScriptedDamage.Value = null;
+                try
                 {
-                    callback?.Invoke();
-                    return;
-                }
+                    bool evaded = await RollSpecialDodge(defender, attacker);
+                    if (scripted != null)
+                        ValennaPlugin.Instance.Report($"预知分段伤害闪避，技能 {source.BattleSkill?.Id ?? source.MagicSkill?.Id ?? 0}：" +
+                            (evaded ? "成功" : "失败"));
+                    if (evaded || BattleHelper.GameOptionIsBreak || !BattleHelper.IsInBattle ||
+                        !ReferenceEquals(fight, BattleHelper.FightContent))
+                    {
+                        callback?.Invoke();
+                        return;
+                    }
 
-                Task resolution;
-                _resume = defender;
-                try { resolution = defender.OnHit(attacker, damage, damageData, additional, source, log, callback); }
-                finally { _resume = null; }
-                await resolution;
+                    scripted?.BreakChain(defender);
+                    Task resolution;
+                    _resume = defender;
+                    try { resolution = defender.OnHit(attacker, damage, damageData, additional, source, log, callback); }
+                    finally { _resume = null; }
+                    await resolution;
+                }
+                finally { ScriptedDamage.Value = previous; }
             }
         }
     }

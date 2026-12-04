@@ -20,7 +20,7 @@
       "ItemEffectDes": {
         "TarKey": "valenna.Item.885214.ItemEffectDes",
         "SheetKey": "",
-        "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n满装⁣3支⁤。\n<color=#55D8EF>[装备时]</color> 探索每回合恢复⁣1点精神值⁤。\n<color=#55D8EF>[使用时]</color> 消耗⁣1点充能⁤，恢复⁣4点精神值⁤。战斗中也可使用。",
+        "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n<color=#55D8EF>[装备时]</color> 探索每回合恢复⁣1点精神值⁤。\n满装⁣3支⁤。\n<color=#55D8EF>[使用时]</color> 消耗⁣1点充能⁤，恢复⁣4点精神值⁤。战斗中也可使用。",
         "Characteristic": null
       },
       "IconPathReference": {
@@ -159,7 +159,7 @@
           "OverrideDesc": {
             "TarKey": "valenna.Item.885214.ConfigData.0.OverrideDesc",
             "SheetKey": "",
-            "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n满装⁣3支⁤。\n<color=#55D8EF>[装备时]</color> 探索每回合恢复⁣1点精神值⁤。\n<color=#55D8EF>[使用时]</color> 消耗⁣1点充能⁤，恢复⁣4点精神值⁤。战斗中也可使用。",
+            "InputText": "满装⁣3支⁤。\n<color=#55D8EF>[使用时]</color> 消耗⁣1点充能⁤，恢复⁣4点精神值⁤。战斗中也可使用。",
             "Characteristic": null
           },
           "IgnoreInfoDesc": false
@@ -242,7 +242,7 @@
         "OverrideDesc": {
           "TarKey": "valenna.Item.885214.EquipmentConfigData.OverrideDesc",
           "SheetKey": "",
-          "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n满装⁣3支⁤。\n<color=#55D8EF>[装备时]</color> 探索每回合恢复⁣1点精神值⁤。\n<color=#55D8EF>[使用时]</color> 消耗⁣1点充能⁤，恢复⁣4点精神值⁤。战斗中也可使用。",
+          "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n<color=#55D8EF>[装备时]</color> 探索每回合恢复⁣1点精神值⁤。",
           "Characteristic": null
         },
         "Arrts": [],

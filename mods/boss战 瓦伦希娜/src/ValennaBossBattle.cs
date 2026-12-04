@@ -86,19 +86,21 @@ namespace ValennaBattle
             {
                 Boss = boss,
                 Foes = fight.Allies.Count(IsActiveFoe),
-                ShieldLayers = StartingShieldLayers(fight.Allies.Count(role => IsActiveFoe(role) && Investigator(role))),
+                ShieldLayers = StartingShieldLayers(fight.Allies.Count(role => IsActiveFoe(role) && EligibleForShield(role))),
                 OpeningOpponent = FirstOpponentInOrder(fight.Allies)
             };
             Encounters.Add(fight, state);
             return state;
         }
 
-        private static bool Investigator(BattleRole role) =>
-            role?.Data?.RoleType == ERoleType.Investigator && role.IsAlly && !role.IsSummonRole;
+        private static bool EligibleForShield(BattleRole role) =>
+            role?.Data is RoleData data && role.IsAlly && !role.IsSummonRole &&
+            (data.RoleType is ERoleType.Investigator or ERoleType.Partner ||
+             data is PartnerRoleData || data.ConfigData is PartnerData);
 
         private static bool IsActiveFoe(BattleRole role) => StrikeSequence.CanHit(role) && !role.IsRemoved;
 
-        private static int StartingShieldLayers(int investigators) => investigators switch
+        private static int StartingShieldLayers(int partySize) => partySize switch
         {
             >= 3 => 150,
             2 => 200,
@@ -135,6 +137,8 @@ namespace ValennaBattle
         internal static async Task StartBoss(BattleRole role)
         {
             FindEncounter();
+            if (role.GetTraitData(StrikeProfiles.AcceleratedFutureTraitId) == null)
+                await role.AddTrait(StrikeProfiles.AcceleratedFutureTraitId, showChangeInfo: false, isInitTrait: true);
             var heart = role.GetTraitData(StrikeProfiles.HeartTraitId);
             if (heart != null) heart.CurrentState = ETraitState.Wake;
             if (BattleHelper.FightContent?.CreateInfo?.BattleTriggerKeys?.Contains(ValennaBossEncounter.ContinueReception) == true &&
@@ -145,8 +149,10 @@ namespace ValennaBattle
             ValennaEventAudio.PlayBossEntrance(role);
         }
 
-        internal static bool CanEnhanceSkillTremor(BattleRole role) =>
+        internal static bool IsContinuingReception(BattleRole role) =>
             ValennaBossEncounter.IsBoss(role) && StatusOf(role, ContinueId) != null;
+
+        internal static bool CanEnhanceSkillTremor(BattleRole role) => IsContinuingReception(role);
 
         private static bool IsProtectedAttack(BattleSkillData skill)
         {
@@ -206,11 +212,11 @@ namespace ValennaBattle
             private static void Postfix(BattleRole __instance, EBuffTriggerType __0, ref Task __result)
             {
                 if (BattleHelper.Record?.ModuleKey != ValennaBossEncounter.ModuleKey) return;
-                if (__0 == EBuffTriggerType.BattleStart && Investigator(__instance) && FindEncounter() is Encounter encounter)
+                if (__0 == EBuffTriggerType.BattleStart && EligibleForShield(__instance) && FindEncounter() is Encounter encounter)
                     __result = StartShield(__result, __instance, encounter.ShieldLayers);
                 else if (__0 == EBuffTriggerType.BeforeRoundStart && ValennaBossEncounter.IsBoss(__instance))
                     __result = FillAmmo(__result, __instance);
-                else if (__0 == EBuffTriggerType.RoundStart && Investigator(__instance) &&
+                else if (__0 == EBuffTriggerType.RoundStart && EligibleForShield(__instance) &&
                     StatusOf(__instance, ShieldId) is BuffData shield)
                     __result = RecoverShield(__result, __instance, shield);
                 else if (__0 == EBuffTriggerType.BattleEnd && __instance.Data?.BuffList != null &&
@@ -403,7 +409,7 @@ namespace ValennaBattle
         }
 
         private static BuffData ActiveShield(BattleRole target) =>
-            Investigator(target) && target.Data.BuffList != null && StatusOf(target, ShieldId) is BuffData shield &&
+            EligibleForShield(target) && target.Data.BuffList != null && StatusOf(target, ShieldId) is BuffData shield &&
             shield.CurLayer > 0 ? shield : null;
 
         private static BuffData StatusOf(BattleRole role, int id) =>
@@ -526,9 +532,9 @@ namespace ValennaBattle
         [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.OnHit))]
         private static class BindOnHit
         {
-            private static void Prefix(BattleRole __instance, BattleRole __0, DamageAdditionalData __3)
+            private static void Prefix(BattleRole __instance, BattleRole __0, DamageAdditionalData __3, bool __runOriginal)
             {
-                if (!Investigator(__0) || __0.IsAlly == __instance.IsAlly || __3 == null ||
+                if (!__runOriginal || !EligibleForShield(__0) || __0.IsAlly == __instance.IsAlly || __3 == null ||
                     BattleHelper.Record?.ModuleKey != ValennaBossEncounter.ModuleKey ||
                     __0.GetBuff(ShieldId) == null)
                     return;

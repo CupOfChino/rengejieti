@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Game;
+using Game.SkillData;
 using HarmonyLib;
 using MOD;
 
@@ -10,19 +11,48 @@ namespace ValennaBattle
     internal static class ValennaSupplies
     {
         private const string LegacyDrunkExpiryKey = "valenna_drunk_until";
+        private const string DamagePenaltyKey = "ttrpg.valenna-battle.outgoing-damage";
+        private static readonly List<EDamageType> DamageTypes = new()
+            { EDamageType.Ordinary, EDamageType.Explosion, EDamageType.Magic };
+
+        private static bool IsVodka(MOD_Dynamic_Item item) =>
+            ValennaKit.IsItem(item, StrikeProfiles.VodkaId) || ValennaKit.IsItem(item, ValennaBossEncounter.Vodka);
 
         [HarmonyPatch(typeof(UIItemManagementPanel), "_GetCanUseItemsInBattle")]
-        private static class EquippedCigars
+        private static class EquippedSupplies
         {
             private static void Postfix(UIItemManagementPanel __instance, List<MOD_Dynamic_Item> __result)
             {
                 RoleData data = __instance.CurSelectRole?.Data;
                 if (data?.Equips == null || __result == null) return;
-                // 战斗道具列表默认只显示背包，让已经穿戴的雪茄也可直接使用。
-                foreach (var cigar in data.Equips)
-                    if (ValennaKit.IsCigar(cigar) && cigar.GetCharge(data) > 0 && cigar.CheckCanUseInBattle() &&
-                        !__result.Contains(cigar)) __result.Add(cigar);
+                // 战斗道具列表默认只显示背包，穿戴在身上的补给也可直接使用。
+                foreach (var item in data.Equips)
+                    if ((ValennaKit.IsCigar(item) || IsVodka(item)) && item.GetCharge(data) > 0 &&
+                        item.CheckCanUseInBattle() && !__result.Contains(item)) __result.Add(item);
             }
+        }
+
+        [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.CalculationDamage))]
+        private static class OutgoingDamage
+        {
+            private static void Prefix(BattleRole __1, out DamageChangePercentData __state)
+            {
+                __state = null;
+                var damage = __1?.Data?.CauseDamageChangePercentData;
+                if (damage == null || damage.Records.Exists(record => record.SourceKey == DamagePenaltyKey)) return;
+
+                bool vodka = __1.Data.Equips?.Exists(IsVodka) == true;
+                bool reception = ValennaBossBattle.IsContinuingReception(__1);
+                if (!vodka && !reception) return;
+
+                // 从当前装备和状态取倍率，卸下、喝完或重开时无需迁移属性来源。
+                // 原版先用 float 算 1 + 倍率再向上取整，向下邻近的 -90% 避免 10 点伤害被进到 2。
+                float penalty = vodka ? (reception ? -0.925f : -0.90000004f) : -0.25f;
+                damage.Add(DamagePenaltyKey, false, penalty, 0, 0, DamageTypes);
+                __state = damage;
+            }
+
+            private static void Finalizer(DamageChangePercentData __state) => __state?.Remove(DamagePenaltyKey);
         }
 
         [HarmonyPatch(typeof(Item_RoleAttrOption), nameof(Item_RoleAttrOption.Run))]

@@ -17,7 +17,7 @@ namespace ValennaBattle
         private const string EnglishEyeMarkup = "<color=#8CD6EB>Eye of Precognition</color>";
         private static List<int> _shownBuffs;
 
-        private static bool IsOurs(int id) => id is (>= 885101 and <= 885155) or (>= 885202 and <= 885216);
+        private static bool IsOurs(int id) => id is (>= 885101 and <= 885156) or (>= 885202 and <= 885216);
 
         private static void Style(Text label, string text, bool activeSkill = false)
         {
@@ -51,7 +51,8 @@ namespace ValennaBattle
         private static void StyleIntro(Text label, BattleRole role)
         {
             if (label == null) return;
-            if (ValennaPlugin.IsValennaPartner(role) && ValennaRuleLine.HasIntroMarks(label.text))
+            if ((ValennaPlugin.IsValennaPartner(role) || ValennaBossEncounter.IsBoss(role)) &&
+                ValennaRuleLine.HasIntroMarks(label.text))
             {
                 EnsureRuleLine(label, strike: true);
                 return;
@@ -80,8 +81,18 @@ namespace ValennaBattle
             private static void Postfix(UINewCharacterInfoPanel __instance, ref Task __result) =>
                 __result = AfterIntro(__result, () =>
                 {
-                    StyleIntro(__instance.Text_Role_Des_withicon, __instance.CurRole);
-                    StyleIntro(__instance.Text_Role_Des_withouticon, __instance.CurRole);
+                    var role = __instance.CurRole;
+                    StyleIntro(__instance.Text_Role_Des_withicon, role);
+                    StyleIntro(__instance.Text_Role_Des_withouticon, role);
+
+                    // 原版敌人详情在初始化结束前用种族名覆盖职业栏。
+                    if (__instance.EShowType == ENewCharacterInfoPanelShowType.Enemy &&
+                        ValennaBossEncounter.IsBoss(role))
+                    {
+                        var profession = role.Data.ProfessionName;
+                        __instance.Text_Role_Career_withicon.SetLocalization(profession);
+                        __instance.Text_Role_Career_withouticon.SetLocalization(profession);
+                    }
                 });
         }
 
@@ -134,14 +145,24 @@ namespace ValennaBattle
             new[] { typeof(LocalizationKeyData), typeof(Vector3), typeof(Vector3), typeof(LocalizationKeyData), typeof(ETipAlignmentType) })]
         private static class OffsetTooltip
         {
-            private static void Postfix(UIDetailedTipPanel __instance) => StyleTooltipText(__instance.Text_NameContent);
+            private static void Postfix(UIDetailedTipPanel __instance, LocalizationKeyData __0,
+                Vector3 __1, Vector3 __2, ETipAlignmentType __4)
+            {
+                StyleTooltipText(__instance.Text_NameContent);
+                ValennaBuffTooltip.Start(__instance, __0, __1 + __2, __4, offsetPosition: true);
+            }
         }
 
         [HarmonyPatch(typeof(UIDetailedTipPanel), nameof(UIDetailedTipPanel.Open),
             new[] { typeof(LocalizationKeyData), typeof(Vector3), typeof(LocalizationKeyData), typeof(ETipAlignmentType) })]
         private static class Tooltip
         {
-            private static void Postfix(UIDetailedTipPanel __instance) => StyleTooltipText(__instance.Text_NameContent);
+            private static void Postfix(UIDetailedTipPanel __instance, LocalizationKeyData __0, Vector3 __1,
+                ETipAlignmentType __3)
+            {
+                StyleTooltipText(__instance.Text_NameContent);
+                ValennaBuffTooltip.Start(__instance, __0, __1, __3, offsetPosition: false);
+            }
         }
 
         [HarmonyPatch(typeof(UIDetailedTipPanel), nameof(UIDetailedTipPanel.Open),
@@ -222,15 +243,19 @@ namespace ValennaBattle
             new[] { typeof(MOD_Dynamic_Trait), typeof(bool), typeof(ScrollRect) })]
         private static class TraitScope
         {
-            private static void Prefix(MOD_Dynamic_Trait __0, out List<int> __state)
+            private static void Prefix(UISpecialityInfoElement __instance, MOD_Dynamic_Trait __0, out List<int> __state)
             {
                 __state = _shownBuffs;
                 _shownBuffs = __0 != null && IsOurs(__0.Id) ? __0.Config?.BuffsLink : null;
+                if (__0?.Id != __instance.Data?.Id)
+                    __instance.GetComponent<ValennaTraitDescriptionLayout>()?.Restore();
             }
 
             private static void Postfix(UISpecialityInfoElement __instance, MOD_Dynamic_Trait __0)
             {
                 bool active = __0?.Config != null && IsOurs(__0.Id);
+                ValennaSkillFrame.SetTraitWarning(__instance.transform, active ? __0.Id : 0,
+                    ValennaWarningStyle.TraitDetail, __instance.Text_Name);
                 var layout = __instance.GetComponent<ValennaTraitDescriptionLayout>();
                 if (layout == null)
                 {
@@ -240,16 +265,29 @@ namespace ValennaBattle
 
                 Text label = __instance.Text_Desc;
                 Style(label, label?.text, active);
-                if (!layout.Set(__instance.Trans_NormalDesc, active) && !active) return;
-                if (__instance.Trans_ContentScrollView is RectTransform scroll)
-                {
-                    LayoutRebuilder.ForceRebuildLayoutImmediate(scroll);
-                    ScrollRect scrollRect = scroll.GetComponent<ScrollRect>();
-                    if (scrollRect != null) scrollRect.verticalNormalizedPosition = 1f;
-                }
+                layout.Set(__instance, active);
             }
 
             private static void Finalizer(List<int> __state) => _shownBuffs = __state;
+        }
+
+        [HarmonyPatch(typeof(UICharacterTraitInfoElement), nameof(UICharacterTraitInfoElement.FreshData))]
+        private static class TraitRowWarning
+        {
+            private static void Postfix(UICharacterTraitInfoElement __instance, MOD_Dynamic_Trait __0) =>
+                SetTraitRowWarning(__instance, __0?.Config?.Id ?? 0);
+        }
+
+        [HarmonyPatch(typeof(UICharacterTraitInfoElement), nameof(UICharacterTraitInfoElement.Reset))]
+        private static class ClearTraitRowWarning
+        {
+            private static void Postfix(UICharacterTraitInfoElement __instance) => SetTraitRowWarning(__instance, 0);
+        }
+
+        private static void SetTraitRowWarning(UICharacterTraitInfoElement row, int traitId)
+        {
+            ValennaSkillFrame.SetTraitWarning(row.ImageSwitch_UnSelect?.RectTrans, traitId, ValennaWarningStyle.TraitRow);
+            ValennaSkillFrame.SetTraitWarning(row.ImageSwitch_Select?.RectTrans, traitId, ValennaWarningStyle.TraitRow);
         }
 
         [HarmonyPatch(typeof(UIDetailedTipPanel), "_ShowAffixInfo")]
@@ -287,26 +325,126 @@ namespace ValennaBattle
         }
     }
 
+    [DefaultExecutionOrder(200)]
     internal sealed class ValennaTraitDescriptionLayout : MonoBehaviour
     {
+        private const float ReadingDelay = 1.35f;
+        private const float LinesPerSecond = 1.25f;
         private LayoutGroup _group;
-        private TextAnchor _originalAlignment;
-        private bool _active;
+        private TextAnchor _groupAlignment, _textAlignment;
+        private VerticalWrapMode _verticalOverflow;
+        private Text _label;
+        private LayoutElement _labelLayout;
+        private ContentSizeFitter _contentFitter;
+        private ContentSizeFitter.FitMode _originalFit;
+        private ScrollRect _scroll;
+        private RectTransform _viewport, _content;
+        private Vector2 _originalContentSize;
+        private RectMask2D _mask;
+        private bool _bestFit, _originalVertical;
+        private float _lastWidth, _lastHeight, _requiredHeight, _startTime;
+        private string _lastText;
 
-        internal bool Set(Transform normalDescription, bool active)
+        internal void Set(UISpecialityInfoElement card, bool active)
         {
-            if (_active == active) return false;
-            if (active)
+            if (!active)
             {
-                _group = normalDescription?.GetComponent<LayoutGroup>();
-                if (_group == null) return false;
-                _originalAlignment = _group.childAlignment;
-                _group.childAlignment = TextAnchor.UpperCenter;
+                Restore();
+                return;
             }
-            else if (_group != null) _group.childAlignment = _originalAlignment;
-            _active = active;
-            return true;
+
+            if (_label == null)
+            {
+                var scroll = card.Trans_ContentScrollView?.GetComponent<ScrollRect>();
+                if (scroll?.content == null || card.Text_Desc == null) return;
+                _scroll = scroll;
+                _content = scroll.content;
+                _originalContentSize = _content.sizeDelta;
+                _originalVertical = scroll.vertical;
+                scroll.vertical = true;
+                _viewport = scroll.viewport ?? (RectTransform)scroll.transform;
+                if (_mask != null) _mask.enabled = true;
+                else if (_viewport.GetComponent<Mask>() == null && _viewport.GetComponent<RectMask2D>() == null)
+                    _mask = _viewport.gameObject.AddComponent<RectMask2D>();
+                _group = card.Trans_NormalDesc?.GetComponent<LayoutGroup>();
+                if (_group != null)
+                {
+                    _groupAlignment = _group.childAlignment;
+                    _group.childAlignment = TextAnchor.UpperCenter;
+                }
+                _label = card.Text_Desc;
+                _bestFit = _label.resizeTextForBestFit;
+                _textAlignment = _label.alignment;
+                _verticalOverflow = _label.verticalOverflow;
+                _label.resizeTextForBestFit = false;
+                _label.alignment = TextAnchor.UpperLeft;
+                _label.verticalOverflow = VerticalWrapMode.Overflow;
+                if (_labelLayout == null)
+                    _labelLayout = _label.gameObject.AddComponent<LayoutElement>();
+                _labelLayout.layoutPriority = 5;
+                _labelLayout.enabled = true;
+                _contentFitter = scroll.content.GetComponent<ContentSizeFitter>();
+                if (_contentFitter == null && scroll.content.GetComponent<LayoutGroup>() != null)
+                    _contentFitter = scroll.content.gameObject.AddComponent<ContentSizeFitter>();
+                if (_contentFitter != null)
+                {
+                    _originalFit = _contentFitter.verticalFit;
+                    _contentFitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+                }
+                _lastText = null;
+                _startTime = Time.unscaledTime + ReadingDelay;
+            }
+            LateUpdate();
         }
+
+        private void LateUpdate()
+        {
+            if (_label == null || !_label.isActiveAndEnabled) return;
+            RefreshHeight();
+            if (_content.rect.height < _requiredHeight)
+                _content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, _requiredHeight);
+            float distance = _content.rect.height - _viewport.rect.height;
+            if (distance <= 0.5f) return;
+            float speed = _label.fontSize * _label.lineSpacing * LinesPerSecond;
+            _scroll.StopMovement();
+            _scroll.verticalNormalizedPosition = 1f - Mathf.Clamp01((Time.unscaledTime - _startTime) * speed / distance);
+        }
+
+        private void RefreshHeight()
+        {
+            float width = _label.rectTransform.rect.width;
+            float height = Mathf.Ceil(_label.preferredHeight);
+            if (_lastText == _label.text && _lastWidth == width && _lastHeight == height) return;
+            _lastText = _label.text;
+            _lastWidth = width;
+            _lastHeight = height;
+            _labelLayout.minHeight = _labelLayout.preferredHeight = height;
+            LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)_scroll.transform);
+            // 有些特质窗体的原版内容高度没有包含溢出的正文。
+            RectTransform text = _label.rectTransform;
+            float textTop = _content.InverseTransformPoint(text.TransformPoint(new Vector3(0f, text.rect.yMax))).y;
+            _requiredHeight = Mathf.Max(0f, _content.rect.yMax - textTop) + height;
+        }
+
+        internal void Restore()
+        {
+            if (_label == null) return;
+            _scroll.StopMovement();
+            _scroll.verticalNormalizedPosition = 1f;
+            _scroll.vertical = _originalVertical;
+            _label.resizeTextForBestFit = _bestFit;
+            _label.alignment = _textAlignment;
+            _label.verticalOverflow = _verticalOverflow;
+            _labelLayout.enabled = false;
+            if (_contentFitter != null) _contentFitter.verticalFit = _originalFit;
+            if (_group != null) _group.childAlignment = _groupAlignment;
+            if (_mask != null) _mask.enabled = false;
+            _content.sizeDelta = _originalContentSize;
+            LayoutRebuilder.MarkLayoutForRebuild(_content);
+            _label = null;
+        }
+
+        private void OnDisable() => Restore();
     }
 
     internal sealed class ValennaInlineRules : MonoBehaviour, ILayoutElement

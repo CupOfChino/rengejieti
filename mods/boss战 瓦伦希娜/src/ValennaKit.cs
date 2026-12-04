@@ -20,7 +20,7 @@ namespace ValennaBattle
         {
             StrikeProfiles.TraitId, StrikeProfiles.PrescienceTraitId, StrikeProfiles.DisgraceTraitId,
             StrikeProfiles.VeteranTraitId, StrikeProfiles.DrinkerTraitId, StrikeProfiles.GoldenTicketTraitId,
-            StrikeProfiles.HuntTraitId, StrikeProfiles.HeartTraitId
+            StrikeProfiles.HuntTraitId, StrikeProfiles.HeartTraitId, StrikeProfiles.AcceleratedFutureTraitId
         };
         private static readonly int[] InitialWeapons = { StrikeProfiles.GunbladeId, StrikeProfiles.CutlassId };
         private static readonly int[] PurgerKit =

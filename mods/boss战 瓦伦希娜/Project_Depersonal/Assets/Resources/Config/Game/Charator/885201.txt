@@ -12,9 +12,9 @@
       },
       "CharacterNamePool": [],
       "CharacterDes": {
-        "TarKey": "",
+        "TarKey": "valenna.Charator.885201.CharacterDes",
         "SheetKey": "",
-        "InputText": "",
+        "InputText": "<color=#FF4040>二老板</color> · 手指 · 拇指 · 蜘蛛巢 · 战争英雄 · <color=#FF4040>七大家族</color> · 烟霾战争",
         "Characteristic": null
       },
       "CharacterIconReference": {
@@ -148,6 +148,7 @@
           885142,
           885143,
           885155,
+          885156,
           885202
         ]
       },
@@ -157,7 +158,9 @@
       "CustomTags": [
         "手指",
         "拇指",
-        "蜘蛛巢"
+        "蜘蛛巢",
+        "战争英雄",
+        "烟霾战争"
       ],
       "BattleClueOption": null,
       "CharacterSkillList": {

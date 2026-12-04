@@ -18,9 +18,10 @@ namespace ValennaBattle
         [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.OnHit))]
         private static class WeaponHit
         {
-            private static void Postfix(BattleRole __instance, BattleRole __0, DamageAdditionalData __3, ref Task __result)
+            private static void Postfix(BattleRole __instance, BattleRole __0, DamageAdditionalData __3,
+                bool __runOriginal, ref Task __result)
             {
-                if (!BattleHelper.IsInBattle || __0 == null || __3?.IsWeaponDamage != true) return;
+                if (!__runOriginal || !BattleHelper.IsInBattle || __0 == null || __3?.IsWeaponDamage != true) return;
                 if (ValennaKit.IsItem(__3.Weapon, ValennaBossEncounter.Gunblade))
                     __result = Gunshot(__result, __0, __instance);
                 else if (ValennaKit.IsItem(__3.Weapon, ValennaBossEncounter.Cutlass))

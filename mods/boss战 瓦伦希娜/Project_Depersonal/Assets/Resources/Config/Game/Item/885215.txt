@@ -20,7 +20,7 @@
       "ItemEffectDes": {
         "TarKey": "valenna.Item.885215.ItemEffectDes",
         "SheetKey": "",
-        "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n携带⁣1瓶⁤。\n<color=#55D8EF>[饮用时]</color> 恢复全部生命值和⁣1D4点精神值⁤，进入<color=#CBB1DD>醉酒</color>。战斗中也可使用。\n<color=#CBB1DD>醉酒</color>持续8个回合，战斗轮和探索回合均计入。期间行动检定获得⁣1颗惩罚骰⁤。",
+        "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n瓦伦希娜喝大了。\n<color=#55D8EF>[装备时]</color> 造成的⁣伤害-90%⁤。\n携带⁣1瓶⁤。\n<color=#55D8EF>[饮用时]</color> 恢复全部生命值和⁣1D4点精神值⁤，进入<color=#CBB1DD>醉酒</color>。战斗中也可使用。\n<color=#CBB1DD>醉酒</color>持续8个回合，战斗轮和探索回合均计入。期间行动检定获得⁣1颗惩罚骰⁤。",
         "Characteristic": null
       },
       "IconPathReference": {
@@ -46,7 +46,7 @@
         6
       ],
       "MythicalId": 18,
-      "ItemType": 1,
+      "ItemType": 3,
       "ItemStaticAffixList": [],
       "ItemDynamicAffixList": [],
       "IsBindCharacter": false,
@@ -228,26 +228,28 @@
           "OverrideDesc": {
             "TarKey": "valenna.Item.885215.ConfigData.0.OverrideDesc",
             "SheetKey": "",
-            "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n携带⁣1瓶⁤。\n<color=#55D8EF>[饮用时]</color> 恢复全部生命值和⁣1D4点精神值⁤，进入<color=#CBB1DD>醉酒</color>。战斗中也可使用。\n<color=#CBB1DD>醉酒</color>持续8个回合，战斗轮和探索回合均计入。期间行动检定获得⁣1颗惩罚骰⁤。",
+            "InputText": "携带⁣1瓶⁤。\n<color=#55D8EF>[饮用时]</color> 恢复全部生命值和⁣1D4点精神值⁤，进入<color=#CBB1DD>醉酒</color>。战斗中也可使用。\n<color=#CBB1DD>醉酒</color>持续8个回合，战斗轮和探索回合均计入。期间行动检定获得⁣1颗惩罚骰⁤。",
             "Characteristic": null
           },
           "IgnoreInfoDesc": false
         }
       ],
       "EquipmentConfigData": {
+        "__type": "MOD.EquipConfigData,Assembly-CSharp",
+        "EquipType": 0,
         "ShowConfirmEquipPopup": false,
         "ConfirmEquipDesc": {
-          "TarKey": null,
+          "TarKey": "",
           "SheetKey": "",
-          "InputText": null,
+          "InputText": "",
           "Characteristic": null
         },
         "InfoDatas": [],
-        "EnableOverrideDesc": false,
+        "EnableOverrideDesc": true,
         "OverrideDesc": {
           "TarKey": "valenna.Item.885215.EquipmentConfigData.OverrideDesc",
           "SheetKey": "",
-          "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n",
+          "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n瓦伦希娜喝大了。\n<color=#55D8EF>[装备时]</color> 造成的⁣伤害-90%⁤。",
           "Characteristic": null
         },
         "Arrts": [],

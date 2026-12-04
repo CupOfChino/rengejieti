@@ -205,12 +205,12 @@ namespace ValennaBattle
         }
 
         [HarmonyPatch(typeof(RoleData), nameof(RoleData.ProfessionName), MethodType.Getter)]
-        private static class PartnerProfessionName
+        private static class ValennaProfessionName
         {
             private static void Postfix(RoleData __instance, ref LocalizationKeyData __result)
             {
                 // 旧副本存档可能用通用角色数据保存伙伴，专用模型键仍可识别。
-                if (ValennaHeart.IsPreset(__instance) ||
+                if (ValennaHeart.IsPreset(__instance) || __instance.ConfigId == ValennaBossEncounter.BossId ||
                     __instance.Custom_RoleModelName == ModelKey ||
                     __instance.Custom_ModelReference?.Key == ModelKey ||
                     __instance.ConfigData?.ModelPathReference?.Key == ModelKey)

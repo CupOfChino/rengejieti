@@ -8,9 +8,20 @@ namespace ValennaBattle
 {
     internal static class AcceleratedFuture
     {
+        private static bool HasTrait(BattleRole role) =>
+            role?.Data != null && role.GetTraitData(StrikeProfiles.AcceleratedFutureTraitId)?.Config != null;
+
+        internal static bool EyeReady(BattleRole role) =>
+            ValennaEyeEquipment.IsWorn(role) && !ValennaPrescience.IsOverheated(role);
+
+        internal static Task Clear(BattleRole role) =>
+            role?.Data?.BuffList != null && role.GetBuff(StrikeProfiles.AcceleratedFutureId) != null
+                ? role.RemoveBuff(StrikeProfiles.AcceleratedFutureId, showChangeTip: false) : Task.CompletedTask;
+
         internal static async Task Grant(BattleRole role, bool startedWithEyeReady)
         {
-            if (!startedWithEyeReady || !StrikeSequence.CanHit(role) || !ValennaEyeEquipment.IsWorn(role)) return;
+            if (!startedWithEyeReady || !StrikeSequence.CanHit(role) || !HasTrait(role) ||
+                !ValennaEyeEquipment.IsWorn(role)) return;
 
             BuffData future = role.GetBuff(StrikeProfiles.AcceleratedFutureId);
             if (future == null)
@@ -25,7 +36,7 @@ namespace ValennaBattle
                 action.Self?.Data?.BuffList == null) return null;
 
             BuffData future = action.Self.GetBuff(StrikeProfiles.AcceleratedFutureId);
-            return StackCount(future) > 0 ? new AttackUse(future) : null;
+            return future != null || HasTrait(action.Self) ? new AttackUse(StackCount(future)) : null;
         }
 
         private static int StackCount(BuffData future) => future == null || future.DisableBuff ? 0 :
@@ -41,7 +52,7 @@ namespace ValennaBattle
         {
             if (skill is not (EExploreSkill.Combat or EExploreSkill.Motion) || role?.BuffList == null) return 0;
             BuffData future = role.BuffList.Find(buff => buff != null && buff.Id == StrikeProfiles.AcceleratedFutureId);
-            return 2 * StackCount(future);
+            return StackCount(future);
         }
 
         private static int WithStatBonus(RoleData role, EExploreSkill skill, int value, int bonus)
@@ -52,30 +63,25 @@ namespace ValennaBattle
 
         internal sealed class AttackUse
         {
-            private readonly BuffData _future;
-            private readonly int _percent;
+            private int _perMille;
             private int _remainder;
 
-            internal AttackUse(BuffData future)
-            {
-                _future = future;
-                _percent = StrikeProfiles.AcceleratedFuturePercent * StackCount(future);
-            }
+            internal AttackUse(int stacks) => _perMille = StrikeProfiles.AcceleratedFutureDamagePerMille * stacks;
 
             internal int Boost(int damage)
             {
                 if (damage <= 0) return damage;
 
                 // 同一招式累计小数，避免把每个 1 点伤害段都向上取整为 2 点。
-                long scaled = (long)damage * _percent + _remainder;
-                _remainder = (int)(scaled % 100);
-                return (int)Math.Min(int.MaxValue, damage + scaled / 100);
+                long scaled = (long)damage * _perMille + _remainder;
+                _remainder = (int)(scaled % 1000);
+                return (int)Math.Min(int.MaxValue, damage + scaled / 1000);
             }
 
-            internal async Task Consume(BattleRole role)
+            internal void LoseOpposition()
             {
-                if (ReferenceEquals(role.GetBuff(StrikeProfiles.AcceleratedFutureId), _future))
-                    await role.RemoveBuff(StrikeProfiles.AcceleratedFutureId, showChangeTip: false);
+                _perMille = 0;
+                _remainder = 0;
             }
         }
 

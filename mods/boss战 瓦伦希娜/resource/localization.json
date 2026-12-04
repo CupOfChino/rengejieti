@@ -160,8 +160,8 @@
     "en": "Tremor - Scorch"
   },
   "valenna.Buff.885135.Des": {
-    "zh": "⁣充能上限30层⁤。\n每层使所有检定的⁣成功区间+1⁤。\n<color=#55D8EF>[回合开始]</color> 未过热时，以<color=#8CD6EB>[预知]</color>替换闪避。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤。\n耗尽后转为<color=#8CD6EB>预知眼</color><color=#E77167>·过热</color>。\nBoss 的充能消耗见「boss战——速战速决」。",
-    "en": "Maximum charge is 30.\nEach stack of charge increases the success range of all checks by 1.\n<color=#55D8EF>[Turn Start]</color> If the <color=#8CD6EB>Eye of Precognition</color> is not overheated, replace your Dodge with [<color=#8CD6EB>Precognition</color>].\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge.\nAt zero charge, enter <color=#8CD6EB>Eye of Precognition</color><color=#E77167> - Overheat</color>.\nFor the boss charge costs, see Boss Battle - Finish It Quickly."
+    "zh": "⁣充能上限30层⁤。\n每层使所有检定的⁣成功区间+1⁤。\n<color=#55D8EF>[回合开始]</color> 未过热时，以<color=#8CD6EB>[预知]</color>替换闪避。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤。\n耗尽后转为<color=#8CD6EB>预知眼</color><color=#E77167>·过热</color>。\nBoss 的充能消耗见「boss战——速战速决」。\n\n<color=#B48559><i>“并非像魔法那样预测未来。这只眼睛更接近于通过分析进入视野的一切，预测即将到来的瞬间的计算机。”</i></color>",
+    "en": "Maximum charge is 30.\nEach stack of charge increases the success range of all checks by 1.\n<color=#55D8EF>[Turn Start]</color> If the <color=#8CD6EB>Eye of Precognition</color> is not overheated, replace your Dodge with [<color=#8CD6EB>Precognition</color>].\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge.\nAt zero charge, enter <color=#8CD6EB>Eye of Precognition</color><color=#E77167> - Overheat</color>.\nFor the boss charge costs, see Boss Battle - Finish It Quickly.\n\n<color=#B48559><i>\"It does not predict the future through magic. The eye is more like a computer that analyzes everything in its field of view to predict the moment to come.\"</i></color>"
   },
   "valenna.Buff.885135.Name": {
     "zh": "预知眼",
@@ -184,16 +184,16 @@
     "en": "Acceleration Round"
   },
   "valenna.Buff.885138.Des": {
-    "zh": "<color=#A8E96D>[闪避成功时]</color> 若<color=#8CD6EB>预知眼</color>未处于过热状态，获得⁣1层⁤，上限⁣5层⁤。\n每层提供⁣斗殴+2⁤、⁣运动+2⁤。\n满⁣5层⁤时，非法术行动的检定获得⁣1颗奖励骰⁤。\n<color=#55D8EF>[攻击时]</color> 每层使下次主动⁣攻击伤害+5%⁤，攻击后清空。\n<color=#FFA15E>解兔</color>保留层数，也不触发这项增伤。",
-    "en": "<color=#A8E96D>[On Dodge]</color> Gain 1 stack if the <color=#8CD6EB>Eye of Precognition</color> is not overheated, up to 5.\nEach stack grants Brawl +2 and Sport +2.\nAt 5 stacks, gain 1 bonus die on checks for actions other than spells.\n<color=#55D8EF>[On Attack]</color> The next attack you initiate deals +5% damage per stack. Clear all stacks afterward.\n<color=#FFA15E>Sezionatura di Coniglio</color> neither consumes the stacks nor gains their damage bonus."
+    "zh": "最多⁣5层⁤。每层提供⁣斗殴+1⁤、⁣运动+1⁤。\n满⁣5层⁤时，非法术行动的检定获得⁣1颗奖励骰⁤。\n<color=#EE827B>对抗失败时</color>，移除所有层数。\n<color=#55D8EF>[攻击时]</color> 每层使下次主动⁣攻击伤害+2.5%⁤，攻击后清空。\n<color=#FFA15E>解兔</color>保留层数，也不触发这项增伤。\n\n<color=#B48559><i>刀刃越长，碰撞的次数越多，巴勒莫就越会加速。</i></color>",
+    "en": "Maximum 5 stacks. Each stack grants Brawl +1 and Sport +1.\nAt 5 stacks, gain 1 bonus die on checks for actions other than spells.\n<color=#EE827B>[On Clash Loss]</color> Lose all stacks.\n<color=#55D8EF>[On Attack]</color> The next attack you initiate deals +2.5% damage per stack. Clear all stacks afterward.\n<color=#FFA15E>Sezionatura di Coniglio</color> neither consumes the stacks nor gains their damage bonus.\n\n<color=#B48559><i>The longer the blade and the more often it clashes, the faster Palermo becomes.</i></color>"
   },
   "valenna.Buff.885138.Name": {
     "zh": "加速的未来",
     "en": "Accelerating Future"
   },
   "valenna.Buff.885139.Des": {
-    "zh": "受到标记者的⁣伤害+20%⁤。\n⁣速度高于10⁤时：\n⁣速度-50⁤，⁣最低降至10⁤。\n<color=#EE827B>处置</color>只能锁定<color=#E76160>狩猎目标</color>。",
-    "en": "Take +20% damage from whoever marked you.\nIf your Speed is above 10, reduce it by 50 to a minimum of 10.\n<color=#EE827B>Disposal</color> can only select the <color=#E76160>Game Target</color>."
+    "zh": "受到标记者的⁣伤害+20%⁤。\n⁣速度高于10⁤时：\n⁣速度-50⁤，⁣最低降至10⁤。\n<color=#EE827B>处置</color>只能锁定<color=#E76160>狩猎目标</color>。\n\n<color=#B48559><i>如果成为伯纳特利家族的目标，将不可避免地被狩猎。</i></color>",
+    "en": "Take +20% damage from whoever marked you.\nIf your Speed is above 10, reduce it by 50 to a minimum of 10.\n<color=#EE827B>Disposal</color> can only select the <color=#E76160>Game Target</color>.\n\n<color=#B48559><i>Anyone chosen as a target by the Bognatelli Family will inevitably be hunted.</i></color>"
   },
   "valenna.Buff.885139.Name": {
     "zh": "狩猎目标",
@@ -256,16 +256,40 @@
     "en": "Bind"
   },
   "valenna.Buff.885206.Des": {
-    "zh": "<color=#55D8EF>[获得时]</color> 以当时生命值的⁣80%⁤开始战斗。\n受到的负面状态⁣伤害-75%⁤。\n技能施加<color=#FFA15E>震颤</color>时，额外施加⁣1层<color=#FFA15E>震颤</color>⁤。",
-    "en": "<color=#55D8EF>[On Gain]</color> Start the battle with 80% of your current HP.\nTake 75% less damage from debuffs.\nWhen a skill inflicts <color=#FFA15E>Tremor</color>, inflict 1 additional stack of <color=#FFA15E>Tremor</color>."
+    "zh": "<color=#55D8EF>[获得时]</color> 以当时生命值的⁣80%⁤开始战斗。\n造成的⁣伤害-25%⁤。\n受到的负面状态⁣伤害-75%⁤。\n技能施加<color=#FFA15E>震颤</color>时，额外施加⁣1层<color=#FFA15E>震颤</color>⁤。",
+    "en": "<color=#55D8EF>[On Gain]</color> Start the battle with 80% of your current HP.\nDeal 25% less damage.\nTake 75% less damage from debuffs.\nWhen a skill inflicts <color=#FFA15E>Tremor</color>, inflict 1 additional stack of <color=#FFA15E>Tremor</color>."
   },
   "valenna.Buff.885206.Name": {
     "zh": "接待继续",
     "en": "The Reception Continues"
   },
+  "valenna.Charator.885201.CharacterDes": {
+    "zh": "<color=#FF4040>二老板</color> · 手指 · 拇指 · 蜘蛛巢 · 战争英雄 · <color=#FF4040>七大家族</color> · 烟霾战争",
+    "en": "<color=#FF4040>Underboss</color> · The Fingers · The Thumb · House of Spiders · War Hero · <color=#FF4040>Seven Great Families</color> · Smoke War"
+  },
   "valenna.Charator.885201.CharacterName": {
     "zh": "瓦伦希娜",
     "en": "Valencina"
+  },
+  "valenna.Charator.885201.CustomTags.0": {
+    "zh": "手指",
+    "en": "The Fingers"
+  },
+  "valenna.Charator.885201.CustomTags.1": {
+    "zh": "拇指",
+    "en": "The Thumb"
+  },
+  "valenna.Charator.885201.CustomTags.2": {
+    "zh": "蜘蛛巢",
+    "en": "House of Spiders"
+  },
+  "valenna.Charator.885201.CustomTags.3": {
+    "zh": "战争英雄",
+    "en": "War Hero"
+  },
+  "valenna.Charator.885201.CustomTags.4": {
+    "zh": "烟霾战争",
+    "en": "Smoke War"
   },
   "valenna.Item.885111.EquipmentConfigData.OverrideDesc": {
     "zh": "武器面板伤害⁣1D6⁤。\n<color=#55D8EF>[装备时]</color> ⁣闪避+5⁤，⁣运动+5⁤。\n<color=#55D8EF>[战斗开始时]</color> <color=#79CAD7>加速弹</color>补至⁣10发⁤。\n<color=#A8E96D>[命中时]</color> 若本段消耗了<color=#79CAD7>加速弹</color>且射击检定成功，施加⁣1层<color=#F35D50>燃烧</color>⁤和⁣1层<color=#FFA15E>震颤</color>⁤。\n<color=#FFA15E>[引爆时]</color> 下回合开始时获得⁣1层<color=#EABA6D>伤害强化</color>⁤，每行动轮最多为下回合累积⁣3层⁤。\n<color=#55D8EF>[回合结束时]</color> 清除<color=#EABA6D>伤害强化</color>。",
@@ -284,16 +308,16 @@
     "en": "Palermo - Gunblade"
   },
   "valenna.Item.885112.EquipmentConfigData.OverrideDesc": {
-    "zh": "<color=#55D8EF>[回合开始]</color> 未处于过热状态，则以<color=#8CD6EB>[预知]</color>替换你的闪避。\n每层充能使所有检定的⁣成功区间+1⁤。与<color=#8CD6EB>[预知]</color>的额外加成叠加。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤，上限⁣30层⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> 闪避时，⁣消耗5层充能⁤，获得⁣1颗奖励骰⁤。若扣费前<color=#8CD6EB>预知眼</color>⁣至少10层⁤，额外获得⁣1颗⁤。\n同一次攻击中，闪避成功可继承奖励骰，失败后下一段可再次发动。\n<color=#A8E96D>[闪避成功时]</color> 恢复⁣1点精神值⁤。\n只要闪避成功，且未处于过热状态，获得⁣1层[<color=#77D1DC>加速的未来</color>]⁤。\n充能耗尽时转为<color=#8CD6EB>预知眼</color><color=#E77167>·过热</color>，闪避获得⁣1颗惩罚骰⁤。\n过热期间，每回合开始积累⁣10层⁤，满⁣30层⁤恢复。",
-    "en": "<color=#55D8EF>[Turn Start]</color> If the <color=#8CD6EB>Eye of Precognition</color> is not overheated, replace your Dodge with [<color=#8CD6EB>Precognition</color>].\nEach stack of charge increases the success range of all checks by 1. This stacks with the extra bonus from [<color=#8CD6EB>Precognition</color>].\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration, up to 30.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 1 bonus die. Gain 1 additional bonus die if you had at least 10 charge before spending it.\nWithin one attack, a successful dodge carries the bonus dice to the next hit. After a failed dodge, assistance can activate again on the next hit.\n<color=#A8E96D>[On Dodge]</color> Restore 1 SP.\nIf you successfully dodge while not overheated, gain 1 [<color=#77D1DC>Accelerating Future</color>].\nAt zero charge, enter <color=#8CD6EB>Eye of Precognition</color><color=#E77167> - Overheat</color>. Dodge checks receive 1 penalty die.\nWhile overheated, build 10 stacks at the start of each turn. Recover at 30 stacks."
+    "zh": "<color=#55D8EF>[回合开始]</color> 未处于过热状态，则以<color=#8CD6EB>[预知]</color>替换你的闪避。\n每层充能使所有检定的⁣成功区间+1⁤。与<color=#8CD6EB>[预知]</color>的额外加成叠加。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤，上限⁣30层⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> 闪避时，⁣消耗5层充能⁤，获得⁣1颗奖励骰⁤。若扣费前<color=#8CD6EB>预知眼</color>⁣至少10层⁤，额外获得⁣1颗⁤。\n同一次攻击中，闪避成功可继承奖励骰，失败后下一段可再次发动。\n<color=#A8E96D>[闪避成功时]</color> 恢复⁣1点精神值⁤。\n充能耗尽时转为<color=#8CD6EB>预知眼</color><color=#E77167>·过热</color>，闪避获得⁣1颗惩罚骰⁤。\n过热期间，每回合开始积累⁣10层⁤，满⁣30层⁤恢复。",
+    "en": "<color=#55D8EF>[Turn Start]</color> If the <color=#8CD6EB>Eye of Precognition</color> is not overheated, replace your Dodge with [<color=#8CD6EB>Precognition</color>].\nEach stack of charge increases the success range of all checks by 1. This stacks with the extra bonus from [<color=#8CD6EB>Precognition</color>].\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration, up to 30.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 1 bonus die. Gain 1 additional bonus die if you had at least 10 charge before spending it.\nWithin one attack, a successful dodge carries the bonus dice to the next hit. After a failed dodge, assistance can activate again on the next hit.\n<color=#A8E96D>[On Dodge]</color> Restore 1 SP.\nAt zero charge, enter <color=#8CD6EB>Eye of Precognition</color><color=#E77167> - Overheat</color>. Dodge checks receive 1 penalty die.\nWhile overheated, build 10 stacks at the start of each turn. Recover at 30 stacks."
   },
   "valenna.Item.885112.ItemDes": {
     "zh": "并非像魔法那样预测未来。这只眼睛更接近于通过分析进入视野的一切，预测即将到来的瞬间的计算机。",
     "en": "This eye does not see the future through magic. It works more like a computer, analyzing everything in its field of view to predict what will happen next."
   },
   "valenna.Item.885112.ItemEffectDes": {
-    "zh": "<color=#55D8EF>[回合开始]</color> 未处于过热状态，则以<color=#8CD6EB>[预知]</color>替换你的闪避。\n每层充能使所有检定的⁣成功区间+1⁤。与<color=#8CD6EB>[预知]</color>的额外加成叠加。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤，上限⁣30层⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> 闪避时，⁣消耗5层充能⁤，获得⁣1颗奖励骰⁤。若扣费前<color=#8CD6EB>预知眼</color>⁣至少10层⁤，额外获得⁣1颗⁤。\n同一次攻击中，闪避成功可继承奖励骰，失败后下一段可再次发动。\n<color=#A8E96D>[闪避成功时]</color> 恢复⁣1点精神值⁤。\n只要闪避成功，且未处于过热状态，获得⁣1层[<color=#77D1DC>加速的未来</color>]⁤。\n充能耗尽时转为<color=#8CD6EB>预知眼</color><color=#E77167>·过热</color>，闪避获得⁣1颗惩罚骰⁤。\n过热期间，每回合开始积累⁣10层⁤，满⁣30层⁤恢复。",
-    "en": "<color=#55D8EF>[Turn Start]</color> If the <color=#8CD6EB>Eye of Precognition</color> is not overheated, replace your Dodge with [<color=#8CD6EB>Precognition</color>].\nEach stack of charge increases the success range of all checks by 1. This stacks with the extra bonus from [<color=#8CD6EB>Precognition</color>].\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration, up to 30.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 1 bonus die. Gain 1 additional bonus die if you had at least 10 charge before spending it.\nWithin one attack, a successful dodge carries the bonus dice to the next hit. After a failed dodge, assistance can activate again on the next hit.\n<color=#A8E96D>[On Dodge]</color> Restore 1 SP.\nIf you successfully dodge while not overheated, gain 1 [<color=#77D1DC>Accelerating Future</color>].\nAt zero charge, enter <color=#8CD6EB>Eye of Precognition</color><color=#E77167> - Overheat</color>. Dodge checks receive 1 penalty die.\nWhile overheated, build 10 stacks at the start of each turn. Recover at 30 stacks."
+    "zh": "<color=#55D8EF>[回合开始]</color> 未处于过热状态，则以<color=#8CD6EB>[预知]</color>替换你的闪避。\n每层充能使所有检定的⁣成功区间+1⁤。与<color=#8CD6EB>[预知]</color>的额外加成叠加。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤，上限⁣30层⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> 闪避时，⁣消耗5层充能⁤，获得⁣1颗奖励骰⁤。若扣费前<color=#8CD6EB>预知眼</color>⁣至少10层⁤，额外获得⁣1颗⁤。\n同一次攻击中，闪避成功可继承奖励骰，失败后下一段可再次发动。\n<color=#A8E96D>[闪避成功时]</color> 恢复⁣1点精神值⁤。\n充能耗尽时转为<color=#8CD6EB>预知眼</color><color=#E77167>·过热</color>，闪避获得⁣1颗惩罚骰⁤。\n过热期间，每回合开始积累⁣10层⁤，满⁣30层⁤恢复。",
+    "en": "<color=#55D8EF>[Turn Start]</color> If the <color=#8CD6EB>Eye of Precognition</color> is not overheated, replace your Dodge with [<color=#8CD6EB>Precognition</color>].\nEach stack of charge increases the success range of all checks by 1. This stacks with the extra bonus from [<color=#8CD6EB>Precognition</color>].\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration, up to 30.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 1 bonus die. Gain 1 additional bonus die if you had at least 10 charge before spending it.\nWithin one attack, a successful dodge carries the bonus dice to the next hit. After a failed dodge, assistance can activate again on the next hit.\n<color=#A8E96D>[On Dodge]</color> Restore 1 SP.\nAt zero charge, enter <color=#8CD6EB>Eye of Precognition</color><color=#E77167> - Overheat</color>. Dodge checks receive 1 penalty die.\nWhile overheated, build 10 stacks at the start of each turn. Recover at 30 stacks."
   },
   "valenna.Item.885112.ItemName": {
     "zh": "预知眼",
@@ -316,16 +340,20 @@
     "en": "Palermo - Cutlass"
   },
   "valenna.Item.885114.ConfigData.0.OverrideDesc": {
-    "zh": "满装⁣3支⁤。\n<color=#55D8EF>[装备时]</color> 探索每回合恢复⁣1点精神值⁤。\n<color=#55D8EF>[使用时]</color> 消耗⁣1点充能⁤，恢复⁣4点精神值⁤。战斗中也可使用。",
-    "en": "Holds up to 3 cigars.\n<color=#55D8EF>[While Equipped]</color> Restore 1 SP per exploration round.\n<color=#55D8EF>[On Use]</color> Spend 1 charge to restore 4 SP. Can be used in battle."
+    "zh": "满装⁣3支⁤。\n<color=#55D8EF>[使用时]</color> 消耗⁣1点充能⁤，恢复⁣4点精神值⁤。战斗中也可使用。",
+    "en": "Holds up to 3 cigars.\n<color=#55D8EF>[On Use]</color> Spend 1 charge to restore 4 SP. Can be used in battle."
+  },
+  "valenna.Item.885114.EquipmentConfigData.OverrideDesc": {
+    "zh": "<color=#55D8EF>[装备时]</color> 探索每回合恢复⁣1点精神值⁤。",
+    "en": "<color=#55D8EF>[While Equipped]</color> Restore 1 SP per exploration round."
   },
   "valenna.Item.885114.ItemDes": {
     "zh": "烟鬼的最爱。「这个烟鬼哪里的钱用定制的子弹和名贵雪茄？」",
     "en": "A chain smoker's favorite. “Where does that chain smoker get the money for custom rounds and expensive cigars?”"
   },
   "valenna.Item.885114.ItemEffectDes": {
-    "zh": "满装⁣3支⁤。\n<color=#55D8EF>[装备时]</color> 探索每回合恢复⁣1点精神值⁤。\n<color=#55D8EF>[使用时]</color> 消耗⁣1点充能⁤，恢复⁣4点精神值⁤。战斗中也可使用。",
-    "en": "Holds up to 3 cigars.\n<color=#55D8EF>[While Equipped]</color> Restore 1 SP per exploration round.\n<color=#55D8EF>[On Use]</color> Spend 1 charge to restore 4 SP. Can be used in battle."
+    "zh": "<color=#55D8EF>[装备时]</color> 探索每回合恢复⁣1点精神值⁤。\n满装⁣3支⁤。\n<color=#55D8EF>[使用时]</color> 消耗⁣1点充能⁤，恢复⁣4点精神值⁤。战斗中也可使用。",
+    "en": "<color=#55D8EF>[While Equipped]</color> Restore 1 SP per exploration round.\nHolds up to 3 cigars.\n<color=#55D8EF>[On Use]</color> Spend 1 charge to restore 4 SP. Can be used in battle."
   },
   "valenna.Item.885114.ItemName": {
     "zh": "上等雪茄",
@@ -335,13 +363,17 @@
     "zh": "携带⁣1瓶⁤。\n<color=#55D8EF>[饮用时]</color> 恢复全部生命值和⁣1D4点精神值⁤，进入<color=#CBB1DD>醉酒</color>。战斗中也可使用。\n<color=#CBB1DD>醉酒</color>持续8个回合，战斗轮和探索回合均计入。期间行动检定获得⁣1颗惩罚骰⁤。",
     "en": "Carries 1 bottle.\n<color=#55D8EF>[Drink]</color> Restore all HP and 1D4 SP, then become <color=#CBB1DD>Drunk</color>. Can be used in battle.\n<color=#CBB1DD>Drunk</color> lasts 8 rounds, counting both combat and exploration. Action checks gain 1 penalty die."
   },
+  "valenna.Item.885115.EquipmentConfigData.OverrideDesc": {
+    "zh": "瓦伦希娜喝大了。\n<color=#55D8EF>[装备时]</color> 造成的⁣伤害-90%⁤。",
+    "en": "Valencina has had too much to drink.\n<color=#55D8EF>[While Equipped]</color> Deal 90% less damage."
+  },
   "valenna.Item.885115.ItemDes": {
     "zh": "酒鬼的最爱。瓦伦希娜总会为自己留上一瓶。",
     "en": "A drunkard's favorite. Valencina always keeps a bottle for herself."
   },
   "valenna.Item.885115.ItemEffectDes": {
-    "zh": "携带⁣1瓶⁤。\n<color=#55D8EF>[饮用时]</color> 恢复全部生命值和⁣1D4点精神值⁤，进入<color=#CBB1DD>醉酒</color>。战斗中也可使用。\n<color=#CBB1DD>醉酒</color>持续8个回合，战斗轮和探索回合均计入。期间行动检定获得⁣1颗惩罚骰⁤。",
-    "en": "Carries 1 bottle.\n<color=#55D8EF>[Drink]</color> Restore all HP and 1D4 SP, then become <color=#CBB1DD>Drunk</color>. Can be used in battle.\n<color=#CBB1DD>Drunk</color> lasts 8 rounds, counting both combat and exploration. Action checks gain 1 penalty die."
+    "zh": "瓦伦希娜喝大了。\n<color=#55D8EF>[装备时]</color> 造成的⁣伤害-90%⁤。\n携带⁣1瓶⁤。\n<color=#55D8EF>[饮用时]</color> 恢复全部生命值和⁣1D4点精神值⁤，进入<color=#CBB1DD>醉酒</color>。战斗中也可使用。\n<color=#CBB1DD>醉酒</color>持续8个回合，战斗轮和探索回合均计入。期间行动检定获得⁣1颗惩罚骰⁤。",
+    "en": "Valencina has had too much to drink.\n<color=#55D8EF>[While Equipped]</color> Deal 90% less damage.\nCarries 1 bottle.\n<color=#55D8EF>[Drink]</color> Restore all HP and 1D4 SP, then become <color=#CBB1DD>Drunk</color>. Can be used in battle.\n<color=#CBB1DD>Drunk</color> lasts 8 rounds, counting both combat and exploration. Action checks gain 1 penalty die."
   },
   "valenna.Item.885115.ItemName": {
     "zh": "高浓度伏特加",
@@ -396,36 +428,40 @@
     "en": "Palermo - Cutlass"
   },
   "valenna.Item.885214.ConfigData.0.OverrideDesc": {
-    "zh": "「<color=#EABA6D>家族肃清者</color>」套装。\n满装⁣3支⁤。\n<color=#55D8EF>[装备时]</color> 探索每回合恢复⁣1点精神值⁤。\n<color=#55D8EF>[使用时]</color> 消耗⁣1点充能⁤，恢复⁣4点精神值⁤。战斗中也可使用。",
-    "en": "<color=#EABA6D>Famiglia Purger</color> set.\nHolds up to 3 cigars.\n<color=#55D8EF>[While Equipped]</color> Restore 1 SP per exploration round.\n<color=#55D8EF>[On Use]</color> Spend 1 charge to restore 4 SP. Can be used in battle."
+    "zh": "满装⁣3支⁤。\n<color=#55D8EF>[使用时]</color> 消耗⁣1点充能⁤，恢复⁣4点精神值⁤。战斗中也可使用。",
+    "en": "Holds up to 3 cigars.\n<color=#55D8EF>[On Use]</color> Spend 1 charge to restore 4 SP. Can be used in battle."
+  },
+  "valenna.Item.885214.EquipmentConfigData.OverrideDesc": {
+    "zh": "「<color=#EABA6D>家族肃清者</color>」套装。\n<color=#55D8EF>[装备时]</color> 探索每回合恢复⁣1点精神值⁤。",
+    "en": "<color=#EABA6D>Famiglia Purger</color> set.\n<color=#55D8EF>[While Equipped]</color> Restore 1 SP per exploration round."
   },
   "valenna.Item.885214.ItemDes": {
     "zh": "烟鬼的最爱。「这个烟鬼哪里的钱用定制的子弹和名贵雪茄？」",
     "en": "A chain smoker's favorite. “Where does that chain smoker get the money for custom rounds and expensive cigars?”"
   },
   "valenna.Item.885214.ItemEffectDes": {
-    "zh": "「<color=#EABA6D>家族肃清者</color>」套装。\n满装⁣3支⁤。\n<color=#55D8EF>[装备时]</color> 探索每回合恢复⁣1点精神值⁤。\n<color=#55D8EF>[使用时]</color> 消耗⁣1点充能⁤，恢复⁣4点精神值⁤。战斗中也可使用。",
-    "en": "<color=#EABA6D>Famiglia Purger</color> set.\nHolds up to 3 cigars.\n<color=#55D8EF>[While Equipped]</color> Restore 1 SP per exploration round.\n<color=#55D8EF>[On Use]</color> Spend 1 charge to restore 4 SP. Can be used in battle."
+    "zh": "「<color=#EABA6D>家族肃清者</color>」套装。\n<color=#55D8EF>[装备时]</color> 探索每回合恢复⁣1点精神值⁤。\n满装⁣3支⁤。\n<color=#55D8EF>[使用时]</color> 消耗⁣1点充能⁤，恢复⁣4点精神值⁤。战斗中也可使用。",
+    "en": "<color=#EABA6D>Famiglia Purger</color> set.\n<color=#55D8EF>[While Equipped]</color> Restore 1 SP per exploration round.\nHolds up to 3 cigars.\n<color=#55D8EF>[On Use]</color> Spend 1 charge to restore 4 SP. Can be used in battle."
   },
   "valenna.Item.885214.ItemName": {
     "zh": "上等雪茄",
     "en": "Fine Cigars"
   },
   "valenna.Item.885215.ConfigData.0.OverrideDesc": {
-    "zh": "「<color=#EABA6D>家族肃清者</color>」套装。\n携带⁣1瓶⁤。\n<color=#55D8EF>[饮用时]</color> 恢复全部生命值和⁣1D4点精神值⁤，进入<color=#CBB1DD>醉酒</color>。战斗中也可使用。\n<color=#CBB1DD>醉酒</color>持续8个回合，战斗轮和探索回合均计入。期间行动检定获得⁣1颗惩罚骰⁤。",
-    "en": "<color=#EABA6D>Famiglia Purger</color> set.\nCarries 1 bottle.\n<color=#55D8EF>[Drink]</color> Restore all HP and 1D4 SP, then become <color=#CBB1DD>Drunk</color>. Can be used in battle.\n<color=#CBB1DD>Drunk</color> lasts 8 rounds, counting both combat and exploration. Action checks gain 1 penalty die."
+    "zh": "携带⁣1瓶⁤。\n<color=#55D8EF>[饮用时]</color> 恢复全部生命值和⁣1D4点精神值⁤，进入<color=#CBB1DD>醉酒</color>。战斗中也可使用。\n<color=#CBB1DD>醉酒</color>持续8个回合，战斗轮和探索回合均计入。期间行动检定获得⁣1颗惩罚骰⁤。",
+    "en": "Carries 1 bottle.\n<color=#55D8EF>[Drink]</color> Restore all HP and 1D4 SP, then become <color=#CBB1DD>Drunk</color>. Can be used in battle.\n<color=#CBB1DD>Drunk</color> lasts 8 rounds, counting both combat and exploration. Action checks gain 1 penalty die."
   },
   "valenna.Item.885215.EquipmentConfigData.OverrideDesc": {
-    "zh": "「<color=#EABA6D>家族肃清者</color>」套装。\n",
-    "en": "<color=#EABA6D>Famiglia Purger</color> set."
+    "zh": "「<color=#EABA6D>家族肃清者</color>」套装。\n瓦伦希娜喝大了。\n<color=#55D8EF>[装备时]</color> 造成的⁣伤害-90%⁤。",
+    "en": "<color=#EABA6D>Famiglia Purger</color> set.\nValencina has had too much to drink.\n<color=#55D8EF>[While Equipped]</color> Deal 90% less damage."
   },
   "valenna.Item.885215.ItemDes": {
     "zh": "酒鬼的最爱。瓦伦希娜总会为自己留上一瓶。",
     "en": "A drunkard's favorite. Valencina always keeps a bottle for herself."
   },
   "valenna.Item.885215.ItemEffectDes": {
-    "zh": "「<color=#EABA6D>家族肃清者</color>」套装。\n携带⁣1瓶⁤。\n<color=#55D8EF>[饮用时]</color> 恢复全部生命值和⁣1D4点精神值⁤，进入<color=#CBB1DD>醉酒</color>。战斗中也可使用。\n<color=#CBB1DD>醉酒</color>持续8个回合，战斗轮和探索回合均计入。期间行动检定获得⁣1颗惩罚骰⁤。",
-    "en": "<color=#EABA6D>Famiglia Purger</color> set.\nCarries 1 bottle.\n<color=#55D8EF>[Drink]</color> Restore all HP and 1D4 SP, then become <color=#CBB1DD>Drunk</color>. Can be used in battle.\n<color=#CBB1DD>Drunk</color> lasts 8 rounds, counting both combat and exploration. Action checks gain 1 penalty die."
+    "zh": "「<color=#EABA6D>家族肃清者</color>」套装。\n瓦伦希娜喝大了。\n<color=#55D8EF>[装备时]</color> 造成的⁣伤害-90%⁤。\n携带⁣1瓶⁤。\n<color=#55D8EF>[饮用时]</color> 恢复全部生命值和⁣1D4点精神值⁤，进入<color=#CBB1DD>醉酒</color>。战斗中也可使用。\n<color=#CBB1DD>醉酒</color>持续8个回合，战斗轮和探索回合均计入。期间行动检定获得⁣1颗惩罚骰⁤。",
+    "en": "<color=#EABA6D>Famiglia Purger</color> set.\nValencina has had too much to drink.\n<color=#55D8EF>[While Equipped]</color> Deal 90% less damage.\nCarries 1 bottle.\n<color=#55D8EF>[Drink]</color> Restore all HP and 1D4 SP, then become <color=#CBB1DD>Drunk</color>. Can be used in battle.\n<color=#CBB1DD>Drunk</color> lasts 8 rounds, counting both combat and exploration. Action checks gain 1 penalty die."
   },
   "valenna.Item.885215.ItemName": {
     "zh": "高浓度伏特加",
@@ -452,8 +488,8 @@
     "en": "The relic known as Odin's Eye is one fragment of an artifact split into three pieces."
   },
   "valenna.MythicalItem.885112.Localization_Effct": {
-    "zh": "每层充能使所有检定的⁣成功区间+1⁤。\n闪避成功时恢复⁣1点精神值⁤。\n只要闪避成功，且未处于过热状态，获得⁣1层[<color=#77D1DC>加速的未来</color>]⁤。",
-    "en": "Each stack of charge increases the success range of all checks by 1.\nRestore 1 SP after a successful dodge.\nIf you successfully dodge while not overheated, gain 1 [<color=#77D1DC>Accelerating Future</color>]."
+    "zh": "每层充能使所有检定的⁣成功区间+1⁤。\n闪避成功时恢复⁣1点精神值⁤。",
+    "en": "Each stack of charge increases the success range of all checks by 1.\nRestore 1 SP after a successful dodge."
   },
   "valenna.MythicalItem.885112.Localization_Name": {
     "zh": "预知眼",
@@ -500,24 +536,24 @@
     "en": "La Spada di Palermo"
   },
   "valenna.Trait.885142.Localization_Des": {
-    "zh": "进入剧本或战斗时，自动装备专属神话物品<color=#8CD6EB>预知眼</color>。\n<color=#8CD6EB>预知眼</color>未过热时，以<color=#8CD6EB>[预知]</color>替换闪避。使用预知闪避时，每层<color=#8CD6EB>预知眼</color>使本次检定成功区间额外⁣+1⁤。\n成功闪避敌方一次普通攻击的全部段数后，以「<color=#FFA15E>解兔</color>」反击该敌人。",
-    "en": "Automatically equip the exclusive <color=#8CD6EB>Eye of Precognition</color> when entering a scenario or battle.\nWhile the <color=#8CD6EB>Eye of Precognition</color> is active, [<color=#8CD6EB>Precognition</color>] replaces Dodge. When dodging with <color=#8CD6EB>Precognition</color>, each stack of <color=#8CD6EB>Eye of Precognition</color> adds 1 more to the check's success range.\nAfter dodging every hit of a normal attack, counter with <color=#FFA15E>Sezionatura di Coniglio</color>."
+    "zh": "进入剧本或战斗时，自动装备专属神话物品<color=#8CD6EB>预知眼</color>。\n<color=#8CD6EB>预知眼</color>未过热时，以<color=#8CD6EB>[预知]</color>替换闪避。使用预知闪避时，每层<color=#8CD6EB>预知眼</color>使本次检定成功区间额外⁣+1⁤。\n成功闪避敌方一次普通攻击的全部段数后，以「<color=#FFA15E>解兔</color>」反击该敌人。\n\n<color=#B48559><i>被称为奥丁之眼的这件遗物，实际上是被分为三份的某件遗物的碎片。</i></color>",
+    "en": "Automatically equip the exclusive <color=#8CD6EB>Eye of Precognition</color> when entering a scenario or battle.\nWhile the <color=#8CD6EB>Eye of Precognition</color> is active, [<color=#8CD6EB>Precognition</color>] replaces Dodge. When dodging with <color=#8CD6EB>Precognition</color>, each stack of <color=#8CD6EB>Eye of Precognition</color> adds 1 more to the check's success range.\nAfter dodging every hit of a normal attack, counter with <color=#FFA15E>Sezionatura di Coniglio</color>.\n\n<color=#B48559><i>The relic known as the Eye of Odin is actually a fragment of another relic that was divided into three pieces.</i></color>"
   },
   "valenna.Trait.885142.Localization_Name": {
     "zh": "预知",
     "en": "Precognition"
   },
   "valenna.Trait.885143.Localization_Des": {
-    "zh": "<color=#55D8EF>[战斗开始时]</color> 随机标记一名敌人为<color=#E76160>狩猎目标</color>。\n对猎物造成的⁣伤害+20%⁤。\n猎物⁣速度高于10⁤时，⁣速度-50⁤，⁣最低降至10⁤。\n<color=#EE827B>处置</color>锁定猎物，攻击后解除标记。若<color=#EE827B>处置</color>击杀猎物，下轮标记另一名敌人。\n每⁣3个行动轮⁤结束时，若场上没有标记，下轮重新指定猎物。\n<color=#A8E96D>[击杀猎物时]</color> 其余人类敌人进行意志检定，失败则陷入<color=#D196C7>恐惧</color>。",
-    "en": "<color=#55D8EF>[Battle Start]</color> Randomly mark one enemy as the <color=#E76160>Game Target</color>.\nDeal +20% damage to the <color=#E76160>Game Target</color>.\nIf the <color=#E76160>Game Target</color> has more than 10 Speed, reduce its Speed by 50 to a minimum of 10.\n<color=#EE827B>Disposal</color> locks onto the <color=#E76160>Game Target</color> and clears the mark after attacking. If it kills the <color=#E76160>Game Target</color>, mark another enemy next round.\nAt the end of every third action round, if no mark remains, designate a new <color=#E76160>Game Target</color> next round.\n<color=#A8E96D>[On Killing the Game Target]</color> Other human enemies make a Willpower check. On failure, they gain <color=#D196C7>Fear</color>."
+    "zh": "<color=#55D8EF>[战斗开始时]</color> 随机标记一名敌人为<color=#E76160>狩猎目标</color>。\n对猎物造成的⁣伤害+20%⁤。\n猎物⁣速度高于10⁤时，⁣速度-50⁤，⁣最低降至10⁤。\n<color=#EE827B>处置</color>锁定猎物，攻击后解除标记。若<color=#EE827B>处置</color>击杀猎物，下轮标记另一名敌人。\n每⁣3个行动轮⁤结束时，若场上没有标记，下轮重新指定猎物。\n<color=#A8E96D>[击杀猎物时]</color> 其余人类敌人进行意志检定，失败则陷入<color=#D196C7>恐惧</color>。\n\n<color=#B48559><i>巴勒莫是一种完全继承了伯纳特利家族特质的剑术。\n它执着地锁定某个猎物，并对其进行狩猎和解体。并不追求行动的隐秘。光明正大地，在众人见证之下杀死对手。\n这华丽的剑术带来了无数的荣誉，使得伯纳特利家族成为了后巷七大名门之一。\n完全习得了巴勒莫的瓦伦希娜，在烟霾战争中斩下了无数将校和老兵的首级，成为了烟霾战争的英雄之一。\n但又有谁能预想到呢，这份荣誉最终会成为她的枷锁。</i></color>",
+    "en": "<color=#55D8EF>[Battle Start]</color> Randomly mark one enemy as the <color=#E76160>Game Target</color>.\nDeal +20% damage to the <color=#E76160>Game Target</color>.\nIf the <color=#E76160>Game Target</color> has more than 10 Speed, reduce its Speed by 50 to a minimum of 10.\n<color=#EE827B>Disposal</color> locks onto the <color=#E76160>Game Target</color> and clears the mark after attacking. If it kills the <color=#E76160>Game Target</color>, mark another enemy next round.\nAt the end of every third action round, if no mark remains, designate a new <color=#E76160>Game Target</color> next round.\n<color=#A8E96D>[On Killing the Game Target]</color> Other human enemies make a Willpower check. On failure, they gain <color=#D196C7>Fear</color>.\n\n<color=#B48559><i>Palermo is a sword art that fully inherits the hallmarks of the Bognatelli Family.\nIt fixes on a chosen quarry and pursues it until it can be hunted down and dismembered. There is no attempt at secrecy. The opponent is killed openly, before witnesses.\nThis ornate sword art won the family countless honors and made the Bognatellis one of the seven great families of the Backstreets.\nHaving mastered Palermo, Valencina took the heads of countless officers and veterans in the Smoke War and became one of its heroes.\nBut who could have foreseen that this honor would become her shackles?</i></color>"
   },
   "valenna.Trait.885143.Localization_Name": {
     "zh": "狩猎时刻",
     "en": "Time to Hunt"
   },
   "valenna.Trait.885144.Localization_Des": {
-    "zh": "<color=#55D8EF>[进入剧本时]</color> 获得⁣1000资金⁤。\n进入剧本及通关时，将上等雪茄补至⁣3支⁤、高浓度伏特加补至⁣1瓶⁤，并补满<color=#79CAD7>加速弹</color>。\n<color=#55D8EF>[战斗开始时]</color> <color=#79CAD7>加速弹</color>补至⁣10发⁤。",
-    "en": "<color=#55D8EF>[On Entering a Scenario]</color> Gain 1,000 funds.\nOn entering or clearing a scenario, replenish your supply to 3 Fine Cigars and 1 bottle of High-Proof Vodka, and refill <color=#79CAD7>Acceleration Rounds</color>.\n<color=#55D8EF>[Battle Start]</color> Refill <color=#79CAD7>Acceleration Rounds</color> to 10."
+    "zh": "<color=#55D8EF>[进入剧本时]</color> 获得⁣1000资金⁤。\n进入剧本及通关时，将上等雪茄补至⁣3支⁤、高浓度伏特加补至⁣1瓶⁤，并补满<color=#79CAD7>加速弹</color>。\n<color=#55D8EF>[战斗开始时]</color> <color=#79CAD7>加速弹</color>补至⁣10发⁤。\n\n<color=#B48559><i>“继承了巴勒莫和家传的遗物，却露出如此丑态。”\n“你继承的遗物和剑上，已经沾染了你那不光彩的余味，因此不予回收。”\n“成为二老板第三天就被罢免的人，恐怕只有你一个了吧，瓦伦希娜。”\n“你是我们家族的耻辱，伯纳特利家族将收回对你的爱。”</i></color>",
+    "en": "<color=#55D8EF>[On Entering a Scenario]</color> Gain 1,000 funds.\nOn entering or clearing a scenario, replenish your supply to 3 Fine Cigars and 1 bottle of High-Proof Vodka, and refill <color=#79CAD7>Acceleration Rounds</color>.\n<color=#55D8EF>[Battle Start]</color> Refill <color=#79CAD7>Acceleration Rounds</color> to 10.\n\n<color=#B48559><i>\"You inherited Palermo and the family relic, only to disgrace yourself like this.\"\n\"The relic and sword you inherited already bear the stain of your disgrace. We will leave them with you.\"\n\"I suspect you are the only one ever dismissed on her third day as Underboss, Valencina.\"\n\"You are a disgrace to our family. The Bognatelli Family withdraws its love from you.\"</i></color>"
   },
   "valenna.Trait.885144.Localization_Name": {
     "zh": "伯纳特利家族之耻",
@@ -548,12 +584,20 @@
     "en": "Golden Ticket from a Dream"
   },
   "valenna.Trait.885155.Localization_Des": {
-    "zh": "⁣速度+50⁤。\n<color=#55D8EF>[苏醒期间]</color> 战斗技能施加<color=#FFA15E>震颤</color>时，额外施加⁣1层⁤。\n<color=#55D8EF>[苏醒期间]</color> 通过战斗技能获得<color=#EBC556>呼吸法</color>时，额外获得⁣1层⁤。",
-    "en": "Speed +50.\n<color=#55D8EF>[While Awakened]</color> When a combat skill inflicts <color=#FFA15E>Tremor</color>, inflict 1 extra stack.\n<color=#55D8EF>[While Awakened]</color> When a combat skill grants <color=#EBC556>Poise</color>, gain 1 extra stack."
+    "zh": "⁣速度+50⁤。\n<color=#55D8EF>[苏醒期间]</color> 战斗技能施加<color=#FFA15E>震颤</color>时，额外施加⁣1层⁤。\n<color=#55D8EF>[苏醒期间]</color> 通过战斗技能获得<color=#EBC556>呼吸法</color>时，额外获得⁣1层⁤。\n\n<color=#B48559><i>“呼……说到底就是按那狂信徒的计划潜入进去，然后大闹一通就行了吧……这样做真能把券券弄回来吗？”</i></color>",
+    "en": "Speed +50.\n<color=#55D8EF>[While Awakened]</color> When a combat skill inflicts <color=#FFA15E>Tremor</color>, inflict 1 extra stack.\n<color=#55D8EF>[While Awakened]</color> When a combat skill grants <color=#EBC556>Poise</color>, gain 1 extra stack.\n\n<color=#B48559><i>\"Whew... So all we have to do is sneak in according to that zealot's plan and raise hell, huh... Will that really get Ticket back?\"</i></color>"
   },
   "valenna.Trait.885155.Localization_Name": {
     "zh": "心——瓦伦希娜",
     "en": "Shin (心) - Valencina"
+  },
+  "valenna.Trait.885156.Localization_Des": {
+    "zh": "<color=#55D8EF>战斗中进行对抗时</color>，获得⁣1层<color=#77D1DC>加速的未来</color>⁤。\n<color=#EE827B>对抗失败时</color>，移除所有层数。\n<color=#8CD6EB>预知眼</color>未过热时可获得层数，单独闪避成功也可获得⁣1层⁤。\n\n<color=#B48559><i>“每一次相互碰撞，这把剑就越灼热，并将我所预见的未来的到达不断加速。”</i></color>",
+    "en": "<color=#55D8EF>[On Clash]</color> Gain 1 stack of <color=#77D1DC>Accelerating Future</color>.\n<color=#EE827B>[On Clash Loss]</color> Lose all stacks.\nYou can gain stacks while the <color=#8CD6EB>Eye of Precognition</color> is not overheated. A successful standalone dodge also grants 1 stack.\n\n<color=#B48559><i>\"With every clash, this sword grows hotter and brings the future I foresaw ever closer.\"</i></color>"
+  },
+  "valenna.Trait.885156.Localization_Name": {
+    "zh": "加速的未来",
+    "en": "Accelerating Future"
   },
   "valenna.Trait.885202.Localization_Des": {
     "zh": "攻击无法被取消。闪避检定获得⁣1颗奖励骰⁤。免疫<color=#D196C7>昏迷</color>（眩晕）、<color=#D196C7>魅惑</color>和<color=#D196C7>恐惧</color>。\n行动槽⁣+1⁤。开战时每有一名敌人再增加1槽，战斗中槽数不随敌人数变化。\n<color=#55D8EF>[战斗开始时]</color> 敌方行动顺位第一的角色本场行动槽⁣+1⁤。\n<color=#55D8EF>[回合开始时]</color> 未过热的<color=#8CD6EB>预知眼</color>恢复⁣10层⁤。\n按在场敌人数计算消耗。三人及以上时，辅助闪避消耗⁣1层⁤，受到攻击伤害消耗⁣2层⁤。两人时各消耗⁣3层⁤，一人时各消耗⁣5层⁤。",
@@ -570,13 +614,5 @@
   "valenna.Trait.885203.Localization_Name": {
     "zh": "家族肃清者",
     "en": "Famiglia Purger"
-  },
-  "valenna.Item.885114.EquipmentConfigData.OverrideDesc": {
-    "zh": "满装⁣3支⁤。\n<color=#55D8EF>[装备时]</color> 探索每回合恢复⁣1点精神值⁤。\n<color=#55D8EF>[使用时]</color> 消耗⁣1点充能⁤，恢复⁣4点精神值⁤。战斗中也可使用。",
-    "en": "Holds up to 3 cigars.\n<color=#55D8EF>[While Equipped]</color> Restore 1 SP per exploration round.\n<color=#55D8EF>[On Use]</color> Spend 1 charge to restore 4 SP. Can be used in battle."
-  },
-  "valenna.Item.885214.EquipmentConfigData.OverrideDesc": {
-    "zh": "「<color=#EABA6D>家族肃清者</color>」套装。\n满装⁣3支⁤。\n<color=#55D8EF>[装备时]</color> 探索每回合恢复⁣1点精神值⁤。\n<color=#55D8EF>[使用时]</color> 消耗⁣1点充能⁤，恢复⁣4点精神值⁤。战斗中也可使用。",
-    "en": "<color=#EABA6D>Famiglia Purger</color> set.\nHolds up to 3 cigars.\n<color=#55D8EF>[While Equipped]</color> Restore 1 SP per exploration round.\n<color=#55D8EF>[On Use]</color> Spend 1 charge to restore 4 SP. Can be used in battle."
   }
 }

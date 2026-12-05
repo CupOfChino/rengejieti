@@ -207,6 +207,7 @@ namespace ValennaBattle
                 RollEyeReady = assisted,
                 RollOverheated = IsOverheated(defender),
                 RollRangeBonus = CheckBonus(defender, withPrescience: assisted),
+                RollDedicatedCharge = EyeCharge(defender),
                 PendingRoll = dice
             };
             var detail = new CheckDetailAdditionalData();

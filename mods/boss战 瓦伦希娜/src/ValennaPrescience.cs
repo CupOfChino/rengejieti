@@ -18,6 +18,7 @@ namespace ValennaBattle
             new Dictionary<BattleActiveBehaviorData, IncomingAttack>();
         private static readonly ConditionalWeakTable<DiceResultData, Defence> DodgeRolls =
             new ConditionalWeakTable<DiceResultData, Defence>();
+        private static readonly AsyncLocal<List<DiceResultData>> CurrentDice = new AsyncLocal<List<DiceResultData>>();
         private static readonly AsyncLocal<IncomingAttack> ActiveAttack = new AsyncLocal<IncomingAttack>();
 
         private static int ChargeId(BattleRole role) => ValennaEyeEquipment.UsesImperfectEye(role)
@@ -30,13 +31,18 @@ namespace ValennaBattle
             role?.Data?.BuffList != null && role.GetBuff(OverheatId(role)) is BuffData status &&
             !status.DisableBuff;
 
+        private static int EyeCharge(BattleRole role)
+        {
+            if (!ValennaEyeEquipment.HasEquippedEye(role) || role.Data.BuffList == null || IsOverheated(role)) return 0;
+            BuffData eye = role.GetBuff(ChargeId(role));
+            return eye == null || eye.DisableBuff || eye.CurLayer <= 0 ? 0 : Math.Min(eye.CurLayer, StrikeProfiles.MaxEyeCharge);
+        }
+
         private static int CheckBonus(BattleRole role, bool withPrescience = false)
         {
             int bonus = AcceleratedFuture.RangeBonus(role);
-            if (!ValennaEyeEquipment.HasEquippedEye(role) || role.Data.BuffList == null || IsOverheated(role)) return bonus;
-            BuffData eye = role.GetBuff(ChargeId(role));
-            if (eye == null || eye.DisableBuff || eye.CurLayer <= 0) return bonus;
-            int layers = Math.Min(eye.CurLayer, StrikeProfiles.MaxEyeCharge);
+            int layers = EyeCharge(role);
+            if (layers == 0) return bonus;
             return bonus + (withPrescience && ValennaEyeEquipment.IsWorn(role) &&
                 ValennaEyeEquipment.HasPrescience(role) ? 2 * layers : layers);
         }
@@ -119,6 +125,7 @@ namespace ValennaBattle
             internal bool RollEyeReady;
             internal bool RollWasOpposed;
             internal int RollRangeBonus;
+            internal int RollDedicatedCharge;
             internal int RollReward;
             internal bool VoiceEligible;
             internal EDiceResult VoiceAttackRoll;
@@ -317,6 +324,7 @@ namespace ValennaBattle
                     bool valennaEye = ValennaEyeEquipment.IsWorn(defender);
                     state.RollEyeReady = ValennaEyeEquipment.HasEquippedEye(defender) && !state.RollOverheated;
                     state.RollRangeBonus = CheckBonus(defender, withPrescience: true);
+                    state.RollDedicatedCharge = valennaEye ? EyeCharge(defender) : 0;
                     state.RollReward = 0;
                     state.VoiceEligible = defence.DefenceType != EBattleDefenceType.None &&
                         valennaEye &&
@@ -840,8 +848,10 @@ namespace ValennaBattle
         [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.UpdateDiceResultData))]
         private static class RollBattleRange
         {
-            private static void Prefix(List<DiceResultData> __0)
+            private static void Prefix(List<DiceResultData> __0, out List<DiceResultData> __state)
             {
+                __state = CurrentDice.Value;
+                CurrentDice.Value = __0;
                 if (__0 == null) return;
                 foreach (DiceResultData dice in __0)
                 {
@@ -856,6 +866,35 @@ namespace ValennaBattle
                     }
                     dice.CheckValue = range.Apply(dice.CheckValue, bonus);
                 }
+            }
+
+            private static void Finalizer(List<DiceResultData> __state) => CurrentDice.Value = __state;
+        }
+
+        [HarmonyPatch(typeof(RoleData), nameof(RoleData.GetDiceBorderAddValue))]
+        private static class EyeSuccessGrades
+        {
+            private static void Postfix(RoleData __instance, EDiceResult __0, ERoleExtraAttribute __3, ref int __result)
+            {
+                int layersPerPoint = __0 switch
+                {
+                    EDiceResult.DiffSuc => 3,
+                    EDiceResult.GreatSuccess => 5,
+                    _ => 0
+                };
+                if (layersPerPoint == 0 || !ValennaEyeEquipment.IsWorn(__instance.Role)) return;
+
+                int charge = __3 == ERoleExtraAttribute.Dodge && CurrentDice.Value != null
+                    ? DodgeCharge(__instance) : EyeCharge(__instance.Role);
+                __result += charge / layersPerPoint;
+            }
+
+            private static int DodgeCharge(RoleData role)
+            {
+                foreach (DiceResultData dice in CurrentDice.Value)
+                    if (ReferenceEquals(dice?.Role?.Data, role) && DodgeRolls.TryGetValue(dice, out Defence state))
+                        return state.RollDedicatedCharge;
+                return EyeCharge(role.Role);
             }
         }
 

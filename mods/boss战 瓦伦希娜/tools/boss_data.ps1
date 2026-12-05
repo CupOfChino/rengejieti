@@ -21,7 +21,9 @@ $boss.Strength = $partner.Strength + [ValennaBattle.StrikeProfiles]::PartnerStre
 $boss.Dexterity = $partner.Dexterity
 $boss.Intelligence = $partner.Intelligence
 $boss.Constitution = $partner.Constitution - 10
-$boss.WillPower = $partner.WillPower + 110 + [ValennaBattle.StrikeProfiles]::PartnerWillpowerIncrease
+# Boss 没有「战争英雄」特质，先计入该特质的 10 点意志，再加 Boss 专属的 100 点。
+$boss.WillPower = $partner.WillPower + 10 + [ValennaBattle.StrikeProfiles]::PartnerWillpowerIncrease +
+    [ValennaBattle.StrikeProfiles]::BossWillpowerIncrease
 $boss.Luck = $partner.Luck
 $boss.HP_Extra = 80
 $boss.MP_Extra = 15
@@ -56,7 +58,7 @@ $boss.AI = [ordered]@{
 Add-Table "Charator/$($boss.CharacterId)" 'MOD.CharacterData' $boss
 
 foreach ($definition in @(
-    @{ Id = 885202; Name = 'boss战——速战速决'; Rule = ("攻击无法被取消。闪避检定获得1颗奖励骰。免疫昏迷（眩晕）、魅惑和恐惧。`n行动槽+1。开战时每有一名敌人再增加1槽，战斗中槽数不随敌人数变化。`n[战斗开始时] 敌方行动顺位第一的角色本场行动槽+1。`n[回合开始时] 未过热的预知眼恢复10层。`n按在场敌人数计算消耗。三人及以上时，辅助闪避消耗1层，受到攻击伤害消耗2层。两人时各消耗3层，一人时各消耗5层。") },
+    @{ Id = 885202; Name = 'boss战——速战速决'; Rule = ("意志+100，意志上限+100。`n攻击无法被取消。闪避检定获得1颗奖励骰。免疫昏迷（眩晕）、魅惑和恐惧。`n行动槽+1。开战时每有一名敌人再增加1槽，战斗中槽数不随敌人数变化。`n[战斗开始时] 敌方行动顺位第一的角色本场行动槽+1。`n[回合开始时] 未过热的预知眼恢复10层。`n[受击时] 预知眼损失5层充能。`n[辅助闪避] 按在场敌人数消耗充能。三人及以上消耗1层，两人消耗3层，一人消耗5层。") },
     @{ Id = 885203; Name = '家族肃清者'; Rule = "赢得拇指大厅的「接待」后获得。`n[进入剧本时] 持有者的背包获得一套「家族肃清者」套装。" }
 )) {
     $bossTrait = [ordered]@{}
@@ -99,10 +101,21 @@ Add-Table 'Buff/885205' 'BaseSheetData' ([ordered]@{
 })
 Add-Table 'Buff/885206' 'BaseSheetData' ([ordered]@{
     __type = 'MOD.BuffTableData,Assembly-CSharp'; Id = 885206
-    Name = Text-Data '接待继续'; Des = Text-Data ("[获得时] 以当时生命值的80%开始战斗。`n造成的伤害-25%。`n受到的负面状态伤害-75%。`n技能施加震颤时，额外施加1层震颤。")
+    Name = Text-Data '接待继续'; Des = Text-Data ("[获得时] 以当时生命值的80%开始战斗。`n受到的负面状态伤害-75%。`n技能施加震颤时，额外施加1层震颤。")
     IconPathReference = [ordered]@{ ReferenceType = 1007; Key = 'icon_buff_xuruo' }
     BuffType = 4; BuffEffectType = 2; OverlayType = 2; IsShowUI = $true; IsDeathClear = $true
     Duration = 0; PlayFxInBattle = $false; PlayFxInExplore = $false
+    UseFxPrefab = [ordered]@{ UseFrameEffect = $false; FxPath = $null }
+    Arrts = @(); Events = @()
+})
+Add-Table 'Buff/885207' 'BaseSheetData' ([ordered]@{
+    __type = 'MOD.BuffTableData,Assembly-CSharp'; Id = 885207
+    Name = Text-Data '紧急用K公司安瓿'
+    Des = Text-Data ("[战斗开始时] 所有非召唤物的调查员与随队伙伴共用3层安瓿。`n[生命值归0时] 消耗全队1层安瓿，免于本次倒下，恢复全部生命值，并使鲜血护盾恢复至开战时的层数。")
+    IconPathReference = [ordered]@{ ReferenceType = 1007; Key = 'valenna_ampule_icon' }
+    BuffType = 4; BuffEffectType = 3; OverlayType = 1; IsShowUI = $true; IsDeathClear = $true
+    InitLayer = 3; OverrideInitLayer = $true; LayerCount = [ordered]@{ Value = '1' }; MaxLayer = 3; Duration = 0
+    PlayFxInBattle = $false; PlayFxInExplore = $false
     UseFxPrefab = [ordered]@{ UseFrameEffect = $false; FxPath = $null }
     Arrts = @(); Events = @()
 })

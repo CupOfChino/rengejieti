@@ -109,8 +109,9 @@ $traitText = @{
     885147 = @('Golden Ticket from a Dream', 'Observation +5, Perception +5.')
     885156 = @('Accelerating Future', ('[On Clash] Gain 1 stack of Accelerating Future.',
         '[On Clash Loss] Lose all stacks.',
-        'You can gain stacks while the Eye of Precognition is not overheated. A successful standalone dodge also grants 1 stack.' -join "`n"))
-    885202 = @('Boss Battle - Finish It Quickly', ("Attacks cannot be cancelled. Dodge checks gain 1 bonus die. Immune to Stun, Charm, and Fear.`nGain 1 action slot, plus 1 per enemy present at battle start. The slot count is fixed for the battle.`n[Battle Start] The first enemy in action order gains 1 action slot for this battle.`n[Turn Start] Eye of Precognition recovers 10 charge while it is not overheated.`nCharge costs depend on the number of enemies still in battle. Against three or more, spend 1 charge for an assisted dodge and lose 2 when damaged by an attack. Against two, both cost 3. Against one, both cost 5."))
+        'You can gain stacks while the Eye of Precognition is not overheated. A successful standalone dodge also grants 1 stack.',
+        "Each stack increases the success range of all checks by $([ValennaBattle.StrikeProfiles]::ForesightRangePerStack)." -join "`n"))
+    885202 = @('Boss Battle - Finish It Quickly', ("Willpower +100. Maximum Willpower +100.`nAttacks cannot be cancelled. Dodge checks gain 1 bonus die. Immune to Stun, Charm, and Fear.`nGain 1 action slot, plus 1 per enemy present at battle start. The slot count is fixed for the battle.`n[Battle Start] The first enemy in action order gains 1 action slot for this battle.`n[Turn Start] Eye of Precognition recovers 10 charge while it is not overheated.`n[When Hit] Eye of Precognition loses 5 charge.`n[Assisted Dodge] Spend 1 charge against three or more enemies still in battle, 3 against two, or 5 against one."))
     885203 = @('Famiglia Purger', "Earn this trait by winning the Reception in the Thumb Hall.`n[On Entering a Scenario] Receive the Famiglia Purger set in your inventory.")
     885155 = @('Shin (心) - Valencina', (
         "Speed +$([ValennaBattle.StrikeProfiles]::HeartSpeed).",
@@ -122,9 +123,14 @@ foreach ($entry in $traitText.GetEnumerator()) {
 }
 
 $eyeName = 'Eye of Precognition'
+$imperfectEyeName = 'Imperfect Eye of Precognition'
+$momentaryName = 'Momentary Foresight'
+$futureRangeRule = "Each stack increases the success range of all checks by $([ValennaBattle.StrikeProfiles]::ForesightRangePerStack)."
 $eyeLore = 'This eye does not see the future through magic. It works more like a computer, analyzing everything in its field of view to predict what will happen next.'
 $eyeDodgeRule = '[Turn Start] If the Eye of Precognition is not overheated, replace your Dodge with [Precognition].'
 $eyeRangeRule = 'Each stack of charge increases the success range of all checks by 1.'
+$eyeAssist = '[Assisted Dodge] Spend 5 charge to gain 2 bonus dice.'
+$imperfectAssist = '[Assisted Dodge] Spend 5 charge to gain 1 bonus die. Gain 1 additional bonus die if you had at least 10 charge before spending it.'
 $supplyEquipText = @{
     885114 = '[While Equipped] Restore 1 SP per exploration round.'
     885115 = "Valencina has had too much to drink.`n[While Equipped] Deal 90% less damage."
@@ -146,7 +152,7 @@ $itemText = @{
         "$eyeRangeRule This stacks with the extra bonus from [Precognition].") + @(
         "[Turn Start] Recover $([ValennaBattle.StrikeProfiles]::ChargeRecovery) charge in combat and exploration, up to 30.",
         '[When Hit] Lose 5 charge.',
-        '[Assisted Dodge] Spend 5 charge to gain 1 bonus die. Gain 1 additional bonus die if you had at least 10 charge before spending it.',
+        $eyeAssist,
         'Within one attack, a successful dodge carries the bonus dice to the next hit. After a failed dodge, assistance can activate again on the next hit.',
         '[On Dodge] Restore 1 SP.',
         'At zero charge, enter Eye of Precognition - Overheat. Dodge checks receive 1 penalty die.',
@@ -162,6 +168,19 @@ $itemText = @{
         ($supplyEquipText[885115] + "`n" + $supplyUseText[885115]))
     885116 = @('Commander''s Hat', 'A deep-red, wide-brimmed hat with gold trim on the crown and brim. Standard issue for the family''s second-rank commanders.', '[While Equipped] Diplomacy +5, Armor +1, maximum HP +4.')
 }
+$imperfectId = [ValennaBattle.StrikeProfiles]::ImperfectEyeItemId
+$imperfectEyeRules = @(
+    '[While Equipped] Use normal Dodge.'
+    $eyeRangeRule
+    ($itemText[885112][2] -split "`n" | Select-Object -Skip 2 | ForEach-Object {
+        if ($_ -eq $eyeAssist) { $imperfectAssist }
+        else { $_.Replace($eyeName, $imperfectEyeName) }
+    })
+    '[On Clash] If the Imperfect Eye of Precognition is not overheated, gain 1 stack of Momentary Foresight. On loss, clear all stacks.'
+    "Momentary Foresight: $futureRangeRule"
+    '[On Hit] Trigger Tremor Burst on the target, once per turn.'
+) -join "`n"
+$itemText[$imperfectId] = @($imperfectEyeName, $eyeLore, $imperfectEyeRules)
 foreach ($originalId in 885111, 885113, 885114, 885115, 885116) {
     $copy = @($itemText[$originalId].Clone())
     $copy[2] = "Famiglia Purger set.`n" + $copy[2]
@@ -179,7 +198,7 @@ foreach ($entry in $itemText.GetEnumerator()) {
     $fields = @{ ItemName = $translation[0]; ItemDes = $translation[1]; ItemEffectDes = $translation[2] }
     switch ($id) {
         { $_ -in 885111, 885113, 885211, 885213 } { $fields['EquipmentConfigData.OverrideDesc'] = "Weapon damage: $($translation[3]).`n$($translation[2])" }
-        { $_ -in 885112, 885116, 885216 } { $fields['EquipmentConfigData.OverrideDesc'] = $translation[2] }
+        { $_ -in 885112, 885116, 885216, $imperfectId } { $fields['EquipmentConfigData.OverrideDesc'] = $translation[2] }
         { $_ -in 885114, 885115, 885214, 885215 } {
             $baseId = if ($id -in 885214, 885215) { $id - 100 } else { $id }
             $prefix = if ($baseId -ne $id) { "Famiglia Purger set.`n" } else { '' }
@@ -187,12 +206,20 @@ foreach ($entry in $itemText.GetEnumerator()) {
             $fields['EquipmentConfigData.OverrideDesc'] = $prefix + $supplyEquipText[$baseId]
         }
     }
+    if ($id -in 885115, 885215) {
+        $fields['EquipmentConfigData.ConfirmEquipDesc'] = 'Equipping vodka reduces the damage you deal by 90%. This is for watching skill animations. Remember to unequip it before an important fight. Equip it anyway?'
+    }
     $ValennaEnglish["Item/$id"] = $fields
 }
 $ValennaEnglish['MythicalItem/885112'] = @{
     Localization_Name = $eyeName
     Localization_Des = 'The relic known as Odin''s Eye is one fragment of an artifact split into three pieces.'
     Localization_Effct = "$eyeRangeRule`nRestore 1 SP after a successful dodge."
+}
+$ValennaEnglish["MythicalItem/$imperfectId"] = @{
+    Localization_Name = $imperfectEyeName
+    Localization_Des = $ValennaEnglish['MythicalItem/885112'].Localization_Des
+    Localization_Effct = $imperfectEyeRules
 }
 $buffText = @{
     885131 = @('Poise', (
@@ -219,7 +246,7 @@ $buffText = @{
     885135 = @($eyeName, ((@('Maximum charge is 30.', $eyeRangeRule, $eyeDodgeRule) + @(
         "[Turn Start] Recover $([ValennaBattle.StrikeProfiles]::ChargeRecovery) charge in combat and exploration.",
         '[When Hit] Lose 5 charge.',
-        '[Assisted Dodge] Spend 5 charge.',
+        $eyeAssist,
         'At zero charge, enter Eye of Precognition - Overheat.',
         'For the boss charge costs, see Boss Battle - Finish It Quickly.')) -join "`n"))
     885136 = @('Eye of Precognition - Overheat', (
@@ -234,6 +261,7 @@ $buffText = @{
         'Gain 1 Poise per round spent.' -join "`n"))
     885138 = @('Accelerating Future', (
         'Maximum 5 stacks. Each stack grants Brawl +1 and Sport +1.',
+        $futureRangeRule,
         'At 5 stacks, gain 1 bonus die on checks for actions other than spells.',
         '[On Clash Loss] Lose all stacks.',
         '[On Attack] The next attack you initiate deals +2.5% damage per stack. Clear all stacks afterward.',
@@ -247,10 +275,18 @@ $buffText = @{
     885150 = @('Drunk', "Lasts 8 rounds, counting both combat and exploration.`n[On Check] Action checks gain 1 penalty die.")
     885204 = @('Blood Shield', "Armor +1.`n[Battle Start] Gain 300 stacks solo, 200 each in a duo, or 150 each in a trio.`nWhile stacks remain, take 50% less damage and lose 1 stack per point of damage absorbed in place of HP.`n[Turn Start] Restore 5 stacks.`n[On Hit] Apply 1 Bind next round.`nEven though Vergilius isn't here, he still gave you a one-use shield.")
     885205 = @('Bind', "Speed -10 per stack. Cannot reduce Speed below 10.`n[Turn End] Clear all stacks.")
-    885206 = @('The Reception Continues', "[On Gain] Start the battle with 80% of your current HP.`nDeal 25% less damage.`nTake 75% less damage from debuffs.`nWhen a skill inflicts Tremor, inflict 1 additional stack of Tremor.")
+    885206 = @('The Reception Continues', "[On Gain] Start the battle with 80% of your current HP.`nTake 75% less damage from debuffs.`nWhen a skill inflicts Tremor, inflict 1 additional stack of Tremor.")
+    885207 = @('Emergency K Corp. Ampule', "[Battle Start] Non-summoned investigators and companions share 3 ampule stacks.`n[At 0 HP] Spend 1 shared stack to avoid falling, restore all HP, and refill Blood Shield to its starting stack count.")
     885153 = @('Damage Up', "Deal +10% normal damage per stack.`n[Turn End] Clear all stacks.")
     885154 = @('Mang', 'The fifth hit of this Disposal gains +2 base damage.')
 }
+$buffText[[ValennaBattle.StrikeProfiles]::MomentaryForesightId] = @($momentaryName,
+    (($buffText[885138][1] -split "`n" | Select-Object -SkipLast 1) -join "`n"))
+$buffText[[ValennaBattle.StrikeProfiles]::ImperfectEyeChargeId] = @($imperfectEyeName,
+    (($buffText[885135][1] -split "`n" | Where-Object { $_ -ne $eyeDodgeRule -and $_ -notlike 'For the boss*' } |
+        ForEach-Object { if ($_ -eq $eyeAssist) { $imperfectAssist } else { $_.Replace($eyeName, $imperfectEyeName) } }) -join "`n"))
+$buffText[[ValennaBattle.StrikeProfiles]::ImperfectEyeOverheatId] = @("$imperfectEyeName - Overheat",
+    $buffText[885136][1].Replace($eyeName, $imperfectEyeName))
 foreach ($entry in $buffText.GetEnumerator()) {
     Add-ValennaEnglish "Buff/$($entry.Key)" 'Name' $entry.Value[0] 'Des' $entry.Value[1]
 }
@@ -258,11 +294,13 @@ foreach ($entry in $buffText.GetEnumerator()) {
 function Format-ValennaEnglishRule([string]$Text) {
     $colors = @{
         'Eye of Precognition' = '8CD6EB'; 'Tremor - Scorch' = 'F35D50'; 'Tremor Burst' = 'FFA15E'
+        'Imperfect Eye of Precognition' = '8CD6EB'; 'Imperfect Eye of Precognition - Overheat' = 'E77167'
+        'Momentary Foresight' = '77D1DC'
         'Accelerating Future' = '77D1DC'; 'Game Target' = 'E76160'; 'Time to Hunt' = 'E76160'
         'Damage Up' = 'EABA6D'; 'Poise' = 'EBC556'; 'Acceleration Round' = '79CAD7'; 'Acceleration Rounds' = '79CAD7'
         'Burn' = 'F35D50'; 'Tremor' = 'FFA15E'; 'Drunk' = 'CBB1DD'; 'Coma' = 'D196C7'; 'Fear' = 'D196C7'
         'Stun' = 'D196C7'; 'Charm' = 'D196C7'
-        'Blood Shield' = 'E76160'; 'Bind' = '8CD6EB'; 'The Reception Continues' = 'E76160'
+        'Blood Shield' = 'E76160'; 'Bind' = '8CD6EB'; 'The Reception Continues' = 'E76160'; 'Ampule' = '77D1DC'
         'Famiglia Purger' = 'EABA6D'
         'armor' = 'AAC4D2'; 'Disposal' = 'EE827B'; 'Sezionatura di Coniglio' = 'FFA15E'; 'Mang' = 'F9CA75'
         'Precognition' = '8CD6EB'
@@ -276,7 +314,7 @@ function Format-ValennaEnglishRule([string]$Text) {
         'Turn Start' = '55D8EF'; 'Turn End' = '55D8EF'; 'Battle End' = '55D8EF'
         'On Spending' = '55D8EF'; 'Drink' = '55D8EF'
         'Assisted Dodge' = '55D8EF'; 'On Check' = '55D8EF'; 'On Successful Check' = 'A8E96D'
-        'On Critical' = 'B3F26E'; 'On Attack' = '55D8EF'; 'On Burst' = 'FFA15E'; 'When Hit' = 'EE827B'
+        'On Critical' = 'B3F26E'; 'On Attack' = '55D8EF'; 'On Burst' = 'FFA15E'; 'When Hit' = 'EE827B'; 'At 0 HP' = 'EE827B'
         'While Overheated' = 'E77167'
         'On Clash' = '55D8EF'; 'On Clash Loss' = 'EE827B'
     }

@@ -237,11 +237,11 @@
       "EquipmentConfigData": {
         "__type": "MOD.EquipConfigData,Assembly-CSharp",
         "EquipType": 0,
-        "ShowConfirmEquipPopup": false,
+        "ShowConfirmEquipPopup": true,
         "ConfirmEquipDesc": {
-          "TarKey": "",
+          "TarKey": "valenna.Item.885115.EquipmentConfigData.ConfirmEquipDesc",
           "SheetKey": "",
-          "InputText": "",
+          "InputText": "装备伏特加后，造成的伤害降低90%。这项效果仅用于观看技能演出，重要战斗前请记得卸下。确定要装备吗？",
           "Characteristic": null
         },
         "InfoDatas": [],

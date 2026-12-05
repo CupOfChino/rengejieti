@@ -11,21 +11,29 @@ namespace ValennaBattle
         private static bool HasTrait(BattleRole role) =>
             role?.Data != null && role.GetTraitData(StrikeProfiles.AcceleratedFutureTraitId)?.Config != null;
 
+        internal static int StatusId(BattleRole role) => ValennaEyeEquipment.UsesImperfectEye(role)
+            ? StrikeProfiles.MomentaryForesightId : StrikeProfiles.AcceleratedFutureId;
+
         internal static bool EyeReady(BattleRole role) =>
-            ValennaEyeEquipment.IsWorn(role) && !ValennaPrescience.IsOverheated(role);
+            ValennaEyeEquipment.HasEquippedEye(role) && !ValennaPrescience.IsOverheated(role);
 
-        internal static Task Clear(BattleRole role) =>
-            role?.Data?.BuffList != null && role.GetBuff(StrikeProfiles.AcceleratedFutureId) != null
-                ? role.RemoveBuff(StrikeProfiles.AcceleratedFutureId, showChangeTip: false) : Task.CompletedTask;
-
-        internal static async Task Grant(BattleRole role, bool startedWithEyeReady)
+        internal static Task Clear(BattleRole role)
         {
-            if (!startedWithEyeReady || !StrikeSequence.CanHit(role) || !HasTrait(role) ||
-                !ValennaEyeEquipment.IsWorn(role)) return;
+            int id = StatusId(role);
+            return role?.Data?.BuffList != null && role.GetBuff(id) != null
+                ? role.RemoveBuff(id, showChangeTip: false) : Task.CompletedTask;
+        }
 
-            BuffData future = role.GetBuff(StrikeProfiles.AcceleratedFutureId);
+        internal static async Task Grant(BattleRole role, bool startedWithEyeReady, bool opposed = false)
+        {
+            if (!startedWithEyeReady || !StrikeSequence.CanHit(role)) return;
+            int id = StatusId(role);
+            if (id == StrikeProfiles.MomentaryForesightId ? !opposed :
+                !HasTrait(role) || !ValennaEyeEquipment.IsWorn(role)) return;
+
+            BuffData future = role.GetBuff(id);
             if (future == null)
-                await role.AddBuff(role, StrikeProfiles.AcceleratedFutureId, showChangeTip: false);
+                await role.AddBuff(role, id, showChangeTip: false);
             else if (future.CurLayer < StrikeProfiles.AcceleratedFutureMax)
                 await future.ChangeLayer(role, 1);
         }
@@ -35,23 +43,29 @@ namespace ValennaBattle
             if (!action.IsAttackAction || action.BattleSkillData?.Id == StrikeProfiles.RabbitId ||
                 action.Self?.Data?.BuffList == null) return null;
 
-            BuffData future = action.Self.GetBuff(StrikeProfiles.AcceleratedFutureId);
-            return future != null || HasTrait(action.Self) ? new AttackUse(StackCount(future)) : null;
+            int id = StatusId(action.Self);
+            BuffData future = action.Self.GetBuff(id);
+            return future != null || id == StrikeProfiles.MomentaryForesightId || HasTrait(action.Self)
+                ? new AttackUse(StackCount(future)) : null;
         }
 
         private static int StackCount(BuffData future) => future == null || future.DisableBuff ? 0 :
             Math.Max(0, Math.Min(future.CurLayer, StrikeProfiles.AcceleratedFutureMax));
 
+        internal static int RangeBonus(BattleRole role) => role?.Data?.BuffList == null ? 0 :
+            StackCount(role.GetBuff(StatusId(role))) * StrikeProfiles.ForesightRangePerStack;
+
         internal static int RewardDice(BattleRole role, bool magic)
         {
             if (!BattleHelper.IsInBattle || magic || role?.Data?.BuffList == null) return 0;
-            return StackCount(role.GetBuff(StrikeProfiles.AcceleratedFutureId)) == StrikeProfiles.AcceleratedFutureMax ? 1 : 0;
+            return StackCount(role.GetBuff(StatusId(role))) == StrikeProfiles.AcceleratedFutureMax ? 1 : 0;
         }
 
         private static int StatBonus(RoleData role, EExploreSkill skill)
         {
             if (skill is not (EExploreSkill.Combat or EExploreSkill.Motion) || role?.BuffList == null) return 0;
-            BuffData future = role.BuffList.Find(buff => buff != null && buff.Id == StrikeProfiles.AcceleratedFutureId);
+            int id = StatusId(role.Role);
+            BuffData future = role.BuffList.Find(buff => buff?.Id == id);
             return StackCount(future);
         }
 

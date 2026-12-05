@@ -130,9 +130,11 @@ namespace ValennaBattle
                     {
                         __result = Task.WhenAll(ValennaEventAudio.Prepare(), InitializeBattleRole(__result, __instance));
                     }
+                    if (ValennaEyeEquipment.UsesImperfectEye(__instance))
+                        __result = InstallImperfectEye(__result, __instance);
                 }
                 else if (__0 == EBuffTriggerType.BeforeRoundStart && BattleHelper.IsInBattle &&
-                    (ValennaEyeEquipment.IsWorn(__instance) || HasPalermo(__instance)))
+                    (ValennaEyeEquipment.HasEquippedEye(__instance) || HasPalermo(__instance)))
                 {
                     __result = RestoreAfterRoundStart(__result, __instance);
                 }
@@ -149,6 +151,7 @@ namespace ValennaBattle
                     if (__instance.Data?.BuffList != null &&
                         (__instance.GetBuff(HeartPreviewId) != null ||
                          __instance.GetBuff(StrikeProfiles.AcceleratedFutureId) != null ||
+                         __instance.GetBuff(StrikeProfiles.MomentaryForesightId) != null ||
                          __instance.GetBuff(StrikeProfiles.AccelBulletId) != null ||
                          __instance.GetBuff(StrikeProfiles.HuntingPreyId) != null ||
                          __instance.GetBuff(StrikeProfiles.BreathId) != null ||
@@ -157,6 +160,12 @@ namespace ValennaBattle
                          __instance.GetBuff(StrikeProfiles.StunnedId) != null))
                         __result = ClearBattleStatus(__result, __instance);
                 }
+            }
+
+            private static async Task InstallImperfectEye(Task original, BattleRole role)
+            {
+                await original;
+                await ValennaPrescience.InstallEye(role);
             }
 
             private static async Task RestoreAfterRoundStart(Task original, BattleRole role)
@@ -172,6 +181,7 @@ namespace ValennaBattle
                 await original;
                 await role.RemoveBuff(HeartPreviewId, showChangeTip: false);
                 await role.RemoveBuff(StrikeProfiles.AcceleratedFutureId, showChangeTip: false);
+                await role.RemoveBuff(StrikeProfiles.MomentaryForesightId, showChangeTip: false);
                 await role.RemoveBuff(StrikeProfiles.AccelBulletId, showChangeTip: false);
                 await role.RemoveBuff(StrikeProfiles.HuntingPreyId, showChangeTip: false);
                 await role.RemoveBuff(StrikeProfiles.BreathId, showChangeTip: false);

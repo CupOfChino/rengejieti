@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "valenna.Buff.885135.Des",
         "SheetKey": "",
-        "InputText": "⁣充能上限30层⁤。\n每层使所有检定的⁣成功区间+1⁤。\n<color=#55D8EF>[回合开始]</color> 未过热时，以<color=#8CD6EB>[预知]</color>替换闪避。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤。\n耗尽后转为<color=#8CD6EB>预知眼</color><color=#E77167>·过热</color>。\nBoss 的充能消耗见「boss战——速战速决」。\n\n<color=#B48559><i>「并非像魔法那样预测未来。这只眼睛更接近于通过分析进入视野的一切，预测即将到来的瞬间的计算机。」</i></color>",
+        "InputText": "⁣充能上限30层⁤。\n每层使所有检定的⁣成功区间+1⁤。\n<color=#55D8EF>[回合开始]</color> 未过热时，以<color=#8CD6EB>[预知]</color>替换闪避。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤，获得⁣2颗奖励骰⁤。\n耗尽后转为<color=#8CD6EB>预知眼</color><color=#E77167>·过热</color>。\nBoss 的充能消耗见「boss战——速战速决」。\n\n<color=#B48559><i>「并非像魔法那样预测未来。这只眼睛更接近于通过分析进入视野的一切，预测即将到来的瞬间的计算机。」</i></color>",
         "Characteristic": null
       },
       "IconPathReference": {

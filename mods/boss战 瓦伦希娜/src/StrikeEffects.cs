@@ -432,7 +432,7 @@ namespace ValennaBattle
 
         internal void SetForetellOpacity(float opacity) => _foretellOpacity = opacity;
 
-        internal void Foretell(SpriteRenderer body)
+        internal void Foretell(SpriteRenderer body, bool nativeSprite)
         {
             if (!HasTextured || StrikeArt.ForeseenMark == null) return;
             SpriteRenderer mark = NewSprite("浮空的预知眼", StrikeArt.ForeseenMark, 9);
@@ -444,7 +444,7 @@ namespace ValennaBattle
                     body.bounds.center + _up * (0.27f * _height);
                 float grow = Mathf.SmoothStep(0f, 1f, age / 0.085f);
                 Vector3 cameraRight = _viewRotation * Vector3.right;
-                float facing = ValennaAppearance.ScreenFacing(body, cameraRight);
+                float facing = ValennaAppearance.ScreenFacing(body, cameraRight, nativeSprite);
                 Vector3 direction = cameraRight * facing;
                 Vector3 point = eye + (direction * 0.55f + _up * 0.10f) * _height;
                 const float size = StrikeProfiles.ForeseenMarkSize;
@@ -462,10 +462,12 @@ namespace ValennaBattle
             _drawForetell(0f);
         }
 
-        internal void ConfirmDodge(SpriteRenderer body)
+        internal void ConfirmDodge(SpriteRenderer body, bool followModel = false)
         {
             if (body == null || !HasTextured) return;
-            Vector3 center = body.bounds.center + (_right * 0.23f + _up * 0.14f) * _height;
+            Vector3 cameraRight = _viewRotation * Vector3.right;
+            Vector3 forward = followModel ? cameraRight * ValennaAppearance.ScreenFacing(body, cameraRight, nativeSprite: true) : _right;
+            Vector3 center = body.bounds.center + (forward * 0.23f + _up * 0.14f) * _height;
             PlayFrames("预知闪避星芒", StrikeArt.Parry, () => center,
                 1.25f, 1.25f, 0f, 0f, 8, Color.white, 1.62f);
         }

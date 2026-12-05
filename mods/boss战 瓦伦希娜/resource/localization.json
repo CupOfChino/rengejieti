@@ -160,8 +160,8 @@
     "en": "Tremor - Scorch"
   },
   "valenna.Buff.885135.Des": {
-    "zh": "⁣充能上限30层⁤。\n每层使所有检定的⁣成功区间+1⁤。\n<color=#55D8EF>[回合开始]</color> 未过热时，以<color=#8CD6EB>[预知]</color>替换闪避。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤。\n耗尽后转为<color=#8CD6EB>预知眼</color><color=#E77167>·过热</color>。\nBoss 的充能消耗见「boss战——速战速决」。\n\n<color=#B48559><i>“并非像魔法那样预测未来。这只眼睛更接近于通过分析进入视野的一切，预测即将到来的瞬间的计算机。”</i></color>",
-    "en": "Maximum charge is 30.\nEach stack of charge increases the success range of all checks by 1.\n<color=#55D8EF>[Turn Start]</color> If the <color=#8CD6EB>Eye of Precognition</color> is not overheated, replace your Dodge with [<color=#8CD6EB>Precognition</color>].\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge.\nAt zero charge, enter <color=#8CD6EB>Eye of Precognition</color><color=#E77167> - Overheat</color>.\nFor the boss charge costs, see Boss Battle - Finish It Quickly.\n\n<color=#B48559><i>\"It does not predict the future through magic. The eye is more like a computer that analyzes everything in its field of view to predict the moment to come.\"</i></color>"
+    "zh": "⁣充能上限30层⁤。\n每层使所有检定的⁣成功区间+1⁤。\n<color=#55D8EF>[回合开始]</color> 未过热时，以<color=#8CD6EB>[预知]</color>替换闪避。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤，获得⁣2颗奖励骰⁤。\n耗尽后转为<color=#8CD6EB>预知眼</color><color=#E77167>·过热</color>。\nBoss 的充能消耗见「boss战——速战速决」。\n\n<color=#B48559><i>“并非像魔法那样预测未来。这只眼睛更接近于通过分析进入视野的一切，预测即将到来的瞬间的计算机。”</i></color>",
+    "en": "Maximum charge is 30.\nEach stack of charge increases the success range of all checks by 1.\n<color=#55D8EF>[Turn Start]</color> If the <color=#8CD6EB>Eye of Precognition</color> is not overheated, replace your Dodge with [<color=#8CD6EB>Precognition</color>].\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 2 bonus dice.\nAt zero charge, enter <color=#8CD6EB>Eye of Precognition</color><color=#E77167> - Overheat</color>.\nFor the boss charge costs, see Boss Battle - Finish It Quickly.\n\n<color=#B48559><i>\"It does not predict the future through magic. The eye is more like a computer that analyzes everything in its field of view to predict the moment to come.\"</i></color>"
   },
   "valenna.Buff.885135.Name": {
     "zh": "预知眼",
@@ -184,8 +184,8 @@
     "en": "Acceleration Round"
   },
   "valenna.Buff.885138.Des": {
-    "zh": "最多⁣5层⁤。每层提供⁣斗殴+1⁤、⁣运动+1⁤。\n满⁣5层⁤时，非法术行动的检定获得⁣1颗奖励骰⁤。\n<color=#EE827B>对抗失败时</color>，移除所有层数。\n<color=#55D8EF>[攻击时]</color> 每层使下次主动⁣攻击伤害+2.5%⁤，攻击后清空。\n<color=#FFA15E>解兔</color>保留层数，也不触发这项增伤。\n\n<color=#B48559><i>刀刃越长，碰撞的次数越多，巴勒莫就越会加速。</i></color>",
-    "en": "Maximum 5 stacks. Each stack grants Brawl +1 and Sport +1.\nAt 5 stacks, gain 1 bonus die on checks for actions other than spells.\n<color=#EE827B>[On Clash Loss]</color> Lose all stacks.\n<color=#55D8EF>[On Attack]</color> The next attack you initiate deals +2.5% damage per stack. Clear all stacks afterward.\n<color=#FFA15E>Sezionatura di Coniglio</color> neither consumes the stacks nor gains their damage bonus.\n\n<color=#B48559><i>The longer the blade and the more often it clashes, the faster Palermo becomes.</i></color>"
+    "zh": "最多⁣5层⁤。每层提供⁣斗殴+1⁤、⁣运动+1⁤。\n每层使所有检定的⁣成功区间+2⁤。\n满⁣5层⁤时，非法术行动的检定获得⁣1颗奖励骰⁤。\n<color=#EE827B>对抗失败时</color>，移除所有层数。\n<color=#55D8EF>[攻击时]</color> 每层使下次主动⁣攻击伤害+2.5%⁤，攻击后清空。\n<color=#FFA15E>解兔</color>保留层数，也不触发这项增伤。\n\n<color=#B48559><i>刀刃越长，碰撞的次数越多，巴勒莫就越会加速。</i></color>",
+    "en": "Maximum 5 stacks. Each stack grants Brawl +1 and Sport +1.\nEach stack increases the success range of all checks by 2.\nAt 5 stacks, gain 1 bonus die on checks for actions other than spells.\n<color=#EE827B>[On Clash Loss]</color> Lose all stacks.\n<color=#55D8EF>[On Attack]</color> The next attack you initiate deals +2.5% damage per stack. Clear all stacks afterward.\n<color=#FFA15E>Sezionatura di Coniglio</color> neither consumes the stacks nor gains their damage bonus.\n\n<color=#B48559><i>The longer the blade and the more often it clashes, the faster Palermo becomes.</i></color>"
   },
   "valenna.Buff.885138.Name": {
     "zh": "加速的未来",
@@ -239,6 +239,30 @@
     "zh": "望",
     "en": "Mang"
   },
+  "valenna.Buff.885158.Des": {
+    "zh": "最多⁣5层⁤。每层提供⁣斗殴+1⁤、⁣运动+1⁤。\n每层使所有检定的⁣成功区间+2⁤。\n满⁣5层⁤时，非法术行动的检定获得⁣1颗奖励骰⁤。\n<color=#EE827B>对抗失败时</color>，移除所有层数。\n<color=#55D8EF>[攻击时]</color> 每层使下次主动⁣攻击伤害+2.5%⁤，攻击后清空。",
+    "en": "Maximum 5 stacks. Each stack grants Brawl +1 and Sport +1.\nEach stack increases the success range of all checks by 2.\nAt 5 stacks, gain 1 bonus die on checks for actions other than spells.\n<color=#EE827B>[On Clash Loss]</color> Lose all stacks.\n<color=#55D8EF>[On Attack]</color> The next attack you initiate deals +2.5% damage per stack. Clear all stacks afterward."
+  },
+  "valenna.Buff.885158.Name": {
+    "zh": "瞬间的预知",
+    "en": "Momentary Foresight"
+  },
+  "valenna.Buff.885159.Des": {
+    "zh": "⁣充能上限30层⁤。\n每层使所有检定的⁣成功区间+1⁤。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤，获得⁣1颗奖励骰⁤。若扣费前<color=#8CD6EB>不完善的预知眼</color>⁣至少10层⁤，额外获得⁣1颗⁤。\n耗尽后转为<color=#E77167>不完善的预知眼·过热</color>。",
+    "en": "Maximum charge is 30.\nEach stack of charge increases the success range of all checks by 1.\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 1 bonus die. Gain 1 additional bonus die if you had at least 10 charge before spending it.\nAt zero charge, enter <color=#E77167>Imperfect Eye of Precognition - Overheat</color>."
+  },
+  "valenna.Buff.885159.Name": {
+    "zh": "不完善的预知眼",
+    "en": "Imperfect Eye of Precognition"
+  },
+  "valenna.Buff.885160.Des": {
+    "zh": "<color=#E77167>[过热期间]</color> 闪避检定获得⁣1颗惩罚骰⁤。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均积累⁣10层⁤。\n达到⁣30层⁤时转回<color=#8CD6EB>不完善的预知眼</color>。",
+    "en": "<color=#E77167>[While Overheated]</color> Dodge checks receive 1 penalty die.\n<color=#55D8EF>[Turn Start]</color> Build 10 stacks in combat and exploration.\nAt 30 stacks, return to <color=#8CD6EB>Imperfect Eye of Precognition</color>."
+  },
+  "valenna.Buff.885160.Name": {
+    "zh": "不完善的预知眼·过热",
+    "en": "Imperfect Eye of Precognition - Overheat"
+  },
   "valenna.Buff.885204.Des": {
     "zh": "<color=#AAC4D2>护甲</color>⁣+1⁤。\n<color=#55D8EF>[战斗开始时]</color> 单人⁣300层⁤，双人每人⁣200层⁤，三人每人⁣150层⁤。\n层数大于0时，扣除相应层数代替扣除生命值，受到的⁣伤害-50%⁤。\n<color=#55D8EF>[回合开始时]</color> 恢复⁣5层⁤。\n<color=#A8E96D>[命中时]</color> 下回合对目标施加⁣1层<color=#8CD6EB>束缚</color>⁤。\n虽然维吉尔不在，但是维吉尔还是给你套上了一次性的盾",
     "en": "<color=#AAC4D2>Armor</color> +1.\n<color=#55D8EF>[Battle Start]</color> Gain 300 stacks solo, 200 each in a duo, or 150 each in a trio.\nWhile stacks remain, take 50% less damage and lose 1 stack per point of damage absorbed in place of HP.\n<color=#55D8EF>[Turn Start]</color> Restore 5 stacks.\n<color=#A8E96D>[On Hit]</color> Apply 1 <color=#8CD6EB>Bind</color> next round.\nEven though Vergilius isn't here, he still gave you a one-use shield."
@@ -256,12 +280,20 @@
     "en": "Bind"
   },
   "valenna.Buff.885206.Des": {
-    "zh": "<color=#55D8EF>[获得时]</color> 以当时生命值的⁣80%⁤开始战斗。\n造成的⁣伤害-25%⁤。\n受到的负面状态⁣伤害-75%⁤。\n技能施加<color=#FFA15E>震颤</color>时，额外施加⁣1层<color=#FFA15E>震颤</color>⁤。",
-    "en": "<color=#55D8EF>[On Gain]</color> Start the battle with 80% of your current HP.\nDeal 25% less damage.\nTake 75% less damage from debuffs.\nWhen a skill inflicts <color=#FFA15E>Tremor</color>, inflict 1 additional stack of <color=#FFA15E>Tremor</color>."
+    "zh": "<color=#55D8EF>[获得时]</color> 以当时生命值的⁣80%⁤开始战斗。\n受到的负面状态⁣伤害-75%⁤。\n技能施加<color=#FFA15E>震颤</color>时，额外施加⁣1层<color=#FFA15E>震颤</color>⁤。",
+    "en": "<color=#55D8EF>[On Gain]</color> Start the battle with 80% of your current HP.\nTake 75% less damage from debuffs.\nWhen a skill inflicts <color=#FFA15E>Tremor</color>, inflict 1 additional stack of <color=#FFA15E>Tremor</color>."
   },
   "valenna.Buff.885206.Name": {
     "zh": "接待继续",
     "en": "The Reception Continues"
+  },
+  "valenna.Buff.885207.Des": {
+    "zh": "<color=#55D8EF>[战斗开始时]</color> 所有非召唤物的调查员与随队伙伴共用⁣3层<color=#77D1DC>安瓿</color>⁤。\n<color=#EE827B>[生命值归0时]</color> 消耗全队⁣1层<color=#77D1DC>安瓿</color>⁤，免于本次倒下，恢复全部生命值，并使<color=#E76160>鲜血护盾</color>恢复至开战时的层数。",
+    "en": "<color=#55D8EF>[Battle Start]</color> Non-summoned investigators and companions share 3 <color=#77D1DC>ampule</color> stacks.\n<color=#EE827B>[At 0 HP]</color> Spend 1 shared stack to avoid falling, restore all HP, and refill <color=#E76160>Blood Shield</color> to its starting stack count."
+  },
+  "valenna.Buff.885207.Name": {
+    "zh": "紧急用K公司安瓿",
+    "en": "Emergency K Corp. Ampule"
   },
   "valenna.Charator.885201.CharacterDes": {
     "zh": "<color=#FF4040>二老板</color> · 手指 · 拇指 · 蜘蛛巢 · 战争英雄 · <color=#FF4040>七大家族</color> · 烟霾战争",
@@ -308,16 +340,16 @@
     "en": "Palermo - Gunblade"
   },
   "valenna.Item.885112.EquipmentConfigData.OverrideDesc": {
-    "zh": "<color=#55D8EF>[回合开始]</color> 未处于过热状态，则以<color=#8CD6EB>[预知]</color>替换你的闪避。\n每层充能使所有检定的⁣成功区间+1⁤。与<color=#8CD6EB>[预知]</color>的额外加成叠加。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤，上限⁣30层⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> 闪避时，⁣消耗5层充能⁤，获得⁣1颗奖励骰⁤。若扣费前<color=#8CD6EB>预知眼</color>⁣至少10层⁤，额外获得⁣1颗⁤。\n同一次攻击中，闪避成功可继承奖励骰，失败后下一段可再次发动。\n<color=#A8E96D>[闪避成功时]</color> 恢复⁣1点精神值⁤。\n充能耗尽时转为<color=#8CD6EB>预知眼</color><color=#E77167>·过热</color>，闪避获得⁣1颗惩罚骰⁤。\n过热期间，每回合开始积累⁣10层⁤，满⁣30层⁤恢复。",
-    "en": "<color=#55D8EF>[Turn Start]</color> If the <color=#8CD6EB>Eye of Precognition</color> is not overheated, replace your Dodge with [<color=#8CD6EB>Precognition</color>].\nEach stack of charge increases the success range of all checks by 1. This stacks with the extra bonus from [<color=#8CD6EB>Precognition</color>].\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration, up to 30.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 1 bonus die. Gain 1 additional bonus die if you had at least 10 charge before spending it.\nWithin one attack, a successful dodge carries the bonus dice to the next hit. After a failed dodge, assistance can activate again on the next hit.\n<color=#A8E96D>[On Dodge]</color> Restore 1 SP.\nAt zero charge, enter <color=#8CD6EB>Eye of Precognition</color><color=#E77167> - Overheat</color>. Dodge checks receive 1 penalty die.\nWhile overheated, build 10 stacks at the start of each turn. Recover at 30 stacks."
+    "zh": "<color=#55D8EF>[回合开始]</color> 未处于过热状态，则以<color=#8CD6EB>[预知]</color>替换你的闪避。\n每层充能使所有检定的⁣成功区间+1⁤。与<color=#8CD6EB>[预知]</color>的额外加成叠加。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤，上限⁣30层⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤，获得⁣2颗奖励骰⁤。\n同一次攻击中，闪避成功可继承奖励骰，失败后下一段可再次发动。\n<color=#A8E96D>[闪避成功时]</color> 恢复⁣1点精神值⁤。\n充能耗尽时转为<color=#8CD6EB>预知眼</color><color=#E77167>·过热</color>，闪避获得⁣1颗惩罚骰⁤。\n过热期间，每回合开始积累⁣10层⁤，满⁣30层⁤恢复。",
+    "en": "<color=#55D8EF>[Turn Start]</color> If the <color=#8CD6EB>Eye of Precognition</color> is not overheated, replace your Dodge with [<color=#8CD6EB>Precognition</color>].\nEach stack of charge increases the success range of all checks by 1. This stacks with the extra bonus from [<color=#8CD6EB>Precognition</color>].\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration, up to 30.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 2 bonus dice.\nWithin one attack, a successful dodge carries the bonus dice to the next hit. After a failed dodge, assistance can activate again on the next hit.\n<color=#A8E96D>[On Dodge]</color> Restore 1 SP.\nAt zero charge, enter <color=#8CD6EB>Eye of Precognition</color><color=#E77167> - Overheat</color>. Dodge checks receive 1 penalty die.\nWhile overheated, build 10 stacks at the start of each turn. Recover at 30 stacks."
   },
   "valenna.Item.885112.ItemDes": {
     "zh": "并非像魔法那样预测未来。这只眼睛更接近于通过分析进入视野的一切，预测即将到来的瞬间的计算机。",
     "en": "This eye does not see the future through magic. It works more like a computer, analyzing everything in its field of view to predict what will happen next."
   },
   "valenna.Item.885112.ItemEffectDes": {
-    "zh": "<color=#55D8EF>[回合开始]</color> 未处于过热状态，则以<color=#8CD6EB>[预知]</color>替换你的闪避。\n每层充能使所有检定的⁣成功区间+1⁤。与<color=#8CD6EB>[预知]</color>的额外加成叠加。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤，上限⁣30层⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> 闪避时，⁣消耗5层充能⁤，获得⁣1颗奖励骰⁤。若扣费前<color=#8CD6EB>预知眼</color>⁣至少10层⁤，额外获得⁣1颗⁤。\n同一次攻击中，闪避成功可继承奖励骰，失败后下一段可再次发动。\n<color=#A8E96D>[闪避成功时]</color> 恢复⁣1点精神值⁤。\n充能耗尽时转为<color=#8CD6EB>预知眼</color><color=#E77167>·过热</color>，闪避获得⁣1颗惩罚骰⁤。\n过热期间，每回合开始积累⁣10层⁤，满⁣30层⁤恢复。",
-    "en": "<color=#55D8EF>[Turn Start]</color> If the <color=#8CD6EB>Eye of Precognition</color> is not overheated, replace your Dodge with [<color=#8CD6EB>Precognition</color>].\nEach stack of charge increases the success range of all checks by 1. This stacks with the extra bonus from [<color=#8CD6EB>Precognition</color>].\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration, up to 30.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 1 bonus die. Gain 1 additional bonus die if you had at least 10 charge before spending it.\nWithin one attack, a successful dodge carries the bonus dice to the next hit. After a failed dodge, assistance can activate again on the next hit.\n<color=#A8E96D>[On Dodge]</color> Restore 1 SP.\nAt zero charge, enter <color=#8CD6EB>Eye of Precognition</color><color=#E77167> - Overheat</color>. Dodge checks receive 1 penalty die.\nWhile overheated, build 10 stacks at the start of each turn. Recover at 30 stacks."
+    "zh": "<color=#55D8EF>[回合开始]</color> 未处于过热状态，则以<color=#8CD6EB>[预知]</color>替换你的闪避。\n每层充能使所有检定的⁣成功区间+1⁤。与<color=#8CD6EB>[预知]</color>的额外加成叠加。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤，上限⁣30层⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤，获得⁣2颗奖励骰⁤。\n同一次攻击中，闪避成功可继承奖励骰，失败后下一段可再次发动。\n<color=#A8E96D>[闪避成功时]</color> 恢复⁣1点精神值⁤。\n充能耗尽时转为<color=#8CD6EB>预知眼</color><color=#E77167>·过热</color>，闪避获得⁣1颗惩罚骰⁤。\n过热期间，每回合开始积累⁣10层⁤，满⁣30层⁤恢复。",
+    "en": "<color=#55D8EF>[Turn Start]</color> If the <color=#8CD6EB>Eye of Precognition</color> is not overheated, replace your Dodge with [<color=#8CD6EB>Precognition</color>].\nEach stack of charge increases the success range of all checks by 1. This stacks with the extra bonus from [<color=#8CD6EB>Precognition</color>].\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration, up to 30.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 2 bonus dice.\nWithin one attack, a successful dodge carries the bonus dice to the next hit. After a failed dodge, assistance can activate again on the next hit.\n<color=#A8E96D>[On Dodge]</color> Restore 1 SP.\nAt zero charge, enter <color=#8CD6EB>Eye of Precognition</color><color=#E77167> - Overheat</color>. Dodge checks receive 1 penalty die.\nWhile overheated, build 10 stacks at the start of each turn. Recover at 30 stacks."
   },
   "valenna.Item.885112.ItemName": {
     "zh": "预知眼",
@@ -363,6 +395,10 @@
     "zh": "携带⁣1瓶⁤。\n<color=#55D8EF>[饮用时]</color> 恢复全部生命值和⁣1D4点精神值⁤，进入<color=#CBB1DD>醉酒</color>。战斗中也可使用。\n<color=#CBB1DD>醉酒</color>持续8个回合，战斗轮和探索回合均计入。期间行动检定获得⁣1颗惩罚骰⁤。",
     "en": "Carries 1 bottle.\n<color=#55D8EF>[Drink]</color> Restore all HP and 1D4 SP, then become <color=#CBB1DD>Drunk</color>. Can be used in battle.\n<color=#CBB1DD>Drunk</color> lasts 8 rounds, counting both combat and exploration. Action checks gain 1 penalty die."
   },
+  "valenna.Item.885115.EquipmentConfigData.ConfirmEquipDesc": {
+    "zh": "装备伏特加后，造成的伤害降低90%。这项效果仅用于观看技能演出，重要战斗前请记得卸下。确定要装备吗？",
+    "en": "Equipping vodka reduces the damage you deal by 90%. This is for watching skill animations. Remember to unequip it before an important fight. Equip it anyway?"
+  },
   "valenna.Item.885115.EquipmentConfigData.OverrideDesc": {
     "zh": "瓦伦希娜喝大了。\n<color=#55D8EF>[装备时]</color> 造成的⁣伤害-90%⁤。",
     "en": "Valencina has had too much to drink.\n<color=#55D8EF>[While Equipped]</color> Deal 90% less damage."
@@ -394,6 +430,22 @@
   "valenna.Item.885116.ItemName": {
     "zh": "指挥官的帽子",
     "en": "Commander's Hat"
+  },
+  "valenna.Item.885157.EquipmentConfigData.OverrideDesc": {
+    "zh": "<color=#55D8EF>[装备时]</color> 使用普通闪避。\n每层充能使所有检定的⁣成功区间+1⁤。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤，上限⁣30层⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤，获得⁣1颗奖励骰⁤。若扣费前<color=#8CD6EB>不完善的预知眼</color>⁣至少10层⁤，额外获得⁣1颗⁤。\n同一次攻击中，闪避成功可继承奖励骰，失败后下一段可再次发动。\n<color=#A8E96D>[闪避成功时]</color> 恢复⁣1点精神值⁤。\n充能耗尽时转为<color=#E77167>不完善的预知眼·过热</color>，闪避获得⁣1颗惩罚骰⁤。\n过热期间，每回合开始积累⁣10层⁤，满⁣30层⁤恢复。\n<color=#55D8EF>战斗中进行对抗时</color>，若<color=#8CD6EB>不完善的预知眼</color>未过热，获得⁣1层<color=#77D1DC>瞬间的预知</color>⁤。对抗失败时移除所有层数。\n<color=#77D1DC>瞬间的预知</color>每层使所有检定的⁣成功区间+2⁤。\n<color=#A8E96D>[命中时]</color> 使目标发生⁣1次⁤<color=#FFA15E>震颤引爆</color>，每回合限⁣1次⁤。",
+    "en": "<color=#55D8EF>[While Equipped]</color> Use normal Dodge.\nEach stack of charge increases the success range of all checks by 1.\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration, up to 30.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 1 bonus die. Gain 1 additional bonus die if you had at least 10 charge before spending it.\nWithin one attack, a successful dodge carries the bonus dice to the next hit. After a failed dodge, assistance can activate again on the next hit.\n<color=#A8E96D>[On Dodge]</color> Restore 1 SP.\nAt zero charge, enter <color=#E77167>Imperfect Eye of Precognition - Overheat</color>. Dodge checks receive 1 penalty die.\nWhile overheated, build 10 stacks at the start of each turn. Recover at 30 stacks.\n<color=#55D8EF>[On Clash]</color> If the <color=#8CD6EB>Imperfect Eye of Precognition</color> is not overheated, gain 1 stack of <color=#77D1DC>Momentary Foresight</color>. On loss, clear all stacks.\n<color=#77D1DC>Momentary Foresight</color>: Each stack increases the success range of all checks by 2.\n<color=#A8E96D>[On Hit]</color> Trigger <color=#FFA15E>Tremor Burst</color> on the target, once per turn."
+  },
+  "valenna.Item.885157.ItemDes": {
+    "zh": "并非像魔法那样预测未来。这只眼睛更接近于通过分析进入视野的一切，预测即将到来的瞬间的计算机。",
+    "en": "This eye does not see the future through magic. It works more like a computer, analyzing everything in its field of view to predict what will happen next."
+  },
+  "valenna.Item.885157.ItemEffectDes": {
+    "zh": "<color=#55D8EF>[装备时]</color> 使用普通闪避。\n每层充能使所有检定的⁣成功区间+1⁤。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤，上限⁣30层⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤，获得⁣1颗奖励骰⁤。若扣费前<color=#8CD6EB>不完善的预知眼</color>⁣至少10层⁤，额外获得⁣1颗⁤。\n同一次攻击中，闪避成功可继承奖励骰，失败后下一段可再次发动。\n<color=#A8E96D>[闪避成功时]</color> 恢复⁣1点精神值⁤。\n充能耗尽时转为<color=#E77167>不完善的预知眼·过热</color>，闪避获得⁣1颗惩罚骰⁤。\n过热期间，每回合开始积累⁣10层⁤，满⁣30层⁤恢复。\n<color=#55D8EF>战斗中进行对抗时</color>，若<color=#8CD6EB>不完善的预知眼</color>未过热，获得⁣1层<color=#77D1DC>瞬间的预知</color>⁤。对抗失败时移除所有层数。\n<color=#77D1DC>瞬间的预知</color>每层使所有检定的⁣成功区间+2⁤。\n<color=#A8E96D>[命中时]</color> 使目标发生⁣1次⁤<color=#FFA15E>震颤引爆</color>，每回合限⁣1次⁤。",
+    "en": "<color=#55D8EF>[While Equipped]</color> Use normal Dodge.\nEach stack of charge increases the success range of all checks by 1.\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration, up to 30.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 1 bonus die. Gain 1 additional bonus die if you had at least 10 charge before spending it.\nWithin one attack, a successful dodge carries the bonus dice to the next hit. After a failed dodge, assistance can activate again on the next hit.\n<color=#A8E96D>[On Dodge]</color> Restore 1 SP.\nAt zero charge, enter <color=#E77167>Imperfect Eye of Precognition - Overheat</color>. Dodge checks receive 1 penalty die.\nWhile overheated, build 10 stacks at the start of each turn. Recover at 30 stacks.\n<color=#55D8EF>[On Clash]</color> If the <color=#8CD6EB>Imperfect Eye of Precognition</color> is not overheated, gain 1 stack of <color=#77D1DC>Momentary Foresight</color>. On loss, clear all stacks.\n<color=#77D1DC>Momentary Foresight</color>: Each stack increases the success range of all checks by 2.\n<color=#A8E96D>[On Hit]</color> Trigger <color=#FFA15E>Tremor Burst</color> on the target, once per turn."
+  },
+  "valenna.Item.885157.ItemName": {
+    "zh": "不完善的预知眼",
+    "en": "Imperfect Eye of Precognition"
   },
   "valenna.Item.885211.EquipmentConfigData.OverrideDesc": {
     "zh": "「<color=#EABA6D>家族肃清者</color>」套装。\n武器面板伤害⁣1D6⁤。\n<color=#55D8EF>[装备时]</color> ⁣闪避+5⁤，⁣运动+5⁤。\n<color=#55D8EF>[战斗开始时]</color> <color=#79CAD7>加速弹</color>补至⁣10发⁤。\n<color=#A8E96D>[命中时]</color> 若本段消耗了<color=#79CAD7>加速弹</color>且射击检定成功，施加⁣1层<color=#F35D50>燃烧</color>⁤和⁣1层<color=#FFA15E>震颤</color>⁤。\n<color=#FFA15E>[引爆时]</color> 下回合开始时获得⁣1层<color=#EABA6D>伤害强化</color>⁤，每行动轮最多为下回合累积⁣3层⁤。\n<color=#55D8EF>[回合结束时]</color> 清除<color=#EABA6D>伤害强化</color>。\n<color=#A8E96D>[命中时]</color> 射击检定成功且有<color=#79CAD7>加速弹</color>时，消耗⁣1发<color=#79CAD7>加速弹</color>⁤，对目标造成⁣1D6点⁤射击伤害，并触发⁣1次⁤<color=#FFA15E>震颤引爆</color>。\n副手使用时免除副手惩罚骰。",
@@ -451,6 +503,10 @@
     "zh": "携带⁣1瓶⁤。\n<color=#55D8EF>[饮用时]</color> 恢复全部生命值和⁣1D4点精神值⁤，进入<color=#CBB1DD>醉酒</color>。战斗中也可使用。\n<color=#CBB1DD>醉酒</color>持续8个回合，战斗轮和探索回合均计入。期间行动检定获得⁣1颗惩罚骰⁤。",
     "en": "Carries 1 bottle.\n<color=#55D8EF>[Drink]</color> Restore all HP and 1D4 SP, then become <color=#CBB1DD>Drunk</color>. Can be used in battle.\n<color=#CBB1DD>Drunk</color> lasts 8 rounds, counting both combat and exploration. Action checks gain 1 penalty die."
   },
+  "valenna.Item.885215.EquipmentConfigData.ConfirmEquipDesc": {
+    "zh": "装备伏特加后，造成的伤害降低90%。这项效果仅用于观看技能演出，重要战斗前请记得卸下。确定要装备吗？",
+    "en": "Equipping vodka reduces the damage you deal by 90%. This is for watching skill animations. Remember to unequip it before an important fight. Equip it anyway?"
+  },
   "valenna.Item.885215.EquipmentConfigData.OverrideDesc": {
     "zh": "「<color=#EABA6D>家族肃清者</color>」套装。\n瓦伦希娜喝大了。\n<color=#55D8EF>[装备时]</color> 造成的⁣伤害-90%⁤。",
     "en": "<color=#EABA6D>Famiglia Purger</color> set.\nValencina has had too much to drink.\n<color=#55D8EF>[While Equipped]</color> Deal 90% less damage."
@@ -494,6 +550,18 @@
   "valenna.MythicalItem.885112.Localization_Name": {
     "zh": "预知眼",
     "en": "Eye of Precognition"
+  },
+  "valenna.MythicalItem.885157.Localization_Des": {
+    "zh": "被称为奥丁之眼的这件遗物，实际上是被分为三份的某件遗物的碎片。",
+    "en": "The relic known as Odin's Eye is one fragment of an artifact split into three pieces."
+  },
+  "valenna.MythicalItem.885157.Localization_Effct": {
+    "zh": "<color=#55D8EF>[装备时]</color> 使用普通闪避。\n每层充能使所有检定的⁣成功区间+1⁤。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤，上限⁣30层⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤，获得⁣1颗奖励骰⁤。若扣费前<color=#8CD6EB>不完善的预知眼</color>⁣至少10层⁤，额外获得⁣1颗⁤。\n同一次攻击中，闪避成功可继承奖励骰，失败后下一段可再次发动。\n<color=#A8E96D>[闪避成功时]</color> 恢复⁣1点精神值⁤。\n充能耗尽时转为<color=#E77167>不完善的预知眼·过热</color>，闪避获得⁣1颗惩罚骰⁤。\n过热期间，每回合开始积累⁣10层⁤，满⁣30层⁤恢复。\n<color=#55D8EF>战斗中进行对抗时</color>，若<color=#8CD6EB>不完善的预知眼</color>未过热，获得⁣1层<color=#77D1DC>瞬间的预知</color>⁤。对抗失败时移除所有层数。\n<color=#77D1DC>瞬间的预知</color>每层使所有检定的⁣成功区间+2⁤。\n<color=#A8E96D>[命中时]</color> 使目标发生⁣1次⁤<color=#FFA15E>震颤引爆</color>，每回合限⁣1次⁤。",
+    "en": "<color=#55D8EF>[While Equipped]</color> Use normal Dodge.\nEach stack of charge increases the success range of all checks by 1.\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration, up to 30.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 1 bonus die. Gain 1 additional bonus die if you had at least 10 charge before spending it.\nWithin one attack, a successful dodge carries the bonus dice to the next hit. After a failed dodge, assistance can activate again on the next hit.\n<color=#A8E96D>[On Dodge]</color> Restore 1 SP.\nAt zero charge, enter <color=#E77167>Imperfect Eye of Precognition - Overheat</color>. Dodge checks receive 1 penalty die.\nWhile overheated, build 10 stacks at the start of each turn. Recover at 30 stacks.\n<color=#55D8EF>[On Clash]</color> If the <color=#8CD6EB>Imperfect Eye of Precognition</color> is not overheated, gain 1 stack of <color=#77D1DC>Momentary Foresight</color>. On loss, clear all stacks.\n<color=#77D1DC>Momentary Foresight</color>: Each stack increases the success range of all checks by 2.\n<color=#A8E96D>[On Hit]</color> Trigger <color=#FFA15E>Tremor Burst</color> on the target, once per turn."
+  },
+  "valenna.MythicalItem.885157.Localization_Name": {
+    "zh": "不完善的预知眼",
+    "en": "Imperfect Eye of Precognition"
   },
   "valenna.PartnerData.885101.AI.CommonActions.0.Name": {
     "zh": "切割攻击",
@@ -592,16 +660,16 @@
     "en": "Shin (心) - Valencina"
   },
   "valenna.Trait.885156.Localization_Des": {
-    "zh": "<color=#55D8EF>战斗中进行对抗时</color>，获得⁣1层<color=#77D1DC>加速的未来</color>⁤。\n<color=#EE827B>对抗失败时</color>，移除所有层数。\n<color=#8CD6EB>预知眼</color>未过热时可获得层数，单独闪避成功也可获得⁣1层⁤。\n\n<color=#B48559><i>“每一次相互碰撞，这把剑就越灼热，并将我所预见的未来的到达不断加速。”</i></color>",
-    "en": "<color=#55D8EF>[On Clash]</color> Gain 1 stack of <color=#77D1DC>Accelerating Future</color>.\n<color=#EE827B>[On Clash Loss]</color> Lose all stacks.\nYou can gain stacks while the <color=#8CD6EB>Eye of Precognition</color> is not overheated. A successful standalone dodge also grants 1 stack.\n\n<color=#B48559><i>\"With every clash, this sword grows hotter and brings the future I foresaw ever closer.\"</i></color>"
+    "zh": "<color=#55D8EF>战斗中进行对抗时</color>，获得⁣1层<color=#77D1DC>加速的未来</color>⁤。\n<color=#EE827B>对抗失败时</color>，移除所有层数。\n<color=#8CD6EB>预知眼</color>未过热时可获得层数，单独闪避成功也可获得⁣1层⁤。\n每层使所有检定的⁣成功区间+2⁤。\n\n<color=#B48559><i>“每一次相互碰撞，这把剑就越灼热，并将我所预见的未来的到达不断加速。”</i></color>",
+    "en": "<color=#55D8EF>[On Clash]</color> Gain 1 stack of <color=#77D1DC>Accelerating Future</color>.\n<color=#EE827B>[On Clash Loss]</color> Lose all stacks.\nYou can gain stacks while the <color=#8CD6EB>Eye of Precognition</color> is not overheated. A successful standalone dodge also grants 1 stack.\nEach stack increases the success range of all checks by 2.\n\n<color=#B48559><i>\"With every clash, this sword grows hotter and brings the future I foresaw ever closer.\"</i></color>"
   },
   "valenna.Trait.885156.Localization_Name": {
     "zh": "加速的未来",
     "en": "Accelerating Future"
   },
   "valenna.Trait.885202.Localization_Des": {
-    "zh": "攻击无法被取消。闪避检定获得⁣1颗奖励骰⁤。免疫<color=#D196C7>昏迷</color>（眩晕）、<color=#D196C7>魅惑</color>和<color=#D196C7>恐惧</color>。\n行动槽⁣+1⁤。开战时每有一名敌人再增加1槽，战斗中槽数不随敌人数变化。\n<color=#55D8EF>[战斗开始时]</color> 敌方行动顺位第一的角色本场行动槽⁣+1⁤。\n<color=#55D8EF>[回合开始时]</color> 未过热的<color=#8CD6EB>预知眼</color>恢复⁣10层⁤。\n按在场敌人数计算消耗。三人及以上时，辅助闪避消耗⁣1层⁤，受到攻击伤害消耗⁣2层⁤。两人时各消耗⁣3层⁤，一人时各消耗⁣5层⁤。",
-    "en": "Attacks cannot be cancelled. Dodge checks gain 1 bonus die. Immune to <color=#D196C7>Stun</color>, <color=#D196C7>Charm</color>, and <color=#D196C7>Fear</color>.\nGain 1 action slot, plus 1 per enemy present at battle start. The slot count is fixed for the battle.\n<color=#55D8EF>[Battle Start]</color> The first enemy in action order gains 1 action slot for this battle.\n<color=#55D8EF>[Turn Start]</color> <color=#8CD6EB>Eye of Precognition</color> recovers 10 charge while it is not overheated.\nCharge costs depend on the number of enemies still in battle. Against three or more, spend 1 charge for an assisted dodge and lose 2 when damaged by an attack. Against two, both cost 3. Against one, both cost 5."
+    "zh": "⁣意志+100⁤，意志上限⁣+100⁤。\n攻击无法被取消。闪避检定获得⁣1颗奖励骰⁤。免疫<color=#D196C7>昏迷</color>（眩晕）、<color=#D196C7>魅惑</color>和<color=#D196C7>恐惧</color>。\n行动槽⁣+1⁤。开战时每有一名敌人再增加1槽，战斗中槽数不随敌人数变化。\n<color=#55D8EF>[战斗开始时]</color> 敌方行动顺位第一的角色本场行动槽⁣+1⁤。\n<color=#55D8EF>[回合开始时]</color> 未过热的<color=#8CD6EB>预知眼</color>恢复⁣10层⁤。\n<color=#EE827B>[受击时]</color> <color=#8CD6EB>预知眼</color>⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> 按在场敌人数消耗充能。三人及以上消耗⁣1层⁤，两人消耗⁣3层⁤，一人消耗⁣5层⁤。",
+    "en": "Willpower +100. Maximum Willpower +100.\nAttacks cannot be cancelled. Dodge checks gain 1 bonus die. Immune to <color=#D196C7>Stun</color>, <color=#D196C7>Charm</color>, and <color=#D196C7>Fear</color>.\nGain 1 action slot, plus 1 per enemy present at battle start. The slot count is fixed for the battle.\n<color=#55D8EF>[Battle Start]</color> The first enemy in action order gains 1 action slot for this battle.\n<color=#55D8EF>[Turn Start]</color> <color=#8CD6EB>Eye of Precognition</color> recovers 10 charge while it is not overheated.\n<color=#EE827B>[When Hit]</color> <color=#8CD6EB>Eye of Precognition</color> loses 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 1 charge against three or more enemies still in battle, 3 against two, or 5 against one."
   },
   "valenna.Trait.885202.Localization_Name": {
     "zh": "boss战——速战速决",

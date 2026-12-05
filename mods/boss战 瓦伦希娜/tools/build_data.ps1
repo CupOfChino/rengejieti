@@ -163,6 +163,7 @@ foreach ($definition in @(
        '战斗中进行对抗时，获得1层加速的未来。'
        '对抗失败时，移除所有层数。'
        '预知眼未过热时可获得层数，单独闪避成功也可获得1层。'
+       "每层使所有检定的成功区间+$([ValennaBattle.StrikeProfiles]::ForesightRangePerStack)。"
     ) -join "`n"); Links = @([ValennaBattle.StrikeProfiles]::AcceleratedFutureId) },
     @{ Id = [ValennaBattle.StrikeProfiles]::HeartTraitId; Name = '心——瓦伦希娜';
        Desc = $heartRules;
@@ -286,8 +287,11 @@ foreach ($supply in @(
     }
     $item.EquipmentConfigData.EnableOverrideDesc = $true
     $item.EquipmentConfigData.OverrideDesc = Text-Data $supply.Equip
-    $item.EquipmentConfigData.ConfirmEquipDesc = Text-Data ''
-    $item.EquipmentConfigData.ShowConfirmEquipPopup = $false
+    $warnOnEquip = $supply.Id -eq 885115
+    $item.EquipmentConfigData.ConfirmEquipDesc = Text-Data $(if ($warnOnEquip) {
+        '装备伏特加后，造成的伤害降低90%。这项效果仅用于观看技能演出，重要战斗前请记得卸下。确定要装备吗？'
+    } else { '' })
+    $item.EquipmentConfigData.ShowConfirmEquipPopup = $warnOnEquip
     Add-Table "Item/$($item.ItemId)" 'MOD.ItemData' $item
 }
 $cap = Read-Table 'Item/10640'
@@ -337,12 +341,14 @@ $eye.ItemId = [ValennaBattle.StrikeProfiles]::EyeItemId
 $eye.UniqueKey = 'valenna_precognition_eye'
 $eye.ItemName = Text-Data '预知眼'
 $eye.ItemDes = Text-Data '并非像魔法那样预测未来。这只眼睛更接近于通过分析进入视野的一切，预测即将到来的瞬间的计算机。'
+$eyeAssist = '[辅助闪避] 消耗5层充能，获得2颗奖励骰。'
+$imperfectAssist = '[辅助闪避] 消耗5层充能，获得1颗奖励骰。若扣费前不完善的预知眼至少10层，额外获得1颗。'
 $eyeText = @(
     '[回合开始] 未处于过热状态，则以[预知]替换你的闪避。'
     '每层充能使所有检定的成功区间+1。与[预知]的额外加成叠加。'
     "[回合开始时] 战斗与探索均恢复$([ValennaBattle.StrikeProfiles]::ChargeRecovery)层充能，上限30层。"
     '[受击时] 损失5层充能。'
-    '[辅助闪避] 闪避时，消耗5层充能，获得1颗奖励骰。若扣费前预知眼至少10层，额外获得1颗。'
+    $eyeAssist
     '同一次攻击中，闪避成功可继承奖励骰，失败后下一段可再次发动。'
     '[闪避成功时] 恢复1点精神值。'
     '充能耗尽时转为预知眼·过热，闪避获得1颗惩罚骰。'
@@ -390,6 +396,40 @@ $eyeMythical.DefaultUnLock = $false
 $eyeMythical.TriggerEven.Opts[0].ItemList = @($eye.ItemId)
 $eyeMythical.TriggerEven.Opts[0]._baseKey = [string]$eye.ItemId
 Add-Table "MythicalItem/$($eye.ItemId)" 'MOD.MythicalItemData' $eyeMythical
+
+$imperfectEye = $eye | ConvertTo-Json -Depth 32 | ConvertFrom-Json -AsHashtable
+$imperfectId = [ValennaBattle.StrikeProfiles]::ImperfectEyeItemId
+$imperfectEye.ItemId = $imperfectEye.MythicalId = $imperfectId
+$imperfectEye.UniqueKey = 'valenna_imperfect_precognition_eye'
+$imperfectEye.ItemName = Text-Data '不完善的预知眼'
+$imperfectEye.IsCantDisboard = $false
+$imperfectEye.IsBindCharacter = $false
+$imperfectEye.BuffsLink = @([ValennaBattle.StrikeProfiles]::ImperfectEyeChargeId,
+    [ValennaBattle.StrikeProfiles]::ImperfectEyeOverheatId, [ValennaBattle.StrikeProfiles]::MomentaryForesightId)
+$momentaryGain = '战斗中进行对抗时，若不完善的预知眼未过热，获得1层瞬间的预知。对抗失败时移除所有层数。'
+$imperfectBurst = '[命中时] 使目标发生1次震颤引爆，每回合限1次。'
+$imperfectText = @(
+    '[装备时] 使用普通闪避。'
+    ($eyeText -split "`n" | Select-Object -Skip 1 | ForEach-Object {
+        if ($_ -eq $eyeAssist) { $imperfectAssist }
+        else { $_.Replace('与[预知]的额外加成叠加。', '').Replace('预知眼', '不完善的预知眼') }
+    })
+    $momentaryGain
+    "瞬间的预知每层使所有检定的成功区间+$([ValennaBattle.StrikeProfiles]::ForesightRangePerStack)。"
+    $imperfectBurst
+) -join "`n"
+$imperfectEye.ItemEffectDes = Text-Data $imperfectText
+$imperfectEye.EquipmentConfigData.OverrideDesc = Text-Data $imperfectText
+Add-Table "Item/$imperfectId" 'MOD.ItemData' $imperfectEye
+
+$imperfectMythical = $eyeMythical | ConvertTo-Json -Depth 32 | ConvertFrom-Json -AsHashtable
+$imperfectMythical.Index = $imperfectMythical.ItemId = $imperfectId
+$imperfectMythical.Localization_Name = Text-Data $imperfectEye.ItemName.InputText
+$imperfectMythical.Localization_Effct = Text-Data $imperfectText
+$imperfectMythical.DefaultUnLock = $true
+$imperfectMythical.TriggerEven.Opts[0].ItemList = @($imperfectId)
+$imperfectMythical.TriggerEven.Opts[0]._baseKey = [string]$imperfectId
+Add-Table "MythicalItem/$imperfectId" 'MOD.MythicalItemData' $imperfectMythical
 
 $skillIconIds = @{
     885121 = 131401
@@ -668,7 +708,7 @@ for ($index = 0; $index -lt $names.Count; $index++) {
         885137 { ('最多储存10发。', '[消耗时] 每段只掷1次射击暗骰。', '检定失败也会扣弹。', '[检定成功时] 本段伤害+10%。', '每消耗1发，获得1层呼吸法。' -join "`n") }
         885139 { ('受到标记者的伤害+20%。', '速度高于10时：', '速度-50，最低降至10。', '处置只能锁定狩猎目标。' -join "`n") }
         ([ValennaBattle.StrikeProfiles]::EyeChargeId) {
-            ('充能上限30层。', '每层使所有检定的成功区间+1。', '[回合开始] 未过热时，以[预知]替换闪避。', "[回合开始时] 战斗与探索均恢复$([ValennaBattle.StrikeProfiles]::ChargeRecovery)层充能。", '[受击时] 损失5层充能。', '[辅助闪避] 消耗5层充能。', '耗尽后转为预知眼·过热。', 'Boss 的充能消耗见「boss战——速战速决」。' -join "`n")
+            ('充能上限30层。', '每层使所有检定的成功区间+1。', '[回合开始] 未过热时，以[预知]替换闪避。', "[回合开始时] 战斗与探索均恢复$([ValennaBattle.StrikeProfiles]::ChargeRecovery)层充能。", '[受击时] 损失5层充能。', $eyeAssist, '耗尽后转为预知眼·过热。', 'Boss 的充能消耗见「boss战——速战速决」。' -join "`n")
         }
         ([ValennaBattle.StrikeProfiles]::EyeOverheatId) {
             ('[过热期间] 闪避检定获得1颗惩罚骰。', '[回合开始时] 战斗与探索均积累10层。', '达到30层时转回预知眼。' -join "`n")
@@ -676,6 +716,7 @@ for ($index = 0; $index -lt $names.Count; $index++) {
         ([ValennaBattle.StrikeProfiles]::AcceleratedFutureId) {
             (@(
                 '最多5层。每层提供斗殴+1、运动+1。'
+                "每层使所有检定的成功区间+$([ValennaBattle.StrikeProfiles]::ForesightRangePerStack)。"
                 '满5层时，非法术行动的检定获得1颗奖励骰。'
                 '对抗失败时，移除所有层数。'
                 '[攻击时] 每层使下次主动攻击伤害+2.5%，攻击后清空。'
@@ -738,6 +779,24 @@ for ($index = 0; $index -lt $names.Count; $index++) {
         $buff.MaxLayer = [ValennaBattle.StrikeProfiles]::MaxEyeCharge
     }
     Add-Table "Buff/$id" 'BaseSheetData' $buff
+}
+foreach ($variant in @(
+    @{ Original = [ValennaBattle.StrikeProfiles]::AcceleratedFutureId; Id = [ValennaBattle.StrikeProfiles]::MomentaryForesightId
+       Name = '瞬间的预知'; Omit = '解兔保留层数，也不触发这项增伤。' },
+    @{ Original = [ValennaBattle.StrikeProfiles]::EyeChargeId; Id = [ValennaBattle.StrikeProfiles]::ImperfectEyeChargeId
+       Name = '不完善的预知眼'; Omit = '[回合开始] 未过热时，以[预知]替换闪避。', 'Boss 的充能消耗见「boss战——速战速决」。' },
+    @{ Original = [ValennaBattle.StrikeProfiles]::EyeOverheatId; Id = [ValennaBattle.StrikeProfiles]::ImperfectEyeOverheatId
+       Name = '不完善的预知眼·过热'; Omit = @() }
+)) {
+    $buff = $tables["Assets/Resources/Config/Game/Buff/$($variant.Original).txt"].Data.value |
+        ConvertTo-Json -Depth 32 | ConvertFrom-Json -AsHashtable
+    $buff.Id = $variant.Id
+    $buff.Name = Text-Data $variant.Name
+    $buff.Des = Text-Data (($buff.Des.InputText -split "`n" | Where-Object { $_ -notin $variant.Omit } | ForEach-Object {
+        if ($_ -eq $eyeAssist) { $imperfectAssist }
+        else { $_.Replace('预知眼', '不完善的预知眼') }
+    }) -join "`n")
+    Add-Table "Buff/$($buff.Id)" 'BaseSheetData' $buff
 }
 foreach ($definition in @(
     @{ Id = 885148; Name = '震颤引爆'; Des = '引爆目标的震颤，每次分别结算。若已转为震颤·灼热，同时结算其爆炸效果。'; Visible = $false; Duration = 0

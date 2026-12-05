@@ -20,48 +20,59 @@ namespace ValennaBattle
             new ConditionalWeakTable<DiceResultData, Defence>();
         private static readonly AsyncLocal<IncomingAttack> ActiveAttack = new AsyncLocal<IncomingAttack>();
 
+        private static int ChargeId(BattleRole role) => ValennaEyeEquipment.UsesImperfectEye(role)
+            ? StrikeProfiles.ImperfectEyeChargeId : StrikeProfiles.EyeChargeId;
+
+        private static int OverheatId(BattleRole role) => ValennaEyeEquipment.UsesImperfectEye(role)
+            ? StrikeProfiles.ImperfectEyeOverheatId : StrikeProfiles.EyeOverheatId;
+
         internal static bool IsOverheated(BattleRole role) =>
-            role?.Data?.BuffList != null && role.GetBuff(StrikeProfiles.EyeOverheatId) is BuffData status &&
+            role?.Data?.BuffList != null && role.GetBuff(OverheatId(role)) is BuffData status &&
             !status.DisableBuff;
 
         private static int CheckBonus(BattleRole role, bool withPrescience = false)
         {
-            if (!ValennaEyeEquipment.IsWorn(role) || role.Data.BuffList == null || IsOverheated(role)) return 0;
-            BuffData eye = role.GetBuff(StrikeProfiles.EyeChargeId);
-            if (eye == null || eye.DisableBuff || eye.CurLayer <= 0) return 0;
+            int bonus = AcceleratedFuture.RangeBonus(role);
+            if (!ValennaEyeEquipment.HasEquippedEye(role) || role.Data.BuffList == null || IsOverheated(role)) return bonus;
+            BuffData eye = role.GetBuff(ChargeId(role));
+            if (eye == null || eye.DisableBuff || eye.CurLayer <= 0) return bonus;
             int layers = Math.Min(eye.CurLayer, StrikeProfiles.MaxEyeCharge);
-            return withPrescience && ValennaEyeEquipment.HasPrescience(role) ? 2 * layers : layers;
+            return bonus + (withPrescience && ValennaEyeEquipment.IsWorn(role) &&
+                ValennaEyeEquipment.HasPrescience(role) ? 2 * layers : layers);
         }
 
         internal static async Task InstallEye(BattleRole role)
         {
-            if (ValennaEyeEquipment.IsWorn(role) && role.Data.BuffList != null &&
-                !role.IsDeath && role.GetBuff(StrikeProfiles.EyeChargeId) == null &&
-                role.GetBuff(StrikeProfiles.EyeOverheatId) == null)
-                await role.AddBuff(role, StrikeProfiles.EyeChargeId, showChangeTip: false);
+            if (!ValennaEyeEquipment.HasEquippedEye(role) || role.Data.BuffList == null || role.IsDeath) return;
+            int chargeId = ChargeId(role);
+            if (role.GetBuff(chargeId) == null && role.GetBuff(OverheatId(role)) == null)
+                await role.AddBuff(role, chargeId, showChangeTip: false);
         }
 
         internal static async Task RestoreEye(BattleRole role)
         {
-            if (!ValennaEyeEquipment.IsWorn(role) || role.Data.BuffList == null) return;
-            BuffData overheat = role.GetBuff(StrikeProfiles.EyeOverheatId);
+            if (!ValennaEyeEquipment.HasEquippedEye(role) || role.Data.BuffList == null) return;
+            int chargeId = ChargeId(role);
+            int overheatId = OverheatId(role);
+            BuffData overheat = role.GetBuff(overheatId);
             if (overheat != null)
             {
                 bool firstOverheatRound = overheat.CurLayer == 0;
                 await overheat.ChangeLayer(role, StrikeProfiles.OverheatRecovery);
-                if (firstOverheatRound && overheat.CurLayer == StrikeProfiles.OverheatRecovery)
+                if (firstOverheatRound && overheat.CurLayer == StrikeProfiles.OverheatRecovery &&
+                    ValennaEyeEquipment.IsWorn(role))
                     ValennaEventAudio.PlayOverheat(role);
                 if (overheat.CurLayer >= StrikeProfiles.MaxEyeCharge)
                 {
-                    if (role.GetBuff(StrikeProfiles.EyeChargeId) == null)
-                        await role.AddBuff(role, StrikeProfiles.EyeChargeId, showChangeTip: false);
-                    if (role.GetBuff(StrikeProfiles.EyeChargeId) != null)
-                        await role.RemoveBuff(StrikeProfiles.EyeOverheatId, showChangeTip: false);
+                    if (role.GetBuff(chargeId) == null)
+                        await role.AddBuff(role, chargeId, showChangeTip: false);
+                    if (role.GetBuff(chargeId) != null)
+                        await role.RemoveBuff(overheatId, showChangeTip: false);
                 }
                 return;
             }
 
-            BuffData eye = role.GetBuff(StrikeProfiles.EyeChargeId);
+            BuffData eye = role.GetBuff(chargeId);
             if (eye != null)
                 await eye.ChangeLayer(role, StrikeProfiles.ChargeRecovery);
         }
@@ -69,19 +80,20 @@ namespace ValennaBattle
         private static bool CanDefend(BattleRole role) => CanTrackDodge(role) && ValennaEyeEquipment.IsWorn(role);
 
         private static bool CanTrackDodge(BattleRole role) => StrikeSequence.CanHit(role) && !role.IsUnableAct &&
-            (ValennaEyeEquipment.IsWorn(role) || ValennaEyeEquipment.HasPrescience(role));
+            (ValennaEyeEquipment.HasEquippedEye(role) || ValennaEyeEquipment.HasPrescience(role));
 
         private static async Task SpendEye(BattleRole role, BuffData eye, bool receivedHit = false)
         {
             int cost = ValennaBossBattle.EyeCost(role, receivedHit);
             if (cost == 0) return;
             await eye.ChangeLayer(role, -Math.Min(cost, eye.CurLayer));
-            if (eye.CurLayer <= 0 && role.GetBuff(StrikeProfiles.EyeOverheatId) == null)
-                await role.AddBuff(role, StrikeProfiles.EyeOverheatId, showChangeTip: false);
+            int overheatId = OverheatId(role);
+            if (eye.CurLayer <= 0 && role.GetBuff(overheatId) == null)
+                await role.AddBuff(role, overheatId, showChangeTip: false);
         }
 
-        private static int AssistedDodgeReward(int charge) =>
-            charge >= StrikeProfiles.DoubleDodgeRewardCharge ? 2 : 1;
+        private static int AssistedDodgeReward(int charge, bool dedicatedEye) =>
+            dedicatedEye || charge >= StrikeProfiles.DoubleDodgeRewardCharge ? 2 : 1;
 
         private static bool IsDodge(DiceResultData dice) => dice != null && !dice.IsNoRoll &&
             dice.CheckType == EDiceValueType.ExtraAttr && dice.CheckId == (int)ERoleExtraAttribute.Dodge;
@@ -156,6 +168,7 @@ namespace ValennaBattle
             internal Task Resolution = Task.CompletedTask;
             internal readonly Dictionary<BattleRole, Defence> Defenders =
                 new Dictionary<BattleRole, Defence>();
+            internal readonly Dictionary<BattleRole, Queue<SpecialDodgeRoll>> BatchedDodges = new();
             internal readonly Dictionary<DiceResultData, EBattleDefenceType> OriginalDefence =
                 new Dictionary<DiceResultData, EBattleDefenceType>();
 
@@ -301,29 +314,30 @@ namespace ValennaBattle
                     state.PendingRoll = dice;
                     state.RollWasOpposed = false;
                     state.RollOverheated = IsOverheated(defender);
-                    state.RollEyeReady = ValennaEyeEquipment.IsWorn(defender) && !state.RollOverheated;
+                    bool valennaEye = ValennaEyeEquipment.IsWorn(defender);
+                    state.RollEyeReady = ValennaEyeEquipment.HasEquippedEye(defender) && !state.RollOverheated;
                     state.RollRangeBonus = CheckBonus(defender, withPrescience: true);
                     state.RollReward = 0;
                     state.VoiceEligible = defence.DefenceType != EBattleDefenceType.None &&
-                        ValennaEyeEquipment.IsWorn(defender) &&
+                        valennaEye &&
                         !state.RollOverheated;
                     state.VoiceAttackRoll = EDiceResult.None;
                     state.VoiceDodgeRoll = EDiceResult.None;
-                    if (!ValennaEyeEquipment.IsWorn(defender)) continue;
+                    if (!ValennaEyeEquipment.HasEquippedEye(defender)) continue;
 
                     if (state.Bonus == 0 && !state.RollOverheated)
                     {
-                        BuffData eye = defender.GetBuff(StrikeProfiles.EyeChargeId);
+                        BuffData eye = defender.GetBuff(ChargeId(defender));
                         if (eye != null && !eye.DisableBuff && eye.CurLayer >= ValennaBossBattle.EyeCost(defender))
                         {
                             int before = eye.CurLayer;
                             await SpendEye(defender, eye);
-                            state.Bonus = AssistedDodgeReward(before);
+                            state.Bonus = AssistedDodgeReward(before, dedicatedEye: valennaEye);
                             ValennaPlugin.Instance.Report($"预知眼 {before}→{Math.Max(eye.CurLayer, 0)} 层，闪避 +{state.Bonus} 奖励骰");
                         }
                     }
 
-                    if (state.Bonus > 0 && ValennaEyeEquipment.HasPrescience(defender))
+                    if (state.Bonus > 0 && valennaEye && ValennaEyeEquipment.HasPrescience(defender))
                     {
                         if (!watch.OriginalDefence.ContainsKey(dice))
                             watch.OriginalDefence.Add(dice, defence.DefenceType);
@@ -332,8 +346,11 @@ namespace ValennaBattle
                     state.RollReward = state.Bonus;
                     DodgeRolls.Remove(dice);
                     DodgeRolls.Add(dice, state);
-                    PrescienceDisplay display = PrescienceDisplay.Show(defender, action.Self);
-                    state.Mark = display == null ? default : new MarkLifetime(display);
+                    if (valennaEye || state.RollEyeReady)
+                    {
+                        PrescienceDisplay display = PrescienceDisplay.Show(defender, action.Self, eyeOnly: !valennaEye);
+                        state.Mark = display == null ? default : new MarkLifetime(display);
+                    }
                 }
             }
         }
@@ -397,7 +414,7 @@ namespace ValennaBattle
                     if (attackLevel > defenceLevel) wins++;
                     else lost = true;
                     if (defenceLevel >= attackLevel && (defenceLevel >= successLevel || !IsDodge(defence)))
-                        await AcceleratedFuture.Grant(target, state?.RollEyeReady ?? AcceleratedFuture.EyeReady(target));
+                        await AcceleratedFuture.Grant(target, state?.RollEyeReady ?? AcceleratedFuture.EyeReady(target), opposed: true);
                     else
                         await AcceleratedFuture.Clear(target);
                 }
@@ -410,7 +427,7 @@ namespace ValennaBattle
                 }
                 else
                     for (int win = 0; win < wins; win++)
-                        await AcceleratedFuture.Grant(attack.Role, attackerReady);
+                        await AcceleratedFuture.Grant(attack.Role, attackerReady, opposed: true);
             }
         }
 
@@ -544,11 +561,14 @@ namespace ValennaBattle
             private static void Postfix(BattleDefenceData __instance, ref Task __result)
             {
                 BattleRole role = __instance.Self;
-                if (!BattleHelper.IsInBattle || !ValennaEyeEquipment.IsWorn(role) ||
-                    !CanDefend(role) || __instance.DefenceType == EBattleDefenceType.None ||
+                if (!BattleHelper.IsInBattle || !CanTrackDodge(role) || __instance.DefenceType == EBattleDefenceType.None ||
                     !IsDodge(__instance.RollDice)) return;
 
-                PrescienceDisplay display = PrescienceDisplay.Show(role, BattleHelper.FightContent?.CurActionRole);
+                bool valennaEye = ValennaEyeEquipment.IsWorn(role);
+                if (!valennaEye && (!ValennaEyeEquipment.UsesImperfectEye(role) || IsOverheated(role))) return;
+
+                PrescienceDisplay display = PrescienceDisplay.Show(role, BattleHelper.FightContent?.CurActionRole,
+                    eyeOnly: !valennaEye);
                 if (display != null)
                     __result = FadeAfterDodge(__result, new MarkLifetime(display));
             }
@@ -591,7 +611,8 @@ namespace ValennaBattle
                 bool executing = hitPrey && skillId == StrikeProfiles.ExecutionId;
                 BuffData breath = ValennaBattleStatus.TryCritical(__0, __3, __4, __1);
                 if (!hitPrey && breath == null && skillId == 0 &&
-                    (!ValennaEyeEquipment.IsWorn(__instance) || !IsAttackContact(__3))) return;
+                    (!(ValennaEyeEquipment.HasEquippedEye(__instance) || ValennaEyeEquipment.UsesImperfectEye(__0)) ||
+                     !IsAttackContact(__3))) return;
 
                 __state = new HitContext
                 {
@@ -619,14 +640,15 @@ namespace ValennaBattle
                 await ValennaHunt.PreyDefeated(hit.Attacker, role, hit.Executing);
             if (IsAttackContact(hit.AddData) && (hit.TookDamage || !ValennaBossEncounter.IsBoss(role)))
                 await DrainAfterHit(Task.CompletedTask, role);
+            if (IsAttackContact(hit.AddData)) await ValennaKit.BurstAfterImperfectEyeHit(hit.Attacker, role);
         }
 
         private static async Task DrainAfterHit(Task original, BattleRole role)
         {
             await original;
-            if (role.IsDeath || !ValennaEyeEquipment.IsWorn(role) || IsOverheated(role)) return;
+            if (role.IsDeath || !ValennaEyeEquipment.HasEquippedEye(role) || IsOverheated(role)) return;
 
-            BuffData eye = role.GetBuff(StrikeProfiles.EyeChargeId);
+            BuffData eye = role.GetBuff(ChargeId(role));
             if (eye == null || eye.DisableBuff || eye.CurLayer <= 0) return;
             int before = eye.CurLayer;
             await SpendEye(role, eye, receivedHit: true);
@@ -698,12 +720,19 @@ namespace ValennaBattle
             {
                 CriticalDamageNumbers.Current = __state;
                 BattleRole attacker = __3?.Attacker;
-                if (attacker == null || attacker == __instance || !ValennaEyeEquipment.IsWorn(__instance) ||
-                    !IsAttackContact(__3.AddData)) return;
+                if (attacker == null || attacker == __instance || !IsAttackContact(__3.AddData)) return;
                 if (__0 == 0 && ValennaBossEncounter.IsBoss(__instance)) return;
                 for (HitContext hit = ActiveHit.Value; hit != null; hit = hit.Previous)
                     if (hit.Target == __instance && hit.Attacker == attacker) return;
-                __result = DrainAfterHit(__result, __instance);
+                if (ValennaEyeEquipment.HasEquippedEye(__instance)) __result = DrainAfterHit(__result, __instance);
+                if (__0 > 0 && ValennaEyeEquipment.UsesImperfectEye(attacker))
+                    __result = BurstAfterDirectHit(__result, attacker, __instance);
+            }
+
+            private static async Task BurstAfterDirectHit(Task original, BattleRole attacker, BattleRole target)
+            {
+                await original;
+                await ValennaKit.BurstAfterImperfectEyeHit(attacker, target);
             }
 
             private static void Finalizer(Exception __exception, CriticalDamageNumbers.Scope __state)
@@ -719,7 +748,8 @@ namespace ValennaBattle
             private static void Postfix(BuffData __instance, ref Task __result)
             {
                 if ((BattleHelper.IsInExplore && !BattleHelper.IsInBattle) &&
-                    (__instance.Id == StrikeProfiles.EyeChargeId || __instance.Id == StrikeProfiles.EyeOverheatId))
+                    __instance.Id is StrikeProfiles.EyeChargeId or StrikeProfiles.EyeOverheatId or
+                        StrikeProfiles.ImperfectEyeChargeId or StrikeProfiles.ImperfectEyeOverheatId)
                     __result = Recover(__result, __instance);
             }
 
@@ -727,7 +757,8 @@ namespace ValennaBattle
             {
                 await original;
                 BattleRole role = status.TargetRole;
-                if (ValennaEyeEquipment.IsWorn(role) && !role.IsDeath && ReferenceEquals(role.GetBuff(status.Id), status))
+                if (ValennaEyeEquipment.HasEquippedEye(role) && !role.IsDeath &&
+                    (status.Id == ChargeId(role) || status.Id == OverheatId(role)) && ReferenceEquals(role.GetBuff(status.Id), status))
                     await RestoreEye(role);
             }
         }
@@ -791,10 +822,10 @@ namespace ValennaBattle
                 bool magic = _previewAction == EBattleActionType.Magic || __4?.MagicSkillData != null;
                 int reward = AcceleratedFuture.RewardDice(__0, magic);
                 if (reward > 0 && !__0.Data.CheckDisableRewardDice(__1, __2))
-                    __result.Add(BuffDetail(__0, StrikeProfiles.AcceleratedFutureId, reward));
+                    __result.Add(BuffDetail(__0, AcceleratedFuture.StatusId(__0), reward));
                 if (__1 == EDiceValueType.ExtraAttr && __2 == (int)ERoleExtraAttribute.Dodge &&
-                    ValennaEyeEquipment.IsWorn(__0) && IsOverheated(__0) && !__0.Data.CheckDisablePunishDice(__1, __2))
-                    __result.Add(BuffDetail(__0, StrikeProfiles.EyeOverheatId, -1));
+                    ValennaEyeEquipment.HasEquippedEye(__0) && IsOverheated(__0) && !__0.Data.CheckDisablePunishDice(__1, __2))
+                    __result.Add(BuffDetail(__0, OverheatId(__0), -1));
             }
 
             private static CheckDetailData BuffDetail(BattleRole role, int id, int count) => new CheckDetailData
@@ -877,7 +908,7 @@ namespace ValennaBattle
                     (action.MagicData != null || action.ActionType == EBattleActionType.Magic);
                 int reward = AcceleratedFuture.RewardDice(role, magic);
                 int penalty = 0;
-                if (IsDodge(__instance) && ValennaEyeEquipment.IsWorn(role))
+                if (IsDodge(__instance) && ValennaEyeEquipment.HasEquippedEye(role))
                 {
                     if (prepared) reward += state.RollReward;
                     if (prepared ? state.RollOverheated : IsOverheated(role)) penalty = 1;
@@ -898,7 +929,7 @@ namespace ValennaBattle
                 if (BattleHelper.IsInBattle || __instance.UsShopConfig ||
                     __instance.RollType != EDiceValueType.ExtraAttr ||
                     __instance.RollId != (int)ERoleExtraAttribute.Dodge ||
-                    !ValennaEyeEquipment.IsWorn(role) || !IsOverheated(role) ||
+                    !ValennaEyeEquipment.HasEquippedEye(role) || !IsOverheated(role) ||
                     role.Data.CheckDisablePunishDice(__instance.RollType, __instance.RollId)) return;
                 __instance.ExtraCount--;
             }
@@ -914,6 +945,7 @@ namespace ValennaBattle
         private RoleModel _model;
         private SpriteRenderer _body;
         private StrikeEffects _effects;
+        private bool _eyeOnly;
         private bool _dodge;
         private float _earliestIdle;
         private float _remaining = 1f;
@@ -922,7 +954,8 @@ namespace ValennaBattle
 
         private static readonly Color Echo = new Color(0.97f, 0.52f, 0.49f);
 
-        internal static PrescienceDisplay Show(BattleRole role, BattleRole attacker, float minimumPoseTime = 0f)
+        internal static PrescienceDisplay Show(BattleRole role, BattleRole attacker, float minimumPoseTime = 0f,
+            bool eyeOnly = false)
         {
             RoleModel model = role.Model;
             BattleFightContent fight = BattleHelper.FightContent;
@@ -937,7 +970,7 @@ namespace ValennaBattle
                 ReferenceEquals(display._fight, fight) && display._model == model &&
                 ReferenceEquals(display._role, role))
             {
-                display.Refresh(minimumPoseTime);
+                display.Refresh(minimumPoseTime, eyeOnly);
                 return display;
             }
 
@@ -947,8 +980,8 @@ namespace ValennaBattle
             display._model = model;
             display._body = body;
             Vector3 cameraRight = camera.transform.right;
-            Vector3 right = cameraRight * ValennaAppearance.ScreenFacing(body, cameraRight);
-            if (attacker?.Model != null)
+            Vector3 right = cameraRight * ValennaAppearance.ScreenFacing(body, cameraRight, nativeSprite: eyeOnly);
+            if (!eyeOnly && attacker?.Model != null)
             {
                 float side = Vector3.Dot(attacker.Model.transform.position - model.transform.position, cameraRight);
                 if (Mathf.Abs(side) > 0.001f) right = cameraRight * Mathf.Sign(side);
@@ -956,8 +989,8 @@ namespace ValennaBattle
             float height = Mathf.Clamp(body.bounds.size.y, 0.45f, 2.2f);
             display._effects = new StrikeEffects(display._fight.Room?.RoomEntity?.SceneTipRoot,
                 body, right, camera.transform, height, useRibbon: false);
-            display._effects.Foretell(body);
-            display.Refresh(minimumPoseTime);
+            display._effects.Foretell(body, nativeSprite: eyeOnly);
+            display.Refresh(minimumPoseTime, eyeOnly);
             return display;
         }
 
@@ -984,19 +1017,25 @@ namespace ValennaBattle
 
             _effects.SetForetellOpacity(Mathf.SmoothStep(0f, 1f, _remaining));
             _effects.Advance(step);
-            if (IsHeld) _effects.SamplePose(_body, Echo);
+            if (IsHeld && !_eyeOnly) _effects.SamplePose(_body, Echo);
         }
 
-        internal void Confirm() => _effects?.ConfirmDodge(_body);
+        internal void Confirm() => _effects?.ConfirmDodge(_body, followModel: _eyeOnly);
 
-        private void Refresh(float minimumPoseTime)
+        private void Refresh(float minimumPoseTime, bool eyeOnly)
         {
             Revision++;
             IsHeld = true;
+            _eyeOnly = eyeOnly;
             _remaining = 1f;
             _effects.SetForetellOpacity(1f);
-            _effects.SamplePose(_body, Echo, leaveEcho: false);
             _earliestIdle = Time.unscaledTime + minimumPoseTime;
+            if (eyeOnly)
+            {
+                if (_dodge) ReturnToIdle();
+                return;
+            }
+            _effects.SamplePose(_body, Echo, leaveEcho: false);
             _dodge = _model.CheckSpriteAnimExist(DodgeAnimation);
             if (_dodge) _model.PlaySpriteAnim(DodgeAnimation, 1f);
         }

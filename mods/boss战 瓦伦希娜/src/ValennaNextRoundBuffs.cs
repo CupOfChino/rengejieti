@@ -103,10 +103,19 @@ namespace ValennaBattle
         private static List<BuffData> HudBuffs(RoleData data)
         {
             BattleRole role = data.Role;
+            if (!IsPresent(role)) return data.BuffList;
             var pending = FindGrants(BattleHelper.FightContent, role);
-            if (pending == null || !IsPresent(role)) return data.BuffList;
+            int ampuleIndex = data.BuffList?.FindIndex(buff => buff?.Id == ValennaBossBattle.AmpuleId) ?? -1;
+            if (pending == null && ampuleIndex <= 0) return data.BuffList;
             var visible = new List<BuffData>();
             if (data.BuffList != null) visible.AddRange(data.BuffList);
+            if (ampuleIndex > 0)
+            {
+                BuffData ampule = visible[ampuleIndex];
+                visible.RemoveAt(ampuleIndex);
+                visible.Insert(0, ampule);
+            }
+            if (pending == null) return visible;
             foreach (var group in pending.Where(grant => grant.Config.IsShowUI).GroupBy(grant => grant.Config.Id))
             {
                 BuffTableData config = group.First().Config;

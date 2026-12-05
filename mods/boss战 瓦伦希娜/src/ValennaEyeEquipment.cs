@@ -18,12 +18,18 @@ namespace ValennaBattle
             role?.Data != null && role.GetTraitData(StrikeProfiles.PrescienceTraitId)?.Config != null;
 
         private static bool IsEye(MOD_Dynamic_Item item) => ValennaKit.IsItem(item, StrikeProfiles.EyeItemId);
+        private static bool IsImperfectEye(MOD_Dynamic_Item item) => ValennaKit.IsItem(item, StrikeProfiles.ImperfectEyeItemId);
 
         private static bool IsOwner(RoleData data) => data?.ConfigId == ValennaPlugin.PartnerId &&
             (data is PartnerRoleData || data.ConfigData is PartnerData);
 
         internal static bool IsWorn(BattleRole role) =>
             ValennaBossEncounter.IsBoss(role) || (IsOwner(role?.Data) && role.Data.Equips?.Exists(IsEye) == true);
+
+        internal static bool UsesImperfectEye(BattleRole role) =>
+            role?.Data?.Equips?.Exists(IsImperfectEye) == true && !IsWorn(role);
+
+        internal static bool HasEquippedEye(BattleRole role) => IsWorn(role) || UsesImperfectEye(role);
 
         private static MOD_Dynamic_Item Find(BattleRole role) =>
             role.Data.Equips?.Find(IsEye) ?? role.Data.BagItems?.Find(IsEye);
@@ -59,6 +65,7 @@ namespace ValennaBattle
                 {
                     await ValennaKit.EnterModule(role);
                     await EnsureEquipped(role);
+                    if (UsesImperfectEye(role)) await ValennaPrescience.InstallEye(role);
                 }
                 catch (Exception error) { ValennaPlugin.Instance.Report(error); }
             }
@@ -176,8 +183,16 @@ namespace ValennaBattle
         [HarmonyPatch(typeof(HallWorld), nameof(HallWorld.GetMythicalItemList))]
         private static class KeepOutOfGlobalCatalogue
         {
-            private static void Postfix(List<MOD_Dynamic_MythicalItem> __result) =>
-                __result?.RemoveAll(item => item?.Index == StrikeProfiles.EyeItemId);
+            private static void Postfix(List<MOD_Dynamic_MythicalItem> __result)
+            {
+                if (__result == null) return;
+                __result.RemoveAll(item => item?.Index == StrikeProfiles.EyeItemId);
+                // 大厅已初始化后才加载的工坊内容，也应能在打开携带列表时看到。
+                int id = StrikeProfiles.ImperfectEyeItemId;
+                if (!__result.Exists(item => item?.Index == id) &&
+                    Singleton<ResManager>.Instance.MythicalFactory.Find(id)?.DefaultUnLock == true)
+                    __result.Add(new MOD_Dynamic_MythicalItem { Index = id });
+            }
         }
 
         [HarmonyPatch]
@@ -256,14 +271,32 @@ namespace ValennaBattle
 
             private static void Postfix(MOD_Dynamic_Item __instance, BattleRole __0, ref Task __result)
             {
-                if (IsEye(__instance))
+                if (IsEye(__instance) || IsImperfectEye(__instance))
                     __result = InstallAfterEquip(__result, __0);
             }
 
             private static async Task InstallAfterEquip(Task original, BattleRole role)
             {
                 await original;
-                if (IsWorn(role)) await ValennaPrescience.InstallEye(role);
+                if (HasEquippedEye(role)) await ValennaPrescience.InstallEye(role);
+            }
+        }
+
+        [HarmonyPatch(typeof(MOD_Dynamic_Item), nameof(MOD_Dynamic_Item.UnEquipItem))]
+        private static class RemoveImperfectEyeStatuses
+        {
+            private static void Postfix(MOD_Dynamic_Item __instance, BattleRole __0, ref Task __result)
+            {
+                if (IsImperfectEye(__instance)) __result = ClearAfterUnequip(__result, __0);
+            }
+
+            private static async Task ClearAfterUnequip(Task original, BattleRole role)
+            {
+                await original;
+                if (role?.Data?.BuffList == null || UsesImperfectEye(role)) return;
+                await role.RemoveBuff(StrikeProfiles.ImperfectEyeChargeId, showChangeTip: false);
+                await role.RemoveBuff(StrikeProfiles.ImperfectEyeOverheatId, showChangeTip: false);
+                await role.RemoveBuff(StrikeProfiles.MomentaryForesightId, showChangeTip: false);
             }
         }
 

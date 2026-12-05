@@ -15,6 +15,13 @@ namespace ValennaBattle
 {
     internal static partial class ValennaPrescience
     {
+        private sealed class SpecialDodgeRoll
+        {
+            internal DiceResultData Dice;
+            internal bool Assisted;
+            internal bool Evaded => Dice.Result.GetLevel() >= EDiceResult.Success.GetLevel();
+        }
+
         private sealed class SpecialDodgeEffects
         {
             internal BattleActiveBehaviorData Action;
@@ -29,8 +36,48 @@ namespace ValennaBattle
         {
             internal readonly BattleActiveBehaviorData Action;
             internal readonly BattleFightContent Fight = BattleHelper.FightContent;
+            private readonly int _segmentCount;
+            private readonly Dictionary<BattleRole, Task<Queue<SpecialDodgeRoll>>> _rolls = new();
 
-            internal ScriptedHit(BattleActiveBehaviorData action) => Action = action;
+            internal ScriptedHit(BattleActiveBehaviorData action, DirectDamageOption option)
+            {
+                Action = action;
+                int count = option.DamageCount;
+                if (option.UseBuffLayerCount)
+                    count = action.Self.GetBuff(option.DamageCountBuffId)?.CurLayer ?? 1;
+                else if (option.UseActiveCrazyTraitCount)
+                    count = action.Self.Data?.Traits?.FindAll(trait => trait?.Config?.Type == ETraitType.Crazy &&
+                        trait.CurrentState == ETraitState.Wake).Count ?? 1;
+                _segmentCount = Math.Max(1, count);
+            }
+
+            internal bool HasRolls(BattleRole target) => _rolls.ContainsKey(target);
+
+            internal async Task<SpecialDodgeRoll> TakeRoll(BattleRole target)
+            {
+                if (!_rolls.TryGetValue(target, out Task<Queue<SpecialDodgeRoll>> pending))
+                    _rolls.Add(target, pending = RollDamageBatch(target));
+                var rolls = await pending;
+                return rolls.Count == 0 ? null : rolls.Dequeue();
+            }
+
+            private async Task<Queue<SpecialDodgeRoll>> RollDamageBatch(BattleRole target)
+            {
+                // 同一段伤害可能并发调用回调。先让调用方登记批次，再开始扣层掷骰。
+                await Task.Yield();
+                var rolls = new Queue<SpecialDodgeRoll>();
+                if (Fight != BattleHelper.FightContent || !CanSpecialDodge(target, Action.Self)) return rolls;
+
+                var display = new List<DiceResultData>();
+                for (int i = 0; i < _segmentCount; i++)
+                {
+                    SpecialDodgeRoll roll = await PrepareSpecialDodge(target, Action.Self, spendCharge: true, declared: true);
+                    rolls.Enqueue(roll);
+                    if (roll != null) display.Add(roll.Dice);
+                }
+                await ShowSpecialDodgeDice(display);
+                return rolls;
+            }
 
             internal bool Matches(BattleRole attacker, DamageSourceRecord source) =>
                 Fight == BattleHelper.FightContent && Action.Self == attacker && source?.Source == attacker &&
@@ -66,12 +113,13 @@ namespace ValennaBattle
         [HarmonyPatch(typeof(DirectDamageOption), nameof(DirectDamageOption.Run))]
         private static class TrackScriptedDamage
         {
-            private static void Prefix(BattleActiveBehaviorData __0, out (bool Entered, ScriptedHit Previous) __state)
+            private static void Prefix(DirectDamageOption __instance, BattleActiveBehaviorData __0,
+                out (bool Entered, ScriptedHit Previous) __state)
             {
                 __state = (true, ScriptedDamage.Value);
                 ScriptedDamage.Value = BattleHelper.IsInBattle && __0?.Self != null &&
                     !ReferenceEquals(__0, NativeEffect.Value) && __0.BattleSkillData?.Id != StrikeProfiles.ExecutionId
-                    ? new ScriptedHit(__0) : null;
+                    ? new ScriptedHit(__0, __instance) : null;
             }
 
             private static void Finalizer((bool Entered, ScriptedHit Previous) __state)
@@ -138,55 +186,135 @@ namespace ValennaBattle
         private static bool HasNativeDodge(BattleRole target, List<DiceResultData> targetDices, bool directFollowUp) =>
             !directFollowUp && targetDices?.Exists(dice => dice?.Role == target && IsDodge(dice)) == true;
 
-        private static async Task<bool> RollSpecialDodge(BattleRole defender, BattleRole attacker)
+        private static async Task<SpecialDodgeRoll> PrepareSpecialDodge(BattleRole defender, BattleRole attacker,
+            bool spendCharge, bool declared = false)
         {
-            if (!CanSpecialDodge(defender, attacker)) return false;
+            bool assisted = CanSpecialDodge(defender, attacker);
+            // 同一批已经开始的闪避照常掷完。耗尽后按普通闪避及过热惩罚结算。
+            if (!assisted && (!declared || !BattleHelper.IsInBattle || BattleHelper.GameOptionIsBreak ||
+                !CanDefend(defender))) return null;
 
             var dice = new DiceResultData
             {
                 Role = defender,
                 CheckType = EDiceValueType.ExtraAttr,
                 CheckId = (int)ERoleExtraAttribute.Dodge,
-                OriginExtraAttr = ERoleExtraAttribute.Dodge
+                OriginExtraAttr = ERoleExtraAttribute.Dodge,
+                CheckNameKey = ERoleExtraAttribute.Dodge.GetLocalizationKeyData()
             };
-            var state = new Defence { RollEyeReady = true, RollRangeBonus = CheckBonus(defender, withPrescience: true), PendingRoll = dice };
+            var state = new Defence
+            {
+                RollEyeReady = assisted,
+                RollOverheated = IsOverheated(defender),
+                RollRangeBonus = CheckBonus(defender, withPrescience: assisted),
+                PendingRoll = dice
+            };
             var detail = new CheckDetailAdditionalData();
             dice.CheckValue = Mathf.Clamp(BattleHelper.GetFinalCheckValue(defender, dice.CheckType, dice.CheckId, detail),
                 dice.MinCheckValue, dice.MaxCheckValue);
-            if (dice.CheckValue <= 0) return false;
+            if (dice.CheckValue <= 0) return null;
 
-            BuffData eye = defender.GetBuff(StrikeProfiles.EyeChargeId);
-            int before = eye.CurLayer;
-            state.RollReward = AssistedDodgeReward(before);
-            await SpendEye(defender, eye);
-            ValennaPlugin.Instance.Report($"预知眼 {before}→{Math.Max(eye.CurLayer, 0)} 层，特殊闪避 +{state.RollReward} 奖励骰");
+            if (assisted)
+            {
+                BuffData eye = defender.GetBuff(StrikeProfiles.EyeChargeId);
+                int before = eye.CurLayer;
+                state.RollReward = AssistedDodgeReward(before, dedicatedEye: true);
+                if (spendCharge)
+                {
+                    await SpendEye(defender, eye);
+                    ValennaPlugin.Instance.Report($"预知眼 {before}→{Math.Max(eye.CurLayer, 0)} 层，特殊闪避 +{state.RollReward} 奖励骰");
+                }
+            }
 
-            PrescienceDisplay display = PrescienceDisplay.Show(defender, attacker, minimumPoseTime: 0.5f);
-            state.Mark = display == null ? default : new MarkLifetime(display);
             DodgeRolls.Add(dice, state);
-            BattleFightContent fight = BattleHelper.FightContent;
-            bool evaded;
-            try
+            try { await BattleHelper.UpdateDiceResultData(new List<DiceResultData> { dice }); }
+            finally { state.ClearRoll(); }
+            return new SpecialDodgeRoll { Dice = dice, Assisted = assisted };
+        }
+
+        private static async Task ShowSpecialDodgeDice(List<DiceResultData> dice)
+        {
+            if (dice.Count == 0 || !BattleHelper.IsInBattle || BattleHelper.GameOptionIsBreak ||
+                !PrefabSingleton<UIBattlePanel>.HasInstance) return;
+            var panel = PrefabSingleton<UIBattlePanel>.Instance;
+            if (dice.Count == 1)
             {
-                await BattleHelper.UpdateDiceResultData(new List<DiceResultData> { dice });
-                evaded = dice.Result.GetLevel() >= EDiceResult.Success.GetLevel();
-                if (evaded && display != null) display.Confirm();
-            }
-            finally
-            {
-                state.ClearRoll();
-                state.Mark.Fade();
+                await panel.PlayDiceAnim(dice[0]);
+                return;
             }
 
-            if (!BattleHelper.IsInBattle || BattleHelper.GameOptionIsBreak ||
-                !ReferenceEquals(fight, BattleHelper.FightContent)) return false;
-            ValennaEventAudio.PlayDodge(defender, evaded);
-            if (evaded)
+            var batch = dice.ConvertAll(roll => new BattleDiceData(isEnemy: true, target: roll));
+            await panel.CreateDiceElement(batch);
+            foreach (DiceResultData roll in dice) panel.RemoveDiceElement(null, roll.Role);
+        }
+
+        private static async Task<bool> FinishSpecialDodge(BattleRole defender, BattleRole attacker, SpecialDodgeRoll roll)
+        {
+            if (roll == null || !BattleHelper.IsInBattle || BattleHelper.GameOptionIsBreak) return false;
+            if (roll.Assisted)
             {
-                await AcceleratedFuture.Grant(defender, state.RollEyeReady);
-                await ValennaKit.RewardDodge(defender);
+                PrescienceDisplay display = PrescienceDisplay.Show(defender, attacker, minimumPoseTime: 0.5f);
+                var mark = display == null ? default : new MarkLifetime(display);
+                if (roll.Evaded) display?.Confirm();
+                mark.Fade();
+                ValennaEventAudio.PlayDodge(defender, roll.Evaded);
             }
-            return evaded;
+            if (!roll.Evaded) return false;
+            await AcceleratedFuture.Grant(defender, startedWithEyeReady: roll.Assisted);
+            await ValennaKit.RewardDodge(defender);
+            return true;
+        }
+
+        private static async Task<SpecialDodgeRoll> RollSingleDodge(BattleRole defender, BattleRole attacker)
+        {
+            SpecialDodgeRoll roll = await PrepareSpecialDodge(defender, attacker, spendCharge: true);
+            if (roll != null) await ShowSpecialDodgeDice(new List<DiceResultData> { roll.Dice });
+            return roll;
+        }
+
+        [HarmonyPatch(typeof(UIBattlePanel), nameof(UIBattlePanel.CreateDiceElement))]
+        private static class ShowDodgeWithAttackBatch
+        {
+            [ThreadStatic] private static bool _resume;
+
+            private static bool Prefix(UIBattlePanel __instance, List<BattleDiceData> __0, bool __1, ref Task __result)
+            {
+                IncomingAttack watch = ActiveAttack.Value;
+                if (_resume || __1 || watch == null || watch.Fight != BattleHelper.FightContent ||
+                    __0?.Exists(entry => CanSupplement(watch.Action, entry)) != true ||
+                    watch.Action.BattleSkillData?.Id == StrikeProfiles.ExecutionId) return true;
+
+                __result = PrepareBatch(__instance, __0, watch);
+                return false;
+            }
+
+            private static bool CanSupplement(BattleActiveBehaviorData action, BattleDiceData entry) =>
+                entry?.SelfData?.Role == action.Self && entry.TargetData is { IsNoRoll: true } target &&
+                CanSpecialDodge(target.Role, action.Self);
+
+            private static async Task PrepareBatch(UIBattlePanel panel, List<BattleDiceData> entries, IncomingAttack watch)
+            {
+                watch.BatchedDodges.Clear();
+                foreach (BattleDiceData entry in entries.FindAll(item => CanSupplement(watch.Action, item)))
+                {
+                    BattleRole defender = entry.TargetData.Role;
+                    bool attackHit = entry.BattleDiceResult.GetLevel() >= EDiceResult.Success.GetLevel();
+                    SpecialDodgeRoll roll = await PrepareSpecialDodge(defender, watch.Action.Self,
+                        spendCharge: attackHit, declared: true);
+                    if (roll == null) continue;
+                    entry.TargetData = roll.Dice;
+                    if (!attackHit) continue;
+                    if (!watch.BatchedDodges.TryGetValue(defender, out Queue<SpecialDodgeRoll> queue))
+                        watch.BatchedDodges.Add(defender, queue = new Queue<SpecialDodgeRoll>());
+                    queue.Enqueue(roll);
+                }
+
+                Task display;
+                _resume = true;
+                try { display = panel.CreateDiceElement(entries); }
+                finally { _resume = false; }
+                await display;
+            }
         }
 
         [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.ActionEffectProcess))]
@@ -217,7 +345,8 @@ namespace ValennaBattle
                     !__instance.HaveTriggerEffect(EBattleSkillTrigger.DiceSuccess);
                 foreach (BattleRole target in __1)
                 {
-                    if (candidates.Contains(target) || !CanSpecialDodge(target, __instance.Self) ||
+                    bool prepared = !__7 && target != null && watch.BatchedDodges.TryGetValue(target, out var queue) && queue.Count > 0;
+                    if (candidates.Contains(target) || (!prepared && !CanSpecialDodge(target, __instance.Self)) ||
                         (__instance.TargetSelectType == ETargetSelect.Enemy_Single &&
                             !target.CheckCanBeSelectedAsTarget(__instance.Self)) ||
                         (__instance.MagicData != null && target.HaveRoleTag(ERoleTag.MagicImmu)) ||
@@ -242,7 +371,10 @@ namespace ValennaBattle
                 foreach (BattleRole defender in candidates)
                 {
                     Defence state = watch.For(defender);
-                    bool evaded = await RollSpecialDodge(defender, action.Self);
+                    SpecialDodgeRoll roll = !ignorePursue && watch.BatchedDodges.TryGetValue(defender, out var queue) &&
+                        queue.Count > 0 ? queue.Dequeue() : await RollSingleDodge(defender, action.Self);
+                    bool evaded = ReferenceEquals(watch.Fight, BattleHelper.FightContent) &&
+                        await FinishSpecialDodge(defender, action.Self, roll);
                     if (evaded) effects.Evaded.Add(defender);
                     if (canCounter && evaded) state.Evaded = true;
                     else state.BreakChain();
@@ -363,7 +495,7 @@ namespace ValennaBattle
                 if (__3?.SourceType != EDamageSourceType.BattleSkill || scripted?.Matches(__0, __4) != true)
                     scripted = null;
                 if (scripted == null && __3?.SourceType != EDamageSourceType.StrickBack) return true;
-                if (!CanSpecialDodge(__instance, __0))
+                if (scripted?.HasRolls(__instance) != true && !CanSpecialDodge(__instance, __0))
                 {
                     scripted?.BreakChain(__instance);
                     return true;
@@ -381,7 +513,10 @@ namespace ValennaBattle
                 ScriptedDamage.Value = null;
                 try
                 {
-                    bool evaded = await RollSpecialDodge(defender, attacker);
+                    SpecialDodgeRoll roll = scripted != null ? await scripted.TakeRoll(defender) :
+                        await RollSingleDodge(defender, attacker);
+                    bool evaded = ReferenceEquals(fight, BattleHelper.FightContent) &&
+                        await FinishSpecialDodge(defender, attacker, roll);
                     if (scripted != null)
                         ValennaPlugin.Instance.Report($"预知分段伤害闪避，技能 {source.BattleSkill?.Id ?? source.MagicSkill?.Id ?? 0}：" +
                             (evaded ? "成功" : "失败"));

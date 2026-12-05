@@ -65,6 +65,11 @@
             "Path": "Resources/Texture/BuffIcon/valenna_accelerated_future_icon",
             "Ext": ".png"
           },
+            {
+              "Key": "valenna_ampule_icon",
+              "Path": "Resources/Texture/BuffIcon/valenna_ampule_icon",
+              "Ext": ".png"
+            },
           {
             "Key": "valenna_breath_icon",
             "Path": "Resources/Texture/BuffIcon/valenna_breath_icon",

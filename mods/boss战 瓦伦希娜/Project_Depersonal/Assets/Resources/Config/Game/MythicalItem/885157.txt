@@ -1,0 +1,51 @@
+{
+  "Data": {
+    "__type": "MOD.MythicalItemData,Assembly-CSharp",
+    "value": {
+      "Icon": "UI/Textures/Icon/MythologicalObj/valenna_eye_mythical_card",
+      "IconReference": {
+        "ReferenceType": 1005,
+        "Key": "valenna_eye_mythical_card"
+      },
+      "ProjectionIcon": "UI/Textures/Icon/MythologicalObj/valenna_eye_mythical_projection",
+      "ProjectionIconReference": {
+        "ReferenceType": 1005,
+        "Key": "valenna_eye_mythical_projection"
+      },
+      "Index": 885157,
+      "ItemId": 885157,
+      "Localization_Name": {
+        "TarKey": "valenna.MythicalItem.885157.Localization_Name",
+        "SheetKey": "",
+        "InputText": "不完善的预知眼",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "valenna.MythicalItem.885157.Localization_Des",
+        "SheetKey": "",
+        "InputText": "被称为奥丁之眼的这件遗物，实际上是被分为三份的某件遗物的碎片。",
+        "Characteristic": null
+      },
+      "Localization_Effct": {
+        "TarKey": "valenna.MythicalItem.885157.Localization_Effct",
+        "SheetKey": "",
+        "InputText": "<color=#55D8EF>[装备时]</color> 使用普通闪避。\n每层充能使所有检定的⁣成功区间+1⁤。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤，上限⁣30层⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤，获得⁣1颗奖励骰⁤。若扣费前<color=#8CD6EB>不完善的预知眼</color>⁣至少10层⁤，额外获得⁣1颗⁤。\n同一次攻击中，闪避成功可继承奖励骰，失败后下一段可再次发动。\n<color=#A8E96D>[闪避成功时]</color> 恢复⁣1点精神值⁤。\n充能耗尽时转为<color=#E77167>不完善的预知眼·过热</color>，闪避获得⁣1颗惩罚骰⁤。\n过热期间，每回合开始积累⁣10层⁤，满⁣30层⁤恢复。\n<color=#55D8EF>战斗中进行对抗时</color>，若<color=#8CD6EB>不完善的预知眼</color>未过热，获得⁣1层<color=#77D1DC>瞬间的预知</color>⁤。对抗失败时移除所有层数。\n<color=#77D1DC>瞬间的预知</color>每层使所有检定的⁣成功区间+2⁤。\n<color=#A8E96D>[命中时]</color> 使目标发生⁣1次⁤<color=#FFA15E>震颤引爆</color>，每回合限⁣1次⁤。",
+        "Characteristic": null
+      },
+      "TriggerEven": {
+        "TriggerTiming": 0,
+        "UIChange": 506,
+        "Opts": [
+          {
+            "__type": "MOD.MythicalItemEven.AddExtraOption,Assembly-CSharp",
+            "ItemList": [
+              885157
+            ],
+            "_baseKey": "885157"
+          }
+        ]
+      },
+      "DefaultUnLock": true
+    }
+  }
+}

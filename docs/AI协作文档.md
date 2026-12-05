@@ -216,7 +216,10 @@ Steamworks.NET 控制台上传器：先修正 `Uploader`（合法 JSON、FileId 
 - Harmony 扫描补丁类时会识别 `Prepare`、`Cleanup` 等方法名。异步辅助方法使用描述用途的名称，例如 `PrepareReception`，以免在 `PatchAll` 阶段被当作生命周期方法调用。
 - 文字房里的商店要配置可读取的 `RoleImgReference`。参见工坊 `3252047536` 的文字房 `AGEERJIUDIAN` 与「欧吉的黑点」商店。展示图为空时，原生开店会试图设置探索摄像机跟随，在文字房触发空引用并停在黑幕。拇指大厅用同一张原图登记剧本封面、文字场景图和商店展示图。
 - 瓦伦希娜新增或复制的装备、状态和特质说明统一沿用中英文规则染色及状态图标。先生成全部原始规则，再执行 `Format-ValennaRules` 和双语生成。复制已经带数量排版标记的旧文本后再拼规则会漏掉新段的染色。检查触发标签的颜色、状态关键词、`BuffsLink` 和 `ValennaRuleVisuals.cs` 的图标映射，并覆盖物品面板和使用说明。
-- 接待的鲜血护盾给开战时在场的调查员和随队伙伴，召唤物不领盾，也不计入初始层数。伙伴配置的角色类型可填「人类」，例如吱咿，所以资格判断还识别 `PartnerRoleData` 和 `PartnerData`。护盾用原版 `CalculationDamage` 的受伤倍率在护甲前结算，`BattleRole.SetDamage` 按结算值扣盾和跳字。束缚说明图标从副本备用状态 `885205` 取图，该图沿用茉莉的束缚资源。查主动闪避是否可见时，先看原生战斗技能 10 的主手装备 `ShowCheck`。
+- `ValennaBossBattle.StartBoss` 在 Boss 入场时按当前己方阵容统一发放鲜血护盾和安瓿。随队角色可使用普通 `NpcRoleData`，按角色类型白名单会漏发。用原版 `IsSummonRole` 排除召唤单位，例子是纳克亚之珠 `Item/10215` 经 `Buff/341` 召出的蜘蛛。召唤单位不计入开场护盾层数。护盾用原版 `CalculationDamage` 的受伤倍率在护甲前结算，`BattleRole.SetDamage` 按结算值扣盾和跳字。束缚说明图标从副本备用状态 `885205` 取图，该图沿用茉莉的束缚资源。查主动闪避是否可见时，先看原生战斗技能 10 的主手装备 `ShowCheck`。
+- 接待的安瓿 `885207` 全队共用 3 层。优先从游戏状态表加载，工坊表未登记时再从该模组的配置文件补载。安瓿图标的资源键为 `valenna_ampule_icon`，中性状态由 `ValennaNextRoundBuffs.HudBuffs` 置于战斗状态栏首位。排查漏发或用量时查插件日志的「接待鲜血护盾」与「接待安瓿」。原版 `SetLiftState` 即将因生命值归零写入重伤或死亡时，先扣共享层数，再恢复满血和开战护盾层数。重开及战斗结束时随护盾清除。Boss 预知眼受击统一扣 5 层，辅助闪避按在场敌人数分别扣 5、3、1 层。
+- Boss 角色表 `Charator/885201` 已计入额外 100 点意志。原版 `RoleData._LimitAttrRange` 将人类意志上限设为 90，并截断已写入的基础值。`ValennaBossBattle.RaiseBossWillpowerLimit` 在角色初始化时只给这个角色的意志上限加 100，并在新范围内重新写入角色表数值。
+- 共享束缚是「可视化攻击目标」的 `880050`。`JingJi.SyncShufuSpeed` 按来源键替换本状态的速度扣减，原生 `BuffData.RemoveBuff` 清除该键。原生 `ChangeAttr` 默认忽略来源键，使用它时若不启用来源跟踪，连续叠层及回合刷新会累加扣减并残留到下一轮。
 - 接待剧本的标题、简介、房名和正文通过 `boss_data.ps1` 设置固定语言键，由 `english.ps1` 生成双语词条。检查英语覆盖时同时遍历 `Game` 和 `GameModules` 的非空 `InputText`，用 `TarKey` 核对生成的本地化，商店存档等内部键保留原值。
 - 两套装备共用 `build_data.ps1` 的穿戴属性，强化套装复制后在 `boss_data.ps1` 追加专属效果。帽子的生命上限走原生穿戴与卸下的 `Item_AddAttrMaxValueOption`。`ValennaKit` 在旧档加载后沿用物品来源键补齐缺失属性和最大生命值。
 - 「荒野」复仇者的炽刃 `-10018` 可在斩击或冲锋中触发直接追击。伙伴日志里普通闪避和追击补掷分别扣 5 层。过热转换后，首次回合开始从 0 层恢复时触发 `9SV-BAT8-12`，该语音与闪避共用播放限制。
@@ -1137,8 +1140,10 @@ num += OffHandWeapon.ExtraContinuousAttackCount.Value + OffHandWeapon.ExtraConti
 - 预知眼扣费前为本次闪避记录充能与过热状态。战斗成功区间、探索检定、满层未来奖励骰，以及主动技能面板的概率明细各有自己的原生入口，见 `ValennaPrescience.cs` 和 `AcceleratedFuture.cs`。验证补丁注册可以在 Windows .NET Framework 下使用游戏随附的 Harmony 执行整个 `PatchAll`，这与运行 Unity 战斗、观察界面排版是两项验证。
 
 - 入本前的伙伴神话栏走 `PartnerData/885101 → MythicalItem/885112 → Item/885112`，玩家角色的候选列表是另一条入口。专属限制和旧档迁移在 `ValennaEyeEquipment.cs`。神话卡采用原生 1005 资源类型，128×194 大图和 166×54 横幅各自有单独资源键；工坊原版示例和本体「不死者吊坠」可供核对。角色卡的八项特质由 `build_data.ps1` 生成，其中「心——瓦伦希娜」885155 使用原生战斗速度 119；技能层数加成在 `ValennaHeart.cs`。
+- 调查员神话携带界面右侧的长效果正文由 `ValennaMythicalDescriptionScroll.cs` 接入 `UICharacterMythicalItemInfoPanel.FreshMythicalItemView`。原版 `Bottom/Text_Effect` 的 106×50 矩形提供裁切范围，`Bottom` 的遮罩仅在正文超高时启用。切换物品回到首行，效果正文和行内图标一起滚动。
+- 调查员用的不完善的预知眼 `885157` 通过 `MythicalItem.DefaultUnLock` 进入原版神话携带列表，工坊表晚加载时由 `ValennaEyeEquipment` 在列表入口补齐。进本后走可卸下的普通护具装备逻辑。充能及过热 `885159/885160` 与专属版独立，沿用普通闪避的耗费、奖励骰和回精神值。普通闪避按扣费前的过热状态调用 `PrescienceDisplay` 的眼睛特效，调查员模型继续播放自身的动作。特殊闪避补掷、预知语音和解兔反击由专属版判定。两个未来状态分别为 `885138/885158`，共用图标、对抗与消耗逻辑，在检定成功区间入口每层额外加 2。不完善的预知眼对现有震颤的引爆接 `ValennaEquipmentRules` 的命中与每回合计数，重开战斗清除该计数。
 - `ValennaEventAudio.cs` 独立处理闪避和引爆声音。以闪避开骰前的过热状态判断语音资格，成功池 2 条、失败池 5 条，字幕来自原字幕表。按原生音频句柄判断预知语音是否仍在播放，期间跳过下一句和对应字幕。引爆音效在载入时独立增益至 2 倍，沿用原来的音效音量设置和 20 毫秒的错时起点。
-- 原版重开会复用战斗对象，并通过 `SwitchRoleModel` 换上禁用 `RoleModel` 组件的新模型，独立的精灵和动画组件仍可工作。`PrescienceDisplay` 按当前精灵判断能否播放，在 `UninstallOnRestart` 清理旧演出。眼标根据站位旋转和精灵镜像计算屏幕方向。`ValennaAppearance.HitReaction` 从原生 `RoleModel.PlayHit` 接入 `gethit`，首帧取 `resource/dmg_#100.png`。有出招演出时取其记录的站立镜像，下一次换出招姿势时恢复出招方向。
+- 原版重开会复用战斗对象，并通过 `SwitchRoleModel` 换上禁用 `RoleModel` 组件的新模型，独立的精灵和动画组件仍可工作。`PrescienceDisplay` 按当前精灵判断能否播放，在 `UninstallOnRestart` 清理旧演出。不完善版的眼标、红光和闪避星芒跟随角色当前朝向，原版精灵朝右，瓦伦希娜切图朝左，均需计入模型旋转和 `flipX`。`ValennaAppearance.HitReaction` 从原生 `RoleModel.PlayHit` 接入 `gethit`，首帧取 `resource/dmg_#100.png`。有出招演出时取其记录的站立镜像，下一次换出招姿势时恢复出招方向。
 - 排查攻击菜单常亮的感叹号时，用原版 `UIBattlePanel.UpdateNewSkillTips` 核对。它查询 `IsMachiningSkill`、角色绑定与 `ShowCheck`，不看 `HideInSkillSelectList`。退役表须同时隐藏并关闭新技提示资格。保留原版已读记录，玩家仍能正常发现其他新技能。
 - 技能说明先列整招规则，再用【I】至【V】逐段列骰和命中效果。用户用来交代数值的简写转成与现有技能一致的完整文案，如「施加1层震颤」。耗弹命中等局部效果写在对应骰段，中英文同步。有歧义时先向用户确认。`tools/build_data.ps1` 写规则，`tools/format_rules.ps1` 写颜色与状态链接，`ValennaRuleVisuals.cs` 显示段号徽章、词条图标与预知眼下划线。神话卡面由原生界面绘制标题与背景，投影只画右侧物品。
 - 处置与预知的技能框见 `ValennaSkillFrame.cs`。双侧警标和顶边滚动贴图取自 `resource/skill-ui`，由 `ValennaWarningArt.cs` 绘制。行动槽徽标在 `ValennaActionWarning.cs`，多行动槽按各格绑定的技能刷新。两个界面都复用对象，换技时须清除旧装饰。
@@ -1190,13 +1195,15 @@ num += OffHandWeapon.ExtraContinuousAttackCount.Value + OffHandWeapon.ExtraConti
 - 瓦伦希娜自带的普通和灼热震颤每次引爆消耗 1 层震颤，灼热额外消耗 1 层燃烧。每次按引爆前的震颤层数独立判断，至少 5 层时额外消耗震颤层数的三分之一，向下取整，封顶 3 层。同时将混乱值增量提高 25%，向上取整后套用单次上限。灼热爆炸伤害取扣层前的燃烧与震颤总层数的一半，达门槛时提高 25%，在伤害公式末尾统一向下取整。解象在第 IV 段命中时引爆两次，暴击增加两次。轮末的自然衰减独立结算。
 - 0.5.11 的下回合 Buff 用 `ValennaNextRoundBuffs.Queue` 按战斗、角色和 `fight.Round + 1` 排队。待生效对象只交给 `HUDElement.ShowRoleBuff`，正式 Buff 在 `BattleFightContent.EnterPhase` 分发 `BeforeRoundStart` 之前走原生 `AddBuff`。铳剑的普通和雷横默联动引爆共用 `ValennaKit.RewardBurst`，每行动轮最多安排 3 层 885153。其生效、增层和回合末清理继续调用 `ValennaDomainDamage` 使用的「自定义领域」物理伤害强化预设。
 - 0.5.12 将预知眼的每层 +1 成功区间接入所有角色检定入口。预知闪避按扣费前充能再每层 +1，普通和特殊闪避共用同一规则。装备的原斗殴奖励骰已移除。呼吸法在每段暴击判定时读取层数，超过 10 层记入该次命中的 1.4 倍倍率与 2 层消耗，在实际扣血以及命中结束时分别兑现。两项实现见 `ValennaPrescience.cs`，特殊闪避的开骰见 `ValennaPrescienceSpecialDodge.cs`。
-- 0.5.13 的辅助闪避在扣费前至少有 10 层充能时获得 2 颗奖励骰，普通与特殊闪避共用 `AssistedDodgeReward`。预知眼的装备风味和神话卡面分别取 `Item/885112.ItemDes`、`MythicalItem/885112.Localization_Des`。加速弹和预知眼状态的数字排版由 `format_rules.ps1` 将数值与关联词一起标记后交给原悬浮框测量。
+- 瓦伦希娜专属预知眼的辅助闪避固定提供 2 颗奖励骰，普通与特殊闪避共用 `AssistedDodgeReward`。不完善版仍按扣费前充能是否达到 10 层分别提供 1 或 2 颗。预知眼的装备风味和神话卡面分别取 `Item/885112.ItemDes`、`MythicalItem/885112.Localization_Des`。数字排版由 `format_rules.ps1` 处理。
 - 0.5.14 的「装填子弹、切换背景」沿用技能 885151，补弹后通过 `ValennaBattleScene` 调用自定义背景的 `DomainApi.PlayVisual`。`resource/battle-scene` 包含 2000×1200 的用户提供背景和 199.5 秒的长版 BGM。背景放大由本模组针对该路径覆盖铺图 UV 实现，战斗结束的恢复由依赖处理。发布或挂测试时同时带齐两份素材。
 - 原生 `Item_PursueAttack` 直接追加效果时传 `ignorePursueCheck`，其 `_targetDices` 可能保留首击的原生防御骰。`ValennaPrescienceSpecialDodge.cs` 在这条路径重新判断预知闪避，追加一击的结果与技能 ID 会写入日志。普通攻击的原生与补掷闪避都计入整次攻击的解兔判定，奖励骰独立于成功记录。敌人的闪避回击独立于它随后主动攻击的记录。
 - 「边狱巴士二合一」等配置会在行动开始执行 `DirectDamageOption.Run`，即使 `IsDirectDamage=false` 也绕过普通防御骰。`ValennaPrescienceSpecialDodge.cs` 通过伤害动画回调保留施招来源，在 `OnHit` 前逐段补掷，并排除已走 `ActionEffectProcess` 的伤害和分段结束后的空成功回调。独立施加状态的事件仍按技能配置执行，受击附带效果随命中一起跳过。
+- 原版加特林 `10633` 和狙击枪 `10630` 的武器伤害类型不生成原生防御骰。加特林使用 `CreateDiceElement` 的多骰列表，补掷闪避在同一批显示，成功攻击的补掷结果再交给对应伤害。同批的后续骰在预知眼耗尽时按普通闪避结算。原版狙击也可以由状态 `827` 跳过攻击检定触发技能 3，仍进入 `ActionEffectProcess` 的补掷分支。分段 `DirectDamageOption` 从本次执行次数生成一批补掷，单次伤害用原版单骰提示。
 - 0.5.15 的拇指大厅在原 2 倍放大的基础上下移可见高度的 10%，用背景模组的铺图范围和晃动幅度重算 UV，周期延长为背景配置的 2 倍。缩放、下移和半速摇晃只挂在这张图的 `RawImage` 上，换图时卸下。
 - 「加速的未来」是伙伴与 Boss 自带的特质 `885156`，链接状态 `885138`。已有伙伴在补齐初始特质时取得，旧战斗记录在 Boss 入战时补齐。预知眼的装备与神话图鉴说明只展示预知眼本身的规则。判定读取当前行动的双方检定，防守取扣除预知眼充能前的状态。对抗获胜加 1 层，失败清层，单独闪避成功仍可加层，原生闪避在同一组对抗里只累计一次。主动攻击使用开招快照，期间输掉对抗时取消快照的剩余增伤，攻击结束清掉现存层数。
 - 补给悬浮框会同时拼接装备和使用两份说明。雪茄与伏特加在 `build_data.ps1` 中分别生成两段，家族肃清者的套装字样在装备段呈现一次。伏特加穿戴期间的伤害倍率和「接待继续」的输出倍率由 `ValennaSupplies.OutgoingDamage` 临时接入原生伤害计算。
+- 两版伏特加通过装备表的 `ShowConfirmEquipPopup` 和 `ConfirmEquipDesc` 走原版确认弹窗。它们仍可卸下，进入副本时自动配装走原版跳过弹窗的参数。
 - 0.5.16 的分段加状态在 `StrikeResolution.ApplyEffects`。尖端打击和子弹贯穿前两段各有基础震颤 1，实际耗弹后再加燃烧 1。解鹿第一段为燃烧、震颤各 1。解象的耗弹燃烧与该段的基础燃烧相加。0.5.17 将耗弹命中词条分别放入解象第 I 至 III 段，并统一各招的震颤施加文案。处置五段各施加燃烧、震颤各 1，第四段随后转灼热，第五段随后引爆。
 - 本机挂载以瓦伦希娜的工坊目录 `3845388588` 为准。编译并运行 `tools/test_install.ps1` 后，可核对正式目录、工程与待上传包的插件哈希。启动日志的「0.5.5 已载入」包含实际 DLL 路径。旧宿主 `3813306323` 的 `-Remove` 只处理旧哈希清单记录的文件。编辑器应用音轨时也会同步本机瓦伦希娜目录。
 - `ValennaPrescience.cs` 等全部分段的后处理完成才统计本次闪避和攻击。原版部分 `ActionEffectProcess` 调用按回调推进。攻击、呼吸法和狩猎伤害改在实际 `SetDamage` 取值，狩猎与未来累计小数，避免 1 点测试分段被逐段向上取整。暴击数字按命中范围定位 HUD，池化数字重置字号。其余装备、初始特质和旧伙伴升级见 `ValennaKit.cs` 与 `tools/build_data.ps1`。

@@ -422,6 +422,7 @@ if (!(Test-Path -LiteralPath $futurePath -PathType Leaf)) {
 }
 Stage-Icon 'Resources/Texture/BuffIcon/valenna_accelerated_future_icon.png' $futurePath
 Stage-Icon 'Resources/Texture/BuffIcon/valenna_accel_bullet_icon.png' 'D:/HuaweiMoveData/Users/huawei/Desktop/钢丝/加速弹.webp'
+Stage-Icon 'Resources/Texture/BuffIcon/valenna_ampule_icon.png' 'D:/HuaweiMoveData/Users/huawei/Desktop/钢丝/紧急用K公司安瓿.webp'
 foreach ($icon in @(
     @{ Name = 'breath'; Key = 'Breath' },
     @{ Name = 'tremor'; Key = 'Vibration' },

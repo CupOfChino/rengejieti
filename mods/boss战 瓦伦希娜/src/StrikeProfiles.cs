@@ -133,6 +133,7 @@ namespace ValennaBattle
         public const int PartnerBaseStrength = 55;
         public const int PartnerStrengthIncrease = 20;
         public const int PartnerWillpowerIncrease = 10;
+        public const int BossWillpowerIncrease = 100;
         public const float AttackDbMultiplier = 1f;
         public const string VodkaFullHealOption = "valenna_vodka_full_heal";
         public const float PlaybackRate = 5f / 3f;
@@ -161,6 +162,11 @@ namespace ValennaBattle
         public const int GoldenTicketTraitId = 885147;
         public const int HeartTraitId = 885155;
         public const int AcceleratedFutureTraitId = 885156;
+        public const int ImperfectEyeItemId = 885157;
+        public const int MomentaryForesightId = 885158;
+        public const int ImperfectEyeChargeId = 885159;
+        public const int ImperfectEyeOverheatId = 885160;
+        public const int ForesightRangePerStack = 2;
         public const int HeartSpeed = 50;
         public const int CigarId = 885114;
         public const int VodkaId = 885115;

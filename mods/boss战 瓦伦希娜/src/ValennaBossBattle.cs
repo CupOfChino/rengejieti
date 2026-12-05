@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
@@ -20,6 +21,8 @@ namespace ValennaBattle
         private const int BindId = 880050;
         private const int LocalBindId = 885205;
         private const int ContinueId = 885206;
+        internal const int AmpuleId = 885207;
+        private const int StartingAmpules = 3;
         private const string SlotsKey = "ttrpg.valenna-battle.reception";
         private const string ShieldDamageKey = "ttrpg.valenna-battle.reception.shield";
         private static readonly List<EDamageType> ShieldDamageTypes =
@@ -44,6 +47,8 @@ namespace ValennaBattle
             internal BattleRole Boss;
             internal int Foes;
             internal int ShieldLayers;
+            internal int Ampules;
+            internal BattleRole[] SupportedAllies;
             internal BattleRole OpeningOpponent;
             internal int Round = -1;
             internal int NormalIndex = 1;
@@ -86,7 +91,6 @@ namespace ValennaBattle
             {
                 Boss = boss,
                 Foes = fight.Allies.Count(IsActiveFoe),
-                ShieldLayers = StartingShieldLayers(fight.Allies.Count(role => IsActiveFoe(role) && EligibleForShield(role))),
                 OpeningOpponent = FirstOpponentInOrder(fight.Allies)
             };
             Encounters.Add(fight, state);
@@ -94,9 +98,7 @@ namespace ValennaBattle
         }
 
         private static bool EligibleForShield(BattleRole role) =>
-            role?.Data is RoleData data && role.IsAlly && !role.IsSummonRole &&
-            (data.RoleType is ERoleType.Investigator or ERoleType.Partner ||
-             data is PartnerRoleData || data.ConfigData is PartnerData);
+            role?.Data != null && role.IsAlly && !role.IsSummonRole;
 
         private static bool IsActiveFoe(BattleRole role) => StrikeSequence.CanHit(role) && !role.IsRemoved;
 
@@ -123,20 +125,142 @@ namespace ValennaBattle
             .FirstOrDefault();
 
         internal static int EyeCost(BattleRole role, bool receivedHit = false) =>
-            ValennaBossEncounter.IsBoss(role)
-                ? EyeCost(BattleHelper.FightContent?.Allies?.Count(IsActiveFoe) ?? 1, receivedHit)
+            !receivedHit && ValennaBossEncounter.IsBoss(role)
+                ? DodgeCost(BattleHelper.FightContent?.Allies?.Count(IsActiveFoe) ?? 1)
                 : StrikeProfiles.EyeUseCost;
 
-        private static int EyeCost(int foes, bool receivedHit) => foes switch
+        private static int DodgeCost(int foes) => foes switch
         {
-            >= 3 => receivedHit ? 2 : 1,
+            >= 3 => 1,
             2 => 3,
             _ => 5
         };
 
+        private static async Task AddSupport(BattleRole role, int id, int layers)
+        {
+            if (role.GetBuff(id) != null) return;
+            var buff = Singleton<ResManager>.Instance.BuffFactory.GetData(id);
+            if (buff?.Config == null) return;
+            buff.CurLayer = layers;
+            await role.AddBuff(role, buff, showChangeTip: false);
+        }
+
+        private static async Task GrantReceptionSupport(Encounter encounter)
+        {
+            if (BattleHelper.GameOptionIsBreak || !ReferenceEquals(FindEncounter(), encounter) ||
+                encounter.SupportedAllies != null) return;
+
+            // 快照取自 Boss 入场时的己方阵容，兼容用普通 NPC 数据入队的伙伴。
+            var allies = BattleHelper.FightContent.Allies.Where(role =>
+                EligibleForShield(role) && IsActiveFoe(role)).ToArray();
+            encounter.SupportedAllies = allies;
+            encounter.ShieldLayers = StartingShieldLayers(allies.Length);
+            encounter.Ampules = allies.Select(role => StatusOf(role, AmpuleId)?.CurLayer ?? StartingAmpules)
+                .DefaultIfEmpty(StartingAmpules).Min();
+
+            var shielded = new List<string>();
+            foreach (BattleRole ally in allies)
+            {
+                if (BattleHelper.GameOptionIsBreak || !ReferenceEquals(FindEncounter(), encounter)) return;
+                await AddSupport(ally, ShieldId, encounter.ShieldLayers);
+                if (StatusOf(ally, ShieldId) == null) continue;
+                RefreshSupportHud(ally);
+                shielded.Add(ally.Data.Name);
+            }
+            ValennaPlugin.Instance.Report($"接待鲜血护盾：{shielded.Count} 名队员各 {encounter.ShieldLayers} 层（{string.Join("、", shielded)}）。");
+            await GrantAmpules(encounter);
+        }
+
+        private static async Task GrantAmpules(Encounter encounter)
+        {
+            var factory = Singleton<ResManager>.Instance.BuffFactory;
+            BuffTableData config = await factory.GetConfigByAsync(AmpuleId);
+            if (config == null)
+            {
+                string mod = Path.GetDirectoryName(Path.GetDirectoryName(typeof(ValennaBossBattle).Assembly.Location));
+                string path = Path.Combine(mod, "Project_Depersonal", "Assets", "Resources", "Config", "Game", "Buff", "885207.txt");
+                config = await GameHelper.ESLoadAsync<BuffTableData>("Data", path);
+                if (config?.Id != AmpuleId)
+                {
+                    ValennaPlugin.Instance.Warn("接待安瓿：未能载入状态表 885207。");
+                    return;
+                }
+                factory.AddItem(config, EResLoadType.UGC, path);
+            }
+
+            if (BattleHelper.GameOptionIsBreak || !ReferenceEquals(FindEncounter(), encounter)) return;
+            int count = 0;
+            foreach (BattleRole ally in encounter.SupportedAllies)
+            {
+                if (BattleHelper.GameOptionIsBreak || !ReferenceEquals(FindEncounter(), encounter)) return;
+                if (!IsActiveFoe(ally)) continue;
+                await AddSupport(ally, AmpuleId, encounter.Ampules);
+                if (StatusOf(ally, AmpuleId) is not BuffData ampule) continue;
+                ampule.CurLayer = encounter.Ampules;
+                RefreshSupportHud(ally);
+                count++;
+            }
+            ValennaPlugin.Instance.Report($"接待安瓿：{count} 名队员共用 {encounter.Ampules} 层。");
+        }
+
+        private static void RefreshSupportHud(BattleRole role)
+        {
+            if (PrefabSingleton<UIBattlePanel>.HasInstance)
+                PrefabSingleton<UIBattlePanel>.Instance.UpdateRoleBuffShow(role);
+        }
+
+        private static async Task RemoveSupport(BattleRole role)
+        {
+            if (role.Data?.BuffList == null) return;
+            if (role.GetBuff(ShieldId) != null) await role.RemoveBuff(ShieldId, showChangeTip: false);
+            if (role.GetBuff(AmpuleId) != null) await role.RemoveBuff(AmpuleId, showChangeTip: false);
+        }
+
+        [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.SetLiftState))]
+        private static class UseAmpule
+        {
+            [HarmonyPriority(Priority.First)]
+            private static bool Prefix(BattleRole __instance, ELifeState __0, ref Task __result)
+            {
+                const ERoleExtraAttribute hp = ERoleExtraAttribute.CurrentHp;
+                if (__0 is not (ELifeState.Death or ELifeState.SevereWound) || !BattleHelper.IsInBattle ||
+                    BattleHelper.GameOptionIsBreak || !EligibleForShield(__instance) || __instance.IsDeath ||
+                    __instance.Data.GetRoleExtraAttrValue(hp) > 0 || StatusOf(__instance, AmpuleId) == null ||
+                    FindEncounter() is not Encounter encounter || encounter.Ampules <= 0)
+                    return true;
+
+                encounter.Ampules--;
+                foreach (BattleRole ally in encounter.SupportedAllies)
+                {
+                    if (StatusOf(ally, AmpuleId) is not BuffData ampule) continue;
+                    ampule.CurLayer = encounter.Ampules;
+                }
+
+                __result = RestoreHealthAndShield(__instance, encounter);
+                return false;
+            }
+
+            private static async Task RestoreHealthAndShield(BattleRole role, Encounter encounter)
+            {
+                var hp = role.Data.Hp;
+                int before = hp.Value;
+                // 在原版写入重伤或死亡前恢复当前生命值。
+                hp.Assign(hp.MaxValue - hp._sources.Sum(source => source.Value));
+                if (role.Data.LifeState == ELifeState.SevereWound) await role.SetLiftState(ELifeState.Healthy);
+                if (role.GetBuff(ShieldId) is BuffData shield) shield.CurLayer = encounter.ShieldLayers;
+                else await AddSupport(role, ShieldId, encounter.ShieldLayers);
+                foreach (BattleRole ally in encounter.SupportedAllies) RefreshSupportHud(ally);
+                ValennaPlugin.Instance.Report($"接待安瓿：{role.Data.Name} 恢复至 {hp.Value} 生命值，剩余 {encounter.Ampules} 层。");
+                var model = role.Model;
+                if (model == null) return;
+                model.PlayRecover();
+                model.Hud?.ShowHudNum(hp.Value - before, model.transform, isHit: false);
+            }
+        }
+
         internal static async Task StartBoss(BattleRole role)
         {
-            FindEncounter();
+            Encounter encounter = FindEncounter();
             if (role.GetTraitData(StrikeProfiles.AcceleratedFutureTraitId) == null)
                 await role.AddTrait(StrikeProfiles.AcceleratedFutureTraitId, showChangeInfo: false, isInitTrait: true);
             var heart = role.GetTraitData(StrikeProfiles.HeartTraitId);
@@ -147,12 +271,26 @@ namespace ValennaBattle
             await ValennaPrescience.InstallEye(role);
             ValennaBattleScene.Play();
             ValennaEventAudio.PlayBossEntrance(role);
+            if (encounter != null) await GrantReceptionSupport(encounter);
         }
 
-        internal static bool IsContinuingReception(BattleRole role) =>
-            ValennaBossEncounter.IsBoss(role) && StatusOf(role, ContinueId) != null;
+        [HarmonyPatch(typeof(RoleData), "_LimitAttrRange")]
+        private static class RaiseBossWillpowerLimit
+        {
+            private static void Postfix(BaseAttribute __0, CharacterData __1)
+            {
+                if (__1?.CharacterId == ValennaBossEncounter.BossId && __0 != null &&
+                    __0.AttrDict.TryGetValue(EHeroAttribute.POW, out var willpower))
+                {
+                    // 原版设上限时已经截断了基础值，需要在新范围内重新写入角色表数值。
+                    willpower.Assign(__1.WillPower, willpower._minValue,
+                        willpower._maxValue + StrikeProfiles.BossWillpowerIncrease);
+                }
+            }
+        }
 
-        internal static bool CanEnhanceSkillTremor(BattleRole role) => IsContinuingReception(role);
+        internal static bool CanEnhanceSkillTremor(BattleRole role) =>
+            ValennaBossEncounter.IsBoss(role) && StatusOf(role, ContinueId) != null;
 
         private static bool IsProtectedAttack(BattleSkillData skill)
         {
@@ -212,30 +350,23 @@ namespace ValennaBattle
             private static void Postfix(BattleRole __instance, EBuffTriggerType __0, ref Task __result)
             {
                 if (BattleHelper.Record?.ModuleKey != ValennaBossEncounter.ModuleKey) return;
-                if (__0 == EBuffTriggerType.BattleStart && EligibleForShield(__instance) && FindEncounter() is Encounter encounter)
-                    __result = StartShield(__result, __instance, encounter.ShieldLayers);
-                else if (__0 == EBuffTriggerType.BeforeRoundStart && ValennaBossEncounter.IsBoss(__instance))
+                if (__0 == EBuffTriggerType.BeforeRoundStart && ValennaBossEncounter.IsBoss(__instance))
                     __result = FillAmmo(__result, __instance);
                 else if (__0 == EBuffTriggerType.RoundStart && EligibleForShield(__instance) &&
                     StatusOf(__instance, ShieldId) is BuffData shield)
                     __result = RecoverShield(__result, __instance, shield);
-                else if (__0 == EBuffTriggerType.BattleEnd && __instance.Data?.BuffList != null &&
-                    __instance.GetBuff(ShieldId) != null)
-                    __result = ClearStatus(__result, __instance, ShieldId);
+                else if (__0 == EBuffTriggerType.BattleEnd &&
+                    (StatusOf(__instance, ShieldId) != null || StatusOf(__instance, AmpuleId) != null))
+                    __result = EndSupport(__result, __instance);
                 else if (__0 == EBuffTriggerType.BattleEnd && __instance.Data?.BuffList != null &&
                     __instance.GetBuff(ContinueId) != null)
                     __result = ClearStatus(__result, __instance, ContinueId);
             }
 
-            private static async Task StartShield(Task original, BattleRole role, int layers)
+            private static async Task EndSupport(Task original, BattleRole role)
             {
                 await original;
-                if (role.GetBuff(ShieldId) != null) return;
-
-                var shield = Singleton<ResManager>.Instance.BuffFactory.GetData(ShieldId);
-                if (shield?.Config == null) return;
-                shield.CurLayer = layers;
-                await role.AddBuff(role, shield, showChangeTip: false);
+                await RemoveSupport(role);
             }
 
             private static async Task FillAmmo(Task original, BattleRole role)
@@ -273,8 +404,7 @@ namespace ValennaBattle
             private static async Task Clear(Task original, BattleRole[] allies)
             {
                 foreach (var role in allies)
-                    if (role.Data?.BuffList != null && role.GetBuff(ShieldId) != null)
-                        await role.RemoveBuff(ShieldId, showChangeTip: false);
+                    await RemoveSupport(role);
                 await original;
             }
         }

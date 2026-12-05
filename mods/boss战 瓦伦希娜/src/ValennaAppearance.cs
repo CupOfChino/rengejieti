@@ -20,13 +20,14 @@ namespace ValennaBattle
         internal static Vector3? LightPoint(SpriteRenderer body, bool eye) =>
             PosePoint(body, eye ? (pose => pose.Eye) : (pose => pose.Sheath));
 
-        internal static float ScreenFacing(SpriteRenderer body, Vector3 cameraRight) =>
-            ScreenFacing(Vector3.Dot(body.transform.TransformVector(Vector3.right), cameraRight), body.flipX);
+        internal static float ScreenFacing(SpriteRenderer body, Vector3 cameraRight, bool nativeSprite = false) =>
+            ScreenFacing(Vector3.Dot(body.transform.TransformVector(Vector3.right), cameraRight), body.flipX, nativeSprite);
 
-        private static float ScreenFacing(float modelRight, bool flipX)
+        private static float ScreenFacing(float modelRight, bool flipX, bool nativeSprite)
         {
-            // 切图原始朝左，屏幕方向同时受精灵镜像和原版阵位旋转影响。
-            return (modelRight < 0f ? -1f : 1f) * (flipX ? 1f : -1f);
+            // 原版模型朝右，瓦伦希娜切图朝左。阵位旋转和精灵镜像都能改变屏幕朝向。
+            float spriteFacing = nativeSprite ? 1f : -1f;
+            return spriteFacing * (modelRight < 0f ? -1f : 1f) * (flipX ? -1f : 1f);
         }
 
         internal static Vector3? GunPoint(SpriteRenderer body) => PosePoint(body, pose => pose.Gun);

@@ -24,6 +24,7 @@ namespace ValennaBattle
             internal int BreathTriggers;
             internal int SanTriggers;
             internal int DamageUpGained;
+            internal bool ImperfectEyeBurstUsed;
         }
 
         private static readonly ConditionalWeakTable<BattleFightContent, Dictionary<BattleRole, EquipmentRound>> EquipmentFights =
@@ -43,6 +44,7 @@ namespace ValennaBattle
                 state.PrescienceReloaded = false;
                 state.BreathTriggers = 0;
                 state.DamageUpGained = 0;
+                state.ImperfectEyeBurstUsed = false;
             }
             return state;
         }
@@ -109,13 +111,26 @@ namespace ValennaBattle
 
         }
 
+        internal static Task BurstAfterImperfectEyeHit(BattleRole source, BattleRole target)
+        {
+            if (!BattleHelper.IsInBattle || BattleHelper.GameOptionIsBreak ||
+                !ValennaEyeEquipment.UsesImperfectEye(source) || !StrikeSequence.CanHit(target) ||
+                source.IsAlly == target.IsAlly || ValennaTremor.CountLayers(target) == 0)
+                return Task.CompletedTask;
+
+            EquipmentRound state = EquipmentState(source);
+            if (state == null || state.ImperfectEyeBurstUsed) return Task.CompletedTask;
+            state.ImperfectEyeBurstUsed = true;
+            return ValennaTremor.BurstBatch(source, target, 1);
+        }
+
         internal static async Task RewardDodge(BattleRole role)
         {
             EquipmentRound state = EquipmentState(role);
             if (state == null) return;
 
-            int san = ValennaEyeEquipment.IsWorn(role) ? 1 : 0;
-            if (ValennaEyeEquipment.HasPrescience(role))
+            int san = ValennaEyeEquipment.HasEquippedEye(role) ? 1 : 0;
+            if (ValennaEyeEquipment.HasPrescience(role) && !ValennaEyeEquipment.UsesImperfectEye(role))
             {
                 if (state.SanTriggers < 2)
                 {

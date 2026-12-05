@@ -17,7 +17,7 @@ namespace ValennaBattle
         private const string EnglishEyeMarkup = "<color=#8CD6EB>Eye of Precognition</color>";
         private static List<int> _shownBuffs;
 
-        private static bool IsOurs(int id) => id is (>= 885101 and <= 885156) or (>= 885202 and <= 885216);
+        private static bool IsOurs(int id) => id is (>= 885101 and <= 885160) or (>= 885202 and <= 885216);
 
         private static void Style(Text label, string text, bool activeSkill = false)
         {
@@ -464,19 +464,27 @@ namespace ValennaBattle
             { "震颤·灼热", StrikeProfiles.ScorchTremorId }, { "震颤引爆", StrikeProfiles.TremorBurstId },
             { "呼吸法", StrikeProfiles.BreathId }, { "预知眼", StrikeProfiles.EyeChargeId },
             { "加速的未来", StrikeProfiles.AcceleratedFutureId },
+            { "瞬间的预知", StrikeProfiles.MomentaryForesightId },
+            { "不完善的预知眼", StrikeProfiles.ImperfectEyeChargeId },
+            { "不完善的预知眼·过热", StrikeProfiles.ImperfectEyeOverheatId },
             { "加速弹", StrikeProfiles.AccelBulletId }, { "狩猎目标", StrikeProfiles.HuntingPreyId },
             { "伤害强化", ValennaKit.DamageUpId }, { "醉酒", StrikeProfiles.DrunkId },
             { "鲜血护盾", ValennaBossBattle.ShieldId }, { "束缚", 885205 }, { "接待继续", 885206 },
+            { "安瓿", ValennaBossBattle.AmpuleId },
             { "恐惧", 128 }, { "魅惑", 113 }, { "昏迷", StrikeProfiles.StunnedId }, { "「望」", StrikeProfiles.FocusId },
             { "Burn", StrikeProfiles.BurnId }, { "Tremor", StrikeProfiles.TremorId },
             { "Tremor - Scorch", StrikeProfiles.ScorchTremorId }, { "Tremor Burst", StrikeProfiles.TremorBurstId },
             { "Poise", StrikeProfiles.BreathId }, { "Eye of Precognition", StrikeProfiles.EyeChargeId },
             { "Eye of Precognition - Overheat", StrikeProfiles.EyeOverheatId },
             { "Accelerating Future", StrikeProfiles.AcceleratedFutureId },
+            { "Momentary Foresight", StrikeProfiles.MomentaryForesightId },
+            { "Imperfect Eye of Precognition", StrikeProfiles.ImperfectEyeChargeId },
+            { "Imperfect Eye of Precognition - Overheat", StrikeProfiles.ImperfectEyeOverheatId },
             { "Acceleration Round", StrikeProfiles.AccelBulletId }, { "Acceleration Rounds", StrikeProfiles.AccelBulletId },
             { "Game Target", StrikeProfiles.HuntingPreyId }, { "Damage Up", ValennaKit.DamageUpId },
             { "Drunk", StrikeProfiles.DrunkId }, { "Fear", 128 }, { "Charm", 113 }, { "Stun", StrikeProfiles.StunnedId },
             { "Blood Shield", ValennaBossBattle.ShieldId }, { "Bind", 885205 }, { "The Reception Continues", 885206 },
+            { "Ampule", ValennaBossBattle.AmpuleId },
             { "Coma", StrikeProfiles.StunnedId }, { "Stunned", StrikeProfiles.StunnedId }, { "Mang", StrikeProfiles.FocusId }
         };
         private static readonly Dictionary<int, Task<Sprite>> Icons = new Dictionary<int, Task<Sprite>>();

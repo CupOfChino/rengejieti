@@ -41,14 +41,10 @@ namespace ValennaBattle
                 var damage = __1?.Data?.CauseDamageChangePercentData;
                 if (damage == null || damage.Records.Exists(record => record.SourceKey == DamagePenaltyKey)) return;
 
-                bool vodka = __1.Data.Equips?.Exists(IsVodka) == true;
-                bool reception = ValennaBossBattle.IsContinuingReception(__1);
-                if (!vodka && !reception) return;
+                if (__1.Data.Equips?.Exists(IsVodka) != true) return;
 
-                // 从当前装备和状态取倍率，卸下、喝完或重开时无需迁移属性来源。
                 // 原版先用 float 算 1 + 倍率再向上取整，向下邻近的 -90% 避免 10 点伤害被进到 2。
-                float penalty = vodka ? (reception ? -0.925f : -0.90000004f) : -0.25f;
-                damage.Add(DamagePenaltyKey, false, penalty, 0, 0, DamageTypes);
+                damage.Add(DamagePenaltyKey, false, -0.90000004f, 0, 0, DamageTypes);
                 __state = damage;
             }
 

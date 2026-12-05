@@ -1,0 +1,45 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 885207,
+      "Name": {
+        "TarKey": "valenna.Buff.885207.Name",
+        "SheetKey": "",
+        "InputText": "紧急用K公司安瓿",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "valenna.Buff.885207.Des",
+        "SheetKey": "",
+        "InputText": "<color=#55D8EF>[战斗开始时]</color> 所有非召唤物的调查员与随队伙伴共用⁣3层<color=#77D1DC>安瓿</color>⁤。\n<color=#EE827B>[生命值归0时]</color> 消耗全队⁣1层<color=#77D1DC>安瓿</color>⁤，免于本次倒下，恢复全部生命值，并使<color=#E76160>鲜血护盾</color>恢复至开战时的层数。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "valenna_ampule_icon"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 3,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "InitLayer": 3,
+      "OverrideInitLayer": true,
+      "LayerCount": {
+        "Value": "1"
+      },
+      "MaxLayer": 3,
+      "Duration": 0,
+      "PlayFxInBattle": false,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": []
+    }
+  }
+}

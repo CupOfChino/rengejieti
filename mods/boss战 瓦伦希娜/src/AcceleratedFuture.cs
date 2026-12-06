@@ -66,13 +66,15 @@ namespace ValennaBattle
             if (skill is not (EExploreSkill.Combat or EExploreSkill.Motion) || role?.BuffList == null) return 0;
             int id = StatusId(role.Role);
             BuffData future = role.BuffList.Find(buff => buff?.Id == id);
-            return StackCount(future);
+            int tendonPenalty = (skill == EExploreSkill.Motion ? 5 : 2) * LucioBattle.Layers(role.Role, LucioKit.TendonBuff);
+            return StackCount(future) - tendonPenalty;
         }
 
         private static int WithStatBonus(RoleData role, EExploreSkill skill, int value, int bonus)
         {
             int max = role.GetSkillMaxValue(skill);
-            return max > 0 ? Math.Min(max, value + bonus) : value + bonus;
+            int adjusted = bonus < 0 ? Math.Max(role.GetSkillMinValue(skill), value + bonus) : value + bonus;
+            return max > 0 ? Math.Min(max, adjusted) : adjusted;
         }
 
         internal sealed class AttackUse
@@ -105,7 +107,7 @@ namespace ValennaBattle
             private static void Postfix(RoleData __instance, EExploreSkill __0, ref int __result)
             {
                 int bonus = StatBonus(__instance, __0);
-                if (bonus > 0) __result = WithStatBonus(__instance, __0, __result, bonus);
+                if (bonus != 0) __result = WithStatBonus(__instance, __0, __result, bonus);
             }
         }
 

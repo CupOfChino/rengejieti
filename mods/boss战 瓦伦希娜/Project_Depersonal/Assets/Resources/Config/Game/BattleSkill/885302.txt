@@ -1,0 +1,161 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BattleSkillTableData,Assembly-CSharp",
+      "Id": 885302,
+      "IsCover": false,
+      "Name": {
+        "TarKey": "valenna.lucio.BattleSkill.885302.Name",
+        "SheetKey": "",
+        "InputText": "纵斩",
+        "Characteristic": null
+      },
+      "IsOverrideName": false,
+      "OverrideNames": [],
+      "Description": {
+        "TarKey": "valenna.lucio.BattleSkill.885302.Description",
+        "SheetKey": "",
+        "InputText": "斗殴检定｜⁣3段⁤\n<color=#55D8EF>[使用时]</color> 目标<color=#F35D50>燃烧</color>与<color=#FFA15E>震颤</color>每合计⁣6层⁤，⁣每段伤害+1⁤，至多⁣+2⁤。\n【I】 ⁣1d2⁤\n<color=#A8E96D>[命中时]</color> 施加⁣2层<color=#FFA15E>震颤</color>⁤。\n【II】 ⁣1d3⁤\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#F35D50>燃烧</color>⁤。\n【III】 ⁣1d4⁤\n<color=#A8E96D>[命中时]</color> 引爆<color=#FFA15E>震颤</color>⁣1次⁤。",
+        "Characteristic": null
+      },
+      "EffectDesc": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "",
+        "Characteristic": null
+      },
+      "Comment": null,
+      "IsMonster": false,
+      "ShowPriority": 12,
+      "SkillType": 1,
+      "ActionType": 1,
+      "TriggerWeaponType": 0,
+      "IsMachiningSkill": true,
+      "IsUseItem": false,
+      "CannotBeCancelled": false,
+      "HideInSkillSelectList": false,
+      "CanShowInUnselectSkillList": true,
+      "BuffsLink": [
+        885132,
+        104,
+        885148
+      ],
+      "Terms": [],
+      "UseCustomIcon": true,
+      "BattleSkillIcon": "UI/Textures/Icon/Skill/lucio_skill_130602",
+      "BattleSkillIconReference": {
+        "ReferenceType": 1006,
+        "Key": "lucio_skill_130602"
+      },
+      "MonsterSkillIcon": null,
+      "MonsterSkillIconReference": {
+        "ReferenceType": 0,
+        "Key": null
+      },
+      "UseCustomSkillElementIcon": true,
+      "CustomSkillElementIconPath": "UI/Textures/Icon/Skill/lucio_skill_130602",
+      "CustomSkillElementIconReference": {
+        "ReferenceType": 1006,
+        "Key": "lucio_skill_130602"
+      },
+      "ShowCheck": [
+        {
+          "__type": "BattleSkillEvent.FilterCheck,Assembly-CSharp",
+          "FilterType": 3,
+          "SelfTraitFilter": {
+            "TraitFilter": [
+              {
+                "FilterType": 0,
+                "TraitId": 885321,
+                "Not": false
+              }
+            ]
+          },
+          "CompareType": 3,
+          "CompareValue": 0
+        }
+      ],
+      "AnyCheckReach": false,
+      "UseItemTargetType": false,
+      "TargetSelectDatas": [
+        {
+          "Checks": [],
+          "TargetType": 2,
+          "TargetId": 0,
+          "UseWeaponTargetType": false,
+          "RandomSelectTarget": false,
+          "CanChooseDeathRole": false
+        }
+      ],
+      "UseWeaponSelectCount": false,
+      "MaxSelectCount": 1,
+      "NeedDice": true,
+      "UseWeaponDiceConfig": false,
+      "DiceType": 1,
+      "DiceCheckType": 1,
+      "ResultCheckType": 1,
+      "UseWeaponAttackEffectType": false,
+      "UseCustomAttackEffectType": false,
+      "UseThrowItemEffectType": false,
+      "AttackEffectType": 0,
+      "IgnoreSelfDice": false,
+      "IgnoreTargetDice": false,
+      "DiceConfig": {
+        "SelfDiceData": {
+          "CheckType": 1,
+          "Attr": 0,
+          "ExtraAttr": 0,
+          "Skill": 101,
+          "UniteSkill": 0,
+          "TargetResult": 2,
+          "IsOverrideCheck": false,
+          "OverrideCheckValue": 0,
+          "OverrideCheckString": null,
+          "CheckValueRatio": 1,
+          "TargetType": 0
+        },
+        "TargetDiceData": {
+          "CheckType": 3,
+          "Attr": 0,
+          "ExtraAttr": 118,
+          "Skill": 0,
+          "UniteSkill": 0,
+          "TargetResult": 4,
+          "IsOverrideCheck": false,
+          "OverrideCheckValue": 0,
+          "OverrideCheckString": null,
+          "CheckValueRatio": 1,
+          "TargetType": 1
+        }
+      },
+      "SkillValue": 0,
+      "NeedDamage": false,
+      "DirectDamage": false,
+      "UseWeaponDamage": false,
+      "CustomDamage": {
+        "DamageType": 0,
+        "AttackType": 0,
+        "AddAttrs": [],
+        "Value": "1D2",
+        "DB_Bonus": 1,
+        "UseCommonEffect": false,
+        "EffectShow": {
+          "Duration": 0,
+          "EffectShows": []
+        }
+      },
+      "DamageValueType": 1,
+      "IsCritical": false,
+      "DamageRatio": 1,
+      "DisableOffhandWeapon": true,
+      "EffectList": [],
+      "BindingCharacter": false,
+      "BindingHero": false,
+      "BindingCharacterId": 0,
+      "BindingCharacters": false,
+      "BindingDataList": [],
+      "EditorSheetKey": null
+    }
+  }
+}

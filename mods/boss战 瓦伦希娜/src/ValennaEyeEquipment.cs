@@ -63,6 +63,7 @@ namespace ValennaBattle
                 if (argument is not BattleRole role || role.Data == null) continue;
                 try
                 {
+                    await LucioKit.EnterModule(role);
                     await ValennaKit.EnterModule(role);
                     await EnsureEquipped(role);
                     if (UsesImperfectEye(role)) await ValennaPrescience.InstallEye(role);
@@ -81,6 +82,12 @@ namespace ValennaBattle
                 await original;
                 foreach (BattleRole role in BattleHelper.GetAllTeamRoleList(containsHero: true))
                 {
+                    if (LucioShows.IsPartner(role))
+                    {
+                        await LucioKit.RefreshTraits(role);
+                        await LucioBooks.IssueTextbook(role, entering: false);
+                        continue;
+                    }
                     if (!ValennaPlugin.IsValennaPartner(role)) continue;
                     try
                     {
@@ -188,7 +195,12 @@ namespace ValennaBattle
                 if (__result == null) return;
                 __result.RemoveAll(item => item?.Index == StrikeProfiles.EyeItemId);
                 // 大厅已初始化后才加载的工坊内容，也应能在打开携带列表时看到。
-                int id = StrikeProfiles.ImperfectEyeItemId;
+                AddUnlocked(__result, StrikeProfiles.ImperfectEyeItemId);
+                AddUnlocked(__result, LucioBooks.ManualId);
+            }
+
+            private static void AddUnlocked(List<MOD_Dynamic_MythicalItem> __result, int id)
+            {
                 if (!__result.Exists(item => item?.Index == id) &&
                     Singleton<ResManager>.Instance.MythicalFactory.Find(id)?.DefaultUnLock == true)
                     __result.Add(new MOD_Dynamic_MythicalItem { Index = id });

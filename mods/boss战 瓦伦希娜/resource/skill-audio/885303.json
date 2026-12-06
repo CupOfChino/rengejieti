@@ -1,0 +1,68 @@
+{
+  "cues": [
+    {
+      "file": "卢西奥/音效/技能3 猎人/Thumbsword_3_2-1.ogg",
+      "at": 0.438,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    },
+    {
+      "file": "卢西奥/语气词/01-3/9SV-BAT7-01-3-01.ogg",
+      "at": 0.46,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    },
+    {
+      "file": "卢西奥/音效/技能3 猎人/Thumbsword_3_3.ogg",
+      "at": 0.86,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    },
+    {
+      "file": "卢西奥/音效/技能3 猎人/Thumbsword_3_4-2.ogg",
+      "at": 0.935,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    },
+    {
+      "file": "卢西奥/音效/技能3 猎人/Thumbsword_3_5.ogg",
+      "at": 1.044,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    },
+    {
+      "file": "卢西奥/语气词/01-4/9SV-BAT7-01-4-02.ogg",
+      "at": 1.632,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    },
+    {
+      "file": "卢西奥/语音/解鹿/发力/9SV-BAT7-00-03.ogg",
+      "at": 0,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    },
+    {
+      "file": "卢西奥/音效/技能3 猎人/Thumbsword_3_5.ogg",
+      "at": 1.571,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    }
+  ]
+}

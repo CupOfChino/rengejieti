@@ -17,7 +17,8 @@ namespace ValennaBattle
         private const string EnglishEyeMarkup = "<color=#8CD6EB>Eye of Precognition</color>";
         private static List<int> _shownBuffs;
 
-        private static bool IsOurs(int id) => id is (>= 885101 and <= 885160) or (>= 885202 and <= 885216);
+        private static bool IsOurs(int id) =>
+            id is (>= 885101 and <= 885160) or (>= 885202 and <= 885216) or (>= 885301 and <= 885337);
 
         private static void Style(Text label, string text, bool activeSkill = false)
         {
@@ -459,6 +460,13 @@ namespace ValennaBattle
             RegexOptions.Compiled);
         private static readonly Dictionary<string, int> Buffs = new Dictionary<string, int>
         {
+            { "决斗高潮", LucioKit.DuelBuff }, { "Duel Climax", LucioKit.DuelBuff },
+            { "肌腱切断", LucioKit.TendonBuff }, { "Severed Tendon", LucioKit.TendonBuff },
+            { "攻击等级提升", LucioKit.AttackLevelBuff }, { "Offense Level Up", LucioKit.AttackLevelBuff },
+            { "逐渐完备的教材", LucioKit.ManualBuff }, { "Evolving Manual", LucioKit.ManualBuff },
+            { "援护防御", 885335 }, { "Support Defense", 885335 },
+            { "守护", 885336 }, { "Protection", 885336 },
+            { "迅捷", 885337 }, { "Haste", 885337 },
             { "燃烧", StrikeProfiles.BurnId }, { "烧伤", StrikeProfiles.BurnId },
             { "震颤", StrikeProfiles.TremorId }, { "灼热·震颤", StrikeProfiles.ScorchTremorId },
             { "震颤·灼热", StrikeProfiles.ScorchTremorId }, { "震颤引爆", StrikeProfiles.TremorBurstId },
@@ -513,7 +521,7 @@ namespace ValennaBattle
                 if (!match.Groups["stage"].Success) return true;
             return false;
         }
-        internal bool ShowsQuantities => isActiveAndEnabled && _label.text == _rendered && ValennaRuleWrapping.IsMarked(_source);
+        internal bool ShowsQuantities => isActiveAndEnabled && _label.text == _rendered && _naturalText != null;
         internal string SourceFor(string text) => _source != null && text == _rendered ? _source : text;
 
         // 自适应悬浮框按原文请求宽度，按排版后的正文请求高度。
@@ -589,7 +597,7 @@ namespace ValennaBattle
         private void RenderRules()
         {
             if (_withIcons == null) return;
-            string display = _withIcons;
+            string display = ValennaText.IsEnglish ? ValennaRuleWrapping.MarkEnglish(_withIcons) : _withIcons;
             _naturalText = null;
             if (ValennaRuleWrapping.IsMarked(display))
             {

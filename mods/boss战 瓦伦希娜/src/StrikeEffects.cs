@@ -161,6 +161,9 @@ namespace ValennaBattle
 
         private void LeavePoseEcho(PoseSnapshot prior, Color tint, bool moving, bool attack = false)
         {
+            if (prior.Sprite.name.StartsWith(LucioShows.IdleBreathPrefix, StringComparison.Ordinal) ||
+                prior.Sprite.name.StartsWith(LucioShows.ReadyBreathPrefix, StringComparison.Ordinal) ||
+                (prior.Sprite.name == LucioShows.PosePrefix + "idle" && !moving)) return;
             if (ValennaPoses.IsIdleFrame(prior.Sprite.name) &&
                 !(attack && moving && prior.Sprite.name == "valenna_pose_idle")) return;
 
@@ -626,18 +629,19 @@ namespace ValennaBattle
                 companion: true, tailExtension: StrikeProfiles.BeatPause);
         }
 
-        private void HitStroke(Vector3 hit, float angle, float length, float scale, float delay, float duration)
+        private void HitStroke(Vector3 hit, float angle, float length, float scale, float delay, float duration, float opacity = 1f)
         {
             SpriteRenderer line = NewSprite("靶点红色切痕", StrikeArt.HitLine, 7);
             Add(line.gameObject, duration, t =>
             {
                 float reach = Mathf.Lerp(0.59f, 1f, Mathf.SmoothStep(0f, 1f, t * 5.3f));
                 Place(line, hit, length * reach, scale * Mathf.Lerp(0.048f, 0.012f, t), angle);
-                line.color = Tint(Color.white, 1f - Mathf.SmoothStep(0f, 1f, (t - 0.43f) / 0.57f));
+                line.color = Tint(Color.white, opacity * (1f - Mathf.SmoothStep(0f, 1f, (t - 0.43f) / 0.57f)));
             }, delay);
         }
 
-        private void FiringLine(Vector3 origin, Vector3 hit, Vector3 direction, float scale, float delay, bool gunshot)
+        private void FiringLine(Vector3 origin, Vector3 hit, Vector3 direction, float scale, float delay, bool gunshot,
+            Sprite[] frames = null)
         {
             Vector3 travel = hit - origin;
             float horizontal = Vector3.Dot(travel, direction);
@@ -646,7 +650,7 @@ namespace ValennaBattle
             float angle = Mathf.Atan2(vertical, Mathf.Max(0.22f * _height, horizontal)) * Mathf.Rad2Deg * sign;
             Vector3 mid = Vector3.Lerp(origin, hit, 0.60f) + direction * (0.26f * _height);
             float width = Mathf.Max(1.70f, travel.magnitude / _height + 1.77f) * scale;
-            PlayFrames(gunshot ? "铳剑开火" : "剑尖刺线", StrikeArt.Shot, () => mid,
+            PlayFrames(gunshot ? "铳剑开火" : "剑尖刺线", frames ?? StrikeArt.Shot, () => mid,
                 width * (gunshot ? 1.30f : 1.06f), (gunshot ? 0.70f : 0.43f) * scale,
                 angle, delay, 6, Color.white, gunshot ? 1f : 1.26f, reverse: sign < 0f);
             if (gunshot)
@@ -665,7 +669,8 @@ namespace ValennaBattle
         }
 
         private void SweepSprite(Vector3 center, SweepShape shape, float scale, Color color, float delay,
-            bool companion = false, float tailExtension = 0f, Sprite[] frames = null, Func<Vector3> startAt = null)
+            bool companion = false, float tailExtension = 0f, Sprite[] frames = null, Func<Vector3> startAt = null,
+            float fadeFrom = 1f, Vector3 stride = default, float strideTime = 0f)
         {
             frames ??= companion ? StrikeArt.Companion : StrikeArt.Sweep;
             SpriteRenderer image = NewSprite(companion ? "错时副刃" : "流动刀光与余弧", frames[0], companion ? 4 : 3);
@@ -684,8 +689,14 @@ namespace ValennaBattle
                     startAt = null;
                 }
                 image.sprite = frames[FrameIndex(t, frames.Length, duration, tailExtension)];
-                float eased = Mathf.SmoothStep(0f, 1f, t * (duration + tailExtension) / shape.MotionTime);
-                Place(image, center + drift * eased, span * shape.Width, span * shape.Height, shape.Angle + shape.Turn * eased);
+                if (fadeFrom < 1f)
+                    image.color = Tint(color, color.a * (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(fadeFrom, 1f, t))));
+                float elapsed = t * (duration + tailExtension);
+                float eased = Mathf.SmoothStep(0f, 1f, elapsed / shape.MotionTime);
+                // 短突进的主刃和错时副刃都走到落点，余弧从收刀处散掉。
+                float carried = strideTime > 0f ? Mathf.SmoothStep(0f, 1f, (elapsed + delay) / strideTime) : 0f;
+                Place(image, center + drift * eased + stride * carried, span * shape.Width, span * shape.Height,
+                    shape.Angle + shape.Turn * eased);
             }, delay);
         }
 

@@ -23,14 +23,17 @@ namespace ValennaBattle
         {
             accent = skillId switch
             {
-                885121 or 885126 => Blue,
-                885124 or 885127 => Yellow,
-                StrikeProfiles.RabbitId or 885128 => Orange,
-                StrikeProfiles.ExecutionId or ValennaKit.PrescienceSkillId => Red,
+                885121 or 885126 or 885305 or 885306 => Blue,
+                885124 or 885127 or 885303 => Yellow,
+                StrikeProfiles.RabbitId or 885128 or 885301 or 885302 => Orange,
+                StrikeProfiles.ExecutionId or ValennaKit.PrescienceSkillId or 885304 => Red,
                 _ => default
             };
             return accent.a != 0;
         }
+
+        private static bool HasFrame(BattleRole role, int skillId) =>
+            LucioShows.IsSkill(skillId) || ValennaPlugin.HasPalermo(role);
 
         private static void SetMenuFrame(BattleSkillSelectElement element)
         {
@@ -38,7 +41,7 @@ namespace ValennaBattle
             int skillId = element.SkillData?.Id ?? 0;
             int level = ValennaWarningArt.Level(skillId);
             if (!TryColor(skillId, out Color32 accent) ||
-                (level == 0 && !ValennaPlugin.HasPalermo(BattleHelper.BattleHeroInfo)))
+                (level == 0 && !HasFrame(BattleHelper.BattleHeroInfo, skillId)))
             {
                 Hide(element.ImageSwitch_Bg.transform);
                 return;
@@ -98,16 +101,19 @@ namespace ValennaBattle
         internal static void SetTraitWarning(Transform background, int traitId, ValennaWarningStyle style, Text heading = null)
         {
             if (background == null) return;
-            int level = traitId switch
-            {
-                StrikeProfiles.PrescienceTraitId => 2,
-                StrikeProfiles.AcceleratedFutureTraitId or StrikeProfiles.HuntTraitId => 3,
-                _ => 0
-            };
+            int level = TraitLevel(traitId);
             if (heading != null) ValennaWarningArt.SetTraitHeadingBadge(heading, level);
             if (level == 0) Hide(background);
             else Show(background, level == 2 ? Orange : Red, level, selected: false, masked: false, warningStyle: style);
         }
+
+        private static int TraitLevel(int traitId) => traitId switch
+        {
+            StrikeProfiles.PrescienceTraitId or LucioKit.DuelTrait => 2,
+            StrikeProfiles.AcceleratedFutureTraitId or StrikeProfiles.HuntTraitId or
+                LucioKit.SwordsmanshipTrait or LucioKit.HuntTrait => 3,
+            _ => 0
+        };
 
         [HarmonyPatch(typeof(BattleSkillSelectElement), nameof(BattleSkillSelectElement.SetSkillElement))]
         private static class BindMenu
@@ -148,19 +154,29 @@ namespace ValennaBattle
         [HarmonyPatch(typeof(HUDElement), nameof(HUDElement.ShowSkillIcon))]
         private static class BindActionIcon
         {
-            private static void Postfix(HUDElement __instance, LocalizationKeyData __1, bool __3)
+            private static void Postfix(HUDElement __instance, LocalizationKeyData __1, bool __3, bool __runOriginal)
             {
                 if (__instance.Image_SkillIcon == null) return;
                 Transform parent = __instance.Image_SkillIcon.transform;
                 BattleRole actor = __instance.Model?.Role;
                 var skill = actor?.CurrentBehaviourData?.BattleSkillData;
                 // 切换行动种类也会显示一个通用图标；只装饰已绑定的实际技能。
-                if (__3 && ValennaPlugin.HasPalermo(actor) && skill?.IsItemSkill == false &&
-                    __1 != null && ReferenceEquals(__1, skill.NameKey) && TryColor(skill.Id, out Color32 accent))
-                    Show(parent, accent, level: 0, selected: false, masked: false);
-                else
-                    Hide(parent);
+                SetActionFrame(parent, actor, __runOriginal && __3 && __1 != null &&
+                    ReferenceEquals(__1, skill?.NameKey) ? skill : null);
             }
+        }
+
+        internal static void SetActionFrame(Transform parent, BattleRole actor, Game.SkillData.BattleSkillData skill)
+        {
+            if (parent == null) return;
+            if (skill?.IsItemSkill != false || !TryColor(skill.Id, out Color32 color) || !HasFrame(actor, skill.Id))
+            {
+                Hide(parent);
+                return;
+            }
+            var frame = parent.Find(OverlayName)?.GetComponent<ValennaSkillFrame>();
+            if (frame != null && frame.gameObject.activeSelf && frame._accent == (Color)color) return;
+            Show(parent, color, level: 0, selected: false, masked: false);
         }
 
         [HarmonyPatch(typeof(HUDElement), nameof(HUDElement.CloseSkillIcon))]

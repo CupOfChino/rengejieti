@@ -1,0 +1,71 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 885336,
+      "Name": {
+        "TarKey": "valenna.lucio.Buff.885336.Name",
+        "SheetKey": "",
+        "InputText": "守护",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "valenna.lucio.Buff.885336.Description",
+        "SheetKey": "",
+        "InputText": "每层使受到的普通伤害减少⁣10%⁤。\n<color=#55D8EF>[回合结束时]</color> 清空。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "lucio_guard_protection_icon"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 1,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "FxPlayType": 0,
+      "PlayFxInBattle": true,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": [
+        {
+          "__type": "MOD.BuffEventData,Assembly-CSharp",
+          "EBuffTrigger": 3,
+          "Funcs": [
+            {
+              "__type": "MOD.Buff_BuffChangeOption,Assembly-CSharp",
+              "ChangeType": 2,
+              "TargetType": 0,
+              "IsSelf": true
+            }
+          ]
+        },
+        {
+          "__type": "MOD.BuffEventData,Assembly-CSharp",
+          "EBuffTrigger": 12,
+          "Funcs": [
+            {
+              "__type": "MOD.Buff_BuffChangeOption,Assembly-CSharp",
+              "ChangeType": 2,
+              "TargetType": 0,
+              "IsSelf": true
+            }
+          ]
+        }
+      ],
+      "LayerCount": {
+        "Value": "1"
+      },
+      "OverrideInitLayer": true,
+      "InitLayer": 1,
+      "MaxLayer": 10,
+      "IconPath": "UI/Textures/Icon/Buff/lucio_guard_protection_icon"
+    }
+  }
+}

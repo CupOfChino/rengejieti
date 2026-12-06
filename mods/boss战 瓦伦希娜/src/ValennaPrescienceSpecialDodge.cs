@@ -32,16 +32,29 @@ namespace ValennaBattle
         private static readonly AsyncLocal<BattleActiveBehaviorData> NativeEffect = new();
         private static readonly AsyncLocal<ScriptedHit> ScriptedDamage = new();
 
+        internal static bool SpecialDodgeRequestsNoHit(BattleRole attacker, BattleRole target) =>
+            SpecialEffects.Value is SpecialDodgeEffects effects && effects.Action.Self == attacker && effects.Evaded.Contains(target);
+
+        internal static bool IsCounterableAttack(BattleRole attacker)
+        {
+            if (ScriptedDamage.Value is { } scripted && scripted.Action.Self == attacker)
+                return scripted.Counter != null;
+            var action = ActiveAttack.Value?.Action;
+            return action?.Self == attacker && IsHostileAction(action);
+        }
+
         private sealed class ScriptedHit
         {
             internal readonly BattleActiveBehaviorData Action;
             internal readonly BattleFightContent Fight = BattleHelper.FightContent;
+            internal readonly LucioGuard.ScriptedCounter Counter;
             private readonly int _segmentCount;
             private readonly Dictionary<BattleRole, Task<Queue<SpecialDodgeRoll>>> _rolls = new();
 
             internal ScriptedHit(BattleActiveBehaviorData action, DirectDamageOption option)
             {
                 Action = action;
+                if (IsHostileAction(action)) Counter = new LucioGuard.ScriptedCounter(action);
                 int count = option.DamageCount;
                 if (option.UseBuffLayerCount)
                     count = action.Self.GetBuff(option.DamageCountBuffId)?.CurLayer ?? 1;
@@ -122,6 +135,11 @@ namespace ValennaBattle
                     ? new ScriptedHit(__0, __instance) : null;
             }
 
+            private static void Postfix(ref Task __result)
+            {
+                if (ScriptedDamage.Value?.Counter is { } counter) __result = counter.CloseAfter(__result);
+            }
+
             private static void Finalizer((bool Entered, ScriptedHit Previous) __state)
             {
                 if (__state.Entered) ScriptedDamage.Value = __state.Previous;
@@ -130,7 +148,7 @@ namespace ValennaBattle
 
         private static bool IsThrowAction(BattleActiveBehaviorData action) => action.ActionType == EBattleActionType.Throw;
 
-        private static bool IsHostileAction(BattleActiveBehaviorData action)
+        internal static bool IsHostileAction(BattleActiveBehaviorData action)
         {
             if (action.MagicData?.Config is { } magic)
                 return magic.Type is not (EMagicType.Defence or EMagicType.Gain) &&
@@ -159,7 +177,7 @@ namespace ValennaBattle
                 }
                 if (effects == null && scripted == null) return;
 
-                EventModifier callback = __2;
+                EventModifier callback = scripted?.Counter?.Wrap(__1, __2) ?? __2;
                 __2 = async () =>
                 {
                     SpecialDodgeEffects previous = SpecialEffects.Value;
@@ -179,6 +197,7 @@ namespace ValennaBattle
         private static bool CanSpecialDodge(BattleRole defender, BattleRole attacker) =>
             BattleHelper.IsInBattle && !BattleHelper.GameOptionIsBreak &&
             attacker != null && CanDefend(defender) && defender.IsAlly != attacker.IsAlly &&
+            !LucioGuard.HasCounterPriority(defender, attacker) &&
             !IsOverheated(defender) && defender.GetBuff(StrikeProfiles.EyeChargeId) is BuffData eye &&
             !eye.DisableBuff && eye.CurLayer >= ValennaBossBattle.EyeCost(defender);
 
@@ -189,6 +208,7 @@ namespace ValennaBattle
         private static async Task<SpecialDodgeRoll> PrepareSpecialDodge(BattleRole defender, BattleRole attacker,
             bool spendCharge, bool declared = false)
         {
+            if (LucioGuard.HasCounterPriority(defender, attacker)) return null;
             bool assisted = CanSpecialDodge(defender, attacker);
             // 同一批已经开始的闪避照常掷完。耗尽后按普通闪避及过热惩罚结算。
             if (!assisted && (!declared || !BattleHelper.IsInBattle || BattleHelper.GameOptionIsBreak ||

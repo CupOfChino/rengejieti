@@ -1,0 +1,46 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 885332,
+      "Name": {
+        "TarKey": "valenna.lucio.Buff.885332.Name",
+        "SheetKey": "",
+        "InputText": "肌腱切断",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "valenna.lucio.Buff.885332.Description",
+        "SheetKey": "",
+        "InputText": "上限⁣3层⁤。造成的⁣伤害-1⁤，判定⁣成功区间-5⁤。每层使⁣运动-5⁤、⁣斗殴-2⁤。\n<color=#55D8EF>[回合结束时]</color> 减少⁣1层⁤。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "lucio_tendon_icon"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 2,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "FxPlayType": 0,
+      "PlayFxInBattle": true,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": [],
+      "LayerCount": {
+        "Value": "1"
+      },
+      "OverrideInitLayer": true,
+      "InitLayer": 1,
+      "MaxLayer": 3,
+      "IconPath": "UI/Textures/Icon/Buff/lucio_tendon_icon"
+    }
+  }
+}

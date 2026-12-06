@@ -1,0 +1,28 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 885321,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "valenna.lucio.Trait.885321.Name",
+        "SheetKey": "",
+        "InputText": "拇指子辈",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "valenna.lucio.Trait.885321.Description",
+        "SheetKey": "",
+        "InputText": "<color=#55D8EF>[进入剧本时]</color> 获得并穿戴巴勒莫剑、切斩刀、胸章——拇指和红领带，并获得1本教本。",
+        "Characteristic": null
+      },
+      "BuffsLink": [],
+      "Terms": [],
+      "CreateEvent": null,
+      "WakeEvent": null
+    }
+  }
+}

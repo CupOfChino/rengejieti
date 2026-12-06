@@ -1,0 +1,95 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 885325,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "valenna.lucio.Trait.885325.Name",
+        "SheetKey": "",
+        "InputText": "为某人而生的教本",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "valenna.lucio.Trait.885325.Description",
+        "SheetKey": "",
+        "InputText": "⁣意志-10⁤。\n<color=#A8E96D>[攻击后]</color> 友方瓦伦希娜攻击后，立即对同一目标使用⁣1次⁤「巴勒莫之剑」，每回合限⁣1次⁤。\n「解鹿」攻击结束后获得⁣1层<color=#EBC556>逐渐完备的教材</color>⁤，每击杀一个目标再获得⁣1层⁤。",
+        "Characteristic": null
+      },
+      "BuffsLink": [
+        885331,
+        885334
+      ],
+      "Terms": [],
+      "CreateEvent": {
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "Inherent": [
+          {
+            "__type": "MOD.TraitEvent.ChangeRoleValueDataOption,Assembly-CSharp",
+            "TargetType": 1,
+            "Datas": [
+              {
+                "IsTrackSource": true,
+                "RoleAttr": {
+                  "Type": 4,
+                  "Value": "-10",
+                  "IsRatio": false,
+                  "Ratio": 0
+                },
+                "RoleExAttr": {
+                  "Type": 0,
+                  "Value": null,
+                  "IsRatio": false,
+                  "Ratio": 0
+                },
+                "RoleSkill": {
+                  "Type": 0,
+                  "Value": null,
+                  "IsRatio": false,
+                  "Ratio": 0
+                },
+                "RoleSystemAttr": {
+                  "Type": 0,
+                  "Value": null,
+                  "IsRatio": false,
+                  "Ratio": 0
+                },
+                "ExDiceData": {
+                  "ExploreSkill": {
+                    "Type": 0,
+                    "ChangeAll": false,
+                    "IsTemp": false,
+                    "Value": 0
+                  },
+                  "HeroAttribute": {
+                    "Type": 0,
+                    "ChangeAll": false,
+                    "IsTemp": false,
+                    "Value": 0
+                  },
+                  "ExtraAttribute": {
+                    "Type": 0,
+                    "ChangeAll": false,
+                    "IsTemp": false,
+                    "Value": 0
+                  }
+                }
+              }
+            ],
+            "IsRemove": false
+          }
+        ],
+        "Triggers": []
+      },
+      "WakeEvent": null
+    }
+  }
+}

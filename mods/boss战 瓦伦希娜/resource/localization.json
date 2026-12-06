@@ -11,6 +11,10 @@
     "zh": "蜘蛛巢 拇指父辈",
     "en": "House of Spiders · The Thumb Nursefather"
   },
+  "valenna.lucio.profession": {
+    "zh": "蜘蛛巢 拇指子辈",
+    "en": "House of Spiders · The Thumb Apprentice"
+  },
   "valenna.fixedHeart": {
     "zh": "瓦伦希娜已固定装备专属「心」。",
     "en": "Valencina has her exclusive Shin permanently equipped."
@@ -294,6 +298,14 @@
   "valenna.Buff.885207.Name": {
     "zh": "紧急用K公司安瓿",
     "en": "Emergency K Corp. Ampule"
+  },
+  "valenna.Buff.885208.Des": {
+    "zh": "受到标记者的⁣伤害+20%⁤。\n⁣速度高于10⁤时，⁣速度-50⁤，⁣最低降至10⁤。\n无视状态免疫，无法净化、反弹或转移。\n<color=#EE827B>处置</color>只能锁定<color=#E76160>狩猎目标</color>，命中后解除标记。",
+    "en": "Take +20% damage from whoever marked you.\nIf your Speed is above 10, reduce it by 50 to a minimum of 10.\nIgnores status immunity. Cannot be cleansed, reflected, or transferred.\n<color=#EE827B>Disposal</color> can only select the <color=#E76160>Game Target</color> and clears the mark on hit."
+  },
+  "valenna.Buff.885208.Name": {
+    "zh": "狩猎目标",
+    "en": "Game Target"
   },
   "valenna.Charator.885201.CharacterDes": {
     "zh": "<color=#FF4040>二老板</color> · 手指 · 拇指 · 蜘蛛巢 · 战争英雄 · <color=#FF4040>七大家族</color> · 烟霾战争",
@@ -612,8 +624,8 @@
     "en": "Precognition"
   },
   "valenna.Trait.885143.Localization_Des": {
-    "zh": "<color=#55D8EF>[战斗开始时]</color> 随机标记一名敌人为<color=#E76160>狩猎目标</color>。\n对猎物造成的⁣伤害+20%⁤。\n猎物⁣速度高于10⁤时，⁣速度-50⁤，⁣最低降至10⁤。\n<color=#EE827B>处置</color>锁定猎物，攻击后解除标记。若<color=#EE827B>处置</color>击杀猎物，下轮标记另一名敌人。\n每⁣3个行动轮⁤结束时，若场上没有标记，下轮重新指定猎物。\n<color=#A8E96D>[击杀猎物时]</color> 其余人类敌人进行意志检定，失败则陷入<color=#D196C7>恐惧</color>。\n\n<color=#B48559><i>巴勒莫是一种完全继承了伯纳特利家族特质的剑术。\n它执着地锁定某个猎物，并对其进行狩猎和解体。并不追求行动的隐秘。光明正大地，在众人见证之下杀死对手。\n这华丽的剑术带来了无数的荣誉，使得伯纳特利家族成为了后巷七大名门之一。\n完全习得了巴勒莫的瓦伦希娜，在烟霾战争中斩下了无数将校和老兵的首级，成为了烟霾战争的英雄之一。\n但又有谁能预想到呢，这份荣誉最终会成为她的枷锁。</i></color>",
-    "en": "<color=#55D8EF>[Battle Start]</color> Randomly mark one enemy as the <color=#E76160>Game Target</color>.\nDeal +20% damage to the <color=#E76160>Game Target</color>.\nIf the <color=#E76160>Game Target</color> has more than 10 Speed, reduce its Speed by 50 to a minimum of 10.\n<color=#EE827B>Disposal</color> locks onto the <color=#E76160>Game Target</color> and clears the mark after attacking. If it kills the <color=#E76160>Game Target</color>, mark another enemy next round.\nAt the end of every third action round, if no mark remains, designate a new <color=#E76160>Game Target</color> next round.\n<color=#A8E96D>[On Killing the Game Target]</color> Other human enemies make a Willpower check. On failure, they gain <color=#D196C7>Fear</color>.\n\n<color=#B48559><i>Palermo is a sword art that fully inherits the hallmarks of the Bognatelli Family.\nIt fixes on a chosen quarry and pursues it until it can be hunted down and dismembered. There is no attempt at secrecy. The opponent is killed openly, before witnesses.\nThis ornate sword art won the family countless honors and made the Bognatellis one of the seven great families of the Backstreets.\nHaving mastered Palermo, Valencina took the heads of countless officers and veterans in the Smoke War and became one of its heroes.\nBut who could have foreseen that this honor would become her shackles?</i></color>"
+    "zh": "<color=#55D8EF>[战斗开始时]</color> 随机标记一名敌人为<color=#E76160>狩猎目标</color>。\n瓦伦希娜免疫<color=#E76160>狩猎目标</color>。\n对猎物造成的⁣伤害+20%⁤。\n猎物⁣速度高于10⁤时，⁣速度-50⁤，⁣最低降至10⁤。\n<color=#EE827B>处置</color>锁定猎物，攻击后解除标记。若<color=#EE827B>处置</color>击杀猎物，下轮标记另一名敌人。\n每⁣3个行动轮⁤结束时，若场上没有标记，下轮重新指定猎物。\n<color=#A8E96D>[击杀猎物时]</color> 其余人类敌人进行意志检定，失败则陷入<color=#D196C7>恐惧</color>。\n\n<color=#B48559><i>巴勒莫是一种完全继承了伯纳特利家族特质的剑术。\n它执着地锁定某个猎物，并对其进行狩猎和解体。并不追求行动的隐秘。光明正大地，在众人见证之下杀死对手。\n这华丽的剑术带来了无数的荣誉，使得伯纳特利家族成为了后巷七大名门之一。\n完全习得了巴勒莫的瓦伦希娜，在烟霾战争中斩下了无数将校和老兵的首级，成为了烟霾战争的英雄之一。\n但又有谁能预想到呢，这份荣誉最终会成为她的枷锁。</i></color>",
+    "en": "<color=#55D8EF>[Battle Start]</color> Randomly mark one enemy as the <color=#E76160>Game Target</color>.\nValencina is immune to <color=#E76160>Game Target</color>.\nDeal +20% damage to the <color=#E76160>Game Target</color>.\nIf the <color=#E76160>Game Target</color> has more than 10 Speed, reduce its Speed by 50 to a minimum of 10.\n<color=#EE827B>Disposal</color> locks onto the <color=#E76160>Game Target</color> and clears the mark after attacking. If it kills the <color=#E76160>Game Target</color>, mark another enemy next round.\nAt the end of every third action round, if no mark remains, designate a new <color=#E76160>Game Target</color> next round.\n<color=#A8E96D>[On Killing the Game Target]</color> Other human enemies make a Willpower check. On failure, they gain <color=#D196C7>Fear</color>.\n\n<color=#B48559><i>Palermo is a sword art that fully inherits the hallmarks of the Bognatelli Family.\nIt fixes on a chosen quarry and pursues it until it can be hunted down and dismembered. There is no attempt at secrecy. The opponent is killed openly, before witnesses.\nThis ornate sword art won the family countless honors and made the Bognatellis one of the seven great families of the Backstreets.\nHaving mastered Palermo, Valencina took the heads of countless officers and veterans in the Smoke War and became one of its heroes.\nBut who could have foreseen that this honor would become her shackles?</i></color>"
   },
   "valenna.Trait.885143.Localization_Name": {
     "zh": "狩猎时刻",
@@ -682,5 +694,245 @@
   "valenna.Trait.885203.Localization_Name": {
     "zh": "家族肃清者",
     "en": "Famiglia Purger"
+  },
+  "valenna.lucio.Partner.Name": {
+    "zh": "卢西奥",
+    "en": "Lucio"
+  },
+  "valenna.lucio.Partner.Description": {
+    "zh": "蜘蛛巢 · 拇指子辈",
+    "en": "House of Spiders · The Thumb Apprentice"
+  },
+  "valenna.lucio.Trait.885321.Name": {
+    "zh": "拇指子辈",
+    "en": "The Thumb Apprentice"
+  },
+  "valenna.lucio.Trait.885321.Description": {
+    "zh": "<color=#55D8EF>[进入剧本时]</color> 获得并穿戴巴勒莫剑、切斩刀、胸章——拇指和红领带，并获得1本教本。",
+    "en": "<color=#55D8EF>[On Entering a Scenario]</color> Gain and equip the Palermo Sword, Slashing Blade, Thumb Badge, and Red Tie. Gain 1 Textbook."
+  },
+  "valenna.lucio.Trait.885322.Name": {
+    "zh": "决斗",
+    "en": "Duel"
+  },
+  "valenna.lucio.Trait.885322.Description": {
+    "zh": "<color=#55D8EF>[对抗结束后]</color> 对参与对抗的敌人施加⁣1层<color=#E76160>决斗高潮</color>⁤，最多⁣5层⁤。\n<color=#A8E96D>[命中时]</color> 对目标施加⁣1层<color=#E76160>决斗高潮</color>⁤。每次使用技能，对同一目标限⁣1次⁤。",
+    "en": "<color=#55D8EF>[On Clash]</color> After the clash resolves, inflict 1 <color=#E76160>Duel Climax</color> stack on the enemy, up to 5.\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#E76160>Duel Climax</color> stack, once per target per skill use."
+  },
+  "valenna.lucio.Trait.885323.Name": {
+    "zh": "巴勒莫剑术",
+    "en": "Palermo Swordsmanship"
+  },
+  "valenna.lucio.Trait.885323.Description": {
+    "zh": "目标每有⁣1层<color=#E76160>决斗高潮</color>⁤，对其造成的⁣伤害+2%⁤，受到其⁣伤害-5%⁤，对其判定的⁣成功区间+2⁤。\n达到⁣2层⁤时，对其造成的⁣伤害+1⁤。\n达到⁣3层⁤时，对其行动获得⁣1颗奖励骰⁤。\n达到⁣4层⁤时，对其造成的伤害再⁣+1⁤。\n达到⁣5层⁤时，攻击命中后对其施加⁣3层<color=#EE827B>肌腱切断</color>⁤。",
+    "en": "For each <color=#E76160>Duel Climax</color> stack on the enemy, deal 2% more damage to it, take 5% less damage from it, and gain +2 to the success range of checks against it.\nAt 2 stacks, deal 1 additional damage to it.\nAt 3 stacks, gain 1 bonus die on actions against it.\nAt 4 stacks, deal 1 more damage to it.\nAt 5 stacks, inflict 3 <color=#EE827B>Severed Tendon</color> stacks on hit."
+  },
+  "valenna.lucio.Trait.885324.Name": {
+    "zh": "狩猎标记",
+    "en": "Hunter's Mark"
+  },
+  "valenna.lucio.Trait.885324.Description": {
+    "zh": "<color=#55D8EF>[装备时]</color> 若场上有⁣5层<color=#E76160>决斗高潮</color>⁤的敌人，解鹿自动以其为主目标并变为范围攻击。\n<color=#A8E96D>[攻击后]</color> 若解鹿变为范围攻击，移除主目标的所有<color=#E76160>决斗高潮</color>，下回合自身获得⁣6层<color=#EABA6D>攻击等级提升</color>⁤和⁣2层<color=#8CD6EB>迅捷</color>⁤。",
+    "en": "<color=#55D8EF>[While Equipped]</color> If an enemy has 5 <color=#E76160>Duel Climax</color> stacks, Sezionatura di Cervo locks onto it as the primary target and becomes an area attack.\n<color=#A8E96D>[After Attack]</color> If it became an area attack, remove all <color=#E76160>Duel Climax</color> from the primary target. Next turn, gain 6 <color=#EABA6D>Offense Level Up</color> and 2 <color=#8CD6EB>Haste</color>."
+  },
+  "valenna.lucio.Trait.885325.Name": {
+    "zh": "为某人而生的教本",
+    "en": "A Manual Written for Someone"
+  },
+  "valenna.lucio.Trait.885325.Description": {
+    "zh": "⁣意志-10⁤。\n<color=#A8E96D>[攻击后]</color> 友方瓦伦希娜攻击后，立即对同一目标使用⁣1次⁤「巴勒莫之剑」，每回合限⁣1次⁤。\n「解鹿」攻击结束后获得⁣1层<color=#EBC556>逐渐完备的教材</color>⁤，每击杀一个目标再获得⁣1层⁤。",
+    "en": "Willpower -10.\n<color=#A8E96D>[After Attack]</color> After allied Valencina attacks, immediately use Sword of Palermo once against the same target, once per turn.\nSezionatura di Cervo grants 1 <color=#EBC556>Evolving Manual</color> stack after attacking and 1 more for each target it kills."
+  },
+  "valenna.lucio.Buff.885331.Name": {
+    "zh": "决斗高潮",
+    "en": "Duel Climax"
+  },
+  "valenna.lucio.Buff.885331.Description": {
+    "zh": "上限⁣5层⁤。卢西奥与带有<color=#E76160>决斗高潮</color>的敌人交战时，按其层数获得巴勒莫剑术的加成。",
+    "en": "Maximum 5 stacks. Lucio gains Palermo Swordsmanship bonuses based on the stacks of <color=#E76160>Duel Climax</color> on the enemy he engages."
+  },
+  "valenna.lucio.Buff.885332.Name": {
+    "zh": "肌腱切断",
+    "en": "Severed Tendon"
+  },
+  "valenna.lucio.Buff.885332.Description": {
+    "zh": "上限⁣3层⁤。造成的⁣伤害-1⁤，判定⁣成功区间-5⁤。每层使⁣运动-5⁤、⁣斗殴-2⁤。\n<color=#55D8EF>[回合结束时]</color> 减少⁣1层⁤。",
+    "en": "Maximum 3 stacks. Damage dealt -1 and check success range -5. Each stack reduces Athletics by 5 and Brawl by 2.\n<color=#55D8EF>[Turn End]</color> Lose 1 stack."
+  },
+  "valenna.lucio.Buff.885333.Name": {
+    "zh": "攻击等级提升",
+    "en": "Offense Level Up"
+  },
+  "valenna.lucio.Buff.885333.Description": {
+    "zh": "每层使普通⁣攻击伤害+1%⁤，每有⁣3层⁤使斗殴判定⁣成功区间+1⁤。\n<color=#55D8EF>[回合结束时]</color> 清空。",
+    "en": "Each stack increases basic attack damage by 1%. Every 3 stacks grant +1 to the Brawl check success range.\n<color=#55D8EF>[Turn End]</color> Remove all stacks."
+  },
+  "valenna.lucio.Buff.885334.Name": {
+    "zh": "逐渐完备的教材",
+    "en": "Evolving Manual"
+  },
+  "valenna.lucio.Buff.885334.Description": {
+    "zh": "上限⁣5层⁤。每层使所有判定⁣成功区间+2⁤、造成的⁣伤害+5%⁤、受到的⁣伤害-5%⁤。",
+    "en": "Maximum 5 stacks. Each stack grants +2 to all check success ranges, +5% damage dealt, and -5% damage taken."
+  },
+  "valenna.lucio.Item.885310.Name": {
+    "zh": "巴勒莫剑",
+    "en": "Palermo Sword"
+  },
+  "valenna.lucio.Item.885310.Effects": {
+    "zh": "<color=#55D8EF>[装备时]</color> ⁣斗殴+5⁤，<color=#AAC4D2>护甲</color>⁣+1⁤。\n<color=#A8E96D>[命中时]</color> 对目标施加⁣1层<color=#FFA15E>震颤</color>⁤，每回合限⁣2次⁤。\n<color=#FFA15E>[引爆时]</color> 下回合获得⁣2层<color=#EABA6D>攻击等级提升</color>⁤，每回合最多触发⁣3次⁤。",
+    "en": "<color=#55D8EF>[While Equipped]</color> Brawl +5, <color=#AAC4D2>Armor</color> +1.\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#FFA15E>Tremor</color> stack, up to twice per turn.\n<color=#FFA15E>[On Burst]</color> Gain 2 <color=#EABA6D>Offense Level Up</color> stacks next turn, up to 3 times per turn."
+  },
+  "valenna.lucio.Item.885310.Equipment": {
+    "zh": "武器面板伤害⁣1D8⁤。\n<color=#55D8EF>[装备时]</color> ⁣斗殴+5⁤，<color=#AAC4D2>护甲</color>⁣+1⁤。\n<color=#A8E96D>[命中时]</color> 对目标施加⁣1层<color=#FFA15E>震颤</color>⁤，每回合限⁣2次⁤。\n<color=#FFA15E>[引爆时]</color> 下回合获得⁣2层<color=#EABA6D>攻击等级提升</color>⁤，每回合最多触发⁣3次⁤。",
+    "en": "Weapon Damage: 1D8.\n<color=#55D8EF>[While Equipped]</color> Brawl +5, <color=#AAC4D2>Armor</color> +1.\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#FFA15E>Tremor</color> stack, up to twice per turn.\n<color=#FFA15E>[On Burst]</color> Gain 2 <color=#EABA6D>Offense Level Up</color> stacks next turn, up to 3 times per turn."
+  },
+  "valenna.lucio.Item.885311.Name": {
+    "zh": "切斩刀",
+    "en": "Slashing Blade"
+  },
+  "valenna.lucio.Item.885311.Effects": {
+    "zh": "<color=#55D8EF>[装备时]</color> ⁣力量+5⁤。\n<color=#55D8EF>[攻击时]</color> 目标每有⁣1层<color=#FFA15E>震颤</color>⁤，对其造成的⁣伤害+2%⁤，上限⁣20%⁤。\n<color=#FFA15E>[引爆时]</color> 下回合获得⁣2层<color=#EABA6D>攻击等级提升</color>⁤，每回合最多触发⁣3次⁤。",
+    "en": "<color=#55D8EF>[While Equipped]</color> Strength +5.\n<color=#55D8EF>[On Attack]</color> Deal 2% more damage per <color=#FFA15E>Tremor</color> stack on the enemy, up to 20%.\n<color=#FFA15E>[On Burst]</color> Gain 2 <color=#EABA6D>Offense Level Up</color> stacks next turn, up to 3 times per turn."
+  },
+  "valenna.lucio.Item.885311.Equipment": {
+    "zh": "武器面板伤害⁣1D8⁤。\n<color=#55D8EF>[装备时]</color> ⁣力量+5⁤。\n<color=#55D8EF>[攻击时]</color> 目标每有⁣1层<color=#FFA15E>震颤</color>⁤，对其造成的⁣伤害+2%⁤，上限⁣20%⁤。\n<color=#FFA15E>[引爆时]</color> 下回合获得⁣2层<color=#EABA6D>攻击等级提升</color>⁤，每回合最多触发⁣3次⁤。",
+    "en": "Weapon Damage: 1D8.\n<color=#55D8EF>[While Equipped]</color> Strength +5.\n<color=#55D8EF>[On Attack]</color> Deal 2% more damage per <color=#FFA15E>Tremor</color> stack on the enemy, up to 20%.\n<color=#FFA15E>[On Burst]</color> Gain 2 <color=#EABA6D>Offense Level Up</color> stacks next turn, up to 3 times per turn."
+  },
+  "valenna.lucio.Item.885312.Name": {
+    "zh": "胸章——拇指",
+    "en": "Thumb Badge"
+  },
+  "valenna.lucio.Item.885312.Effects": {
+    "zh": "<color=#55D8EF>[装备时]</color> ⁣最大生命值+4⁤，⁣交涉+5⁤。",
+    "en": "<color=#55D8EF>[While Equipped]</color> Maximum HP +4, Persuasion +5."
+  },
+  "valenna.lucio.Item.885312.Equipment": {
+    "zh": "<color=#55D8EF>[装备时]</color> ⁣最大生命值+4⁤，⁣交涉+5⁤。",
+    "en": "<color=#55D8EF>[While Equipped]</color> Maximum HP +4, Persuasion +5."
+  },
+  "valenna.lucio.Item.885313.Name": {
+    "zh": "红领带",
+    "en": "Red Tie"
+  },
+  "valenna.lucio.Item.885313.Effects": {
+    "zh": "<color=#55D8EF>[装备时]</color> <color=#AAC4D2>护甲</color>⁣+1⁤，⁣交涉+5⁤。",
+    "en": "<color=#55D8EF>[While Equipped]</color> <color=#AAC4D2>Armor</color> +1, Persuasion +5."
+  },
+  "valenna.lucio.Item.885313.Equipment": {
+    "zh": "<color=#55D8EF>[装备时]</color> <color=#AAC4D2>护甲</color>⁣+1⁤，⁣交涉+5⁤。",
+    "en": "<color=#55D8EF>[While Equipped]</color> <color=#AAC4D2>Armor</color> +1, Persuasion +5."
+  },
+  "valenna.lucio.BattleSkill.885301.Name": {
+    "zh": "巴勒莫之剑",
+    "en": "Sword of Palermo"
+  },
+  "valenna.lucio.BattleSkill.885301.Description": {
+    "zh": "斗殴检定｜⁣2段⁤\n<color=#55D8EF>[对抗时]</color> 若目标至少有⁣3层<color=#FFA15E>震颤</color>⁤，判定⁣成功区间+5⁤。\n【I】 ⁣1d2⁤\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#FFA15E>震颤</color>⁤。\n【II】 ⁣1d2⁤\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#FFA15E>震颤</color>⁤。",
+    "en": "Brawl Check | 2 hits\n<color=#55D8EF>[On Clash]</color> Gain +5 check success range if the target has at least 3 <color=#FFA15E>Tremor</color>.\n<b><color=#EBCB91>【I】</color></b> 1d2\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#FFA15E>Tremor</color>.\n<b><color=#EBCB91>【II】</color></b> 1d2\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#FFA15E>Tremor</color>."
+  },
+  "valenna.lucio.BattleSkill.885302.Name": {
+    "zh": "纵斩",
+    "en": "Vertical Slash"
+  },
+  "valenna.lucio.BattleSkill.885302.Description": {
+    "zh": "斗殴检定｜⁣3段⁤\n<color=#55D8EF>[使用时]</color> 目标<color=#F35D50>燃烧</color>与<color=#FFA15E>震颤</color>每合计⁣6层⁤，⁣每段伤害+1⁤，至多⁣+2⁤。\n【I】 ⁣1d2⁤\n<color=#A8E96D>[命中时]</color> 施加⁣2层<color=#FFA15E>震颤</color>⁤。\n【II】 ⁣1d3⁤\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#F35D50>燃烧</color>⁤。\n【III】 ⁣1d4⁤\n<color=#A8E96D>[命中时]</color> 引爆<color=#FFA15E>震颤</color>⁣1次⁤。",
+    "en": "Brawl Check | 3 hits\n<color=#55D8EF>[On Use]</color> For every 6 combined <color=#F35D50>Burn</color> and <color=#FFA15E>Tremor</color> on the target, each hit deals +1 damage (up to +2).\n<b><color=#EBCB91>【I】</color></b> 1d2\n<color=#A8E96D>[On Hit]</color> Inflict 2 <color=#FFA15E>Tremor</color>.\n<b><color=#EBCB91>【II】</color></b> 1d3\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#F35D50>Burn</color>.\n<b><color=#EBCB91>【III】</color></b> 1d4\n<color=#A8E96D>[On Hit]</color> Trigger <color=#FFA15E>Tremor Burst</color> once."
+  },
+  "valenna.lucio.BattleSkill.885303.Name": {
+    "zh": "猎人",
+    "en": "Hunter"
+  },
+  "valenna.lucio.BattleSkill.885303.Description": {
+    "zh": "斗殴检定｜⁣3段⁤\n<color=#55D8EF>[检定时]</color> 若目标至少有⁣2层<color=#E76160>决斗高潮</color>⁤，判定⁣成功区间+5⁤。\n<color=#55D8EF>[使用时]</color> 目标<color=#F35D50>燃烧</color>与<color=#FFA15E>震颤</color>每合计⁣6层⁤，⁣每段伤害+1⁤，至多⁣+2⁤。\n【I】 ⁣1d3⁤\n<color=#A8E96D>[命中时]</color> 施加⁣2层<color=#FFA15E>震颤</color>⁤。\n【II】 ⁣1d3⁤\n<color=#A8E96D>[命中时]</color> 施加⁣2层<color=#FFA15E>震颤</color>⁤。\n<color=#A8E96D>[命中时]</color> 将<color=#FFA15E>震颤</color>转为<color=#F35D50>震颤·灼热</color>。\n【III】 ⁣1d4⁤\n<color=#A8E96D>[命中时]</color> 下回合获得⁣2层<color=#8CD6EB>迅捷</color>⁤。\n<color=#A8E96D>[命中时]</color> 引爆<color=#FFA15E>震颤</color>⁣1次⁤。若自身带有<color=#EBC556>逐渐完备的教材</color>，额外引爆⁣1次⁤。",
+    "en": "Brawl Check | 3 hits\n<color=#55D8EF>[On Check]</color> Gain +5 check success range if the target has at least 2 <color=#E76160>Duel Climax</color>.\n<color=#55D8EF>[On Use]</color> For every 6 combined <color=#F35D50>Burn</color> and <color=#FFA15E>Tremor</color> on the target, each hit deals +1 damage (up to +2).\n<b><color=#EBCB91>【I】</color></b> 1d3\n<color=#A8E96D>[On Hit]</color> Inflict 2 <color=#FFA15E>Tremor</color>.\n<b><color=#EBCB91>【II】</color></b> 1d3\n<color=#A8E96D>[On Hit]</color> Inflict 2 <color=#FFA15E>Tremor</color>.\n<color=#A8E96D>[On Hit]</color> Convert <color=#FFA15E>Tremor</color> to <color=#F35D50>Tremor - Scorch</color>.\n<b><color=#EBCB91>【III】</color></b> 1d4\n<color=#A8E96D>[On Hit]</color> Gain 2 <color=#8CD6EB>Haste</color> next turn.\n<color=#A8E96D>[On Hit]</color> Trigger <color=#FFA15E>Tremor Burst</color> once. Trigger it once more if the user has <color=#EBC556>Evolving Manual</color>."
+  },
+  "valenna.lucio.BattleSkill.885304.Name": {
+    "zh": "解鹿",
+    "en": "Sezionatura di Cervo"
+  },
+  "valenna.lucio.BattleSkill.885304.Description": {
+    "zh": "斗殴检定｜⁣4段⁤\n<color=#55D8EF>[检定时]</color> 目标每有⁣2层<color=#E76160>决斗高潮</color>⁤，判定⁣成功区间+5⁤。\n<color=#55D8EF>[使用前]</color> 若有带⁣5层<color=#E76160>决斗高潮</color>⁤的敌人，<color=#E76160>狩猎标记</color>将其锁定为主目标，本技能变为范围攻击。\n<color=#55D8EF>[使用时]</color> 自身每有⁣1层<color=#EBC556>逐渐完备的教材</color>⁤，本技能造成的⁣伤害+20%⁤。\n<color=#55D8EF>[使用时]</color> 若目标至少有⁣2层<color=#E76160>决斗高潮</color>⁤，本技能对其施加<color=#FFA15E>震颤</color>时额外施加⁣1层⁤。\n<color=#55D8EF>[使用时]</color> 若目标至少有⁣3层<color=#E76160>决斗高潮</color>⁤，本技能对其施加<color=#F35D50>燃烧</color>时额外施加⁣1层⁤。\n<color=#A8E96D>[攻击后]</color> 若本次解鹿为范围攻击，移除主目标的所有<color=#E76160>决斗高潮</color>，下回合自身获得⁣6层<color=#EABA6D>攻击等级提升</color>⁤和⁣2层<color=#8CD6EB>迅捷</color>⁤。\n<color=#A8E96D>[攻击后]</color> 获得⁣1层<color=#EBC556>逐渐完备的教材</color>⁤。\n<color=#A8E96D>[击杀时]</color> 每击杀一个目标，获得⁣1层<color=#EBC556>逐渐完备的教材</color>⁤。\n【I】 ⁣1d3⁤\n<color=#A8E96D>[命中时]</color> 施加⁣2层<color=#FFA15E>震颤</color>⁤。\n<color=#A8E96D>[命中时]</color> 施加⁣2层<color=#F35D50>燃烧</color>⁤。\n【II】 ⁣1d3⁤\n<color=#A8E96D>[命中时]</color> 施加⁣2层<color=#FFA15E>震颤</color>⁤。\n<color=#A8E96D>[命中时]</color> 施加⁣2层<color=#F35D50>燃烧</color>⁤。\n【III】 ⁣1d4⁤\n<color=#A8E96D>[命中时]</color> 将<color=#FFA15E>震颤</color>转为<color=#F35D50>震颤·灼热</color>。\n<color=#A8E96D>[命中时]</color> 引爆<color=#FFA15E>震颤</color>⁣2次⁤。\n【IV】 ⁣1d4⁤\n<color=#A8E96D>[命中时]</color> 引爆<color=#FFA15E>震颤</color>⁣2次⁤。",
+    "en": "Brawl Check | 4 hits\n<color=#55D8EF>[On Check]</color> Gain +5 check success range for every 2 <color=#E76160>Duel Climax</color> on the target.\n<color=#55D8EF>[Before Use]</color> If an enemy has 5 <color=#E76160>Duel Climax</color>, <color=#E76160>Hunter's Mark</color> selects it as the primary target and this skill becomes an area attack.\n<color=#55D8EF>[On Use]</color> This skill deals +20% damage for each <color=#EBC556>Evolving Manual</color> stack on the user.\n<color=#55D8EF>[On Use]</color> If the target has at least 2 <color=#E76160>Duel Climax</color>, inflict 1 additional <color=#FFA15E>Tremor</color> each time this skill inflicts <color=#FFA15E>Tremor</color>.\n<color=#55D8EF>[On Use]</color> If the target has at least 3 <color=#E76160>Duel Climax</color>, inflict 1 additional <color=#F35D50>Burn</color> each time this skill inflicts <color=#F35D50>Burn</color>.\n<color=#A8E96D>[After Attack]</color> If this skill became an area attack, remove all <color=#E76160>Duel Climax</color> from the primary target. Next turn, gain 6 <color=#EABA6D>Offense Level Up</color> and 2 <color=#8CD6EB>Haste</color>.\n<color=#A8E96D>[After Attack]</color> Gain 1 <color=#EBC556>Evolving Manual</color>.\n<color=#A8E96D>[On Kill]</color> Gain 1 <color=#EBC556>Evolving Manual</color> for each target killed.\n<b><color=#EBCB91>【I】</color></b> 1d3\n<color=#A8E96D>[On Hit]</color> Inflict 2 <color=#FFA15E>Tremor</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 2 <color=#F35D50>Burn</color>.\n<b><color=#EBCB91>【II】</color></b> 1d3\n<color=#A8E96D>[On Hit]</color> Inflict 2 <color=#FFA15E>Tremor</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 2 <color=#F35D50>Burn</color>.\n<b><color=#EBCB91>【III】</color></b> 1d4\n<color=#A8E96D>[On Hit]</color> Convert <color=#FFA15E>Tremor</color> to <color=#F35D50>Tremor - Scorch</color>.\n<color=#A8E96D>[On Hit]</color> Trigger <color=#FFA15E>Tremor Burst</color> twice.\n<b><color=#EBCB91>【IV】</color></b> 1d4\n<color=#A8E96D>[On Hit]</color> Trigger <color=#FFA15E>Tremor Burst</color> twice."
+  },
+  "valenna.lucio.BattleSkill.885305.Name": {
+    "zh": "以剑锋测量",
+    "en": "Measure with the Blade"
+  },
+  "valenna.lucio.BattleSkill.885305.Description": {
+    "zh": "斗殴反击｜⁣2段⁤\n<color=#55D8EF>[装备时]</color> 本轮行动开始前，获得⁣2层<color=#8CD6EB>援护防御</color>⁤。援护时使用<color=#8CD6EB>「我将守护」</color>。\n<color=#EE827B>[受击时]</color> 若本轮有尚未使用的本技能行动槽，消耗其中一个，以斗殴代替闪避对抗该次攻击。\n<color=#A8E96D>[对抗胜利]</color> 避开该次伤害，以本技能回击攻击者。\n<color=#EE827B>[对抗失败]</color> 获得⁣2层<color=#8CD6EB>守护</color>⁤。承受攻击后，以本技能回击，回击⁣伤害-50%⁤。\n【I】 ⁣1d2⁤\n【II】 ⁣1d2⁤\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#FFA15E>震颤</color>⁤。",
+    "en": "Brawl Counter | 2 hits\n<color=#55D8EF>[While Equipped]</color> Before actions begin this round, gain 2 <color=#8CD6EB>Support Defense</color>. Use I Will Protect when intercepting.\n<color=#EE827B>[When Hit]</color> If a slot equipped with this skill is still unused this round, spend one such slot and oppose the attack with Brawl instead of Dodge.\n<color=#A8E96D>[On Clash Win]</color> Avoid the damage and counter with this skill.\n<color=#EE827B>[On Clash Loss]</color> Gain 2 <color=#8CD6EB>Protection</color>. After taking the hit, counter with this skill for 50% less damage.\n<b><color=#EBCB91>【I】</color></b> 1d2\n<b><color=#EBCB91>【II】</color></b> 1d2\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#FFA15E>Tremor</color>."
+  },
+  "valenna.lucio.BattleSkill.885306.Name": {
+    "zh": "我将守护",
+    "en": "I Will Protect"
+  },
+  "valenna.lucio.BattleSkill.885306.Description": {
+    "zh": "<color=#8CD6EB>援护防御</color>专用技能\n<color=#55D8EF>[使用时]</color> 获得⁣3层<color=#8CD6EB>守护</color>⁤，以斗殴对抗该次攻击。\n<color=#A8E96D>[对抗胜利]</color> 双方免受该次伤害。自身恢复⁣1点精神值⁤（每场战斗至多⁣2次⁤）。\n<color=#EE827B>[对抗失败]</color> 代替友方承受攻击。该次攻击各段的伤害骰点数减少本次防御骰的点数。\n【I】 ⁣1d4⁤（防御骰）",
+    "en": "<color=#8CD6EB>Support Defense</color> Skill\n<color=#55D8EF>[On Use]</color> Gain 3 <color=#8CD6EB>Protection</color> and oppose the attack with a Brawl check.\n<color=#A8E96D>[On Clash Win]</color> Both allies avoid the damage. Restore 1 Sanity to the user (up to twice per battle).\n<color=#EE827B>[On Clash Loss]</color> Take the attack in the ally's place. Subtract this defense roll from each damage die of the attack.\n<b><color=#EBCB91>【I】</color></b> 1d4 (defense die)"
+  },
+  "valenna.lucio.Item.885314.Name": {
+    "zh": "教本",
+    "en": "Textbook"
+  },
+  "valenna.lucio.Item.885314.Effects": {
+    "zh": "<color=#55D8EF>[装备时]</color> 造成的⁣伤害-90%⁤。\n<color=#55D8EF>[使用时]</color> ⁣消耗1层充能⁤，恢复全部生命值。战斗中也可使用。",
+    "en": "<color=#55D8EF>[While Equipped]</color> Damage dealt -90%.\n<color=#55D8EF>[On Use]</color> Spend 1 charge to restore all HP. Usable in battle."
+  },
+  "valenna.lucio.Item.885314.Equipment": {
+    "zh": "<color=#55D8EF>[装备时]</color> 造成的⁣伤害-90%⁤。",
+    "en": "<color=#55D8EF>[While Equipped]</color> Damage dealt -90%."
+  },
+  "valenna.lucio.Item.885314.Confirm": {
+    "zh": "装备教本后，造成的伤害降低90%。确定要装备吗？",
+    "en": "Equipping the Textbook reduces damage dealt by 90%. Equip it?"
+  },
+  "valenna.lucio.Item.885314.Use": {
+    "zh": "<color=#55D8EF>[使用时]</color> ⁣消耗1层充能⁤，恢复全部生命值。战斗中也可使用。",
+    "en": "<color=#55D8EF>[On Use]</color> Spend 1 charge to restore all HP. Usable in battle."
+  },
+  "valenna.lucio.Item.885315.Name": {
+    "zh": "巴勒莫教材",
+    "en": "Palermo Manual"
+  },
+  "valenna.lucio.Item.885315.Effects": {
+    "zh": "所有对抗获得⁣1颗奖励骰⁤。对抗成功时，恢复⁣1点精神值⁤。\n每⁣2点⁤斗殴，使自身受到的所有⁣伤害-1%⁤，最多⁣50%⁤。优先于<color=#AAC4D2>护甲</color>等减伤结算，对法术和持续伤害同样生效。",
+    "en": "Gain 1 bonus die on all opposed checks. Restore 1 Sanity on winning an opposed check.\nFor every 2 points of Brawl, reduce all incoming damage by 1%, up to 50%. Applies before <color=#AAC4D2>armor</color> and other mitigation, including against spells and damage over time."
+  },
+  "valenna.lucio.Item.885315.Equipment": {
+    "zh": "所有对抗获得⁣1颗奖励骰⁤。对抗成功时，恢复⁣1点精神值⁤。\n每⁣2点⁤斗殴，使自身受到的所有⁣伤害-1%⁤，最多⁣50%⁤。优先于<color=#AAC4D2>护甲</color>等减伤结算，对法术和持续伤害同样生效。",
+    "en": "Gain 1 bonus die on all opposed checks. Restore 1 Sanity on winning an opposed check.\nFor every 2 points of Brawl, reduce all incoming damage by 1%, up to 50%. Applies before <color=#AAC4D2>armor</color> and other mitigation, including against spells and damage over time."
+  },
+  "valenna.lucio.MythicalItem.885315.Name": {
+    "zh": "巴勒莫教材",
+    "en": "Palermo Manual"
+  },
+  "valenna.lucio.MythicalItem.885315.Effects": {
+    "zh": "所有对抗获得⁣1颗奖励骰⁤。对抗成功时，恢复⁣1点精神值⁤。\n每⁣2点⁤斗殴，使自身受到的所有⁣伤害-1%⁤，最多⁣50%⁤。优先于<color=#AAC4D2>护甲</color>等减伤结算，对法术和持续伤害同样生效。",
+    "en": "Gain 1 bonus die on all opposed checks. Restore 1 Sanity on winning an opposed check.\nFor every 2 points of Brawl, reduce all incoming damage by 1%, up to 50%. Applies before <color=#AAC4D2>armor</color> and other mitigation, including against spells and damage over time."
+  },
+  "valenna.lucio.Buff.885335.Name": {
+    "zh": "援护防御",
+    "en": "Support Defense"
+  },
+  "valenna.lucio.Buff.885335.Description": {
+    "zh": "上限⁣2层⁤。每层使自身受到的所有伤害减少⁣1点⁤。\n友方对抗失败且即将受到单体攻击时，消耗⁣1层⁤，使用<color=#8CD6EB>「我将守护」</color>替其迎击。优先由层数最高的友方援护，层数相同时由速度最快者援护。\n<color=#55D8EF>[回合结束时]</color> 清空。",
+    "en": "Up to 2 stacks. Each stack reduces all damage taken by 1.\nWhen an ally is about to take a single-target hit after losing a clash, spend 1 stack to intercept with I Will Protect. The ally with the most stacks intercepts. Ties go to the faster ally.\n<color=#55D8EF>[Turn End]</color> Remove all stacks."
+  },
+  "valenna.lucio.Buff.885336.Name": {
+    "zh": "守护",
+    "en": "Protection"
+  },
+  "valenna.lucio.Buff.885336.Description": {
+    "zh": "每层使受到的普通伤害减少⁣10%⁤。\n<color=#55D8EF>[回合结束时]</color> 清空。",
+    "en": "Each stack reduces ordinary damage taken by 10%.\n<color=#55D8EF>[Turn End]</color> Remove all stacks."
+  },
+  "valenna.lucio.Buff.885337.Name": {
+    "zh": "迅捷",
+    "en": "Haste"
+  },
+  "valenna.lucio.Buff.885337.Description": {
+    "zh": "每层使⁣速度+10⁤。\n<color=#55D8EF>[回合结束时]</color> 清空。",
+    "en": "Each stack grants +10 Speed.\n<color=#55D8EF>[Turn End]</color> Remove all stacks."
   }
 }

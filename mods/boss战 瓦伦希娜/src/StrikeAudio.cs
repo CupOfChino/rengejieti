@@ -48,6 +48,20 @@ namespace ValennaBattle
             public int group = 0;
             public string subtitle = null;
             [JsonIgnore] public AudioClip Clip;
+            [JsonIgnore] public AudioKind Kind;
+            [JsonIgnore] public bool LucioVoice;
+        }
+
+        private enum AudioKind { Effect, Utterance, Dialogue }
+
+        private static AudioKind Classify(string file, bool hasSubtitle)
+        {
+            if (hasSubtitle || file.StartsWith("卢西奥/语音/", StringComparison.OrdinalIgnoreCase) ||
+                file.StartsWith("师徒对白/", StringComparison.OrdinalIgnoreCase) ||
+                file.StartsWith("技能音频/", StringComparison.OrdinalIgnoreCase)) return AudioKind.Dialogue;
+            if (file.StartsWith("卢西奥/语气词/", StringComparison.OrdinalIgnoreCase) ||
+                file.StartsWith("其他语气词/", StringComparison.OrdinalIgnoreCase)) return AudioKind.Utterance;
+            return AudioKind.Effect;
         }
 
         private static readonly System.Random VariationRandom = new System.Random();
@@ -57,6 +71,7 @@ namespace ValennaBattle
         private readonly List<IDisposable> _captions = new List<IDisposable>();
         private readonly CancellationTokenSource _cancel = new CancellationTokenSource();
         private BattleRole _speaker;
+        private int _skillId;
         private int _next;
         private bool _disposed;
         private double _tailEndsAt;
@@ -64,6 +79,7 @@ namespace ValennaBattle
         internal async Task Load(int skillId, Func<bool> canAnimate, BattleRole speaker)
         {
             _speaker = speaker;
+            _skillId = skillId;
             try
             {
                 string resource = Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(ValennaPlugin.Instance.Info.Location)), "resource");
@@ -83,7 +99,10 @@ namespace ValennaBattle
                         !(cue.volume > 0f && cue.volume <= 100f)) continue;
                     string file = GetSoundPath(soundRoot, cue.file);
                     if (file == null) continue;
-                    if (subtitles.TryGetValue(cue.file.Replace('\\', '/'), out var line))
+                    string relative = cue.file.Replace('\\', '/');
+                    cue.Kind = Classify(relative, subtitles.TryGetValue(relative, out var line));
+                    cue.LucioVoice = cue.Kind != AudioKind.Effect && ValennaEventAudio.IsLucioRecording(relative);
+                    if (line != null)
                         cue.subtitle = line.ForLanguage(cue.subtitle);
                     cue.file = file;
                     if (!(cue.speed >= 0.5f && cue.speed <= 2f)) cue.speed = 1f;
@@ -132,6 +151,12 @@ namespace ValennaBattle
                         variants.Add(key, variant);
                     }
                     cue.Clip = await variant;
+                    if (cue.Clip == null && !_disposed && canAnimate())
+                    {
+                        cue.Clip = await source;
+                        if (cue.Clip != null)
+                            ValennaPlugin.Instance.Warn($"音轨 {Path.GetFileName(cue.file)} 本次以原速播放。");
+                    }
                 }
             }
             catch (Exception error)
@@ -177,7 +202,7 @@ namespace ValennaBattle
             }
         }
 
-        private static string GetSoundPath(string root, string filename)
+        internal static string GetSoundPath(string root, string filename)
         {
             if (string.IsNullOrWhiteSpace(filename) || Path.IsPathRooted(filename)) return null;
             string[] parts = filename.Split('/', '\\');
@@ -224,6 +249,7 @@ namespace ValennaBattle
                     if (!canLoad() || Time.realtimeSinceStartup >= deadline)
                     {
                         request.Abort();
+                        if (canLoad()) ValennaPlugin.Instance.Warn($"音频解码超时 {Path.GetFileName(filename)}");
                         return null;
                     }
                 }
@@ -279,7 +305,12 @@ namespace ValennaBattle
                 {
                     if (!PrefabSingleton<AudioManager>.HasInstance) continue;
                     var manager = PrefabSingleton<AudioManager>.Instance;
-                    uint handle = manager.PlaySound(clip, cue.volume / 100f, false);
+                    float volume = cue.volume / 100f;
+                    uint handle = cue.Kind switch {
+                        AudioKind.Dialogue or AudioKind.Utterance => ValennaEventAudio.PlaySkillVoice(
+                            manager, clip, volume, cue.file, cue.LucioVoice, _skillId, cue.Kind == AudioKind.Dialogue),
+                        _ => manager.PlaySound(clip, volume, false)
+                    };
                     if (handle == 0) continue;
                     _playing.Add((manager, handle));
                     // 给最后一个混音缓冲留出时间，再销毁解码后的 Clip。

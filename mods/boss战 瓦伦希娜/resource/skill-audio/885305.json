@@ -1,0 +1,28 @@
+{
+  "cues": [
+    {
+      "file": "卢西奥/音效/技能3 猎人/Thumbsword_3_3.ogg",
+      "at": 0.192,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    },
+    {
+      "file": "卢西奥/语气词/01-4/9SV-BAT7-01-4.ogg",
+      "at": 0.33,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    },
+    {
+      "file": "卢西奥/音效/技能1 巴勒莫之剑/Thumbsword_1_3.ogg",
+      "at": 0.53,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    }
+  ]
+}

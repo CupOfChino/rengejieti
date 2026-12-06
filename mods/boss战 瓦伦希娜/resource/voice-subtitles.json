@@ -131,6 +131,192 @@
       "text": "呃！",
       "id": "9SV-BAT8-11-2",
       "en": "Shit!"
+    },
+    {
+      "file": "卢西奥/语音/解鹿/收招/9SV-BAT7-00.ogg",
+      "text": "演示已完成。",
+      "id": "9SV-BAT7-00",
+      "en": "Demonstration complete."
+    },
+    {
+      "file": "卢西奥/语音/解鹿/收招/9SV-BAT7-00-01.ogg",
+      "text": "演示已完成。",
+      "id": "9SV-BAT7-00-01",
+      "en": "Demonstration complete."
+    },
+    {
+      "file": "卢西奥/语音/解鹿/演示/9SV-BAT7-00-02.ogg",
+      "text": "请观察这份角度、速度与精确的轨迹，随后回想起来。",
+      "id": "9SV-BAT7-00-02",
+      "en": "Observe the angle, speed, and the precise arc with which I swing the sword. Let it jog your memories."
+    },
+    {
+      "file": "卢西奥/语音/解鹿/宣告/9SV-BAT7-00-04.ogg",
+      "text": "巴勒莫解体剑术。解鹿！",
+      "id": "9SV-BAT7-00-04",
+      "en": "Witness a demonstration of the Palermitan dismantling technique. Sezionatura di Cervo!"
+    },
+    {
+      "file": "卢西奥/语音/解鹿/宣告/9SV-BAT7-00-05.ogg",
+      "text": "巴勒莫解体剑术。解鹿！",
+      "id": "9SV-BAT7-00-05",
+      "en": "Witness a demonstration of the Palermitan dismantling technique. Sezionatura di Cervo!"
+    },
+    {
+      "file": "卢西奥/语音/解鹿/对抗失败/9SV-BAT7-02.ogg",
+      "text": "我还，没能完成。",
+      "id": "9SV-BAT7-02",
+      "en": "Apologies... I am yet incomplete."
+    },
+    {
+      "file": "卢西奥/语音/解鹿/对抗失败/9SV-BAT7-02-01.ogg",
+      "text": "我还，没能完成。",
+      "id": "9SV-BAT7-02-01",
+      "en": "Apologies... I am yet incomplete."
+    },
+    {
+      "file": "卢西奥/语音/指定目标/一对一决斗/9SV-BAT7-03.ogg",
+      "text": "如果是一对一决斗，对修习巴勒莫的我有利。",
+      "id": "9SV-BAT7-03",
+      "en": "In one-on-one duels, my Palermitan Style has the advantage."
+    },
+    {
+      "file": "卢西奥/语音/指定目标/逐个解决/9SV-BAT7-03-01.ogg",
+      "text": "一人接一人，切实地解决。",
+      "id": "9SV-BAT7-03-01",
+      "en": "Slowly but surely, one-by-one."
+    },
+    {
+      "file": "卢西奥/语音/指定目标/逐个解决/9SV-BAT7-03-02.ogg",
+      "text": "一人接一人，切实地解决。",
+      "id": "9SV-BAT7-03-02",
+      "en": "Slowly but surely, one-by-one."
+    },
+    {
+      "file": "卢西奥/语音/指定目标/对抗成功/9SV-BAT7-04.ogg",
+      "text": "虽然技术不错，但我也基本习惯了。",
+      "id": "9SV-BAT7-04",
+      "en": "Excellent technique, but it's become all too predictable."
+    },
+    {
+      "file": "卢西奥/语音/环指人偶/击杀/9SV-BAT7-05.ogg",
+      "text": "……虽然是借来的道具，但比预想中更有用处。",
+      "id": "9SV-BAT7-05",
+      "en": "... These borrowed tools have proved their unexpected yet welcome usefulness."
+    },
+    {
+      "file": "卢西奥/语音/良秀/对抗成功/9SV-BAT7-06.ogg",
+      "text": "那样不对。请观察我的姿势，再试一次。",
+      "id": "9SV-BAT7-06",
+      "en": "Incorrect. Observe my demonstration of the form, and try again."
+    },
+    {
+      "file": "卢西奥/语音/良秀/对抗失败/9SV-BAT7-07.ogg",
+      "text": "很好。不过仍然有需要纠正的姿势……",
+      "id": "9SV-BAT7-07",
+      "en": "Excellent. But your form needs some additional correction..."
+    },
+    {
+      "file": "卢西奥/语音/指定目标/迎战/9SV-BAT7-08.ogg",
+      "text": "那个人，由我来对付。",
+      "id": "9SV-BAT7-08",
+      "en": "I will face this enemy."
+    },
+    {
+      "file": "卢西奥/语音/指定目标/迎战/9SV-BAT7-08-01.ogg",
+      "text": "那个人，由我来对付。",
+      "id": "9SV-BAT7-08-01",
+      "en": "I will face this enemy."
+    },
+    {
+      "file": "卢西奥/语音/我将守护/援护防御/9SV-BAT7-09-1.ogg",
+      "text": "不会让你过去的。",
+      "id": "9SV-BAT7-09-1",
+      "en": "You will not get past me."
+    },
+    {
+      "file": "卢西奥/语音/我将守护/援护防御/9SV-BAT7-09-1-01.ogg",
+      "text": "不会让你过去的。",
+      "id": "9SV-BAT7-09-1-01",
+      "en": "You will not get past me."
+    },
+    {
+      "file": "卢西奥/语音/指定目标/职责/9SV-BAT7-09-2.ogg",
+      "text": "我只是履行自己的职责罢了。",
+      "id": "9SV-BAT7-09-2",
+      "en": "I'm doing my part."
+    },
+    {
+      "file": "卢西奥/语音/指定目标/职责/9SV-BAT7-09-2-01.ogg",
+      "text": "我只是履行自己的职责罢了。",
+      "id": "9SV-BAT7-09-2-01",
+      "en": "I'm doing my part."
+    },
+    {
+      "file": "师徒对白/重伤/S903V-817.ogg",
+      "text": "卢西奥，可别因为身上区区那点小伤一瘸一拐的。",
+      "id": "S903V-817",
+      "en": "Lucio, stop limping around. That wound's nothing serious."
+    },
+    {
+      "file": "师徒对白/重伤/S903V-818.ogg",
+      "text": "是，师父。",
+      "id": "S903V-818",
+      "en": "Yes, Master."
+    },
+    {
+      "file": "师徒对白/协同攻击/S903V-1146.ogg",
+      "text": "我都已经说过多少次了，别管那些没用的地方，心脏！瞄准心脏啊！",
+      "id": "S903V-1146",
+      "en": "How many times do I have to remind you? Forget all the useless flourishing and just go for the heart! The heart!"
+    },
+    {
+      "file": "师徒对白/协同攻击/S903V-1155.ogg",
+      "text": "刺穿心脏！让你刺穿那个混账东西的心脏你没听到吗！",
+      "id": "S903V-1155",
+      "en": "Stab the heart in front of you! Stab that bastard's heart! Now!"
+    },
+    {
+      "file": "师徒对白/阵亡/S903V-1175.ogg",
+      "text": "喂，卢西奥！",
+      "id": "S903V-1175",
+      "en": "Hey, Lucio!"
+    },
+    {
+      "file": "师徒对白/阵亡/S903V-1176.ogg",
+      "text": "张开嘴回我句话。",
+      "id": "S903V-1176",
+      "en": "Don't you dare ignore me. Say something."
+    },
+    {
+      "file": "师徒对白/阵亡/S903V-1177.ogg",
+      "text": "你这废物连自己任务的四分之一都没完成呢。谁准你擅自先走一步了？",
+      "id": "S903V-1177",
+      "en": "Lazy little shit! You haven't even done a quarter of what you're meant to do. Who said you could lie down there like you're done?!"
+    },
+    {
+      "file": "师徒对白/阵亡/S903V-1180.ogg",
+      "text": "啊……",
+      "id": "S903V-1180",
+      "en": "... Ah..."
+    },
+    {
+      "file": "师徒对白/阵亡/S903V-1181.ogg",
+      "text": "你……你……",
+      "id": "S903V-1181",
+      "en": "Wha... what..."
+    },
+    {
+      "file": "师徒对白/阵亡/S903V-1182.ogg",
+      "text": "你这……杀千刀的臭虫，你以为自己举着的是什么！",
+      "id": "S903V-1182",
+      "en": "What the fuck have you done, vermin?!"
+    },
+    {
+      "file": "师徒对白/阵亡/S903V-1184.ogg",
+      "text": "你……你这恶心的畜生……！",
+      "id": "S903V-1184",
+      "en": "You... disgusting little shit...!"
     }
   ]
 }

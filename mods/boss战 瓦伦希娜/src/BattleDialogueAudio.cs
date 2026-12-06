@@ -1,0 +1,187 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using Game;
+using Newtonsoft.Json;
+using UnityEngine;
+
+namespace ValennaBattle
+{
+    internal sealed partial class ValennaEventAudio
+    {
+        private sealed class Line
+        {
+            public string speaker = null, file = null;
+            public float pauseBefore = 0;
+        }
+
+        private sealed class Announcement
+        {
+            public bool enabled = true;
+            public bool pickOne = false;
+            public int chance = 100;
+            public Line[] lines = Array.Empty<Line>();
+        }
+
+        private readonly string _resource;
+        private readonly Dictionary<string, Announcement> _events;
+        private readonly HashSet<string> _lucioLines;
+        private sealed class Conversation
+        {
+            internal (AudioManager Manager, uint Handle) Voice;
+            internal IDisposable Caption;
+        }
+
+        private Conversation _conversation;
+        private (AudioManager Manager, uint Handle) _prescienceVoice;
+        private readonly List<(AudioManager Manager, uint Handle)> _skillVoices = new();
+        private bool CanSpeak => IsActive() && !_fight.IsFightOver && !BattleHelper.GameOptionIsBreak;
+        private bool Busy => _conversation != null || _skillVoices.Exists(IsPlaying);
+
+        private static Dictionary<string, Announcement> ReadEvents(string root)
+        {
+            try
+            {
+                var text = File.ReadAllText(Path.Combine(root, "battle-dialogue.json"));
+                return JsonConvert.DeserializeObject<Dictionary<string, Announcement>>(text) ??
+                    new Dictionary<string, Announcement>();
+            }
+            catch (Exception error)
+            {
+                ValennaPlugin.Instance.Warn($"战斗对白配置读取失败。{error.Message}");
+                return new Dictionary<string, Announcement>();
+            }
+        }
+
+        internal static bool Announce(string key, BattleRole valencina, BattleRole lucio = null)
+        {
+            _ = Prepare();
+            var bank = _current;
+            if (bank == null || !bank.CanSpeak || !bank._events.TryGetValue(key, out var item) ||
+                item?.enabled != true || item.lines == null || item.lines.Length == 0 ||
+                (item.chance < 100 && Random.Next(100) >= item.chance)) return false;
+            if (bank.Busy)
+            {
+                ValennaPlugin.Instance.Report($"战斗对白 {key} 跳过，上一句仍在播放。");
+                return false;
+            }
+            var lines = item.pickOne ? new[] { item.lines[Random.Next(item.lines.Length)] } : item.lines;
+            bank.StartLines(lines, valencina, lucio);
+            return true;
+        }
+
+        // 技能轨自己释放各自的尾音。对白需要看到仍在播放的每个技能句柄。
+        internal static bool IsLucioRecording(string relative) =>
+            relative.StartsWith("卢西奥/", StringComparison.OrdinalIgnoreCase) || _current?._lucioLines.Contains(relative) == true;
+
+        internal static uint PlaySkillVoice(AudioManager manager, AudioClip clip, float volume, string file,
+            bool lucio, int skillId, bool hasWords)
+        {
+            _ = Prepare();
+            var bank = _current;
+            if (bank != null && !bank.CanSpeak) return 0;
+            bool prescience = skillId == ValennaKit.PrescienceSkillId;
+            if (bank != null && (IsPlaying(bank._prescienceVoice) || (prescience && bank.Busy)))
+            {
+                ValennaPlugin.Instance.Report($"技能语音 {Path.GetFileName(file)} 跳过，上一句仍在播放。");
+                return 0;
+            }
+            bank?.StopConversation();
+            uint handle = hasWords ? PlayVoice(manager, clip, volume, file, lucio) : PlayRecording(manager, clip, volume, lucio);
+            if (handle != 0 && bank != null)
+            {
+                bank._skillVoices.Add((manager, handle));
+                if (prescience) bank._prescienceVoice = (manager, handle);
+            }
+            return handle;
+        }
+
+        internal static uint PlayRecording(AudioManager manager, AudioClip clip, float volume, bool lucio)
+        {
+            uint handle = manager.PlaySound(clip, volume, false, isVoice: true);
+            if (!lucio || handle == 0 || manager.VoiceVolume <= 0f) return handle;
+            var voice = FindSound(manager, handle);
+            if (voice?.Source != null)
+            {
+                // 只改此播放句柄。下一次从原版池中取出时，PlaySound 会重新指定混音组和音量。
+                voice.Source.outputAudioMixerGroup = manager.Mixer?.FindMatchingGroups("Master")
+                    .FirstOrDefault(group => group.name == "Master");
+                voice.Source.volume = volume;
+            }
+            return handle;
+        }
+
+        private static uint PlayVoice(AudioManager manager, AudioClip clip, float volume, string file, bool lucio)
+        {
+            uint handle = PlayRecording(manager, clip, volume, lucio);
+            string name = Path.GetFileName(file);
+            if (handle == 0) ValennaPlugin.Instance.Warn($"语音未取得播放句柄 {name}");
+            else ValennaPlugin.Instance.Report($"语音起播 {name}，{(lucio && manager.VoiceVolume > 0f ? "卢西奥独立音量 100%" : $"游戏语音音量 {manager.VoiceVolume:P0}")}，音轨音量 {volume:P0}。");
+            return handle;
+        }
+
+        private void TryPlayFromPool(BattleRole role, string[] pool, bool prescience = false)
+        {
+            if (!CanSpeak || Busy || role?.Model == null) return;
+            if (pool.Length > 0)
+                StartLines(new[] { new Line { speaker = "valencina", file = pool[Random.Next(pool.Length)] } }, role, null, prescience);
+        }
+
+        private void StartLines(Line[] lines, BattleRole valencina, BattleRole lucio, bool prescience = false)
+        {
+            // 同步占位，包括加载首句、换人应答和句间留白；没有等待播放的队列。
+            _conversation = new Conversation();
+            _ = RunLines(_conversation, lines, valencina, lucio, prescience);
+        }
+
+        private void StopConversation()
+        {
+            var group = _conversation;
+            if (group == null) return;
+            _conversation = null;
+            if (IsPlaying(group.Voice)) group.Voice.Manager.StopSound(group.Voice.Handle);
+            group.Caption?.Dispose();
+            group.Caption = null;
+        }
+
+        private async Task RunLines(Conversation group, Line[] lines, BattleRole valencina, BattleRole lucio, bool prescience)
+        {
+            try
+            {
+                // 先发起本组解码，换句时沿用已加载的录音，第三句后的停顿从实际结束处算起。
+                foreach (var line in lines)
+                {
+                    if (_files.TryGetValue(line.file, out var prior) &&
+                        (!prior.IsCompleted || prior.Status == TaskStatus.RanToCompletion && prior.Result != null)) continue;
+                    string path = StrikeAudio.GetSoundPath(Path.Combine(_resource, "sound"), line.file);
+                    if (path == null) { ValennaPlugin.Instance.Warn($"战斗对白音频缺失 {line.file}"); return; }
+                    _files[line.file] = Load(path, false);
+                }
+                foreach (var line in lines)
+                {
+                    var speaker = line.speaker switch { "lucio" => lucio, "valencina" => valencina, _ => null };
+                    double after = AudioSettings.dspTime + Math.Max(0f, line.pauseBefore);
+                    var clip = await _files[line.file];
+                    while (_conversation == group && CanSpeak && AudioSettings.dspTime < after) await new WaitForEndOfFrame();
+                    if (_conversation != group || !CanSpeak || clip == null || !LucioBattle.IsPresent(speaker) || speaker.Model == null ||
+                        !PrefabSingleton<AudioManager>.HasInstance) return;
+                    var manager = PrefabSingleton<AudioManager>.Instance;
+                    uint handle = PlayVoice(manager, clip, 1f, line.file, line.speaker == "lucio");
+                    if (handle == 0) return;
+                    group.Voice = (manager, handle);
+                    if (prescience) _prescienceVoice = group.Voice;
+                    if (_subtitles.TryGetValue(line.file, out var sub))
+                        group.Caption = StrikeVoiceCaption.Show(speaker, sub.ForLanguage(), clip.length);
+                    while (_conversation == group && CanSpeak && IsPlaying(group.Voice)) await new WaitForEndOfFrame();
+                    if (_conversation != group) return;
+                    group.Caption?.Dispose();
+                    group.Caption = null;
+                }
+            }
+            catch (Exception error) { ValennaPlugin.Instance.Warn($"战斗对白播放失败。{error.Message}"); }
+            finally { if (_conversation == group) StopConversation(); }
+        }
+    }
+}

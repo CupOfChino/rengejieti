@@ -18,6 +18,9 @@ namespace ValennaBattle
         private static bool IsVodka(MOD_Dynamic_Item item) =>
             ValennaKit.IsItem(item, StrikeProfiles.VodkaId) || ValennaKit.IsItem(item, ValennaBossEncounter.Vodka);
 
+        private static bool ReducesOutgoingDamage(MOD_Dynamic_Item item) =>
+            IsVodka(item) || ValennaKit.IsItem(item, LucioBooks.TextbookId);
+
         [HarmonyPatch(typeof(UIItemManagementPanel), "_GetCanUseItemsInBattle")]
         private static class EquippedSupplies
         {
@@ -27,7 +30,7 @@ namespace ValennaBattle
                 if (data?.Equips == null || __result == null) return;
                 // 战斗道具列表默认只显示背包，穿戴在身上的补给也可直接使用。
                 foreach (var item in data.Equips)
-                    if ((ValennaKit.IsCigar(item) || IsVodka(item)) && item.GetCharge(data) > 0 &&
+                    if ((ValennaKit.IsCigar(item) || ReducesOutgoingDamage(item)) && item.GetCharge(data) > 0 &&
                         item.CheckCanUseInBattle() && !__result.Contains(item)) __result.Add(item);
             }
         }
@@ -41,10 +44,14 @@ namespace ValennaBattle
                 var damage = __1?.Data?.CauseDamageChangePercentData;
                 if (damage == null || damage.Records.Exists(record => record.SourceKey == DamagePenaltyKey)) return;
 
-                if (__1.Data.Equips?.Exists(IsVodka) != true) return;
+                var equips = __1.Data.Equips;
+                if (equips == null) return;
+                int penalties = equips.Exists(IsVodka) ? 1 : 0;
+                if (equips.Exists(item => ValennaKit.IsItem(item, LucioBooks.TextbookId))) penalties++;
+                if (penalties == 0) return;
 
                 // 原版先用 float 算 1 + 倍率再向上取整，向下邻近的 -90% 避免 10 点伤害被进到 2。
-                damage.Add(DamagePenaltyKey, false, -0.90000004f, 0, 0, DamageTypes);
+                damage.Add(DamagePenaltyKey, false, -0.90000004f * penalties, 0, 0, DamageTypes);
                 __state = damage;
             }
 

@@ -14,13 +14,13 @@ namespace ValennaBattle
 {
     [BepInDependency("codex.depersonal.xineditor", BepInDependency.DependencyFlags.HardDependency)]
     [BepInDependency("codex.depersonal.custombattlebg", BepInDependency.DependencyFlags.HardDependency)]
-    [BepInPlugin("ttrpg.valenna-battle", "boss战 瓦伦希娜", "0.5.33")]
+    [BepInPlugin("ttrpg.valenna-battle", "boss战 瓦伦希娜", "0.5.41")]
     [BepInDependency("codex.depersonal.duoactionslot", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("codex.depersonal.attacktargetvisualizer", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class ValennaPlugin : BaseUnityPlugin
     {
         internal const int PartnerId = 885101;
-        private const int HeartPreviewId = 885140;
+        internal const int HeartPreviewId = 885140;
         private const int CustomHeartId = 880901;
         private const string SkillSource = "valenna_palermo";
 
@@ -43,6 +43,8 @@ namespace ValennaBattle
             ValennaEyeEquipment.ListenForModuleEntry();
             ValennaEventAudio.Update();
         }
+
+        private void LateUpdate() => LucioShows.UpdateIdle();
 
         private void OnDestroy()
         {
@@ -68,9 +70,18 @@ namespace ValennaBattle
         {
             private static void Prefix(List<SkillInfoElementData> __0, EBattleActionType __1)
             {
-                if (__1 != EBattleActionType.Attack || __0 == null) return;
+                if (__0 == null || (__1 != EBattleActionType.Attack && __1 != EBattleActionType.Skill)) return;
+                BattleRole actor = BattleHelper.BattleHeroInfo;
+                if (LucioShows.IsPartner(actor))
+                {
+                    if (__1 == EBattleActionType.Attack)
+                        __0.RemoveAll(entry => !LucioShows.IsAttackSkill(entry?.Skill?.Id ?? 0));
+                    return;
+                }
+                __0.RemoveAll(entry => LucioShows.IsSkill(entry?.Skill?.Id ?? 0));
+                if (__1 != EBattleActionType.Attack) return;
 
-                bool hasTrait = HasPalermo(BattleHelper.BattleHeroInfo);
+                bool hasTrait = HasPalermo(actor);
                 // 这里拿到的是当前行动槽用于创建按钮的临时列表。
                 __0.RemoveAll(entry =>
                 {
@@ -172,6 +183,7 @@ namespace ValennaBattle
             {
                 await original;
                 if (!StrikeSequence.CanHit(role)) return;
+                await BattleDialogue.BeforeRound(role);
                 await ValennaPrescience.RestoreEye(role);
                 await ValennaHunt.BeforeRound(role);
             }
@@ -202,6 +214,11 @@ namespace ValennaBattle
                 await original;
                 try
                 {
+                    if (LucioShows.IsPartner(role))
+                    {
+                        await LucioKit.RefreshTraits(role);
+                        await LucioShows.BindSkills(role);
+                    }
                     await ValennaKit.UpgradePartner(role);
                     if (IsValennaPartner(role))
                     {
@@ -248,7 +265,7 @@ namespace ValennaBattle
         {
             private static void Prefix(BattleFightContent __instance)
             {
-                ValennaHunt.ResetForRestart(__instance);
+                ValennaHunt.EndBattle(__instance);
                 StrikeSequence.StopForRestart(__instance);
                 PrescienceDisplay.StopForRestart(__instance);
                 ValennaEventAudio.Clear();

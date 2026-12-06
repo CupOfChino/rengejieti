@@ -1,0 +1,1698 @@
+{
+  "Data": {
+    "__type": "RoleModelData,Assembly-CSharp",
+    "value": {
+      "ModelName": "lucio_partner_model",
+      "MoveStates": [
+        {
+          "MoveType": 1,
+          "Anim": null,
+          "MoveSound": {
+            "IntervalTime": 0.6,
+            "AudioData": {
+              "AudioRes": "Sound/Audio/FX/Footsteps/FOOTSTEP_Trainers_Wood_Boards_Walk_RR1_mono",
+              "AudioReference": {
+                "ReferenceType": 2,
+                "Key": "FOOTSTEP_Trainers_Wood_Boards_Walk_RR1_mono"
+              },
+              "Volume": 1,
+              "FadeTime": 0
+            }
+          }
+        },
+        {
+          "MoveType": 2,
+          "Anim": null,
+          "MoveSound": {
+            "IntervalTime": 0.4,
+            "AudioData": {
+              "AudioRes": "Sound/Audio/FX/Footsteps/FOOTSTEP_Trainers_Wood_Boards_Walk_RR6_mono",
+              "AudioReference": {
+                "ReferenceType": 2,
+                "Key": "FOOTSTEP_Trainers_Wood_Boards_Walk_RR6_mono"
+              },
+              "Volume": 1,
+              "FadeTime": 0
+            }
+          }
+        }
+      ],
+      "Speaker": "卢西奥",
+      "HeadIcons": [
+        {
+          "MatchParames": [],
+          "Type": 0,
+          "Offset": {
+            "y": 0,
+            "x": 0
+          },
+          "Icon": null,
+          "IconResference": {
+            "ReferenceType": 1001,
+            "Key": "lucio_partner_portrait"
+          }
+        }
+      ],
+      "PointPosDatas": [
+        {
+          "AnimKeys": [
+            "idle",
+            "battle_idle",
+            "lucio_duel_ready",
+            "walk",
+            "move",
+            "attack",
+            "guard",
+            "gethit",
+            "hurt",
+            "dodge",
+            "death",
+            "coma",
+            "lucio_pose_idle",
+            "lucio_pose_move",
+            "lucio_pose_gud",
+            "lucio_pose_dmg",
+            "lucio_pose_miss",
+            "lucio_pose_dead",
+            "lucio_pose_retire",
+            "lucio_pose_skill1_2",
+            "lucio_pose_skill1_3",
+            "lucio_pose_skill1_4",
+            "lucio_pose_skill1_5",
+            "lucio_pose_skill1_6",
+            "lucio_pose_skill1_7",
+            "lucio_pose_skill1_8",
+            "lucio_pose_skill2_2",
+            "lucio_pose_skill2_3",
+            "lucio_pose_skill2_4",
+            "lucio_pose_skill2_5",
+            "lucio_pose_skill2_6",
+            "lucio_pose_skill2_7",
+            "lucio_pose_skill3_3",
+            "lucio_pose_skill3_4",
+            "lucio_pose_skill3_5",
+            "lucio_pose_skill3_6",
+            "lucio_pose_skill3_7",
+            "lucio_pose_skill3_8",
+            "lucio_pose_skill3_9",
+            "lucio_pose_skill3_10",
+            "lucio_pose_skill3_11_12"
+          ],
+          "HeadPos": {
+            "x": 0,
+            "y": 0.74,
+            "z": 0
+          },
+          "CenterPos": {
+            "x": 0,
+            "y": 0.43,
+            "z": 0
+          },
+          "BasePos": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Col_Center": {
+            "x": 0,
+            "y": 0.4,
+            "z": 0
+          },
+          "Col_Size": {
+            "x": 0.34,
+            "y": 0.8,
+            "z": 0
+          },
+          "Shadow_Pos": {
+            "x": 0,
+            "y": 0.01,
+            "z": 0
+          },
+          "Shadow_Size": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "ExtendPointActive": false
+        },
+        {
+          "AnimKeys": [
+            "death"
+          ],
+          "HeadPos": {
+            "x": 0.411,
+            "y": 0.208,
+            "z": 0
+          },
+          "CenterPos": {
+            "x": 0,
+            "y": 0.081,
+            "z": 0
+          },
+          "BasePos": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Col_Center": {
+            "x": 0,
+            "y": 0.4,
+            "z": 0
+          },
+          "Col_Size": {
+            "x": 0.34,
+            "y": 0.8,
+            "z": 0
+          },
+          "Shadow_Pos": {
+            "x": 0.0308,
+            "y": 0.0616,
+            "z": 0
+          },
+          "Shadow_Size": {
+            "x": 2.046731,
+            "y": 0.9585925,
+            "z": 1
+          },
+          "ExtendPointActive": false
+        }
+      ],
+      "AnimationList": [
+        {
+          "Key": "idle",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.125,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_01"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_02"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_03"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_04"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_05"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_06"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_07"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_08"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_09"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_10"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_11"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_12"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_13"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_14"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_15"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_16"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_17"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_18"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_19"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_20"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_21"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_22"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_23"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "battle_idle",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.125,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_01"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_02"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_03"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_04"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_05"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_06"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_07"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_08"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_09"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_10"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_11"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_12"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_13"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_14"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_15"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_16"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_17"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_18"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_19"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_20"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_21"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_22"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle_breath_23"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_duel_ready",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.125,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_ready_breath_00"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_ready_breath_01"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_ready_breath_02"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_ready_breath_03"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_ready_breath_04"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_ready_breath_05"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_ready_breath_06"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_ready_breath_07"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_ready_breath_08"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_ready_breath_09"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_ready_breath_10"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_ready_breath_11"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_ready_breath_12"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_ready_breath_13"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_ready_breath_14"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_ready_breath_15"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_ready_breath_16"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_ready_breath_17"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_ready_breath_18"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_ready_breath_19"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_ready_breath_20"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_ready_breath_21"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_ready_breath_22"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_ready_breath_23"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "walk",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_move"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "move",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_move"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "attack",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_skill2_2"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "guard",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_gud"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "gethit",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_dmg"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "hurt",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_dmg"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "dodge",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_miss"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "death",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_retire"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "coma",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_retire"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_idle",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_idle"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_move",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_move"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_gud",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_gud"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_dmg",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_dmg"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_miss",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_miss"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_dead",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_dead"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_retire",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_retire"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_skill1_2",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_skill1_2"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_skill1_3",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_skill1_3"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_skill1_4",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_skill1_4"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_skill1_5",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_skill1_5"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_skill1_6",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_skill1_6"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_skill1_7",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_skill1_7"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_skill1_8",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_skill1_8"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_skill2_2",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_skill2_2"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_skill2_3",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_skill2_3"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_skill2_4",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_skill2_4"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_skill2_5",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_skill2_5"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_skill2_6",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_skill2_6"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_skill2_7",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_skill2_7"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_skill3_3",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_skill3_3"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_skill3_4",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_skill3_4"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_skill3_5",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_skill3_5"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_skill3_6",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_skill3_6"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_skill3_7",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_skill3_7"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_skill3_8",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_skill3_8"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_skill3_9",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_skill3_9"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_skill3_10",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_skill3_10"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "lucio_pose_skill3_11_12",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.16,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "lucio_pose_skill3_11_12"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        }
+      ],
+      "DefaultName": "idle",
+      "CurrentPlayAnimKey": "idle",
+      "IsAwakePlay": true,
+      "AnimSpeed": 1,
+      "IsRandomNoise": false,
+      "DeathOpts": [],
+      "ShadowSize": {
+        "x": 1,
+        "y": 1
+      },
+      "ShadowPos": {
+        "x": 0,
+        "y": 0.01
+      },
+      "BackPos": {
+        "x": -0.17,
+        "y": 0.4
+      },
+      "BasePos": {
+        "x": 0,
+        "y": 0
+      },
+      "CenterPos": {
+        "x": 0,
+        "y": 0.4
+      },
+      "FrontPos": {
+        "x": 0.17,
+        "y": 0.4
+      },
+      "HeadPos": {
+        "x": 0,
+        "y": 0.8
+      },
+      "ModelBoxColiderSize": {
+        "x": 0.34,
+        "y": 0.8
+      },
+      "ModelBoxColiderCenter": {
+        "x": 0,
+        "y": 0.4
+      },
+      "IsShowPre": true,
+      "PreAnimName": null,
+      "EditorSheetKey": null
+    }
+  }
+}

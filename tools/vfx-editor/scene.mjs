@@ -1,4 +1,5 @@
 import {anchors, anchorLabels, width, height, drawLayer, frameAt, previewDuration} from './animation.mjs';
+import {lucioFramesPerSecond, lucioHeight, lucioMotion, drawLucioEchoes, drawLucioEffects} from './lucio-preview.mjs';
 
 export const sides = ['left','right'];
 export const sideLabel = {left:'左侧',right:'右侧',center:'画面中央'};
@@ -28,6 +29,7 @@ export const actionLabel = {hidden:'离开画面',idle:'待机',battle_idle:'战
   valenna_finish_spin:'回旋斩',valenna_finish_brace:'回身举铳',valenna_finish_insert:'平剑刺入',
   valenna_finish_pin:'抵住蓄光',valenna_prescience_dodge:'预知闪避'};
 for(const id of [885121,885124,885125,885126,885127,885128])actionLabel['valenna_draw_'+id]='眼、鞘起光';
+Object.assign(actionLabel,{lucio_pose_idle:'站姿',lucio_pose_move:'冲步',lucio_pose_gud:'架刀',lucio_duel_ready:'解鹿蓄势'});
 
 export const modelFor = (project,side) => side==='right' ? project.rightModel : project.model;
 export const actorClip = (model, action) => Object.hasOwn(model?.clips??{},action) ? model.clips[action] : model;
@@ -48,6 +50,7 @@ export function stageAnchors(project, side) {
 }
 
 export function sceneDuration(project, assetFor) {
+  if(project.lucio)return Math.max(project.lucio.length/lucioFramesPerSecond(project.lucio),...project.layers.map(layer=>layer.start+layer.duration));
   let length=previewDuration(project,assetFor(project.model));
   for(const side of sides){
     const model=assetFor(modelFor(project,side));
@@ -57,7 +60,7 @@ export function sceneDuration(project, assetFor) {
     for(const [index,cue] of cues.entries()){
       if(cue===actor&&cue.action==='idle')continue;
       const resting=cue.action==='idle'||cue.action==='hidden'||(cue!==actor&&cue.action==='battle_idle');
-      const duration=resting?0:clipDuration(actorClip(model,cue.action));
+      const duration=resting?0:cue.hold??clipDuration(actorClip(model,cue.action));
       length=Math.max(length,Math.min(cue.at+duration,cues[index+1]?.at??Infinity));
     }
     if(!project.layers.length&&actor.action==='idle')length=Math.max(length,clipDuration(model));
@@ -65,12 +68,18 @@ export function sceneDuration(project, assetFor) {
   return length;
 }
 
-export function actorFrame(model, actor, time, idleTime) {
-  if(!model)return null;
-  let action=actor.action, at=action==='idle'?0:actor.at;
+export function actorPoseAt(actor,time) {
+  let cue=actor, at=actor.action==='idle'?0:actor.at;
   for(const next of actor.cues??[]){
-    if(next.at<=time&&(at>time||next.at>=at)){action=next.action;at=next.at;}
+    if(next.at<=time+1e-8&&(at>time||next.at>=at)){cue=next;at=next.at;}
   }
+  if(cue.hold!==undefined&&time-at>=cue.hold)return {...actor,action:'idle',at:0};
+  return {...cue,at};
+}
+
+export function actorFrame(model, actor, time, idleTime, pose=actorPoseAt(actor,time)) {
+  if(!model)return null;
+  const {action,at}=pose;
   if(action==='hidden')return null;
   const clip=actorClip(model,action);
   const elapsed=time-at;
@@ -87,6 +96,7 @@ export function sampleTimes(project, time, length) {
       if(cue.action!=='idle')points.push(cue.at,cue.at+.14);
   }
   for(const layer of project.layers.slice(0,3))points.push(layer.start+layer.duration*.25);
+  for(const [frame] of project.lucio?.contacts??[])points.push(frame/lucioFramesPerSecond(project.lucio));
   for(const t of [.25,.5,.75])if(points.length<8)points.push(length*t);
   const unique=[...new Set(points.map(t=>Math.round(Math.min(length,Math.max(0,t))*100)/100))].sort((a,b)=>a-b);
   if(unique.length<=8)return unique;
@@ -96,14 +106,28 @@ export function sampleTimes(project, time, length) {
 export function scenePlacements(project,time,idleTime,{assetFor,layoutActor}) {
   const positions=Object.fromEntries([...sides,'center'].map(side=>[side,stageAnchors(project,side)]));
   const layouts={};
+  let motion;
+  if(project.lucio){
+    const models=sides.map(side=>assetFor(modelFor(project,side)));
+    const standing=sides.map((side,i)=>layoutActor?.(models[i],{...project.actors[side],action:'idle',cues:[]},positions[side].feet,0,0));
+    motion=lucioMotion(project,positions,standing[0]?.w??lucioHeight*.83,standing[1]?.w??lucioHeight*.83);
+    const frame=Math.min(project.lucio.length,time*lucioFramesPerSecond(project.lucio)+1e-7);
+    const feet=[motion.sourceAt(frame),motion.targetAt(frame)];
+    for(const [i,side] of sides.entries()){
+      const point=feet[i];
+      positions[side]={feet:point,body:{x:point.x,y:point.y-lucioHeight*.49},head:{x:point.x,y:point.y-lucioHeight}};
+    }
+  }
   if(layoutActor)for(const side of sides){
     const model=modelFor(project,side);
     if(!model)continue;
-    const layout=layoutActor(assetFor(model),project.actors[side],positions[side].feet,time,idleTime);
+    const flip=motion?(side==='left'?motion.facingAt(time*lucioFramesPerSecond(project.lucio))>0:
+      project.actors[side].flip!==(motion.direction<0)):undefined;
+    const layout=layoutActor(assetFor(model),project.actors[side],positions[side].feet,time,idleTime,flip);
     layouts[side]=layout;
     if(layout)Object.assign(positions[side],layout.points);
   }
-  return {positions,layouts};
+  return {positions,layouts,motion};
 }
 
 let previousCaption='',captionLines=[],captionHalfWidth=0;
@@ -138,7 +162,9 @@ export function drawScene(context,project,time,idleTime,{assetFor,imageFor,drawA
   context.fillStyle=project.stage?.background??'#17201e';
   context.fillRect(0,0,width,height);
   const characters=sides.filter(side=>modelFor(project,side));
-  const {positions,layouts}=scenePlacements(project,time,idleTime,{assetFor,layoutActor});
+  const {positions,layouts,motion}=scenePlacements(project,time,idleTime,{assetFor,layoutActor});
+  const frame=motion?time*lucioFramesPerSecond(project.lucio):0;
+  const extraTargets=motion?.targetsAt(frame).slice(1)??[];
   const guidesFor=characters.length ? characters : ['center'];
   if(project.stage?.grid!==false){
     context.strokeStyle='#22312c';
@@ -157,9 +183,26 @@ export function drawScene(context,project,time,idleTime,{assetFor,imageFor,drawA
   }
   const paintLayer=layer=>drawLayer(context,layer,time,assetFor(layer.asset),imageFor,positions[layer.side??'center']);
   for(const layer of project.layers)if(layer.behind)paintLayer(layer);
-  characters.sort((a,b)=>positions[a].feet.y-positions[b].feet.y);
-  for(const side of characters)
-    drawActor(context,assetFor(modelFor(project,side)),project.actors[side],positions[side].feet,time,idleTime,layouts[side]);
+  if(motion){
+    for(const [side,feet] of [...characters.map(side=>[side,positions[side].feet]),...extraTargets.map(feet=>['right',feet])]){
+      context.fillStyle=side==='right'?'#221a20a0':'#231b2370';
+      context.beginPath();context.ellipse(feet.x,feet.y,31,5,0,0,2*Math.PI);context.fill();
+    }
+    drawLucioEchoes(context,project,time,motion,(frame,feet,tint)=>{
+      const model=assetFor(project.model),actor=project.actors.left;
+      const t=frame/lucioFramesPerSecond(project.lucio);
+      const flip=motion.facingAt(frame)>0;
+      drawActor(context,model,actor,feet,t,t,layoutActor(model,actor,feet,t,t,flip),tint);
+    });
+  }
+  const actors=characters.map(side=>({side,feet:positions[side].feet,layout:layouts[side]}));
+  for(const feet of extraTargets){
+    const actor=project.actors.right, model=assetFor(project.rightModel);
+    actors.push({side:'right',feet,layout:layoutActor(model,actor,feet,time,idleTime,actor.flip!==(motion.direction<0))});
+  }
+  for(const {side,feet,layout} of actors.sort((a,b)=>a.feet.y-b.feet.y))
+    drawActor(context,assetFor(modelFor(project,side)),project.actors[side],feet,time,idleTime,layout);
+  drawLucioEffects(context,project,time,motion,assetFor,imageFor);
   for(const layer of project.layers)if(!layer.behind)paintLayer(layer);
   if(caption){
     const speaker=sides.find(side=>layouts[side]);

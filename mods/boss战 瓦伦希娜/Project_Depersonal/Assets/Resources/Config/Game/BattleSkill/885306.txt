@@ -1,0 +1,122 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BattleSkillTableData,Assembly-CSharp",
+      "Id": 885306,
+      "IsCover": false,
+      "Name": {
+        "TarKey": "valenna.lucio.BattleSkill.885306.Name",
+        "SheetKey": "",
+        "InputText": "我将守护",
+        "Characteristic": null
+      },
+      "IsOverrideName": false,
+      "OverrideNames": [],
+      "Description": {
+        "TarKey": "valenna.lucio.BattleSkill.885306.Description",
+        "SheetKey": "",
+        "InputText": "<color=#8CD6EB>援护防御</color>专用技能\n<color=#55D8EF>[使用时]</color> 获得⁣3层<color=#8CD6EB>守护</color>⁤，以斗殴对抗该次攻击。\n<color=#A8E96D>[对抗胜利]</color> 双方免受该次伤害。自身恢复⁣1点精神值⁤（每场战斗至多⁣2次⁤）。\n<color=#EE827B>[对抗失败]</color> 代替友方承受攻击。该次攻击各段的伤害骰点数减少本次防御骰的点数。\n【I】 ⁣1d4⁤（防御骰）",
+        "Characteristic": null
+      },
+      "EffectDesc": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "",
+        "Characteristic": null
+      },
+      "Comment": null,
+      "IsMonster": false,
+      "ShowPriority": 8,
+      "SkillType": 2,
+      "ActionType": 2,
+      "TriggerWeaponType": 0,
+      "IsMachiningSkill": true,
+      "IsUseItem": false,
+      "CannotBeCancelled": false,
+      "HideInSkillSelectList": true,
+      "CanShowInUnselectSkillList": true,
+      "BuffsLink": [
+        885335,
+        885336
+      ],
+      "Terms": [],
+      "UseCustomIcon": true,
+      "BattleSkillIcon": "UI/Textures/Icon/Skill/lucio_skill_130606",
+      "BattleSkillIconReference": {
+        "ReferenceType": 1006,
+        "Key": "lucio_skill_130606"
+      },
+      "MonsterSkillIcon": null,
+      "MonsterSkillIconReference": {
+        "ReferenceType": 0,
+        "Key": null
+      },
+      "UseCustomSkillElementIcon": true,
+      "CustomSkillElementIconPath": "UI/Textures/Icon/Skill/lucio_skill_130606",
+      "CustomSkillElementIconReference": {
+        "ReferenceType": 1006,
+        "Key": "lucio_skill_130606"
+      },
+      "ShowCheck": [
+        {
+          "__type": "BattleSkillEvent.FilterCheck,Assembly-CSharp",
+          "FilterType": 3,
+          "SelfTraitFilter": {
+            "TraitFilter": [
+              {
+                "FilterType": 0,
+                "TraitId": 885321,
+                "Not": false
+              }
+            ]
+          },
+          "CompareType": 3,
+          "CompareValue": 0
+        }
+      ],
+      "AnyCheckReach": false,
+      "UseItemTargetType": false,
+      "TargetSelectDatas": [
+        {
+          "Checks": [],
+          "TargetType": 1,
+          "TargetId": 0,
+          "UseWeaponTargetType": false,
+          "RandomSelectTarget": false,
+          "CanChooseDeathRole": false
+        }
+      ],
+      "UseWeaponSelectCount": false,
+      "MaxSelectCount": 1,
+      "NeedDice": false,
+      "UseWeaponDiceConfig": false,
+      "DiceType": 1,
+      "DiceCheckType": 1,
+      "ResultCheckType": 1,
+      "UseWeaponAttackEffectType": false,
+      "UseCustomAttackEffectType": false,
+      "UseThrowItemEffectType": false,
+      "AttackEffectType": 0,
+      "IgnoreSelfDice": false,
+      "IgnoreTargetDice": false,
+      "DiceConfig": null,
+      "SkillValue": 0,
+      "NeedDamage": false,
+      "DirectDamage": false,
+      "UseWeaponDamage": false,
+      "CustomDamage": null,
+      "DamageValueType": 1,
+      "IsCritical": false,
+      "DamageRatio": 1,
+      "DisableOffhandWeapon": true,
+      "EffectList": [],
+      "BindingCharacter": false,
+      "BindingHero": false,
+      "BindingCharacterId": 0,
+      "BindingCharacters": false,
+      "BindingDataList": [],
+      "EditorSheetKey": null
+    }
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "Data": {
+    "__type": "MOD.ItemData,Assembly-CSharp",
+    "value": {
+      "IconPath": "UI/Textures/Icon/Item/lucio_sword_icon",
+      "ItemId": 885310,
+      "UniqueKey": "lucio_sword",
+      "ItemName": {
+        "TarKey": "valenna.lucio.Item.885310.Name",
+        "SheetKey": "",
+        "InputText": "巴勒莫剑",
+        "Characteristic": null
+      },
+      "ItemDes": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "",
+        "Characteristic": null
+      },
+      "ItemEffectDes": {
+        "TarKey": "valenna.lucio.Item.885310.Effects",
+        "SheetKey": "",
+        "InputText": "<color=#55D8EF>[装备时]</color> ⁣斗殴+5⁤，<color=#AAC4D2>护甲</color>⁣+1⁤。\n<color=#A8E96D>[命中时]</color> 对目标施加⁣1层<color=#FFA15E>震颤</color>⁤，每回合限⁣2次⁤。\n<color=#FFA15E>[引爆时]</color> 下回合获得⁣2层<color=#EABA6D>攻击等级提升</color>⁤，每回合最多触发⁣3次⁤。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1004,
+        "Key": "lucio_sword_icon"
+      },
+      "Price": 0,
+      "ChargingCount": 0,
+      "ReplaceChargingConfig": [],
+      "AutoDestruct": false,
+      "Disassemble": {
+        "Items": {
+          "Type": 0,
+          "Ids": []
+        },
+        "PartsCount": 0
+      },
+      "IsCantDisboard": false,
+      "DesignTag": 2,
+      "TagList": [],
+      "ItemAttrValue": [],
+      "MythicalId": 0,
+      "ItemType": 2,
+      "ItemStaticAffixList": [],
+      "ItemDynamicAffixList": [],
+      "IsBindCharacter": false,
+      "BuffsLink": [
+        885132,
+        885333
+      ],
+      "Terms": [],
+      "ConfigData": [],
+      "EquipmentConfigData": {
+        "__type": "MOD.WeaponConfigData,Assembly-CSharp",
+        "WeaponTypes": [
+          2
+        ],
+        "CheckSkill": 101,
+        "UniteCheckSkill": 0,
+        "DiceCheckType": 1,
+        "ResultCheckType": 1,
+        "DoubleWeapon": false,
+        "TargetSelect": 2,
+        "AttackType": 1,
+        "DifferentRondom": false,
+        "RandomCount": 0,
+        "AttackCount": 1,
+        "ContinuousAttackCount": 1,
+        "Damage": {
+          "DamageType": 0,
+          "AttackType": 0,
+          "AddAttrs": [],
+          "Value": "1D8",
+          "DB_Bonus": 0,
+          "WithSuckBlood": false,
+          "SuckBloodRatio": 0,
+          "UseCommonEffect": true,
+          "CommonEffectId": 4,
+          "EffectShow": {
+            "Duration": 0,
+            "EffectShows": []
+          },
+          "IsDirectDeath": false,
+          "IsNotBlock": false
+        },
+        "NeedReloadEffect": false,
+        "ReloadEffect": 3,
+        "ShowConfirmEquipPopup": false,
+        "ConfirmEquipDesc": {
+          "TarKey": null,
+          "SheetKey": "",
+          "InputText": null,
+          "Characteristic": null
+        },
+        "InfoDatas": [],
+        "EnableOverrideDesc": true,
+        "OverrideDesc": {
+          "TarKey": "valenna.lucio.Item.885310.Equipment",
+          "SheetKey": "",
+          "InputText": "武器面板伤害⁣1D8⁤。\n<color=#55D8EF>[装备时]</color> ⁣斗殴+5⁤，<color=#AAC4D2>护甲</color>⁣+1⁤。\n<color=#A8E96D>[命中时]</color> 对目标施加⁣1层<color=#FFA15E>震颤</color>⁤，每回合限⁣2次⁤。\n<color=#FFA15E>[引爆时]</color> 下回合获得⁣2层<color=#EABA6D>攻击等级提升</color>⁤，每回合最多触发⁣3次⁤。",
+          "Characteristic": null
+        },
+        "Arrts": [
+          {
+            "IsTrackSource": true,
+            "RoleAttr": {
+              "Type": 0,
+              "Value": null,
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "RoleExAttr": {
+              "Type": 0,
+              "Value": null,
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "RoleSkill": {
+              "Type": 101,
+              "Value": "5",
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "RoleSystemAttr": {
+              "Type": 0,
+              "Value": null,
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "ExDiceData": {
+              "ExploreSkill": {
+                "Type": 0,
+                "ChangeAll": false,
+                "IsTemp": false,
+                "Value": 0
+              },
+              "HeroAttribute": {
+                "Type": 0,
+                "ChangeAll": false,
+                "IsTemp": false,
+                "Value": 0
+              },
+              "ExtraAttribute": {
+                "Type": 0,
+                "ChangeAll": false,
+                "IsTemp": false,
+                "Value": 0
+              }
+            }
+          },
+          {
+            "IsTrackSource": true,
+            "RoleAttr": {
+              "Type": 0,
+              "Value": null,
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "RoleExAttr": {
+              "Type": 112,
+              "Value": "1",
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "RoleSkill": {
+              "Type": 0,
+              "Value": null,
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "RoleSystemAttr": {
+              "Type": 0,
+              "Value": null,
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "ExDiceData": {
+              "ExploreSkill": {
+                "Type": 0,
+                "ChangeAll": false,
+                "IsTemp": false,
+                "Value": 0
+              },
+              "HeroAttribute": {
+                "Type": 0,
+                "ChangeAll": false,
+                "IsTemp": false,
+                "Value": 0
+              },
+              "ExtraAttribute": {
+                "Type": 0,
+                "ChangeAll": false,
+                "IsTemp": false,
+                "Value": 0
+              }
+            }
+          }
+        ],
+        "Skills": [],
+        "Def": {
+          "FxPath": "Effect/",
+          "PointType": 0,
+          "AudioClip": {
+            "AudioRes": null,
+            "AudioReference": {
+              "ReferenceType": 0,
+              "Key": null
+            },
+            "Volume": 1,
+            "FadeTime": 1
+          },
+          "ArmorValue": 0
+        }
+      },
+      "ThrowConfigData": null,
+      "GetItemOpts": [],
+      "EndingOpts": [],
+      "EditorSheetKey": null
+    }
+  }
+}

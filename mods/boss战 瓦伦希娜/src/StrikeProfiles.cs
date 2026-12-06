@@ -33,6 +33,8 @@ namespace ValennaBattle
         public readonly float PassDistance;
         public readonly float PassMoveTime;
         public readonly float RecoilTime;
+        // 从命中特效起播到本刀伤害与引爆共同显示的演出时间。
+        public readonly float BurstPeak;
         public readonly string PauseBeforePose;
         public readonly bool PauseAfter;
         public readonly int MotionFlashFrames;
@@ -44,7 +46,7 @@ namespace ValennaBattle
             float sweepLead = StrikeProfiles.SweepLead, SweepShape? companionSweep = null,
             float companionDelay = 0f, bool twinThrust = false, bool longThrust = false,
             float passDistance = 0f, string pauseBeforePose = null, bool pauseAfter = false,
-            int motionFlashFrames = 0, float passMoveTime = 0f, float recoilTime = 0f)
+            int motionFlashFrames = 0, float passMoveTime = 0f, float recoilTime = 0f, float burstPeak = 0f)
         {
             Beat = beat;
             Windup = windup;
@@ -67,6 +69,7 @@ namespace ValennaBattle
             PassDistance = passDistance;
             PassMoveTime = passMoveTime;
             RecoilTime = recoilTime;
+            BurstPeak = burstPeak;
             PauseBeforePose = pauseBeforePose;
             PauseAfter = pauseAfter;
             MotionFlashFrames = motionFlashFrames;
@@ -155,6 +158,7 @@ namespace ValennaBattle
         public const int AcceleratedFutureMax = 5;
         public const int AcceleratedFutureDamagePerMille = 25;
         public const int HuntingPreyId = 885139;
+        public const int BossHuntingPreyId = 885208;
         public const int HuntTraitId = 885143;
         public const int DisgraceTraitId = 885144;
         public const int VeteranTraitId = 885145;
@@ -189,6 +193,7 @@ namespace ValennaBattle
         public const int ExtraBladeLightFrames = 2;
         public const int TwinThrustFrames = 10;
         public const float SweepInterval = 1f / 30f;
+        public const float ExecutionVolleyPeak = 7 * SweepInterval;
         public const float SweepLead = 0.050f;
         public const float SweepPoseLead = 2f * SweepInterval;
         public const float PassingThrustLead = 0.12f;
@@ -370,7 +375,7 @@ namespace ValennaBattle
                         pose: "valenna_deer_spin", sweepLead: SweepPoseLead,
                         sweepStyle: new SweepShape(57f, 0.95f, 0.92f, speed: 1.48f)),
                     new StrikeCue(StrikeBeat.Rising, 0.12f, 0.71f, 1.29f, ring: true, pose: "valenna_deer_sweep", motionFlashFrames: 1,
-                        recoilTime: 0.39f,
+                        recoilTime: 0.39f, burstPeak: 2 * SweepInterval,
                         sweepLead: SweepPoseLead,
                         sweepStyle: new SweepShape(-37f, 1.55f, 0.68f, true, elevation: -0.24f, speed: 1.27f,
                             mirrorX: true, forward: 0.16f, travel: 0.48f, lift: -0.14f, turn: 28f, motionTime: 0.105f))
@@ -385,7 +390,7 @@ namespace ValennaBattle
                     new StrikeCue(StrikeBeat.Orbit, 0.13f, 0.04f, 1.02f, damage: false, ring: true,
                         pose: "valenna_elephant_spin", sweepLead: SweepPoseLead),
                     new StrikeCue(StrikeBeat.Crosscut, 0.23f, 0.51f, 1.28f, ring: true, pose: "valenna_elephant_sweep",
-                        pauseAfter: true, motionFlashFrames: 1, recoilTime: 0.30f,
+                        pauseAfter: true, motionFlashFrames: 1, recoilTime: 0.30f, burstPeak: SweepInterval,
                         sweepLead: SweepPoseLead,
                         sweepStyle: new SweepShape(69f, 1.41f, 0.59f, elevation: -0.04f, speed: 1.38f,
                             forward: 0.06f, travel: 0.45f, lift: -0.25f, turn: -61f, motionTime: 0.112f))
@@ -413,7 +418,7 @@ namespace ValennaBattle
                         sweepStyle: new SweepShape(21f, 1.30f, 0.81f, true, elevation: 0.05f, speed: 1.48f,
                             mirrorX: true, forward: 0.11f, travel: 0.61f, lift: -0.10f, turn: 27f, motionTime: 0.18f)),
                     new StrikeCue(StrikeBeat.Volley, ExecutionInsertTime, ExecutionKnockbackTime + ExecutionStandTime,
-                        1.36f, ring: true, pose: "valenna_finish_volley", motionFlashFrames: 2)
+                        1.36f, ring: true, pose: "valenna_finish_volley", motionFlashFrames: 2, burstPeak: ExecutionVolleyPeak)
                 }, charged: true)
         };
     }

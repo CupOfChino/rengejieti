@@ -1,0 +1,39 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 885208,
+      "Name": {
+        "TarKey": "valenna.Buff.885208.Name",
+        "SheetKey": "",
+        "InputText": "狩猎目标",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "valenna.Buff.885208.Des",
+        "SheetKey": "",
+        "InputText": "受到标记者的⁣伤害+20%⁤。\n⁣速度高于10⁤时，⁣速度-50⁤，⁣最低降至10⁤。\n无视状态免疫，无法净化、反弹或转移。\n<color=#EE827B>处置</color>只能锁定<color=#E76160>狩猎目标</color>，命中后解除标记。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "valenna_hunting_prey_icon"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 3,
+      "OverlayType": 2,
+      "IsShowUI": true,
+      "IsDeathClear": false,
+      "Duration": 0,
+      "PlayFxInBattle": false,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": []
+    }
+  }
+}

@@ -12,6 +12,7 @@ const cache=path.join(repo,'mods','可视化攻击目标','temp','特效编辑�
 const usage=[
   'node tools/vfx-editor/check-scene.mjs --list 素材关键词',
   'node tools/vfx-editor/check-scene.mjs 工程.vfx.json [--time 秒] [--times 秒,秒,...] [--reference 工程.vfx.json或图片] [--guides] [--json]',
+  'node tools/vfx-editor/check-scene.mjs --skill 技能ID [--time 秒] [--times 秒,秒,...] [--guides] [--json]',
 ].join('\n');
 const imageMime={'.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg'};
 
@@ -123,7 +124,7 @@ async function stop(child){
 async function run(){
   const {positionals,values}=parseArgs({allowPositionals:true,options:{
     time:{type:'string'},times:{type:'string'},reference:{type:'string'},guides:{type:'boolean'},
-    json:{type:'boolean'},help:{type:'boolean'},list:{type:'string'},
+    json:{type:'boolean'},help:{type:'boolean'},list:{type:'string'},skill:{type:'string'},
   }});
   if(values.help){console.log(usage);return;}
   if(values.list!==undefined){
@@ -131,11 +132,12 @@ async function run(){
     await listAssets(values.list);
     return;
   }
-  if(positionals.length!==1)throw new Error(usage);
+  if(values.skill!==undefined ? !/^\d{6}$/.test(values.skill)||positionals.length : positionals.length!==1)
+    throw new Error(usage);
   const times=values.times===undefined?undefined:[...new Set(values.times.split(',').map(timestamp))].sort((a,b)=>a-b);
   if(times?.length>8)throw new Error('一次最多选择 8 个不同的时间点');
   const current=values.time===undefined?times?.[0]:timestamp(values.time);
-  const candidate=await openProject(positionals[0]);
+  let candidate=values.skill?null:await openProject(positionals[0]);
   const reference=values.reference===undefined?{}:await openReference(values.reference);
   const executable=await browserExecutable();
   await fs.mkdir(cache,{recursive:true});
@@ -151,6 +153,11 @@ async function run(){
       if(failure||editor.exitCode!==null)throw failure??new Error('本机编辑器提前退出');
       return startup.match(/http:\/\/127\.0\.0\.1:\d+\//)?.[0];
     });
+    if(values.skill){
+      const response=await fetch(url+'skill-preview/'+values.skill);
+      if(!response.ok)throw new Error('读取技能分镜失败：'+values.skill);
+      candidate={data:await response.json()};
+    }
     const needed=new Set([reference.project,candidate].filter(Boolean).flatMap(({data})=>
       [data.model,data.rightModel,...data.layers.map(layer=>layer?.asset)])
       .filter(id=>typeof id==='string'&&id&&id!=='glow'&&!id.startsWith('import-')));
@@ -195,7 +202,20 @@ async function run(){
       await loadProject(reference.project);
       await client.evaluate('window.vfxAgentReview.rememberReference()');
     }
-    await loadProject(candidate);
+    if(values.skill){
+      await client.evaluate(`(() => {
+        const picker=document.getElementById('preview-skill');
+        picker.value=${JSON.stringify(values.skill)};
+        picker.dispatchEvent(new Event('change'));
+        document.getElementById('show-skill').click();
+      })()`);
+      await poll('打开技能分镜 '+values.skill,()=>client.evaluate(`(() => {
+        const status=document.querySelector('#status').textContent;
+        if(status.startsWith('查看失败'))throw new Error(status);
+        return !document.querySelector('#show-skill').disabled &&
+          document.querySelector('#project-name').value===${JSON.stringify(candidate.data.name)};
+      })()`));
+    }else await loadProject(candidate);
     const options={current,times,guides:values.guides,referenceImage:reference.image};
     await client.evaluate(`window.vfxAgentReview.save(${JSON.stringify(options)})`);
     const id=await poll('生成检查画面',()=>client.evaluate(`(() => {

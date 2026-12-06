@@ -88,6 +88,7 @@ $plugin = Join-Path $mod 'plugins/ValennaBattle.dll'
 $files = @((Get-Item -LiteralPath $plugin).FullName)
 if ($published) { $files += (Get-Item -LiteralPath (Join-Path $mod 'Project_Depersonal/Project.rtmeta')).FullName }
 $files += (Get-Item -LiteralPath (Join-Path $mod 'resource/voice-subtitles.json')).FullName
+$files += (Get-Item -LiteralPath (Join-Path $mod 'resource/battle-dialogue.json')).FullName
 foreach ($asset in 'battle_thumb.png', 'Battle_Cp9_Boss_1_2.ogg') {
     $files += (Get-Item -LiteralPath (Join-Path $mod "resource/battle-scene/$asset")).FullName
 }
@@ -103,7 +104,7 @@ if ([IO.Directory]::Exists($soundRoot)) {
 $audioPresets = Join-Path $mod 'resource/skill-audio'
 $presets = if ([IO.Directory]::Exists($audioPresets)) {
     @(Get-ChildItem -LiteralPath $audioPresets -File -Filter '*.json' |
-        Where-Object BaseName -Match '^88512[1456789]$')
+        Where-Object BaseName -Match '^(88512[1456789]|88530[1-6])$')
 } else { @() }
 $next = [ordered]@{}
 $changes = [Collections.Generic.List[object]]::new()

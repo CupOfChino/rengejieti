@@ -10,7 +10,10 @@ namespace ValennaBattle
     internal sealed class StrikeResolution
     {
         // 切斩刀的层数加成已在分段掷骰后处理，原生武器回调只需处理其它攻击。
-        internal sealed class SegmentHit : DamageAdditionalData { }
+        internal sealed class SegmentHit : DamageAdditionalData
+        {
+            internal ValennaTremor.BurstFeedback Feedback;
+        }
 
         private static readonly int[][] Dice = {
             new[] { 4, 4 }, new[] { 3, 4 }, new[] { 3, 4 }, new[] { 6, 6, 6 },
@@ -55,10 +58,19 @@ namespace ValennaBattle
 
         internal void SetTarget(BattleRole target) => _target = target;
 
-        internal async Task Hit()
+        internal ValennaTremor.BurstFeedback CreateBurstFeedback() =>
+            new ValennaTremor.BurstFeedback(_actor, new[] { _target }, synchronizeDamage: true);
+
+        internal async Task Hit(ValennaTremor.BurstFeedback feedback = null)
+        {
+            int segment = _segment++;
+            try { await ResolveHit(segment, feedback); }
+            finally { feedback?.FinishTarget(_target); }
+        }
+
+        private async Task ResolveHit(int segment, ValennaTremor.BurstFeedback feedback)
         {
             int index = _skill.Id == 885121 ? 0 : _skill.Id - 885123;
-            int segment = _segment++;
             int sides = Dice[index][segment];
             bool execution = _skill.Id == StrikeProfiles.ExecutionId;
             if (execution) sides = Layers(_actor, StrikeProfiles.EyeChargeId) / 10 * 2;
@@ -96,6 +108,7 @@ namespace ValennaBattle
                 item?.Config?.Weapon?.AttackType == EAttackType.Melee);
             var additional = new SegmentHit
             {
+                Feedback = feedback,
                 SourceType = EDamageSourceType.BattleSkill,
                 Weapon = weapon,
                 IsWeaponDamage = weapon != null,
@@ -113,15 +126,16 @@ namespace ValennaBattle
                 LogType = EBattleLogType.BattleSkill,
                 EffectType = EBattleLogEffectType.Damage
             };
+            await LucioGuard.PrepareHit(_actor, _target);
             int points = BattleHelper.CalculationDamage(damage, _actor, _target, additional);
             await _target.OnHit(_actor, Mathf.Max(points, 0), damage, additional, source, log);
             HitResolved = true;
             if (!StrikeSequence.CanHit(_target)) return;
             if (fired) await ValennaKit.ApplyShotHit(_actor, _target);
-            await ApplyEffects(segment, consumed, additional.IsCritical || Result == EDiceResult.GreatSuccess);
+            await ApplyEffects(segment, consumed, additional.IsCritical || Result == EDiceResult.GreatSuccess, feedback);
         }
 
-        private async Task ApplyEffects(int segment, bool consumed, bool critical)
+        private async Task ApplyEffects(int segment, bool consumed, bool critical, ValennaTremor.BurstFeedback feedback)
         {
             int burn = (_skill.Id, segment) switch {
                 (885121 or 885126, 0) or (885128, 0 or 1) or (885129, _) => 1,
@@ -146,7 +160,7 @@ namespace ValennaBattle
             }
             if ((_skill.Id, segment) is (885125, 1) or (885126, 2) or (885128, 2) or (885129, 3) &&
                 ValennaTremor.CountLayers(_target) > 0)
-                await _target.AddBuff(_actor, StrikeProfiles.ScorchTremorId);
+                await ValennaTremor.ConvertOnContact(_actor, _target, feedback?.SynchronizeDamage == true);
 
             int bursts = (_skill.Id, segment) switch {
                 (885125, 1) or (885127, 2) => 1,
@@ -155,7 +169,7 @@ namespace ValennaBattle
                 (885129, 4) => critical ? 5 : 3,
                 _ => 0
             };
-            if (bursts > 0) await ValennaTremor.BurstBatch(_actor, _target, bursts);
+            if (bursts > 0) await ValennaTremor.BurstBatch(_actor, _target, bursts, feedback: feedback);
 
             if (_skill.Id == 885121 && segment == 1)
                 await TriggerBurn();

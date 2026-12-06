@@ -621,6 +621,16 @@ if (Test-Path -LiteralPath $skillIconFolder) {
 
 $hallArt = 'Resources/Texture/CG/valenna_thumb_hall'
 Stage-Image "$hallArt.png" (Join-Path $mod 'resource/battle-scene/battle_thumb.png')
+# 卢西奥独立构建出的贴图也由同一张资源表注册。
+foreach ($folder in 'Charator/lucio_partner_model', 'Effect/lucio_pose_echoes', 'HeadIcon', 'SkillIcon', 'ItemIcon', 'BuffIcon') {
+    $sourceFolder = Join-Path $project "Assets/Resources/Texture/$folder"
+    if (!(Test-Path -LiteralPath $sourceFolder -PathType Container)) { continue }
+    foreach ($png in Get-ChildItem -LiteralPath $sourceFolder -File -Filter '*.png') {
+        if ($png.BaseName -notmatch '^(lucio_|valenna_lucio_)') { continue }
+        $relative = "Resources/Texture/$folder/$($png.Name)"
+        if (!(Test-Path -LiteralPath (Join-Path $assets $relative))) { Stage-Image $relative $png.FullName }
+    }
+}
 $resourceMap = [ordered]@{}
 foreach ($group in ([ordered]@{ '1001' = 'HeadIcon'; '1004' = 'ItemIcon'; '1005' = 'MythologicalObj'; '1006' = 'SkillIcon'; '1007' = 'BuffIcon'; '1018' = 'Charator'; '1023' = 'Effect' }).GetEnumerator()) {
     $folder = Join-Path $texture $group.Value

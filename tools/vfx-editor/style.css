@@ -42,6 +42,9 @@ canvas[data-drag="true"]{cursor:grabbing}
 .transport input[type=range]{flex:1;min-width:75px}
 .transport output{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
 .audio-picker,.audio-controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.skill-audio-controls{margin-bottom:8px}
+.skill-audio-controls select{max-width:100%}
+#sound-skill-status:empty{margin:0}
 .skill-picker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px;border-bottom:1px solid var(--line)}
 .skill-picker select{max-width:100%}
 #skill-timing{margin-bottom:16px}

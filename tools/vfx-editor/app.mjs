@@ -1,7 +1,8 @@
 import {anchors, anchorLabels, poseAnchors, width, height, drawLayer, presets, blankProject, durationOf, clamp,
   visibleSpriteRows, modelPlacement, maxLayers} from './animation.mjs';
-import {sides, sideLabel, actionLabel, modelFor, actorClip, actorCues, stageAnchors, actorFrame, sceneDuration, scenePlacements,
+import {sides, sideLabel, actionLabel, modelFor, actorClip, actorCues, stageAnchors, actorFrame, actorPoseAt, sceneDuration, scenePlacements,
   sampleTimes, drawScene} from './scene.mjs';
+import {lucioFramesPerSecond,lucioRate,lucioEffectIds,readLucioTimeline,lucioGroupLayout,paintedSprite} from './lucio-preview.mjs';
 import {zip} from './zip.mjs';
 import {audioTrack, readAudioCues} from './audio.mjs';
 
@@ -18,7 +19,7 @@ let projectLoads=0;
 let loadRequest=0;
 
 const status=text=>{byId('status').textContent=text;};
-const sounds=audioTrack({byId,currentTime:()=>time,status,onEdit:(changed=true)=>{
+const sounds=audioTrack({byId,currentTime:()=>time,preciseTime:()=>!!project.lucio,status,onEdit:(changed=true)=>{
   if(changed)dirty=true;
   renderTimes();
   syncTransport();
@@ -29,6 +30,7 @@ const layerNow=()=>project.layers[selected];
 const assetFor=id=>id==='glow'?glow:uploads.get(id)??assets.get(id);
 const previewLength=()=>Math.max(sceneDuration(project,assetFor),sounds.duration);
 const option=(value,text)=>new Option(text,value);
+const describeAction=action=>actionLabel[action]??action.replace(/^lucio_pose_skill/,'姿势 ').replaceAll('_','-');
 const modelField={left:'model',right:'rightModel'};
 const modelControl={left:byId('model'),right:byId('right-model')};
 const selectedCue={left:-1,right:-1};
@@ -93,7 +95,7 @@ function updateMaterials() {
   for(const item of assets.values()){
     if(item.kind==='model'){
       models.push(item);
-      if(!defaultModel||item.label==='茉莉') defaultModel=item.id;
+      if(!item.id.startsWith('lucio-editor-')&&(!defaultModel||item.label==='茉莉'))defaultModel=item.id;
     }else sources.add(item.source);
   }
   source.replaceChildren(option('','所有来源'),...[...sources].map(name=>option(name,name)));
@@ -120,39 +122,44 @@ function refreshActor(side){
   const cue=editCue(side);
   const list=byId(side+'-cues');
   list.replaceChildren(option(-1,'起始动作'),...actor.cues.map((entry,i)=>
-    option(i,entry.at.toFixed(2)+' 秒 · '+(actionLabel[entry.action]??entry.action))));
+    option(i,entry.at.toFixed(2)+' 秒 · '+describeAction(entry.action))));
   list.value=String(selectedCue[side]);
   list.disabled=!model;
   byId(side+'-add-cue').disabled=!model||actor.cues.length>=32;
   byId(side+'-remove-cue').disabled=!model||selectedCue[side]<0;
   const action=byId(side+'-action');
   const keys=Object.keys(model?.clips??{}).filter(key=>key!=='idle');
-  action.replaceChildren(option('idle','待机'),option('hidden','离开画面'),...keys.map(key=>option(key,actionLabel[key]??key)));
+  action.replaceChildren(option('idle','待机'),option('hidden','离开画面'),...keys.map(key=>option(key,describeAction(key))));
   if(!['idle','hidden'].includes(cue.action)&&!keys.includes(cue.action))action.append(option(cue.action,'动作素材缺失'));
   action.value=cue.action;
   for(const id of ['action','at','rise','flip'])byId(side+'-'+id).disabled=!model;
   byId(side+'-at').disabled=!model||(selectedCue[side]<0&&cue.action==='idle');
   byId(side+'-at').value=cue.at;
   byId(side+'-rise').value=actor.rise;
-  byId(side+'-flip').checked=actor.flip;
+  byId(side+'-flip').checked=cue.flip??actor.flip;
   renderTimes();
 }
 
 function renderTimes(){
+  const fps=lucioFramesPerSecond(project.lucio);
   const actions=sides.filter(side=>modelFor(project,side)).flatMap(side=>
-    actorCues(project.actors[side]).filter(cue=>cue.action!=='hidden'&&cue.action!=='idle')
-      .map(cue=>({at:cue.at,label:actionLabel[cue.action]??cue.action})));
+    actorCues(project.actors[side]).filter(cue=>cue.action!=='hidden'&&cue.action!=='idle'&&!(project.lucio&&cue.hold!==undefined))
+      .map(cue=>({at:cue.at,label:describeAction(cue.action)})));
+  const contacts=(project.lucio?.contacts??[]).map(([frame],index)=>({at:frame/fps,label:'第 '+(index+1)+' 段命中'}));
   const audio=(project.audioCues??[]).map(cue=>({
     at:cue.at,end:cue.at+sounds.durationFor(cue),label:sounds.labelFor(cue.sound)
   }));
   byId('skill-timing').hidden=!actions.length&&!audio.length;
-  byId('skill-duration').textContent='动作分镜 '+sceneDuration(project,assetFor).toFixed(2)+' 秒';
-  for(const [id,events,empty] of [['action-times',actions,'暂无动作'],['sound-times',audio,'暂无已编排音效']]){
+  byId('contact-timing').hidden=!project.lucio;
+  byId('skill-duration').textContent='动作分镜 '+sceneDuration(project,assetFor).toFixed(2)+' 秒'+
+    (project.lucio?' · '+project.lucio.length+' 帧 · 原片 30 fps × '+lucioRate(project.lucio):'');
+  for(const [id,events,empty] of [['action-times',actions,'暂无动作'],['contact-times',contacts,'无攻击落点'],['sound-times',audio,'暂无已编排音效']]){
     const buttons=events.sort((a,b)=>a.at-b.at).map(event=>{
       const button=document.createElement('button');
       button.type='button';
       const end=Number.isFinite(event.end)?'–'+event.end.toFixed(2):'';
-      button.textContent=event.at.toFixed(2)+end+' 秒 · '+event.label;
+      const frame=project.lucio&&id!=='sound-times'?' · 第 '+Math.round(event.at*fps)+' 帧':'';
+      button.textContent=event.at.toFixed(2)+end+' 秒'+frame+' · '+event.label;
       button.onclick=()=>seekTo(event.at);
       return button;
     });
@@ -199,8 +206,10 @@ function syncTransport(resetAudio=false) {
   const total=previewLength();
   time=Math.min(time,total);
   byId('seek').max=total;
+  byId('seek').step=project.lucio?'any':'0.01';
   byId('seek').value=time;
-  byId('clock').value=time.toFixed(2)+' / '+total.toFixed(2)+' 秒';
+  byId('clock').value=time.toFixed(2)+' / '+total.toFixed(2)+' 秒'+
+    (project.lucio?' · 第 '+Math.min(project.lucio.length,Math.floor(time*lucioFramesPerSecond(project.lucio)+1e-6))+' 帧':'');
   byId('play').textContent=playing?'暂停':time>=total?'重播':'播放';
   sounds.update(time,playing,resetAudio);
 }
@@ -210,6 +219,8 @@ function seekTo(next){
   time=next;modelTime=time;playing=false;syncTransport();
 }
 function refresh(){
+  byId('lucio-group-control').hidden=!project.lucio?.formation;
+  byId('lucio-group').value=lucioGroupLayout(project.lucio?.previewGroup);
   byId('stage-grid').checked=project.stage.grid;
   byId('stage-background').value=project.stage.background;
   const active=layerNow();
@@ -286,7 +297,11 @@ for(const side of sides){
     project.actors[side].cues.splice(selectedCue[side],1);
     selectedCue[side]=-1;dirty=true;refreshActor(side);syncTransport();
   };
-  byId(side+'-flip').onchange=e=>{project.actors[side].flip=e.target.checked;dirty=true;};
+  byId(side+'-flip').onchange=e=>{
+    const actor=project.actors[side];
+    const cue=project.lucio&&side==='left'?editCue(side):actor;
+    cue.flip=e.target.checked;dirty=true;
+  };
   for(const [key,min,max] of [['at',0,8],['rise',-70,70]])byId(side+'-'+key).onchange=e=>{
     const value=e.target.valueAsNumber;
     const entry=key==='at'?editCue(side):project.actors[side];
@@ -399,6 +414,8 @@ function validate(data){
     return result;
   });
   const next={...blankProject(),name:String(data.name||'新特效').slice(0,72),layers:safeLayers};
+  const timeline=readLucioTimeline(data.lucio);
+  if(timeline)next.lucio=timeline;
   next.audioCues=readAudioCues(data.audioCues);
   if(isColor(data.stage?.background))next.stage.background=data.stage.background;
   if(typeof data.stage?.grid==='boolean')next.stage.grid=data.stage.grid;
@@ -415,7 +432,9 @@ function validate(data){
       flip:typeof motion.flip==='boolean'?motion.flip:fallback.flip,
       cues:Array.isArray(motion.cues)?motion.cues.slice(0,32)
         .filter(cue=>isAction(cue?.action)&&Number.isFinite(cue.at))
-        .map(cue=>({action:cue.action,at:clamp(cue.at,0,8)})):[]
+        .map(cue=>({action:cue.action,at:clamp(cue.at,0,8),
+          ...(typeof cue.flip==='boolean'?{flip:cue.flip}:{}),
+          ...(timeline&&Number.isFinite(cue.hold)?{hold:clamp(cue.hold,0,1)}:{})})):[]
     };
   }
   return {next,imported};
@@ -434,10 +453,14 @@ function openProject(data){
 }
 
 const previewSkill=byId('preview-skill'),showSkill=byId('show-skill');
-for(const entry of byId('sound-skill').options){
-  if(entry.value)previewSkill.add(option(entry.value,entry.textContent));
+byId('lucio-group').onchange=event=>{
+  if(project.lucio?.formation)project.lucio.previewGroup=lucioGroupLayout(event.target.value);
+};
+for(const group of byId('sound-skill').querySelectorAll('optgroup')){
+  const clone=group.cloneNode(true);
+  if(group.label==='瓦伦希娜')clone.append(option('885130','预知'));
+  previewSkill.append(clone);
 }
-previewSkill.add(option('885130','预知'));
 previewSkill.onchange=()=>{++loadRequest;showSkill.disabled=!previewSkill.value;};
 showSkill.onclick=async()=>{
   const id=previewSkill.value;
@@ -519,35 +542,43 @@ function referenceRows(image){
   return rows;
 }
 
-function layoutActor(model,actor,feet,time,idleTime){
+function layoutActor(model,actor,feet,time,idleTime,flipOverride){
   if(!model)return null;
-  const frame=actorFrame(model,actor,time,idleTime);
+  const pose=actorPoseAt(actor,time);
+  const frame=actorFrame(model,actor,time,idleTime,pose);
   const img=frame&&imageFor(frame);
   const idle=model.frames?.[0];
   const reference=idle&&imageFor(idle);
   if(!img||!reference)return null;
-  const box=modelPlacement(img.width,img.height,reference.height,referenceRows(reference),
-    model.pivot ?? .5,model.feet?.[frame],model.feet?.[idle]);
-  const x=box.x-anchors.feet.x,y=box.y-anchors.feet.y;
-  const flip=actor.flip?-1:1;
+  const pivot=model.feet?.[frame];
+  const box=model.pixelScale&&pivot?{
+    x:anchors.feet.x-pivot.x*model.pixelScale,y:anchors.feet.y-pivot.y*model.pixelScale,
+    w:img.width*model.pixelScale,h:img.height*model.pixelScale
+  }:modelPlacement(img.width,img.height,reference.height,referenceRows(reference),
+    model.pivot ?? .5,pivot,model.feet?.[idle]);
+  const scale=model.heightScale??1;
+  const x=(box.x-anchors.feet.x)*scale,y=(box.y-anchors.feet.y)*scale;
+  const w=box.w*scale,h=box.h*scale;
+  const flip=(flipOverride??pose.flip??actor.flip)?-1:1;
   const points={};
   for(const key of poseAnchors){
     const point=model.feet?.[frame]?.[key];
     if(point)points[key]={
-      x:feet.x+(x+point.x*box.w/img.width)*flip,
-      y:feet.y+y+point.y*box.h/img.height
+      x:feet.x+(x+point.x*w/img.width)*flip,
+      y:feet.y+y+point.y*h/img.height
     };
   }
-  return {img,x,y,w:box.w,h:box.h,flip,points};
+  return {img,x,y,w,h,flip,points};
 }
 
-function drawActor(context,model,actor,feet,time,idleTime,layout=layoutActor(model,actor,feet,time,idleTime)){
+function drawActor(context,model,actor,feet,time,idleTime,layout=layoutActor(model,actor,feet,time,idleTime),echo){
   if(!layout)return;
   context.save();
   context.translate(feet.x,feet.y);
   if(layout.flip<0)context.scale(-1,1);
   context.imageSmoothingEnabled=false;
-  context.drawImage(layout.img,layout.x,layout.y,layout.w,layout.h);
+  const image=paintedSprite(layout.img,echo??model.tint,0,true);
+  context.drawImage(image,layout.x,layout.y,layout.w,layout.h);
   context.restore();
 }
 function tick(now){
@@ -590,6 +621,7 @@ const png=async canvas=>{
 };
 async function prepareReview(snapshot, lookup){
   const material=new Map(snapshot.layers.map(layer=>[layer.asset,lookup(layer.asset)]));
+  if(snapshot.lucio)for(const id of lucioEffectIds)material.set(id,lookup(id));
   const roles=[];
   const urls=new Set();
   for(const side of sides){
@@ -599,6 +631,7 @@ async function prepareReview(snapshot, lookup){
     if(!model)throw new Error(sideLabel[side]+'角色素材缺失');
     material.set(id,model);
     for(const cue of actorCues(actor)){
+      if(cue.action==='hidden')continue;
       const clip=actorClip(model,cue.action);
       if(cue.action!=='idle'&&clip===model)throw new Error(sideLabel[side]+'动作素材缺失：'+cue.action);
       for(const url of clip.frames??[])urls.add(url);

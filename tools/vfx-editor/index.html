@@ -25,9 +25,17 @@
   <div class="workspace">
     <div class="preview">
       <div class="skill-picker">
-        <label for="preview-skill">瓦伦希娜技能</label>
+        <label for="preview-skill">技能分镜</label>
         <select id="preview-skill"><option value="">选择技能</option></select>
         <button type="button" id="show-skill" disabled>查看整招</button>
+        <label id="lucio-group-control" hidden>目标队形
+          <select id="lucio-group">
+            <option value="">单目标</option>
+            <option value="diagonal">三目标 · 斜列</option>
+            <option value="row">三目标 · 同排</option>
+            <option value="column">三目标 · 同列</option>
+          </select>
+        </label>
       </div>
       <div class="actors">
         <fieldset>
@@ -76,9 +84,36 @@
         <div id="skill-timing" hidden>
           <div class="timing-title"><h2>动作与音效时间</h2><span id="skill-duration"></span></div>
           <div class="timing-track"><span>动作</span><div id="action-times"></div></div>
+          <div class="timing-track" id="contact-timing" hidden><span>命中</span><div id="contact-times"></div></div>
           <div class="timing-track"><span>音效</span><div id="sound-times"></div></div>
         </div>
         <h2 id="audio-heading">演示音效</h2>
+        <div class="audio-controls skill-audio-controls">
+          <label for="sound-skill">目标技能</label>
+          <select id="sound-skill">
+            <option value="">选择目标技能</option>
+            <optgroup label="瓦伦希娜">
+              <option value="885121">切割攻击</option>
+              <option value="885124">尖端打击</option>
+              <option value="885125">解兔</option>
+              <option value="885126">解鹿</option>
+              <option value="885127">我很乐意用这颗子弹把你贯穿</option>
+              <option value="885128">解象</option>
+              <option value="885129">处置</option>
+            </optgroup>
+            <optgroup label="卢西奥">
+              <option value="885301">巴勒莫之剑</option>
+              <option value="885302">纵斩</option>
+              <option value="885303">猎人</option>
+              <option value="885304">解鹿</option>
+              <option value="885305">以剑锋测量</option>
+              <option value="885306">我将守护</option>
+            </optgroup>
+          </select>
+          <button id="sound-load-skill" type="button" disabled>载入技能配置</button>
+          <button id="sound-apply-skill" class="primary" type="button" disabled>保存技能音效</button>
+        </div>
+        <p id="sound-skill-status" role="status"></p>
         <div class="audio-picker">
           <input id="sound-search" type="search" placeholder="搜索本地音效" aria-label="搜索本地音效">
           <select id="sound-asset" aria-label="本地音效"><option>正在读取音效…</option></select>
@@ -90,23 +125,6 @@
           <span>勾选至少两条，每次施招随机播放其中一条。组号 0 独立播放。</span>
         </div>
         <div id="sound-cues" class="audio-cues"></div>
-        <details>
-          <summary>瓦伦希娜技能音效配置</summary>
-          <div class="audio-controls">
-            <select id="sound-skill" aria-label="目标技能">
-              <option value="">选择目标技能</option>
-              <option value="885121">切割攻击</option>
-              <option value="885124">尖端打击</option>
-              <option value="885125">解兔</option>
-              <option value="885126">解鹿</option>
-              <option value="885127">我很乐意用这颗子弹把你贯穿</option>
-              <option value="885128">解象</option>
-              <option value="885129">处置</option>
-            </select>
-            <button id="sound-load-skill" type="button" disabled>载入技能配置</button>
-            <button id="sound-apply-skill" type="button" disabled>应用到技能</button>
-          </div>
-        </details>
       </section>
     </div>
 

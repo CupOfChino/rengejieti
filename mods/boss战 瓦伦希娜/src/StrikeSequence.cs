@@ -103,7 +103,7 @@ namespace ValennaBattle
                 {
                     if (!CanContinueBattle(fight) || !CanHit(actor) || !CanHit(target) ||
                         !ReferenceEquals(sourceData, actor.Data) || !ReferenceEquals(targetData, target.Data)) break;
-                    if (cue.Damage) await resolution.Hit();
+                    if (cue.Damage) await resolution.Hit(cue.BurstPeak > 0f ? resolution.CreateBurstFeedback() : null);
                 }
                 return;
             }
@@ -153,7 +153,9 @@ namespace ValennaBattle
             try
             {
                 if (!CanAnimate()) return;
-                await _audio.Load(_show.Id, CanAnimate, _source.Role);
+                Task audio = _audio.Load(_show.Id, CanAnimate, _source.Role);
+                if (_show.Cues.Last().BurstPeak > 0f) await Task.WhenAll(audio, ValennaEventAudio.Prepare());
+                else await audio;
                 if (!CanAnimate()) return;
 
                 var body = _source.Model.SpriteRender;
@@ -404,7 +406,7 @@ namespace ValennaBattle
                     if (elephant && beat == StrikeBeat.Volley)
                         _effects.ElephantRay(muzzle, hit, cue.Scale, shotAge);
                 }
-            })) return false;
+            }, exactEnd: cue.BurstPeak > 0f)) return false;
 
             Vector3 contact = _target.Center;
             Vector3 targetBeforeHit = _target.World;
@@ -417,9 +419,16 @@ namespace ValennaBattle
             Task fallback = !_effects.HasTextured && !_effects.HasStrokeMaterial && !shot
                 ? _target.Model.PlayFx("valenna_arc_preview", "idle", false, ERolePointType.Center)
                 : Task.CompletedTask;
-            _pendingImpact = cue.Damage ? Task.WhenAll(_resolution.Hit(), fallback) : fallback;
-            _finalImpactStarted = next == null && cue.Damage;
-            if (!CanAnimate()) return false;
+            if (cue.BurstPeak > 0f)
+            {
+                if (!await HitAtBurstPeak(cue, fallback)) return false;
+            }
+            else
+            {
+                _pendingImpact = cue.Damage ? Task.WhenAll(_resolution.Hit(), fallback) : fallback;
+                _finalImpactStarted = next == null && cue.Damage;
+                if (!CanAnimate()) return false;
+            }
 
             float passTravel = passing
                 ? Mathf.Max(0f, Vector3.Dot(targetBeforeHit - sourceBeforeHit, _forward) + push + _size * cue.PassDistance)
@@ -434,9 +443,10 @@ namespace ValennaBattle
                     reverse: _show.Charged && next.Beat == StrikeBeat.Volley,
                     flash: next.PauseBeforePose == null);
             // 受击推退沿出招方向。逻辑上的阵位号始终由游戏管理。
-            if (!await Animate(cue.Hold, t =>
+            float remaining = cue.Hold - cue.BurstPeak;
+            if (!await Animate(remaining, t =>
             {
-                float elapsed = t * cue.Hold;
+                float elapsed = t * remaining;
                 if (cue.Damage)
                 {
                     float recoilPhase = Mathf.Clamp01(elapsed / recoilTime);
@@ -507,16 +517,29 @@ namespace ValennaBattle
             TryPoseFacing(_source.Model, direction, StrikeProfiles.ActionPose(cue), "valenna_muzzle", "attack");
             _effects.ReleaseMuzzleRing(body, cue.Scale);
             _effects.Impact(cue, origin, contact, 0f, 0f, null, direction, leaveScar: true);
-            _pendingImpact = _resolution.Hit();
-            _finalImpactStarted = true;
-            if (!await Animate(cue.Hold, t =>
+            if (!await HitAtBurstPeak(cue, Task.CompletedTask)) return false;
+            float remaining = cue.Hold - cue.BurstPeak;
+            if (!await Animate(remaining, t =>
             {
-                float airborne = Mathf.Clamp01(t * cue.Hold / StrikeProfiles.ExecutionKnockbackTime);
+                float airborne = Mathf.Clamp01(t * remaining / StrikeProfiles.ExecutionKnockbackTime);
                 float distance = 1f - (1f - airborne) * (1f - airborne) * (1f - airborne);
                 Vector3 lift = _up * (_size * 0.16f * Mathf.Sin(Mathf.PI * airborne));
                 _target.Move(targetBeforeHit + direction * (_size * 0.76f * distance) + lift);
             })) return false;
             return await WaitForImpact();
+        }
+
+        private async Task<bool> HitAtBurstPeak(StrikeCue cue, Task fallback)
+        {
+            _pendingImpact = fallback;
+            if (!await Animate(cue.BurstPeak, exactEnd: true)) return false;
+            var feedback = _resolution.CreateBurstFeedback();
+            _finalImpactStarted = true;
+            Task damage = _resolution.Hit(feedback);
+            _pendingImpact = Task.WhenAll(damage, fallback);
+            while (!feedback.Complete && !damage.IsCompleted && CanAnimate()) await new WaitForEndOfFrame();
+            if (CanContinueBattle(_fight) && _target.Role.IsDeath) await new WaitForEndOfFrame();
+            return CanAnimate();
         }
 
         private Color TrailColor => _show.Id == 885124
@@ -576,7 +599,7 @@ namespace ValennaBattle
             _effects.SampleAttackPose(body, TrailColor);
         }
 
-        private async Task<bool> Animate(float duration, Action<float> frame = null)
+        private async Task<bool> Animate(float duration, Action<float> frame = null, bool exactEnd = false)
         {
             if (!CanAnimate()) return false;
             float elapsed = 0f;
@@ -586,7 +609,7 @@ namespace ValennaBattle
             {
                 await new WaitForEndOfFrame();
                 if (!CanAnimate()) return false;
-                float step = FrameStep;
+                float step = exactEnd ? Mathf.Min(FrameStep, duration - elapsed) : FrameStep;
                 elapsed += step;
                 _effects.Advance(step, frame, Mathf.Clamp01(elapsed / duration));
                 _audio.Advance(_audioTime + Mathf.Min(elapsed, duration));
@@ -619,7 +642,7 @@ namespace ValennaBattle
             return false;
         }
 
-        private sealed class Actor
+        internal sealed class Actor
         {
             internal readonly BattleRole Role;
             internal readonly RoleModel Model;

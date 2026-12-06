@@ -1,0 +1,100 @@
+{
+  "cues": [
+    {
+      "file": "卢西奥/语音/解鹿/宣告/9SV-BAT7-00-04.ogg",
+      "at": 0.078,
+      "volume": 100,
+      "speed": 1.1,
+      "group": 1,
+      "subtitle": "巴勒莫解体剑术。解鹿！"
+    },
+    {
+      "file": "卢西奥/语音/解鹿/收招/9SV-BAT7-00-01.ogg",
+      "at": 3.977,
+      "volume": 100,
+      "speed": 1,
+      "group": 2,
+      "subtitle": "演示已完成。"
+    },
+    {
+      "file": "卢西奥/语音/解鹿/收招/9SV-BAT7-00.ogg",
+      "at": 3.977,
+      "volume": 100,
+      "speed": 1,
+      "group": 2,
+      "subtitle": "演示已完成。"
+    },
+    {
+      "file": "卢西奥/语音/解鹿/发力/9SV-BAT7-00-03.ogg",
+      "at": 0.626,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    },
+    {
+      "file": "卢西奥/音效/技能1 巴勒莫之剑/Thumbsword_1_1.ogg",
+      "at": 0.64,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    },
+    {
+      "file": "卢西奥/音效/技能1 巴勒莫之剑/Thumbsword_1_3.ogg",
+      "at": 1.355,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    },
+    {
+      "file": "卢西奥/音效/技能3 猎人/Thumbsword_3_3.ogg",
+      "at": 1.355,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    },
+    {
+      "file": "卢西奥/音效/技能3 猎人/Thumbsword_3_5.ogg",
+      "at": 1.644,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    },
+    {
+      "file": "卢西奥/音效/技能2 纵斩/Thumbsword_2_2.ogg",
+      "at": 2.122,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    },
+    {
+      "file": "卢西奥/音效/技能3 猎人/Thumbsword_3_3.ogg",
+      "at": 2.948,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    },
+    {
+      "file": "卢西奥/音效/技能3 猎人/Thumbsword_3_6.ogg",
+      "at": 3.046,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    },
+    {
+      "file": "卢西奥/语音/解鹿/演示/9SV-BAT7-00-02.ogg",
+      "at": 0,
+      "volume": 100,
+      "speed": 1.1,
+      "group": 1,
+      "subtitle": "请观察这份角度、速度与精确的轨迹，随后回想起来。"
+    }
+  ]
+}

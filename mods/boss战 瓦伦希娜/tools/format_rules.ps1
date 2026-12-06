@@ -1,4 +1,4 @@
-# 只整理瓦伦希娜的规则字段。物品故事、神话介绍、名称和语音字幕保持原文。
+# 整理规则字段。物品故事、神话介绍、名称和语音字幕保持原文。
 function Format-ValennaRules([System.Collections.IDictionary]$Tables) {
     $eyeId = [ValennaBattle.StrikeProfiles]::EyeChargeId
     $overheatId = [ValennaBattle.StrikeProfiles]::EyeOverheatId
@@ -29,6 +29,15 @@ function Format-ValennaRules([System.Collections.IDictionary]$Tables) {
         '接待继续' = @{ Color = 'E76160'; Buff = 885206 }
         '安瓿' = @{ Color = '77D1DC'; Buff = 885207 }
         '家族肃清者' = @{ Color = 'EABA6D' }
+        '决斗高潮' = @{ Color = 'E76160'; Buff = 885331 }
+        '肌腱切断' = @{ Color = 'EE827B'; Buff = 885332 }
+        '攻击等级提升' = @{ Color = 'EABA6D'; Buff = 885333 }
+        '逐渐完备的教材' = @{ Color = 'EBC556'; Buff = 885334 }
+        '援护防御' = @{ Color = '8CD6EB'; Buff = 885335 }
+        '迅捷' = @{ Color = '8CD6EB'; Buff = 885337 }
+        '「我将守护」' = @{ Color = '8CD6EB' }
+        '守护' = @{ Color = '8CD6EB'; Buff = 885336 }
+        '狩猎标记' = @{ Color = 'E76160' }
         '护甲' = @{ Color = 'AAC4D2' }
         '处置' = @{ Color = 'EE827B' }
         '解兔' = @{ Color = 'FFA15E' }
@@ -36,8 +45,9 @@ function Format-ValennaRules([System.Collections.IDictionary]$Tables) {
         '「望」' = @{ Color = 'F9CA75'; Buff = [ValennaBattle.StrikeProfiles]::FocusId }
     }
 
-    $keywords = ($styles.Keys | Sort-Object Length -Descending |
-        ForEach-Object { [regex]::Escape($_) }) -join '|'
+    $keywords = ($styles.Keys | Sort-Object Length -Descending | ForEach-Object {
+        if ($_ -eq '守护') { '(?<!我将)守护' } else { [regex]::Escape($_) }
+    }) -join '|'
     # 已经标记的段落整体保留，其它现存标签也不参与关键词匹配。
     $markup = [regex]::new("(?is)<color\b[^>]*>.*?</color>|<[^>]+>|(?<keyword>$keywords)")
     $keywordOnly = [regex]::new($keywords)
@@ -59,6 +69,8 @@ function Format-ValennaRules([System.Collections.IDictionary]$Tables) {
         '[消耗时]' = '55D8EF'; '[饮用时]' = '55D8EF'; '[辅助闪避]' = '55D8EF'
         '[检定时]' = '55D8EF'; '[检定成功时]' = 'A8E96D'; '[暴击时]' = 'B3F26E'; '[攻击时]' = '55D8EF'
         '[引爆时]' = 'FFA15E'; '[受击时]' = 'EE827B'; '[过热期间]' = 'E77167'; '[生命值归0时]' = 'EE827B'
+        '[对抗时]' = '55D8EF'; '[使用前]' = '55D8EF'
+        '[对抗结束后]' = '55D8EF'; '[对抗胜利]' = 'A8E96D'; '[对抗失败]' = 'EE827B'
         '战斗中进行对抗时' = '55D8EF'; '对抗失败时' = 'EE827B'
     }
     $timingPattern = '(?m)^(?:' + (($timingColors.Keys | ForEach-Object { [regex]::Escape($_) }) -join '|') + ')'

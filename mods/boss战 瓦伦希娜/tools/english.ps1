@@ -95,6 +95,7 @@ $traitText = @{
         'After dodging every hit of a normal attack, counter with Sezionatura di Coniglio.' -join "`n"))
     885143 = @('Time to Hunt', (
         '[Battle Start] Randomly mark one enemy as the Game Target.',
+        'Valencina is immune to Game Target.',
         'Deal +20% damage to the Game Target.',
         'If the Game Target has more than 10 Speed, reduce its Speed by 50 to a minimum of 10.',
         'Disposal locks onto the Game Target and clears the mark after attacking. If it kills the Game Target, mark another enemy next round.',
@@ -277,6 +278,7 @@ $buffText = @{
     885205 = @('Bind', "Speed -10 per stack. Cannot reduce Speed below 10.`n[Turn End] Clear all stacks.")
     885206 = @('The Reception Continues', "[On Gain] Start the battle with 80% of your current HP.`nTake 75% less damage from debuffs.`nWhen a skill inflicts Tremor, inflict 1 additional stack of Tremor.")
     885207 = @('Emergency K Corp. Ampule', "[Battle Start] Non-summoned investigators and companions share 3 ampule stacks.`n[At 0 HP] Spend 1 shared stack to avoid falling, restore all HP, and refill Blood Shield to its starting stack count.")
+    ([ValennaBattle.StrikeProfiles]::BossHuntingPreyId) = @('Game Target', "Take +20% damage from whoever marked you.`nIf your Speed is above 10, reduce it by 50 to a minimum of 10.`nIgnores status immunity. Cannot be cleansed, reflected, or transferred.`nDisposal can only select the Game Target and clears the mark on hit.")
     885153 = @('Damage Up', "Deal +10% normal damage per stack.`n[Turn End] Clear all stacks.")
     885154 = @('Mang', 'The fifth hit of this Disposal gains +2 base damage.')
 }
@@ -302,6 +304,9 @@ function Format-ValennaEnglishRule([string]$Text) {
         'Stun' = 'D196C7'; 'Charm' = 'D196C7'
         'Blood Shield' = 'E76160'; 'Bind' = '8CD6EB'; 'The Reception Continues' = 'E76160'; 'Ampule' = '77D1DC'
         'Famiglia Purger' = 'EABA6D'
+        'Duel Climax' = 'E76160'; 'Severed Tendon' = 'EE827B'; 'Offense Level Up' = 'EABA6D'
+        'Evolving Manual' = 'EBC556'; "Hunter's Mark" = 'E76160'
+        'Support Defense' = '8CD6EB'; 'Protection' = '8CD6EB'; 'Haste' = '8CD6EB'
         'armor' = 'AAC4D2'; 'Disposal' = 'EE827B'; 'Sezionatura di Coniglio' = 'FFA15E'; 'Mang' = 'F9CA75'
         'Precognition' = '8CD6EB'
     }
@@ -316,7 +321,7 @@ function Format-ValennaEnglishRule([string]$Text) {
         'Assisted Dodge' = '55D8EF'; 'On Check' = '55D8EF'; 'On Successful Check' = 'A8E96D'
         'On Critical' = 'B3F26E'; 'On Attack' = '55D8EF'; 'On Burst' = 'FFA15E'; 'When Hit' = 'EE827B'; 'At 0 HP' = 'EE827B'
         'While Overheated' = 'E77167'
-        'On Clash' = '55D8EF'; 'On Clash Loss' = 'EE827B'
+        'On Clash' = '55D8EF'; 'Before Use' = '55D8EF'; 'On Clash Win' = 'A8E96D'; 'On Clash Loss' = 'EE827B'
     }
     $keywords = (($colors.Keys + @('Eye of Precognition - Overheat')) | Sort-Object Length -Descending |
         ForEach-Object { [regex]::Escape($_) }) -join '|'
@@ -340,6 +345,7 @@ function Add-ValennaTableLocalization([System.Collections.IDictionary]$Tables) {
         'valenna.damageUp.total' = [ordered]@{ zh = '当前普通伤害加成：+{0}%。'; en = 'Current normal damage bonus: +{0}%.' }
         'valenna.buff.nextRound' = [ordered]@{ zh = '下回合开始时生效。'; en = 'Activates at the start of the next round.' }
         'valenna.profession' = [ordered]@{ zh = '蜘蛛巢 拇指父辈'; en = 'House of Spiders · The Thumb Nursefather' }
+        'valenna.lucio.profession' = [ordered]@{ zh = '蜘蛛巢 拇指子辈'; en = 'House of Spiders · The Thumb Apprentice' }
         'valenna.fixedHeart' = [ordered]@{ zh = '瓦伦希娜已固定装备专属「心」。'; en = 'Valencina has her exclusive Shin permanently equipped.' }
     }
     $module = $Tables['Assets/Resources/Config/GameModules/VALENNABOSS/ModuleForm.txt'].Module.value.IntroduceConfig
@@ -400,6 +406,15 @@ function Add-ValennaTableLocalization([System.Collections.IDictionary]$Tables) {
         foreach ($language in 'zh', 'en') {
             if ($entry.Value[$language] -isnot [string] -or [string]::IsNullOrWhiteSpace($entry.Value[$language])) {
                 throw "本地化词条为空 $($entry.Key) ($language)"
+            }
+        }
+    }
+    $existingPath = Join-Path (Split-Path -Parent $PSScriptRoot) 'resource/localization.json'
+    if (Test-Path -LiteralPath $existingPath -PathType Leaf) {
+        $existing = Get-Content -LiteralPath $existingPath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+        foreach ($entry in $existing.GetEnumerator()) {
+            if ($entry.Key.StartsWith('valenna.lucio.') -and !$lexicon.Contains($entry.Key)) {
+                $lexicon[$entry.Key] = $entry.Value
             }
         }
     }

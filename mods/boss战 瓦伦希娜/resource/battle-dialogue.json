@@ -1,0 +1,86 @@
+{
+  "deerReady": {
+    "lines": [
+      {
+        "speaker": "lucio",
+        "file": "卢西奥/语音/指定目标/逐个解决/9SV-BAT7-03-01.ogg"
+      }
+    ]
+  },
+  "staggerRecovered": {
+    "lines": [
+      {
+        "speaker": "valencina",
+        "file": "技能音频/解除混乱，下回合开始时.ogg"
+      }
+    ]
+  },
+  "heartGained": {
+    "enabled": false,
+    "lines": [
+      {
+        "speaker": "valencina",
+        "file": "技能音频/获得心的回合开始时.ogg"
+      }
+    ]
+  },
+  "lucioHurt": {
+    "lines": [
+      {
+        "speaker": "valencina",
+        "file": "师徒对白/重伤/S903V-817.ogg"
+      },
+      {
+        "speaker": "lucio",
+        "file": "师徒对白/重伤/S903V-818.ogg"
+      }
+    ]
+  },
+  "followUp": {
+    "chance": 20,
+    "pickOne": true,
+    "lines": [
+      {
+        "speaker": "valencina",
+        "file": "师徒对白/协同攻击/S903V-1146.ogg"
+      },
+      {
+        "speaker": "valencina",
+        "file": "师徒对白/协同攻击/S903V-1155.ogg"
+      }
+    ]
+  },
+  "lucioFallen": {
+    "lines": [
+      {
+        "speaker": "valencina",
+        "file": "师徒对白/阵亡/S903V-1175.ogg"
+      },
+      {
+        "speaker": "valencina",
+        "file": "师徒对白/阵亡/S903V-1176.ogg"
+      },
+      {
+        "speaker": "valencina",
+        "file": "师徒对白/阵亡/S903V-1177.ogg"
+      },
+      {
+        "speaker": "valencina",
+        "file": "师徒对白/阵亡/S903V-1180.ogg",
+        "pauseBefore": 1
+      },
+      {
+        "speaker": "valencina",
+        "file": "师徒对白/阵亡/S903V-1181.ogg"
+      },
+      {
+        "speaker": "valencina",
+        "file": "师徒对白/阵亡/S903V-1182.ogg"
+      },
+      {
+        "speaker": "valencina",
+        "file": "师徒对白/阵亡/S903V-1184.ogg"
+      }
+    ]
+  }
+}

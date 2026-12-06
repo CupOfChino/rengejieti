@@ -1,0 +1,30 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 885322,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "valenna.lucio.Trait.885322.Name",
+        "SheetKey": "",
+        "InputText": "决斗",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "valenna.lucio.Trait.885322.Description",
+        "SheetKey": "",
+        "InputText": "<color=#55D8EF>[对抗结束后]</color> 对参与对抗的敌人施加⁣1层<color=#E76160>决斗高潮</color>⁤，最多⁣5层⁤。\n<color=#A8E96D>[命中时]</color> 对目标施加⁣1层<color=#E76160>决斗高潮</color>⁤。每次使用技能，对同一目标限⁣1次⁤。",
+        "Characteristic": null
+      },
+      "BuffsLink": [
+        885331
+      ],
+      "Terms": [],
+      "CreateEvent": null,
+      "WakeEvent": null
+    }
+  }
+}

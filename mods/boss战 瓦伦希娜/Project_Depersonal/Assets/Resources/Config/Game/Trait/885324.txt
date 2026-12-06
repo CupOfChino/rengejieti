@@ -1,0 +1,32 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 885324,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "valenna.lucio.Trait.885324.Name",
+        "SheetKey": "",
+        "InputText": "狩猎标记",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "valenna.lucio.Trait.885324.Description",
+        "SheetKey": "",
+        "InputText": "<color=#55D8EF>[装备时]</color> 若场上有⁣5层<color=#E76160>决斗高潮</color>⁤的敌人，解鹿自动以其为主目标并变为范围攻击。\n<color=#A8E96D>[攻击后]</color> 若解鹿变为范围攻击，移除主目标的所有<color=#E76160>决斗高潮</color>，下回合自身获得⁣6层<color=#EABA6D>攻击等级提升</color>⁤和⁣2层<color=#8CD6EB>迅捷</color>⁤。",
+        "Characteristic": null
+      },
+      "BuffsLink": [
+        885331,
+        885333,
+        885337
+      ],
+      "Terms": [],
+      "CreateEvent": null,
+      "WakeEvent": null
+    }
+  }
+}

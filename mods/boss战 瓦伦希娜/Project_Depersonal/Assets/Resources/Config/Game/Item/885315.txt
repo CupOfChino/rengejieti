@@ -1,0 +1,97 @@
+{
+  "Data": {
+    "__type": "MOD.ItemData,Assembly-CSharp",
+    "value": {
+      "IconPath": "UI/Textures/Icon/Item/lucio_mythic_manual_icon",
+      "ItemId": 885315,
+      "UniqueKey": "lucio_palermo_manual",
+      "ItemName": {
+        "TarKey": "valenna.lucio.Item.885315.Name",
+        "SheetKey": "",
+        "InputText": "巴勒莫教材",
+        "Characteristic": null
+      },
+      "ItemDes": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "",
+        "Characteristic": null
+      },
+      "ItemEffectDes": {
+        "TarKey": "valenna.lucio.Item.885315.Effects",
+        "SheetKey": "",
+        "InputText": "所有对抗获得⁣1颗奖励骰⁤。对抗成功时，恢复⁣1点精神值⁤。\n每⁣2点⁤斗殴，使自身受到的所有⁣伤害-1%⁤，最多⁣50%⁤。优先于<color=#AAC4D2>护甲</color>等减伤结算，对法术和持续伤害同样生效。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1004,
+        "Key": "lucio_mythic_manual_icon"
+      },
+      "Price": 0,
+      "ChargingCount": 0,
+      "ReplaceChargingConfig": [],
+      "AutoDestruct": false,
+      "Disassemble": {
+        "Items": {
+          "Type": 7,
+          "Ids": []
+        },
+        "PartsCount": 0
+      },
+      "IsCantDisboard": false,
+      "DesignTag": 1,
+      "TagList": [],
+      "ItemAttrValue": [
+        3,
+        6
+      ],
+      "MythicalId": 885315,
+      "ItemType": 3,
+      "ItemStaticAffixList": [],
+      "ItemDynamicAffixList": [],
+      "IsBindCharacter": false,
+      "BuffsLink": [],
+      "Terms": [],
+      "ConfigData": [],
+      "EquipmentConfigData": {
+        "__type": "MOD.EquipConfigData,Assembly-CSharp",
+        "EquipType": 1,
+        "ShowConfirmEquipPopup": false,
+        "ConfirmEquipDesc": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "InfoDatas": [],
+        "EnableOverrideDesc": true,
+        "OverrideDesc": {
+          "TarKey": "valenna.lucio.Item.885315.Equipment",
+          "SheetKey": "",
+          "InputText": "所有对抗获得⁣1颗奖励骰⁤。对抗成功时，恢复⁣1点精神值⁤。\n每⁣2点⁤斗殴，使自身受到的所有⁣伤害-1%⁤，最多⁣50%⁤。优先于<color=#AAC4D2>护甲</color>等减伤结算，对法术和持续伤害同样生效。",
+          "Characteristic": null
+        },
+        "Arrts": [],
+        "Skills": [],
+        "Def": {
+          "FxPath": null,
+          "PointType": 0,
+          "AudioClip": {
+            "AudioRes": null,
+            "AudioReference": {
+              "ReferenceType": 0,
+              "Key": null
+            },
+            "Volume": 1,
+            "FadeTime": 1
+          },
+          "ArmorValue": 0
+        }
+      },
+      "ThrowConfigData": null,
+      "GetItemOpts": [],
+      "EndingOpts": [],
+      "EditorSheetKey": null
+    }
+  }
+}

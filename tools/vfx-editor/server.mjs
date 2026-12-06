@@ -9,6 +9,7 @@ import { getCatalog, locate } from './catalog.mjs';
 import { previewBridge } from './bridge.mjs';
 import { reviewRoutes } from './reviews.mjs';
 import { readSkillProject } from './skill-projects.mjs';
+import { lucioSkill, lucioFramesPerSecond, lucioMaterials, readLucioProject } from './lucio-projects.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here,'../..');
@@ -23,6 +24,7 @@ const pages = new Map([
   ['/live.mjs',['live.mjs','text/javascript; charset=utf-8']],
   ['/animation.mjs',['animation.mjs','text/javascript; charset=utf-8']],
   ['/scene.mjs',['scene.mjs','text/javascript; charset=utf-8']],
+  ['/lucio-preview.mjs',['lucio-preview.mjs','text/javascript; charset=utf-8']],
   ['/zip.mjs',['zip.mjs','text/javascript; charset=utf-8']]
 ]);
 const contentTypes = {'.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg','.gif':'image/gif'};
@@ -46,7 +48,8 @@ async function scanSounds(label,root,directory=root) {
       const display=label+' / '+parts.join(' / ');
       const id=createHash('sha256').update(display).digest('hex').slice(0,20);
       const installable=label==='瓦伦希娜' && path.extname(filename).toLowerCase()==='.ogg';
-      sounds.set(id,{id,label:display,filename,valenna:installable?parts.join('/'):null});
+      const title=installable&&parts[0]==='卢西奥'?parts.join(' / '):display;
+      sounds.set(id,{id,label:title,filename,valenna:installable?parts.join('/'):null});
     }
   }
 }
@@ -58,8 +61,12 @@ try{
     if(typeof line.file==='string'&&typeof line.text==='string')defaultSubtitles.set(line.file,line.text);
   }
 }catch(error){if(error.code!=='ENOENT')console.warn('读取默认台词失败：'+error.message);}
-let catalog = {assets:[],notes:[],loading:true};
-let media = new Map();
+const lucio=await lucioMaterials(valennaRoot).catch(error=>{
+  console.warn('读取卢西奥分镜素材失败：'+error.message);
+  return {assets:[],media:new Map()};
+});
+let catalog = {assets:lucio.assets,notes:[],loading:true};
+let media = lucio.media;
 const paths = await locate(repo);
 const handlePreview = await previewBridge(paths);
 const valennaSounds=new Map([...sounds.values()].filter(sound=>sound.valenna).map(sound=>[sound.valenna,sound.id]));
@@ -133,6 +140,11 @@ async function skillAudio(request,response,host,id) {
       !Number.isInteger(group)||group<0||group>32||typeof subtitle!=='string'||subtitle.length>240)){
       return reply(400,{error:'请检查语速、随机组和字幕长度（最多 240 字）'});
     }
+    if(lucioSkill(id)){
+      const project=await readLucioProject(valennaRoot,id);
+      if(!project)return reply(404,{error:'找不到该招式的分镜'});
+      if(cues.some(cue=>cue.at>project.lucio.length/lucioFramesPerSecond(project.lucio)))return reply(400,{error:'音效须在招式结束前起播，尾音可以延续到收招后'});
+    }
     const body=JSON.stringify({cues:cues.map(({sound,at,volume,speed=1,group=0,subtitle})=>({
       file:sounds.get(sound).valenna,at,volume,speed,group,subtitle
     }))},null,2)+'\n';
@@ -140,17 +152,23 @@ async function skillAudio(request,response,host,id) {
     await writeSkillAudio(filename,body);
     const hosts=paths.workshop.flatMap(directory=>['3845388588','3813306323'].map(id=>path.join(directory,id)));
     let synced=false;
+    let missingSounds=false;
     try{
       for(const root of hosts){
         const plugin=await fs.stat(path.join(root,'plugins','ValennaBattle.dll')).catch(()=>null);
         if(!plugin?.isFile())continue;
         await writeSkillAudio(skillAudioFilename(root,id),body);
         synced=true;
+        const files=new Set(cues.map(cue=>sounds.get(cue.sound).valenna));
+        for(const file of files){
+          const item=await fs.stat(path.join(root,'resource','sound',file)).catch(()=>null);
+          if(!item?.isFile())missingSounds=true;
+        }
       }
     }catch{
       return reply(200,{synced,warning:'模组工程已应用，但有测试宿主的同步失败'});
     }
-    reply(200,{synced});
+    reply(200,{synced,...(missingSounds?{warning:'音轨已应用。测试宿主缺少部分 OGG，请先同步测试文件。'}:{})});
   }catch(error){
     reply(500,{error:'应用失败：'+error.message});
   }finally{
@@ -171,7 +189,9 @@ const server = http.createServer(async (request,response)=>{
   const previewSkill=/^\/skill-preview\/(\d+)$/.exec(route);
   if(previewSkill && request.method==='GET'){
     try{
-      const project=await readSkillProject(path.join(valennaRoot,'temp','特效浏览器'),previewSkill[1]);
+      const id=previewSkill[1];
+      const project=lucioSkill(id)?await readLucioProject(valennaRoot,id):
+        await readSkillProject(path.join(valennaRoot,'temp','特效浏览器'),id);
       if(!project){response.writeHead(404).end();return;}
       response.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});
       response.end(JSON.stringify(project));
@@ -180,7 +200,7 @@ const server = http.createServer(async (request,response)=>{
     }
     return;
   }
-  const skill= /^\/skill-audio\/(88512[1456789])$/.exec(route);
+  const skill= /^\/skill-audio\/(88512[1456789]|88530[1-6])$/.exec(route);
   if(skill){await skillAudio(request,response,host,skill[1]);return;}
   if (route.startsWith('/live/')) {
     if (request.method !== 'GET' && !(request.method === 'POST' && request.headers.origin === 'http://'+host)) {
@@ -249,8 +269,8 @@ server.listen(Number(process.env.VFX_PORT || 0),'127.0.0.1', async ()=>{
   console.log('正在查找游戏和模组素材。关闭本窗口会退出编辑器。');
   try {
     await getCatalog(paths,temp,(next,index)=>{
-      catalog=next;
-      media=index;
+      catalog={...next,assets:[...next.assets,...lucio.assets]};
+      media=new Map([...index,...lucio.media]);
     });
     console.log('素材库完成，共 '+catalog.assets.length+' 个可用素材。');
   } catch (error) {

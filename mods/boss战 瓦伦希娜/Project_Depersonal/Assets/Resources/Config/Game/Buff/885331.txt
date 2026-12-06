@@ -1,0 +1,46 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 885331,
+      "Name": {
+        "TarKey": "valenna.lucio.Buff.885331.Name",
+        "SheetKey": "",
+        "InputText": "决斗高潮",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "valenna.lucio.Buff.885331.Description",
+        "SheetKey": "",
+        "InputText": "上限⁣5层⁤。卢西奥与带有<color=#E76160>决斗高潮</color>的敌人交战时，按其层数获得巴勒莫剑术的加成。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "lucio_duel_icon"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 1,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "FxPlayType": 0,
+      "PlayFxInBattle": true,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": [],
+      "LayerCount": {
+        "Value": "1"
+      },
+      "OverrideInitLayer": true,
+      "InitLayer": 1,
+      "MaxLayer": 5,
+      "IconPath": "UI/Textures/Icon/Buff/lucio_duel_icon"
+    }
+  }
+}

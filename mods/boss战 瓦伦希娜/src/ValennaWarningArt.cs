@@ -20,8 +20,8 @@ namespace ValennaBattle
 
         internal static int Level(int skillId) => skillId switch
         {
-            885126 or 885128 => 2,
-            StrikeProfiles.ExecutionId or ValennaKit.PrescienceSkillId => 3,
+            885126 or 885128 or 885303 => 2,
+            StrikeProfiles.ExecutionId or ValennaKit.PrescienceSkillId or 885304 => 3,
             _ => 0
         };
 

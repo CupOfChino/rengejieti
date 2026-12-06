@@ -8,6 +8,11 @@
             "Key": "valenna_portrait",
             "Path": "Resources/Texture/HeadIcon/valenna_portrait",
             "Ext": ".png"
+          },
+          {
+            "Key": "lucio_partner_portrait",
+            "Path": "Resources/Texture/HeadIcon/lucio_partner_portrait",
+            "Ext": ".png"
           }
         ],
         1004: [
@@ -40,6 +45,36 @@
             "Key": "valenna_vodka_icon",
             "Path": "Resources/Texture/ItemIcon/valenna_vodka_icon",
             "Ext": ".png"
+          },
+          {
+            "Key": "lucio_sword_icon",
+            "Path": "Resources/Texture/ItemIcon/lucio_sword_icon",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_cutlass_icon",
+            "Path": "Resources/Texture/ItemIcon/lucio_cutlass_icon",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_badge_icon",
+            "Path": "Resources/Texture/ItemIcon/lucio_badge_icon",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_tie_icon",
+            "Path": "Resources/Texture/ItemIcon/lucio_tie_icon",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_textbook_icon",
+            "Path": "Resources/Texture/ItemIcon/lucio_textbook_icon",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_mythic_manual_icon",
+            "Path": "Resources/Texture/ItemIcon/lucio_mythic_manual_icon",
+            "Ext": ".png"
           }
         ],
         1005: [
@@ -51,6 +86,16 @@
           {
             "Key": "valenna_eye_mythical_projection",
             "Path": "Resources/Texture/MythologicalObj/valenna_eye_mythical_projection",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_mythic_manual_icon",
+            "Path": "Resources/Texture/MythologicalObj/lucio_mythic_manual_icon",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_mythic_manual_projection",
+            "Path": "Resources/Texture/MythologicalObj/lucio_mythic_manual_projection",
             "Ext": ".png"
           }
         ],
@@ -65,11 +110,11 @@
             "Path": "Resources/Texture/BuffIcon/valenna_accelerated_future_icon",
             "Ext": ".png"
           },
-            {
-              "Key": "valenna_ampule_icon",
-              "Path": "Resources/Texture/BuffIcon/valenna_ampule_icon",
-              "Ext": ".png"
-            },
+          {
+            "Key": "valenna_ampule_icon",
+            "Path": "Resources/Texture/BuffIcon/valenna_ampule_icon",
+            "Ext": ".png"
+          },
           {
             "Key": "valenna_breath_icon",
             "Path": "Resources/Texture/BuffIcon/valenna_breath_icon",
@@ -96,11 +141,11 @@
             "Ext": ".png"
           },
           {
-              "Key": "valenna_bind_icon",
-              "Path": "Resources/Texture/BuffIcon/valenna_bind_icon",
-              "Ext": ".png"
-            },
-            {
+            "Key": "valenna_bind_icon",
+            "Path": "Resources/Texture/BuffIcon/valenna_bind_icon",
+            "Ext": ".png"
+          },
+          {
             "Key": "valenna_hunting_prey_icon",
             "Path": "Resources/Texture/BuffIcon/valenna_hunting_prey_icon",
             "Ext": ".png"
@@ -118,6 +163,41 @@
           {
             "Key": "valenna_tremor_icon",
             "Path": "Resources/Texture/BuffIcon/valenna_tremor_icon",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_duel_icon",
+            "Path": "Resources/Texture/BuffIcon/lucio_duel_icon",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_tendon_icon",
+            "Path": "Resources/Texture/BuffIcon/lucio_tendon_icon",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_attack_level_icon",
+            "Path": "Resources/Texture/BuffIcon/lucio_attack_level_icon",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_manual_icon",
+            "Path": "Resources/Texture/BuffIcon/lucio_manual_icon",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_support_protect_icon",
+            "Path": "Resources/Texture/BuffIcon/lucio_support_protect_icon",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_guard_protection_icon",
+            "Path": "Resources/Texture/BuffIcon/lucio_guard_protection_icon",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_haste_icon",
+            "Path": "Resources/Texture/BuffIcon/lucio_haste_icon",
             "Ext": ".png"
           }
         ],
@@ -441,6 +521,386 @@
           {
             "Key": "valenna_pose_thrust_ready",
             "Path": "Resources/Texture/Charator/valenna_test_model/valenna_pose_thrust_ready",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_idle",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_idle",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_move",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_move",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_gud",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_gud",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_dmg",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_dmg",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_miss",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_miss",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_dead",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_dead",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_retire",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_retire",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_skill1_2",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_skill1_2",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_skill1_3",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_skill1_3",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_skill1_4",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_skill1_4",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_skill1_5",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_skill1_5",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_skill1_6",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_skill1_6",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_skill1_7",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_skill1_7",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_skill1_8",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_skill1_8",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_skill2_2",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_skill2_2",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_skill2_3",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_skill2_3",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_skill2_4",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_skill2_4",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_skill2_5",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_skill2_5",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_skill2_6",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_skill2_6",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_skill2_7",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_skill2_7",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_skill3_3",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_skill3_3",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_skill3_4",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_skill3_4",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_skill3_5",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_skill3_5",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_skill3_6",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_skill3_6",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_skill3_7",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_skill3_7",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_skill3_8",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_skill3_8",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_skill3_9",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_skill3_9",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_skill3_10",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_skill3_10",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_skill3_11_12",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_skill3_11_12",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_idle_breath_01",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_idle_breath_01",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_idle_breath_02",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_idle_breath_02",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_idle_breath_03",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_idle_breath_03",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_idle_breath_04",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_idle_breath_04",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_idle_breath_05",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_idle_breath_05",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_idle_breath_06",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_idle_breath_06",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_idle_breath_07",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_idle_breath_07",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_idle_breath_08",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_idle_breath_08",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_idle_breath_09",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_idle_breath_09",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_idle_breath_10",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_idle_breath_10",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_idle_breath_11",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_idle_breath_11",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_idle_breath_12",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_idle_breath_12",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_idle_breath_13",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_idle_breath_13",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_idle_breath_14",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_idle_breath_14",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_idle_breath_15",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_idle_breath_15",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_idle_breath_16",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_idle_breath_16",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_idle_breath_17",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_idle_breath_17",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_idle_breath_18",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_idle_breath_18",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_idle_breath_19",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_idle_breath_19",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_idle_breath_20",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_idle_breath_20",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_idle_breath_21",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_idle_breath_21",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_idle_breath_22",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_idle_breath_22",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_idle_breath_23",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_idle_breath_23",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_ready_breath_00",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_00",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_ready_breath_01",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_01",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_ready_breath_02",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_02",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_ready_breath_03",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_03",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_ready_breath_04",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_04",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_ready_breath_05",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_05",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_ready_breath_06",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_06",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_ready_breath_07",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_07",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_ready_breath_08",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_08",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_ready_breath_09",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_09",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_ready_breath_10",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_10",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_ready_breath_11",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_11",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_ready_breath_12",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_12",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_ready_breath_13",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_13",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_ready_breath_14",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_14",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_ready_breath_15",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_15",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_ready_breath_16",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_16",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_ready_breath_17",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_17",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_ready_breath_18",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_18",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_ready_breath_19",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_19",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_ready_breath_20",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_20",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_ready_breath_21",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_21",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_ready_breath_22",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_22",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_pose_ready_breath_23",
+            "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_23",
             "Ext": ".png"
           }
         ],
@@ -2329,6 +2789,151 @@
             "Key": "valenna_streak",
             "Path": "Resources/Texture/Effect/valenna_vfx/valenna_streak",
             "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_idle",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_idle",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_move",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_move",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_gud",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_gud",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_dmg",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_dmg",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_miss",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_miss",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_dead",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_dead",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_retire",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_retire",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_skill1_2",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_skill1_2",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_skill1_3",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_skill1_3",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_skill1_4",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_skill1_4",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_skill1_5",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_skill1_5",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_skill1_6",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_skill1_6",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_skill1_7",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_skill1_7",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_skill1_8",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_skill1_8",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_skill2_2",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_skill2_2",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_skill2_3",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_skill2_3",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_skill2_4",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_skill2_4",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_skill2_5",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_skill2_5",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_skill2_6",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_skill2_6",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_skill2_7",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_skill2_7",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_skill3_3",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_skill3_3",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_skill3_4",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_skill3_4",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_skill3_5",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_skill3_5",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_skill3_6",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_skill3_6",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_skill3_7",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_skill3_7",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_skill3_8",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_skill3_8",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_skill3_9",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_skill3_9",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_skill3_10",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_skill3_10",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_lucio_ghost_skill3_11_12",
+            "Path": "Resources/Texture/Effect/lucio_pose_echoes/valenna_lucio_ghost_skill3_11_12",
+            "Ext": ".png"
           }
         ],
         1006: [
@@ -2370,6 +2975,36 @@
           {
             "Key": "valenna_skill_131408",
             "Path": "Resources/Texture/SkillIcon/valenna_skill_131408",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_skill_130601",
+            "Path": "Resources/Texture/SkillIcon/lucio_skill_130601",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_skill_130602",
+            "Path": "Resources/Texture/SkillIcon/lucio_skill_130602",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_skill_130603",
+            "Path": "Resources/Texture/SkillIcon/lucio_skill_130603",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_skill_130604",
+            "Path": "Resources/Texture/SkillIcon/lucio_skill_130604",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_skill_130605",
+            "Path": "Resources/Texture/SkillIcon/lucio_skill_130605",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_skill_130606",
+            "Path": "Resources/Texture/SkillIcon/lucio_skill_130606",
             "Ext": ".png"
           }
         ]

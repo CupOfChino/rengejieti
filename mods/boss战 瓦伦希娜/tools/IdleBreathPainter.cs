@@ -4,6 +4,88 @@ namespace ValennaBattle
 {
     public static class IdleBreathPainter
     {
+        public static byte[] DrawLucio(byte[] pixels, int width, int height, int frame, bool ready)
+        {
+            double phase = 2.0 * Math.PI * frame / ValennaPoses.IdleBreathFrames;
+            float breath = (float)(0.5 - 0.5 * Math.Cos(phase));
+            float sway = (float)Math.Sin(phase) * (ready ? 0.55f : 0.8f);
+            float dip = breath * (ready ? 3.5f : 5f);
+            // 发梢稍晚于胸肩回摆，循环起点保留原画的发辫位置。
+            float tailSwing = (float)(Math.Sin(phase - 0.55) + Math.Sin(0.55)) * (ready ? 2.1f : 1.8f);
+            if (ready) pixels = PaintLucioBlade(pixels, width, height, breath, phase);
+            byte[] output = (byte[])pixels.Clone();
+            float hips = ready ? 207f : 223f;
+            float legs = ready ? 306f : 331f;
+            for (int y = 0; y < Math.Min(height, legs); y++)
+            {
+                for (int x = 0; x < width; x++)
+                {
+                    float edge = Smooth(0f, 8f, x) * (1f - Smooth(width - 7f, width - 1f, x));
+                    float sourceX = x;
+                    float sourceY = y;
+                    for (int estimate = 0; estimate < 2; estimate++)
+                    {
+                        float body = (1f - Smooth(hips, legs, sourceY)) * edge;
+                        float tail = LucioTailWeight(sourceX, sourceY, ready) * edge;
+                        sourceX = x - sway * body - tailSwing * tail;
+                        sourceY = y - dip * body - 0.3f * tailSwing * tail;
+                    }
+                    if (sourceX == x && sourceY == y) continue;
+                    Sample(pixels, width, height, sourceX, sourceY, output, (y * width + x) * 4);
+                }
+            }
+            return output;
+        }
+
+        private static float LucioTailWeight(float x, float y, bool ready)
+        {
+            if (ready)
+            {
+                // 挡在刀线后方的发辫向右下垂，只在刀刃下方开始摆动。
+                return Smooth(319f, 353f, x) * Smooth(175f, 251f, y) *
+                    (1f - Smooth(419f, 431f, x)) * (1f - Smooth(295f, 305f, y));
+            }
+
+            // 站姿的发辫被身体遮挡，右肩后方和左侧露出的发绺分别变形。
+            float shoulder = Smooth(174f, 201f, x) * Smooth(140f, 168f, y) *
+                (1f - Smooth(219f, 230f, x)) * (1f - Smooth(190f, 207f, y));
+            float lowerTail = (1f - Smooth(37f, 56f, x)) * Smooth(234f, 265f, y) *
+                (1f - Smooth(307f, 317f, y));
+            return shoulder + lowerTail;
+        }
+
+
+        private static byte[] PaintLucioBlade(byte[] source, int width, int height, float breath, double phase)
+        {
+            var output = (byte[])source.Clone();
+            float gleam = (float)(297f + 88f * Math.Sin(phase));
+            // 横在胸前的刃线坐标取自 skill3_3，颜色沿用猎人的金白刀光。
+            for (int x = 163; x < Math.Min(width, 436); x++)
+            {
+                float across = x - 161f;
+                float edgeY = 198f - 0.145f * across - 0.00039f * across * across;
+                float ends = Smooth(163f, 190f, x) * (1f - Smooth(420f, 435f, x));
+                float sweep = 1f - Smooth(0f, 55f, Math.Abs(x - gleam));
+                for (int y = Math.Max(0, (int)edgeY - 7); y < Math.Min(height, edgeY + 8); y++)
+                {
+                    float distance = Math.Abs(y - edgeY);
+                    float halo = (1f - Smooth(0f, 7.5f, distance)) * (0.09f + 0.10f * breath);
+                    float core = (1f - Smooth(0.6f, 2.8f, distance)) * (0.10f + 0.26f * breath + 0.20f * sweep);
+                    float glow = (core + halo) * ends;
+                    if (glow <= 0f) continue;
+
+                    int i = (y * width + x) * 4;
+                    float remaining = source[i + 3] / 255f * (1f - glow);
+                    float alpha = remaining + glow;
+                    output[i] = (byte)((source[i] * remaining + (138f + 68f * sweep) * glow) / alpha);
+                    output[i + 1] = (byte)((source[i + 1] * remaining + (222f + 24f * sweep) * glow) / alpha);
+                    output[i + 2] = (byte)((source[i + 2] * remaining + 255f * glow) / alpha);
+                    output[i + 3] = (byte)Math.Round(255f * alpha);
+                }
+            }
+            return output;
+        }
+
         public static byte[] Draw(byte[] pixels, int width, int height, int frame)
         {
             var breath = ValennaPoses.IdleBreathShift(frame);

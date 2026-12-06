@@ -58,7 +58,10 @@ namespace ValennaBattle
         private static void RefreshExtraSlot(BattleRole role, int index)
         {
             RectTransform frame = GetSlotAnchor(role, index);
-            if (frame != null) ValennaWarningArt.SetSlot(frame, WarningLevel(GetSlotData(role, index)?.BattleSkillData));
+            if (frame == null) return;
+            var skill = GetSlotData(role, index)?.BattleSkillData;
+            ValennaWarningArt.SetSlot(frame, WarningLevel(skill));
+            ValennaSkillFrame.SetActionFrame(frame.Find("Image_SkillIcon"), role, skill);
         }
 
         [HarmonyPatch]

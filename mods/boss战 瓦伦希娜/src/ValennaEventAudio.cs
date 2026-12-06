@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace ValennaBattle
 {
-    internal sealed class ValennaEventAudio
+    internal sealed partial class ValennaEventAudio
     {
         private const string BurstFile = "震颤引爆.ogg";
         private const float BurstGain = 2f;
@@ -32,18 +32,19 @@ namespace ValennaBattle
         private readonly BattleFightContent _fight;
         private readonly Dictionary<string, StrikeAudio.SubtitleLine> _subtitles;
         private readonly Dictionary<string, Task<AudioClip>> _files = new Dictionary<string, Task<AudioClip>>();
-        private readonly Dictionary<BattleRole, double> _lastBurstStart = new Dictionary<BattleRole, double>();
         private readonly List<(AudioSource Source, double FreeAt)> _burstSources = new List<(AudioSource, double)>();
         private GameObject _burstNode;
         private readonly List<AudioClip> _owned = new List<AudioClip>();
-        private readonly List<(AudioManager Manager, uint Handle)> _playing =
-            new List<(AudioManager, uint)>();
-        private (AudioManager Manager, uint Handle) _prescienceVoice;
 
         private ValennaEventAudio(BattleFightContent fight, string resource)
         {
             _fight = fight;
             _subtitles = StrikeAudio.ReadSubtitleDefaults(resource);
+            _resource = resource;
+            _events = ReadEvents(resource);
+            _lucioLines = new HashSet<string>(_events.Values.Where(item => item?.lines != null).SelectMany(item => item.lines)
+                .Where(line => line?.speaker == "lucio" && line.file != null).Select(line => line.file.Replace('\\', '/')),
+                StringComparer.OrdinalIgnoreCase);
         }
 
         internal static Task Prepare()
@@ -89,45 +90,31 @@ namespace ValennaBattle
         internal static void PlayDodge(BattleRole role, bool evaded)
         {
             _ = Prepare();
-            if (_current != null) _ = _current.PlayVoice(role, evaded ? Success : Failure, isPrescience: true);
+            _current?.TryPlayFromPool(role, evaded ? Success : Failure, prescience: true);
         }
 
         internal static void PlayOverheat(BattleRole role)
         {
             _ = Prepare();
-            if (_current != null) _ = _current.PlayVoice(role, Overheat, isPrescience: true);
+            _current?.TryPlayFromPool(role, Overheat, prescience: true);
         }
 
         internal static void PlayBossEntrance(BattleRole role)
         {
             _ = Prepare();
-            if (_current != null) _ = _current.PlayVoice(role, BossEntrance);
+            _current?.TryPlayFromPool(role, BossEntrance);
         }
 
-        private async Task PlayVoice(BattleRole role, string[] pool, bool isPrescience = false)
+        internal static void PlayBurst(BattleRole attacker, int count)
         {
-            try
-            {
-                if (isPrescience && IsPlaying(_prescienceVoice)) return;
-                await Task.WhenAll(pool.Select(file => _files[file]));
-                if (!IsActive() || role?.Model == null || (isPrescience && IsPlaying(_prescienceVoice))) return;
-                string[] playable = pool.Where(file => _files[file].Result != null && _subtitles.ContainsKey(file)).ToArray();
-                if (playable.Length == 0) return;
-                string chosen = playable[Random.Next(playable.Length)];
-                AudioClip clip = _files[chosen].Result;
-                if (Play(clip, isPrescience)) StrikeVoiceCaption.Show(role, _subtitles[chosen].ForLanguage(), clip.length);
-            }
-            catch (Exception error) { ValennaPlugin.Instance.Warn($"预知眼语音播放失败。{error.Message}"); }
-        }
-
-        internal static void PlayBurst(BattleRole target)
-        {
-            if (target == null) return;
+            if (count <= 0) return;
             _ = Prepare();
-            if (_current != null) _ = _current.PlayBurstSound(target);
+            if (_current != null) _ = _current.PlayBurstSound(count, LucioShows.IsPartner(attacker));
         }
 
-        private async Task PlayBurstSound(BattleRole target)
+        private static float BurstVolume(int count) => 1f + 0.125f * Math.Min(4, Math.Max(0, count - 1));
+
+        private async Task PlayBurstSound(int count, bool lucio)
         {
             try
             {
@@ -141,51 +128,44 @@ namespace ValennaBattle
                     _burstNode.transform.SetParent(manager.AudioNode, false);
                     _burstSources.Clear();
                 }
-                double now = AudioSettings.dspTime;
-                double start = _lastBurstStart.TryGetValue(target, out double last)
-                    ? Math.Clamp(last + 0.020, now, now + 0.080) : now;
-                _lastBurstStart[target] = start;
-                int index = _burstSources.FindIndex(voice => voice.FreeAt <= now && !voice.Source.isPlaying);
-                AudioSource source = index < 0 ? _burstNode.AddComponent<AudioSource>() : _burstSources[index].Source;
-                source.playOnAwake = false;
-                source.outputAudioMixerGroup = manager.MixerGroups[1];
-                source.volume = manager.SoundVolume;
-                source.clip = clip;
-                if (start <= now) source.Play();
-                else source.PlayScheduled(start);
-                var voice = (source, start + clip.length);
-                if (index < 0) _burstSources.Add(voice);
-                else _burstSources[index] = voice;
+                double start = AudioSettings.dspTime;
+                float level = 2f * manager.SoundVolume * (lucio ? 2f : 1f) * BurstVolume(count);
+                // 每个声源的音量上限为 1；超过的增益使用同一 DSP 采样点分轨播放。
+                for (float remaining = level; remaining > 0f; remaining -= 1f)
+                    ScheduleBurst(manager, clip, Math.Min(remaining, 1f), start);
             }
             catch (Exception error) { ValennaPlugin.Instance.Warn($"震颤引爆音效播放失败。{error.Message}"); }
         }
 
-        private bool Play(AudioClip clip, bool isPrescience)
+        private void ScheduleBurst(AudioManager manager, AudioClip clip, float level, double start)
         {
-            if (!PrefabSingleton<AudioManager>.HasInstance) return false;
-            var manager = PrefabSingleton<AudioManager>.Instance;
-            uint handle = manager.PlaySound(clip, 1f, false);
-            if (handle == 0) return false;
-            var voice = (manager, handle);
-            _playing.Add(voice);
-            if (isPrescience) _prescienceVoice = voice;
-            return true;
+            int index = _burstSources.FindIndex(voice => voice.FreeAt <= start && !voice.Source.isPlaying);
+            AudioSource source = index < 0 ? _burstNode.AddComponent<AudioSource>() : _burstSources[index].Source;
+            source.playOnAwake = false;
+            source.outputAudioMixerGroup = manager.MixerGroups[1];
+            source.volume = level;
+            source.clip = clip;
+            source.PlayScheduled(start);
+            var voice = (source, start + clip.length);
+            if (index < 0) _burstSources.Add(voice);
+            else _burstSources[index] = voice;
         }
 
         private static bool IsPlaying((AudioManager Manager, uint Handle) voice) =>
             voice.Handle != 0 && voice.Manager != null && HasActiveSound(voice.Manager, voice.Handle);
 
         // 原版播放列表包含等待起播的句子，播放结束后会移除相应句柄。
-        private static bool HasActiveSound(AudioManager manager, uint handle) =>
-            ActiveSounds?.GetValue(manager) is List<AudioManager.AudioHandle> sounds &&
-            sounds.Exists(sound => sound.HandleId == handle);
+        private static AudioManager.AudioHandle FindSound(AudioManager manager, uint handle) =>
+            (ActiveSounds?.GetValue(manager) as List<AudioManager.AudioHandle>)?.Find(sound => sound.HandleId == handle);
+
+        private static bool HasActiveSound(AudioManager manager, uint handle) => FindSound(manager, handle) != null;
 
         internal static void Update()
         {
             var bank = _current;
             if (bank == null) return;
             if (!bank.IsActive()) { Clear(); return; }
-            bank._playing.RemoveAll(voice => !IsPlaying(voice));
+            bank._skillVoices.RemoveAll(voice => !IsPlaying(voice));
         }
 
         internal static void Clear()
@@ -198,8 +178,7 @@ namespace ValennaBattle
                 bank._burstNode.SetActive(false);
                 UnityEngine.Object.Destroy(bank._burstNode);
             }
-            foreach (var sound in bank._playing)
-                if (sound.Manager != null) sound.Manager.StopSound(sound.Handle);
+            bank.StopConversation();
             foreach (var clip in bank._owned)
                 if (clip != null) UnityEngine.Object.Destroy(clip);
         }

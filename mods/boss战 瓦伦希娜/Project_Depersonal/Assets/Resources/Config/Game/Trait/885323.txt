@@ -1,0 +1,31 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 885323,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "valenna.lucio.Trait.885323.Name",
+        "SheetKey": "",
+        "InputText": "巴勒莫剑术",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "valenna.lucio.Trait.885323.Description",
+        "SheetKey": "",
+        "InputText": "目标每有⁣1层<color=#E76160>决斗高潮</color>⁤，对其造成的⁣伤害+2%⁤，受到其⁣伤害-5%⁤，对其判定的⁣成功区间+2⁤。\n达到⁣2层⁤时，对其造成的⁣伤害+1⁤。\n达到⁣3层⁤时，对其行动获得⁣1颗奖励骰⁤。\n达到⁣4层⁤时，对其造成的伤害再⁣+1⁤。\n达到⁣5层⁤时，攻击命中后对其施加⁣3层<color=#EE827B>肌腱切断</color>⁤。",
+        "Characteristic": null
+      },
+      "BuffsLink": [
+        885331,
+        885332
+      ],
+      "Terms": [],
+      "CreateEvent": null,
+      "WakeEvent": null
+    }
+  }
+}

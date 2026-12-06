@@ -193,6 +193,8 @@ Steamworks.NET 控制台上传器：先修正 `Uploader`（合法 JSON、FileId 
 （manifest `4138376817386004355`）。工具依赖游戏的 `com.rlabrecque.steamworks.net.dll` 和
 `steam_api64.dll`，所以放在 `tools-external`，不要放进要上传的 mod 内容目录。
 
+**工坊多语言介绍**：更新已发布条目的简体中文介绍时，先用 `SetItemUpdateLanguage("schinese")` 选定语言，再同时提交该语言的线上标题与新版介绍。瓦伦希娜条目实测只调用 `SetItemDescription` 会清空中文标题。可单独提交标题和介绍来修复，已发布的内容包仍保留原清单。提交后分别核对中文页、英文页和更新记录。
+
 **隐藏/审核条目的更新限制（2026-10-18）**：如果工坊条目被 Steam 或游戏开发者置于隐藏/审核状态，
 `StartItemUpdate` 和内容上传仍可能推进（Steam 日志会出现新的 ManifestID），但最后的
 `SubmitItemUpdate` 会返回 `k_EResultAccessDenied`，条目的 `time_updated`/manifest 不会变化。
@@ -228,7 +230,7 @@ Steamworks.NET 控制台上传器：先修正 `Uploader`（合法 JSON、FileId 
 - 多行动槽的头顶技能牌是克隆体。原版的悬停说明使用单槽缓存，多槽按悬停的实际槽位读行为数据，再打开原版提示。长说明由 `SlotSkillTooltip.cs` 按画布高度限制背景，用遮罩裁切正文并自动滚动。提示关闭时复原共享面板的布局。Boss 在选招、原版确认和目标倒下时按每槽检查目标，避免原版重选写到当前槽导致误指。
 - 原版提示复用同一个正文控件。长说明进入滚动视口时会改正文的轴心，`ValennaInlineRules.LayoutIcons` 按每次排版的正文轴心更新小图标锚点。排查错位时先测长说明滚动后再切到加速弹或灼热震颤。
 - 特质长说明由 `ValennaRuleVisuals.cs` 在原版详情视口中自动下翻。角色特质详情会在鼠标离开列表项时关闭，正文的滚动不能依赖从列表移入悬浮框。状态悬浮说明仍由 `ValennaBuffTooltip.cs` 限高，超出时自动滚动，退出提示后复原共用面板。
-- 特质警戒等级在 `ValennaSkillFrame.SetTraitWarning`。`UICharacterTraitInfoElement.FreshData` 将警戒效果绑定在选中和未选中的 `ImageSwitch` 按钮底图，分别随对应状态显示。列表中两侧三角保持常亮，边框及滚动警戒条随亮度闪动，回收条目时清除。预知为橙色二级，狩猎时刻和加速的未来为红色三级。
+- 特质警戒等级在 `ValennaSkillFrame.SetTraitWarning`。`UICharacterTraitInfoElement.FreshData` 将警戒效果绑定在选中和未选中的 `ImageSwitch` 按钮底图，分别随对应状态显示。列表中两侧三角保持常亮，边框及滚动警戒条随亮度闪动，回收条目时清除。预知、决斗为橙色二级，狩猎时刻、加速的未来、巴勒莫剑术及狩猎标记为红色三级。招式框色独立于警告等级，用 `ValennaSkillFrame.TryColor` 对齐选招、原生行动牌和多行动槽。
 - 风味文本在 `tools/flavor.ps1`，中文逐字取本地 9-42 页面同条目的棕色斜体，英文忠实翻译，放在描述末尾。被动和状态分别核对。缺风味的条目不补写，遇到弯双引号仅在 ES3 表的回退文本使用直角引号，嵌入词库保留原标点。
 - 原版重开复用 `BattleFightContent`。在 `UninstallOnRestart` 清理 `ValennaHunt` 的旧记录，使入战能重新标记。战场双剑标记跟踪当次狩猎记录和实际状态实例。
 - 瓦伦希娜出招要用贴图节点的局部轴判断翻转，原版会把敌方模型转 180 度。诱敌使用 `ClearCurrentActionOption`，通常读取技能的 `CanBeCancelled`。瓦伦希娜在这个属性上保护 Boss 的攻击，并在强制清理攻击目标的入口同样保护。
@@ -1123,6 +1125,14 @@ num += OffHandWeapon.ExtraContinuousAttackCount.Value + OffHandWeapon.ExtraConti
 - 「保存副本」输出 `.prefab-vfx.json`，记录原版预制体引用和调参值，可在联动页打开。游戏编辑器可独立导入的 `.rtprefab` 还需要验证序列化与材质资源引用。
 - 本机实测读取了利刃命中、魅惑和肾上腺素。对利刃的 `HCFX_Hit_08` 层调参时，Unity 回读初始大小 8 → 16，爆发粒子数 2 → 4。浏览器成功回放游戏相机帧，保存副本后可以重新读取同一组改动。
 
+### 新伙伴制作经验（瓦伦希娜与卢西奥）
+
+- **先对动作，再填数值。** 从本地 Wiki 查技能名、骰段、危险标记和台词；从原视频定每次出刀、停顿、命中、回位的帧，以地面影子判断人物是否真的前踏或穿身。用切图脚底作锚点。卢西奥的帧表、游戏播放速度与编辑器入口见[卢西奥演出分段](../mods/boss战%20瓦伦希娜/卢西奥演出分段.md)。
+- **每个目标独立结算。** 原生范围对抗会按判定结果分批回调；同一招只播一次演出，每个命中目标按自己的骰段排队。聚拢时保留横纵间距，收招与战斗中断都还原脚点。相机或模型缺失时也要兑现已命中的伤害。可对照 `LucioAttack.cs` 和 `LucioShows.cs`。
+- **以跳字为时机的效果，接到实际扣血处。** `BattleRole.OnHit` 的末尾还有装备和命中后事件。猎人末刀、解鹿后两刀在 `SetDamage` 的生命变化后接引爆，受血障等影响绕过扣血时由命中收尾补一次。雷横的引爆标记会替换旧标记，连续引爆应逐次结算。共用时机的两招仍要分别核对次数、击杀归属与奖励。
+- **小尺寸和换边要单独看。** 分别看伙伴选择页与战斗头像，背剑角色尤其容易露出父节点镜像。普通待机和架势待机各看一个完整循环，双脚应留在原地，呼吸和发辫摆动可错开。编辑器用错排、密集、多目标三类站位查脚点与回位；实际受击、闪避和失能姿势进游戏看。
+- **声轨按说话人验收。** 编辑器音轨百分比和游戏语音混音是两处音量。对师徒对话逐句核对说话人、字幕和上一句的实际结束时间；引爆走音效。用录音编号查起播或互斥跳过，再核对安装包里是否有同一路径的 OGG。发布前以中文现行规则对照英文骰段、关键词、工坊介绍和更新记录。[发布文件范围](../mods/boss战%20瓦伦希娜/README.md#工坊发布)
+
 **瓦伦希娜战斗规则、卡面与音轨（0.5.4）**
 
 - 0.5.4 在 BepInEx 声明自定义心、领域两个硬前置。心的展示状态 885140 只引用 880901 的外观。领域按配置动态生成伤害强化；铳剑保留 885153 以兼容旧档，`ValennaDomainDamage.cs` 调用现有领域程序集的构建器获取稳定效果，再按装备自己的叠层与战斗期管理生命周期。构建瓦伦希娜只引用前置 DLL，工坊包只分发自己的插件。
@@ -1142,28 +1152,35 @@ num += OffHandWeapon.ExtraContinuousAttackCount.Value + OffHandWeapon.ExtraConti
 - 入本前的伙伴神话栏走 `PartnerData/885101 → MythicalItem/885112 → Item/885112`，玩家角色的候选列表是另一条入口。专属限制和旧档迁移在 `ValennaEyeEquipment.cs`。神话卡采用原生 1005 资源类型，128×194 大图和 166×54 横幅各自有单独资源键；工坊原版示例和本体「不死者吊坠」可供核对。角色卡的八项特质由 `build_data.ps1` 生成，其中「心——瓦伦希娜」885155 使用原生战斗速度 119；技能层数加成在 `ValennaHeart.cs`。
 - 调查员神话携带界面右侧的长效果正文由 `ValennaMythicalDescriptionScroll.cs` 接入 `UICharacterMythicalItemInfoPanel.FreshMythicalItemView`。原版 `Bottom/Text_Effect` 的 106×50 矩形提供裁切范围，`Bottom` 的遮罩仅在正文超高时启用。切换物品回到首行，效果正文和行内图标一起滚动。
 - 调查员用的不完善的预知眼 `885157` 通过 `MythicalItem.DefaultUnLock` 进入原版神话携带列表，工坊表晚加载时由 `ValennaEyeEquipment` 在列表入口补齐。进本后走可卸下的普通护具装备逻辑。充能及过热 `885159/885160` 与专属版独立，沿用普通闪避的耗费、奖励骰和回精神值。普通闪避按扣费前的过热状态调用 `PrescienceDisplay` 的眼睛特效，调查员模型继续播放自身的动作。特殊闪避补掷、预知语音和解兔反击由专属版判定。两个未来状态分别为 `885138/885158`，共用图标、对抗与消耗逻辑，在检定成功区间入口每层额外加 2。不完善的预知眼对现有震颤的引爆接 `ValennaEquipmentRules` 的命中与每回合计数，重开战斗清除该计数。
-- `ValennaEventAudio.cs` 独立处理闪避和引爆声音。以闪避开骰前的过热状态判断语音资格，成功池 2 条、失败池 5 条，字幕来自原字幕表。按原生音频句柄判断预知语音是否仍在播放，期间跳过下一句和对应字幕。引爆音效在载入时独立增益至 2 倍，沿用原来的音效音量设置和 20 毫秒的错时起点。
+- `ValennaEventAudio.cs` 独立处理闪避和引爆声音。以闪避开骰前的过热状态判断语音资格，成功池 2 条、失败池 5 条，字幕来自原字幕表。按原生音频句柄判断预知语音是否仍在播放，期间跳过下一句和对应字幕。引爆录音预载，0.5.39 的引爆输出相对上一版再提高一倍；卢西奥保留独立倍率。同刀引爆在 `ValennaTremor.BurstBatch` 按实际触发收集数字，同帧提交文字和一声引爆；音量相对单爆最多 1.5 倍。雷横延迟标记按受击时实际执行的次数计数。
 - 原版重开会复用战斗对象，并通过 `SwitchRoleModel` 换上禁用 `RoleModel` 组件的新模型，独立的精灵和动画组件仍可工作。`PrescienceDisplay` 按当前精灵判断能否播放，在 `UninstallOnRestart` 清理旧演出。不完善版的眼标、红光和闪避星芒跟随角色当前朝向，原版精灵朝右，瓦伦希娜切图朝左，均需计入模型旋转和 `flipX`。`ValennaAppearance.HitReaction` 从原生 `RoleModel.PlayHit` 接入 `gethit`，首帧取 `resource/dmg_#100.png`。有出招演出时取其记录的站立镜像，下一次换出招姿势时恢复出招方向。
 - 排查攻击菜单常亮的感叹号时，用原版 `UIBattlePanel.UpdateNewSkillTips` 核对。它查询 `IsMachiningSkill`、角色绑定与 `ShowCheck`，不看 `HideInSkillSelectList`。退役表须同时隐藏并关闭新技提示资格。保留原版已读记录，玩家仍能正常发现其他新技能。
 - 技能说明先列整招规则，再用【I】至【V】逐段列骰和命中效果。用户用来交代数值的简写转成与现有技能一致的完整文案，如「施加1层震颤」。耗弹命中等局部效果写在对应骰段，中英文同步。有歧义时先向用户确认。`tools/build_data.ps1` 写规则，`tools/format_rules.ps1` 写颜色与状态链接，`ValennaRuleVisuals.cs` 显示段号徽章、词条图标与预知眼下划线。神话卡面由原生界面绘制标题与背景，投影只画右侧物品。
 - 处置与预知的技能框见 `ValennaSkillFrame.cs`。双侧警标和顶边滚动贴图取自 `resource/skill-ui`，由 `ValennaWarningArt.cs` 绘制。行动槽徽标在 `ValennaActionWarning.cs`，多行动槽按各格绑定的技能刷新。两个界面都复用对象，换技时须清除旧装饰。
 - 原版技能图取自桌面保存的灰机 Wiki「主线战斗9-42」页面，131401 至 131407 为七项攻击，131408 为预知。`tools/import_skill_icons.ps1` 注册 `Texture/SkillIcon` 下的八张 PNG。选技能列表与行动槽分别使用 `CustomSkillElementIconReference` 和 `BattleSkillIconReference`，均为 1006；发布时一起带上图片、边车、项目资源表和 `Project.rtmeta`。
 - 伙伴库会读取旧存档中 `PartnerRoleData` 的姓名。表里已写「瓦伦希娜」时仍要核对 `RoleData.Name` 和 `NameKeyData`。针对伙伴 885101 的旧名兼容见 `ValennaKit.cs`。
-- 数值和单位按原版连写，例如「10点伤害」「1颗奖励骰」。导出脚本用 U+2063 和 U+2064 标出需要同行的短语，配置文件要按序数比较才能检查这两个不可见字符。`ValennaRuleWrapping.cs` 在显示时移除标记，按 UGUI 的实际宽度决定换行。复核时同时看技能正文和战斗状态悬浮框，后者直接写入 `Text_NameContent.text`。改动这套规则后，插件和对应配置表要一同打包。
+- 数值和单位按原版连写，例如「10点伤害」「1颗奖励骰」。导出脚本用 U+2063 和 U+2064 标出需要同行的短语，配置文件要按序数比较才能检查这两个不可见字符。`ValennaRuleWrapping.cs` 在显示时移除标记，按 UGUI 的实际宽度测量完整候选行，数值和单位同行，带图标的长状态名可以放到下一行。英文规则也在显示时保护骰式、百分数和带单位的数量。复核时同时看技能正文和战斗状态悬浮框，后者直接写入 `Text_NameContent.text`。改动这套规则后，插件和对应配置表要一同打包。
 
 - `mods/boss战 瓦伦希娜/resource/sound/Wiki音效` 保存敌方单位 1314「音效」表中的 28 个原始 OGG。子目录对应表中「特殊1–4」「技能1–3」「拼点」「范围攻击」九行，文件保留 Wiki 原名。编辑器搜索「Wiki音效」可试听，具体技能和起播时间由玩家配置。[灰机 Wiki 原表](https://limbuscompany.huijiwiki.com/wiki/敌方单位/1314#音效)
 
-- 编辑器画布上方的「瓦伦希娜技能 → 查看整招」从模组 `temp/特效浏览器` 载入动作并读取已应用的音轨。整招列表与处置前后段的衔接在 `tools/vfx-editor/skill-projects.mjs`。若改处置穿身、回身举铳或回位的时长，同步核对 `StrikeProfiles.cs`、`PlayExecutionFinish` 和编辑器中的整招开火点。[查看动作与音效时间](../tools/vfx-editor/Agent自查指南.md#配置演示音效)
+- 编辑器画布上方的「技能分镜 → 查看整招」从模组 `temp/特效浏览器` 载入动作并读取已应用的音轨。整招列表与处置前后段的衔接在 `tools/vfx-editor/skill-projects.mjs`。若改处置穿身、回身举铳或回位的时长，同步核对 `StrikeProfiles.cs`、`PlayExecutionFinish` 和编辑器中的整招开火点。[查看动作与音效时间](../tools/vfx-editor/Agent自查指南.md#配置演示音效)
 
 - 伙伴资料与装备风味用桌面 `111]/卡14-瓦伦娜.md`。战斗数值以玩家确认的游戏版为准。解象和处置使用时各给 3 层呼吸法。预知眼与技艺的闪避回理智分别计数，技艺每战最多两次。七招效果在 `StrikeResolution.cs`，装备与补弹在 `ValennaEquipmentRules.cs`，分段时序仍由 `StrikeProfiles.cs` 控制。原生联合技能配置只能填两个探索技能，解鹿和解象在构造主动骰时取斗殴技能值与 DEX 属性值，依原生联合公式相加并按主技能上下限截取。
 - 构建入口为模组 `tools/build_presentation.ps1`、`build_data.ps1`、`build.ps1` 和 `test_install.ps1`。铳剑、切斩刀由原武器图等比缩小，独立头像和四件装备图标的源文件在 `resource/装备与头像`。「狩猎目标」状态图和战场双剑分别由图标资源与 `ValennaHunt.cs` 管理。
-- 本地音效编辑器可在同一秒叠放多条音效并分别调音量。「应用到技能」同步 `resource/skill-audio/<技能ID>.json`，`StrikeAudio.cs` 在下次使用技能时读取。同一套分镜时间用于编辑器和游戏。维护技能 ID 或音频路径时同时核对编辑器、运行时与安装脚本。[编辑器音效操作](../tools/vfx-editor/Agent自查指南.md#配置演示音效)
+- 接待 Boss 的「狩猎目标」由 `ValennaHunt.cs` 随战斗保存，`ValennaNextRoundBuffs.cs` 把标记合入战斗 HUD。不要放进原版角色 Buff 列表或走 `AddBuff`，否则工坊技能可拦截、净化或反弹。伙伴施放仍走普通状态 885139，伙伴和 Boss 瓦伦希娜都从可标记对象中排除。校验应覆盖处置命中和落空，以及重开后重新选标。
+- 本地音效编辑器可在同一秒叠放多条音效并分别调音量。「演示音效」标题下的「保存技能音效」同步 `resource/skill-audio/<技能ID>.json`，`StrikeAudio.cs` 在下次使用技能时读取。同一套分镜时间用于编辑器和游戏。维护技能 ID 或音频路径时同时核对编辑器、运行时与安装脚本。[编辑器音效操作](../tools/vfx-editor/Agent自查指南.md#配置演示音效)
 
 - 技能音轨的 `speed` 是保音高语速（0.5～2），`group` 为 0 时独立播放，正整数为随机组号。编辑器可勾选两条或更多语音编入同一组，每次施招每组只抽一条。旧的双句组沿用相同格式。`subtitle` 缺省时依 `resource/voice-subtitles.json` 回填，显式空串关闭该句字幕。默认表的 22 条由敌方单位 1314 的语音文件与本地 OGG 核对哈希，再按对白 ID 对应本机汉化 `LLC_zh-CN/BattleSpeechBubbleDlg-a1c9p3.json`。武器音效默认无台词。游戏变速与头顶字幕分别在 `VoiceTempo.cs` 和 `StrikeVoiceCaption.cs`，预览对应 `audio.mjs` 和 `scene.mjs`。测试保存与同步时请使用临时工程和宿主，玩家正在编辑的技能音轨只读。
 
 **瓦伦娜演出测试（2026-11-21）**
 
 - 独立工程见[模组说明](../mods/boss战%20瓦伦希娜/README.md)。基础数据优先用 111] 的《卡14-瓦伦娜》，游戏接口核对本机程序集，演出参数和本地参考素材索引见[招式演出分段](../mods/boss战%20瓦伦希娜/招式演出分段.md)。
+- 卢西奥伙伴 885300 与技能 885301–885306 共用该模组。先按原片前约 16 秒、玩家提供的 SD 切图核对演出，后续技能骰段数值以玩家给出的版本为准。本地 Wiki 用于图标与动作类型。构建入口为 `tools/build_lucio.ps1`，分镜参数与伤害落点在 `resource/lucio-shows.json`，五招按原片 30 fps 编排，游戏与编辑器按每秒 37.5 个参考帧播放。音轨用实际秒。分镜、位移、颜色与落点也供编辑器读取，「保存技能音效」按 885301–885306 写入当前目标技能。换排近身使用双方脚点的三维差值。解鹿范围演出从同一份分镜读取逐段聚拢比例、错位间距和回位时间，编辑器可切换三种三目标队形复查。详细帧号和剩余角色规则见[卢西奥演出分段](../mods/boss战%20瓦伦希娜/卢西奥演出分段.md)。
+- 卢西奥的物品 885310–885315、特质 885321–885325、状态 885331–885337 由 `tools/build_lucio.ps1` 调用相应数据脚本生成。普通装备「教本」可消耗，神话书「巴勒莫教材」占书位。书籍发放与对抗效果入口为 `LucioBooks.cs`。教本使用效果字典的键须按 ES3 写为裸整数；发放成功记录在当前剧本的 MapSaveRecord.ParamDict。教材的普通、法术与持续伤害减免入口为 `LucioManualDefence.cs`，先算教材再算护甲。援护的头顶骰序、单体代挡和层数／速度排序见 `LucioGuard.cs`。复查反击时同时覆盖原生 StrickBackProcess 和受击重判两条入口。神话教材横栏与详情分别用 166×54、128×194 的透明画布，布局见 `tools/lucio_books_data.ps1`。入团发放、原生装备源和旧伙伴迁移在 `LucioKit.cs`。决斗复用预知读双方骰的入口，按行动与对手去重。解鹿的直接击杀由该招的伤害段确认，灼热引爆按实际来源归属，单次施放按目标去重。攻击等级提升复用下一回合队列，雷横则在引爆标记实际结算时记奖。解鹿的主目标与瓦伦希娜追击共用 `LucioActions.cs`；回归时核对多行动槽下原先选好的行动和 HUD 图标。
+- 卢西奥的 64×64 头像源文件为 `resource/卢西奥/卢西奥头像.png`，由 `build_lucio.ps1` 和「手指」「拇指」「蜘蛛巢」标签一起写入伙伴表。职业显示「蜘蛛巢 拇指子辈」由 `ValennaAppearance.PartnerProfessionName` 挂到原生卡面入口，英文键由 `tools/english.ps1` 保留。旧头像键 `lucio_portrait` 读档时更新为 `lucio_partner_portrait`。
+- 卢西奥在 `BattleStart` 注册技能。攻击栏 885301–885304 按原生斗殴结果在 `LucioAttack.cs` 收集命中目标，范围攻击各自判定。出手的命中层与对抗层独立累计。五招逐段独立计入角色 DB。骰面在 `resource/lucio-shows.json`，中英文整招规则及各骰段词条在 `tools/lucio_skill_text.ps1`。猎人三段、解鹿四段；解鹿本次教材加成和各目标的施加门槛在出手时记录。885305 在技艺栏装备，行动确认后发 2 层援护防御，自身反击及队友援护在 `LucioGuard.cs`。以剑锋测量按每轮已装备行动槽逐次消耗，优先于自己的闪避。多段攻击会复用原生目标骰，只能替换当次投骰读取的列表。范围解鹿在出手时记录主目标，在整招收尾时清除其决斗高潮并登记下回合奖励。就绪语音在 `BattleDialogue.cs` 的回合开始入口按角色、回合去重，待机姿势可以随时更新。885306 援护时单独掷 1d4，成功回复精神每人每场至多两次。普通与蓄势待机共用 `IdleBreathPainter.DrawLucio`，受击、闪避和退场的原生入口见 `LucioReactions.cs` 与伙伴模型动作表。状态文字的关键词映射在 `ValennaRuleVisuals.cs`，中英文随瓦伦希娜排版。Wiki 语音、语气词和音效打包在 `resource/sound/卢西奥`，可在特效编辑器内搜索。
+- 师徒战斗对白在 `resource/battle-dialogue.json` 配置。触发时机见 `BattleDialogue.cs`，播放优先级与句间停顿见 `BattleDialogueAudio.cs`。普通对白按句等待，技能起声时关闭当前对白及字幕并取消其余句。技能之间允许按音轨交叠。预知眼忙时跳过；预知闪避或过热台词起播后，按原版播放句柄保护到句尾。与它撞上的台词当次跳过，后续音轨照常。卢西奥使用独立的 100% 角色音量，师徒应答按当前一句的说话人选音量。按录音编号查 BepInEx 日志可以区分起播和互斥跳过。解鹿第三、第四刀从 `LucioAttack.BurstDamageNumber` 接入扣血，雷横的当刀引爆见 `ValennaTremor.ApplyContactLeiBurst`。原生 `RoleData._ChangeAttr` 在受击跳字后等待 0.30 秒；`BurstHitNumbers` 只在本刀接管了实际伤害数字后跳过这段等待。瓦伦希娜解鹿、解象和处置在末段的 `StrikeCue.BurstPeak` 记录命中特效起播至峰值的分镜秒数，模型缺失时也读同一项决定是否合并跳字。卢西奥纵斩和解鹿的末刀读 `lucio-shows.json` 的接触帧。先用编辑器确认主刃与靶点闪光交叠，再核对数字、引爆提示和起音是否一起提交。协同攻击先判定 20%，命中后等概率抽一句。阵亡改标独立于语音播放。原句和录音编号按「巴士本地wiki」战前、战后剧情对照，索引见[卢西奥演出分段](../mods/boss战%20瓦伦希娜/卢西奥演出分段.md#战斗事件语音)。
+- 队友栏头像通过 `ValennaAppearance.LucioTeammatePortrait` 补偿 `UITeammateInfoElement` 头像节点继承的横向镜像。伙伴选择页继续引用同一张透明图。普通待机和满 5 层决斗高潮后的架剑待机均由 `IdleBreathPainter.DrawLucio` 生成 24 帧，脚点分别沿用 `idle`、`skill3_3` 的锚点。`LucioShows.UpdateIdle` 只在可站立的战斗待机期间切换，架剑按目标的屏幕位置决定朝向。
 - 本机版本的 `UIBattlePanel._heroRole` 是指向 `BattleHelper.BattleHeroInfo` 的属性。在 `_SetSkillSelectButtonElement` 筛选专属攻击时直接读取 `BattleHeroInfo`。演出只暂移角色模型，用原生命中事件结算，结束时恢复模型位置。
 - 0.1.1 实机能读到伙伴和插件，但日志缺少预加载演出绑定。0.2.0 改从 `BattleActiveBehaviorData.TriggeOptionEffect` 的成功事件触发。编辑器预览为 `valenna_arc_preview`，测试模型为 `valenna_test_model`。
 - 0.2.0 的实机日志确认测试模型载入，技能 885123 开始播片。0.2.1 先更新切割攻击，网格刀光和编辑器预览都从 `src/BladeRibbonProfile.cs` 获取截面与展开参数。

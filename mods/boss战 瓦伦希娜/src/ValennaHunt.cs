@@ -12,44 +12,65 @@ namespace ValennaBattle
 {
     internal static class ValennaHunt
     {
-        private static readonly ConditionalWeakTable<BattleFightContent, Hunt> Hunts =
-            new ConditionalWeakTable<BattleFightContent, Hunt>();
+        private static readonly ConditionalWeakTable<BattleFightContent, Dictionary<bool, Hunt>> Hunts = new();
 
         private sealed class Hunt
         {
             internal BattleRole Owner;
             internal BattleRole Prey;
+            internal bool IsBoss;
+            internal BuffData BossMark;
             internal int RenewInRound;
             internal int Remainder;
         }
 
-        private static Hunt Current
+        private static Hunt ForSide(bool ally)
         {
-            get
-            {
-                BattleFightContent fight = BattleHelper.FightContent;
-                return BattleHelper.IsInBattle && fight != null && Hunts.TryGetValue(fight, out Hunt hunt)
-                    ? hunt : null;
-            }
+            BattleFightContent fight = BattleHelper.FightContent;
+            return BattleHelper.IsInBattle && fight != null && Hunts.TryGetValue(fight, out var sides) &&
+                sides.TryGetValue(ally, out var hunt) ? hunt : null;
         }
 
         internal static bool IsMarkedBy(BattleRole owner, BattleRole target)
         {
-            Hunt hunt = Current;
-            return hunt != null && hunt.Owner == owner && hunt.Prey == target && HasMark(target);
+            Hunt hunt = owner == null ? null : ForSide(owner.IsAlly);
+            return hunt != null && hunt.Owner == owner && hunt.Prey == target && FindMark(hunt) != null;
         }
 
         internal static bool CanExecute(BattleRole owner, BattleRole target) =>
             IsMarkedBy(owner, target) && target.CheckCanBeSelectedAsTarget(owner);
 
-        private static BuffData FindMark(BattleRole prey) =>
-            StrikeSequence.CanHit(prey) && !prey.IsRemoved ? prey.GetBuff(StrikeProfiles.HuntingPreyId) : null;
+        private static BuffData FindMark(Hunt hunt)
+        {
+            BattleRole prey = hunt.Prey;
+            if (!StrikeSequence.CanHit(prey) || prey.IsRemoved) return null;
+            return hunt.IsBoss ? hunt.BossMark : prey.GetBuff(StrikeProfiles.HuntingPreyId);
+        }
 
-        private static bool HasMark(BattleRole prey) => FindMark(prey) != null;
+        internal static BuffData BossMarkForHud(BattleRole role)
+        {
+            Hunt hunt = role == null ? null : ForSide(!role.IsAlly);
+            return hunt?.IsBoss == true && hunt.Prey == role ? FindMark(hunt) : null;
+        }
+
+        private static bool IsHuntImmune(BattleRole role) =>
+            ValennaPlugin.IsValennaPartner(role) || role?.Data?.ConfigId == ValennaBossEncounter.BossId;
+
+        [HarmonyPatch(typeof(BuffHelper), nameof(BuffHelper.HaveImmunizationBuff))]
+        private static class HuntImmunity
+        {
+            private static bool Prefix(BattleRole __0, int __1, ref bool __result)
+            {
+                if ((__1 != StrikeProfiles.HuntingPreyId && __1 != StrikeProfiles.BossHuntingPreyId) ||
+                    !IsHuntImmune(__0)) return true;
+                __result = true;
+                return false;
+            }
+        }
 
         internal static BattleRole TargetFor(BattleRole owner)
         {
-            BattleRole target = Current?.Prey;
+            BattleRole target = owner == null ? null : ForSide(owner.IsAlly)?.Prey;
             return CanExecute(owner, target) ? target : null;
         }
 
@@ -59,33 +80,53 @@ namespace ValennaBattle
                 owner.GetTraitData(StrikeProfiles.HuntTraitId)?.Config == null ||
                 !BattleHelper.IsInBattle || BattleHelper.FightContent == null) return;
 
-            Hunt hunt = Hunts.GetValue(BattleHelper.FightContent, _ => new Hunt());
-            if (hunt.Owner != null) return;
-            hunt.Owner = owner;
+            var sides = Hunts.GetOrCreateValue(BattleHelper.FightContent);
+            if (sides.ContainsKey(owner.IsAlly)) return;
+            var hunt = new Hunt { Owner = owner, IsBoss = ValennaBossEncounter.IsBoss(owner) };
+            sides.Add(owner.IsAlly, hunt);
             await Assign(hunt);
         }
 
-        internal static void ResetForRestart(BattleFightContent fight) => Hunts.Remove(fight);
+        internal static void EndBattle(BattleFightContent fight)
+        {
+            Hunts.Remove(fight);
+            BattleDialogue.Clear(fight);
+        }
+
+        internal static async Task Avenge(BattleRole owner, BattleRole killer)
+        {
+            var hunt = ForSide(owner.IsAlly);
+            if (hunt?.Owner != owner) return;
+            hunt.RenewInRound = 0;
+            if (hunt.Prey != null) await ClearMark(hunt);
+            if (ReferenceEquals(ForSide(owner.IsAlly), hunt)) await Assign(hunt, killer);
+        }
+
+        [HarmonyPatch(typeof(BattleFightContent), nameof(BattleFightContent.UnInstall))]
+        private static class BattleUninstall
+        {
+            private static void Prefix(BattleFightContent __instance) => EndBattle(__instance);
+        }
 
         internal static async Task BeforeRound(BattleRole owner)
         {
-            Hunt hunt = Current;
+            Hunt hunt = owner == null ? null : ForSide(owner.IsAlly);
             if (hunt == null || hunt.Owner != owner || hunt.RenewInRound != BattleHelper.FightContent.Round) return;
             hunt.RenewInRound = 0;
-            if (!HasMark(hunt.Prey) && StrikeSequence.CanHit(owner))
+            if (FindMark(hunt) == null && StrikeSequence.CanHit(owner))
                 await Assign(hunt);
         }
 
         internal static void BeginAttack(BattleRole owner)
         {
-            Hunt hunt = Current;
+            Hunt hunt = owner == null ? null : ForSide(owner.IsAlly);
             if (hunt != null && hunt.Owner == owner) hunt.Remainder = 0;
         }
 
         internal static int BoostDamage(BattleRole owner, BattleRole target, int damage)
         {
-            Hunt hunt = Current;
-            if (damage <= 0 || hunt?.Owner != owner || hunt.Prey != target || !HasMark(target)) return damage;
+            Hunt hunt = owner == null ? null : ForSide(owner.IsAlly);
+            if (damage <= 0 || hunt?.Owner != owner || hunt.Prey != target || FindMark(hunt) == null) return damage;
 
             long scaled = 20L * damage + hunt.Remainder;
             hunt.Remainder = (int)(scaled % 100);
@@ -94,26 +135,36 @@ namespace ValennaBattle
 
         internal static async Task PreyDefeated(BattleRole owner, BattleRole victim, bool execution)
         {
-            Hunt hunt = Current;
+            Hunt hunt = owner == null ? null : ForSide(owner.IsAlly);
             if (hunt?.Owner != owner || hunt.Prey != victim || !victim.IsDeath) return;
 
-            hunt.Prey = null;
-            await victim.RemoveBuff(StrikeProfiles.HuntingPreyId, showChangeTip: false);
+            if (!hunt.IsBoss || execution) await ClearMark(hunt);
             if (execution) hunt.RenewInRound = BattleHelper.FightContent.Round + 1;
             await TerrifyEnemies(owner);
         }
 
         internal static async Task FinishExecution(BattleRole owner, BattleRole target)
         {
-            Hunt hunt = Current;
+            Hunt hunt = owner == null ? null : ForSide(owner.IsAlly);
             if (hunt?.Owner != owner || hunt.Prey != target) return;
             if (target.IsDeath)
             {
                 await PreyDefeated(owner, target, execution: true);
                 return;
             }
+            await ClearMark(hunt);
+        }
+
+        private static async Task ClearMark(Hunt hunt)
+        {
+            BattleRole prey = hunt.Prey;
             hunt.Prey = null;
-            await target.RemoveBuff(StrikeProfiles.HuntingPreyId, showChangeTip: false);
+            if (hunt.IsBoss)
+            {
+                hunt.BossMark = null;
+                ValennaNextRoundBuffs.RefreshHud(prey);
+            }
+            else await prey.RemoveBuff(StrikeProfiles.HuntingPreyId, showChangeTip: false);
         }
 
         private static async Task TerrifyEnemies(BattleRole owner)
@@ -143,7 +194,7 @@ namespace ValennaBattle
                     await check.Role.AddBuff(owner, fearId);
         }
 
-        private static async Task Assign(Hunt hunt, BattleRole excluded = null)
+        private static async Task Assign(Hunt hunt, BattleRole preferred = null)
         {
             BattleFightContent fight = BattleHelper.FightContent;
             BattleRole owner = hunt.Owner;
@@ -152,15 +203,26 @@ namespace ValennaBattle
             var candidates = new List<BattleRole>();
             if (owner.IsAlly) candidates.AddRange(fight.CurWaveEnemies);
             else candidates.AddRange(fight.Allies);
-            candidates.RemoveAll(role => role == excluded || role.IsAlly == owner.IsAlly ||
-                !StrikeSequence.CanHit(role) || !role.CheckCanBeSelectedAsTarget(owner));
+            candidates.RemoveAll(role => role.IsAlly == owner.IsAlly || !LucioBattle.IsPresent(role) ||
+                IsHuntImmune(role) || !role.CheckCanBeSelectedAsTarget(owner) ||
+                (!hunt.IsBoss && role.HaveImmunizationBuff(StrikeProfiles.HuntingPreyId)));
             if (candidates.Count == 0) return;
 
-            BattleRole target = candidates[UnityEngine.Random.Range(0, candidates.Count)];
+            BattleRole target = preferred != null && candidates.Contains(preferred)
+                ? preferred : candidates[UnityEngine.Random.Range(0, candidates.Count)];
+            BattleRole previous = hunt.Prey;
             hunt.Prey = target;
             hunt.Remainder = 0;
-            await target.AddBuff(owner, StrikeProfiles.HuntingPreyId);
-            if (ReferenceEquals(Current, hunt) && hunt.Prey == target && FindMark(target) is BuffData status)
+            if (hunt.IsBoss)
+            {
+                // 目标归战斗管理。状态栏直接读取标记，免疫或状态变更事件都接触不到它。
+                hunt.BossMark = Singleton<ResManager>.Instance.BuffFactory.GetData(StrikeProfiles.BossHuntingPreyId);
+                if (previous != null && previous != target) ValennaNextRoundBuffs.RefreshHud(previous);
+                ValennaNextRoundBuffs.RefreshHud(target);
+            }
+            else await target.AddBuff(owner, StrikeProfiles.HuntingPreyId);
+
+            if (ReferenceEquals(ForSide(owner.IsAlly), hunt) && hunt.Prey == target && FindMark(hunt) is BuffData status)
             {
                 HuntDisplay.Attach(target, hunt, status);
                 ValennaPlugin.Instance.Report($"狩猎目标：{target.Data.Name}，第 {fight.Round} 行动轮");
@@ -184,8 +246,9 @@ namespace ValennaBattle
             private static async Task PrepareNextRound(Task original, BattleFightContent fight)
             {
                 await original;
-                if (!fight.IsFightOver && Hunts.TryGetValue(fight, out Hunt hunt) && !HasMark(hunt.Prey))
-                    hunt.RenewInRound = fight.Round + 1;
+                if (!fight.IsFightOver && Hunts.TryGetValue(fight, out var sides))
+                    foreach (Hunt hunt in sides.Values)
+                        if (FindMark(hunt) == null) hunt.RenewInRound = fight.Round + 1;
             }
         }
 
@@ -194,7 +257,8 @@ namespace ValennaBattle
         {
             private static void Postfix(RoleData __instance, ref int __result)
             {
-                if (Current?.Prey?.Data == __instance && HasMark(__instance.Role))
+                Hunt hunt = __instance.Role == null ? null : ForSide(!__instance.Role.IsAlly);
+                if (hunt?.Prey?.Data == __instance && FindMark(hunt) != null)
                     __result = Math.Min(__result, Math.Max(10, __result - 50));
             }
         }
@@ -291,12 +355,17 @@ namespace ValennaBattle
 
             private void LateUpdate()
             {
-                if (_body == null || !ReferenceEquals(Current, _hunt) || _hunt.Prey != _role ||
-                    !ReferenceEquals(FindMark(_role), _status))
+                BuffData mark = FindMark(_hunt);
+                BuffData assigned = _hunt.IsBoss ? _hunt.BossMark : mark;
+                if (_body == null || !ReferenceEquals(ForSide(_hunt.Owner.IsAlly), _hunt) || _hunt.Prey != _role ||
+                    !ReferenceEquals(assigned, _status))
                 {
                     Destroy(gameObject);
                     return;
                 }
+
+                _swords.enabled = _glow.enabled = mark != null;
+                if (mark == null) return;
 
                 _time += Time.deltaTime;
                 float settle = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_time / 0.34f));

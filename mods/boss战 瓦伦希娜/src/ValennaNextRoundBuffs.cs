@@ -68,9 +68,9 @@ namespace ValennaBattle
             fight != null && role != null && Pending.TryGetValue(fight, out var roles) &&
             roles.TryGetValue(role, out var grants) ? grants : null;
 
-        private static void RefreshHud(BattleRole role)
+        internal static void RefreshHud(BattleRole role)
         {
-            if (role.Model != null && role.Model.Hud != null) _ = role.Model.Hud.ShowRoleBuff(role);
+            if (role?.Model != null && role.Model.Hud != null) _ = role.Model.Hud.ShowRoleBuff(role);
         }
 
         private static async Task Activate(BattleFightContent fight, BattleRole role, List<Grant> grants)
@@ -105,8 +105,9 @@ namespace ValennaBattle
             BattleRole role = data.Role;
             if (!IsPresent(role)) return data.BuffList;
             var pending = FindGrants(BattleHelper.FightContent, role);
+            BuffData huntMark = ValennaHunt.BossMarkForHud(role);
             int ampuleIndex = data.BuffList?.FindIndex(buff => buff?.Id == ValennaBossBattle.AmpuleId) ?? -1;
-            if (pending == null && ampuleIndex <= 0) return data.BuffList;
+            if (pending == null && huntMark == null && ampuleIndex <= 0) return data.BuffList;
             var visible = new List<BuffData>();
             if (data.BuffList != null) visible.AddRange(data.BuffList);
             if (ampuleIndex > 0)
@@ -115,6 +116,7 @@ namespace ValennaBattle
                 visible.RemoveAt(ampuleIndex);
                 visible.Insert(0, ampule);
             }
+            if (huntMark != null) visible.Insert(ampuleIndex >= 0 ? 1 : 0, huntMark);
             if (pending == null) return visible;
             foreach (var group in pending.Where(grant => grant.Config.IsShowUI).GroupBy(grant => grant.Config.Id))
             {
@@ -193,7 +195,7 @@ namespace ValennaBattle
                 MethodInfo hudBuffs = AccessTools.Method(typeof(ValennaNextRoundBuffs), nameof(HudBuffs));
                 foreach (CodeInstruction instruction in instructions)
                 {
-                    // 仅替换 HUD 读取的列表，待生效项不进角色的实际状态列表。
+                    // 仅在 HUD 合入待生效项和战斗标记。
                     if (instruction.LoadsField(buffList))
                     {
                         instruction.opcode = OpCodes.Call;
@@ -209,7 +211,8 @@ namespace ValennaBattle
         {
             private static bool Prefix(BattleRole __0)
             {
-                if ((__0?.Data?.BuffList?.Count ?? 0) != 0 || FindGrants(BattleHelper.FightContent, __0) == null)
+                if ((__0?.Data?.BuffList?.Count ?? 0) != 0 ||
+                    (FindGrants(BattleHelper.FightContent, __0) == null && ValennaHunt.BossMarkForHud(__0) == null))
                     return true;
                 RefreshHud(__0);
                 return false;

@@ -1,0 +1,51 @@
+{
+  "Data": {
+    "__type": "MOD.MythicalItemData,Assembly-CSharp",
+    "value": {
+      "Icon": "UI/Textures/Icon/MythologicalObj/lucio_mythic_manual_icon",
+      "IconReference": {
+        "ReferenceType": 1005,
+        "Key": "lucio_mythic_manual_icon"
+      },
+      "ProjectionIcon": "UI/Textures/Icon/MythologicalObj/lucio_mythic_manual_projection",
+      "ProjectionIconReference": {
+        "ReferenceType": 1005,
+        "Key": "lucio_mythic_manual_projection"
+      },
+      "Index": 885315,
+      "ItemId": 885315,
+      "Localization_Name": {
+        "TarKey": "valenna.lucio.MythicalItem.885315.Name",
+        "SheetKey": "",
+        "InputText": "巴勒莫教材",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "",
+        "Characteristic": null
+      },
+      "Localization_Effct": {
+        "TarKey": "valenna.lucio.MythicalItem.885315.Effects",
+        "SheetKey": "",
+        "InputText": "所有对抗获得⁣1颗奖励骰⁤。对抗成功时，恢复⁣1点精神值⁤。\n每⁣2点⁤斗殴，使自身受到的所有⁣伤害-1%⁤，最多⁣50%⁤。优先于<color=#AAC4D2>护甲</color>等减伤结算，对法术和持续伤害同样生效。",
+        "Characteristic": null
+      },
+      "TriggerEven": {
+        "TriggerTiming": 0,
+        "UIChange": 506,
+        "Opts": [
+          {
+            "__type": "MOD.MythicalItemEven.AddExtraOption,Assembly-CSharp",
+            "ItemList": [
+              885315
+            ],
+            "_baseKey": "885315"
+          }
+        ]
+      },
+      "DefaultUnLock": true
+    }
+  }
+}

@@ -32,6 +32,11 @@ namespace ValennaBattle
         internal static Sprite[] LongThrust { get; private set; }
         internal static Sprite[] Impact { get; private set; }
         internal static Sprite[] Parry { get; private set; }
+        internal static Sprite[] LucioBlade { get; private set; }
+        internal static Sprite[] LucioCompanion { get; private set; }
+        internal static Sprite[] LucioWind { get; private set; }
+        internal static Sprite[] LucioWake { get; private set; }
+        internal static Sprite[] LucioShot { get; private set; }
         internal static Sprite ForeseenMark { get; private set; }
         internal static Sprite HuntSwords { get; private set; }
         internal static Sprite HuntGlow { get; private set; }
@@ -89,6 +94,20 @@ namespace ValennaBattle
             {
                 Clear();
                 ValennaPlugin.Instance.Warn($"瓦伦希娜演出贴图载入失败：{error.Message}");
+                return;
+            }
+
+            try
+            {
+                LucioBlade = LoadFrames("lucio_blade_", PeakSweep.Length, "D2");
+                LucioCompanion = LoadFrames("lucio_companion_", Companion.Length, "D2");
+                LucioWind = LoadFrames("lucio_wind_", CuttingWind.Length, "D2");
+                LucioWake = LoadFrames("lucio_wake_", Wake.Length, "D2");
+                LucioShot = LoadFrames("lucio_shot_", Shot.Length, "D2");
+            }
+            catch (Exception error)
+            {
+                ValennaPlugin.Instance.Warn($"卢西奥淡色刀光载入失败：{error.Message}");
             }
         }
 
@@ -102,9 +121,15 @@ namespace ValennaBattle
         internal static Sprite Silhouette(Sprite pose)
         {
             const string prefix = "valenna_pose_";
-            if (pose == null || !pose.name.StartsWith(prefix, StringComparison.Ordinal)) return null;
+            if (pose == null) return null;
+            string key;
+            if (pose.name.StartsWith(prefix, StringComparison.Ordinal))
+                key = "ghost_" + pose.name.Substring(prefix.Length);
+            else if (pose.name.StartsWith(LucioShows.PosePrefix, StringComparison.Ordinal))
+                key = "lucio_ghost_" + pose.name.Substring(LucioShows.PosePrefix.Length);
+            else return null;
             if (Silhouettes.TryGetValue(pose, out Sprite mask)) return mask;
-            try { mask = LoadSprite("ghost_" + pose.name.Substring(prefix.Length), pose); }
+            try { mask = LoadSprite(key, pose); }
             catch (Exception error) { ValennaPlugin.Instance.Warn($"姿势残影载入失败 {error.Message}"); }
             Silhouettes.Add(pose, mask);
             return mask;
@@ -162,6 +187,7 @@ namespace ValennaBattle
             ForeseenMark = HuntSwords = HuntGlow = TremorBurstIcon = ScorchBurstIcon =
                 StaggerNib = StaggerBadge = Flare = Streak = HitLine = Smoke = null;
             LongThrust = Shot = ExecutionSweep = ExecutionCompanion = AttackSweep = AttackCompanion = TwinThrustSweep = PeakSweep = null;
+            LucioBlade = LucioCompanion = LucioWind = LucioWake = LucioShot = null;
         }
     }
 }

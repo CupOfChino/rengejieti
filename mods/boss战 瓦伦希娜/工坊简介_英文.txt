@@ -1,13 +1,19 @@
 [limbus] Valencina Reception (Companion & Boss Fight)
 
-To start the Reception, open the scenario list, go to Mod Modules, filter by Narrative, and select “拇指大厅 · 瓦伦希娜” (Thumb Hall · Valencina). Once inside, choose “Begin the Reception.” The boss fight requires Extra Action Slots.
+[i]Character assets belong to Project Moon, the creators of Limbus Company.[/i]
 
+[h2]Starting the Reception[/h2]
+[b]Scenario List → Mod Modules → Narrative → Thumb Hall · Valencina[/b]
+Once inside, choose “Begin the Reception.” The boss fight requires Extra Action Slots.
 Remember, you can’t bring Valencina to fight Valencina.
 
-Win the Reception and your party leader earns the Famiglia Purger trait. From then on, any character with the trait gets a full set of Valencina’s upgraded gear in their inventory every time they enter a scenario. I’ll add the Eye of Precognition to the Reception rewards once I’ve finished tuning it.
+[h2]Reception Rewards[/h2]
+Win the Reception and your party leader earns the [b]Famiglia Purger[/b] trait. From then on, anyone with the trait gets a full set of Valencina’s upgraded gear whenever they enter a scenario.
 
-You can still recruit Valencina as a companion and put her to work even if you skip the Reception.
+[h2]Companions and Mythical Items[/h2]
+You can recruit Valencina and put her to work even if you skip the Reception. Investigators can also equip her mythical item. Look for the [b]Imperfect Eye of Precognition[/b] in the loadout list.
 
-There’s a fair bit of luck involved. If you can break through the Eye of Precognition once or twice, you’re in pretty good shape.
+[h2]Development Progress[/h2]
+Lucio is complete and ready to recruit. Work on the full Reception is well underway! Phase 2 is available to play now.
 
-Next time I’ll make Lucio and finish the Thumb fight. Phase 2 is ready to play in this release.
+Valencina hits so hard that weaker enemies go down in a couple of swings. For anyone who wants to see the whole animation, equipping her vodka [b]reduces damage dealt by 90%[/b]. I tested it on a cultist with 10 HP and got to see Disposal all the way through 😋

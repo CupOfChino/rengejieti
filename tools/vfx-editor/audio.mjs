@@ -16,11 +16,12 @@ export function readAudioCues(value) {
       ...(typeof cue.subtitle==='string'?{subtitle:cue.subtitle.slice(0,maxSubtitle)}:{})}));
 }
 
-export function audioTrack({byId,currentTime,onEdit,onJump,status}) {
+export function audioTrack({byId,currentTime,preciseTime,onEdit:notifyEdit,onJump,status}) {
   const picker=byId('sound-asset'), search=byId('sound-search'), preview=byId('sound-preview');
   const add=byId('sound-add'), list=byId('sound-cues');
   const groupButton=byId('sound-pair');
   const skill=byId('sound-skill'), loadSkill=byId('sound-load-skill'), applySkill=byId('sound-apply-skill');
+  const skillStatus=byId('sound-skill-status');
   const sounds=new Map(), voices=new Map();
   const groupSelection=new Set(), chosen=new Map();
   let cues=[], audition=null, auditionSource=null, loaded=false, failed=false, playhead=0, running=false;
@@ -32,6 +33,11 @@ export function audioTrack({byId,currentTime,onEdit,onJump,status}) {
     const subtitle=sounds.get(id)?.subtitle;
     return typeof subtitle==='string'?subtitle.slice(0,maxSubtitle):'';
   };
+
+  function onEdit(changed=true){
+    if(changed)skillStatus.textContent='';
+    notifyEdit(changed);
+  }
 
   function fillSubtitles() {
     for(const cue of cues){
@@ -175,7 +181,7 @@ export function audioTrack({byId,currentTime,onEdit,onJump,status}) {
       };
       choice.className='audio-pair-choice';choice.append(choose,' 选入随机组');
       for(const [key,label,min,max,step,fallback] of [
-        ['at','开始秒',0,maxStart,0.01,0],['volume','音量 %',0,100,1,100],
+        ['at','开始秒',0,maxStart,preciseTime()?0.001:0.01,0],['volume','音量 %',0,100,1,100],
         ['speed','语速 ×',0.5,2,0.05,1],['group','随机组',0,maxGroup,1,0]
       ]){
         const input=document.createElement('input'), field=document.createElement('label');
@@ -228,7 +234,8 @@ export function audioTrack({byId,currentTime,onEdit,onJump,status}) {
   preview.onclick=()=>auditionFrom(picker.value,preview);
   add.onclick=()=>{
     if(!sounds.has(picker.value)||cues.length>=maxCues)return;
-    cues.push({sound:picker.value,at:clamp(Math.round(currentTime()*100)/100,0,maxStart),volume:100,
+    const at=preciseTime()?Math.floor(currentTime()*1000+1e-6)/1000:Math.round(currentTime()*100)/100;
+    cues.push({sound:picker.value,at:clamp(at,0,maxStart),volume:100,
       speed:1,subtitle:defaultSubtitle(picker.value),group:0});
     refreshVoices();render();updatePicker();onEdit();
   };
@@ -238,32 +245,34 @@ export function audioTrack({byId,currentTime,onEdit,onJump,status}) {
   }
   async function configureSkill(apply){
     if(busy||!skill.value)return;
-    const name=skill.selectedOptions[0].textContent;
-    if(apply&&!confirm('将当前 '+cues.length+' 条演示音效应用到「'+name+'」？'))return;
+    const option=skill.selectedOptions[0];
+    const name=option.parentElement.label+' · '+option.textContent;
+    if(apply&&!confirm('将当前 '+cues.length+' 条音效保存到「'+name+'」？'))return;
     if(!apply&&cues.length&&!confirm('用「'+name+'」已保存的音效替换当前音效轨？'))return;
     const target=cues;
     busy=true;updateSkillButtons();
+    skillStatus.textContent=apply?'正在保存…':'正在载入…';
     try{
       const request=apply?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cues})}:undefined;
       const response=await fetch('/skill-audio/'+skill.value,request);
       const data=await response.json();
       if(!response.ok)throw new Error(data.error);
       if(apply){
-        status(data.warning??'已应用到「'+name+'」'+(data.synced?'，并同步本机测试宿主。':'。'));
+        skillStatus.textContent=data.warning??'已保存到「'+name+'」'+(data.synced?'，并同步到本地测试模组。':'。');
       }else if(cues===target){
         onJump(currentTime());
         cues.splice(0,cues.length,...readAudioCues(data.cues));
         groupSelection.clear();fillSubtitles();chooseGroups(true);
         refreshVoices();render();updatePicker();onEdit();
-        status('已载入「'+name+'」的音效。');
+        skillStatus.textContent='已载入「'+name+'」的音效。';
       }
     }catch(error){
-      status(error.message);
+      skillStatus.textContent=(apply?'保存失败：':'载入失败：')+error.message;
     }finally{
       busy=false;updateSkillButtons();
     }
   }
-  skill.onchange=updateSkillButtons;
+  skill.onchange=()=>{skillStatus.textContent='';updateSkillButtons();};
   loadSkill.onclick=()=>void configureSkill(false);
   applySkill.onclick=()=>void configureSkill(true);
   void fetch('/sounds').then(response=>{
@@ -288,10 +297,10 @@ export function audioTrack({byId,currentTime,onEdit,onJump,status}) {
       }
       return latest&&time<latest.at+durationFor(latest)?latest.subtitle:'';
     },
-    selectSkill(id){skill.value=id;updateSkillButtons();},
+    selectSkill(id){skill.value=id;skill.onchange();},
     update,
     stopAudition,
-    setCues(next){stopAudition();cues=next;groupSelection.clear();fillSubtitles();chooseGroups(true);
+    setCues(next){stopAudition();skillStatus.textContent='';cues=next;groupSelection.clear();fillSubtitles();chooseGroups(true);
       refreshVoices();render();updatePicker();},
     get duration(){
       return cues.reduce((end,cue)=>{

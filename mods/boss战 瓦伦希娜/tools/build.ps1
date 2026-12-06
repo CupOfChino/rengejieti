@@ -13,10 +13,36 @@ $dll = Join-Path $stage 'ValennaBattle.dll'
 $response = Join-Path $stage 'compile.rsp'
 $destination = Join-Path $mod 'plugins/ValennaBattle.dll'
 $backup = Join-Path $stage 'previous.dll'
+$lucioArt = [Collections.Generic.List[string]]::new()
 [void][IO.Directory]::CreateDirectory($stage)
 [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($destination))
 
+function Write-LucioArt([string]$Source, [string]$Output, [float]$OpacityReduction) {
+    $sourceImage = [Drawing.Bitmap]::new($Source)
+    try {
+        $rect = [Drawing.Rectangle]::new(0, 0, $sourceImage.Width, $sourceImage.Height)
+        $image = $sourceImage.Clone($rect, [Drawing.Imaging.PixelFormat]::Format32bppArgb)
+        try {
+            $pixels = $image.LockBits($rect, 'ReadWrite', [Drawing.Imaging.PixelFormat]::Format32bppArgb)
+            try {
+                $row = [byte[]]::new($image.Width * 4)
+                for ($y = 0; $y -lt $image.Height; $y++) {
+                    $address = [IntPtr]::Add($pixels.Scan0, $pixels.Stride * $y)
+                    [Runtime.InteropServices.Marshal]::Copy($address, $row, 0, $row.Length)
+                    [ValennaBattle.LucioPalette]::SoftenRed($row, $OpacityReduction)
+                    [Runtime.InteropServices.Marshal]::Copy($row, 0, $address, $row.Length)
+                }
+            } finally { $image.UnlockBits($pixels) }
+            $image.Save($Output, [Drawing.Imaging.ImageFormat]::Png)
+        } finally { $image.Dispose() }
+    } finally { $sourceImage.Dispose() }
+}
+
 try {
+    Add-Type -AssemblyName System.Drawing
+    if (-not ('ValennaBattle.LucioPalette' -as [type])) {
+        Add-Type -Path (Join-Path $PSScriptRoot 'LucioPalette.cs')
+    }
     $arguments = @('-target:library', '-nostdlib+', '-langversion:latest', '-nologo', '-optimize+', "-out:$dll")
     foreach ($folder in $Managed, $BepInEx) {
         $arguments += @(Get-ChildItem -LiteralPath $folder -File -Filter '*.dll' |
@@ -26,6 +52,8 @@ try {
     $arguments += "-r:$domain"
     $language = (Get-Item -LiteralPath (Join-Path $mod 'resource/localization.json')).FullName
     $arguments += "-resource:$language,ValennaBattle.Localization.json"
+    $lucioShows = (Get-Item -LiteralPath (Join-Path $mod 'resource/lucio-shows.json')).FullName
+    $arguments += "-resource:$lucioShows,ValennaBattle.LucioShows.json"
     $arguments += @(Get-ChildItem -LiteralPath (Join-Path $mod 'src') -File -Filter '*.cs' | ForEach-Object FullName)
     $effectDir = Join-Path $mod 'Project_Depersonal/Assets/Resources/Texture/Effect'
     foreach ($key in 'danger_2','warning_2','danger_3','warning_3','stage_I','stage_II','stage_III','stage_IV','stage_V') {
@@ -39,10 +67,34 @@ try {
         'valenna_finish_pierce/idle', 'valenna_long_thrust/idle',
         'valenna_impact_fx/idle', 'valenna_eye_glint/idle',
         'valenna_sheath_glint/idle', 'valenna_parry_fx/idle', 'valenna_foreseen_mark/idle', 'valenna_hunt_marker/idle',
-        'valenna_pose_echoes', 'valenna_vfx') {
+        'valenna_pose_echoes', 'valenna_vfx', 'lucio_pose_echoes') {
         $assets = @(Get-ChildItem -LiteralPath (Join-Path $effectDir $folder) -File -Filter '*.png')
         if (!$assets.Count) { throw "请先生成演出贴图 $folder" }
         $arguments += @($assets | ForEach-Object { "-resource:$($_.FullName),ValennaBattle.Art.$($_.Name)" })
+    }
+    $peak = @(Get-ChildItem -LiteralPath (Join-Path $effectDir 'valenna_peak_sweep/idle') -File -Filter '*.png' | Sort-Object Name)
+    $tail = @(Get-ChildItem -LiteralPath (Join-Path $effectDir 'valenna_arc_preview/idle') -File -Filter '*.png' | Sort-Object Name |
+        Select-Object -Skip $peak.Count)
+    $lucioSequences = @(
+        @{ Key = 'blade'; Files = $peak + $tail; OpacityReduction = 0.68 }
+        foreach ($sheet in @(
+            @{ Key = 'companion'; Folder = 'valenna_companion_sweep'; OpacityReduction = 0.56 },
+            @{ Key = 'wind'; Folder = 'valenna_cutting_wind'; OpacityReduction = 0.56 },
+            @{ Key = 'wake'; Folder = 'valenna_gun_wake'; OpacityReduction = 0.52 },
+            @{ Key = 'shot'; Folder = 'valenna_shot'; OpacityReduction = 0.48 }
+        )) {
+            $frames = @(Get-ChildItem -LiteralPath (Join-Path $effectDir "$($sheet.Folder)/idle") -File -Filter '*.png' | Sort-Object Name)
+            @{ Key = $sheet.Key; Files = $frames; OpacityReduction = $sheet.OpacityReduction }
+        }
+    )
+    foreach ($sequence in $lucioSequences) {
+        for ($frame = 0; $frame -lt $sequence.Files.Count; $frame++) {
+            $key = 'valenna_lucio_{0}_{1:D2}.png' -f $sequence.Key, $frame
+            $artFile = Join-Path $stage $key
+            $lucioArt.Add($artFile)
+            Write-LucioArt $sequence.Files[$frame].FullName $artFile $sequence.OpacityReduction
+            $arguments += "-resource:$artFile,ValennaBattle.Art.$key"
+        }
     }
     [IO.File]::WriteAllLines($response, @($arguments | ForEach-Object { '"' + $_ + '"' }), [Text.UTF8Encoding]::new($false))
     & (Join-Path $sdk 'dotnet.exe') $compiler "@$response"
@@ -66,5 +118,6 @@ try {
 }
 finally {
     foreach ($file in $response, $dll) { [IO.File]::Delete($file) }
+    foreach ($file in $lucioArt) { [IO.File]::Delete($file) }
     if (-not [IO.File]::Exists($backup)) { [IO.Directory]::Delete($stage) }
 }

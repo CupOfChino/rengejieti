@@ -104,6 +104,20 @@ namespace ValennaBattle
         private static bool IsDodge(DiceResultData dice) => dice != null && !dice.IsNoRoll &&
             dice.CheckType == EDiceValueType.ExtraAttr && dice.CheckId == (int)ERoleExtraAttribute.Dodge;
 
+        private static bool IsOrdinaryOpposedRoll(DiceResultData dice)
+        {
+            var rolls = CurrentDice.Value;
+            if (dice.IsSkillCompareDice || rolls == null || rolls.Count < 2) return false;
+            var attack = rolls[0];
+            var action = attack?.Role?.CurrentBehaviourData;
+            if (attack == null || attack.IsNoRoll || action?.IsRunning != true ||
+                !ReferenceEquals(action.RollDice, attack) || !IsHostileAction(action)) return false;
+            bool attacking = ReferenceEquals(dice, attack);
+            return rolls.Exists(defence => defence?.Role != null && !defence.IsSkillCompareDice &&
+                IsDodge(defence) && defence.Role.IsAlly != attack.Role.IsAlly && action.Targets.Contains(defence.Role) &&
+                (attacking || ReferenceEquals(dice, defence)));
+        }
+
         private static bool IsAttackContact(DamageAdditionalData data) =>
             data?.SourceType is not (EDamageSourceType.Buff or EDamageSourceType.DamageAttrInteraction);
 
@@ -280,6 +294,7 @@ namespace ValennaBattle
                         ValennaPlugin.Instance.Report("预知完整闪避，反击解兔");
                         ValennaHunt.BeginAttack(defender);
                         await StrikeSequence.Play(defender, attacker, skill, StrikeSequence.Clips[StrikeProfiles.RabbitId]);
+                        await LucioBattle.AfterValennaAttack(defender, attacker);
                     }
                 }
                 catch (Exception error)
@@ -417,8 +432,17 @@ namespace ValennaBattle
                         !(defence.IsSkillCompareDice || attack.IsSkillCompareDice ||
                           (IsDodge(defence) && IsHostileAction(action)))) continue;
                     if (state != null) state.RollWasOpposed = true;
+                    await LucioBattle.AfterClash(action, attack.Role, target);
 
                     int defenceLevel = defence.Result.GetLevel();
+                    // 原版非比较型攻闪没有对抗结束事件，由这一对有效攻闪骰补发胜者收益。
+                    if (!attack.IsSkillCompareDice && !defence.IsSkillCompareDice)
+                    {
+                        if (attackLevel > defenceLevel && attackLevel >= successLevel)
+                            await LucioBooks.RecoverOnClashWin(attack.Role);
+                        else if (defenceLevel >= attackLevel && defenceLevel >= successLevel)
+                            await LucioBooks.RecoverOnClashWin(target);
+                    }
                     if (attackLevel > defenceLevel) wins++;
                     else lost = true;
                     if (defenceLevel >= attackLevel && (defenceLevel >= successLevel || !IsDodge(defence)))
@@ -788,7 +812,7 @@ namespace ValennaBattle
             internal int Revert(int value) => value == _adjusted ? _base : value;
 
             internal static int Expand(int value, int layers) =>
-                value > 0 && value < 100 ? Math.Min(100, value + layers) : value;
+                value > 0 && (value < 100 || layers < 0) ? Math.Max(1, Math.Min(100, value + layers)) : value;
         }
 
         private static readonly ConditionalWeakTable<DiceResultData, CheckRange> BattleRanges =
@@ -858,6 +882,8 @@ namespace ValennaBattle
                     if (dice?.Role == null || dice.IsNoRoll || dice.CheckType == EDiceValueType.None) continue;
                     int bonus = DodgeRolls.TryGetValue(dice, out Defence defence)
                         ? defence.RollRangeBonus : CheckBonus(dice.Role, withPrescience: IsDodge(dice) && BattleHelper.IsInBattle);
+                    bonus += LucioBattle.CheckBonus(dice.Role, dice.CheckType, dice.CheckId, LucioBattle.CheckOpponent(dice, __0));
+                    bonus += LucioBattle.SkillCheckBonus(dice, __0);
                     if (!BattleRanges.TryGetValue(dice, out CheckRange range))
                     {
                         if (bonus == 0) continue;
@@ -925,7 +951,7 @@ namespace ValennaBattle
             {
                 if (__0 == null || __0.RollType == EDiceValueType.None || (__0.UsShopConfig && __0.Source == null)) return;
                 BattleRole role = __0.Source ?? BattleHelper.SceneHeroInfo;
-                int layers = CheckBonus(role);
+                int layers = CheckBonus(role) + LucioBattle.CheckBonus(role, __0.RollType, __0.RollId);
                 if (layers == 0) return;
                 var range = new CheckRange(__0.CheckValue);
                 __0.CheckValue = range.Apply(__0.CheckValue, layers);
@@ -945,7 +971,9 @@ namespace ValennaBattle
                 if (action?.Self != role) action = role.CurrentBehaviourData;
                 bool magic = !prepared && action?.IsRunning == true &&
                     (action.MagicData != null || action.ActionType == EBattleActionType.Magic);
-                int reward = AcceleratedFuture.RewardDice(role, magic);
+                int reward = AcceleratedFuture.RewardDice(role, magic) +
+                    LucioBattle.RewardDice(role, LucioBattle.CheckOpponent(__instance, CurrentDice.Value));
+                if (IsOrdinaryOpposedRoll(__instance)) reward += LucioBooks.OrdinaryClashDice(role);
                 int penalty = 0;
                 if (IsDodge(__instance) && ValennaEyeEquipment.HasEquippedEye(role))
                 {

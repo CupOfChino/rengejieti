@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using Game;
 using HarmonyLib;
@@ -12,6 +13,7 @@ namespace ValennaBattle
     {
         private const string ModelKey = "valenna_test_model";
         private const string PortraitKey = "valenna_portrait";
+        private const string LucioPortraitKey = "lucio_partner_portrait";
         private const float PosePixelsPerUnit = 550f;
 
         private static readonly Dictionary<string, ValennaPose> Poses = ValennaPoses.All
@@ -94,7 +96,8 @@ namespace ValennaBattle
                 SpriteAnimationData clip = __instance.AnimationList?.Find(entry => entry?.Key == __0);
                 if (clip == null || clip.IsUseOldMode || clip.SpriteDatas == null || clip.SpriteDatas.Count == 0) return;
                 Sprite first = clip.SpriteDatas[0]?.Sprite;
-                if (first != null && Poses.ContainsKey(first.name))
+                if (first != null && (Poses.ContainsKey(first.name) ||
+                    first.name.StartsWith(LucioShows.PosePrefix, System.StringComparison.Ordinal)))
                     __state = clip.IntervalTime;
             }
 
@@ -117,7 +120,7 @@ namespace ValennaBattle
         {
             private static void Postfix(RoleModelData __0, GameObject __1)
             {
-                if (__0.ModelName != ModelKey) return;
+                if (__0.ModelName != ModelKey && __0.ModelName != LucioShows.ModelKey) return;
                 SpriteRenderer body = __1.GetComponent<RoleModel>()?.SpriteRender;
                 if (body != null) body.flipX = true;
             }
@@ -128,7 +131,9 @@ namespace ValennaBattle
             if (!isAlly || role?.Data == null) return;
             SpriteRenderer body = role.Model?.SpriteRender;
             if (body == null) return;
-            if (UsesValennaModel(role.Data, body))
+            if (UsesValennaModel(role.Data, body) || LucioShows.IsPartner(role) &&
+                (body.sprite?.name.StartsWith(LucioShows.PosePrefix, System.StringComparison.Ordinal) == true ||
+                    role.Data.Custom_RoleModelName == LucioShows.ModelKey))
                 body.flipX = true;
         }
 
@@ -198,18 +203,86 @@ namespace ValennaBattle
         {
             private static void Postfix(RoleData __instance)
             {
-                if (__instance.ConfigId == ValennaPlugin.PartnerId &&
-                    __instance.Custom_IconReference?.Key == "icon_head_hailinna_default" &&
-                    __instance.ConfigData is PartnerData partner && partner.HeadCoverIcon?.Key == PortraitKey)
+                bool lucio = IsLucioPartnerCard(__instance);
+                string portrait = __instance.ConfigId == ValennaPlugin.PartnerId ? PortraitKey : lucio ? LucioPortraitKey : null;
+                string previous = __instance.Custom_IconReference?.Key;
+                bool defaultPortrait = previous == "icon_head_hailinna_default" || (lucio && previous == "lucio_portrait");
+                if (portrait != null && defaultPortrait &&
+                    __instance.ConfigData is PartnerData partner && partner.HeadCoverIcon?.Key == portrait)
                     __instance.Custom_IconReference = partner.HeadCoverIcon.Clone();
             }
         }
 
+        private static bool IsLucioPartnerCard(RoleData data) =>
+            data.ConfigId == LucioShows.PartnerId && (data is PartnerRoleData || data.ConfigData is PartnerData);
+
+        private static class LucioTeammatePortrait
+        {
+            private sealed class PortraitScale
+            {
+                internal float OriginalX;
+            }
+
+            private static readonly ConditionalWeakTable<RectTransform, PortraitScale> Scales =
+                new ConditionalWeakTable<RectTransform, PortraitScale>();
+
+            [HarmonyPatch(typeof(UITeammateInfoElement), nameof(UITeammateInfoElement.SetElement))]
+            private static class SetElement
+            {
+                private static void Postfix(UITeammateInfoElement __instance) => FaceRight(__instance);
+            }
+
+            [HarmonyPatch(typeof(UITeammateInfoElement), nameof(UITeammateInfoElement.Reset))]
+            private static class Reset
+            {
+                private static void Postfix(UITeammateInfoElement __instance)
+                {
+                    if (__instance.Image_RoleIcon != null) RestoreScale(__instance.Image_RoleIcon.rectTransform);
+                }
+            }
+
+            private static void FaceRight(UITeammateInfoElement element)
+            {
+                var image = element.Image_RoleIcon;
+                if (image == null) return;
+                RectTransform icon = image.rectTransform;
+                if (!LucioShows.IsPartner(element.Role))
+                {
+                    RestoreScale(icon);
+                    return;
+                }
+
+                // 队友栏预制体可以从上级节点继承镜像。只补偿头像图片。
+                Canvas canvas = image.canvas;
+                Vector3 right = canvas == null ? Vector3.right : canvas.rootCanvas.transform.right;
+                if (Vector3.Dot(icon.TransformVector(Vector3.right), right) >= 0f) return;
+                Vector3 scale = icon.localScale;
+                if (!Scales.TryGetValue(icon, out _))
+                    Scales.Add(icon, new PortraitScale { OriginalX = scale.x });
+                scale.x = -scale.x;
+                icon.localScale = scale;
+            }
+
+            private static void RestoreScale(RectTransform icon)
+            {
+                if (!Scales.TryGetValue(icon, out PortraitScale original)) return;
+                Vector3 scale = icon.localScale;
+                scale.x = original.OriginalX;
+                icon.localScale = scale;
+                Scales.Remove(icon);
+            }
+        }
+
         [HarmonyPatch(typeof(RoleData), nameof(RoleData.ProfessionName), MethodType.Getter)]
-        private static class ValennaProfessionName
+        private static class PartnerProfessionName
         {
             private static void Postfix(RoleData __instance, ref LocalizationKeyData __result)
             {
+                if (IsLucioPartnerCard(__instance))
+                {
+                    __result = ValennaText.Key("lucio.profession", "蜘蛛巢 拇指子辈");
+                    return;
+                }
                 // 旧副本存档可能用通用角色数据保存伙伴，专用模型键仍可识别。
                 if (ValennaHeart.IsPreset(__instance) || __instance.ConfigId == ValennaBossEncounter.BossId ||
                     __instance.Custom_RoleModelName == ModelKey ||

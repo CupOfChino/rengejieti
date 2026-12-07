@@ -29,6 +29,7 @@ function Format-ValennaRules([System.Collections.IDictionary]$Tables) {
         '接待继续' = @{ Color = 'E76160'; Buff = 885206 }
         '安瓿' = @{ Color = '77D1DC'; Buff = 885207 }
         '家族肃清者' = @{ Color = 'EABA6D' }
+        '威力降低' = @{ Color = 'EE827B'; Buff = 885339 }
         '决斗高潮' = @{ Color = 'E76160'; Buff = 885331 }
         '肌腱切断' = @{ Color = 'EE827B'; Buff = 885332 }
         '攻击等级提升' = @{ Color = 'EABA6D'; Buff = 885333 }
@@ -60,6 +61,8 @@ function Format-ValennaRules([System.Collections.IDictionary]$Tables) {
     $unit = "点(?:的?(?:爆炸|额外|普通)?伤害|(?:理智|精神|生命)值?|充能)?|层(?:${gap}(?:\[加速的未来\]|$keywords|充能))?|颗(?:${gap}(?:奖励骰|惩罚骰))?|发(?:${gap}加速弹)?|个行动轮|小时|回合|精神值|理智值|资金|支|瓶|次(?:${gap}射击暗骰)?|倍|面|段|[%％](?:${gap}伤害)?"
     $groups = [regex]::new("<[^>]+>|(?<phrase>第${gap}[0-9、]+${gap}段|(?:充能上限|至少)${gap}${number}层|(?:恢复|损失|消耗)${gap}${number}层充能|最多储存${gap}${number}发|(?:最低降至|速度高于)${gap}$number|(?:$stat)${gap}[+＋−-]${gap}$number(?:[%％])?|[+＋−-]?${number}${gap}(?:$unit)|[+＋−-]$number|[0-9]+[dD][0-9]+)")
     $timingColors = @{
+        '[下回合开始时]' = '55D8EF'; '[瓦伦希娜登场时]' = '55D8EF'; '[对抗后]' = 'A8E96D'
+        '[此后每回合开始时]' = '55D8EF'; '[卢西奥阵亡时]' = 'EE827B'
         '[使用时]' = '55D8EF'; '[装备时]' = '55D8EF'; '[命中时]' = 'A8E96D'; '[暴击命中时]' = 'B3F26E'
         '[消耗加速弹并命中时]' = 'A8E96D'
         '[闪避成功后反击]' = 'A8E96D'; '[获得时]' = '55D8EF'
@@ -103,6 +106,7 @@ function Format-ValennaRules([System.Collections.IDictionary]$Tables) {
             if ($row.Contains('BuffsLink')) {
                 foreach ($match in $keywordOnly.Matches($plain)) {
                     $id = $styles[$match.Value].Buff
+                    if ($id -eq 885331 -and $category -eq 'Trait' -and $row.Id -eq 885222) { $id = 885338 }
                     if ($id -and $seenBuffs.Add([int]$id)) {
                         $links.Add([int]$id)
                         $stats.BuffLinks++

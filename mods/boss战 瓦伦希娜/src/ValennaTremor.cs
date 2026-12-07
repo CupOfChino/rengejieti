@@ -311,7 +311,7 @@ namespace ValennaBattle
                 SourceType = EDamageSourceType.Buff, EnableChangeDamageValue = true
             };
             int result = Math.Max(0, BattleHelper.CalculationDamage(fire, source, target, additional));
-            PresentBurst(source, target, increase, result);
+            PresentBurst(source, target, increase, (int)ValennaBossBattle.BossDamage(target, (uint)result, fire, additional));
             var hit = new RoleHitData(fire, additional, result, 0, false) { Attacker = source, Target = target };
             Task applied = target.SetDamage((uint)result, hitData: hit);
             if (result > 0 && immediate)

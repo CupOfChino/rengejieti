@@ -1,0 +1,46 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 885339,
+      "Name": {
+        "TarKey": "valenna.lucio.Buff.885339.Name",
+        "SheetKey": "",
+        "InputText": "威力降低",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "valenna.lucio.Buff.885339.Description",
+        "SheetKey": "",
+        "InputText": "每层使造成的⁣伤害-1⁤、对抗判定⁣成功区间-5⁤。\n<color=#55D8EF>[回合结束时]</color> 移除全部层数。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "lucio_power_down_icon"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 2,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "FxPlayType": 0,
+      "PlayFxInBattle": true,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": [],
+      "LayerCount": {
+        "Value": "1"
+      },
+      "OverrideInitLayer": true,
+      "InitLayer": 1,
+      "MaxLayer": 0,
+      "IconPath": "UI/Textures/Icon/Buff/lucio_power_down_icon"
+    }
+  }
+}

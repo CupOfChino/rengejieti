@@ -1,0 +1,262 @@
+{
+  "Data": {
+    "__type": "MOD.CharacterData,Assembly-CSharp",
+    "value": {
+      "CharacterId": 885220,
+      "UseNamePool": false,
+      "CharacterName": {
+        "TarKey": "valenna.Charator.885220.CharacterName",
+        "SheetKey": "",
+        "InputText": "卢西奥",
+        "Characteristic": null
+      },
+      "CharacterNamePool": [],
+      "CharacterDes": {
+        "TarKey": "valenna.Charator.885220.CharacterDes",
+        "SheetKey": "",
+        "InputText": "蜘蛛巢 · 拇指子辈",
+        "Characteristic": null
+      },
+      "CharacterIconReference": {
+        "ReferenceType": 1001,
+        "Key": "lucio_partner_portrait"
+      },
+      "ModelPathReference": {
+        "ReferenceType": 10002,
+        "Key": "lucio_partner_model"
+      },
+      "BattleTips": [],
+      "Gold": 0,
+      "Bullets": 0,
+      "MoonLightStone": 0,
+      "Components": 0,
+      "Luck": 50,
+      "Strength": 65,
+      "Dexterity": 55,
+      "Intelligence": 50,
+      "WillPower": 160,
+      "Constitution": 75,
+      "HP_Extra": 100,
+      "MP_Extra": 0,
+      "DB_Extra": null,
+      "WalkSpeed": 1,
+      "Dodge_Extra": 0,
+      "Armor": 0,
+      "AutoRecoverHp": 0,
+      "AutoRecoverMp": 0,
+      "SkillSets": [
+        {
+          "Id": 101,
+          "Value": 70
+        },
+        {
+          "Id": 102,
+          "Value": 65
+        },
+        {
+          "Id": 201,
+          "Value": 60
+        },
+        {
+          "Id": 203,
+          "Value": 40
+        },
+        {
+          "Id": 301,
+          "Value": 50
+        },
+        {
+          "Id": 302,
+          "Value": 50
+        },
+        {
+          "Id": 403,
+          "Value": 50
+        },
+        {
+          "Id": 405,
+          "Value": 35
+        },
+        {
+          "Id": 501,
+          "Value": 30
+        },
+        {
+          "Id": 502,
+          "Value": 20
+        },
+        {
+          "Id": 601,
+          "Value": 30
+        },
+        {
+          "Id": 603,
+          "Value": 30
+        }
+      ],
+      "ItemBagList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemEquipmentList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemWeaponList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemBagBindList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemEquipmentBindList": {
+        "Type": 7,
+        "Ids": [
+          885312,
+          885313
+        ]
+      },
+      "ItemWeaponBindList": {
+        "Type": 7,
+        "Ids": [
+          885310,
+          885311
+        ]
+      },
+      "BaseWeapon": 885310,
+      "ItemPoolList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "MinItemCount": 0,
+      "MaxItemCount": 0,
+      "Career": {
+        "Type": 0,
+        "Name": null,
+        "Id": 0
+      },
+      "Magiclist": {
+        "Type": 6,
+        "Ids": []
+      },
+      "Bufflist": {
+        "Type": 5,
+        "Ids": []
+      },
+      "Specialist": {
+        "Type": 2,
+        "Ids": [
+          885321,
+          885221,
+          885222,
+          885323,
+          885324,
+          885325,
+          885223,
+          885224
+        ]
+      },
+      "AlarmDistance": 0,
+      "CharacterType": 0,
+      "CharacterTags": [],
+      "CustomTags": [
+        "手指",
+        "拇指",
+        "蜘蛛巢"
+      ],
+      "BattleClueOption": null,
+      "CharacterSkillList": {
+        "Type": 8,
+        "Ids": [
+          885301,
+          885302,
+          885303,
+          885304,
+          885305,
+          885306
+        ]
+      },
+      "MonsterSkillList": {
+        "Type": 9,
+        "Ids": []
+      },
+      "CanControlInBattle": false,
+      "AI": {
+        "CommonActions": [
+          {
+            "IsMonster": false,
+            "IsMagic": false,
+            "IsItemUsage": false,
+            "IsThrowItem": false,
+            "Name": "巴勒莫之剑",
+            "Id": 885301,
+            "Priority": 0,
+            "RandomUseItem": false,
+            "ItemId": 0,
+            "ItemConfigIndex": -1,
+            "PreferData": null
+          },
+          {
+            "IsMonster": false,
+            "IsMagic": false,
+            "IsItemUsage": false,
+            "IsThrowItem": false,
+            "Name": "纵斩",
+            "Id": 885302,
+            "Priority": 0,
+            "RandomUseItem": false,
+            "ItemId": 0,
+            "ItemConfigIndex": -1,
+            "PreferData": null
+          },
+          {
+            "IsMonster": false,
+            "IsMagic": false,
+            "IsItemUsage": false,
+            "IsThrowItem": false,
+            "Name": "猎人",
+            "Id": 885303,
+            "Priority": 0,
+            "RandomUseItem": false,
+            "ItemId": 0,
+            "ItemConfigIndex": -1,
+            "PreferData": null
+          },
+          {
+            "IsMonster": false,
+            "IsMagic": false,
+            "IsItemUsage": false,
+            "IsThrowItem": false,
+            "Name": "解鹿",
+            "Id": 885304,
+            "Priority": 0,
+            "RandomUseItem": false,
+            "ItemId": 0,
+            "ItemConfigIndex": -1,
+            "PreferData": null
+          },
+          {
+            "IsMonster": false,
+            "IsMagic": false,
+            "IsItemUsage": false,
+            "IsThrowItem": false,
+            "Name": "以剑锋测量",
+            "Id": 885305,
+            "Priority": 0,
+            "RandomUseItem": false,
+            "ItemId": 0,
+            "ItemConfigIndex": -1,
+            "PreferData": null
+          }
+        ],
+        "FixedOrderAction": true,
+        "RandomAction": false,
+        "ReserveAfterSelect": false,
+        "Strategys": []
+      },
+      "RoleModeName": "lucio_partner_model",
+      "Speed_Extra": 0
+    }
+  }
+}

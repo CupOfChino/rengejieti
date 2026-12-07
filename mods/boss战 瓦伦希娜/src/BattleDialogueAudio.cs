@@ -32,13 +32,46 @@ namespace ValennaBattle
         {
             internal (AudioManager Manager, uint Handle) Voice;
             internal IDisposable Caption;
+            internal Func<BattleRole> TransitionSpeaker;
         }
 
         private Conversation _conversation;
         private (AudioManager Manager, uint Handle) _prescienceVoice;
         private readonly List<(AudioManager Manager, uint Handle)> _skillVoices = new();
         private bool CanSpeak => IsActive() && !_fight.IsFightOver && !BattleHelper.GameOptionIsBreak;
-        private bool Busy => _conversation != null || _skillVoices.Exists(IsPlaying);
+        private Task _transitionPlayback = Task.CompletedTask;
+        private int _requestedPhase;
+        private bool TransitionSpeaking => !_transitionPlayback.IsCompleted || _conversation?.TransitionSpeaker != null;
+        private bool Busy => TransitionSpeaking || _conversation != null || _skillVoices.Exists(IsPlaying);
+
+        internal static void PlayTransition(bool alone, Func<BattleRole> speaker)
+        {
+            _ = Prepare();
+            var bank = _current;
+            int phase = alone ? 2 : 1;
+            if (bank == null || !bank.CanSpeak || phase <= bank._requestedPhase) return;
+            bank._requestedPhase = phase;
+            if (!bank.TransitionSpeaking)
+            {
+                bank.StopConversation();
+                foreach (var voice in bank._skillVoices)
+                    if (IsPlaying(voice)) voice.Manager.StopSound(voice.Handle);
+                bank._skillVoices.Clear();
+                bank._prescienceVoice = default;
+                StrikeVoiceCaption.ClearBattle(bank._fight);
+            }
+            bank._transitionPlayback = bank.PlayTransitionAfter(bank._transitionPlayback,
+                alone ? BossAlone[0] : BossEntrance[0], speaker);
+        }
+
+        private async Task PlayTransitionAfter(Task preceding, string file, Func<BattleRole> speaker)
+        {
+            await preceding;
+            if (!CanSpeak) return;
+            var group = new Conversation { TransitionSpeaker = speaker };
+            _conversation = group;
+            await RunLines(group, new[] { new Line { speaker = "valencina", file = file } }, null, null, false);
+        }
 
         private static Dictionary<string, Announcement> ReadEvents(string root)
         {
@@ -81,7 +114,7 @@ namespace ValennaBattle
         {
             _ = Prepare();
             var bank = _current;
-            if (bank != null && !bank.CanSpeak) return 0;
+            if (bank != null && (!bank.CanSpeak || bank.TransitionSpeaking)) return 0;
             bool prescience = skillId == ValennaKit.PrescienceSkillId;
             if (bank != null && (IsPlaying(bank._prescienceVoice) || (prescience && bank.Busy)))
             {
@@ -165,16 +198,29 @@ namespace ValennaBattle
                     double after = AudioSettings.dspTime + Math.Max(0f, line.pauseBefore);
                     var clip = await _files[line.file];
                     while (_conversation == group && CanSpeak && AudioSettings.dspTime < after) await new WaitForEndOfFrame();
-                    if (_conversation != group || !CanSpeak || clip == null || !LucioBattle.IsPresent(speaker) || speaker.Model == null ||
+                    if (_conversation != group || !CanSpeak || clip == null ||
+                        (group.TransitionSpeaker == null && (!LucioBattle.IsPresent(speaker) || speaker.Model == null)) ||
                         !PrefabSingleton<AudioManager>.HasInstance) return;
                     var manager = PrefabSingleton<AudioManager>.Instance;
                     uint handle = PlayVoice(manager, clip, 1f, line.file, line.speaker == "lucio");
                     if (handle == 0) return;
                     group.Voice = (manager, handle);
                     if (prescience) _prescienceVoice = group.Voice;
-                    if (_subtitles.TryGetValue(line.file, out var sub))
-                        group.Caption = StrikeVoiceCaption.Show(speaker, sub.ForLanguage(), clip.length);
-                    while (_conversation == group && CanSpeak && IsPlaying(group.Voice)) await new WaitForEndOfFrame();
+                    bool showCaption = _subtitles.TryGetValue(line.file, out var sub);
+                    double endsAt = AudioSettings.dspTime + clip.length;
+                    while (_conversation == group && CanSpeak && IsPlaying(group.Voice))
+                    {
+                        if (showCaption)
+                        {
+                            var actor = group.TransitionSpeaker?.Invoke() ?? speaker;
+                            if (actor?.Model != null)
+                            {
+                                group.Caption = StrikeVoiceCaption.Show(actor, sub.ForLanguage(), (float)(endsAt - AudioSettings.dspTime));
+                                showCaption = false;
+                            }
+                        }
+                        await new WaitForEndOfFrame();
+                    }
                     if (_conversation != group) return;
                     group.Caption?.Dispose();
                     group.Caption = null;

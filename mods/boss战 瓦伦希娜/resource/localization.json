@@ -24,8 +24,8 @@
     "en": "Thumb Hall · Valencina"
   },
   "valenna.boss.preview": {
-    "zh": "穿过长廊，进入拇指大厅，挑战瓦伦希娜。",
-    "en": "Head down the corridor into the Thumb Hall and challenge Valencina."
+    "zh": "进入拇指大厅，选择由卢西奥开场的完整接待，或直接迎战瓦伦希娜。",
+    "en": "Enter the Thumb Hall and choose the full reception, starting with Lucio, or face Valencina directly."
   },
   "valenna.boss.roomName": {
     "zh": "拇指大厅",
@@ -100,8 +100,8 @@
     "en": "Sezionatura di Elefante"
   },
   "valenna.BattleSkill.885129.Description": {
-    "zh": "斗殴检定，至少成功｜⁣5段⁤\n<color=#55D8EF>[使用时]</color> 自身<color=#EBC556>呼吸法</color>达到⁣6层⁤时，⁣每段伤害+1⁤（最多⁣+1⁤）。\n仅限<color=#E76160>狩猎目标</color>，选择技能时自动选中。目标无法闪避。\n每段基础伤害为1。<color=#8CD6EB>预知眼</color>不足⁣10层⁤时没有额外伤害骰。\n<color=#8CD6EB>预知眼</color>达到⁣10层⁤掷⁣1d2⁤，⁣20层⁤掷⁣1d4⁤，⁣30层⁤掷⁣1d6⁤。\n<color=#55D8EF>[使用时]</color> 目标<color=#F35D50>燃烧</color>与<color=#FFA15E>震颤</color>每合计⁣6层⁤，⁣每段伤害+1⁤，至多⁣+2⁤。\n<color=#55D8EF>[使用时]</color> 目标生命值不高于一半时，该段伤害翻倍。\n<color=#55D8EF>[使用时]</color> 获得⁣3层<color=#EBC556>呼吸法</color>⁤。\n<color=#55D8EF>[使用时]</color> 至少有⁣2点理智⁤且未陷入精神衰弱或精神枯竭时，消耗⁣2点理智⁤并获得⁣1层<color=#F9CA75>「望」</color>⁤。\n<color=#A8E96D>[攻击后]</color> <color=#79CAD7>加速弹</color>补至⁣10发⁤。\n<color=#A8E96D>[攻击后]</color> 移除目标的<color=#E76160>狩猎目标</color>印记。\n<color=#A8E96D>[击杀时]</color> 下回合标记另一名敌人。\n【I】 1＋<color=#8CD6EB>预知眼</color>伤害骰\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#F35D50>燃烧</color>⁤和⁣1层<color=#FFA15E>震颤</color>⁤。\n【II】 1＋<color=#8CD6EB>预知眼</color>伤害骰\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#F35D50>燃烧</color>⁤和⁣1层<color=#FFA15E>震颤</color>⁤。\n【III】 1＋<color=#8CD6EB>预知眼</color>伤害骰\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#F35D50>燃烧</color>⁤和⁣1层<color=#FFA15E>震颤</color>⁤。\n【IV】 1＋<color=#8CD6EB>预知眼</color>伤害骰\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#F35D50>燃烧</color>⁤和⁣1层<color=#FFA15E>震颤</color>⁤。\n<color=#A8E96D>[命中时]</color> 将<color=#FFA15E>震颤</color>转为<color=#F35D50>震颤·灼热</color>。\n【V】 1＋<color=#8CD6EB>预知眼</color>伤害骰\n消耗至多⁣5发<color=#79CAD7>加速弹</color>⁤。\n消耗<color=#F9CA75>「望」</color>时，本段⁣基础伤害+2⁤。\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#F35D50>燃烧</color>⁤和⁣1层<color=#FFA15E>震颤</color>⁤。\n<color=#A8E96D>[命中时]</color> 引爆<color=#FFA15E>震颤</color>⁣3次⁤。\n<color=#B3F26E>[暴击命中时]</color> 额外引爆⁣2次⁤。",
-    "en": "Brawl check, requires a success or better | 5 hits\n<color=#55D8EF>[On Use]</color> At 6 or more <color=#EBC556>Poise</color>, each hit deals +1 damage (max +1).\nAutomatically selects the <color=#E76160>Game Target</color> when chosen. The target cannot dodge.\nEach hit deals 1 base damage. Below 10 <color=#8CD6EB>Eye of Precognition</color> stacks, roll no additional damage die.\nAt 10 <color=#8CD6EB>Eye of Precognition</color> stacks, roll 1d2. At 20, roll 1d4. At 30, roll 1d6.\n<color=#55D8EF>[On Use]</color> Each hit deals +1 damage per 6 combined stacks of <color=#F35D50>Burn</color> and <color=#FFA15E>Tremor</color> on the target (max +2).\n<color=#55D8EF>[On Use]</color> Double the damage of the hit if the target is at half HP or lower.\n<color=#55D8EF>[On Use]</color> Gain 3 <color=#EBC556>Poise</color>.\n<color=#55D8EF>[On Use]</color> With at least 2 SP and while free of Frail and Unhinged, spend 2 SP and gain 1 <color=#F9CA75>Mang</color>.\n<color=#A8E96D>[After Attack]</color> Refill <color=#79CAD7>Acceleration Rounds</color> to 10.\n<color=#A8E96D>[After Attack]</color> Remove the target's <color=#E76160>Game Target</color> mark.\n<color=#A8E96D>[On Kill]</color> Mark another enemy next round.\n<b><color=#EBCB91>【I】</color></b> 1 + <color=#8CD6EB>Eye of Precognition</color> damage die\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#F35D50>Burn</color> and 1 <color=#FFA15E>Tremor</color>.\n<b><color=#EBCB91>【II】</color></b> 1 + <color=#8CD6EB>Eye of Precognition</color> damage die\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#F35D50>Burn</color> and 1 <color=#FFA15E>Tremor</color>.\n<b><color=#EBCB91>【III】</color></b> 1 + <color=#8CD6EB>Eye of Precognition</color> damage die\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#F35D50>Burn</color> and 1 <color=#FFA15E>Tremor</color>.\n<b><color=#EBCB91>【IV】</color></b> 1 + <color=#8CD6EB>Eye of Precognition</color> damage die\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#F35D50>Burn</color> and 1 <color=#FFA15E>Tremor</color>.\n<color=#A8E96D>[On Hit]</color> Convert <color=#FFA15E>Tremor</color> to <color=#F35D50>Tremor - Scorch</color>.\n<b><color=#EBCB91>【V】</color></b> 1 + <color=#8CD6EB>Eye of Precognition</color> damage die\nSpend up to 5 <color=#79CAD7>Acceleration Rounds</color>.\nIf <color=#F9CA75>Mang</color> is spent, this hit gains +2 base damage.\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#F35D50>Burn</color> and 1 <color=#FFA15E>Tremor</color>.\n<color=#A8E96D>[On Hit]</color> Trigger <color=#FFA15E>Tremor Burst</color> 3 times.\n<color=#B3F26E>[On Critical Hit]</color> Trigger 2 additional bursts."
+    "zh": "斗殴检定，结果至少为成功｜⁣5段⁤\n<color=#55D8EF>[使用时]</color> 自身<color=#EBC556>呼吸法</color>达到⁣6层⁤时，⁣每段伤害+1⁤（最多⁣+1⁤）。\n自动锁定<color=#E76160>狩猎目标</color>。此技能必中且无法取消。跳过所有对抗与闪避（含预知），队友无法代挡。\n每段基础伤害为1。<color=#8CD6EB>预知眼</color>不足⁣10层⁤时没有额外伤害骰。\n<color=#8CD6EB>预知眼</color>达到⁣10层⁤掷⁣1d2⁤，⁣20层⁤掷⁣1d4⁤，⁣30层⁤掷⁣1d6⁤。\n<color=#55D8EF>[使用时]</color> 目标<color=#F35D50>燃烧</color>与<color=#FFA15E>震颤</color>每合计⁣6层⁤，⁣每段伤害+1⁤，至多⁣+2⁤。\n<color=#55D8EF>[使用时]</color> 目标生命值不高于一半时，该段伤害翻倍。\n<color=#55D8EF>[使用时]</color> 获得⁣3层<color=#EBC556>呼吸法</color>⁤。\n<color=#55D8EF>[使用时]</color> 至少有⁣2点理智⁤且未陷入精神衰弱或精神枯竭时，消耗⁣2点理智⁤并获得⁣1层<color=#F9CA75>「望」</color>⁤。\n<color=#A8E96D>[攻击后]</color> <color=#79CAD7>加速弹</color>补至⁣10发⁤。\n<color=#A8E96D>[攻击后]</color> 移除目标的<color=#E76160>狩猎目标</color>印记。\n<color=#A8E96D>[击杀时]</color> 下回合标记另一名敌人。\n【I】 1＋<color=#8CD6EB>预知眼</color>伤害骰\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#F35D50>燃烧</color>⁤和⁣1层<color=#FFA15E>震颤</color>⁤。\n【II】 1＋<color=#8CD6EB>预知眼</color>伤害骰\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#F35D50>燃烧</color>⁤和⁣1层<color=#FFA15E>震颤</color>⁤。\n【III】 1＋<color=#8CD6EB>预知眼</color>伤害骰\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#F35D50>燃烧</color>⁤和⁣1层<color=#FFA15E>震颤</color>⁤。\n【IV】 1＋<color=#8CD6EB>预知眼</color>伤害骰\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#F35D50>燃烧</color>⁤和⁣1层<color=#FFA15E>震颤</color>⁤。\n<color=#A8E96D>[命中时]</color> 将<color=#FFA15E>震颤</color>转为<color=#F35D50>震颤·灼热</color>。\n【V】 1＋<color=#8CD6EB>预知眼</color>伤害骰\n消耗至多⁣5发<color=#79CAD7>加速弹</color>⁤。\n消耗<color=#F9CA75>「望」</color>时，本段⁣基础伤害+2⁤。\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#F35D50>燃烧</color>⁤和⁣1层<color=#FFA15E>震颤</color>⁤。\n<color=#A8E96D>[命中时]</color> 引爆<color=#FFA15E>震颤</color>⁣3次⁤。\n<color=#B3F26E>[暴击命中时]</color> 额外引爆⁣2次⁤。",
+    "en": "Brawl check, minimum result: Success | 5 hits\n<color=#55D8EF>[On Use]</color> At 6 or more <color=#EBC556>Poise</color>, each hit deals +1 damage (max +1).\nAutomatically locks onto the <color=#E76160>Game Target</color>. This skill always hits and cannot be cancelled. It skips all clashes and dodges, including <color=#8CD6EB>Precognition</color>. Allies cannot intercept it.\nEach hit deals 1 base damage. Below 10 <color=#8CD6EB>Eye of Precognition</color> stacks, roll no additional damage die.\nAt 10 <color=#8CD6EB>Eye of Precognition</color> stacks, roll 1d2. At 20, roll 1d4. At 30, roll 1d6.\n<color=#55D8EF>[On Use]</color> Each hit deals +1 damage per 6 combined stacks of <color=#F35D50>Burn</color> and <color=#FFA15E>Tremor</color> on the target (max +2).\n<color=#55D8EF>[On Use]</color> Double the damage of the hit if the target is at half HP or lower.\n<color=#55D8EF>[On Use]</color> Gain 3 <color=#EBC556>Poise</color>.\n<color=#55D8EF>[On Use]</color> With at least 2 SP and while free of Frail and Unhinged, spend 2 SP and gain 1 <color=#F9CA75>Mang</color>.\n<color=#A8E96D>[After Attack]</color> Refill <color=#79CAD7>Acceleration Rounds</color> to 10.\n<color=#A8E96D>[After Attack]</color> Remove the target's <color=#E76160>Game Target</color> mark.\n<color=#A8E96D>[On Kill]</color> Mark another enemy next round.\n<b><color=#EBCB91>【I】</color></b> 1 + <color=#8CD6EB>Eye of Precognition</color> damage die\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#F35D50>Burn</color> and 1 <color=#FFA15E>Tremor</color>.\n<b><color=#EBCB91>【II】</color></b> 1 + <color=#8CD6EB>Eye of Precognition</color> damage die\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#F35D50>Burn</color> and 1 <color=#FFA15E>Tremor</color>.\n<b><color=#EBCB91>【III】</color></b> 1 + <color=#8CD6EB>Eye of Precognition</color> damage die\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#F35D50>Burn</color> and 1 <color=#FFA15E>Tremor</color>.\n<b><color=#EBCB91>【IV】</color></b> 1 + <color=#8CD6EB>Eye of Precognition</color> damage die\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#F35D50>Burn</color> and 1 <color=#FFA15E>Tremor</color>.\n<color=#A8E96D>[On Hit]</color> Convert <color=#FFA15E>Tremor</color> to <color=#F35D50>Tremor - Scorch</color>.\n<b><color=#EBCB91>【V】</color></b> 1 + <color=#8CD6EB>Eye of Precognition</color> damage die\nSpend up to 5 <color=#79CAD7>Acceleration Rounds</color>.\nIf <color=#F9CA75>Mang</color> is spent, this hit gains +2 base damage.\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#F35D50>Burn</color> and 1 <color=#FFA15E>Tremor</color>.\n<color=#A8E96D>[On Hit]</color> Trigger <color=#FFA15E>Tremor Burst</color> 3 times.\n<color=#B3F26E>[On Critical Hit]</color> Trigger 2 additional bursts."
   },
   "valenna.BattleSkill.885129.Name": {
     "zh": "处置",
@@ -164,8 +164,8 @@
     "en": "Tremor - Scorch"
   },
   "valenna.Buff.885135.Des": {
-    "zh": "⁣充能上限30层⁤。\n每层使所有检定的⁣成功区间+1⁤。\n<color=#55D8EF>[回合开始]</color> 未过热时，以<color=#8CD6EB>[预知]</color>替换闪避。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤，获得⁣2颗奖励骰⁤。\n耗尽后转为<color=#8CD6EB>预知眼</color><color=#E77167>·过热</color>。\nBoss 的充能消耗见「boss战——速战速决」。\n\n<color=#B48559><i>“并非像魔法那样预测未来。这只眼睛更接近于通过分析进入视野的一切，预测即将到来的瞬间的计算机。”</i></color>",
-    "en": "Maximum charge is 30.\nEach stack of charge increases the success range of all checks by 1.\n<color=#55D8EF>[Turn Start]</color> If the <color=#8CD6EB>Eye of Precognition</color> is not overheated, replace your Dodge with [<color=#8CD6EB>Precognition</color>].\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 2 bonus dice.\nAt zero charge, enter <color=#8CD6EB>Eye of Precognition</color><color=#E77167> - Overheat</color>.\nFor the boss charge costs, see Boss Battle - Finish It Quickly.\n\n<color=#B48559><i>\"It does not predict the future through magic. The eye is more like a computer that analyzes everything in its field of view to predict the moment to come.\"</i></color>"
+    "zh": "⁣充能上限30层⁤。\n每层使所有检定的⁣成功区间+1⁤。\n<color=#55D8EF>[对抗时]</color> 获得⁣1颗奖励骰⁤。\n<color=#55D8EF>[回合开始]</color> 未过热时，以<color=#8CD6EB>[预知]</color>替换闪避。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤，获得⁣2颗奖励骰⁤。\n耗尽后转为<color=#8CD6EB>预知眼</color><color=#E77167>·过热</color>。\nBoss 的充能消耗见「boss战——速战速决」。\n\n<color=#B48559><i>“并非像魔法那样预测未来。这只眼睛更接近于通过分析进入视野的一切，预测即将到来的瞬间的计算机。”</i></color>",
+    "en": "Maximum charge is 30.\nEach stack of charge increases the success range of all checks by 1.\n<color=#55D8EF>[On Clash]</color> Gain 1 bonus die.\n<color=#55D8EF>[Turn Start]</color> If the <color=#8CD6EB>Eye of Precognition</color> is not overheated, replace your Dodge with [<color=#8CD6EB>Precognition</color>].\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 2 bonus dice.\nAt zero charge, enter <color=#8CD6EB>Eye of Precognition</color><color=#E77167> - Overheat</color>.\nFor the boss charge costs, see Boss Battle - Finish It Quickly.\n\n<color=#B48559><i>\"It does not predict the future through magic. The eye is more like a computer that analyzes everything in its field of view to predict the moment to come.\"</i></color>"
   },
   "valenna.Buff.885135.Name": {
     "zh": "预知眼",
@@ -188,8 +188,8 @@
     "en": "Acceleration Round"
   },
   "valenna.Buff.885138.Des": {
-    "zh": "最多⁣5层⁤。每层提供⁣斗殴+1⁤、⁣运动+1⁤。\n每层使所有检定的⁣成功区间+2⁤。\n满⁣5层⁤时，非法术行动的检定获得⁣1颗奖励骰⁤。\n<color=#EE827B>对抗失败时</color>，移除所有层数。\n<color=#55D8EF>[攻击时]</color> 每层使下次主动⁣攻击伤害+2.5%⁤，攻击后清空。\n<color=#FFA15E>解兔</color>保留层数，也不触发这项增伤。\n\n<color=#B48559><i>刀刃越长，碰撞的次数越多，巴勒莫就越会加速。</i></color>",
-    "en": "Maximum 5 stacks. Each stack grants Brawl +1 and Sport +1.\nEach stack increases the success range of all checks by 2.\nAt 5 stacks, gain 1 bonus die on checks for actions other than spells.\n<color=#EE827B>[On Clash Loss]</color> Lose all stacks.\n<color=#55D8EF>[On Attack]</color> The next attack you initiate deals +2.5% damage per stack. Clear all stacks afterward.\n<color=#FFA15E>Sezionatura di Coniglio</color> neither consumes the stacks nor gains their damage bonus.\n\n<color=#B48559><i>The longer the blade and the more often it clashes, the faster Palermo becomes.</i></color>"
+    "zh": "最多⁣5层⁤。每层提供⁣斗殴+1⁤、⁣运动+1⁤。\n每层使所有检定的⁣成功区间+2⁤，对抗时每层额外⁣+3⁤。\n满⁣5层⁤时，非法术行动的检定获得⁣1颗奖励骰⁤。\n<color=#EE827B>对抗失败时</color>，移除所有层数。\n<color=#55D8EF>[攻击时]</color> 每层使下次主动⁣攻击伤害+2.5%⁤，攻击后清空。\n<color=#FFA15E>解兔</color>保留层数，也不触发这项增伤。\n\n<color=#B48559><i>刀刃越长，碰撞的次数越多，巴勒莫就越会加速。</i></color>",
+    "en": "Maximum 5 stacks. Each stack grants Brawl +1 and Sport +1.\nEach stack increases the success range of all checks by 2, with a further +3 per stack on clash checks.\nAt 5 stacks, gain 1 bonus die on checks for actions other than spells.\n<color=#EE827B>[On Clash Loss]</color> Lose all stacks.\n<color=#55D8EF>[On Attack]</color> The next attack you initiate deals +2.5% damage per stack. Clear all stacks afterward.\n<color=#FFA15E>Sezionatura di Coniglio</color> neither consumes the stacks nor gains their damage bonus.\n\n<color=#B48559><i>The longer the blade and the more often it clashes, the faster Palermo becomes.</i></color>"
   },
   "valenna.Buff.885138.Name": {
     "zh": "加速的未来",
@@ -244,8 +244,8 @@
     "en": "Mang"
   },
   "valenna.Buff.885158.Des": {
-    "zh": "最多⁣5层⁤。每层提供⁣斗殴+1⁤、⁣运动+1⁤。\n每层使所有检定的⁣成功区间+2⁤。\n满⁣5层⁤时，非法术行动的检定获得⁣1颗奖励骰⁤。\n<color=#EE827B>对抗失败时</color>，移除所有层数。\n<color=#55D8EF>[攻击时]</color> 每层使下次主动⁣攻击伤害+2.5%⁤，攻击后清空。",
-    "en": "Maximum 5 stacks. Each stack grants Brawl +1 and Sport +1.\nEach stack increases the success range of all checks by 2.\nAt 5 stacks, gain 1 bonus die on checks for actions other than spells.\n<color=#EE827B>[On Clash Loss]</color> Lose all stacks.\n<color=#55D8EF>[On Attack]</color> The next attack you initiate deals +2.5% damage per stack. Clear all stacks afterward."
+    "zh": "最多⁣5层⁤。每层提供⁣斗殴+1⁤、⁣运动+1⁤。\n每层使所有检定的⁣成功区间+2⁤，对抗时每层额外⁣+3⁤。\n满⁣5层⁤时，非法术行动的检定获得⁣1颗奖励骰⁤。\n<color=#EE827B>对抗失败时</color>，移除所有层数。\n<color=#55D8EF>[攻击时]</color> 每层使下次主动⁣攻击伤害+2.5%⁤，攻击后清空。",
+    "en": "Maximum 5 stacks. Each stack grants Brawl +1 and Sport +1.\nEach stack increases the success range of all checks by 2, with a further +3 per stack on clash checks.\nAt 5 stacks, gain 1 bonus die on checks for actions other than spells.\n<color=#EE827B>[On Clash Loss]</color> Lose all stacks.\n<color=#55D8EF>[On Attack]</color> The next attack you initiate deals +2.5% damage per stack. Clear all stacks afterward."
   },
   "valenna.Buff.885158.Name": {
     "zh": "瞬间的预知",
@@ -268,8 +268,8 @@
     "en": "Imperfect Eye of Precognition - Overheat"
   },
   "valenna.Buff.885204.Des": {
-    "zh": "<color=#AAC4D2>护甲</color>⁣+1⁤。\n<color=#55D8EF>[战斗开始时]</color> 单人⁣300层⁤，双人每人⁣200层⁤，三人每人⁣150层⁤。\n层数大于0时，扣除相应层数代替扣除生命值，受到的⁣伤害-50%⁤。\n<color=#55D8EF>[回合开始时]</color> 恢复⁣5层⁤。\n<color=#A8E96D>[命中时]</color> 下回合对目标施加⁣1层<color=#8CD6EB>束缚</color>⁤。\n虽然维吉尔不在，但是维吉尔还是给你套上了一次性的盾",
-    "en": "<color=#AAC4D2>Armor</color> +1.\n<color=#55D8EF>[Battle Start]</color> Gain 300 stacks solo, 200 each in a duo, or 150 each in a trio.\nWhile stacks remain, take 50% less damage and lose 1 stack per point of damage absorbed in place of HP.\n<color=#55D8EF>[Turn Start]</color> Restore 5 stacks.\n<color=#A8E96D>[On Hit]</color> Apply 1 <color=#8CD6EB>Bind</color> next round.\nEven though Vergilius isn't here, he still gave you a one-use shield."
+    "zh": "<color=#AAC4D2>护甲</color>⁣+1⁤。\n<color=#55D8EF>[瓦伦希娜登场时]</color> 单人获得⁣300层⁤。完整接待中，双人每人⁣250层⁤，三人每人⁣200层⁤。\n直接接待中，双人每人⁣200层⁤，三人每人⁣150层⁤。\n层数大于0时，扣除相应层数代替扣除生命值，受到的⁣伤害-50%⁤。\n<color=#55D8EF>[回合开始时]</color> 恢复⁣5层⁤。\n<color=#A8E96D>[命中时]</color> 下回合对目标施加⁣1层<color=#8CD6EB>束缚</color>⁤。\n虽然维吉尔不在，但是维吉尔还是给你套上了一次性的盾",
+    "en": "<color=#AAC4D2>Armor</color> +1.\n<color=#55D8EF>[When Valencina Enters]</color> Gain 300 stacks solo. In the Full Reception, gain 250 each in a duo or 200 each in a trio.\nWhen facing Valencina directly, gain 200 each in a duo or 150 each in a trio.\nWhile stacks remain, take 50% less damage and lose 1 stack per point of damage absorbed in place of HP.\n<color=#55D8EF>[Turn Start]</color> Restore 5 stacks.\n<color=#A8E96D>[On Hit]</color> Apply 1 <color=#8CD6EB>Bind</color> next round.\nEven though Vergilius isn't here, he still gave you a one-use shield."
   },
   "valenna.Buff.885204.Name": {
     "zh": "鲜血护盾",
@@ -292,8 +292,8 @@
     "en": "The Reception Continues"
   },
   "valenna.Buff.885207.Des": {
-    "zh": "<color=#55D8EF>[战斗开始时]</color> 所有非召唤物的调查员与随队伙伴共用⁣3层<color=#77D1DC>安瓿</color>⁤。\n<color=#EE827B>[生命值归0时]</color> 消耗全队⁣1层<color=#77D1DC>安瓿</color>⁤，免于本次倒下，恢复全部生命值，并使<color=#E76160>鲜血护盾</color>恢复至开战时的层数。",
-    "en": "<color=#55D8EF>[Battle Start]</color> Non-summoned investigators and companions share 3 <color=#77D1DC>ampule</color> stacks.\n<color=#EE827B>[At 0 HP]</color> Spend 1 shared stack to avoid falling, restore all HP, and refill <color=#E76160>Blood Shield</color> to its starting stack count."
+    "zh": "<color=#55D8EF>[战斗开始时]</color> 所有非召唤物的调查员与随队伙伴共用⁣6层<color=#77D1DC>安瓿</color>⁤。\n<color=#EE827B>[生命值归0时]</color> 消耗全队⁣1层<color=#77D1DC>安瓿</color>⁤，免于本次倒下，恢复全部生命值。瓦伦希娜登场后，同时将<color=#E76160>鲜血护盾</color>恢复至登场时的层数。",
+    "en": "<color=#55D8EF>[Battle Start]</color> Non-summoned investigators and companions share 6 <color=#77D1DC>ampule</color> stacks.\n<color=#EE827B>[At 0 HP]</color> Spend 1 shared stack to avoid falling, and restore all HP. Once Valencina enters, also refill <color=#E76160>Blood Shield</color> to its entry stack count."
   },
   "valenna.Buff.885207.Name": {
     "zh": "紧急用K公司安瓿",
@@ -306,6 +306,14 @@
   "valenna.Buff.885208.Name": {
     "zh": "狩猎目标",
     "en": "Game Target"
+  },
+  "valenna.Buff.885229.Des": {
+    "zh": "<color=#55D8EF>[战斗开始时]</color> 所有非召唤物的调查员与随队伙伴共用⁣3层<color=#77D1DC>安瓿</color>⁤。\n<color=#EE827B>[生命值归0时]</color> 消耗全队⁣1层<color=#77D1DC>安瓿</color>⁤，免于本次倒下，恢复全部生命值，并使<color=#E76160>鲜血护盾</color>恢复至开战时的层数。",
+    "en": "<color=#55D8EF>[Battle Start]</color> Non-summoned investigators and companions share 3 <color=#77D1DC>ampule</color> stacks.\n<color=#EE827B>[At 0 HP]</color> Spend 1 shared stack to avoid falling, restore all HP, and refill <color=#E76160>Blood Shield</color> to its starting stack count."
+  },
+  "valenna.Buff.885229.Name": {
+    "zh": "紧急用K公司安瓿",
+    "en": "Emergency K Corp. Ampule"
   },
   "valenna.Charator.885201.CharacterDes": {
     "zh": "<color=#FF4040>二老板</color> · 手指 · 拇指 · 蜘蛛巢 · 战争英雄 · <color=#FF4040>七大家族</color> · 烟霾战争",
@@ -335,6 +343,54 @@
     "zh": "烟霾战争",
     "en": "Smoke War"
   },
+  "valenna.Charator.885220.CharacterDes": {
+    "zh": "蜘蛛巢 · 拇指子辈",
+    "en": "House of Spiders · The Thumb Apprentice"
+  },
+  "valenna.Charator.885220.CharacterName": {
+    "zh": "卢西奥",
+    "en": "Lucio"
+  },
+  "valenna.Charator.885220.CustomTags.0": {
+    "zh": "手指",
+    "en": "The Fingers"
+  },
+  "valenna.Charator.885220.CustomTags.1": {
+    "zh": "拇指",
+    "en": "The Thumb"
+  },
+  "valenna.Charator.885220.CustomTags.2": {
+    "zh": "蜘蛛巢",
+    "en": "House of Spiders"
+  },
+  "valenna.Charator.885227.CharacterDes": {
+    "zh": "<color=#FF4040>二老板</color> · 手指 · 拇指 · 蜘蛛巢 · 战争英雄 · <color=#FF4040>七大家族</color> · 烟霾战争",
+    "en": "<color=#FF4040>Underboss</color> · The Fingers · The Thumb · House of Spiders · War Hero · <color=#FF4040>Seven Great Families</color> · Smoke War"
+  },
+  "valenna.Charator.885227.CharacterName": {
+    "zh": "瓦伦希娜",
+    "en": "Valencina"
+  },
+  "valenna.Charator.885227.CustomTags.0": {
+    "zh": "手指",
+    "en": "The Fingers"
+  },
+  "valenna.Charator.885227.CustomTags.1": {
+    "zh": "拇指",
+    "en": "The Thumb"
+  },
+  "valenna.Charator.885227.CustomTags.2": {
+    "zh": "蜘蛛巢",
+    "en": "House of Spiders"
+  },
+  "valenna.Charator.885227.CustomTags.3": {
+    "zh": "战争英雄",
+    "en": "War Hero"
+  },
+  "valenna.Charator.885227.CustomTags.4": {
+    "zh": "烟霾战争",
+    "en": "Smoke War"
+  },
   "valenna.Item.885111.EquipmentConfigData.OverrideDesc": {
     "zh": "武器面板伤害⁣1D6⁤。\n<color=#55D8EF>[装备时]</color> ⁣闪避+5⁤，⁣运动+5⁤。\n<color=#55D8EF>[战斗开始时]</color> <color=#79CAD7>加速弹</color>补至⁣10发⁤。\n<color=#A8E96D>[命中时]</color> 若本段消耗了<color=#79CAD7>加速弹</color>且射击检定成功，施加⁣1层<color=#F35D50>燃烧</color>⁤和⁣1层<color=#FFA15E>震颤</color>⁤。\n<color=#FFA15E>[引爆时]</color> 下回合开始时获得⁣1层<color=#EABA6D>伤害强化</color>⁤，每行动轮最多为下回合累积⁣3层⁤。\n<color=#55D8EF>[回合结束时]</color> 清除<color=#EABA6D>伤害强化</color>。",
     "en": "Weapon damage: 1D6.\n<color=#55D8EF>[While Equipped]</color> Dodge +5, Sport +5.\n<color=#55D8EF>[Battle Start]</color> Refill <color=#79CAD7>Acceleration Rounds</color> to 10.\n<color=#A8E96D>[On Hit]</color> If this hit spent an <color=#79CAD7>Acceleration Round</color> and passed the Shoot check, inflict 1 <color=#F35D50>Burn</color> and 1 <color=#FFA15E>Tremor</color>.\n<color=#FFA15E>[On Burst]</color> Gain 1 <color=#EABA6D>Damage Up</color> at the start of the next round. Queue up to 3 stacks per action round.\n<color=#55D8EF>[Turn End]</color> Clear all <color=#EABA6D>Damage Up</color> stacks."
@@ -352,16 +408,16 @@
     "en": "Palermo - Gunblade"
   },
   "valenna.Item.885112.EquipmentConfigData.OverrideDesc": {
-    "zh": "<color=#55D8EF>[回合开始]</color> 未处于过热状态，则以<color=#8CD6EB>[预知]</color>替换你的闪避。\n每层充能使所有检定的⁣成功区间+1⁤。与<color=#8CD6EB>[预知]</color>的额外加成叠加。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤，上限⁣30层⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤，获得⁣2颗奖励骰⁤。\n同一次攻击中，闪避成功可继承奖励骰，失败后下一段可再次发动。\n<color=#A8E96D>[闪避成功时]</color> 恢复⁣1点精神值⁤。\n充能耗尽时转为<color=#8CD6EB>预知眼</color><color=#E77167>·过热</color>，闪避获得⁣1颗惩罚骰⁤。\n过热期间，每回合开始积累⁣10层⁤，满⁣30层⁤恢复。",
-    "en": "<color=#55D8EF>[Turn Start]</color> If the <color=#8CD6EB>Eye of Precognition</color> is not overheated, replace your Dodge with [<color=#8CD6EB>Precognition</color>].\nEach stack of charge increases the success range of all checks by 1. This stacks with the extra bonus from [<color=#8CD6EB>Precognition</color>].\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration, up to 30.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 2 bonus dice.\nWithin one attack, a successful dodge carries the bonus dice to the next hit. After a failed dodge, assistance can activate again on the next hit.\n<color=#A8E96D>[On Dodge]</color> Restore 1 SP.\nAt zero charge, enter <color=#8CD6EB>Eye of Precognition</color><color=#E77167> - Overheat</color>. Dodge checks receive 1 penalty die.\nWhile overheated, build 10 stacks at the start of each turn. Recover at 30 stacks."
+    "zh": "<color=#55D8EF>[回合开始]</color> 未处于过热状态，则以<color=#8CD6EB>[预知]</color>替换你的闪避。\n每层充能使所有检定的⁣成功区间+1⁤。与<color=#8CD6EB>[预知]</color>的额外加成叠加。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤，上限⁣30层⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤，获得⁣2颗奖励骰⁤。\n同一次攻击中，闪避成功可继承奖励骰，失败后下一段可再次发动。\n<color=#A8E96D>[闪避成功时]</color> 恢复⁣1点精神值⁤。\n充能耗尽时转为<color=#8CD6EB>预知眼</color><color=#E77167>·过热</color>，闪避获得⁣1颗惩罚骰⁤。\n过热期间，每回合开始积累⁣10层⁤，满⁣30层⁤恢复。\n<color=#55D8EF>[对抗时]</color> 获得⁣1颗奖励骰⁤。",
+    "en": "<color=#55D8EF>[Turn Start]</color> If the <color=#8CD6EB>Eye of Precognition</color> is not overheated, replace your Dodge with [<color=#8CD6EB>Precognition</color>].\nEach stack of charge increases the success range of all checks by 1. This stacks with the extra bonus from [<color=#8CD6EB>Precognition</color>].\n<color=#55D8EF>[On Clash]</color> Gain 1 bonus die.\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration, up to 30.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 2 bonus dice.\nWithin one attack, a successful dodge carries the bonus dice to the next hit. After a failed dodge, assistance can activate again on the next hit.\n<color=#A8E96D>[On Dodge]</color> Restore 1 SP.\nAt zero charge, enter <color=#8CD6EB>Eye of Precognition</color><color=#E77167> - Overheat</color>. Dodge checks receive 1 penalty die.\nWhile overheated, build 10 stacks at the start of each turn. Recover at 30 stacks."
   },
   "valenna.Item.885112.ItemDes": {
     "zh": "并非像魔法那样预测未来。这只眼睛更接近于通过分析进入视野的一切，预测即将到来的瞬间的计算机。",
     "en": "This eye does not see the future through magic. It works more like a computer, analyzing everything in its field of view to predict what will happen next."
   },
   "valenna.Item.885112.ItemEffectDes": {
-    "zh": "<color=#55D8EF>[回合开始]</color> 未处于过热状态，则以<color=#8CD6EB>[预知]</color>替换你的闪避。\n每层充能使所有检定的⁣成功区间+1⁤。与<color=#8CD6EB>[预知]</color>的额外加成叠加。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤，上限⁣30层⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤，获得⁣2颗奖励骰⁤。\n同一次攻击中，闪避成功可继承奖励骰，失败后下一段可再次发动。\n<color=#A8E96D>[闪避成功时]</color> 恢复⁣1点精神值⁤。\n充能耗尽时转为<color=#8CD6EB>预知眼</color><color=#E77167>·过热</color>，闪避获得⁣1颗惩罚骰⁤。\n过热期间，每回合开始积累⁣10层⁤，满⁣30层⁤恢复。",
-    "en": "<color=#55D8EF>[Turn Start]</color> If the <color=#8CD6EB>Eye of Precognition</color> is not overheated, replace your Dodge with [<color=#8CD6EB>Precognition</color>].\nEach stack of charge increases the success range of all checks by 1. This stacks with the extra bonus from [<color=#8CD6EB>Precognition</color>].\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration, up to 30.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 2 bonus dice.\nWithin one attack, a successful dodge carries the bonus dice to the next hit. After a failed dodge, assistance can activate again on the next hit.\n<color=#A8E96D>[On Dodge]</color> Restore 1 SP.\nAt zero charge, enter <color=#8CD6EB>Eye of Precognition</color><color=#E77167> - Overheat</color>. Dodge checks receive 1 penalty die.\nWhile overheated, build 10 stacks at the start of each turn. Recover at 30 stacks."
+    "zh": "<color=#55D8EF>[回合开始]</color> 未处于过热状态，则以<color=#8CD6EB>[预知]</color>替换你的闪避。\n每层充能使所有检定的⁣成功区间+1⁤。与<color=#8CD6EB>[预知]</color>的额外加成叠加。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤，上限⁣30层⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤，获得⁣2颗奖励骰⁤。\n同一次攻击中，闪避成功可继承奖励骰，失败后下一段可再次发动。\n<color=#A8E96D>[闪避成功时]</color> 恢复⁣1点精神值⁤。\n充能耗尽时转为<color=#8CD6EB>预知眼</color><color=#E77167>·过热</color>，闪避获得⁣1颗惩罚骰⁤。\n过热期间，每回合开始积累⁣10层⁤，满⁣30层⁤恢复。\n<color=#55D8EF>[对抗时]</color> 获得⁣1颗奖励骰⁤。",
+    "en": "<color=#55D8EF>[Turn Start]</color> If the <color=#8CD6EB>Eye of Precognition</color> is not overheated, replace your Dodge with [<color=#8CD6EB>Precognition</color>].\nEach stack of charge increases the success range of all checks by 1. This stacks with the extra bonus from [<color=#8CD6EB>Precognition</color>].\n<color=#55D8EF>[On Clash]</color> Gain 1 bonus die.\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration, up to 30.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 2 bonus dice.\nWithin one attack, a successful dodge carries the bonus dice to the next hit. After a failed dodge, assistance can activate again on the next hit.\n<color=#A8E96D>[On Dodge]</color> Restore 1 SP.\nAt zero charge, enter <color=#8CD6EB>Eye of Precognition</color><color=#E77167> - Overheat</color>. Dodge checks receive 1 penalty die.\nWhile overheated, build 10 stacks at the start of each turn. Recover at 30 stacks."
   },
   "valenna.Item.885112.ItemName": {
     "zh": "预知眼",
@@ -444,16 +500,16 @@
     "en": "Commander's Hat"
   },
   "valenna.Item.885157.EquipmentConfigData.OverrideDesc": {
-    "zh": "<color=#55D8EF>[装备时]</color> 使用普通闪避。\n每层充能使所有检定的⁣成功区间+1⁤。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤，上限⁣30层⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤，获得⁣1颗奖励骰⁤。若扣费前<color=#8CD6EB>不完善的预知眼</color>⁣至少10层⁤，额外获得⁣1颗⁤。\n同一次攻击中，闪避成功可继承奖励骰，失败后下一段可再次发动。\n<color=#A8E96D>[闪避成功时]</color> 恢复⁣1点精神值⁤。\n充能耗尽时转为<color=#E77167>不完善的预知眼·过热</color>，闪避获得⁣1颗惩罚骰⁤。\n过热期间，每回合开始积累⁣10层⁤，满⁣30层⁤恢复。\n<color=#55D8EF>战斗中进行对抗时</color>，若<color=#8CD6EB>不完善的预知眼</color>未过热，获得⁣1层<color=#77D1DC>瞬间的预知</color>⁤。对抗失败时移除所有层数。\n<color=#77D1DC>瞬间的预知</color>每层使所有检定的⁣成功区间+2⁤。\n<color=#A8E96D>[命中时]</color> 使目标发生⁣1次⁤<color=#FFA15E>震颤引爆</color>，每回合限⁣1次⁤。",
-    "en": "<color=#55D8EF>[While Equipped]</color> Use normal Dodge.\nEach stack of charge increases the success range of all checks by 1.\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration, up to 30.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 1 bonus die. Gain 1 additional bonus die if you had at least 10 charge before spending it.\nWithin one attack, a successful dodge carries the bonus dice to the next hit. After a failed dodge, assistance can activate again on the next hit.\n<color=#A8E96D>[On Dodge]</color> Restore 1 SP.\nAt zero charge, enter <color=#E77167>Imperfect Eye of Precognition - Overheat</color>. Dodge checks receive 1 penalty die.\nWhile overheated, build 10 stacks at the start of each turn. Recover at 30 stacks.\n<color=#55D8EF>[On Clash]</color> If the <color=#8CD6EB>Imperfect Eye of Precognition</color> is not overheated, gain 1 stack of <color=#77D1DC>Momentary Foresight</color>. On loss, clear all stacks.\n<color=#77D1DC>Momentary Foresight</color>: Each stack increases the success range of all checks by 2.\n<color=#A8E96D>[On Hit]</color> Trigger <color=#FFA15E>Tremor Burst</color> on the target, once per turn."
+    "zh": "<color=#55D8EF>[装备时]</color> 使用普通闪避。\n每层充能使所有检定的⁣成功区间+1⁤。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤，上限⁣30层⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤，获得⁣1颗奖励骰⁤。若扣费前<color=#8CD6EB>不完善的预知眼</color>⁣至少10层⁤，额外获得⁣1颗⁤。\n同一次攻击中，闪避成功可继承奖励骰，失败后下一段可再次发动。\n<color=#A8E96D>[闪避成功时]</color> 恢复⁣1点精神值⁤。\n充能耗尽时转为<color=#E77167>不完善的预知眼·过热</color>，闪避获得⁣1颗惩罚骰⁤。\n过热期间，每回合开始积累⁣10层⁤，满⁣30层⁤恢复。\n<color=#55D8EF>战斗中进行对抗时</color>，若<color=#8CD6EB>不完善的预知眼</color>未过热，获得⁣1层<color=#77D1DC>瞬间的预知</color>⁤。对抗失败时移除所有层数。\n<color=#77D1DC>瞬间的预知</color>每层使所有检定的⁣成功区间+2⁤，对抗时每层额外⁣+3⁤。\n<color=#A8E96D>[命中时]</color> 使目标发生⁣1次⁤<color=#FFA15E>震颤引爆</color>，每回合限⁣1次⁤。",
+    "en": "<color=#55D8EF>[While Equipped]</color> Use normal Dodge.\nEach stack of charge increases the success range of all checks by 1.\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration, up to 30.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 1 bonus die. Gain 1 additional bonus die if you had at least 10 charge before spending it.\nWithin one attack, a successful dodge carries the bonus dice to the next hit. After a failed dodge, assistance can activate again on the next hit.\n<color=#A8E96D>[On Dodge]</color> Restore 1 SP.\nAt zero charge, enter <color=#E77167>Imperfect Eye of Precognition - Overheat</color>. Dodge checks receive 1 penalty die.\nWhile overheated, build 10 stacks at the start of each turn. Recover at 30 stacks.\n<color=#55D8EF>[On Clash]</color> If the <color=#8CD6EB>Imperfect Eye of Precognition</color> is not overheated, gain 1 stack of <color=#77D1DC>Momentary Foresight</color>. On loss, clear all stacks.\n<color=#77D1DC>Momentary Foresight</color>: Each stack increases the success range of all checks by 2, with a further +3 per stack on clash checks.\n<color=#A8E96D>[On Hit]</color> Trigger <color=#FFA15E>Tremor Burst</color> on the target, once per turn."
   },
   "valenna.Item.885157.ItemDes": {
     "zh": "并非像魔法那样预测未来。这只眼睛更接近于通过分析进入视野的一切，预测即将到来的瞬间的计算机。",
     "en": "This eye does not see the future through magic. It works more like a computer, analyzing everything in its field of view to predict what will happen next."
   },
   "valenna.Item.885157.ItemEffectDes": {
-    "zh": "<color=#55D8EF>[装备时]</color> 使用普通闪避。\n每层充能使所有检定的⁣成功区间+1⁤。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤，上限⁣30层⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤，获得⁣1颗奖励骰⁤。若扣费前<color=#8CD6EB>不完善的预知眼</color>⁣至少10层⁤，额外获得⁣1颗⁤。\n同一次攻击中，闪避成功可继承奖励骰，失败后下一段可再次发动。\n<color=#A8E96D>[闪避成功时]</color> 恢复⁣1点精神值⁤。\n充能耗尽时转为<color=#E77167>不完善的预知眼·过热</color>，闪避获得⁣1颗惩罚骰⁤。\n过热期间，每回合开始积累⁣10层⁤，满⁣30层⁤恢复。\n<color=#55D8EF>战斗中进行对抗时</color>，若<color=#8CD6EB>不完善的预知眼</color>未过热，获得⁣1层<color=#77D1DC>瞬间的预知</color>⁤。对抗失败时移除所有层数。\n<color=#77D1DC>瞬间的预知</color>每层使所有检定的⁣成功区间+2⁤。\n<color=#A8E96D>[命中时]</color> 使目标发生⁣1次⁤<color=#FFA15E>震颤引爆</color>，每回合限⁣1次⁤。",
-    "en": "<color=#55D8EF>[While Equipped]</color> Use normal Dodge.\nEach stack of charge increases the success range of all checks by 1.\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration, up to 30.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 1 bonus die. Gain 1 additional bonus die if you had at least 10 charge before spending it.\nWithin one attack, a successful dodge carries the bonus dice to the next hit. After a failed dodge, assistance can activate again on the next hit.\n<color=#A8E96D>[On Dodge]</color> Restore 1 SP.\nAt zero charge, enter <color=#E77167>Imperfect Eye of Precognition - Overheat</color>. Dodge checks receive 1 penalty die.\nWhile overheated, build 10 stacks at the start of each turn. Recover at 30 stacks.\n<color=#55D8EF>[On Clash]</color> If the <color=#8CD6EB>Imperfect Eye of Precognition</color> is not overheated, gain 1 stack of <color=#77D1DC>Momentary Foresight</color>. On loss, clear all stacks.\n<color=#77D1DC>Momentary Foresight</color>: Each stack increases the success range of all checks by 2.\n<color=#A8E96D>[On Hit]</color> Trigger <color=#FFA15E>Tremor Burst</color> on the target, once per turn."
+    "zh": "<color=#55D8EF>[装备时]</color> 使用普通闪避。\n每层充能使所有检定的⁣成功区间+1⁤。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤，上限⁣30层⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤，获得⁣1颗奖励骰⁤。若扣费前<color=#8CD6EB>不完善的预知眼</color>⁣至少10层⁤，额外获得⁣1颗⁤。\n同一次攻击中，闪避成功可继承奖励骰，失败后下一段可再次发动。\n<color=#A8E96D>[闪避成功时]</color> 恢复⁣1点精神值⁤。\n充能耗尽时转为<color=#E77167>不完善的预知眼·过热</color>，闪避获得⁣1颗惩罚骰⁤。\n过热期间，每回合开始积累⁣10层⁤，满⁣30层⁤恢复。\n<color=#55D8EF>战斗中进行对抗时</color>，若<color=#8CD6EB>不完善的预知眼</color>未过热，获得⁣1层<color=#77D1DC>瞬间的预知</color>⁤。对抗失败时移除所有层数。\n<color=#77D1DC>瞬间的预知</color>每层使所有检定的⁣成功区间+2⁤，对抗时每层额外⁣+3⁤。\n<color=#A8E96D>[命中时]</color> 使目标发生⁣1次⁤<color=#FFA15E>震颤引爆</color>，每回合限⁣1次⁤。",
+    "en": "<color=#55D8EF>[While Equipped]</color> Use normal Dodge.\nEach stack of charge increases the success range of all checks by 1.\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration, up to 30.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 1 bonus die. Gain 1 additional bonus die if you had at least 10 charge before spending it.\nWithin one attack, a successful dodge carries the bonus dice to the next hit. After a failed dodge, assistance can activate again on the next hit.\n<color=#A8E96D>[On Dodge]</color> Restore 1 SP.\nAt zero charge, enter <color=#E77167>Imperfect Eye of Precognition - Overheat</color>. Dodge checks receive 1 penalty die.\nWhile overheated, build 10 stacks at the start of each turn. Recover at 30 stacks.\n<color=#55D8EF>[On Clash]</color> If the <color=#8CD6EB>Imperfect Eye of Precognition</color> is not overheated, gain 1 stack of <color=#77D1DC>Momentary Foresight</color>. On loss, clear all stacks.\n<color=#77D1DC>Momentary Foresight</color>: Each stack increases the success range of all checks by 2, with a further +3 per stack on clash checks.\n<color=#A8E96D>[On Hit]</color> Trigger <color=#FFA15E>Tremor Burst</color> on the target, once per turn."
   },
   "valenna.Item.885157.ItemName": {
     "zh": "不完善的预知眼",
@@ -556,8 +612,8 @@
     "en": "The relic known as Odin's Eye is one fragment of an artifact split into three pieces."
   },
   "valenna.MythicalItem.885112.Localization_Effct": {
-    "zh": "每层充能使所有检定的⁣成功区间+1⁤。\n闪避成功时恢复⁣1点精神值⁤。",
-    "en": "Each stack of charge increases the success range of all checks by 1.\nRestore 1 SP after a successful dodge."
+    "zh": "每层充能使所有检定的⁣成功区间+1⁤。\n闪避成功时恢复⁣1点精神值⁤。\n<color=#55D8EF>[对抗时]</color> 获得⁣1颗奖励骰⁤。",
+    "en": "Each stack of charge increases the success range of all checks by 1.\nRestore 1 SP after a successful dodge.\n<color=#55D8EF>[On Clash]</color> Gain 1 bonus die."
   },
   "valenna.MythicalItem.885112.Localization_Name": {
     "zh": "预知眼",
@@ -568,8 +624,8 @@
     "en": "The relic known as Odin's Eye is one fragment of an artifact split into three pieces."
   },
   "valenna.MythicalItem.885157.Localization_Effct": {
-    "zh": "<color=#55D8EF>[装备时]</color> 使用普通闪避。\n每层充能使所有检定的⁣成功区间+1⁤。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤，上限⁣30层⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤，获得⁣1颗奖励骰⁤。若扣费前<color=#8CD6EB>不完善的预知眼</color>⁣至少10层⁤，额外获得⁣1颗⁤。\n同一次攻击中，闪避成功可继承奖励骰，失败后下一段可再次发动。\n<color=#A8E96D>[闪避成功时]</color> 恢复⁣1点精神值⁤。\n充能耗尽时转为<color=#E77167>不完善的预知眼·过热</color>，闪避获得⁣1颗惩罚骰⁤。\n过热期间，每回合开始积累⁣10层⁤，满⁣30层⁤恢复。\n<color=#55D8EF>战斗中进行对抗时</color>，若<color=#8CD6EB>不完善的预知眼</color>未过热，获得⁣1层<color=#77D1DC>瞬间的预知</color>⁤。对抗失败时移除所有层数。\n<color=#77D1DC>瞬间的预知</color>每层使所有检定的⁣成功区间+2⁤。\n<color=#A8E96D>[命中时]</color> 使目标发生⁣1次⁤<color=#FFA15E>震颤引爆</color>，每回合限⁣1次⁤。",
-    "en": "<color=#55D8EF>[While Equipped]</color> Use normal Dodge.\nEach stack of charge increases the success range of all checks by 1.\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration, up to 30.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 1 bonus die. Gain 1 additional bonus die if you had at least 10 charge before spending it.\nWithin one attack, a successful dodge carries the bonus dice to the next hit. After a failed dodge, assistance can activate again on the next hit.\n<color=#A8E96D>[On Dodge]</color> Restore 1 SP.\nAt zero charge, enter <color=#E77167>Imperfect Eye of Precognition - Overheat</color>. Dodge checks receive 1 penalty die.\nWhile overheated, build 10 stacks at the start of each turn. Recover at 30 stacks.\n<color=#55D8EF>[On Clash]</color> If the <color=#8CD6EB>Imperfect Eye of Precognition</color> is not overheated, gain 1 stack of <color=#77D1DC>Momentary Foresight</color>. On loss, clear all stacks.\n<color=#77D1DC>Momentary Foresight</color>: Each stack increases the success range of all checks by 2.\n<color=#A8E96D>[On Hit]</color> Trigger <color=#FFA15E>Tremor Burst</color> on the target, once per turn."
+    "zh": "<color=#55D8EF>[装备时]</color> 使用普通闪避。\n每层充能使所有检定的⁣成功区间+1⁤。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤，上限⁣30层⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤，获得⁣1颗奖励骰⁤。若扣费前<color=#8CD6EB>不完善的预知眼</color>⁣至少10层⁤，额外获得⁣1颗⁤。\n同一次攻击中，闪避成功可继承奖励骰，失败后下一段可再次发动。\n<color=#A8E96D>[闪避成功时]</color> 恢复⁣1点精神值⁤。\n充能耗尽时转为<color=#E77167>不完善的预知眼·过热</color>，闪避获得⁣1颗惩罚骰⁤。\n过热期间，每回合开始积累⁣10层⁤，满⁣30层⁤恢复。\n<color=#55D8EF>战斗中进行对抗时</color>，若<color=#8CD6EB>不完善的预知眼</color>未过热，获得⁣1层<color=#77D1DC>瞬间的预知</color>⁤。对抗失败时移除所有层数。\n<color=#77D1DC>瞬间的预知</color>每层使所有检定的⁣成功区间+2⁤，对抗时每层额外⁣+3⁤。\n<color=#A8E96D>[命中时]</color> 使目标发生⁣1次⁤<color=#FFA15E>震颤引爆</color>，每回合限⁣1次⁤。",
+    "en": "<color=#55D8EF>[While Equipped]</color> Use normal Dodge.\nEach stack of charge increases the success range of all checks by 1.\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration, up to 30.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 1 bonus die. Gain 1 additional bonus die if you had at least 10 charge before spending it.\nWithin one attack, a successful dodge carries the bonus dice to the next hit. After a failed dodge, assistance can activate again on the next hit.\n<color=#A8E96D>[On Dodge]</color> Restore 1 SP.\nAt zero charge, enter <color=#E77167>Imperfect Eye of Precognition - Overheat</color>. Dodge checks receive 1 penalty die.\nWhile overheated, build 10 stacks at the start of each turn. Recover at 30 stacks.\n<color=#55D8EF>[On Clash]</color> If the <color=#8CD6EB>Imperfect Eye of Precognition</color> is not overheated, gain 1 stack of <color=#77D1DC>Momentary Foresight</color>. On loss, clear all stacks.\n<color=#77D1DC>Momentary Foresight</color>: Each stack increases the success range of all checks by 2, with a further +3 per stack on clash checks.\n<color=#A8E96D>[On Hit]</color> Trigger <color=#FFA15E>Tremor Burst</color> on the target, once per turn."
   },
   "valenna.MythicalItem.885157.Localization_Name": {
     "zh": "不完善的预知眼",
@@ -672,16 +728,16 @@
     "en": "Shin (心) - Valencina"
   },
   "valenna.Trait.885156.Localization_Des": {
-    "zh": "<color=#55D8EF>战斗中进行对抗时</color>，获得⁣1层<color=#77D1DC>加速的未来</color>⁤。\n<color=#EE827B>对抗失败时</color>，移除所有层数。\n<color=#8CD6EB>预知眼</color>未过热时可获得层数，单独闪避成功也可获得⁣1层⁤。\n每层使所有检定的⁣成功区间+2⁤。\n\n<color=#B48559><i>“每一次相互碰撞，这把剑就越灼热，并将我所预见的未来的到达不断加速。”</i></color>",
-    "en": "<color=#55D8EF>[On Clash]</color> Gain 1 stack of <color=#77D1DC>Accelerating Future</color>.\n<color=#EE827B>[On Clash Loss]</color> Lose all stacks.\nYou can gain stacks while the <color=#8CD6EB>Eye of Precognition</color> is not overheated. A successful standalone dodge also grants 1 stack.\nEach stack increases the success range of all checks by 2.\n\n<color=#B48559><i>\"With every clash, this sword grows hotter and brings the future I foresaw ever closer.\"</i></color>"
+    "zh": "<color=#55D8EF>战斗中进行对抗时</color>，获得⁣1层<color=#77D1DC>加速的未来</color>⁤。\n<color=#EE827B>对抗失败时</color>，移除所有层数。\n<color=#8CD6EB>预知眼</color>未过热时可获得层数，单独闪避成功也可获得⁣1层⁤。\n每层使所有检定的⁣成功区间+2⁤，对抗时每层额外⁣+3⁤。\n\n<color=#B48559><i>“每一次相互碰撞，这把剑就越灼热，并将我所预见的未来的到达不断加速。”</i></color>",
+    "en": "<color=#55D8EF>[On Clash]</color> Gain 1 stack of <color=#77D1DC>Accelerating Future</color>.\n<color=#EE827B>[On Clash Loss]</color> Lose all stacks.\nYou can gain stacks while the <color=#8CD6EB>Eye of Precognition</color> is not overheated. A successful standalone dodge also grants 1 stack.\nEach stack increases the success range of all checks by 2, with a further +3 per stack on clash checks.\n\n<color=#B48559><i>\"With every clash, this sword grows hotter and brings the future I foresaw ever closer.\"</i></color>"
   },
   "valenna.Trait.885156.Localization_Name": {
     "zh": "加速的未来",
     "en": "Accelerating Future"
   },
   "valenna.Trait.885202.Localization_Des": {
-    "zh": "⁣意志+100⁤，意志上限⁣+100⁤。\n攻击无法被取消。闪避检定获得⁣1颗奖励骰⁤。免疫<color=#D196C7>昏迷</color>（眩晕）、<color=#D196C7>魅惑</color>和<color=#D196C7>恐惧</color>。\n行动槽⁣+1⁤。开战时每有一名敌人再增加1槽，战斗中槽数不随敌人数变化。\n<color=#55D8EF>[战斗开始时]</color> 敌方行动顺位第一的角色本场行动槽⁣+1⁤。\n<color=#55D8EF>[回合开始时]</color> 未过热的<color=#8CD6EB>预知眼</color>恢复⁣10层⁤。\n<color=#EE827B>[受击时]</color> <color=#8CD6EB>预知眼</color>⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> 按在场敌人数消耗充能。三人及以上消耗⁣1层⁤，两人消耗⁣3层⁤，一人消耗⁣5层⁤。",
-    "en": "Willpower +100. Maximum Willpower +100.\nAttacks cannot be cancelled. Dodge checks gain 1 bonus die. Immune to <color=#D196C7>Stun</color>, <color=#D196C7>Charm</color>, and <color=#D196C7>Fear</color>.\nGain 1 action slot, plus 1 per enemy present at battle start. The slot count is fixed for the battle.\n<color=#55D8EF>[Battle Start]</color> The first enemy in action order gains 1 action slot for this battle.\n<color=#55D8EF>[Turn Start]</color> <color=#8CD6EB>Eye of Precognition</color> recovers 10 charge while it is not overheated.\n<color=#EE827B>[When Hit]</color> <color=#8CD6EB>Eye of Precognition</color> loses 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 1 charge against three or more enemies still in battle, 3 against two, or 5 against one."
+    "zh": "⁣意志+100⁤，意志上限⁣+100⁤。\n攻击无法被取消。闪避检定获得⁣1颗奖励骰⁤。免疫<color=#D196C7>昏迷</color>（眩晕）、<color=#D196C7>魅惑</color>、<color=#D196C7>恐惧</color>和骨折。\n受到的负面状态⁣伤害-80%⁤，受到的法术⁣伤害-50%⁤。\n<color=#55D8EF>[瓦伦希娜登场时]</color> 自身行动槽⁣+2⁤。敌方行动槽最少的角色行动槽⁣+1⁤，持续至战斗结束。若此时友方行动槽总数较少，自身行动槽再⁣+1⁤。\n<color=#EE827B>[卢西奥阵亡时]</color> 重新比较双方行动槽。若友方较少，此项额外加成改为卢西奥阵亡前行动槽数的一半（向上取整），否则移除。\n<color=#55D8EF>[回合开始时]</color> 未过热的<color=#8CD6EB>预知眼</color>恢复⁣10层⁤。\n<color=#EE827B>[受击时]</color> <color=#8CD6EB>预知眼</color>⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> 按在场敌人数消耗充能。三人及以上消耗⁣1层⁤，两人消耗⁣3层⁤，一人消耗⁣5层⁤。",
+    "en": "Willpower +100. Maximum Willpower +100.\nAttacks cannot be cancelled. Dodge checks gain 1 bonus die. Immune to <color=#D196C7>Stun</color>, <color=#D196C7>Charm</color>, <color=#D196C7>Fear</color>, and Fracture.\nTake 80% less damage from negative statuses and 50% less damage from spells.\n<color=#55D8EF>[When Valencina Enters]</color> Gain 2 action slots. The enemy with the fewest slots gains 1 slot for the rest of the battle. If your side now has fewer total slots, gain 1 additional slot.\n<color=#EE827B>[When Lucio Falls]</color> Compare both sides again. If your side has fewer slots, replace the additional bonus with half his last slot count, rounded up. Otherwise, remove the additional bonus.\n<color=#55D8EF>[Turn Start]</color> <color=#8CD6EB>Eye of Precognition</color> recovers 10 charge while it is not overheated.\n<color=#EE827B>[When Hit]</color> <color=#8CD6EB>Eye of Precognition</color> loses 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 1 charge against three or more enemies still in battle, 3 against two, or 5 against one."
   },
   "valenna.Trait.885202.Localization_Name": {
     "zh": "boss战——速战速决",
@@ -694,6 +750,62 @@
   "valenna.Trait.885203.Localization_Name": {
     "zh": "家族肃清者",
     "en": "Famiglia Purger"
+  },
+  "valenna.Trait.885221.Localization_Des": {
+    "zh": "<color=#55D8EF>[战斗开始时]</color> 失去⁣20%⁤最大生命值。\n<color=#55D8EF>[回合开始时]</color> 前⁣3回合⁤获得⁣3层<color=#EE827B>威力降低</color>⁤。\n瓦伦希娜登场前，自身造成的⁣伤害-50%⁤，生命值不会低于⁣50%⁤。\n首次触及生命下限后的下回合开始时，瓦伦希娜登场，调查员方的非召唤单位按人数获得<color=#E76160>鲜血护盾</color>。\n\n<color=#B48559><i>与特色的战斗无疑让他变得更强。\n若是能够活下来，并将那份经验作为自身的食粮的话。</i></color>",
+    "en": "<color=#55D8EF>[Battle Start]</color> Lose 20% of maximum HP.\n<color=#55D8EF>[Turn Start]</color> On each of the first 3 turns, gain 3 <color=#EE827B>Power Down</color>.\nUntil Valencina enters, deal 50% less damage and HP cannot fall below 50%.\nAt the start of the turn after first reaching the HP floor, Valencina joins. Non-summoned investigators and companions gain <color=#E76160>Blood Shield</color> based on party size.\n\n<color=#B48559><i>Fighting a Color has surely made him stronger. If he lives to learn from it.</i></color>"
+  },
+  "valenna.Trait.885221.Localization_Name": {
+    "zh": "苦战",
+    "en": "A Hard-Fought Battle"
+  },
+  "valenna.Trait.885222.Localization_Des": {
+    "zh": "<color=#A8E96D>[对抗后]</color> 对目标施加⁣1层<color=#E76160>决斗高潮</color>⁤。\n<color=#A8E96D>[命中时]</color> 对目标施加⁣1层<color=#E76160>决斗高潮</color>⁤，每次技能对同一目标限⁣1次⁤。<color=#E76160>决斗高潮</color>为负面状态，最多⁣5层⁤。\n<color=#55D8EF>[回合开始时]</color> 若有敌人带有⁣5层<color=#E76160>决斗高潮</color>⁤，使用范围解鹿行动模式。使用此模式后，下一回合跳过所有含解鹿的行动模式。",
+    "en": "<color=#A8E96D>[After Clash]</color> Inflict 1 <color=#E76160>Duel Climax</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#E76160>Duel Climax</color>, once per target per skill. This is a negative status with a maximum of 5 stacks.\n<color=#55D8EF>[Turn Start]</color> If an enemy has 5 <color=#E76160>Duel Climax</color>, use the area Sezionatura di Cervo pattern. On the following turn, skip every pattern containing Sezionatura di Cervo."
+  },
+  "valenna.Trait.885222.Localization_Name": {
+    "zh": "摇摇欲坠的姿势",
+    "en": "Faltering Stance"
+  },
+  "valenna.Trait.885223.Localization_Des": {
+    "zh": "<color=#55D8EF>[瓦伦希娜登场时]</color> 获得⁣2层<color=#8CD6EB>守护</color>⁤，自身行动槽变为3个。\n<color=#55D8EF>[此后每回合开始时]</color> 获得⁣1层<color=#8CD6EB>援护防御</color>⁤。\n\n<color=#B48559><i>“现在出手的话，说不定能把她杀掉吧。”\n\n看着入睡的师父，卢西奥的心中总是浮现出同样的念头。\n没有付诸行动的原因，是限于早已被深深灌输的恐惧，以及被对方从后巷带走的恩情。\n但不断积累的怨恨实在太过深厚。即便嘴上说着会真心服从命令，卢西奥仍在自己心中立下誓言。\n等这场战斗结束，一定要杀了她。连剩下的那只眼睛一起，砍下、刺穿、直到彻底杀死为止。\n浑身淤青的少年眼中，第一次浮现出了活力。</i></color>",
+    "en": "<color=#55D8EF>[When Valencina Enters]</color> Gain 2 <color=#8CD6EB>Protection</color>. Set your action slots to 3.\n<color=#55D8EF>[At Each Subsequent Turn Start]</color> Gain 1 <color=#8CD6EB>Support Defense</color>.\n\n<color=#B48559><i>'If I struck now, perhaps I could kill her.'\nWatching his master sleep, Lucio often thought the same thing. Fear had been beaten into him, and he owed her for taking him out of the Backstreets. Those were the reasons he stayed his hand. Yet the resentment had grown too deep. Even as he pledged obedience aloud, he swore an oath of his own. When this battle was over, he would kill her. He would slash and stab her remaining eye until she was dead. For the first time, life stirred in the eyes of the bruised boy.</i></color>"
+  },
+  "valenna.Trait.885223.Localization_Name": {
+    "zh": "拼死奋战",
+    "en": "Desperate Struggle"
+  },
+  "valenna.Trait.885224.Localization_Des": {
+    "zh": "⁣最大生命值+100⁤，意志和意志上限⁣+100⁤。免疫<color=#D196C7>昏迷</color>（眩晕）、<color=#D196C7>魅惑</color>、<color=#D196C7>恐惧</color>和骨折。\n受到的负面状态⁣伤害-80%⁤，受到的法术⁣伤害-50%⁤。\n<color=#55D8EF>[战斗开始时]</color> 自身行动槽⁣+1⁤，每有1名非召唤物敌人，再获得1个行动槽。敌方行动顺位第一的角色行动槽⁣+1⁤，持续至战斗结束。",
+    "en": "Maximum HP +100. Willpower and maximum Willpower +100. Immune to <color=#D196C7>Stun</color>, <color=#D196C7>Charm</color>, <color=#D196C7>Fear</color>, and Fracture.\nTake 80% less damage from negative statuses and 50% less damage from spells.\n<color=#55D8EF>[Battle Start]</color> Gain 1 action slot, plus 1 per non-summoned enemy. The first enemy in action order gains 1 action slot for the rest of the battle."
+  },
+  "valenna.Trait.885224.Localization_Name": {
+    "zh": "速战速决（卢西奥）",
+    "en": "Finish It Quickly (Lucio)"
+  },
+  "valenna.Trait.885225.Localization_Des": {
+    "zh": "<color=#EE827B>[受击时]</color> 获得心——瓦伦希娜。\n<color=#EE827B>[卢西奥阵亡时]</color> 同样获得心——瓦伦希娜。\n\n<color=#B48559><i>“呼……说到底就是按那狂信徒的计划潜入进去，然后大闹一通就行了吧……这样做真能把券券弄回来吗？”</i></color>",
+    "en": "When hit, or when Lucio falls, gain Shin (心) - Valencina.\n\n<color=#B48559><i>\"Whew... So all we have to do is sneak in according to that zealot's plan and raise hell, huh... Will that really get Ticket back?\"</i></color>"
+  },
+  "valenna.Trait.885225.Localization_Name": {
+    "zh": "心——瓦伦希娜",
+    "en": "Shin (心) - Valencina"
+  },
+  "valenna.Trait.885226.Localization_Des": {
+    "zh": "卢西奥阵亡后的下回合开始时，激活<color=#E76160>狩猎时刻</color>。",
+    "en": "At the start of the turn after Lucio falls, activate <color=#E76160>Time to Hunt</color>."
+  },
+  "valenna.Trait.885226.Localization_Name": {
+    "zh": "卢西奥，你这没用的废物",
+    "en": "Lucio, You Useless Wretch"
+  },
+  "valenna.Trait.885228.Localization_Des": {
+    "zh": "⁣意志+100⁤，意志上限⁣+100⁤。\n攻击无法被取消。闪避检定获得⁣1颗奖励骰⁤。免疫<color=#D196C7>昏迷</color>（眩晕）、<color=#D196C7>魅惑</color>、<color=#D196C7>恐惧</color>和骨折。\n行动槽⁣+1⁤。开战时每有一名敌人再增加1槽，战斗中槽数不随敌人数变化。\n<color=#55D8EF>[战斗开始时]</color> 敌方行动顺位第一的角色本场行动槽⁣+1⁤。\n<color=#55D8EF>[回合开始时]</color> 未过热的<color=#8CD6EB>预知眼</color>恢复⁣10层⁤。\n<color=#EE827B>[受击时]</color> <color=#8CD6EB>预知眼</color>⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> 按在场敌人数消耗充能。三人及以上消耗⁣1层⁤，两人消耗⁣3层⁤，一人消耗⁣5层⁤。",
+    "en": "Willpower +100. Maximum Willpower +100.\nAttacks cannot be cancelled. Dodge checks gain 1 bonus die. Immune to <color=#D196C7>Stun</color>, <color=#D196C7>Charm</color>, <color=#D196C7>Fear</color>, and Fracture.\nGain 1 action slot, plus 1 per enemy present at battle start. The slot count is fixed for the battle.\n<color=#55D8EF>[Battle Start]</color> The first enemy in action order gains 1 action slot for this battle.\n<color=#55D8EF>[Turn Start]</color> <color=#8CD6EB>Eye of Precognition</color> recovers 10 charge while it is not overheated.\n<color=#EE827B>[When Hit]</color> <color=#8CD6EB>Eye of Precognition</color> loses 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 1 charge against three or more enemies still in battle, 3 against two, or 5 against one."
+  },
+  "valenna.Trait.885228.Localization_Name": {
+    "zh": "boss战——速战速决",
+    "en": "Boss Battle - Finish It Quickly"
   },
   "valenna.lucio.Partner.Name": {
     "zh": "卢西奥",
@@ -860,16 +972,16 @@
     "en": "Measure with the Blade"
   },
   "valenna.lucio.BattleSkill.885305.Description": {
-    "zh": "斗殴反击｜⁣2段⁤\n<color=#55D8EF>[装备时]</color> 本轮行动开始前，获得⁣2层<color=#8CD6EB>援护防御</color>⁤。援护时使用<color=#8CD6EB>「我将守护」</color>。\n<color=#EE827B>[受击时]</color> 若本轮有尚未使用的本技能行动槽，消耗其中一个，以斗殴代替闪避对抗该次攻击。\n<color=#A8E96D>[对抗胜利]</color> 避开该次伤害，以本技能回击攻击者。\n<color=#EE827B>[对抗失败]</color> 获得⁣2层<color=#8CD6EB>守护</color>⁤。承受攻击后，以本技能回击，回击⁣伤害-50%⁤。\n【I】 ⁣1d2⁤\n【II】 ⁣1d2⁤\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#FFA15E>震颤</color>⁤。",
-    "en": "Brawl Counter | 2 hits\n<color=#55D8EF>[While Equipped]</color> Before actions begin this round, gain 2 <color=#8CD6EB>Support Defense</color>. Use I Will Protect when intercepting.\n<color=#EE827B>[When Hit]</color> If a slot equipped with this skill is still unused this round, spend one such slot and oppose the attack with Brawl instead of Dodge.\n<color=#A8E96D>[On Clash Win]</color> Avoid the damage and counter with this skill.\n<color=#EE827B>[On Clash Loss]</color> Gain 2 <color=#8CD6EB>Protection</color>. After taking the hit, counter with this skill for 50% less damage.\n<b><color=#EBCB91>【I】</color></b> 1d2\n<b><color=#EBCB91>【II】</color></b> 1d2\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#FFA15E>Tremor</color>."
+    "zh": "斗殴反击｜⁣2段⁤\n<color=#55D8EF>[装备时]</color> 本轮行动开始前，获得⁣2层<color=#8CD6EB>援护防御</color>⁤。援护时使用<color=#8CD6EB>「我将守护」</color>。\n<color=#55D8EF>[对抗时]</color> 若本轮有尚未使用的本技能行动槽，消耗其中一个。敌方掷攻击骰时，自身同时掷斗殴骰代替闪避。\n<color=#A8E96D>[对抗胜利]</color> 闪避该次攻击，随后以本技能回击。回击时，自身检定斗殴，目标检定闪避。\n<color=#EE827B>[对抗失败]</color> 获得⁣2层<color=#8CD6EB>守护</color>⁤。敌方攻击结束后，以本技能进行同样的斗殴与闪避对抗。此次回击⁣伤害-50%⁤。\n【I】 ⁣1d2⁤\n【II】 ⁣1d2⁤\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#FFA15E>震颤</color>⁤。",
+    "en": "Brawl Counter | 2 hits\n<color=#55D8EF>[While Equipped]</color> Before actions begin this round, gain 2 <color=#8CD6EB>Support Defense</color>. Use I Will Protect when intercepting.\n<color=#55D8EF>[On Clash]</color> Spend one unused slot equipped with this skill this round. Roll Brawl against the incoming attack in place of Dodge, alongside the attack roll.\n<color=#A8E96D>[On Clash Win]</color> Evade the attack, then counter with this skill. Roll Brawl against the target's Dodge for the counterattack.\n<color=#EE827B>[On Clash Loss]</color> Gain 2 <color=#8CD6EB>Protection</color>. After the incoming attack resolves, counter with the same Brawl against Dodge check. This counter deals 50% less damage.\n<b><color=#EBCB91>【I】</color></b> 1d2\n<b><color=#EBCB91>【II】</color></b> 1d2\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#FFA15E>Tremor</color>."
   },
   "valenna.lucio.BattleSkill.885306.Name": {
     "zh": "我将守护",
     "en": "I Will Protect"
   },
   "valenna.lucio.BattleSkill.885306.Description": {
-    "zh": "<color=#8CD6EB>援护防御</color>专用技能\n<color=#55D8EF>[使用时]</color> 获得⁣3层<color=#8CD6EB>守护</color>⁤，以斗殴对抗该次攻击。\n<color=#A8E96D>[对抗胜利]</color> 双方免受该次伤害。自身恢复⁣1点精神值⁤（每场战斗至多⁣2次⁤）。\n<color=#EE827B>[对抗失败]</color> 代替友方承受攻击。该次攻击各段的伤害骰点数减少本次防御骰的点数。\n【I】 ⁣1d4⁤（防御骰）",
-    "en": "<color=#8CD6EB>Support Defense</color> Skill\n<color=#55D8EF>[On Use]</color> Gain 3 <color=#8CD6EB>Protection</color> and oppose the attack with a Brawl check.\n<color=#A8E96D>[On Clash Win]</color> Both allies avoid the damage. Restore 1 Sanity to the user (up to twice per battle).\n<color=#EE827B>[On Clash Loss]</color> Take the attack in the ally's place. Subtract this defense roll from each damage die of the attack.\n<b><color=#EBCB91>【I】</color></b> 1d4 (defense die)"
+    "zh": "<color=#8CD6EB>援护防御</color>专用技能\n<color=#55D8EF>[使用时]</color> 获得⁣3层<color=#8CD6EB>守护</color>⁤。敌方出手前，双方重新进行一次斗殴对抗。\n<color=#A8E96D>[对抗胜利]</color> 使敌方该次攻击落空。自身恢复⁣1点精神值⁤（每场战斗至多⁣2次⁤）。\n<color=#EE827B>[对抗失败]</color> 代替友方承受该次攻击。掷一次防御骰，该次攻击每段的伤害骰点数均减少此值。\n【I】 ⁣1d4⁤（防御骰）",
+    "en": "<color=#8CD6EB>Support Defense</color> Skill\n<color=#55D8EF>[On Use]</color> Gain 3 <color=#8CD6EB>Protection</color>. Before the enemy strikes, both the user and the attacker make a fresh Brawl roll against each other.\n<color=#A8E96D>[On Clash Win]</color> The incoming attack misses. Restore 1 Sanity to the user (up to twice per battle).\n<color=#EE827B>[On Clash Loss]</color> Take the attack in place of the protected ally. Roll the defense die once and subtract its value from every hit of this attack.\n<b><color=#EBCB91>【I】</color></b> 1d4 (defense die)"
   },
   "valenna.lucio.Item.885314.Name": {
     "zh": "教本",
@@ -916,8 +1028,8 @@
     "en": "Support Defense"
   },
   "valenna.lucio.Buff.885335.Description": {
-    "zh": "上限⁣2层⁤。每层使自身受到的所有伤害减少⁣1点⁤。\n友方对抗失败且即将受到单体攻击时，消耗⁣1层⁤，使用<color=#8CD6EB>「我将守护」</color>替其迎击。优先由层数最高的友方援护，层数相同时由速度最快者援护。\n<color=#55D8EF>[回合结束时]</color> 清空。",
-    "en": "Up to 2 stacks. Each stack reduces all damage taken by 1.\nWhen an ally is about to take a single-target hit after losing a clash, spend 1 stack to intercept with I Will Protect. The ally with the most stacks intercepts. Ties go to the faster ally.\n<color=#55D8EF>[Turn End]</color> Remove all stacks."
+    "zh": "上限⁣2层⁤。每层使自身受到的所有伤害减少⁣1点⁤。\n友方因对抗失败或陷入混乱而即将受到单体攻击时，消耗⁣1层⁤，使用<color=#8CD6EB>「我将守护」</color>替其迎击。优先由层数最高的友方援护，层数相同时由速度最快者援护。\n<color=#55D8EF>[回合结束时]</color> 清空。",
+    "en": "Up to 2 stacks. Each stack reduces all damage taken by 1.\nWhen an ally is about to take a single-target hit after losing a clash or while Staggered, spend 1 stack to intercept with I Will Protect. The ally with the most stacks intercepts. Ties go to the faster ally.\n<color=#55D8EF>[Turn End]</color> Remove all stacks."
   },
   "valenna.lucio.Buff.885336.Name": {
     "zh": "守护",
@@ -934,5 +1046,21 @@
   "valenna.lucio.Buff.885337.Description": {
     "zh": "每层使⁣速度+10⁤。\n<color=#55D8EF>[回合结束时]</color> 清空。",
     "en": "Each stack grants +10 Speed.\n<color=#55D8EF>[Turn End]</color> Remove all stacks."
+  },
+  "valenna.lucio.Buff.885338.Name": {
+    "zh": "决斗高潮",
+    "en": "Duel Climax"
+  },
+  "valenna.lucio.Buff.885338.Description": {
+    "zh": "负面状态，上限⁣5层⁤。卢西奥与带有<color=#E76160>决斗高潮</color>的敌人交战时，按其层数获得巴勒莫剑术的加成。",
+    "en": "Negative status. Maximum 5 stacks. Lucio gains Palermo Swordsmanship bonuses based on the stacks of <color=#E76160>Duel Climax</color> on the enemy he engages."
+  },
+  "valenna.lucio.Buff.885339.Name": {
+    "zh": "威力降低",
+    "en": "Power Down"
+  },
+  "valenna.lucio.Buff.885339.Description": {
+    "zh": "每层使造成的⁣伤害-1⁤、对抗判定⁣成功区间-5⁤。\n<color=#55D8EF>[回合结束时]</color> 移除全部层数。",
+    "en": "Each stack reduces damage dealt by 1 and the success range of clash checks by 5.\n<color=#55D8EF>[Turn End]</color> Remove all stacks."
   }
 }

@@ -1,19 +1,24 @@
-[limbus] Valencina Reception (Companion & Boss Fight)
+[limbus] Reception of the Thumb Master and Disciple (Companions & Boss Fight)
 
 [i]Character assets belong to Project Moon, the creators of Limbus Company.[/i]
 
 [h2]Starting the Reception[/h2]
 [b]Scenario List → Mod Modules → Narrative → Thumb Hall · Valencina[/b]
 Once inside, choose “Begin the Reception.” The boss fight requires Extra Action Slots.
-Remember, you can’t bring Valencina to fight Valencina.
+Valencina and Lucio cannot join your party for this scenario.
 
 [h2]Reception Rewards[/h2]
 Win the Reception and your party leader earns the [b]Famiglia Purger[/b] trait. From then on, anyone with the trait gets a full set of Valencina’s upgraded gear whenever they enter a scenario.
 
 [h2]Companions and Mythical Items[/h2]
-You can recruit Valencina and put her to work even if you skip the Reception. Investigators can also equip her mythical item. Look for the [b]Imperfect Eye of Precognition[/b] in the loadout list.
+You can recruit both Valencina and Lucio even if you skip the Reception. Investigators can also equip her mythical item. Look for the [b]Imperfect Eye of Precognition[/b] in the loadout list.
 
-[h2]Development Progress[/h2]
-Lucio is complete and ready to recruit. Work on the full Reception is well underway! Phase 2 is available to play now.
+[h2]Two Reception Routes[/h2]
+The Reception is complete. Both routes are playable from start to finish. A future update may add short animations of fighters clashing in the background.
+[b]Full Reception[/b] opens against Lucio. Bring him to half HP and Valencina joins the next round. Your party shares 6 Ampules. When Valencina enters, a solo investigator gains 300 stacks of Blood Shield. A party of two gains 250 stacks each, and a party of three gains 200 each.
+[b]Face Valencina Directly[/b] offers the original solo boss fight. Your party starts with Blood Shield and shares 3 Ampules.
 
 Valencina hits so hard that weaker enemies go down in a couple of swings. For anyone who wants to see the whole animation, equipping her vodka [b]reduces damage dealt by 90%[/b]. I tested it on a cultist with 10 HP and got to see Disposal all the way through 😋
+
+[h2]Bugs and Difficulty Feedback[/h2]
+If you run into a problem, leave a comment in the [url=https://tieba.baidu.com/p/11256136310?fr=personpage]Baidu Tieba feedback thread[/url]. If either route feels too hard or too easy, I’d like to hear that too. It helps to mention your party size and the phase you were playing.

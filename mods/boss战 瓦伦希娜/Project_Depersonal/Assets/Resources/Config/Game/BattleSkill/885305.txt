@@ -16,7 +16,7 @@
       "Description": {
         "TarKey": "valenna.lucio.BattleSkill.885305.Description",
         "SheetKey": "",
-        "InputText": "斗殴反击｜⁣2段⁤\n<color=#55D8EF>[装备时]</color> 本轮行动开始前，获得⁣2层<color=#8CD6EB>援护防御</color>⁤。援护时使用<color=#8CD6EB>「我将守护」</color>。\n<color=#EE827B>[受击时]</color> 若本轮有尚未使用的本技能行动槽，消耗其中一个，以斗殴代替闪避对抗该次攻击。\n<color=#A8E96D>[对抗胜利]</color> 避开该次伤害，以本技能回击攻击者。\n<color=#EE827B>[对抗失败]</color> 获得⁣2层<color=#8CD6EB>守护</color>⁤。承受攻击后，以本技能回击，回击⁣伤害-50%⁤。\n【I】 ⁣1d2⁤\n【II】 ⁣1d2⁤\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#FFA15E>震颤</color>⁤。",
+        "InputText": "斗殴反击｜⁣2段⁤\n<color=#55D8EF>[装备时]</color> 本轮行动开始前，获得⁣2层<color=#8CD6EB>援护防御</color>⁤。援护时使用<color=#8CD6EB>「我将守护」</color>。\n<color=#55D8EF>[对抗时]</color> 若本轮有尚未使用的本技能行动槽，消耗其中一个。敌方掷攻击骰时，自身同时掷斗殴骰代替闪避。\n<color=#A8E96D>[对抗胜利]</color> 闪避该次攻击，随后以本技能回击。回击时，自身检定斗殴，目标检定闪避。\n<color=#EE827B>[对抗失败]</color> 获得⁣2层<color=#8CD6EB>守护</color>⁤。敌方攻击结束后，以本技能进行同样的斗殴与闪避对抗。此次回击⁣伤害-50%⁤。\n【I】 ⁣1d2⁤\n【II】 ⁣1d2⁤\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#FFA15E>震颤</color>⁤。",
         "Characteristic": null
       },
       "EffectDesc": {

@@ -47,6 +47,8 @@ namespace ValennaBattle
             (data is PartnerRoleData partner && partner.PartnerId == PartnerId ||
              data.ConfigId == PartnerId && data.ConfigData is PartnerData);
 
+        internal static bool IsFighter(BattleRole role) => IsPartner(role) || ValennaBossEncounter.IsLucio(role);
+
         internal static bool IsSkill(int id) => id is >= 885301 and <= 885306;
         internal static bool IsAttackSkill(int id) => id is >= 885301 and <= 885304;
 
@@ -58,9 +60,9 @@ namespace ValennaBattle
             BattleFightContent fight = BattleHelper.FightContent;
             if (!StrikeSequence.CanContinueBattle(fight) || Time.unscaledTime < _nextIdleCheck) return;
             _nextIdleCheck = Time.unscaledTime + 0.08f;
-            foreach (BattleRole role in fight.Allies)
+            foreach (BattleRole role in fight.Allies.Concat(fight.CurWaveEnemies))
             {
-                if (!IsPartner(role)) continue;
+                if (!IsFighter(role)) continue;
                 BattleRole target = LucioActions.ReadyTarget(fight, role);
                 if (!LucioBattle.IsPresent(role) || role.CurrentBehaviourData?.IsRunning == true ||
                     !StrikeSequence.HasSprite(role.Model) || Playing.ContainsKey(role.Model)) continue;
@@ -181,7 +183,11 @@ namespace ValennaBattle
             try
             {
                 if (ReferenceEquals(fight, BattleHelper.FightContent) && LucioBattle.IsPresent(actor) && LucioBattle.IsPresent(target))
-                    await Play(LucioAttack.Counter(actor, target, weakened), new[] { target });
+                {
+                    var result = await LucioGuard.RollCounterAttack(actor, target);
+                    if (ReferenceEquals(fight, BattleHelper.FightContent) && LucioBattle.IsPresent(actor) && LucioBattle.IsPresent(target))
+                        await Play(LucioAttack.Counter(actor, target, weakened, result), new[] { target });
+                }
             }
             finally
             {
@@ -244,6 +250,8 @@ namespace ValennaBattle
                 _fight = fight;
                 _pending = Enumerable.Repeat(Task.CompletedTask, victims.Length).ToArray();
             }
+
+            internal bool Connected(BattleRole target) => _attack.Connected(target);
 
             internal ValennaTremor.BurstFeedback Send()
             {
@@ -495,6 +503,15 @@ namespace ValennaBattle
                         foreach (HitReaction hit in _hits)
                         {
                             if (!hit.Present) continue;
+                            if (!_damage.Connected(hit.Actor.Role))
+                            {
+                                if (segment == 0)
+                                {
+                                    hit.Actor.Model.PlayModelAnim("Dodge");
+                                    hit.Actor.Model.Hud?.ShowMissTip(hit.Actor.Model.transform);
+                                }
+                                continue;
+                            }
                             Renderer(direction).LucioContact(hit.Actor.Center, strength, (float)contact[2]);
                             float side = Vector3.Dot(hit.Actor.World - PositionAt(moves, at), _forward);
                             hit.Begin(at, _forward * (Mathf.Abs(side) < 0.001f ? direction : Mathf.Sign(side)),

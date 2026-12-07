@@ -52,8 +52,9 @@ namespace ValennaBattle
         private static int StackCount(BuffData future) => future == null || future.DisableBuff ? 0 :
             Math.Max(0, Math.Min(future.CurLayer, StrikeProfiles.AcceleratedFutureMax));
 
-        internal static int RangeBonus(BattleRole role) => role?.Data?.BuffList == null ? 0 :
-            StackCount(role.GetBuff(StatusId(role))) * StrikeProfiles.ForesightRangePerStack;
+        internal static int RangeBonus(BattleRole role, bool clashOnly = false) => role?.Data?.BuffList == null ? 0 :
+            StackCount(role.GetBuff(StatusId(role))) *
+                (clashOnly ? StrikeProfiles.ForesightClashRangePerStack : StrikeProfiles.ForesightRangePerStack);
 
         internal static int RewardDice(BattleRole role, bool magic)
         {

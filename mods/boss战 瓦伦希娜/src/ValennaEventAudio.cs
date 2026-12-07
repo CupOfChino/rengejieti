@@ -14,7 +14,8 @@ namespace ValennaBattle
     {
         private const string BurstFile = "震颤引爆.ogg";
         private const float BurstGain = 2f;
-        private static readonly string[] BossEntrance = { "技能音频/2阶段中 拇指子辈 无法战斗并独自战斗时.ogg" };
+        private static readonly string[] BossEntrance = { "技能音频/维吉里乌斯与拇指父辈 出现在场地之中后.ogg" };
+        private static readonly string[] BossAlone = { "技能音频/2阶段中 拇指子辈 无法战斗并独自战斗时.ogg" };
         private static readonly string[] Overheat = { "技能音频/带有过热的预知眼(buff)，回合开始时.ogg" };
         private static readonly string[] Success = {
             "技能音频/使用 闪避技能 成功闪避时.ogg",
@@ -57,7 +58,7 @@ namespace ValennaBattle
             string root = Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(ValennaPlugin.Instance.Info.Location)), "resource");
             var bank = new ValennaEventAudio(fight, root);
             _current = bank;
-            foreach (string file in new[] { BurstFile }.Concat(Success).Concat(Failure).Concat(BossEntrance).Concat(Overheat))
+            foreach (string file in new[] { BurstFile }.Concat(Success).Concat(Failure).Concat(BossEntrance).Concat(BossAlone).Concat(Overheat))
                 bank._files[file] = bank.Load(Path.Combine(root, "sound", file), file == BurstFile);
             return bank._files[BurstFile];
         }
@@ -99,17 +100,17 @@ namespace ValennaBattle
             _current?.TryPlayFromPool(role, Overheat, prescience: true);
         }
 
-        internal static void PlayBossEntrance(BattleRole role)
+        internal static void PlayBossEntrance(BattleRole role, bool alone = false)
         {
             _ = Prepare();
-            _current?.TryPlayFromPool(role, BossEntrance);
+            _current?.TryPlayFromPool(role, alone ? BossAlone : BossEntrance);
         }
 
         internal static void PlayBurst(BattleRole attacker, int count)
         {
             if (count <= 0) return;
             _ = Prepare();
-            if (_current != null) _ = _current.PlayBurstSound(count, LucioShows.IsPartner(attacker));
+            if (_current != null) _ = _current.PlayBurstSound(count, LucioShows.IsFighter(attacker));
         }
 
         private static float BurstVolume(int count) => 1f + 0.125f * Math.Min(4, Math.Max(0, count - 1));

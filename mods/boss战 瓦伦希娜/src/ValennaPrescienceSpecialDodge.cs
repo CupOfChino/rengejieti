@@ -40,7 +40,7 @@ namespace ValennaBattle
             if (ScriptedDamage.Value is { } scripted && scripted.Action.Self == attacker)
                 return scripted.Counter != null;
             var action = ActiveAttack.Value?.Action;
-            return action?.Self == attacker && IsHostileAction(action);
+            return action != null && action.Self == attacker && !ValennaHunt.IsExecution(action) && IsHostileAction(action);
         }
 
         private sealed class ScriptedHit
@@ -54,7 +54,7 @@ namespace ValennaBattle
             internal ScriptedHit(BattleActiveBehaviorData action, DirectDamageOption option)
             {
                 Action = action;
-                if (IsHostileAction(action)) Counter = new LucioGuard.ScriptedCounter(action);
+                if (!ValennaHunt.IsExecution(action) && IsHostileAction(action)) Counter = new LucioGuard.ScriptedCounter(action);
                 int count = option.DamageCount;
                 if (option.UseBuffLayerCount)
                     count = action.Self.GetBuff(option.DamageCountBuffId)?.CurLayer ?? 1;
@@ -131,7 +131,7 @@ namespace ValennaBattle
             {
                 __state = (true, ScriptedDamage.Value);
                 ScriptedDamage.Value = BattleHelper.IsInBattle && __0?.Self != null &&
-                    !ReferenceEquals(__0, NativeEffect.Value) && __0.BattleSkillData?.Id != StrikeProfiles.ExecutionId
+                    !ReferenceEquals(__0, NativeEffect.Value) && !ValennaHunt.IsExecution(__0)
                     ? new ScriptedHit(__0, __instance) : null;
             }
 
@@ -303,7 +303,7 @@ namespace ValennaBattle
                 IncomingAttack watch = ActiveAttack.Value;
                 if (_resume || __1 || watch == null || watch.Fight != BattleHelper.FightContent ||
                     __0?.Exists(entry => CanSupplement(watch.Action, entry)) != true ||
-                    watch.Action.BattleSkillData?.Id == StrikeProfiles.ExecutionId) return true;
+                    ValennaHunt.IsExecution(watch.Action)) return true;
 
                 __result = PrepareBatch(__instance, __0, watch);
                 return false;
@@ -357,7 +357,7 @@ namespace ValennaBattle
 
                 if (__0.GetLevel() < EDiceResult.Success.GetLevel() || __1 == null ||
                     !Attacks.TryGetValue(__instance, out IncomingAttack watch) || !IsHostileAction(__instance) ||
-                    __instance.BattleSkillData?.Id == StrikeProfiles.ExecutionId) return true;
+                    ValennaHunt.IsExecution(__instance)) return true;
 
                 var candidates = new List<BattleRole>();
                 // 只有分段事件有伤害的技能，也会走一次空的原生成功回调。
@@ -504,6 +504,7 @@ namespace ValennaBattle
                     _resume = null;
                     return true;
                 }
+                if (__4?.BattleSkill?.Id == StrikeProfiles.ExecutionId) return true;
                 SpecialDodgeEffects effects = SpecialEffects.Value;
                 if (effects != null && effects.Action.Self == __0 && __3?.SourceType == EDamageSourceType.BattleSkill &&
                     effects.Evaded.Contains(__instance))

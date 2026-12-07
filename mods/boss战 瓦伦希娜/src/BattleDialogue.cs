@@ -44,7 +44,7 @@ namespace ValennaBattle
             private static void Postfix(BattleRole __instance, EBuffTriggerType __0, ref Task __result)
             {
                 var fight = BattleHelper.FightContent;
-                if (__0 == EBuffTriggerType.BeforeRoundStart && LucioShows.IsPartner(__instance) &&
+                if (__0 == EBuffTriggerType.BeforeRoundStart && LucioShows.IsFighter(__instance) &&
                     fight?.CurrentPhase is EFightPhase.LookStage or EFightPhase.PreprepareStage)
                     __result = Check(__result, fight, __instance);
             }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
@@ -59,7 +60,7 @@ namespace ValennaBattle
 
         private static int DuelLayers(BattleRole owner, BattleRole other) =>
             other != null && owner != null && owner.IsAlly != other.IsAlly && Has(owner, SwordsmanshipTrait)
-                ? Math.Min(5, Layers(other, DuelBuff)) : 0;
+                ? Math.Min(5, Layers(other, DuelStatus(owner))) : 0;
 
         internal static int CheckBonus(BattleRole owner, EDiceValueType type, int id, BattleRole opponent = null)
         {
@@ -85,10 +86,10 @@ namespace ValennaBattle
         {
             var action = dice.Role?.CurrentBehaviourData;
             if (action?.IsRunning != true || !ReferenceEquals(action.RollDice, dice) ||
-                dice.CheckId != (int)EExploreSkill.Combat || !LucioShows.IsPartner(dice.Role)) return 0;
+                dice.CheckId != (int)EExploreSkill.Combat || !LucioShows.IsFighter(dice.Role)) return 0;
             BattleRole target = action.Targets.Find(role => IsPresent(role) && role.IsAlly != dice.Role.IsAlly);
             if (target == null) return 0;
-            int duel = Layers(target, DuelBuff);
+            int duel = Layers(target, DuelStatus(dice.Role));
             return action.BattleSkillData?.Id switch {
                 885301 when rolls.Exists(other => other?.Role == target && !other.IsNoRoll &&
                     other.CheckType != EDiceValueType.None && other.CheckValue > 0 && other.FixedResult == EDiceResult.None &&
@@ -129,8 +130,9 @@ namespace ValennaBattle
 
         private static async Task MarkDuelOpponent(BattleRole owner, BattleRole opponent)
         {
-            if (IsPresent(opponent) && Layers(opponent, DuelBuff) < 5)
-                await opponent.AddBuff(owner, DuelBuff);
+            int id = DuelStatus(owner);
+            if (IsPresent(opponent) && Layers(opponent, id) < 5)
+                await opponent.AddBuff(owner, id);
         }
 
         internal static void TremorBurst(BattleRole source)
@@ -161,6 +163,7 @@ namespace ValennaBattle
             int duel = DuelLayers(source, target);
             int defendingDuel = DuelLayers(target, source);
             int flat = (duel >= 2 ? 1 : 0) + (duel >= 4 ? 1 : 0) - (Layers(source, TendonBuff) > 0 ? 1 : 0);
+            flat -= Layers(source, PowerDownBuff);
             int outgoing = 2 * duel + 5 * Math.Min(5, Layers(source, ManualBuff));
             if (extra is LucioAttack.Segment deer && deer.Attack.Skill.Id == LucioActions.Deer)
                 outgoing += 20 * deer.Attack.ManualAtUse;
@@ -176,10 +179,11 @@ namespace ValennaBattle
             }
             // 原版百分比伤害向上取整，使 1D8 普攻也能吃到少量攻击等级增伤。
             // 合并本组增减伤后取整一次，原版继续结算其它减免与护甲。
-            if (flat != 0 || outgoing != 0 || incoming != 0)
+            int divisor = ValennaBossBattle.FightingAlone(BattleHelper.FightContent, source) ? 20000 : 10000;
+            if (flat != 0 || outgoing != 0 || incoming != 0 || divisor != 10000)
             {
                 long value = Math.Max(0L, damage + (long)flat) * (100L + outgoing) * Math.Max(0, 100 - incoming);
-                damage = (int)Math.Min(int.MaxValue, (value + 9999) / 10000);
+                damage = (int)Math.Min(int.MaxValue, (value + divisor - 1) / divisor);
             }
             return extra is LucioAttack.Segment segment ? segment.Attack.CounterDamage(damage) : damage;
         }
@@ -223,11 +227,11 @@ namespace ValennaBattle
 
         internal static async Task AfterValennaAttack(BattleRole valenna, BattleRole target)
         {
-            if (!Fighting() || !ValennaPlugin.IsValennaPartner(valenna) || !IsPresent(target) ||
+            if (!Fighting() || !(ValennaPlugin.IsValennaPartner(valenna) || ValennaBossEncounter.IsBoss(valenna)) || !IsPresent(target) ||
                 target.IsAlly == valenna.IsAlly) return;
-            foreach (BattleRole role in BattleHelper.FightContent.Allies.ToArray())
+            foreach (BattleRole role in (valenna.IsAlly ? (IEnumerable<BattleRole>)BattleHelper.FightContent.Allies : BattleHelper.FightContent.CurWaveEnemies).ToArray())
             {
-                if (!LucioShows.IsPartner(role) || !Has(role, ManualTrait) || !IsPresent(role) ||
+                if (!LucioShows.IsFighter(role) || !Has(role, ManualTrait) || !IsPresent(role) ||
                     role.IsAlly != valenna.IsAlly || role.IsUnableAct) continue;
                 RoundUse use = UseInRound(role);
                 if (use.Followed) continue;
@@ -296,7 +300,7 @@ namespace ValennaBattle
             {
                 if (!Fighting()) return;
                 if (__0 == EBattleSkillTrigger.ActionEnd && __instance.IsAttackAction &&
-                    ValennaPlugin.IsValennaPartner(__instance.Self))
+                    (ValennaPlugin.IsValennaPartner(__instance.Self) || ValennaBossEncounter.IsBoss(__instance.Self)))
                     __result = FollowValenna(__result, __instance);
             }
 
@@ -315,10 +319,10 @@ namespace ValennaBattle
             private static void Postfix(BattleRole __instance, EBuffTriggerType __0, ref Task __result)
             {
                 if (__0 == EBuffTriggerType.RoundEnd && __instance.Data?.BuffList?.Exists(
-                    buff => buff?.Id is TendonBuff or AttackLevelBuff) == true)
+                    buff => buff?.Id is TendonBuff or AttackLevelBuff or PowerDownBuff) == true)
                     __result = RoundEnd(__result, __instance);
                 else if (__0 == EBuffTriggerType.BattleEnd && __instance.Data?.BuffList?.Exists(
-                    buff => buff?.Id is >= DuelBuff and <= ManualBuff) == true)
+                    buff => buff?.Id is (>= DuelBuff and <= ManualBuff) or BossDuelBuff or PowerDownBuff) == true)
                     __result = BattleEnd(__result, __instance);
             }
 
@@ -327,12 +331,15 @@ namespace ValennaBattle
                 await original;
                 var tendon = role.GetBuff(TendonBuff);
                 if (tendon?.CurLayer > 0) await tendon.ChangeLayer(role, -1);
+                if (role.GetBuff(PowerDownBuff) != null) await role.RemoveBuff(PowerDownBuff, showChangeTip: false);
                 if (role.GetBuff(AttackLevelBuff) != null) await role.RemoveBuff(AttackLevelBuff, showChangeTip: false);
             }
 
             private static async Task BattleEnd(Task original, BattleRole role)
             {
                 await original;
+                if (role.GetBuff(BossDuelBuff) != null) await role.RemoveBuff(BossDuelBuff, showChangeTip: false);
+                if (role.GetBuff(PowerDownBuff) != null) await role.RemoveBuff(PowerDownBuff, showChangeTip: false);
                 for (int id = DuelBuff; id <= ManualBuff; id++)
                     if (role.GetBuff(id) != null) await role.RemoveBuff(id, showChangeTip: false);
             }

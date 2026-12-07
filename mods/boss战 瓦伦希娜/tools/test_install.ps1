@@ -89,7 +89,8 @@ $files = @((Get-Item -LiteralPath $plugin).FullName)
 if ($published) { $files += (Get-Item -LiteralPath (Join-Path $mod 'Project_Depersonal/Project.rtmeta')).FullName }
 $files += (Get-Item -LiteralPath (Join-Path $mod 'resource/voice-subtitles.json')).FullName
 $files += (Get-Item -LiteralPath (Join-Path $mod 'resource/battle-dialogue.json')).FullName
-foreach ($asset in 'battle_thumb.png', 'Battle_Cp9_Boss_1_2.ogg') {
+$files += (Get-Item -LiteralPath (Join-Path $mod 'resource/localization.json')).FullName
+foreach ($asset in 'battle_thumb.png', 'Battle_Cp9_Boss_1.ogg', 'Battle_Cp9_Boss_1_2.ogg') {
     $files += (Get-Item -LiteralPath (Join-Path $mod "resource/battle-scene/$asset")).FullName
 }
 $files += @(Get-ChildItem -LiteralPath $data -Recurse -File -Filter '*.txt' | ForEach-Object FullName)

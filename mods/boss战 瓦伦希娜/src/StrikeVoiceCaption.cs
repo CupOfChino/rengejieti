@@ -161,14 +161,16 @@ namespace ValennaBattle
                 Active.Remove(_speaker);
         }
 
+        internal static void ClearBattle(BattleFightContent fight)
+        {
+            foreach (var caption in new List<StrikeVoiceCaption>(Active.Values))
+                if (ReferenceEquals(caption._fight, fight)) caption.Dispose();
+        }
+
         [HarmonyPatch(typeof(BattleFightContent), nameof(BattleFightContent.UninstallOnRestart))]
         private static class Restart
         {
-            private static void Prefix(BattleFightContent __instance)
-            {
-                foreach (StrikeVoiceCaption caption in new List<StrikeVoiceCaption>(Active.Values))
-                    if (ReferenceEquals(caption._fight, __instance)) caption.Dispose();
-            }
+            private static void Prefix(BattleFightContent __instance) => ClearBattle(__instance);
         }
     }
 }

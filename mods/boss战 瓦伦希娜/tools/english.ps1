@@ -45,8 +45,8 @@ $skillText = @{
         '【III】 1d6', $spendRound, $spentRoundBurn, $scorch,
         '【IV】 1d6', '[On Hit] Trigger Tremor Burst twice.', '[On Critical Hit] Trigger 2 additional bursts.' -join "`n"))
     885129 = @('Disposal', (
-        'Brawl check, requires a success or better | 5 hits', $poiseBonus,
-        'Automatically selects the Game Target when chosen. The target cannot dodge.',
+        'Brawl check, minimum result: Success | 5 hits', $poiseBonus,
+        'Automatically locks onto the Game Target. This skill always hits and cannot be cancelled. It skips all clashes and dodges, including Precognition. Allies cannot intercept it.',
         'Each hit deals 1 base damage. Below 10 Eye of Precognition stacks, roll no additional damage die.',
         'At 10 Eye of Precognition stacks, roll 1d2. At 20, roll 1d4. At 30, roll 1d6.',
         $stackBonus, '[On Use] Double the damage of the hit if the target is at half HP or lower.',
@@ -82,11 +82,17 @@ Add-ValennaEnglish 'BattleSkill/885130' 'Name' 'Precognition' 'Description' 'Pre
 Add-ValennaEnglish 'PartnerData/885101' 'CharacterName' 'Valencina' 'CharacterDes' '<color=#FF4040>Underboss</color> · The Fingers · The Thumb · House of Spiders · War Hero · <color=#FF4040>Seven Great Families</color> · Smoke War'
 $ValennaEnglish['PartnerData/885101']['AI.CommonActions.0.Name'] = 'Colpi di Taglio'
 $ValennaEnglish['PartnerData/885101']['CustomTags'] = @('The Fingers', 'The Thumb', 'House of Spiders', 'War Hero', 'Smoke War')
+$ValennaEnglish['Charator/885220'] = @{
+    CharacterName = 'Lucio'; CharacterDes = 'House of Spiders · The Thumb Apprentice'
+    CustomTags = @('The Fingers', 'The Thumb', 'House of Spiders')
+}
 $ValennaEnglish['Charator/885201'] = @{
     CharacterName = $ValennaEnglish['PartnerData/885101']['CharacterName']
     CharacterDes = $ValennaEnglish['PartnerData/885101']['CharacterDes']
     CustomTags = $ValennaEnglish['PartnerData/885101']['CustomTags']
 }
+
+$ValennaEnglish['Charator/885227'] = $ValennaEnglish['Charator/885201']
 
 $traitText = @{
     885141 = @('La Spada di Palermo', "Stealth -10.`nUse the seven Palermo sword techniques in the attack menu.`nWith Time to Hunt, automatically designate a Game Target at the start of battle.")
@@ -111,8 +117,15 @@ $traitText = @{
     885156 = @('Accelerating Future', ('[On Clash] Gain 1 stack of Accelerating Future.',
         '[On Clash Loss] Lose all stacks.',
         'You can gain stacks while the Eye of Precognition is not overheated. A successful standalone dodge also grants 1 stack.',
-        "Each stack increases the success range of all checks by $([ValennaBattle.StrikeProfiles]::ForesightRangePerStack)." -join "`n"))
-    885202 = @('Boss Battle - Finish It Quickly', ("Willpower +100. Maximum Willpower +100.`nAttacks cannot be cancelled. Dodge checks gain 1 bonus die. Immune to Stun, Charm, and Fear.`nGain 1 action slot, plus 1 per enemy present at battle start. The slot count is fixed for the battle.`n[Battle Start] The first enemy in action order gains 1 action slot for this battle.`n[Turn Start] Eye of Precognition recovers 10 charge while it is not overheated.`n[When Hit] Eye of Precognition loses 5 charge.`n[Assisted Dodge] Spend 1 charge against three or more enemies still in battle, 3 against two, or 5 against one."))
+        "Each stack increases the success range of all checks by $([ValennaBattle.StrikeProfiles]::ForesightRangePerStack), with a further +$([ValennaBattle.StrikeProfiles]::ForesightClashRangePerStack) per stack on clash checks." -join "`n"))
+    885202 = @('Boss Battle - Finish It Quickly', ("Willpower +100. Maximum Willpower +100.`nAttacks cannot be cancelled. Dodge checks gain 1 bonus die. Immune to Stun, Charm, Fear, and Fracture.`nTake 80% less damage from negative statuses and 50% less damage from spells.`n[When Valencina Enters] Gain 2 action slots. The enemy with the fewest slots gains 1 slot for the rest of the battle. If your side now has fewer total slots, gain 1 additional slot.`n[When Lucio Falls] Compare both sides again. If your side has fewer slots, replace the additional bonus with half his last slot count, rounded up. Otherwise, remove the additional bonus.`n[Turn Start] Eye of Precognition recovers 10 charge while it is not overheated.`n[When Hit] Eye of Precognition loses 5 charge.`n[Assisted Dodge] Spend 1 charge against three or more enemies still in battle, 3 against two, or 5 against one."))
+    885221 = @('A Hard-Fought Battle', "[Battle Start] Lose 20% of maximum HP.`n[Turn Start] On each of the first 3 turns, gain 3 Power Down.`nUntil Valencina enters, deal 50% less damage and HP cannot fall below 50%.`nAt the start of the turn after first reaching the HP floor, Valencina joins. Non-summoned investigators and companions gain Blood Shield based on party size.")
+    885222 = @('Faltering Stance', "[After Clash] Inflict 1 Duel Climax.`n[On Hit] Inflict 1 Duel Climax, once per target per skill. This is a negative status with a maximum of 5 stacks.`n[Turn Start] If an enemy has 5 Duel Climax, use the area Sezionatura di Cervo pattern. On the following turn, skip every pattern containing Sezionatura di Cervo.")
+    885223 = @('Desperate Struggle', "[When Valencina Enters] Gain 2 Protection. Set your action slots to 3.`n[At Each Subsequent Turn Start] Gain 1 Support Defense.")
+    885224 = @('Finish It Quickly (Lucio)', "Maximum HP +100. Willpower and maximum Willpower +100. Immune to Stun, Charm, Fear, and Fracture.`nTake 80% less damage from negative statuses and 50% less damage from spells.`n[Battle Start] Gain 1 action slot, plus 1 per non-summoned enemy. The first enemy in action order gains 1 action slot for the rest of the battle.")
+    885225 = @('Shin (心) - Valencina', 'When hit, or when Lucio falls, gain Shin (心) - Valencina.')
+    885226 = @('Lucio, You Useless Wretch', 'At the start of the turn after Lucio falls, activate Time to Hunt.')
+    885228 = @('Boss Battle - Finish It Quickly', ("Willpower +100. Maximum Willpower +100.`nAttacks cannot be cancelled. Dodge checks gain 1 bonus die. Immune to Stun, Charm, Fear, and Fracture.`nGain 1 action slot, plus 1 per enemy present at battle start. The slot count is fixed for the battle.`n[Battle Start] The first enemy in action order gains 1 action slot for this battle.`n[Turn Start] Eye of Precognition recovers 10 charge while it is not overheated.`n[When Hit] Eye of Precognition loses 5 charge.`n[Assisted Dodge] Spend 1 charge against three or more enemies still in battle, 3 against two, or 5 against one."))
     885203 = @('Famiglia Purger', "Earn this trait by winning the Reception in the Thumb Hall.`n[On Entering a Scenario] Receive the Famiglia Purger set in your inventory.")
     885155 = @('Shin (心) - Valencina', (
         "Speed +$([ValennaBattle.StrikeProfiles]::HeartSpeed).",
@@ -126,7 +139,8 @@ foreach ($entry in $traitText.GetEnumerator()) {
 $eyeName = 'Eye of Precognition'
 $imperfectEyeName = 'Imperfect Eye of Precognition'
 $momentaryName = 'Momentary Foresight'
-$futureRangeRule = "Each stack increases the success range of all checks by $([ValennaBattle.StrikeProfiles]::ForesightRangePerStack)."
+$eyeClashRule = '[On Clash] Gain 1 bonus die.'
+$futureRangeRule = "Each stack increases the success range of all checks by $([ValennaBattle.StrikeProfiles]::ForesightRangePerStack), with a further +$([ValennaBattle.StrikeProfiles]::ForesightClashRangePerStack) per stack on clash checks."
 $eyeLore = 'This eye does not see the future through magic. It works more like a computer, analyzing everything in its field of view to predict what will happen next.'
 $eyeDodgeRule = '[Turn Start] If the Eye of Precognition is not overheated, replace your Dodge with [Precognition].'
 $eyeRangeRule = 'Each stack of charge increases the success range of all checks by 1.'
@@ -150,7 +164,7 @@ $itemText = @{
         '[On Burst] Gain 1 Damage Up at the start of the next round. Queue up to 3 stacks per action round.',
         '[Turn End] Clear all Damage Up stacks.' -join "`n"), '1D6')
     885112 = @($eyeName, $eyeLore, ((@($eyeDodgeRule,
-        "$eyeRangeRule This stacks with the extra bonus from [Precognition].") + @(
+        "$eyeRangeRule This stacks with the extra bonus from [Precognition].", $eyeClashRule) + @(
         "[Turn Start] Recover $([ValennaBattle.StrikeProfiles]::ChargeRecovery) charge in combat and exploration, up to 30.",
         '[When Hit] Lose 5 charge.',
         $eyeAssist,
@@ -173,7 +187,7 @@ $imperfectId = [ValennaBattle.StrikeProfiles]::ImperfectEyeItemId
 $imperfectEyeRules = @(
     '[While Equipped] Use normal Dodge.'
     $eyeRangeRule
-    ($itemText[885112][2] -split "`n" | Select-Object -Skip 2 | ForEach-Object {
+    ($itemText[885112][2] -split "`n" | Select-Object -Skip 2 | Where-Object { $_ -ne $eyeClashRule } | ForEach-Object {
         if ($_ -eq $eyeAssist) { $imperfectAssist }
         else { $_.Replace($eyeName, $imperfectEyeName) }
     })
@@ -215,7 +229,7 @@ foreach ($entry in $itemText.GetEnumerator()) {
 $ValennaEnglish['MythicalItem/885112'] = @{
     Localization_Name = $eyeName
     Localization_Des = 'The relic known as Odin''s Eye is one fragment of an artifact split into three pieces.'
-    Localization_Effct = "$eyeRangeRule`nRestore 1 SP after a successful dodge."
+    Localization_Effct = "$eyeRangeRule`nRestore 1 SP after a successful dodge.`n$eyeClashRule"
 }
 $ValennaEnglish["MythicalItem/$imperfectId"] = @{
     Localization_Name = $imperfectEyeName
@@ -244,7 +258,7 @@ $buffText = @{
         'With at least 5 Tremor stacks before the burst, increase this explosion damage by 25%. Round down the result.',
         'Also consume 1 Burn stack.',
         '[Turn End] Lose 1 stack.' -join "`n"))
-    885135 = @($eyeName, ((@('Maximum charge is 30.', $eyeRangeRule, $eyeDodgeRule) + @(
+    885135 = @($eyeName, ((@('Maximum charge is 30.', $eyeRangeRule, $eyeClashRule, $eyeDodgeRule) + @(
         "[Turn Start] Recover $([ValennaBattle.StrikeProfiles]::ChargeRecovery) charge in combat and exploration.",
         '[When Hit] Lose 5 charge.',
         $eyeAssist,
@@ -274,10 +288,11 @@ $buffText = @{
     885140 = @('Shin (心) - Valencina', ($traitText[885155][1].Replace('[While Awakened] ', '')))
     885148 = @('Tremor Burst', 'Trigger the target''s Tremor Burst and resolve each burst separately. If the status has become Tremor - Scorch, also resolve its explosion.')
     885150 = @('Drunk', "Lasts 8 rounds, counting both combat and exploration.`n[On Check] Action checks gain 1 penalty die.")
-    885204 = @('Blood Shield', "Armor +1.`n[Battle Start] Gain 300 stacks solo, 200 each in a duo, or 150 each in a trio.`nWhile stacks remain, take 50% less damage and lose 1 stack per point of damage absorbed in place of HP.`n[Turn Start] Restore 5 stacks.`n[On Hit] Apply 1 Bind next round.`nEven though Vergilius isn't here, he still gave you a one-use shield.")
+    885204 = @('Blood Shield', "Armor +1.`n[When Valencina Enters] Gain 300 stacks solo. In the Full Reception, gain 250 each in a duo or 200 each in a trio.`nWhen facing Valencina directly, gain 200 each in a duo or 150 each in a trio.`nWhile stacks remain, take 50% less damage and lose 1 stack per point of damage absorbed in place of HP.`n[Turn Start] Restore 5 stacks.`n[On Hit] Apply 1 Bind next round.`nEven though Vergilius isn't here, he still gave you a one-use shield.")
     885205 = @('Bind', "Speed -10 per stack. Cannot reduce Speed below 10.`n[Turn End] Clear all stacks.")
     885206 = @('The Reception Continues', "[On Gain] Start the battle with 80% of your current HP.`nTake 75% less damage from debuffs.`nWhen a skill inflicts Tremor, inflict 1 additional stack of Tremor.")
-    885207 = @('Emergency K Corp. Ampule', "[Battle Start] Non-summoned investigators and companions share 3 ampule stacks.`n[At 0 HP] Spend 1 shared stack to avoid falling, restore all HP, and refill Blood Shield to its starting stack count.")
+    885229 = @('Emergency K Corp. Ampule', "[Battle Start] Non-summoned investigators and companions share 3 ampule stacks.`n[At 0 HP] Spend 1 shared stack to avoid falling, restore all HP, and refill Blood Shield to its starting stack count.")
+    885207 = @('Emergency K Corp. Ampule', "[Battle Start] Non-summoned investigators and companions share 6 ampule stacks.`n[At 0 HP] Spend 1 shared stack to avoid falling, and restore all HP. Once Valencina enters, also refill Blood Shield to its entry stack count.")
     ([ValennaBattle.StrikeProfiles]::BossHuntingPreyId) = @('Game Target', "Take +20% damage from whoever marked you.`nIf your Speed is above 10, reduce it by 50 to a minimum of 10.`nIgnores status immunity. Cannot be cleansed, reflected, or transferred.`nDisposal can only select the Game Target and clears the mark on hit.")
     885153 = @('Damage Up', "Deal +10% normal damage per stack.`n[Turn End] Clear all stacks.")
     885154 = @('Mang', 'The fifth hit of this Disposal gains +2 base damage.')
@@ -285,7 +300,7 @@ $buffText = @{
 $buffText[[ValennaBattle.StrikeProfiles]::MomentaryForesightId] = @($momentaryName,
     (($buffText[885138][1] -split "`n" | Select-Object -SkipLast 1) -join "`n"))
 $buffText[[ValennaBattle.StrikeProfiles]::ImperfectEyeChargeId] = @($imperfectEyeName,
-    (($buffText[885135][1] -split "`n" | Where-Object { $_ -ne $eyeDodgeRule -and $_ -notlike 'For the boss*' } |
+    (($buffText[885135][1] -split "`n" | Where-Object { $_ -ne $eyeDodgeRule -and $_ -ne $eyeClashRule -and $_ -notlike 'For the boss*' } |
         ForEach-Object { if ($_ -eq $eyeAssist) { $imperfectAssist } else { $_.Replace($eyeName, $imperfectEyeName) } }) -join "`n"))
 $buffText[[ValennaBattle.StrikeProfiles]::ImperfectEyeOverheatId] = @("$imperfectEyeName - Overheat",
     $buffText[885136][1].Replace($eyeName, $imperfectEyeName))
@@ -304,13 +319,15 @@ function Format-ValennaEnglishRule([string]$Text) {
         'Stun' = 'D196C7'; 'Charm' = 'D196C7'
         'Blood Shield' = 'E76160'; 'Bind' = '8CD6EB'; 'The Reception Continues' = 'E76160'; 'Ampule' = '77D1DC'
         'Famiglia Purger' = 'EABA6D'
-        'Duel Climax' = 'E76160'; 'Severed Tendon' = 'EE827B'; 'Offense Level Up' = 'EABA6D'
+        'Duel Climax' = 'E76160'; 'Power Down' = 'EE827B'; 'Severed Tendon' = 'EE827B'; 'Offense Level Up' = 'EABA6D'
         'Evolving Manual' = 'EBC556'; "Hunter's Mark" = 'E76160'
         'Support Defense' = '8CD6EB'; 'Protection' = '8CD6EB'; 'Haste' = '8CD6EB'
         'armor' = 'AAC4D2'; 'Disposal' = 'EE827B'; 'Sezionatura di Coniglio' = 'FFA15E'; 'Mang' = 'F9CA75'
         'Precognition' = '8CD6EB'
     }
     $triggers = @{
+        'Next Turn Start' = '55D8EF'; 'When Valencina Enters' = '55D8EF'; 'After Clash' = 'A8E96D'
+        'At Each Subsequent Turn Start' = '55D8EF'; 'When Lucio Falls' = 'EE827B'
         'On Use' = '55D8EF'; 'While Equipped' = '55D8EF'; 'On Hit' = 'A8E96D'; 'On Critical Hit' = 'B3F26E'
         'On Hit After Spending Ammo' = 'A8E96D'
         'Counter after Dodge' = 'A8E96D'; 'On Gain' = '55D8EF'
@@ -352,7 +369,7 @@ function Add-ValennaTableLocalization([System.Collections.IDictionary]$Tables) {
     $room = $Tables['Assets/Resources/Config/GameModules/VALENNABOSS/Room/VALENNAARENA.txt'].Room.value
     foreach ($entry in @(
         @{ Text = $module.Localization_Name; English = 'Thumb Hall · Valencina' }
-        @{ Text = $module.Localization_Des; English = 'Head down the corridor into the Thumb Hall and challenge Valencina.' }
+        @{ Text = $module.Localization_Des; English = 'Enter the Thumb Hall and choose the full reception, starting with Lucio, or face Valencina directly.' }
         @{ Text = $room.Localization_RoomName; English = 'Thumb Hall' }
         @{ Text = $room.ResTrigger.DefaultNormalDesc; English = 'The Thumb Hall is ready for the Reception.' }
     )) {

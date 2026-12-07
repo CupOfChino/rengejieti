@@ -23,6 +23,10 @@ namespace ValennaBattle
         internal const int HuntTrait = 885324;
         internal const int ManualTrait = 885325;
         internal const int DuelBuff = 885331;
+        internal const int BossDuelBuff = 885338;
+        internal const int PowerDownBuff = 885339;
+        internal static int DuelStatus(BattleRole source) =>
+            ValennaBossEncounter.IsLucio(source) ? BossDuelBuff : DuelBuff;
         internal const int TendonBuff = 885332;
         internal const int AttackLevelBuff = 885333;
         internal const int ManualBuff = 885334;
@@ -34,7 +38,7 @@ namespace ValennaBattle
             new ConditionalWeakTable<RoleData, SemaphoreSlim>();
 
         internal static bool Has(BattleRole role, int trait) =>
-            role?.Data?.Traits != null && role.GetTraitData(trait)?.Config != null;
+            role?.Data?.Traits != null && role.GetTraitData(trait == DuelTrait && ValennaBossEncounter.IsLucio(role) ? 885222 : trait)?.Config != null;
 
         internal static bool Equipped(BattleRole role, int itemId) =>
             role?.Data?.Weapons?.Exists(item => ValennaKit.IsItem(item, itemId)) == true;

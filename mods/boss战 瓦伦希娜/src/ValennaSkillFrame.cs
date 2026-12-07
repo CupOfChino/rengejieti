@@ -111,7 +111,7 @@ namespace ValennaBattle
         {
             StrikeProfiles.PrescienceTraitId or LucioKit.DuelTrait => 2,
             StrikeProfiles.AcceleratedFutureTraitId or StrikeProfiles.HuntTraitId or
-                LucioKit.SwordsmanshipTrait or LucioKit.HuntTrait => 3,
+                LucioKit.SwordsmanshipTrait or LucioKit.HuntTrait or 885222 or 885223 => 3,
             _ => 0
         };
 

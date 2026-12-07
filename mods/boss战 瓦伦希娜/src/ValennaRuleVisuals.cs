@@ -18,7 +18,7 @@ namespace ValennaBattle
         private static List<int> _shownBuffs;
 
         private static bool IsOurs(int id) =>
-            id is (>= 885101 and <= 885160) or (>= 885202 and <= 885216) or (>= 885301 and <= 885337);
+            id is (>= 885101 and <= 885160) or (>= 885202 and <= 885229) or (>= 885301 and <= 885337);
 
         private static void Style(Text label, string text, bool activeSkill = false)
         {
@@ -460,6 +460,7 @@ namespace ValennaBattle
             RegexOptions.Compiled);
         private static readonly Dictionary<string, int> Buffs = new Dictionary<string, int>
         {
+            { "威力降低", LucioKit.PowerDownBuff }, { "Power Down", LucioKit.PowerDownBuff },
             { "决斗高潮", LucioKit.DuelBuff }, { "Duel Climax", LucioKit.DuelBuff },
             { "肌腱切断", LucioKit.TendonBuff }, { "Severed Tendon", LucioKit.TendonBuff },
             { "攻击等级提升", LucioKit.AttackLevelBuff }, { "Offense Level Up", LucioKit.AttackLevelBuff },

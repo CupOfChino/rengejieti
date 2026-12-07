@@ -1,0 +1,40 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 885221,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "valenna.Trait.885221.Localization_Name",
+        "SheetKey": "",
+        "InputText": "苦战",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "valenna.Trait.885221.Localization_Des",
+        "SheetKey": "",
+        "InputText": "<color=#55D8EF>[战斗开始时]</color> 失去⁣20%⁤最大生命值。\n<color=#55D8EF>[回合开始时]</color> 前⁣3回合⁤获得⁣3层<color=#EE827B>威力降低</color>⁤。\n瓦伦希娜登场前，自身造成的⁣伤害-50%⁤，生命值不会低于⁣50%⁤。\n首次触及生命下限后的下回合开始时，瓦伦希娜登场，调查员方的非召唤单位按人数获得<color=#E76160>鲜血护盾</color>。\n\n<color=#B48559><i>与特色的战斗无疑让他变得更强。\n若是能够活下来，并将那份经验作为自身的食粮的话。</i></color>",
+        "Characteristic": null
+      },
+      "BuffsLink": [
+        885339,
+        885204
+      ],
+      "Terms": [],
+      "CreateEvent": {
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "Inherent": [],
+        "Triggers": []
+      },
+      "WakeEvent": null
+    }
+  }
+}

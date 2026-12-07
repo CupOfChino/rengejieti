@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
+using Game;
 using Game.SkillData;
 using HarmonyLib;
 
@@ -13,12 +14,16 @@ namespace ValennaBattle
     {
         private static readonly int[] DisplayedSkills = { 885129, 885128, 885126 };
 
+        private static readonly int[] LucioSkills = { 885304, 885303, 885305 };
+        private static int[] SkillsFor(BattleRole role) => ValennaBossEncounter.IsLucio(role) ? LucioSkills :
+            ValennaBossEncounter.IsBoss(role) ? DisplayedSkills : null;
+
         [HarmonyPatch(typeof(UINewCharacterInfoPanel), nameof(UINewCharacterInfoPanel.InitSubPanels))]
         private static class ShowBossTab
         {
             private static void Postfix(UINewCharacterInfoPanel __instance)
             {
-                if (!ValennaBossEncounter.IsBoss(__instance.CurRole)) return;
+                if (SkillsFor(__instance.CurRole) == null) return;
                 var panels = __instance.subPanelDatas;
                 if (panels.Exists(panel => panel.SubPanelType == ENewCharacterInfoSubPanelType.SpecialSkill)) return;
 
@@ -65,11 +70,12 @@ namespace ValennaBattle
                 Predicate<BattleSkillData> original, UICharacterSpecailSkillInfoPanel panel)
             {
                 var role = panel.CurRole;
-                if (!ValennaBossEncounter.IsBoss(role)) return skills.FindAll(original);
+                var ids = SkillsFor(role);
+                if (ids == null) return skills.FindAll(original);
 
                 // 只限制详情页展示。AI 和头顶行动槽继续使用各自的实际招式。
-                var shown = new List<BattleSkillData>(DisplayedSkills.Length);
-                foreach (int id in DisplayedSkills)
+                var shown = new List<BattleSkillData>(ids.Length);
+                foreach (int id in ids)
                 {
                     var skill = skills.Find(entry => entry?.Id == id && !entry.IsMonsterSkill);
                     if (skill?.Config == null)
@@ -88,10 +94,11 @@ namespace ValennaBattle
         {
             private static void Postfix(UICharacterSpecailSkillInfoElement __instance, BattleSkillData __0)
             {
-                if (__0 == null || Array.IndexOf(DisplayedSkills, __0.Id) < 0 ||
-                    !PrefabSingleton<UICharacterSpecailSkillInfoPanel>.HasInstance ||
-                    !ValennaBossEncounter.IsBoss(PrefabSingleton<UICharacterSpecailSkillInfoPanel>.Instance.CurRole))
-                    return;
+                var ids = PrefabSingleton<UICharacterSpecailSkillInfoPanel>.HasInstance
+                    ? SkillsFor(PrefabSingleton<UICharacterSpecailSkillInfoPanel>.Instance.CurRole) : null;
+                bool featured = __0 != null && ids != null && Array.IndexOf(ids, __0.Id) >= 0;
+                ValennaWarningArt.SetTraitHeadingBadge(__instance.Text_Name, featured ? ValennaWarningArt.Level(__0.Id) : 0);
+                if (!featured) return;
                 __instance.Text_Des.text = Clean(__instance.Text_Des.text);
                 __instance.Text_Des_Detail.text = Clean(__instance.Text_Des_Detail.text);
             }

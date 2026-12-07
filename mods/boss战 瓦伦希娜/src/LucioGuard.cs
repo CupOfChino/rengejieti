@@ -5,6 +5,7 @@ using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
+using BattleSkillEvent;
 using Game;
 using Game.SkillData;
 using GamePlayEvent;
@@ -54,7 +55,6 @@ namespace ValennaBattle
             internal GuardVisual Visual;
             internal bool Resolved;
             internal bool Held;
-            internal bool Calculated;
             internal int Reduction;
 
             internal Reaction(BattleRole defender, bool counter) { Defender = defender; Counter = counter; }
@@ -68,6 +68,10 @@ namespace ValennaBattle
             internal readonly Dictionary<BattleRole, DiceResultData> Attacks = new();
             internal readonly Dictionary<BattleRole, Reaction> Reactions = new();
             internal readonly Dictionary<BattleRole, Task> Preparation = new();
+            internal readonly Dictionary<BattleRole, Reaction> Paired = new();
+            internal readonly Dictionary<BattleRole, EDiceResult> Unopposed = new();
+            internal readonly List<Reaction> CountersAfterAction = new();
+            internal bool Routed;
             internal readonly HashSet<BattleRole> Countered;
             internal readonly bool AreaAttack;
             internal bool CounterOnly;
@@ -77,7 +81,8 @@ namespace ValennaBattle
 
             internal RollBatch(BattleActiveBehaviorData action, RollBatch rolls = null, bool multipleTargets = false)
             {
-                AreaAttack = rolls?.AreaAttack == true || multipleTargets || action.IsAOEAction || action.Targets?.Count > 1;
+                AreaAttack = rolls?.AreaAttack == true || multipleTargets || action.IsAOEAction ||
+                    action.TargetSelectType == ETargetSelect.Enemy_All || action.Targets?.Count > 1;
                 Countered = rolls?.Countered ?? new HashSet<BattleRole>();
                 Action = action;
                 Fight = BattleHelper.FightContent;
@@ -90,8 +95,11 @@ namespace ValennaBattle
 
         private static readonly AsyncLocal<RollBatch> Rolling = new();
         private static readonly AsyncLocal<RollBatch> Impact = new();
+        private static readonly AsyncLocal<RollBatch> RoutedImpact = new();
+        private static readonly AsyncLocal<BattleActiveBehaviorData> RunningAction = new();
+        private static readonly ConditionalWeakTable<BattleActiveBehaviorData, RollBatch> ActionReactions = new();
         private static readonly ConditionalWeakTable<BattleActiveBehaviorData, RollBatch> DelayedImpacts = new();
-        private static readonly AsyncLocal<(DiceResultData Roll, BattleRole Attacker)> GuardRoll = new();
+        private static readonly AsyncLocal<(DiceResultData First, DiceResultData Second, BattleRole Opponent)> GuardRoll = new();
         private static readonly List<EDamageType> OrdinaryDamage = new() { EDamageType.Ordinary };
         private static readonly ConditionalWeakTable<BattleFightContent, GuardBattle> Battles = new();
         private static readonly Type SlotApi = AccessTools.TypeByName("DuoActionSlot.ExtraActionSlotApi");
@@ -100,7 +108,8 @@ namespace ValennaBattle
             BindSlotApi<Func<BattleRole, int, BattleActiveBehaviorData>>("GetSlotData");
 
         internal static BattleRole OpponentOf(DiceResultData dice) =>
-            ReferenceEquals(GuardRoll.Value.Roll, dice) ? GuardRoll.Value.Attacker : null;
+            ReferenceEquals(GuardRoll.Value.First, dice) ? GuardRoll.Value.Opponent :
+            ReferenceEquals(GuardRoll.Value.Second, dice) ? GuardRoll.Value.First?.Role : null;
 
         private static bool Fighting(BattleFightContent fight) =>
             StrikeSequence.CanContinueBattle(fight) && !BattleHelper.GameOptionIsBreak;
@@ -149,25 +158,27 @@ namespace ValennaBattle
 
         private static bool CanReact(BattleFightContent fight, BattleRole role)
         {
-            if (!LucioShows.IsPartner(role) || !CanAct(fight, role)) return false;
+            if (!LucioShows.IsFighter(role) || !CanAct(fight, role)) return false;
             var stance = RoundStance(fight, role);
             return stance.Spent < stance.Slots;
         }
 
         internal static bool HasCounterPriority(BattleRole defender, BattleRole attacker) =>
-            attacker != null && LucioShows.IsPartner(defender) && defender.IsAlly != attacker.IsAlly &&
-            ((ValennaPrescience.IsCounterableAttack(attacker) && CanReact(BattleHelper.FightContent, defender)) ||
-             (CurrentImpact(attacker)?.Reactions.TryGetValue(defender, out var reaction) == true && reaction.Counter));
+            attacker != null && defender != null && defender.IsAlly != attacker.IsAlly &&
+            ((RoutedImpact.Value is RollBatch routed && routed.Action.Self == attacker && routed.Reactions.ContainsKey(defender)) ||
+             (LucioShows.IsFighter(defender) && ((ValennaPrescience.IsCounterableAttack(attacker) &&
+                CanReact(BattleHelper.FightContent, defender)) ||
+                (CurrentImpact(attacker)?.Reactions.TryGetValue(defender, out var reaction) == true && reaction.Counter))));
 
         private static BattleRole FindGuard(RollBatch batch, BattleRole victim)
         {
             BattleFightContent fight = batch.Fight;
-            if (batch.CounterOnly || batch.AreaAttack || batch.Action.IsAOEAction ||
-                !Fighting(fight) || !LucioBattle.IsPresent(victim) || !victim.IsAlly ||
+            if (ValennaHunt.IsExecution(batch.Action) || batch.CounterOnly || batch.AreaAttack || batch.Action.IsAOEAction ||
+                !Fighting(fight) || !LucioBattle.IsPresent(victim) ||
                 !fight.CheckInCurWaveRoles(victim)) return null;
             BattleRole selected = null;
             int most = 0;
-            foreach (BattleRole role in fight.Allies)
+            foreach (BattleRole role in victim.IsAlly ? (IEnumerable<BattleRole>)fight.Allies : fight.CurWaveEnemies)
             {
                 if (role == victim || !CanAct(fight, role)) continue;
                 int layers = SupportLayers(role);
@@ -190,7 +201,9 @@ namespace ValennaBattle
             private static bool Prefix(BattleRole __0, BattleRole __1, ref Task __result)
             {
                 var rolls = Rolling.Value;
-                if (rolls != null && rolls.Action.Self == __1 && rolls.Countered.Contains(__0))
+                var action = rolls?.Action ?? RunningAction.Value;
+                if ((ValennaHunt.IsExecution(action) && action.Self == __1) ||
+                    (rolls != null && rolls.Action.Self == __1 && (rolls.Countered.Contains(__0) || rolls.Paired.ContainsKey(__0))))
                 {
                     __result = Task.CompletedTask;
                     return false;
@@ -208,7 +221,7 @@ namespace ValennaBattle
         {
             private static void Postfix(BattleRole __instance, EBuffTriggerType __0, ref Task __result)
             {
-                if (__0 == EBuffTriggerType.RoundStart && LucioShows.IsPartner(__instance) &&
+                if (__0 == EBuffTriggerType.RoundStart && LucioShows.IsFighter(__instance) &&
                     BattleHelper.FightContent is BattleFightContent fight && fight.CurrentPhase == EFightPhase.ResultStage)
                     __result = Grant(__result, fight, __instance);
             }
@@ -236,7 +249,7 @@ namespace ValennaBattle
             }
         }
 
-        private static async Task GrantLayers(BattleRole role, int id, int layers)
+        internal static async Task GrantLayers(BattleRole role, int id, int layers)
         {
             if (layers <= 0) return;
             BuffData current = role.GetBuff(id);
@@ -298,71 +311,83 @@ namespace ValennaBattle
         private static List<DiceResultData> DefencesForAttack(RollBatch batch, List<DiceResultData> native)
         {
             var action = batch.Action;
+            if (ValennaHunt.IsExecution(action)) return native?.Count > 0 ? new List<DiceResultData>() : native;
             if (native == null || !batch.IsCurrent || !ValennaPrescience.IsHostileAction(action)) return native;
             List<DiceResultData> result = null;
-            int skipped = 0;
             for (int index = 0; index < native.Count; index++)
             {
                 var die = native[index];
-                if (die?.CheckType != EDiceValueType.ExtraAttr || die.IsNoRoll || die.CheckId != (int)ERoleExtraAttribute.Dodge ||
-                    die.Role == null || die.Role.IsAlly == action.Self.IsAlly || !action.Targets.Contains(die.Role) ||
+                if (die?.Role == null || die.Role.IsAlly == action.Self.IsAlly || !action.Targets.Contains(die.Role) ||
+                    !(die.IsNoRoll || die.CheckType == EDiceValueType.ExtraAttr && die.CheckId == (int)ERoleExtraAttribute.Dodge) ||
                     !CanReact(batch.Fight, die.Role)) continue;
                 result ??= new List<DiceResultData>(native);
-                // 范围攻击仍要逐个目标结算。空骰只占据该目标的位置，不参与原生闪避判定。
-                result[index] = new ReplacedDodge { Role = die.Role, IsNoRoll = true, Result = EDiceResult.Fail,
-                    CheckNameKey = EExploreSkill.Combat.GetLocalizationKeyData() };
-                skipped++;
+                result[index] = CreateCombat(die.Role);
+                result[index].IsSkillCompareDice = die.IsSkillCompareDice;
+                result[index].TmpRewardDice = die.TmpRewardDice;
+                result[index].TmpPunishDice = die.TmpPunishDice;
             }
-            if (skipped > 0 && skipped == native.Count && action.RollDice != null &&
-                action.RollDice.CheckType != EDiceValueType.None && action.Targets.Count == skipped &&
-                action.Targets.TrueForAll(target => native.Exists(die => die.Role == target)))
-                result.Clear(); // 所有目标都持有反击时，走原生单方攻击路径。
+            if (native.Count == 0 && action.RollDice != null && action.RollDice.CheckType != EDiceValueType.None &&
+                action.Targets.Exists(role => role != null && role.IsAlly != action.Self.IsAlly && CanReact(batch.Fight, role)))
+            {
+                result = new List<DiceResultData>();
+                foreach (var target in action.Targets)
+                {
+                    if (target != null && target.IsAlly != action.Self.IsAlly && CanReact(batch.Fight, target))
+                    {
+                        var combat = CreateCombat(target);
+                        combat.IsSkillCompareDice = action.RollDice.IsSkillCompareDice;
+                        result.Add(combat);
+                    }
+                    else result.Add(new UnopposedTarget { Role = target, IsNoRoll = true, Result = EDiceResult.Fail });
+                }
+            }
             return result ?? native;
         }
 
-        private sealed class ReplacedDodge : DiceResultData { }
-
-        [HarmonyPatch(typeof(HUDElement), nameof(HUDElement.ShowBattleDice))]
-        private static class HideReplacedDodge
-        {
-            private static bool Prefix(DiceResultData __0, DiceResultData __2, ref bool __3)
-            {
-                if (__2 is ReplacedDodge) __3 = false; // 攻击方仍显示自己的真实骰。
-                return __0 is not ReplacedDodge;
-            }
-        }
-
-        [HarmonyPatch(typeof(UIBattlePanel), nameof(UIBattlePanel.PlayCompareDiceAnim))]
-        private static class HideReplacedComparison
-        {
-            private static bool Prefix(DiceResultData __1, ref Task __result)
-            {
-                if (__1 is not ReplacedDodge) return true;
-                __result = Task.CompletedTask;
-                return false;
-            }
-        }
+        private sealed class CombatDefence : DiceResultData { }
+        private sealed class UnopposedTarget : DiceResultData { }
+        internal static bool IsMeasuredDefence(DiceResultData die) => die is CombatDefence && GuardRoll.Value.First == null;
+        private static readonly AccessTools.FieldRef<BattleActiveBehaviorData, EDiceResult> SelfThreshold =
+            AccessTools.FieldRefAccess<BattleActiveBehaviorData, EDiceResult>("_selfDiceTargetResult");
+        private static readonly Func<BattleActiveBehaviorData, EDiceResult, EDiceResult, EDiceResult> SingleResult =
+            AccessTools.MethodDelegate<Func<BattleActiveBehaviorData, EDiceResult, EDiceResult, EDiceResult>>(
+                AccessTools.Method(typeof(BattleActiveBehaviorData), "_GetCheckResult", new[] { typeof(EDiceResult), typeof(EDiceResult) }));
 
         // 主手连击可能复用同一组原生闪避骰。仅替换当次投骰读取的列表，让下一击能恢复原骰。
         [HarmonyPatch]
         private static class CounterBeforeDodge
         {
-            private static MethodBase TargetMethod()
+            private static IEnumerable<MethodBase> TargetMethods()
             {
-                var entry = AccessTools.Method(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.DiceShowAndTriggerEffectProcess));
-                return AccessTools.Method(entry.GetCustomAttribute<AsyncStateMachineAttribute>().StateMachineType,
-                    nameof(IAsyncStateMachine.MoveNext));
+                // 需要检定的行动在投骰后结算，跳过检定的行动直接在 Run 内结算。
+                foreach (string name in new[] { nameof(BattleActiveBehaviorData.DiceShowAndTriggerEffectProcess),
+                    nameof(BattleActiveBehaviorData.Run) })
+                {
+                    var entry = AccessTools.Method(typeof(BattleActiveBehaviorData), name);
+                    yield return AccessTools.Method(entry.GetCustomAttribute<AsyncStateMachineAttribute>().StateMachineType,
+                        nameof(IAsyncStateMachine.MoveNext));
+                }
             }
 
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> code)
             {
                 var field = AccessTools.Field(typeof(BattleActiveBehaviorData), "_targetDices");
                 var choose = AccessTools.Method(typeof(CounterBeforeDodge), nameof(ForBatch));
+                var effect = AccessTools.Method(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.ActionEffectProcess));
+                var resolve = AccessTools.Method(typeof(LucioGuard), nameof(ResolveRolledAttack));
+                int calls = 0;
                 foreach (var instruction in code)
                 {
+                    if (instruction.Calls(effect))
+                    {
+                        instruction.opcode = OpCodes.Call;
+                        instruction.operand = resolve;
+                        calls++;
+                    }
                     yield return instruction;
                     if (instruction.LoadsField(field)) yield return new CodeInstruction(OpCodes.Call, choose);
                 }
+                if (calls == 0) throw new MissingMethodException("未找到原版掷骰后的攻击入口");
             }
 
             private static List<DiceResultData> ForBatch(List<DiceResultData> native) =>
@@ -372,12 +397,36 @@ namespace ValennaBattle
         [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.UpdateDiceResultData))]
         private static class ReadOpposition
         {
-            private static void Postfix(List<DiceResultData> __0, ref Task __result)
+            // 少数敌人的原始表只有守方骰。测量介入时给攻击方补一颗同批斗殴骰。
+            private static void Prefix(ref List<DiceResultData> __0, out bool __state)
+            {
+                __state = false;
+                var batch = Rolling.Value;
+                if (batch?.IsCurrent != true || __0 == null || __0.Count == 0 || GuardRoll.Value.First != null ||
+                    batch.Defences?.Contains(__0[0]) != true || !__0.Exists(die => die is CombatDefence)) return;
+                __0 = new List<DiceResultData>(__0);
+                __0.Insert(0, CreateCombat(batch.Action.Self));
+                __state = true;
+            }
+
+            private static void Postfix(List<DiceResultData> __0, bool __state, ref Task __result)
             {
                 RollBatch batch = Rolling.Value;
-                if (batch == null || __0 == null || __0.Count == 0 || !ReferenceEquals(__0[0], batch.Action.RollDice) ||
-                    !batch.IsCurrent) return;
-                __result = ReadAfterRoll(__result, batch, __0);
+                if (batch == null || ValennaHunt.IsExecution(batch.Action) || __0 == null || __0.Count == 0 || GuardRoll.Value.First != null || !batch.IsCurrent) return;
+                if (__state || ReferenceEquals(__0[0], batch.Action.RollDice))
+                    __result = ReadAfterRoll(__result, batch, __0);
+                else if (batch.Defences?.Contains(__0[0]) == true)
+                    __result = ReadDefenceOnly(__result, batch, __0);
+            }
+
+            private static async Task ReadDefenceOnly(Task original, RollBatch batch, List<DiceResultData> dice)
+            {
+                await original;
+                foreach (var defence in dice)
+                    if (batch.IsCurrent && defence?.Role != null && defence.OriginExtraAttr == ERoleExtraAttribute.Dodge &&
+                        !defence.IsNoRoll && defence.Result != EDiceResult.None && defence.GetLevel() < EDiceResult.Success.GetLevel() &&
+                        FindGuard(batch, defence.Role) != null)
+                        batch.Attacks[defence.Role] = new DiceResultData { Role = batch.Action.Self, Result = EDiceResult.Success };
             }
 
             private static async Task ReadAfterRoll(Task original, RollBatch batch, List<DiceResultData> rolls)
@@ -387,20 +436,29 @@ namespace ValennaBattle
                 if (!batch.IsCurrent) return;
                 DiceResultData attack = rolls[0];
                 if (attack?.Role != batch.Action.Self) return;
-                if (rolls.Count == 1 && batch.Defences?.Count == 0 && batch.NativeDefences?.Count > 0 && Rolled(attack))
-                    foreach (var die in batch.NativeDefences)
-                        if (CanReact(fight, die.Role)) batch.Attacks[die.Role] = Snapshot(attack);
-
                 for (int index = 1; index < rolls.Count; index++)
                 {
                     DiceResultData defence = rolls[index];
                     BattleRole victim = defence?.Role;
                     if (victim == null || victim.IsAlly == attack.Role.IsAlly || !batch.Action.Targets.Contains(victim)) continue;
-                    batch.Attacks.Remove(victim);
-                    bool lost = Rolled(defence) && attack.GetLevel() > defence.GetLevel() &&
-                        (attack.IsSkillCompareDice || defence.IsSkillCompareDice || defence.OriginExtraAttr == ERoleExtraAttribute.Dodge);
-                    if (Rolled(attack) && (CanReact(fight, victim) || (lost && FindGuard(batch, victim) != null)))
-                        batch.Attacks.Add(victim, Snapshot(attack));
+                    if (defence is UnopposedTarget)
+                    {
+                        batch.Unopposed[victim] = SingleResult(batch.Action, attack.Result, SelfThreshold(batch.Action));
+                        continue;
+                    }
+                    if (defence is CombatDefence && defence.Result != EDiceResult.None && attack.Result != EDiceResult.None &&
+                        !batch.Paired.ContainsKey(victim) && RoundStance(fight, victim).TrySpend())
+                    {
+                        batch.Paired[victim] = new Reaction(victim, true) {
+                            Resolved = true, Held = HoldsAttack(defence.Result, attack.Result)
+                        };
+                        batch.Attacks[victim] = Snapshot(attack);
+                    }
+                    else if (!defence.IsNoRoll && defence.Result != EDiceResult.None && attack.Result != EDiceResult.None &&
+                        attack.GetLevel() > defence.GetLevel() &&
+                        (attack.IsSkillCompareDice || defence.IsSkillCompareDice || defence.OriginExtraAttr == ERoleExtraAttribute.Dodge) &&
+                        FindGuard(batch, victim) != null)
+                        batch.Attacks[victim] = Snapshot(attack);
                 }
             }
         }
@@ -414,6 +472,151 @@ namespace ValennaBattle
             Role = dice.Role, CheckNameKey = dice.CheckNameKey, Result = dice.Result,
             ResultValue = dice.ResultValue, DiceType = dice.DiceType
         };
+
+        private static bool CanCoverStaggeredHit(BattleActiveBehaviorData action, EDiceResult result,
+            List<BattleRole> targets)
+        {
+            if (targets?.Count != 1 || action.Targets?.Count > 1 || action.IsAOEAction ||
+                ValennaHunt.IsExecution(action) || result.GetLevel() < EDiceResult.Success.GetLevel()) return false;
+            var victim = targets[0];
+            return LucioBattle.IsPresent(victim) && victim.IsAlly != action.Self.IsAlly &&
+                (victim.Data.AbnormalState == EAbnormalState.Coma || LucioBattle.Layers(victim, StrikeProfiles.StunnedId) > 0);
+        }
+
+        // 在原生成功/落空分支、选取受击目标和发出招事件之前完成援护。
+        private static async Task ResolveRolledAttack(BattleActiveBehaviorData action, EDiceResult result,
+            List<BattleRole> targets, bool offhand, bool aoe, UnityAction callback, bool pursue,
+            ParamTransmitionData data, bool ignorePursue)
+        {
+            RollBatch rolls = Rolling.Value;
+            if (rolls?.Action != action) rolls = null;
+            if (ValennaHunt.IsExecution(action) || targets == null || targets.Count == 0 ||
+                !(rolls?.IsCurrent ?? Fighting(BattleHelper.FightContent)) || !ValennaPrescience.IsHostileAction(action))
+            {
+                await action.ActionEffectProcess(result, targets, offhand, aoe, callback, pursue, data, ignorePursue);
+                return;
+            }
+
+            var impact = new RollBatch(action, rolls, targets.Count > 1) { Routed = true };
+            var groups = new Dictionary<EDiceResult, List<BattleRole>>();
+            BattleRole protectedAlly = null;
+            BattleRole guard = null;
+            ActionReactions.TryGetValue(action, out RollBatch lifetime);
+            var staggered = CanCoverStaggeredHit(action, result, targets) ? targets[0] : null;
+            if ((staggered == null || FindGuard(impact, staggered) == null) &&
+                !targets.Exists(victim => victim != null && (rolls?.Attacks.ContainsKey(victim) == true ||
+                    rolls?.Unopposed.ContainsKey(victim) == true || lifetime?.Reactions.ContainsKey(victim) == true)))
+            {
+                await action.ActionEffectProcess(result, targets, offhand, aoe, callback, pursue, data, ignorePursue);
+                return;
+            }
+            foreach (var victim in targets)
+            {
+                var actual = victim;
+                var outcome = victim != null && rolls?.Unopposed.TryGetValue(victim, out var single) == true ? single : result;
+                if (victim != null && victim.IsAlly != action.Self.IsAlly)
+                {
+                    DiceResultData attack = null;
+                    rolls?.Attacks.TryGetValue(victim, out attack);
+                    Reaction reaction = null;
+                    if (rolls?.Paired.TryGetValue(victim, out reaction) == true && attack != null)
+                    {
+                        outcome = AttackOutcome(attack.Result, reaction.Held);
+                        if (!reaction.Held) await GrantLayers(victim, ProtectionBuff, 2);
+                    }
+                    else if (!impact.AreaAttack && lifetime != null && lifetime.Reactions.TryGetValue(victim, out var prior) && !prior.Counter)
+                        reaction = prior;
+                    else if (!impact.AreaAttack && (attack != null || victim == staggered) &&
+                        outcome.GetLevel() >= EDiceResult.Success.GetLevel())
+                    {
+                        try
+                        {
+                            await PrepareReaction(impact, victim, attack, supportOnly: true);
+                            impact.Reactions.TryGetValue(victim, out reaction);
+                        }
+                        finally
+                        {
+                            if (impact.Reactions.TryGetValue(victim, out var prepared) && reaction?.Resolved != true)
+                                prepared.Visual?.Dispose();
+                            impact.Reactions.Remove(victim);
+                        }
+                    }
+                    if (reaction?.Resolved == true)
+                    {
+                        lifetime ??= ActionReactions.GetValue(action, key => new RollBatch(key));
+                        lifetime.Reactions[victim] = reaction;
+                        if (reaction.Counter && !lifetime.CountersAfterAction.Contains(reaction)) lifetime.CountersAfterAction.Add(reaction);
+                        if (!reaction.Counter)
+                        {
+                            protectedAlly = victim;
+                            guard = actual = reaction.Defender;
+                            if (reaction.Held) outcome = EDiceResult.Fail;
+                        }
+                        impact.Reactions[actual] = reaction;
+                    }
+                }
+                if (!groups.TryGetValue(outcome, out var list)) groups[outcome] = list = new List<BattleRole>();
+                list.Add(actual);
+            }
+
+            var previous = RoutedImpact.Value;
+            var originalTargets = action.Targets;
+            bool completed = true;
+            try
+            {
+                RoutedImpact.Value = impact;
+                if (guard != null)
+                {
+                    action.Targets = originalTargets.ConvertAll(role => role == protectedAlly ? guard : role);
+                    if (data?.SourceType == ParamTransmitionData.EDataSourceType.Target && data.ParamData is List<BattleRole> list)
+                        data = new ParamTransmitionData { SourceType = data.SourceType, ParamData = list.ConvertAll(role => role == protectedAlly ? guard : role) };
+                }
+                foreach (var group in groups)
+                {
+                    bool done = false;
+                    await action.ActionEffectProcess(group.Key, group.Value, offhand, aoe, () => done = true, pursue, data, ignorePursue);
+                    completed &= done;
+                }
+                if (impact.Pending.Count > 0) await Task.WhenAll(impact.Pending);
+            }
+            finally
+            {
+                if (guard != null) action.Targets = originalTargets;
+                RoutedImpact.Value = previous;
+            }
+            if (completed) callback?.Invoke();
+        }
+
+        private static EDiceResult AttackOutcome(EDiceResult attack, bool held) =>
+            attack.GetLevel() < EDiceResult.Success.GetLevel() ? attack : held ? EDiceResult.Fail : attack;
+
+        [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.Run))]
+        private static class FinishGuardedAction
+        {
+            private static void Prefix(BattleActiveBehaviorData __instance, out BattleActiveBehaviorData __state)
+            {
+                __state = RunningAction.Value;
+                RunningAction.Value = __instance;
+            }
+
+            private static void Postfix(BattleActiveBehaviorData __instance, ref Task __result) =>
+                __result = Finish(__result, __instance);
+
+            private static void Finalizer(BattleActiveBehaviorData __state) => RunningAction.Value = __state;
+
+            private static async Task Finish(Task original, BattleActiveBehaviorData action)
+            {
+                try { await original; }
+                finally
+                {
+                    if (ActionReactions.TryGetValue(action, out var lifetime))
+                    {
+                        ActionReactions.Remove(action);
+                        await FinishImpact(lifetime);
+                    }
+                }
+            }
+        }
 
         internal static async Task PlaySavedImpact(BattleActiveBehaviorData action, Func<Task> play)
         {
@@ -446,14 +649,19 @@ namespace ValennaBattle
             private static void Prefix(List<BattleDiceData> __0)
             {
                 RollBatch batch = Rolling.Value;
-                BattleFightContent fight = BattleHelper.FightContent;
-                if (batch?.IsCurrent != true || __0 == null) return;
+                if (ValennaHunt.IsExecution(batch?.Action) || batch?.IsCurrent != true || __0 == null) return;
                 foreach (BattleDiceData entry in __0)
                 {
                     BattleRole victim = entry?.TargetData?.Role;
                     if (entry?.SelfData?.Role != batch.Action.Self || victim == null ||
-                        victim.IsAlly == batch.Action.Self.IsAlly || !CanReact(fight, victim) || !Rolled(entry.SelfData)) continue;
-                    batch.Attacks[victim] = Snapshot(entry.SelfData);
+                        victim.IsAlly == batch.Action.Self.IsAlly || !Rolled(entry.SelfData)) continue;
+                    if (batch.Paired.ContainsKey(victim)) continue;
+                    // 原版单方攻击可能由预知补一次实际闪避；补骰失败后同样可援护。
+                    bool extraDodgeLost = entry.TargetData.OriginExtraAttr == ERoleExtraAttribute.Dodge &&
+                        Rolled(entry.TargetData) && entry.TargetData.GetLevel() < EDiceResult.Success.GetLevel() &&
+                        batch.NativeDefences?.Exists(die => die?.Role == victim && !die.IsNoRoll) != true;
+                    if (extraDodgeLost && FindGuard(batch, victim) != null)
+                        batch.Attacks[victim] = Snapshot(entry.SelfData);
                 }
             }
         }
@@ -467,7 +675,13 @@ namespace ValennaBattle
             {
                 __state = (true, Impact.Value, null);
                 Impact.Value = null;
+                if (ValennaHunt.IsExecution(__instance)) return;
                 RollBatch batch = Rolling.Value;
+                if (RoutedImpact.Value is RollBatch routed && routed.Action == __instance)
+                {
+                    Impact.Value = routed;
+                    return;
+                }
                 if (__1 == null || __instance.Self == null || !Fighting(BattleHelper.FightContent) ||
                     !ValennaPrescience.IsHostileAction(__instance)) return;
                 if (batch?.Action != __instance || !batch.IsCurrent || __7) batch = null;
@@ -542,9 +756,12 @@ namespace ValennaBattle
                 foreach (Reaction reaction in impact.Reactions.Values)
                     if (reaction.Visual != null) returns.Add(reaction.Visual.Return());
                 await Task.WhenAll(returns);
-                foreach (Reaction reaction in impact.Reactions.Values)
+                IEnumerable<Reaction> counters = impact.CountersAfterAction.Count == 0
+                    ? (IEnumerable<Reaction>)impact.Reactions.Values : impact.CountersAfterAction;
+                foreach (Reaction reaction in counters)
                     if (reaction.Counter && reaction.Resolved && CanAct(impact.Fight, reaction.Defender) &&
-                        LucioBattle.IsPresent(impact.Action.Self) && impact.Countered.Add(reaction.Defender))
+                        LucioBattle.IsPresent(impact.Action.Self) &&
+                        (impact.CountersAfterAction.Count != 0 || impact.Countered.Add(reaction.Defender)))
                         await LucioShows.PlayCounter(reaction.Defender, impact.Action.Self, weakened: !reaction.Held);
             }
             finally
@@ -557,6 +774,7 @@ namespace ValennaBattle
                 {
                     impact.Attacks.Clear();
                     impact.Reactions.Clear();
+                    impact.CountersAfterAction.Clear();
                     impact.Preparation.Clear();
                     impact.Pending.Clear();
                     UnityAction completion = impact.Completion;
@@ -586,6 +804,8 @@ namespace ValennaBattle
                 foreach (var target in targets)
                 {
                     if (target == null || target.IsAlly == attacker.IsAlly) continue;
+                    if (ActionReactions.TryGetValue(_impact.Action, out var decided) &&
+                        (decided.Reactions.ContainsKey(target) || Covering(attacker, target) != null)) continue;
                     if (!_impact.Attacks.ContainsKey(target))
                     {
                         if (!CanReact(_impact.Fight, target)) continue;
@@ -628,6 +848,7 @@ namespace ValennaBattle
         internal static Task PrepareHit(BattleRole attacker, BattleRole victim)
         {
             RollBatch impact = CurrentImpact(attacker);
+            if (impact?.Routed == true) return Task.CompletedTask;
             if (victim == null || impact == null || !impact.Attacks.TryGetValue(victim, out DiceResultData attack) ||
                 !LucioBattle.IsPresent(victim) || ValennaPrescience.SpecialDodgeRequestsNoHit(attacker, victim))
                 return Task.CompletedTask;
@@ -652,12 +873,12 @@ namespace ValennaBattle
             finally { Impact.Value = prior; }
         }
 
-        private static async Task PrepareReaction(RollBatch impact, BattleRole victim, DiceResultData attack)
+        private static async Task PrepareReaction(RollBatch impact, BattleRole victim, DiceResultData attack, bool supportOnly = false)
         {
             BattleFightContent fight = impact.Fight;
-            BattleRole attacker = attack.Role;
-            bool counter = !impact.Countered.Contains(victim) && CanReact(fight, victim) && RoundStance(fight, victim).TrySpend();
-            BattleRole defender = counter ? victim : FindGuard(impact, victim);
+            BattleRole attacker = impact.Action.Self;
+            bool counter = !supportOnly && !impact.Countered.Contains(victim) && CanReact(fight, victim) && RoundStance(fight, victim).TrySpend();
+            BattleRole defender = counter ? victim : supportOnly ? FindGuard(impact, victim) : null;
             if (defender == null) return;
 
             var reaction = new Reaction(defender, counter);
@@ -677,7 +898,13 @@ namespace ValennaBattle
             else impact.Reactions.Add(victim, reaction);
             if (!impact.IsCurrent || !CanAct(fight, defender)) return;
 
-            DiceResultData roll = await RollCombat(defender, attacker);
+            DiceResultData roll = CreateCombat(defender);
+            if (counter) await RollTogether(roll, attacker);
+            else
+            {
+                attack = CreateCombat(attacker);
+                await RollTogether(attack, defender, roll);
+            }
             if (!impact.IsCurrent) return;
             reaction.Resolved = true;
             reaction.Held = HoldsAttack(roll.Result, attack.Result);
@@ -685,6 +912,11 @@ namespace ValennaBattle
             else await ShowCounterDice(defender, roll, attack, reaction.Held, fight);
             roll.ClearDiceCount();
             roll.ClearDiceResultList();
+            if (!counter)
+            {
+                attack.ClearDiceCount();
+                attack.ClearDiceResultList();
+            }
             if (!impact.IsCurrent) return;
             if (roll.Result != EDiceResult.None)
             {
@@ -704,20 +936,47 @@ namespace ValennaBattle
             if (!reaction.Held && counter) await GrantLayers(defender, ProtectionBuff, 2);
         }
 
-        private static async Task<DiceResultData> RollCombat(BattleRole defender, BattleRole attacker)
+        private static DiceResultData CreateCombat(BattleRole role)
         {
-            const EExploreSkill combat = EExploreSkill.Combat;
-            var roll = new DiceResultData
-            {
-                Role = defender, CheckType = EDiceValueType.Skill, CheckId = (int)combat, OriginSkill = combat,
-                CheckNameKey = combat.GetLocalizationKeyData(), IsSkillCompareDice = true,
-                CheckValue = BattleHelper.GetDiceCheckValue(defender, combat, isCompareDice: true)
+            const EExploreSkill skill = EExploreSkill.Combat;
+            return new CombatDefence {
+                Role = role, CheckType = EDiceValueType.Skill, CheckId = (int)skill, OriginSkill = skill,
+                CheckNameKey = skill.GetLocalizationKeyData(), IsSkillCompareDice = true,
+                CheckValue = BattleHelper.GetDiceCheckValue(role, skill, isCompareDice: true)
             };
+        }
+
+        private static async Task RollTogether(DiceResultData first, BattleRole opponent, DiceResultData second = null)
+        {
             var previous = GuardRoll.Value;
-            GuardRoll.Value = (roll, attacker);
-            try { await BattleHelper.UpdateDiceResultData(new List<DiceResultData> { roll }); }
+            GuardRoll.Value = (first, second, opponent);
+            var dice = new List<DiceResultData> { first };
+            if (second != null) dice.Add(second);
+            try { await BattleHelper.UpdateDiceResultData(dice); }
             finally { GuardRoll.Value = previous; }
-            return roll;
+        }
+
+        internal static async Task<EDiceResult> RollCounterAttack(BattleRole actor, BattleRole target)
+        {
+            var attack = CreateCombat(actor);
+            var dodge = new DiceResultData {
+                Role = target, CheckType = EDiceValueType.ExtraAttr, CheckId = (int)ERoleExtraAttribute.Dodge,
+                OriginExtraAttr = ERoleExtraAttribute.Dodge, IsSkillCompareDice = true,
+                CheckNameKey = ERoleExtraAttribute.Dodge.GetLocalizationKeyData(),
+                CheckValue = BattleHelper.GetDiceCheckValue(target, extraType: ERoleExtraAttribute.Dodge, isCompareDice: true)
+            };
+            await RollTogether(attack, target, dodge);
+            var result = AttackOutcome(attack.Result, HoldsAttack(dodge.Result, attack.Result));
+            if (actor.Model is { } model && model != null && model.Hud != null)
+                await PrefabSingleton<UIBattlePanel>.Instance.PlayCompareDiceAnim(attack, dodge, selfCompare: true);
+            else if (BattleHelper.IsInBattle)
+            {
+                if (result.GetLevel() >= EDiceResult.Success.GetLevel()) await LucioBooks.RecoverOnClashWin(actor);
+                else if (HoldsAttack(dodge.Result, attack.Result)) await LucioBooks.RecoverOnClashWin(target);
+            }
+            if (BattleHelper.IsInBattle && LucioBattle.IsPresent(actor) && LucioBattle.IsPresent(target))
+                await LucioBattle.AfterGuardClash(actor, target);
+            return result;
         }
 
         private static bool HoldsAttack(EDiceResult defence, EDiceResult attack) =>
@@ -753,6 +1012,15 @@ namespace ValennaBattle
             private static bool Prefix(BattleRole __0, List<BattleRole> __1, DamageData __2, DamageAdditionalData __3,
                 List<DamageResultData> __4, ref Task __result)
             {
+                if (!_resume && __2 != null && __4 != null && __1?.Count == 1 && __1[0] != null &&
+                    CurrentImpact(__0) is RollBatch routed && routed.Routed &&
+                    routed.Reactions.TryGetValue(__1[0], out var guard) && !guard.Counter)
+                {
+                    __4.Clear();
+                    __4.Add(new DamageResultData { Target = __1[0], DamageValue = BattleHelper.CalculationDamage(__2, __0, __1[0], __3) });
+                    __result = Task.CompletedTask;
+                    return false;
+                }
                 if (_resume || __1 == null || __2 == null || __4 == null ||
                     CurrentImpact(__0) is not RollBatch impact ||
                     !__1.Exists(role => role != null && impact.Attacks.ContainsKey(role))) return true;
@@ -788,6 +1056,41 @@ namespace ValennaBattle
             }
         }
 
+        // 技能事件可能延迟到 ActionEnd 才读取目标。全招沿用第一次援护的结果。
+        [HarmonyPatch(typeof(BattleSkillBaseOption), nameof(BattleSkillBaseOption.GetTargets))]
+        private static class GuardedOptionTargets
+        {
+            private static void Postfix(BattleActiveBehaviorData __0, ref List<BattleRole> __result)
+            {
+                if (__result == null || !ActionReactions.TryGetValue(__0, out var lifetime)) return;
+                foreach (var pair in lifetime.Reactions)
+                {
+                    var guard = pair.Value;
+                    if (guard.Held)
+                    {
+                        if (__result.Contains(pair.Key) || __result.Contains(guard.Defender))
+                            __result = __result.FindAll(role => role != pair.Key && role != guard.Defender);
+                    }
+                    else if (!guard.Counter && __result.Contains(pair.Key))
+                        __result = __result.ConvertAll(role => role == pair.Key ? guard.Defender : role);
+                }
+            }
+        }
+
+        private static Reaction Covering(BattleRole attacker, BattleRole target)
+        {
+            var action = RunningAction.Value;
+            if (action == null || action.Self != attacker || !ActionReactions.TryGetValue(action, out var lifetime)) return null;
+            foreach (var reaction in lifetime.Reactions.Values)
+                if (!reaction.Counter && reaction.Resolved && reaction.Defender == target) return reaction;
+            return null;
+        }
+
+        internal static int RawSupportReduction(BattleRole attacker, BattleRole target, DamageAdditionalData extra) =>
+            extra?.SourceType == EDamageSourceType.BattleSkill ? Covering(attacker, target)?.Reduction ?? 0 : 0;
+
+        internal static bool ReducesDamageDie => DamageDice.ReducesDamageDie;
+
         internal static int AfterManual(int damage) =>
             DamageDice.AfterBook > 0 ? Math.Max(0, damage - DamageDice.AfterBook) : damage;
 
@@ -796,6 +1099,7 @@ namespace ValennaBattle
         {
             [ThreadStatic] private static int _reduce;
             [ThreadStatic] internal static int AfterBook;
+            internal static bool ReducesDamageDie => _reduce > 0 || AfterBook > 0;
 
             private static bool Prefix(BattleRole __1, ref BattleRole __2, DamageAdditionalData __3,
                 ref int __result, out (int dice, int afterBook) __state)
@@ -803,11 +1107,12 @@ namespace ValennaBattle
                 __state = (_reduce, AfterBook);
                 _reduce = 0;
                 AfterBook = 0;
-                if (__2 == null || __3?.SourceType != EDamageSourceType.BattleSkill ||
-                    CurrentImpact(__1) is not RollBatch impact || !impact.Reactions.TryGetValue(__2, out Reaction reaction) ||
-                    !reaction.Resolved) return true;
+                if (__2 == null || __3?.SourceType != EDamageSourceType.BattleSkill) return true;
+                Reaction reaction = null;
+                CurrentImpact(__1)?.Reactions.TryGetValue(__2, out reaction);
+                reaction ??= Covering(__1, __2);
+                if (reaction?.Resolved != true) return true;
 
-                reaction.Calculated = true;
                 if (reaction.Held || (!reaction.Counter && !LucioBattle.IsPresent(reaction.Defender)))
                 {
                     __result = 0;
@@ -853,13 +1158,15 @@ namespace ValennaBattle
             private static void Prefix(BattleRole __0, List<BattleRole> __1, ref EventModifier __2)
             {
                 if (Impact.Value is not RollBatch impact || impact.Action.Self != __0 || __2 == null ||
-                    __1?.Exists(role => role != null && impact.Attacks.ContainsKey(role)) != true)
+                    __1?.Exists(role => role != null && (impact.Attacks.ContainsKey(role) || impact.Reactions.ContainsKey(role))) != true)
                     return;
                 EventModifier original = __2;
                 __2 = async () =>
                 {
                     RollBatch previous = Impact.Value;
+                    var previousAction = RunningAction.Value;
                     Impact.Value = impact;
+                    if (impact.Routed) RunningAction.Value = impact.Action;
                     try
                     {
                         if (!impact.IsCurrent) return;
@@ -868,7 +1175,11 @@ namespace ValennaBattle
                         await original();
                         if (impact.Pending.Count > 0) await Task.WhenAll(impact.Pending);
                     }
-                    finally { Impact.Value = previous; }
+                    finally
+                    {
+                        Impact.Value = previous;
+                        RunningAction.Value = previousAction;
+                    }
                 };
             }
         }
@@ -881,7 +1192,8 @@ namespace ValennaBattle
                 DamageAdditionalData __3, DamageSourceRecord __4, BattleSkillEffectLogData __5, UnityAction __6,
                 ref Task __result)
             {
-                if (__2 == null || __3?.SourceType != EDamageSourceType.BattleSkill || __4?.Source != __0 ||
+                if (__4?.BattleSkill?.Id == StrikeProfiles.ExecutionId || __2 == null ||
+                    __3?.SourceType != EDamageSourceType.BattleSkill || __4?.Source != __0 ||
                     Impact.Value is not RollBatch impact || impact.Action.Self != __0 ||
                     !impact.Attacks.ContainsKey(__instance)) return true;
                 if (impact.IsCurrent && impact.Reactions.TryGetValue(__instance, out Reaction reaction) &&
@@ -891,6 +1203,13 @@ namespace ValennaBattle
                 impact.Pending.Add(__result);
                 return false;
             }
+
+            private static void Postfix(BattleRole __instance, BattleRole __0, Task __result)
+            {
+                if (Impact.Value is RollBatch impact && impact.Routed && impact.Action.Self == __0 &&
+                    impact.Reactions.ContainsKey(__instance) && __result != null && !__result.IsCompleted)
+                    impact.Pending.Add(__result);
+            }
         }
 
         private static async Task ResolveHit(RollBatch impact, BattleRole victim, BattleRole attacker, int damage,
@@ -899,23 +1218,13 @@ namespace ValennaBattle
         {
             await PrepareHit(attacker, victim);
             impact.Reactions.TryGetValue(victim, out Reaction reaction);
-            bool calculated = reaction?.Calculated == true;
-            if (reaction != null) reaction.Calculated = false;
             RollBatch previous = Impact.Value;
             Impact.Value = null;
             try
             {
                 if (!impact.IsCurrent) callback?.Invoke();
-                else if (reaction?.Resolved != true || (reaction.Counter && !reaction.Held))
-                    await victim.OnHit(attacker, damage, damageData, additional, source, log, callback);
-                else if (reaction.Held || !LucioBattle.IsPresent(reaction.Defender)) callback?.Invoke();
-                else
-                {
-                    int transferred = calculated ? damage : LucioManualDefence.BeforeRawGuard(
-                        damage, reaction.Defender, damageData, additional, reaction.Reduction);
-                    await reaction.Defender.OnHit(attacker, transferred, damageData, additional, source, log, callback);
-                    reaction.Visual?.Hold();
-                }
+                else if (reaction?.Held == true) callback?.Invoke();
+                else await victim.OnHit(attacker, damage, damageData, additional, source, log, callback);
             }
             finally { Impact.Value = previous; }
         }
@@ -984,7 +1293,7 @@ namespace ValennaBattle
             private void Pose(string pose, Vector3 direction)
             {
                 _body.flipX = Vector3.Dot(_body.transform.TransformVector(Vector3.right), direction) > 0f;
-                if (!LucioShows.IsPartner(_actor.Role)) return;
+                if (!LucioShows.IsFighter(_actor.Role)) return;
                 if (_actor.Model.PlaySpriteAnim(LucioShows.PosePrefix + pose, 1f) <= 0f) return;
                 var sprites = _actor.Model.SpriteAnim?.CurrentAnimation?.SpriteDatas;
                 Sprite sprite = sprites?.Count > 0 ? sprites[0].Sprite : null;
@@ -1014,12 +1323,18 @@ namespace ValennaBattle
 
             internal async Task ShowDice(DiceResultData defence, DiceResultData attack, bool held)
             {
-                if (!CanPlay()) return;
-                // 只复播原攻击骰的画面，避免原版对抗界面再发一次攻击方检定结束事件。
-                var hud = _actor.Model.Hud;
+                // 无可用援护姿势时仍展示两颗骰。
+                var hud = defence.Role?.Model?.Hud;
                 ShowDefenderResult(hud, defence, attack, held);
+                var enemyHud = attack.Role?.Model?.Hud;
+                ShowDefenderResult(enemyHud, attack, defence, !held);
                 try
                 {
+                    if (!CanPlay())
+                    {
+                        if (hud != null || enemyHud != null) await new WaitForSeconds(0.65f);
+                        return;
+                    }
                     float end = (float)_show["movement"][2][0] / FrameRate;
                     while (CanPlay() && _elapsed < end)
                     {
@@ -1027,7 +1342,11 @@ namespace ValennaBattle
                         await AdvanceFrame(end);
                     }
                 }
-                finally { if (hud != null) hud.ClearDiceShow(); }
+                finally
+                {
+                    if (hud != null) hud.ClearDiceShow();
+                    if (enemyHud != null) enemyHud.ClearDiceShow();
+                }
             }
 
             internal async Task Return()

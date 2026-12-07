@@ -15,7 +15,12 @@ namespace ValennaBattle
     internal static class ValennaBossEncounter
     {
         internal const string ModuleKey = "VALENNABOSS";
+        internal const int LucioBossId = 885220;
+        internal static bool IsLucio(BattleRole role) => role?.Data?.ConfigId == LucioBossId && !role.IsAlly && BattleHelper.Record?.ModuleKey == ModuleKey;
+
         internal const int BossId = 885201;
+        internal const int ClassicBossId = 885227;
+        internal static bool IsValencinaId(int? id) => id is BossId or ClassicBossId;
         internal const int VictoryTraitId = 885203;
         internal const int Gunblade = 885211;
         internal const int Cutlass = 885213;
@@ -29,16 +34,19 @@ namespace ValennaBattle
         private const string WeaponShop = "哈里森军火店";
         private const string MedicineShop = "医院药店";
 
+        private enum Route { Full, Classic }
+
         private sealed class Reception
         {
             internal bool Busy;
+            internal bool ChoosingRoute;
         }
 
         private static readonly ConditionalWeakTable<ModuleRecordData, Reception> Receptions =
             new ConditionalWeakTable<ModuleRecordData, Reception>();
 
         internal static bool IsBoss(BattleRole role) =>
-            BattleHelper.Record?.ModuleKey == ModuleKey && role?.Data?.ConfigId == BossId && !role.IsAlly;
+            BattleHelper.Record?.ModuleKey == ModuleKey && IsValencinaId(role?.Data?.ConfigId) && !role.IsAlly;
 
         private static LocalizationKeyData Text(string zh, string en) =>
             new LocalizationKeyData { InputText = ValennaText.IsEnglish ? en : zh };
@@ -47,7 +55,7 @@ namespace ValennaBattle
             PrefabSingleton<UIMsgConfirmPanel>.Instance.ShowExplain(ValennaText.IsEnglish ? en : zh, "确定");
 
         private static bool IsBanned(RoleLibraryData data) =>
-            data is PartnerLibraryData && data.BaseData?.ConfigId == ValennaPlugin.PartnerId;
+            data is PartnerLibraryData && data.BaseData?.ConfigId is ValennaPlugin.PartnerId or LucioShows.PartnerId;
 
         [HarmonyPatch(typeof(UIRoleSelectPanel), nameof(UIRoleSelectPanel.FreshCards))]
         private static class HidePartner
@@ -102,9 +110,9 @@ namespace ValennaBattle
                 try
                 {
                     var flags = record.MapSaveRecord.ParamDict;
-                    if (flags.ContainsKey(VictoryKey))
+                    if (flags.TryGetValue(VictoryKey, out string victory))
                     {
-                        await EndReception();
+                        await EndReception(RouteFromVictory(victory));
                         return;
                     }
                     if (!flags.ContainsKey(PreparationKey))
@@ -137,7 +145,15 @@ namespace ValennaBattle
                 if (!flags.ContainsKey(PreparationKey) || flags.ContainsKey(VictoryKey)) return;
 
                 var state = Receptions.GetOrCreateValue(record);
-                __result.Options.Add(Option("开始接待", "Begin the Reception", () => BeginBattle(record, state)));
+                if (state.ChoosingRoute)
+                {
+                    __result.Options.Add(Option("完整接待", "Full Reception", () => BeginBattle(record, state, Route.Full)));
+                    __result.Options.Add(Option("直接接待瓦伦希娜", "Face Valencina Directly", () => BeginBattle(record, state, Route.Classic)));
+                    __result.Options.Add(Option("返回准备", "Back to Preparations", () => SetRouteMenu(record, state, false)));
+                    return;
+                }
+
+                __result.Options.Add(Option("开始接待", "Begin the Reception", () => SetRouteMenu(record, state, true)));
                 __result.Options.Add(Option("和黑市商人交易", "Trade with the Black Market Merchant",
                     () => OpenShop(record, state, WeaponShop)));
                 __result.Options.Add(Option("购置药品", "Buy Medicine", () => OpenShop(record, state, MedicineShop)));
@@ -151,6 +167,18 @@ namespace ValennaBattle
                 OptionNameKey = new TextParamPlotViewData { KeyData = Text(zh, en) },
                 Callback = action
             };
+
+        private static async Task SetRouteMenu(ModuleRecordData record, Reception state, bool choosing)
+        {
+            if (state.Busy || !ReferenceEquals(BattleHelper.Record, record)) return;
+            state.Busy = true;
+            try
+            {
+                state.ChoosingRoute = choosing;
+                await ShowOptions();
+            }
+            finally { state.Busy = false; }
+        }
 
         private static async Task OpenShop(ModuleRecordData record, Reception state, string shop)
         {
@@ -187,47 +215,77 @@ namespace ValennaBattle
                 (BattleHelper.MapHero != null && BattleHelper.MapVirtualCam != null);
         }
 
-        private static async Task BeginBattle(ModuleRecordData record, Reception state)
+        // 旧存档用「1」登记胜利，结局沿用当时已显示的「家族肃清者」。
+        private static Route RouteFromVictory(string value) => value == "full" ? Route.Full : Route.Classic;
+
+        private static LocalizationKeyData RoutePrompt(Route route) => route == Route.Full
+            ? Text("完整接待将从卢西奥开始。将他逼至半血后，瓦伦希娜会在下一回合加入。全队共享6层安瓿，瓦伦希娜登场时获得鲜血护盾。开始接待？",
+                "Face Lucio first. When he reaches half HP, Valencina joins next round. Your party shares 6 Ampules and gains Blood Shield when she enters. Begin the reception?")
+            : Text("直接迎战瓦伦希娜。她以80%生命入场，心与狩猎时刻已启用。全队开场获得鲜血护盾，并共享3层安瓿。开始接待？",
+                "Face Valencina alone. She starts at 80% HP with Shin and Time to Hunt active. Your party starts with Blood Shield and shares 3 Ampules. Begin the reception?");
+
+        private static EnterFightOption CreateFight(Route route) => new EnterFightOption
+        {
+            CustomBattleCotent = true,
+            MonsterCfgIds = new List<int> { route == Route.Full ? LucioBossId : ClassicBossId },
+            BattleTriggerKeys = route == Route.Classic
+                ? new List<BattleTriggerKeyData> { new BattleTriggerKeyData { Key = ContinueReception } }
+                : new List<BattleTriggerKeyData>(),
+            BattleSceneKey = "教堂"
+        };
+
+        private static async Task BeginBattle(ModuleRecordData record, Reception state, Route route)
         {
             if (state.Busy || !ReferenceEquals(BattleHelper.Record, record)) return;
-            if (!ValennaBossBattle.HasSlots || Singleton<ResManager>.Instance.CharaFactory.Find(BossId) == null)
-            {
-                await Explain("接待配置未加载。请启用瓦伦希娜和最新版多行动槽。",
-                    "Enable Valencina and the latest Extra Action Slots to start the Reception.");
-                return;
-            }
             state.Busy = true;
             try
             {
-                PrefabSingleton<UIAvgPanel>.Instance.ClearOptionBtns();
-                await new EnterFightOption
+                bool confirmed = false;
+                await PrefabSingleton<UIMsgConfirmPanel>.Instance.ShowOpt(RoutePrompt(route),
+                    Text("开始接待", "Begin Reception"), Text("返回选择", "Back"), () => confirmed = true, null);
+                if (!ReferenceEquals(BattleHelper.Record, record)) return;
+                if (!confirmed)
                 {
-                    CustomBattleCotent = true,
-                    MonsterCfgIds = new List<int> { BossId },
-                    BattleTriggerKeys = new List<BattleTriggerKeyData> { new BattleTriggerKeyData { Key = ContinueReception } },
-                    BattleSceneKey = "教堂"
-                }.Run(BattleHelper.MapHero);
+                    await ShowOptions();
+                    return;
+                }
+                var fight = CreateFight(route);
+                var factory = Singleton<ResManager>.Instance.CharaFactory;
+                if (!ValennaBossBattle.HasSlots || factory.Find(fight.MonsterCfgIds[0]) == null ||
+                    (route == Route.Full && factory.Find(BossId) == null))
+                {
+                    await Explain("接待配置未加载。请启用瓦伦希娜和最新版多行动槽。",
+                        "Enable Valencina and the latest Extra Action Slots to start the Reception.");
+                    if (ReferenceEquals(BattleHelper.Record, record)) await ShowOptions();
+                    return;
+                }
+                PrefabSingleton<UIAvgPanel>.Instance.ClearOptionBtns();
+                await fight.Run(BattleHelper.MapHero);
                 if (!ReferenceEquals(BattleHelper.Record, record)) return;
                 if (!BattleHelper.GameOptionIsBreak && Singleton<GameWorld>.Instance.FightResult == EFightResult.HeroWin)
                 {
-                    record.MapSaveRecord.ParamDict[VictoryKey] = "1";
-                    await EndReception();
+                    record.MapSaveRecord.ParamDict[VictoryKey] = route == Route.Full ? "full" : "classic";
+                    await EndReception(route);
                 }
                 else await ShowOptions();
             }
             finally { state.Busy = false; }
         }
 
-        private static async Task EndReception()
+        private static ModuleClearOption Ending(Route route) => new ModuleClearOption
+        {
+            Localization_Name = route == Route.Full
+                ? Text("完整接待——家族肃清者", "Full Reception — Famiglia Purger")
+                : Text("家族肃清者", "Famiglia Purger"),
+            Localization_Des = Text("接待结束。", "The Reception is over.")
+        };
+
+        private static async Task EndReception(Route route)
         {
             if (BattleHelper.SceneHeroInfo.GetTraitData(VictoryTraitId) == null)
                 await new AddTraitOption { Id = VictoryTraitId }.Run(BattleHelper.MapHero);
             await Singleton<SaveManager>.Instance.AutoSave(true);
-            await new ModuleClearOption
-            {
-                Localization_Name = Text("家族肃清者", "Famiglia Purger"),
-                Localization_Des = Text("接待结束。", "The Reception is over.")
-            }.Run(BattleHelper.MapHero);
+            await Ending(route).Run(BattleHelper.MapHero);
         }
     }
 }

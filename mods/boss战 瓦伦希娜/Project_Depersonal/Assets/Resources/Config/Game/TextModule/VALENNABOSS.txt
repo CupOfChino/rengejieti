@@ -13,7 +13,7 @@
       "StartInterludeInfo": {
         "TarKey": "valenna.boss.preview",
         "SheetKey": "",
-        "InputText": "穿过长廊，进入拇指大厅，挑战瓦伦希娜。",
+        "InputText": "进入拇指大厅，选择由卢西奥开场的完整接待，或直接迎战瓦伦希娜。",
         "Characteristic": null
       },
       "BGM": {

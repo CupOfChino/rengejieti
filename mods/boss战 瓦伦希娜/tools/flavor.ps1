@@ -1,5 +1,7 @@
 # 中文取自本机 9-42 页面中同名被动正文或状态浮窗的棕色斜体段落。英文对应翻译。
 $flavors = [ordered]@{
+    'Trait/885221' = @("与特色的战斗无疑让他变得更强。`n若是能够活下来，并将那份经验作为自身的食粮的话。", 'Fighting a Color has surely made him stronger. If he lives to learn from it.')
+    'Trait/885223' = @("`“现在出手的话，说不定能把她杀掉吧。`”`n`n看着入睡的师父，卢西奥的心中总是浮现出同样的念头。`n没有付诸行动的原因，是限于早已被深深灌输的恐惧，以及被对方从后巷带走的恩情。`n但不断积累的怨恨实在太过深厚。即便嘴上说着会真心服从命令，卢西奥仍在自己心中立下誓言。`n等这场战斗结束，一定要杀了她。连剩下的那只眼睛一起，砍下、刺穿、直到彻底杀死为止。`n浑身淤青的少年眼中，第一次浮现出了活力。", "'If I struck now, perhaps I could kill her.'`nWatching his master sleep, Lucio often thought the same thing. Fear had been beaten into him, and he owed her for taking him out of the Backstreets. Those were the reasons he stayed his hand. Yet the resentment had grown too deep. Even as he pledged obedience aloud, he swore an oath of his own. When this battle was over, he would kill her. He would slash and stab her remaining eye until she was dead. For the first time, life stirred in the eyes of the bruised boy.")
     'Trait/885142' = @(
         '被称为奥丁之眼的这件遗物，实际上是被分为三份的某件遗物的碎片。',
         'The relic known as the Eye of Odin is actually a fragment of another relic that was divided into three pieces.')
@@ -54,6 +56,7 @@ $flavors = [ordered]@{
         'Anyone chosen as a target by the Bognatelli Family will inevitably be hunted.')
 }
 
+$flavors['Trait/885225'] = $flavors['Trait/885155']
 foreach ($entry in $flavors.GetEnumerator()) {
     $row = $tables["Assets/Resources/Config/Game/$($entry.Key).txt"].Data.value
     $field = if ($entry.Key.StartsWith('Trait/')) { $row.Localization_Des } else { $row.Des }

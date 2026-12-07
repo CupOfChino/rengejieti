@@ -48,7 +48,7 @@ namespace ValennaBattle
             int flat = Skill.Id is 885302 or 885303
                 ? (int)Math.Min(2, (ValennaTremor.CountLayers(target) + (long)LucioBattle.Layers(target, StrikeProfiles.BurnId)) / 6)
                 : 0;
-            return _targets[target] = (LucioBattle.Layers(target, LucioKit.DuelBuff), flat);
+            return _targets[target] = (LucioBattle.Layers(target, LucioKit.DuelStatus(Actor)), flat);
         }
 
         private static LucioAttack Start(BattleActiveBehaviorData action) =>
@@ -81,7 +81,7 @@ namespace ValennaBattle
             private static void Prefix(BattleActiveBehaviorData __instance, EDiceResult __0, List<BattleRole> __1)
             {
                 var skill = __instance.BattleSkillData;
-                if (skill == null || !LucioShows.IsAttackSkill(skill.Id) || !LucioShows.IsPartner(__instance.Self) ||
+                if (skill == null || !LucioShows.IsAttackSkill(skill.Id) || !LucioShows.IsFighter(__instance.Self) ||
                     __0.GetLevel() < EDiceResult.Success.GetLevel() || __1 == null) return;
                 var attack = Actions.GetValue(__instance, Start);
                 foreach (BattleRole target in __1)
@@ -99,12 +99,12 @@ namespace ValennaBattle
                 if (__0 == EBattleSkillTrigger.ActionStart)
                 {
                     Actions.Remove(__instance);
-                    if (LucioShows.IsAttackSkill(__instance.BattleSkillData?.Id ?? 0) && LucioShows.IsPartner(__instance.Self))
+                    if (LucioShows.IsAttackSkill(__instance.BattleSkillData?.Id ?? 0) && LucioShows.IsFighter(__instance.Self))
                         Actions.Add(__instance, Start(__instance));
                 }
                 if (__0 != EBattleSkillTrigger.ActionEnd || !Actions.TryGetValue(__instance, out var attack)) return;
                 Actions.Remove(__instance);
-                var victims = __instance.Targets.Where(attack._results.ContainsKey).Distinct().ToArray();
+                var victims = attack._results.Keys.ToArray();
                 __result = Play(__result, __instance, attack, victims);
             }
 
@@ -117,8 +117,9 @@ namespace ValennaBattle
                 if (attack.AreaAttack && attack._huntPrimary != null)
                 {
                     var primary = attack._huntPrimary;
-                    if (primary.Data != null && primary.GetBuff(LucioKit.DuelBuff) != null)
-                        await primary.RemoveBuff(LucioKit.DuelBuff);
+                    int duel = LucioKit.DuelStatus(attack.Actor);
+                    if (primary.Data != null && primary.GetBuff(duel) != null)
+                        await primary.RemoveBuff(duel);
                     ValennaNextRoundBuffs.Queue(attack.Actor, attack.Actor, LucioKit.AttackLevelBuff, applications: 6);
                     ValennaNextRoundBuffs.Queue(attack.Actor, attack.Actor, LucioKit.HasteBuff, applications: 2);
                 }
@@ -126,15 +127,17 @@ namespace ValennaBattle
             }
         }
 
-        internal static LucioAttack Counter(BattleRole actor, BattleRole target, bool weakened)
+        internal static LucioAttack Counter(BattleRole actor, BattleRole target, bool weakened, EDiceResult result)
         {
             var skill = actor.Data.BattleSkills?.Find(entry => entry?.Id == LucioGuard.CounterSkill)
                 ?? new BattleSkillData { Role = actor, Id = LucioGuard.CounterSkill };
             if (skill.Config == null) skill.Reload(actor);
             var attack = new LucioAttack(actor, skill, new[] { target }) { _halfCounter = weakened };
-            attack._results[target] = EDiceResult.Success;
+            if (result.GetLevel() >= EDiceResult.Success.GetLevel()) attack._results[target] = result;
             return attack;
         }
+
+        internal bool Connected(BattleRole target) => _results.ContainsKey(target);
 
         internal int CounterDamage(int points)
         {

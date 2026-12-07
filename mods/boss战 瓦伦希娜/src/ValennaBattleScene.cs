@@ -1,5 +1,6 @@
 using System.IO;
 using System.Reflection;
+using Game;
 using CustomBattleBg;
 using HarmonyLib;
 using UnityEngine;
@@ -11,26 +12,53 @@ namespace ValennaBattle
     {
         private const string Owner = "ttrpg.valenna-battle";
         private const string Scene = "thumbfinger";
+        private const string IntroScene = "thumbfinger-lucio";
+        internal const string IntroTrack = "Battle_Cp9_Boss_1.ogg";
+        internal const string FullTrack = "Battle_Cp9_Boss_1_2.ogg";
+        private static string _assets;
         private const string Action = "装填子弹、切换背景";
         private const string BackgroundFile = "battle_thumb.png";
 
         internal static void Register(string pluginPath)
         {
             string modRoot = Path.GetDirectoryName(Path.GetDirectoryName(pluginPath));
-            string assets = Path.Combine(modRoot, "resource", "battle-scene");
-            DomainApi.RegisterDomain(Owner, Scene, new DomainDefinition
+            _assets = Path.Combine(modRoot, "resource", "battle-scene");
+            RegisterScene(Scene, FullTrack);
+            RegisterScene(IntroScene, IntroTrack);
+        }
+
+        private static void RegisterScene(string id, string track)
+        {
+            DomainApi.RegisterDomain(Owner, id, new DomainDefinition
             {
                 DisplayName = Action,
-                AssetRoot = assets,
+                AssetRoot = _assets,
                 BackgroundPath = BackgroundFile,
-                BgmPath = "Battle_Cp9_Boss_1_2.ogg",
+                BgmPath = track,
                 BgmLoop = true
             });
         }
 
+        internal static void PlayOpening(BattleFightContent fight) =>
+            ValennaReceptionMusic.Begin(fight, Path.Combine(_assets, FullTrack));
+
+        internal static void PlayIntroVisual()
+        {
+            if (DomainApi.PlayVisual(Owner, IntroScene, "卢西奥接待")) AttachBackground();
+        }
+
         internal static void Play()
         {
-            if (!DomainApi.PlayVisual(Owner, Scene, Action)) return;
+            bool applied = ValennaReceptionMusic.Active
+                ? DomainApi.PlayBackground(Owner, Scene, Action)
+                : DomainApi.PlayVisual(Owner, Scene, Action);
+            if (applied) AttachBackground();
+        }
+
+        internal static void PlayFullMusic() => DomainApi.PlayBgm(Owner, Scene, "瓦伦希娜登场");
+
+        private static void AttachBackground()
+        {
             var layerType = typeof(DomainApi).Assembly.GetType("CustomBattleBg.BattleBgLayer");
             if (layerType == null) return;
             object layer = AccessTools.Field(layerType, "_instance")?.GetValue(null);

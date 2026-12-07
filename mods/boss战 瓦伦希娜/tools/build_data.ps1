@@ -164,7 +164,7 @@ foreach ($definition in @(
        '战斗中进行对抗时，获得1层加速的未来。'
        '对抗失败时，移除所有层数。'
        '预知眼未过热时可获得层数，单独闪避成功也可获得1层。'
-       "每层使所有检定的成功区间+$([ValennaBattle.StrikeProfiles]::ForesightRangePerStack)。"
+       "每层使所有检定的成功区间+$([ValennaBattle.StrikeProfiles]::ForesightRangePerStack)，对抗时每层额外+$([ValennaBattle.StrikeProfiles]::ForesightClashRangePerStack)。"
     ) -join "`n"); Links = @([ValennaBattle.StrikeProfiles]::AcceleratedFutureId) },
     @{ Id = [ValennaBattle.StrikeProfiles]::HeartTraitId; Name = '心——瓦伦希娜';
        Desc = $heartRules;
@@ -344,6 +344,7 @@ $eye.ItemName = Text-Data '预知眼'
 $eye.ItemDes = Text-Data '并非像魔法那样预测未来。这只眼睛更接近于通过分析进入视野的一切，预测即将到来的瞬间的计算机。'
 $eyeAssist = '[辅助闪避] 消耗5层充能，获得2颗奖励骰。'
 $imperfectAssist = '[辅助闪避] 消耗5层充能，获得1颗奖励骰。若扣费前不完善的预知眼至少10层，额外获得1颗。'
+$eyeClash = '[对抗时] 获得1颗奖励骰。'
 $eyeText = @(
     '[回合开始] 未处于过热状态，则以[预知]替换你的闪避。'
     '每层充能使所有检定的成功区间+1。与[预知]的额外加成叠加。'
@@ -355,7 +356,8 @@ $eyeText = @(
     '充能耗尽时转为预知眼·过热，闪避获得1颗惩罚骰。'
     '过热期间，每回合开始积累10层，满30层恢复。'
 ) -join "`n"
-$eye.ItemEffectDes = Text-Data $eyeText
+$fullEyeText = "$eyeText`n$eyeClash"
+$eye.ItemEffectDes = Text-Data $fullEyeText
 $eye.IconPath = 'UI/Textures/Icon/Item/valenna_eye_equip_icon'
 $eye.IconPathReference = [ordered]@{ ReferenceType = 1004; Key = 'valenna_eye_equip_icon' }
 $eye.Price = 0
@@ -380,7 +382,7 @@ $eye.EquipmentConfigData.InfoDatas = @()
 $eye.EquipmentConfigData.Arrts = @()
 $eye.EquipmentConfigData.Skills = @()
 $eye.EquipmentConfigData.EnableOverrideDesc = $true
-$eye.EquipmentConfigData.OverrideDesc = Text-Data $eyeText
+$eye.EquipmentConfigData.OverrideDesc = Text-Data $fullEyeText
 Add-Table "Item/$($eye.ItemId)" 'MOD.ItemData' $eye
 
 $eyeMythical = Read-Table 'MythicalItem/2'
@@ -392,7 +394,7 @@ $eyeMythical.IconReference = [ordered]@{ ReferenceType = 1005; Key = 'valenna_ey
 $eyeMythical.ProjectionIconReference = [ordered]@{ ReferenceType = 1005; Key = 'valenna_eye_mythical_projection' }
 $eyeMythical.Localization_Name = $eye.ItemName
 $eyeMythical.Localization_Des = Text-Data '被称为奥丁之眼的这件遗物，实际上是被分为三份的某件遗物的碎片。'
-$eyeMythical.Localization_Effct = Text-Data ("每层充能使所有检定的成功区间+1。`n闪避成功时恢复1点精神值。")
+$eyeMythical.Localization_Effct = Text-Data ("每层充能使所有检定的成功区间+1。`n闪避成功时恢复1点精神值。`n$eyeClash")
 $eyeMythical.DefaultUnLock = $false
 $eyeMythical.TriggerEven.Opts[0].ItemList = @($eye.ItemId)
 $eyeMythical.TriggerEven.Opts[0]._baseKey = [string]$eye.ItemId
@@ -416,7 +418,7 @@ $imperfectText = @(
         else { $_.Replace('与[预知]的额外加成叠加。', '').Replace('预知眼', '不完善的预知眼') }
     })
     $momentaryGain
-    "瞬间的预知每层使所有检定的成功区间+$([ValennaBattle.StrikeProfiles]::ForesightRangePerStack)。"
+    "瞬间的预知每层使所有检定的成功区间+$([ValennaBattle.StrikeProfiles]::ForesightRangePerStack)，对抗时每层额外+$([ValennaBattle.StrikeProfiles]::ForesightClashRangePerStack)。"
     $imperfectBurst
 ) -join "`n"
 $imperfectEye.ItemEffectDes = Text-Data $imperfectText
@@ -538,8 +540,8 @@ $skillRules = @{
         '[暴击命中时] 额外引爆 2 次。'
     )
     885129 = @(
-        '斗殴检定，至少成功｜5 段'
-        '仅限狩猎目标，选择技能时自动选中。目标无法闪避。'
+        '斗殴检定，结果至少为成功｜5 段'
+        '自动锁定狩猎目标。此技能必中且无法取消。跳过所有对抗与闪避（含预知），队友无法代挡。'
         '每段基础伤害为 1。预知眼不足 10 层时没有额外伤害骰。'
         '预知眼达到 10 层掷 1d2，20 层掷 1d4，30 层掷 1d6。'
         '[使用时] 目标燃烧与震颤每合计 6 层，每段伤害+1，至多+2。'
@@ -589,6 +591,7 @@ for ($index = 0; $index -lt $moves.Length; $index++) {
     })
     $skill.MaxSelectCount = 1
     if ($move.Id -eq [ValennaBattle.StrikeProfiles]::ExecutionId) {
+        $skill.CannotBeCancelled = $true
         $skill.BuffsLink += [ValennaBattle.StrikeProfiles]::FocusId
     }
     $skill.UseWeaponSelectCount = $false
@@ -709,7 +712,7 @@ for ($index = 0; $index -lt $names.Count; $index++) {
         885137 { ('最多储存10发。', '[消耗时] 每段只掷1次射击暗骰。', '检定失败也会扣弹。', '[检定成功时] 本段伤害+10%。', '每消耗1发，获得1层呼吸法。' -join "`n") }
         885139 { ('受到标记者的伤害+20%。', '速度高于10时：', '速度-50，最低降至10。', '处置只能锁定狩猎目标。' -join "`n") }
         ([ValennaBattle.StrikeProfiles]::EyeChargeId) {
-            ('充能上限30层。', '每层使所有检定的成功区间+1。', '[回合开始] 未过热时，以[预知]替换闪避。', "[回合开始时] 战斗与探索均恢复$([ValennaBattle.StrikeProfiles]::ChargeRecovery)层充能。", '[受击时] 损失5层充能。', $eyeAssist, '耗尽后转为预知眼·过热。', 'Boss 的充能消耗见「boss战——速战速决」。' -join "`n")
+            ('充能上限30层。', '每层使所有检定的成功区间+1。', $eyeClash, '[回合开始] 未过热时，以[预知]替换闪避。', "[回合开始时] 战斗与探索均恢复$([ValennaBattle.StrikeProfiles]::ChargeRecovery)层充能。", '[受击时] 损失5层充能。', $eyeAssist, '耗尽后转为预知眼·过热。', 'Boss 的充能消耗见「boss战——速战速决」。' -join "`n")
         }
         ([ValennaBattle.StrikeProfiles]::EyeOverheatId) {
             ('[过热期间] 闪避检定获得1颗惩罚骰。', '[回合开始时] 战斗与探索均积累10层。', '达到30层时转回预知眼。' -join "`n")
@@ -717,7 +720,7 @@ for ($index = 0; $index -lt $names.Count; $index++) {
         ([ValennaBattle.StrikeProfiles]::AcceleratedFutureId) {
             (@(
                 '最多5层。每层提供斗殴+1、运动+1。'
-                "每层使所有检定的成功区间+$([ValennaBattle.StrikeProfiles]::ForesightRangePerStack)。"
+                "每层使所有检定的成功区间+$([ValennaBattle.StrikeProfiles]::ForesightRangePerStack)，对抗时每层额外+$([ValennaBattle.StrikeProfiles]::ForesightClashRangePerStack)。"
                 '满5层时，非法术行动的检定获得1颗奖励骰。'
                 '对抗失败时，移除所有层数。'
                 '[攻击时] 每层使下次主动攻击伤害+2.5%，攻击后清空。'
@@ -785,7 +788,7 @@ foreach ($variant in @(
     @{ Original = [ValennaBattle.StrikeProfiles]::AcceleratedFutureId; Id = [ValennaBattle.StrikeProfiles]::MomentaryForesightId
        Name = '瞬间的预知'; Omit = '解兔保留层数，也不触发这项增伤。' },
     @{ Original = [ValennaBattle.StrikeProfiles]::EyeChargeId; Id = [ValennaBattle.StrikeProfiles]::ImperfectEyeChargeId
-       Name = '不完善的预知眼'; Omit = '[回合开始] 未过热时，以[预知]替换闪避。', 'Boss 的充能消耗见「boss战——速战速决」。' },
+       Name = '不完善的预知眼'; Omit = $eyeClash, '[回合开始] 未过热时，以[预知]替换闪避。', 'Boss 的充能消耗见「boss战——速战速决」。' },
     @{ Original = [ValennaBattle.StrikeProfiles]::EyeOverheatId; Id = [ValennaBattle.StrikeProfiles]::ImperfectEyeOverheatId
        Name = '不完善的预知眼·过热'; Omit = @() }
 )) {

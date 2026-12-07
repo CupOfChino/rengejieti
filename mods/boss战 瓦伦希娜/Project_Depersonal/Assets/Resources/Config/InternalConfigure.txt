@@ -171,6 +171,11 @@
             "Ext": ".png"
           },
           {
+            "Key": "lucio_power_down_icon",
+            "Path": "Resources/Texture/BuffIcon/lucio_power_down_icon",
+            "Ext": ".png"
+          },
+          {
             "Key": "lucio_tendon_icon",
             "Path": "Resources/Texture/BuffIcon/lucio_tendon_icon",
             "Ext": ".png"

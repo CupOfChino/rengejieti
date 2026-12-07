@@ -29,7 +29,7 @@
       "Localization_Effct": {
         "TarKey": "valenna.MythicalItem.885112.Localization_Effct",
         "SheetKey": "",
-        "InputText": "每层充能使所有检定的⁣成功区间+1⁤。\n闪避成功时恢复⁣1点精神值⁤。",
+        "InputText": "每层充能使所有检定的⁣成功区间+1⁤。\n闪避成功时恢复⁣1点精神值⁤。\n<color=#55D8EF>[对抗时]</color> 获得⁣1颗奖励骰⁤。",
         "Characteristic": null
       },
       "TriggerEven": {

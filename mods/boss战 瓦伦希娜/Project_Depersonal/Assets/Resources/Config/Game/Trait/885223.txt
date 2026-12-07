@@ -1,0 +1,40 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 885223,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "valenna.Trait.885223.Localization_Name",
+        "SheetKey": "",
+        "InputText": "拼死奋战",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "valenna.Trait.885223.Localization_Des",
+        "SheetKey": "",
+        "InputText": "<color=#55D8EF>[瓦伦希娜登场时]</color> 获得⁣2层<color=#8CD6EB>守护</color>⁤，自身行动槽变为3个。\n<color=#55D8EF>[此后每回合开始时]</color> 获得⁣1层<color=#8CD6EB>援护防御</color>⁤。\n\n<color=#B48559><i>「现在出手的话，说不定能把她杀掉吧。」\n\n看着入睡的师父，卢西奥的心中总是浮现出同样的念头。\n没有付诸行动的原因，是限于早已被深深灌输的恐惧，以及被对方从后巷带走的恩情。\n但不断积累的怨恨实在太过深厚。即便嘴上说着会真心服从命令，卢西奥仍在自己心中立下誓言。\n等这场战斗结束，一定要杀了她。连剩下的那只眼睛一起，砍下、刺穿、直到彻底杀死为止。\n浑身淤青的少年眼中，第一次浮现出了活力。</i></color>",
+        "Characteristic": null
+      },
+      "BuffsLink": [
+        885336,
+        885335
+      ],
+      "Terms": [],
+      "CreateEvent": {
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "Inherent": [],
+        "Triggers": []
+      },
+      "WakeEvent": null
+    }
+  }
+}

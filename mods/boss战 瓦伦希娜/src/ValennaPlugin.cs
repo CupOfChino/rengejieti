@@ -14,7 +14,7 @@ namespace ValennaBattle
 {
     [BepInDependency("codex.depersonal.xineditor", BepInDependency.DependencyFlags.HardDependency)]
     [BepInDependency("codex.depersonal.custombattlebg", BepInDependency.DependencyFlags.HardDependency)]
-    [BepInPlugin("ttrpg.valenna-battle", "boss战 瓦伦希娜", "0.5.41")]
+    [BepInPlugin("ttrpg.valenna-battle", "boss战 瓦伦希娜", "0.6.6")]
     [BepInDependency("codex.depersonal.duoactionslot", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("codex.depersonal.attacktargetvisualizer", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class ValennaPlugin : BaseUnityPlugin
@@ -42,12 +42,14 @@ namespace ValennaBattle
         {
             ValennaEyeEquipment.ListenForModuleEntry();
             ValennaEventAudio.Update();
+            ValennaReceptionMusic.Update();
         }
 
         private void LateUpdate() => LucioShows.UpdateIdle();
 
         private void OnDestroy()
         {
+            ValennaReceptionMusic.End();
             ValennaEyeEquipment.StopListening();
             ValennaBossBattle.UnregisterSlots();
             ValennaEventAudio.Clear();
@@ -128,7 +130,7 @@ namespace ValennaBattle
         }
 
         [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.TriggerBuffs), new[] { typeof(EBuffTriggerType), typeof(object[]) })]
-        private static class BattleSetup
+        internal static class BattleSetup
         {
             private static void Postfix(BattleRole __instance, EBuffTriggerType __0, ref Task __result)
             {
@@ -183,6 +185,7 @@ namespace ValennaBattle
             {
                 await original;
                 if (!StrikeSequence.CanHit(role)) return;
+                await ValennaBossBattle.StartHuntIfDue(role);
                 await BattleDialogue.BeforeRound(role);
                 await ValennaPrescience.RestoreEye(role);
                 await ValennaHunt.BeforeRound(role);
@@ -207,6 +210,22 @@ namespace ValennaBattle
                 await original;
                 await ValennaBattleStatus.DecayBreath(role);
                 await ValennaTremor.RoundEnd(role);
+            }
+
+            internal static async Task ShowHeart(BattleRole role)
+            {
+                var factory = Singleton<ResManager>.Instance.BuffFactory;
+                var heart = factory.GetConfig(CustomHeartId);
+                if (heart?.UseFxPrefab?.UseFrameEffect != true ||
+                    string.IsNullOrEmpty(heart.UseFxPrefab.EffectName)) return;
+                var preview = factory.GetData(HeartPreviewId);
+                if (preview?.Config == null) return;
+                if (role.GetBuff(CustomHeartId) != null)
+                    await role.RemoveBuff(CustomHeartId, showChangeTip: false);
+                preview.Config.FxPlayType = heart.FxPlayType;
+                preview.Config.UseFxPrefab = heart.UseFxPrefab;
+                preview.Config.IconPathReference = heart.IconPathReference;
+                await role.AddBuff(role, preview, showChangeTip: false);
             }
 
             private static async Task InitializeBattleRole(Task original, BattleRole role)
@@ -237,21 +256,10 @@ namespace ValennaBattle
                         skill?.Config != null && StrikeSequence.Clips.ContainsKey(skill.Id));
                     Instance.Report($"巴勒莫之剑攻击栏已准备 {ready}/{StrikeSequence.Clips.Count} 条");
 
-                    if ((!isBoss && !IsValennaPartner(role)) || role.IsDeath || role.GetBuff(HeartPreviewId) != null)
+                    if ((isBoss && role.GetTraitData(StrikeProfiles.HeartTraitId) == null) || (!isBoss && !IsValennaPartner(role)) || role.IsDeath || role.GetBuff(HeartPreviewId) != null)
                         return;
 
-                    var factory = Singleton<ResManager>.Instance.BuffFactory;
-                    var heart = factory.GetConfig(CustomHeartId);
-                    if (heart?.UseFxPrefab?.UseFrameEffect != true ||
-                        string.IsNullOrEmpty(heart.UseFxPrefab.EffectName)) return;
-                    var preview = factory.GetData(HeartPreviewId);
-                    if (preview?.Config == null) return;
-                    if (role.GetBuff(CustomHeartId) != null)
-                        await role.RemoveBuff(CustomHeartId, showChangeTip: false);
-                    preview.Config.FxPlayType = heart.FxPlayType;
-                    preview.Config.UseFxPrefab = heart.UseFxPrefab;
-                    preview.Config.IconPathReference = heart.IconPathReference;
-                    await role.AddBuff(role, preview, showChangeTip: false);
+                    await ShowHeart(role);
                 }
                 catch (Exception error)
                 {
@@ -406,6 +414,19 @@ namespace ValennaBattle
                     dice.CheckValue = UnityEngine.Mathf.Clamp((int)(combined * __0.CheckValueRatio),
                         dice.MinCheckValue, dice.MaxCheckValue);
                 }
+            }
+        }
+
+        [HarmonyPatch(typeof(BattleSkillData), nameof(BattleSkillData.GetDiceCheckData))]
+        private static class ExecutionDice
+        {
+            [HarmonyPriority(Priority.Last)]
+            private static void Postfix(BattleSkillData __instance, DiceCheckData __result)
+            {
+                if (__instance.Id != StrikeProfiles.ExecutionId || __result == null) return;
+                __result.TargetData = null;
+                __result.DefenceType = EBattleDefenceType.None;
+                __result.IsCompareDice = false;
             }
         }
 

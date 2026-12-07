@@ -72,6 +72,12 @@ $buffSpecs = @(
     @{ Id = 885331; Name = '决斗高潮'; En = 'Duel Climax'; Key = 'lucio_duel_icon'; File = '15px-决斗高潮.png'; Max = 5; Effect = 1;
         Text = '上限5层。卢西奥与带有决斗高潮的敌人交战时，按其层数获得巴勒莫剑术的加成。';
         RuleEn = 'Maximum 5 stacks. Lucio gains Palermo Swordsmanship bonuses based on the stacks of Duel Climax on the enemy he engages.' },
+    @{ Id = 885338; Name = '决斗高潮'; En = 'Duel Climax'; Key = 'lucio_duel_icon'; Max = 5; Effect = 2;
+        Text = '负面状态，上限5层。卢西奥与带有决斗高潮的敌人交战时，按其层数获得巴勒莫剑术的加成。';
+        RuleEn = 'Negative status. Maximum 5 stacks. Lucio gains Palermo Swordsmanship bonuses based on the stacks of Duel Climax on the enemy he engages.' },
+    @{ Id = 885339; Name = '威力降低'; En = 'Power Down'; Key = 'lucio_power_down_icon'; File = 'PowerDown.png'; Max = 0; Effect = 2;
+        Text = "每层使造成的伤害-1、对抗判定成功区间-5。`n[回合结束时] 移除全部层数。";
+        RuleEn = "Each stack reduces damage dealt by 1 and the success range of clash checks by 5.`n[Turn End] Remove all stacks." },
     @{ Id = 885332; Name = '肌腱切断'; En = 'Severed Tendon'; Key = 'lucio_tendon_icon'; File = 'SeveredTendon.png'; Max = 3; Effect = 2;
         Text = ('上限3层。造成的伤害-1，判定成功区间-5。每层使运动-5、斗殴-2。', '[回合结束时] 减少1层。' -join "`n");
         RuleEn = "Maximum 3 stacks. Damage dealt -1 and check success range -5. Each stack reduces Athletics by 5 and Brawl by 2.`n[Turn End] Lose 1 stack." },
@@ -96,9 +102,11 @@ foreach ($spec in $buffSpecs) {
     $buff.MaxLayer = $spec.Max
     $buff.Arrts = @()
     $buff.Events = @()
-    $icon = if ($spec.File -like '15px-*') { Join-Path $chapterAssets.FullName $spec.File }
-        else { Join-Path $source "状态图标/$($spec.File)" }
-    Lucio-Image $icon 'BuffIcon' '1007' $spec.Key
+    if ($spec.File) {
+        $icon = if ($spec.File -like '15px-*') { Join-Path $chapterAssets.FullName $spec.File }
+            else { Join-Path $source "状态图标/$($spec.File)" }
+        Lucio-Image $icon 'BuffIcon' '1007' $spec.Key
+    }
     Stage-Table "Buff/$($buff.Id)" $record
 }
 

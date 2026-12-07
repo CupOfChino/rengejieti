@@ -109,14 +109,21 @@ namespace ValennaBattle
             var rolls = CurrentDice.Value;
             if (dice.IsSkillCompareDice || rolls == null || rolls.Count < 2) return false;
             var attack = rolls[0];
-            var action = attack?.Role?.CurrentBehaviourData;
+            var action = ActiveAttack.Value?.Action;
+            if (action?.Self != attack?.Role || action == null) action = attack?.Role?.CurrentBehaviourData;
             if (attack == null || attack.IsNoRoll || action?.IsRunning != true ||
-                !ReferenceEquals(action.RollDice, attack) || !IsHostileAction(action)) return false;
+                !ReferenceEquals(action.RollDice, attack) || ValennaHunt.IsExecution(action) || !IsHostileAction(action)) return false;
             bool attacking = ReferenceEquals(dice, attack);
             return rolls.Exists(defence => defence?.Role != null && !defence.IsSkillCompareDice &&
-                IsDodge(defence) && defence.Role.IsAlly != attack.Role.IsAlly && action.Targets.Contains(defence.Role) &&
+                (IsDodge(defence) || LucioGuard.IsMeasuredDefence(defence)) && defence.Role.IsAlly != attack.Role.IsAlly && action.Targets.Contains(defence.Role) &&
                 (attacking || ReferenceEquals(dice, defence)));
         }
+
+        // 明示对抗既有同批掷出的双方骰，也有援护拿先前的攻击骰作比较的情形。
+        private static bool HasClashOpponent(BattleRole role, List<DiceResultData> rolls) =>
+            rolls?.Exists(die => die?.Role != null && die.Role != role && !die.IsNoRoll &&
+                die.CheckType != EDiceValueType.None) == true ||
+            rolls?.Exists(die => die?.Role == role && LucioGuard.OpponentOf(die) != null) == true;
 
         private static bool IsAttackContact(DamageAdditionalData data) =>
             data?.SourceType is not (EDamageSourceType.Buff or EDamageSourceType.DamageAttrInteraction);
@@ -310,7 +317,7 @@ namespace ValennaBattle
             private static void Postfix(BattleActiveBehaviorData __instance, List<DiceResultData> __0,
                 bool __2, ref Task __result)
             {
-                if (__2 && __0 != null && Attacks.TryGetValue(__instance, out IncomingAttack watch))
+                if (__2 && __0 != null && !ValennaHunt.IsExecution(__instance) && Attacks.TryGetValue(__instance, out IncomingAttack watch))
                     __result = AddDice(__result, __instance, watch, __0);
             }
 
@@ -430,7 +437,7 @@ namespace ValennaBattle
                         attack.Result == EDiceResult.None || defence.Result == EDiceResult.None ||
                         target.IsAlly == attack.Role.IsAlly || !action.Targets.Contains(target) ||
                         !(defence.IsSkillCompareDice || attack.IsSkillCompareDice ||
-                          (IsDodge(defence) && IsHostileAction(action)))) continue;
+                          ((IsDodge(defence) || LucioGuard.IsMeasuredDefence(defence)) && IsHostileAction(action)))) continue;
                     if (state != null) state.RollWasOpposed = true;
                     await LucioBattle.AfterClash(action, attack.Role, target);
 
@@ -850,6 +857,11 @@ namespace ValennaBattle
                 CheckDetailAdditionalData __4, List<CheckDetailData> __result)
             {
                 if (__0?.Data == null || __result == null) return;
+                // 明示对抗的战斗骰和探索骰都从此处计算；普通攻击对闪避在实际投骰时识别。
+                if (__4?.IsSkillCompareCheck == true && (CurrentDice.Value == null || HasClashOpponent(__0, CurrentDice.Value)) &&
+                    ValennaEyeEquipment.IsWorn(__0) &&
+                    !__0.Data.CheckDisableRewardDice(__1, __2))
+                    __result.Add(BuffDetail(__0, IsOverheated(__0) ? OverheatId(__0) : ChargeId(__0), 1));
                 if (!_previewAction.HasValue) return;
                 bool magic = _previewAction == EBattleActionType.Magic || __4?.MagicSkillData != null;
                 int reward = AcceleratedFuture.RewardDice(__0, magic);
@@ -884,6 +896,8 @@ namespace ValennaBattle
                         ? defence.RollRangeBonus : CheckBonus(dice.Role, withPrescience: IsDodge(dice) && BattleHelper.IsInBattle);
                     bonus += LucioBattle.CheckBonus(dice.Role, dice.CheckType, dice.CheckId, LucioBattle.CheckOpponent(dice, __0));
                     bonus += LucioBattle.SkillCheckBonus(dice, __0);
+                    if (dice.IsSkillCompareDice ? HasClashOpponent(dice.Role, __0) : IsOrdinaryOpposedRoll(dice))
+                        bonus += AcceleratedFuture.RangeBonus(dice.Role, clashOnly: true) - 5 * LucioBattle.Layers(dice.Role, LucioKit.PowerDownBuff);
                     if (!BattleRanges.TryGetValue(dice, out CheckRange range))
                     {
                         if (bonus == 0) continue;
@@ -952,6 +966,8 @@ namespace ValennaBattle
                 if (__0 == null || __0.RollType == EDiceValueType.None || (__0.UsShopConfig && __0.Source == null)) return;
                 BattleRole role = __0.Source ?? BattleHelper.SceneHeroInfo;
                 int layers = CheckBonus(role) + LucioBattle.CheckBonus(role, __0.RollType, __0.RollId);
+                if (__0.CheckDetailAddData?.IsSkillCompareCheck == true)
+                    layers += AcceleratedFuture.RangeBonus(role, clashOnly: true) - 5 * LucioBattle.Layers(role, LucioKit.PowerDownBuff);
                 if (layers == 0) return;
                 var range = new CheckRange(__0.CheckValue);
                 __0.CheckValue = range.Apply(__0.CheckValue, layers);
@@ -973,7 +989,8 @@ namespace ValennaBattle
                     (action.MagicData != null || action.ActionType == EBattleActionType.Magic);
                 int reward = AcceleratedFuture.RewardDice(role, magic) +
                     LucioBattle.RewardDice(role, LucioBattle.CheckOpponent(__instance, CurrentDice.Value));
-                if (IsOrdinaryOpposedRoll(__instance)) reward += LucioBooks.OrdinaryClashDice(role);
+                if (IsOrdinaryOpposedRoll(__instance))
+                    reward += LucioBooks.OrdinaryClashDice(role) + (ValennaEyeEquipment.IsWorn(role) ? 1 : 0);
                 int penalty = 0;
                 if (IsDodge(__instance) && ValennaEyeEquipment.HasEquippedEye(role))
                 {

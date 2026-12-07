@@ -1,0 +1,56 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 885224,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "valenna.Trait.885224.Localization_Name",
+        "SheetKey": "",
+        "InputText": "速战速决（卢西奥）",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "valenna.Trait.885224.Localization_Des",
+        "SheetKey": "",
+        "InputText": "⁣最大生命值+100⁤，意志和意志上限⁣+100⁤。免疫<color=#D196C7>昏迷</color>（眩晕）、<color=#D196C7>魅惑</color>、<color=#D196C7>恐惧</color>和骨折。\n受到的负面状态⁣伤害-80%⁤，受到的法术⁣伤害-50%⁤。\n<color=#55D8EF>[战斗开始时]</color> 自身行动槽⁣+1⁤，每有1名非召唤物敌人，再获得1个行动槽。敌方行动顺位第一的角色行动槽⁣+1⁤，持续至战斗结束。",
+        "Characteristic": null
+      },
+      "BuffsLink": [
+        101,
+        113,
+        128
+      ],
+      "Terms": [],
+      "CreateEvent": {
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "Inherent": [
+          {
+            "__type": "MOD.TraitEvent.Trait_ImmuneBuffOption,Assembly-CSharp",
+            "Data": {
+              "IsOpen": true,
+              "BuffType": 0,
+              "BuffEffectType": 0,
+              "BuffList": [
+                101,
+                105,
+                113,
+                128
+              ]
+            }
+          }
+        ],
+        "Triggers": []
+      },
+      "WakeEvent": null
+    }
+  }
+}

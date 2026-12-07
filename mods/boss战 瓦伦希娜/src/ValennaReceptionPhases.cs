@@ -1,0 +1,318 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Game;
+using HarmonyLib;
+using MOD;
+
+namespace ValennaBattle
+{
+    internal static partial class ValennaBossBattle
+    {
+        private const string HalfHealthKey = "valenna.reception.hardfight";
+        private static readonly int[][] Disciple = {
+            new[] { 885304, 885302, 885305 }, new[] { 885303, 885303, 885305 },
+            new[] { 885302, 885302, 885305 }, new[] { 885303, 885302, 885301 }
+        };
+        private static readonly int[] DiscipleSpecial = { 885304, 885303, 885305 };
+        private static readonly int[] DiscipleFourthWithTeacher = { 885303, 885302 };
+        private static readonly int[][] Duo = {
+            new[] { 885128, 885126, 885121 }, new[] { 885126, 885126, 885121 },
+            new[] { 885128, 885127, 885124 }, new[] { 885127, 885127, 885127 }
+        };
+        private static int[] NextLucioMoves(Encounter state, bool marked)
+        {
+            bool resting = state.LastSpecialRound == state.LucioRound - 1;
+            if (marked && !resting)
+            {
+                state.LastSpecialRound = state.LucioRound;
+                return DiscipleSpecial;
+            }
+            int index = state.LucioIndex++ % Disciple.Length;
+            if (resting && Array.IndexOf(Disciple[index], LucioActions.Deer) >= 0)
+                index = state.LucioIndex++ % Disciple.Length;
+            return state.Joined && index == 3 ? DiscipleFourthWithTeacher : Disciple[index];
+        }
+
+        // 从多行动槽读取当前各来源合计，暂时排除本接待提供者，避免重复计入自身。
+        [ThreadStatic] private static bool _readingBaseSlots;
+        private static Func<BattleRole, int> _baseCount;
+        private static int ReceptionSlots(Encounter state, BattleRole role)
+        {
+            if (role == null || _readingBaseSlots) return 0;
+            if (state.Classic)
+                return role == state.Boss ? 1 + state.Foes : role == state.OpeningOpponent ? 1 : 0;
+            if (!state.Joined)
+                return role == state.Lucio ? 1 + state.Foes : role == state.OpeningOpponent ? 1 : 0;
+            if (role == state.Lucio) return state.LucioBonusAtJoin;
+            if (role == state.Boss) return state.FatherBonusSlots;
+            return (role == state.OpeningOpponent ? 1 : 0) + (role == state.FatherSlotRecipient ? 1 : 0);
+        }
+
+        // 发槽对象在登场时确定。阵亡触发只重新比较父辈一方的补偿。
+        private static void CaptureFatherSlots(BattleFightContent fight, Encounter state, bool atEntry)
+        {
+            _readingBaseSlots = true;
+            try
+            {
+                int BaseSlots(BattleRole actor) => _baseCount?.Invoke(actor) ?? 1;
+                var players = fight.Allies.Where(IsActiveFoe).Select(role => (Role: role,
+                    Slots: BaseSlots(role) + (role == state.OpeningOpponent ? 1 : 0))).ToList();
+                if (atEntry)
+                {
+                    state.FatherSlotRecipient = players.OrderBy(p => p.Slots)
+                        .ThenByDescending(p => p.Role.Data.Speed).ThenByDescending(p => p.Role.PositionInBattle)
+                        .Select(p => p.Role).FirstOrDefault();
+                    state.LucioBonusAtJoin = Math.Max(0, 3 - BaseSlots(state.Lucio));
+                }
+                int enemies = players.Sum(p => p.Slots + (p.Role == state.FatherSlotRecipient ? 1 : 0));
+                int friends = fight.CurWaveEnemies.Where(r => IsActiveFoe(r) && !(state.Fallen && r == state.Lucio))
+                    .Sum(r => r == state.Lucio ? 3 : BaseSlots(r)) + 2;
+                state.FatherBonusSlots = FatherExtraSlots(friends, enemies, atEntry ? 0 : state.LastLucioSlots);
+            }
+            finally { _readingBaseSlots = false; }
+        }
+
+        private static int FatherExtraSlots(int friends, int opponents, int fallenSlots) =>
+            2 + (friends >= opponents ? 0 : fallenSlots == 0 ? 1 : (fallenSlots + 1) / 2);
+
+        // 同时存在其他加槽来源时，父辈登场后的三槽仍是绝对槽数。
+        [HarmonyPatch]
+        private static class FixedDiscipleSlots
+        {
+            private static IEnumerable<System.Reflection.MethodBase> TargetMethods()
+            {
+                var method = AccessTools.Method("DuoActionSlot.SlotManager:CalcTargetCount");
+                if (method != null) yield return method;
+            }
+
+            private static void Postfix(BattleRole __0, ref int __result)
+            {
+                if (!_readingBaseSlots && ValennaBossEncounter.IsLucio(__0) &&
+                    FindEncounter() is Encounter state && state.Joined) __result = 3;
+            }
+        }
+
+        internal static bool DeerResting(BattleFightContent fight, BattleRole owner) =>
+            fight != null && Encounters.TryGetValue(fight, out var state) &&
+            state.Lucio == owner && state.LastSpecialRound == fight.Round - 1;
+
+        internal static bool FightingAlone(BattleFightContent fight, BattleRole source) =>
+            source != null && fight != null && Encounters.TryGetValue(fight, out var state) &&
+            state.Lucio == source && !state.Joined;
+
+        [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.TriggerBuffs), new[] { typeof(EBuffTriggerType), typeof(object[]) })]
+        private static class DiscipleReception
+        {
+            private static void Postfix(BattleRole __instance, EBuffTriggerType __0, ref Task __result)
+            {
+                if (!ValennaBossEncounter.IsLucio(__instance) || FindEncounter() is not Encounter state) return;
+                if (__0 == EBuffTriggerType.BattleStart && !state.Started)
+                {
+                    state.Started = true;
+                    __result = Start(__result, state, __instance, BattleHelper.FightContent);
+                }
+                else if (__0 == EBuffTriggerType.BeforeRoundStart && !state.Fallen)
+                {
+                    int round = BattleHelper.FightContent.Round;
+                    if (state.LastDiscipleStart == round) return;
+                    state.LastDiscipleStart = round;
+                    __result = RoundStart(__result, state, __instance, round);
+                }
+            }
+
+            private static async Task Start(Task original, Encounter state, BattleRole role, BattleFightContent fight)
+            {
+                await original;
+                ValennaBattleScene.PlayOpening(fight);
+                _ = ValennaEventAudio.Prepare();
+                _ = WarmReinforcement(fight, state);
+                await LucioShows.BindSkills(role);
+                int max = role.Data.Hp.MaxValue;
+                role.Data.AddHpBottomLimit((max + 1) / 2, HalfHealthKey);
+                int loss = max - (int)(max * 4L / 5);
+                await role.Data.ChangeAttr(true, new ChangeAttrData(ERoleExtraAttribute.CurrentHp, (-loss).ToString()),
+                    playAnim: false, showChangeTip: false);
+                await GrantReceptionSupport(state);
+            }
+
+            private static async Task RoundStart(Task original, Encounter state, BattleRole role, int round)
+            {
+                await original;
+                if (!IsActiveFoe(role) || !ReferenceEquals(state, FindEncounter())) return;
+                if (round >= 1 && round <= 3) await LucioGuard.GrantLayers(role, LucioKit.PowerDownBuff, 3);
+                if (state.Joined) await LucioGuard.GrantLayers(role, LucioGuard.SupportBuff, 1);
+            }
+        }
+
+        private static async Task WarmReinforcement(BattleFightContent fight, Encounter state)
+        {
+            try
+            {
+                await new UnityEngine.WaitForEndOfFrame();
+                var resources = Singleton<ResManager>.Instance;
+                var npc = resources.CharaFactory.Find(ValennaBossEncounter.BossId);
+                var model = npc == null ? null : resources.RoleModelFactory.Find(npc.RoleModeName);
+                if (model == null) return;
+                var seen = new HashSet<string>(StringComparer.Ordinal);
+                foreach (var anim in model.AnimationList)
+                foreach (var frame in anim.SpriteDatas)
+                {
+                    if (state.Joining || state.Joined || !ReferenceEquals(fight, BattleHelper.FightContent) ||
+                        fight.IsFightOver || fight.IsGiveUpBattleBreak || fight.IsRestartBattleBreak) return;
+                    var image = frame?.AnimSprite;
+                    if (image == null || string.IsNullOrEmpty(image.Key) || !seen.Add(image.Key)) continue;
+                    await image.GetRes(null);
+                    if (seen.Count % 2 == 0) await new UnityEngine.WaitForEndOfFrame();
+                }
+            }
+            catch (Exception error) { ValennaPlugin.Instance.Warn($"父辈模型预加载未完成。{error.Message}"); }
+        }
+
+        // 原版 HpBottomLimit 在生命值写入时生效，涵盖护甲结算后的伤害、持续伤害和直接扣血。
+        [HarmonyPatch(typeof(RoleData), nameof(RoleData._ChangeAttr))]
+        private static class HalfHealth
+        {
+            private static void Postfix(RoleData __instance, ChangeAttrData __1, ref Task __result)
+            {
+                if (__1?.RoleExAttr?.Type == ERoleExtraAttribute.CurrentHp && __instance.ConfigId == ValennaBossEncounter.LucioBossId &&
+                    __instance.HpBottomLimit?.SourceKey == HalfHealthKey)
+                    __result = Observe(__result, __instance);
+            }
+            private static async Task Observe(Task original, RoleData data)
+            {
+                await original;
+                var state = FindEncounter();
+                if (state?.Lucio?.Data == data && !state.Joined && state.PendingRound < 0 &&
+                    data.HpBottomLimit?.SourceKey == HalfHealthKey && data.Hp.Value <= data.HpBottomLimit.BottomValue)
+                {
+                    state.PendingRound = BattleHelper.FightContent.Round;
+                    ValennaPlugin.Instance.Report("苦战：卢西奥达到半血，瓦伦希娜将在下一回合登场。");
+                }
+            }
+        }
+
+        [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.OnHit))]
+        private static class ReceptionHit
+        {
+            private static void Postfix(BattleRole __instance, BattleRole __0, DamageAdditionalData __3, ref Task __result, bool __runOriginal)
+            {
+                if (__runOriginal && ValennaBossEncounter.IsBoss(__instance) && __0?.IsAlly == true && __3?.SourceType != EDamageSourceType.Buff)
+                    __result = WakeAfterHit(__result, __instance);
+            }
+            private static async Task WakeAfterHit(Task original, BattleRole boss)
+            {
+                await original;
+                if (IsActiveFoe(boss)) await AwakenHeart(boss);
+            }
+        }
+
+        [HarmonyPatch(typeof(BattleFightContent), nameof(BattleFightContent.EnterPhase))]
+        private static class EnterNextRound
+        {
+            private static bool Prefix(BattleFightContent __instance, EFightPhase __0, ref Task __result)
+            {
+                if (__0 != EFightPhase.PreprepareStage || !Encounters.TryGetValue(__instance, out var state)) return true;
+                state.PlannedActions.Clear();
+                state.SlotTargets.Clear();
+                if (state.Joined)
+                {
+                    if (state.Fallen && !state.HuntActive && __instance.Round >= state.HuntRound &&
+                        !__instance.IsFightOver && IsActiveFoe(state.Boss))
+                        ValennaEventAudio.PlayTransition(true, () => state.Boss);
+                    return true;
+                }
+                if (state.PendingRound < 0 || __instance.Round <= state.PendingRound) return true;
+                if (state.Joining) { __result = state.JoinTask; return false; }
+                state.Joining = true;
+                ValennaEventAudio.PlayTransition(false, () => state.Boss);
+                __result = state.JoinTask = JoinAndPrepare(__instance, state);
+                return false;
+            }
+
+            private static async Task JoinAndPrepare(BattleFightContent fight, Encounter state)
+            {
+                int pos = Enumerable.Range(BattleFightContent.MAX_ONE_SIDE_ROLE_COUNT, BattleFightContent.MAX_ONE_SIDE_ROLE_COUNT)
+                    .First(p => !fight.CurWaveEnemies.Any(r => r.PositionInBattle == p));
+                BattleNpcRole boss = null;
+                await BattleHelper.WorldContent.CurrentActiveRoom.AddBattleNpc(ValennaBossEncounter.BossId, npc => boss = npc);
+                if (boss == null) throw new InvalidOperationException("拇指父辈角色表未能创建战斗角色。");
+                // 原生增援将新建 NPC 记入 TmpEnemies，以便重开或离场时回收地图模型。
+                await boss.Model.MapModel.SetActive(active: false);
+                await fight.AddRoleToCurrentWaveEnemies(boss, pos, isTempRole: true);
+                if (!fight.CurWaveEnemies.Contains(boss)) throw new InvalidOperationException("拇指父辈未能加入当前战场。");
+                state.Boss = boss;
+                state.Joined = true;
+                CaptureFatherSlots(fight, state, atEntry: true);
+                ValennaReceptionMusic.Join(fight);
+                state.Lucio.Data.RemoveHpBottomLimit();
+                // 原生增援只把新角色移到多人阵型。原有卢西奥也要从单人锚点移到同一套阵型。
+                int index = state.Lucio.PositionInBattle - BattleFightContent.MAX_ONE_SIDE_ROLE_COUNT;
+                if (fight.Room.RoomEntity is MOD_Entity_BattleRoom arena)
+                    await arena.SetRole(state.Lucio, false, index, fight.CurWaveEnemies.Count);
+                else if (fight.Room.RoomEntity is MOD_Entity_ExploreRoom room)
+                    await room.SetRole(state.Lucio, false, index, fight.CurWaveEnemies.Count);
+                await boss.TriggerBuffs(EBuffTriggerType.BeforeBattleStart);
+                await boss.TriggerBuffs(EBuffTriggerType.BattleStart);
+                await boss.OnBattleFirstRound();
+                await LucioGuard.GrantLayers(state.Lucio, LucioGuard.ProtectionBuff, 2);
+                await fight.EnterPhase(EFightPhase.PreprepareStage);
+            }
+        }
+
+        private static Task AwakenHeart(BattleRole boss)
+        {
+            var state = FindEncounter();
+            return state?.Boss == boss ? state.HeartActivation ??= InstallHeart(boss) : Task.CompletedTask;
+        }
+
+        private static async Task InstallHeart(BattleRole boss)
+        {
+            if (boss.GetTraitData(StrikeProfiles.HeartTraitId) != null) return;
+            await boss.AddTrait(StrikeProfiles.HeartTraitId, showChangeInfo: false, isInitTrait: true);
+            var heart = boss.GetTraitData(StrikeProfiles.HeartTraitId);
+            if (heart == null) return;
+            heart.CurrentState = ETraitState.Wake;
+            ValennaHeart.RefreshSpeed(boss.Data, heart);
+            await ValennaPlugin.BattleSetup.ShowHeart(boss);
+        }
+
+        [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.SetLiftState))]
+        private static class DiscipleDefeated
+        {
+            private static void Prefix(BattleRole __instance, ELifeState __0, out int __state)
+            {
+                __state = __0 == ELifeState.Death && ValennaBossEncounter.IsLucio(__instance) && !__instance.IsDeath
+                    ? Math.Max(1, _actualSlotCount?.Invoke(__instance) ?? 3) : 0;
+            }
+            private static void Postfix(BattleRole __instance, int __state, ref Task __result)
+            {
+                if (__state > 0) __result = Resolve(__result, __instance, __state);
+            }
+            private static async Task Resolve(Task original, BattleRole lucio, int slots)
+            {
+                await original;
+                var state = FindEncounter();
+                if (!lucio.IsDeath || state == null || state.Lucio != lucio || !state.Joined || state.Fallen) return;
+                state.Fallen = true;
+                state.LastLucioSlots = slots;
+                state.HuntRound = BattleHelper.FightContent.Round + 1;
+                if (IsActiveFoe(state.Boss)) CaptureFatherSlots(BattleHelper.FightContent, state, atEntry: false);
+                if (IsActiveFoe(state.Boss)) await AwakenHeart(state.Boss);
+            }
+        }
+        internal static async Task StartHuntIfDue(BattleRole boss)
+        {
+            if (!ValennaBossEncounter.IsBoss(boss)) return;
+            var fight = BattleHelper.FightContent;
+            if (!Encounters.TryGetValue(fight, out var state) || state.Boss != boss || !state.Fallen ||
+                state.HuntActive || fight.Round < state.HuntRound || fight.IsFightOver || !IsActiveFoe(boss)) return;
+            state.HuntActive = true;
+            await boss.AddTrait(StrikeProfiles.HuntTraitId, showChangeInfo: false, isInitTrait: true);
+            if (ReferenceEquals(fight, BattleHelper.FightContent)) await ValennaHunt.BattleStart(boss);
+        }
+
+        private static Func<BattleRole, int> _actualSlotCount;
+    }
+}

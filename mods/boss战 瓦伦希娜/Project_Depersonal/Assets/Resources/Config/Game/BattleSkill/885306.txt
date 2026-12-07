@@ -16,7 +16,7 @@
       "Description": {
         "TarKey": "valenna.lucio.BattleSkill.885306.Description",
         "SheetKey": "",
-        "InputText": "<color=#8CD6EB>援护防御</color>专用技能\n<color=#55D8EF>[使用时]</color> 获得⁣3层<color=#8CD6EB>守护</color>⁤，以斗殴对抗该次攻击。\n<color=#A8E96D>[对抗胜利]</color> 双方免受该次伤害。自身恢复⁣1点精神值⁤（每场战斗至多⁣2次⁤）。\n<color=#EE827B>[对抗失败]</color> 代替友方承受攻击。该次攻击各段的伤害骰点数减少本次防御骰的点数。\n【I】 ⁣1d4⁤（防御骰）",
+        "InputText": "<color=#8CD6EB>援护防御</color>专用技能\n<color=#55D8EF>[使用时]</color> 获得⁣3层<color=#8CD6EB>守护</color>⁤。敌方出手前，双方重新进行一次斗殴对抗。\n<color=#A8E96D>[对抗胜利]</color> 使敌方该次攻击落空。自身恢复⁣1点精神值⁤（每场战斗至多⁣2次⁤）。\n<color=#EE827B>[对抗失败]</color> 代替友方承受该次攻击。掷一次防御骰，该次攻击每段的伤害骰点数均减少此值。\n【I】 ⁣1d4⁤（防御骰）",
         "Characteristic": null
       },
       "EffectDesc": {

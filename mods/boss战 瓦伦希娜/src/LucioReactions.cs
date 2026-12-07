@@ -26,7 +26,7 @@ namespace ValennaBattle
             BattleFightContent fight = BattleHelper.FightContent;
             if (!StrikeSequence.CanContinueBattle(fight) || !StrikeSequence.HasSprite(__instance)) return;
             BattleRole role = __instance.Role;
-            if (!LucioShows.IsPartner(role) || !LucioBattle.IsPresent(role) || role.Model != __instance) return;
+            if (!LucioShows.IsFighter(role) || !LucioBattle.IsPresent(role) || role.Model != __instance) return;
             _ = Play(__instance, role, fight, key);
         }
 

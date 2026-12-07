@@ -284,7 +284,7 @@ namespace ValennaBattle
                     return;
                 }
                 // 旧副本存档可能用通用角色数据保存伙伴，专用模型键仍可识别。
-                if (ValennaHeart.IsPreset(__instance) || __instance.ConfigId == ValennaBossEncounter.BossId ||
+                if (ValennaHeart.IsPreset(__instance) || ValennaBossEncounter.IsValencinaId(__instance.ConfigId) ||
                     __instance.Custom_RoleModelName == ModelKey ||
                     __instance.Custom_ModelReference?.Key == ModelKey ||
                     __instance.ConfigData?.ModelPathReference?.Key == ModelKey)

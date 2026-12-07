@@ -23,13 +23,6 @@ namespace ValennaBattle
             return (uint)(((ulong)damage * (uint)(100 - percent) + 99) / 100);
         }
 
-        internal static int BeforeRawGuard(int points, BattleRole target, DamageData damage, DamageAdditionalData extra,
-            int guardDie)
-        {
-            int reduced = CalculateIncoming(points, target, damage, extra);
-            return Math.Max(0, reduced - guardDie);
-        }
-
         private static int BeforeDefences(int points, BattleRole target, DamageData damage, DamageAdditionalData extra)
             => LucioGuard.AfterManual(CalculateIncoming(points, target, damage, extra));
 
@@ -45,9 +38,9 @@ namespace ValennaBattle
 
         private static int CalculateIncoming(int points, BattleRole target, DamageData damage, DamageAdditionalData extra)
         {
-            if (points <= 0) return points;
-            uint reduced = ReduceIncoming((uint)points, target, out bool active);
-            if (!active) return points;
+            if (points <= 0 && !LucioGuard.ReducesDamageDie) return points;
+            uint reduced = ReduceIncoming((uint)Math.Max(0, points), target, out bool active);
+            if (!active && !LucioGuard.ReducesDamageDie) return points;
             var counts = Calculated.GetOrCreateValue((object)extra ?? damage);
             var key = (target, damage);
             counts.TryGetValue(key, out int count);
@@ -96,10 +89,11 @@ namespace ValennaBattle
         private static class RawHit
         {
             [HarmonyPriority(Priority.Last)]
-            private static void Prefix(BattleRole __instance, ref int __1, DamageData __2, DamageAdditionalData __3)
+            private static void Prefix(BattleRole __instance, BattleRole __0, ref int __1, DamageData __2, DamageAdditionalData __3)
             {
                 if (!TakeCalculation(__instance, __2, __3) && __1 > 0)
-                    __1 = (int)ReduceIncoming((uint)__1, __instance, out _);
+                    __1 = Math.Max(0, (int)ReduceIncoming((uint)__1, __instance, out _) -
+                        LucioGuard.RawSupportReduction(__0, __instance, __3));
             }
         }
 

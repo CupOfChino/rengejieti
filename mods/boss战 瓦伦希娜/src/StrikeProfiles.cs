@@ -171,6 +171,7 @@ namespace ValennaBattle
         public const int ImperfectEyeChargeId = 885159;
         public const int ImperfectEyeOverheatId = 885160;
         public const int ForesightRangePerStack = 2;
+        public const int ForesightClashRangePerStack = 3;
         public const int HeartSpeed = 50;
         public const int CigarId = 885114;
         public const int VodkaId = 885115;

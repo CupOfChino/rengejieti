@@ -126,7 +126,7 @@ namespace ValennaBattle
                 LogType = EBattleLogType.BattleSkill,
                 EffectType = EBattleLogEffectType.Damage
             };
-            await LucioGuard.PrepareHit(_actor, _target);
+            if (_skill.Id != StrikeProfiles.ExecutionId) await LucioGuard.PrepareHit(_actor, _target);
             int points = BattleHelper.CalculationDamage(damage, _actor, _target, additional);
             await _target.OnHit(_actor, Mathf.Max(points, 0), damage, additional, source, log);
             HitResolved = true;

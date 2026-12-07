@@ -30,14 +30,14 @@ namespace ValennaBattle
         {
             BattleRole primary = null;
             foreach (var role in candidates)
-                if (LucioBattle.Layers(role, DuelBuff) == 5 && CanTarget(owner, role, Deer) &&
+                if (LucioBattle.Layers(role, DuelStatus(owner)) == 5 && CanTarget(owner, role, Deer) &&
                     (primary == null || role.PositionInBattle < primary.PositionInBattle)) primary = role;
             return primary;
         }
 
         internal static BattleRole ReadyTarget(BattleFightContent fight, BattleRole owner) =>
-            LucioBattle.IsPresent(owner) && Has(owner, HuntTrait) && !owner.HaveRoleTag(ERoleTag.BeCharmed)
-                ? ChoosePrimary(owner, fight.CurWaveEnemies) : null;
+            LucioBattle.IsPresent(owner) && !ValennaBossBattle.DeerResting(fight, owner) && Has(owner, HuntTrait) && !owner.HaveRoleTag(ERoleTag.BeCharmed)
+                ? ChoosePrimary(owner, owner.IsAlly ? (IEnumerable<BattleRole>)fight.CurWaveEnemies : fight.Allies) : null;
 
         internal static BattleRole TakePrimary(BattleActiveBehaviorData action)
         {
@@ -64,6 +64,7 @@ namespace ValennaBattle
                     return;
 
                 PrimaryTargets.Remove(action);
+                if (ValennaBossBattle.DeerResting(BattleHelper.FightContent, actor)) return;
                 var candidates = __4.Where(role => CanTarget(actor, role, Deer)).Distinct().ToList();
                 BattleRole primary = ChoosePrimary(actor, candidates);
                 if (primary == null) return;
@@ -89,33 +90,37 @@ namespace ValennaBattle
         [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.Run))]
         private static class DeerExecution
         {
-            private static void Prefix(BattleActiveBehaviorData __instance)
-            {
-                if (!MayHunt(__instance)) return;
-                var fight = BattleHelper.FightContent;
-                BattleRole owner = __instance.Self;
-                IEnumerable<BattleRole> side = owner.IsAlly ? fight.CurWaveEnemies.Cast<BattleRole>() : fight.Allies;
-                var candidates = side.Where(role => CanTarget(owner, role, Deer)).ToList();
-                PrimaryTargets.TryGetValue(__instance, out BattleRole selected);
-                BattleRole primary = candidates.Contains(selected) && LucioBattle.Layers(selected, DuelBuff) >= 5
+            private static void Prefix(BattleActiveBehaviorData __instance) => RefreshDeerTargets(__instance);
+        }
+
+        internal static void RefreshDeerTargets(BattleActiveBehaviorData action)
+        {
+            if (!MayHunt(action)) return;
+            var fight = BattleHelper.FightContent;
+            BattleRole owner = action.Self;
+            IEnumerable<BattleRole> side = owner.IsAlly ? fight.CurWaveEnemies.Cast<BattleRole>() : fight.Allies;
+            var candidates = side.Where(role => CanTarget(owner, role, Deer)).ToList();
+            PrimaryTargets.TryGetValue(action, out BattleRole selected);
+            BattleRole primary = null;
+            if (!ValennaBossBattle.DeerResting(fight, owner))
+                primary = candidates.Contains(selected) && LucioBattle.Layers(selected, DuelStatus(owner)) >= 5
                     ? selected : ChoosePrimary(owner, candidates);
-                PrimaryTargets.Remove(__instance);
-                if (primary != null)
-                {
-                    PrimaryTargets.Add(__instance, primary);
-                    __instance.TargetSelectType = ETargetSelect.Enemy_All;
-                    __instance.Targets.Clear();
-                    __instance.Targets.AddRange(candidates);
-                    Prioritize(__instance.Targets, primary);
-                }
-                else if (__instance.TargetSelectType == ETargetSelect.Enemy_All)
-                {
-                    // 原来的满层目标失效且全场没有替补时，回到本次点选可用的单体目标。
-                    BattleRole fallback = __instance.Targets.Find(candidates.Contains);
-                    __instance.TargetSelectType = ETargetSelect.Enemy_Single;
-                    __instance.Targets.Clear();
-                    if (fallback != null) __instance.Targets.Add(fallback);
-                }
+            PrimaryTargets.Remove(action);
+            if (primary != null)
+            {
+                PrimaryTargets.Add(action, primary);
+                action.TargetSelectType = ETargetSelect.Enemy_All;
+                action.Targets.Clear();
+                action.Targets.AddRange(candidates);
+                Prioritize(action.Targets, primary);
+            }
+            else if (action.TargetSelectType == ETargetSelect.Enemy_All)
+            {
+                // 原来的满层目标失效且全场没有替补时，回到本次点选可用的单体目标。
+                BattleRole fallback = action.Targets.Find(candidates.Contains);
+                action.TargetSelectType = ETargetSelect.Enemy_Single;
+                action.Targets.Clear();
+                if (fallback != null) action.Targets.Add(fallback);
             }
         }
 

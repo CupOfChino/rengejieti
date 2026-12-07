@@ -16,7 +16,7 @@
       "Localization_Des": {
         "TarKey": "valenna.Trait.885202.Localization_Des",
         "SheetKey": "",
-        "InputText": "⁣意志+100⁤，意志上限⁣+100⁤。\n攻击无法被取消。闪避检定获得⁣1颗奖励骰⁤。免疫<color=#D196C7>昏迷</color>（眩晕）、<color=#D196C7>魅惑</color>和<color=#D196C7>恐惧</color>。\n行动槽⁣+1⁤。开战时每有一名敌人再增加1槽，战斗中槽数不随敌人数变化。\n<color=#55D8EF>[战斗开始时]</color> 敌方行动顺位第一的角色本场行动槽⁣+1⁤。\n<color=#55D8EF>[回合开始时]</color> 未过热的<color=#8CD6EB>预知眼</color>恢复⁣10层⁤。\n<color=#EE827B>[受击时]</color> <color=#8CD6EB>预知眼</color>⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> 按在场敌人数消耗充能。三人及以上消耗⁣1层⁤，两人消耗⁣3层⁤，一人消耗⁣5层⁤。",
+        "InputText": "⁣意志+100⁤，意志上限⁣+100⁤。\n攻击无法被取消。闪避检定获得⁣1颗奖励骰⁤。免疫<color=#D196C7>昏迷</color>（眩晕）、<color=#D196C7>魅惑</color>、<color=#D196C7>恐惧</color>和骨折。\n受到的负面状态⁣伤害-80%⁤，受到的法术⁣伤害-50%⁤。\n<color=#55D8EF>[瓦伦希娜登场时]</color> 自身行动槽⁣+2⁤。敌方行动槽最少的角色行动槽⁣+1⁤，持续至战斗结束。若此时友方行动槽总数较少，自身行动槽再⁣+1⁤。\n<color=#EE827B>[卢西奥阵亡时]</color> 重新比较双方行动槽。若友方较少，此项额外加成改为卢西奥阵亡前行动槽数的一半（向上取整），否则移除。\n<color=#55D8EF>[回合开始时]</color> 未过热的<color=#8CD6EB>预知眼</color>恢复⁣10层⁤。\n<color=#EE827B>[受击时]</color> <color=#8CD6EB>预知眼</color>⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> 按在场敌人数消耗充能。三人及以上消耗⁣1层⁤，两人消耗⁣3层⁤，一人消耗⁣5层⁤。",
         "Characteristic": null
       },
       "BuffsLink": [
@@ -96,6 +96,7 @@
               "BuffEffectType": 0,
               "BuffList": [
                 101,
+                105,
                 113,
                 128
               ]

@@ -37,6 +37,23 @@ namespace ValennaBattle
             return hunt != null && hunt.Owner == owner && hunt.Prey == target && FindMark(hunt) != null;
         }
 
+        internal static bool IsExecution(BattleActiveBehaviorData action) =>
+            action?.BattleSkillData?.Id == StrikeProfiles.ExecutionId;
+
+        // 原版在此把目标换为拦截者或抓取者。处置始终锁定仍在场的猎物。
+        [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.UpdateFinalTargets))]
+        private static class ExecutionFinalTarget
+        {
+            private static bool Prefix(BattleActiveBehaviorData __instance)
+            {
+                if (!IsExecution(__instance)) return true;
+                var prey = TargetFor(__instance.Self);
+                __instance.Targets.Clear();
+                if (prey != null) __instance.Targets.Add(prey);
+                return false;
+            }
+        }
+
         internal static bool CanExecute(BattleRole owner, BattleRole target) =>
             IsMarkedBy(owner, target) && target.CheckCanBeSelectedAsTarget(owner);
 
@@ -54,7 +71,7 @@ namespace ValennaBattle
         }
 
         private static bool IsHuntImmune(BattleRole role) =>
-            ValennaPlugin.IsValennaPartner(role) || role?.Data?.ConfigId == ValennaBossEncounter.BossId;
+            ValennaPlugin.IsValennaPartner(role) || ValennaBossEncounter.IsValencinaId(role?.Data?.ConfigId);
 
         [HarmonyPatch(typeof(BuffHelper), nameof(BuffHelper.HaveImmunizationBuff))]
         private static class HuntImmunity
@@ -80,9 +97,12 @@ namespace ValennaBattle
                 owner.GetTraitData(StrikeProfiles.HuntTraitId)?.Config == null ||
                 !BattleHelper.IsInBattle || BattleHelper.FightContent == null) return;
 
-            var sides = Hunts.GetOrCreateValue(BattleHelper.FightContent);
+            var fight = BattleHelper.FightContent;
+            bool isBoss = ValennaBossEncounter.IsBoss(owner);
+            if (isBoss && !ValennaBossBattle.CanBossMarkPrey(fight, owner)) return;
+            var sides = Hunts.GetOrCreateValue(fight);
             if (sides.ContainsKey(owner.IsAlly)) return;
-            var hunt = new Hunt { Owner = owner, IsBoss = ValennaBossEncounter.IsBoss(owner) };
+            var hunt = new Hunt { Owner = owner, IsBoss = isBoss };
             sides.Add(owner.IsAlly, hunt);
             await Assign(hunt);
         }
@@ -198,7 +218,8 @@ namespace ValennaBattle
         {
             BattleFightContent fight = BattleHelper.FightContent;
             BattleRole owner = hunt.Owner;
-            if (fight == null || fight.IsFightOver || !StrikeSequence.CanHit(owner)) return;
+            if (fight == null || fight.IsFightOver || !StrikeSequence.CanHit(owner) ||
+                (hunt.IsBoss && !ValennaBossBattle.CanBossMarkPrey(fight, owner))) return;
 
             var candidates = new List<BattleRole>();
             if (owner.IsAlly) candidates.AddRange(fight.CurWaveEnemies);

@@ -176,6 +176,7 @@ namespace ValennaBattle
 
         internal static void Clear()
         {
+            ExecutionReadyEffect.ReleaseFrames();
             foreach (Sprite sprite in Loaded)
             {
                 Object.Destroy(sprite.texture);

@@ -108,7 +108,7 @@ $traitText = @{
         'At the end of every third action round, if no mark remains, designate a new Game Target next round.',
         '[On Killing the Game Target] Other human enemies make a Willpower check. On failure, they gain Fear.' -join "`n"))
     885144 = @('The Shame of Famiglia Bognatelli', (
-        '[On Entering a Scenario] Gain 1,000 funds.',
+        '[On Entering a Scenario] Gain 1,000 funds. As a companion, also receive 1 Die.',
         'On entering or clearing a scenario, replenish your supply to 3 Fine Cigars and 1 bottle of High-Proof Vodka, and refill Acceleration Rounds.',
         '[Battle Start] Refill Acceleration Rounds to 10.' -join "`n"))
     885145 = @('War Hero - Valencina', "Willpower +10.`nMaximum SP +15.")

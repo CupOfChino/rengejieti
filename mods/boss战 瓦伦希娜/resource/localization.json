@@ -688,8 +688,8 @@
     "en": "Time to Hunt"
   },
   "valenna.Trait.885144.Localization_Des": {
-    "zh": "<color=#55D8EF>[进入剧本时]</color> 获得⁣1000资金⁤。\n进入剧本及通关时，将上等雪茄补至⁣3支⁤、高浓度伏特加补至⁣1瓶⁤，并补满<color=#79CAD7>加速弹</color>。\n<color=#55D8EF>[战斗开始时]</color> <color=#79CAD7>加速弹</color>补至⁣10发⁤。\n\n<color=#B48559><i>“继承了巴勒莫和家传的遗物，却露出如此丑态。”\n“你继承的遗物和剑上，已经沾染了你那不光彩的余味，因此不予回收。”\n“成为二老板第三天就被罢免的人，恐怕只有你一个了吧，瓦伦希娜。”\n“你是我们家族的耻辱，伯纳特利家族将收回对你的爱。”</i></color>",
-    "en": "<color=#55D8EF>[On Entering a Scenario]</color> Gain 1,000 funds.\nOn entering or clearing a scenario, replenish your supply to 3 Fine Cigars and 1 bottle of High-Proof Vodka, and refill <color=#79CAD7>Acceleration Rounds</color>.\n<color=#55D8EF>[Battle Start]</color> Refill <color=#79CAD7>Acceleration Rounds</color> to 10.\n\n<color=#B48559><i>\"You inherited Palermo and the family relic, only to disgrace yourself like this.\"\n\"The relic and sword you inherited already bear the stain of your disgrace. We will leave them with you.\"\n\"I suspect you are the only one ever dismissed on her third day as Underboss, Valencina.\"\n\"You are a disgrace to our family. The Bognatelli Family withdraws its love from you.\"</i></color>"
+    "zh": "<color=#55D8EF>[进入剧本时]</color> 获得⁣1000资金⁤。作为伙伴时，另获得1枚骰子。\n进入剧本及通关时，将上等雪茄补至⁣3支⁤、高浓度伏特加补至⁣1瓶⁤，并补满<color=#79CAD7>加速弹</color>。\n<color=#55D8EF>[战斗开始时]</color> <color=#79CAD7>加速弹</color>补至⁣10发⁤。\n\n<color=#B48559><i>“继承了巴勒莫和家传的遗物，却露出如此丑态。”\n“你继承的遗物和剑上，已经沾染了你那不光彩的余味，因此不予回收。”\n“成为二老板第三天就被罢免的人，恐怕只有你一个了吧，瓦伦希娜。”\n“你是我们家族的耻辱，伯纳特利家族将收回对你的爱。”</i></color>",
+    "en": "<color=#55D8EF>[On Entering a Scenario]</color> Gain 1,000 funds. As a companion, also receive 1 Die.\nOn entering or clearing a scenario, replenish your supply to 3 Fine Cigars and 1 bottle of High-Proof Vodka, and refill <color=#79CAD7>Acceleration Rounds</color>.\n<color=#55D8EF>[Battle Start]</color> Refill <color=#79CAD7>Acceleration Rounds</color> to 10.\n\n<color=#B48559><i>\"You inherited Palermo and the family relic, only to disgrace yourself like this.\"\n\"The relic and sword you inherited already bear the stain of your disgrace. We will leave them with you.\"\n\"I suspect you are the only one ever dismissed on her third day as Underboss, Valencina.\"\n\"You are a disgrace to our family. The Bognatelli Family withdraws its love from you.\"</i></color>"
   },
   "valenna.Trait.885144.Localization_Name": {
     "zh": "伯纳特利家族之耻",
@@ -820,8 +820,8 @@
     "en": "The Thumb Apprentice"
   },
   "valenna.lucio.Trait.885321.Description": {
-    "zh": "<color=#55D8EF>[进入剧本时]</color> 获得并穿戴巴勒莫剑、切斩刀、胸章——拇指和红领带，并获得1本教本。",
-    "en": "<color=#55D8EF>[On Entering a Scenario]</color> Gain and equip the Palermo Sword, Slashing Blade, Thumb Badge, and Red Tie. Gain 1 Textbook."
+    "zh": "<color=#55D8EF>[进入剧本时]</color> 获得并穿戴巴勒莫剑、切斩刀、胸章——拇指和红领带，并获得1本教本。作为伙伴时，另获得1枚骰子。",
+    "en": "<color=#55D8EF>[On Entering a Scenario]</color> Gain and equip the Palermo Sword, Slashing Blade, Thumb Badge, and Red Tie. Gain 1 Textbook. As a companion, also receive 1 Die."
   },
   "valenna.lucio.Trait.885322.Name": {
     "zh": "决斗",
@@ -1062,5 +1062,17 @@
   "valenna.lucio.Buff.885339.Description": {
     "zh": "每层使造成的⁣伤害-1⁤、对抗判定⁣成功区间-5⁤。\n<color=#55D8EF>[回合结束时]</color> 移除全部层数。",
     "en": "Each stack reduces damage dealt by 1 and the success range of clash checks by 5.\n<color=#55D8EF>[Turn End]</color> Remove all stacks."
+  },
+  "valenna.lucio.Item.885316.Name": {
+    "zh": "骰子",
+    "en": "Die"
+  },
+  "valenna.lucio.Item.885316.Effects": {
+    "zh": "<color=#55D8EF>[装备时]</color> 伙伴瓦伦希娜或卢西奥使用完整的攻击技能组。卸下后恢复抽取攻击技能。",
+    "en": "<color=#55D8EF>[While Equipped]</color> Valencina or Lucio can choose from their full attack skill list. Unequip to resume drawing attack skills."
+  },
+  "valenna.lucio.Item.885316.Equipment": {
+    "zh": "<color=#55D8EF>[装备时]</color> 伙伴瓦伦希娜或卢西奥使用完整的攻击技能组。卸下后恢复抽取攻击技能。",
+    "en": "<color=#55D8EF>[While Equipped]</color> Valencina or Lucio can choose from their full attack skill list. Unequip to resume drawing attack skills."
   }
 }

@@ -11,8 +11,8 @@ function Lucio-Attr([string]$Field, [int]$Type, [string]$Amount) {
 
 $traitSpecs = @(
     @{ Id = 885321; Name = '拇指子辈'; En = 'The Thumb Apprentice';
-        Text = '[进入剧本时] 获得并穿戴巴勒莫剑、切斩刀、胸章——拇指和红领带，并获得1本教本。';
-        RuleEn = '[On Entering a Scenario] Gain and equip the Palermo Sword, Slashing Blade, Thumb Badge, and Red Tie. Gain 1 Textbook.';
+        Text = '[进入剧本时] 获得并穿戴巴勒莫剑、切斩刀、胸章——拇指和红领带，并获得1本教本。作为伙伴时，另获得1枚骰子。';
+        RuleEn = '[On Entering a Scenario] Gain and equip the Palermo Sword, Slashing Blade, Thumb Badge, and Red Tie. Gain 1 Textbook. As a companion, also receive 1 Die.';
         Links = @() },
     @{ Id = 885322; Name = '决斗'; En = 'Duel';
         Text = "[对抗结束后] 对参与对抗的敌人施加1层决斗高潮，最多5层。`n[命中时] 对目标施加1层决斗高潮。每次使用技能，对同一目标限1次。";
@@ -126,7 +126,10 @@ $gearSpecs = @(
         RuleEn = '[While Equipped] Maximum HP +4, Persuasion +5.' },
     @{ Id = 885313; Template = 885116; Name = '红领带'; En = 'Red Tie'; Key = 'lucio_tie_icon';
         Stats = @((Lucio-Attr 'RoleExAttr' 112 '1'),(Lucio-Attr 'RoleSkill' 403 '5')); Links = @(); Text = '[装备时] 护甲+1，交涉+5。';
-        RuleEn = '[While Equipped] Armor +1, Persuasion +5.' }
+        RuleEn = '[While Equipped] Armor +1, Persuasion +5.' },
+    @{ Id = 885316; Template = 885116; Name = '骰子'; En = 'Die'; Key = 'partner_die_icon';
+        Stats = @(); Links = @(); Text = '[装备时] 伙伴瓦伦希娜或卢西奥使用完整的攻击技能组。卸下后恢复抽取攻击技能。';
+        RuleEn = '[While Equipped] Valencina or Lucio can choose from their full attack skill list. Unequip to resume drawing attack skills.' }
 )
 foreach ($spec in $gearSpecs) {
     $record = Read-Table "Item/$($spec.Template)"

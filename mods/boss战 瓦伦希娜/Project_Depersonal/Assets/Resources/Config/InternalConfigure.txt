@@ -47,6 +47,16 @@
             "Ext": ".png"
           },
           {
+            "Key": "partner_die_icon",
+            "Path": "Resources/Texture/ItemIcon/partner_die_icon",
+            "Ext": ".png"
+          },
+          {
+            "Key": "partner_die_icon",
+            "Path": "Resources/Texture/ItemIcon/partner_die_icon",
+            "Ext": ".png"
+          },
+          {
             "Key": "lucio_sword_icon",
             "Path": "Resources/Texture/ItemIcon/lucio_sword_icon",
             "Ext": ".png"
@@ -64,6 +74,11 @@
           {
             "Key": "lucio_tie_icon",
             "Path": "Resources/Texture/ItemIcon/lucio_tie_icon",
+            "Ext": ".png"
+          },
+          {
+            "Key": "partner_die_icon",
+            "Path": "Resources/Texture/ItemIcon/partner_die_icon",
             "Ext": ".png"
           },
           {

@@ -56,6 +56,10 @@ try {
     $arguments += "-resource:$lucioShows,ValennaBattle.LucioShows.json"
     $arguments += @(Get-ChildItem -LiteralPath (Join-Path $mod 'src') -File -Filter '*.cs' | ForEach-Object FullName)
     $effectDir = Join-Path $mod 'Project_Depersonal/Assets/Resources/Texture/Effect'
+    foreach ($layer in 'rear', 'front', 'weapon', 'lucio_rear', 'lucio_front') {
+        $atlas = Get-Item -LiteralPath (Join-Path $mod "resource/execution-ready/valenna_ready_$layer.png")
+        $arguments += "-resource:$($atlas.FullName),ValennaBattle.Art.$($atlas.Name)"
+    }
     foreach ($key in 'danger_2','warning_2','danger_3','warning_3','stage_I','stage_II','stage_III','stage_IV','stage_V') {
         $iconFile = (Get-Item -LiteralPath (Join-Path $mod "resource/skill-ui/valenna_$key.png")).FullName
         $arguments += "-resource:$iconFile,ValennaBattle.Art.valenna_$key.png"

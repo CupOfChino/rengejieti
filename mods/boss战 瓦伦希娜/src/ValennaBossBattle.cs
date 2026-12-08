@@ -521,8 +521,21 @@ namespace ValennaBattle
                 action.Targets.Add(counter ? role : targetRole);
                 if (disciple) LucioActions.RefreshDeerTargets(action);
                 encounter.PlannedActions[action] = slot;
+                if (ValennaHunt.IsExecution(action)) ExecutionReadyEffect.Attach(role);
             }
 
+        }
+
+        internal static bool HasPreparedSkill(BattleFightContent fight, BattleRole actor, int skillId)
+        {
+            if (fight == null || actor == null || !Encounters.TryGetValue(fight, out var state)) return false;
+            if (actor != state.Lucio && actor != state.Boss) return false;
+            int plannedRound = actor == state.Lucio ? state.LucioRound : state.Round;
+            if (plannedRound != fight.Round) return false;
+            foreach (var action in state.PlannedActions.Keys)
+                if (action.Self == actor && action.BattleSkillData?.Id == skillId && !action.IsRunning && !action.ActionFinish)
+                    return true;
+            return false;
         }
 
         private static bool CanTarget(BattleRole boss, BattleRole target) =>

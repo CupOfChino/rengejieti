@@ -16,7 +16,7 @@
       "Localization_Des": {
         "TarKey": "valenna.lucio.Trait.885321.Description",
         "SheetKey": "",
-        "InputText": "<color=#55D8EF>[进入剧本时]</color> 获得并穿戴巴勒莫剑、切斩刀、胸章——拇指和红领带，并获得1本教本。",
+        "InputText": "<color=#55D8EF>[进入剧本时]</color> 获得并穿戴巴勒莫剑、切斩刀、胸章——拇指和红领带，并获得1本教本。作为伙伴时，另获得1枚骰子。",
         "Characteristic": null
       },
       "BuffsLink": [],

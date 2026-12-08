@@ -14,7 +14,7 @@ namespace ValennaBattle
 {
     [BepInDependency("codex.depersonal.xineditor", BepInDependency.DependencyFlags.HardDependency)]
     [BepInDependency("codex.depersonal.custombattlebg", BepInDependency.DependencyFlags.HardDependency)]
-    [BepInPlugin("ttrpg.valenna-battle", "boss战 瓦伦希娜", "0.6.6")]
+    [BepInPlugin("ttrpg.valenna-battle", "boss战 瓦伦希娜", "0.7.0")]
     [BepInDependency("codex.depersonal.duoactionslot", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("codex.depersonal.attacktargetvisualizer", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class ValennaPlugin : BaseUnityPlugin
@@ -74,6 +74,7 @@ namespace ValennaBattle
             {
                 if (__0 == null || (__1 != EBattleActionType.Attack && __1 != EBattleActionType.Skill)) return;
                 BattleRole actor = BattleHelper.BattleHeroInfo;
+                if (__1 == EBattleActionType.Attack && PartnerAttackHand.ShowCards(__0, actor)) return;
                 if (LucioShows.IsPartner(actor))
                 {
                     if (__1 == EBattleActionType.Attack)

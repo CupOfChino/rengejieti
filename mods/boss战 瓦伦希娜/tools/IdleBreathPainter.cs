@@ -34,14 +34,57 @@ namespace ValennaBattle
                     Sample(pixels, width, height, sourceX, sourceY, output, (y * width + x) * 4);
                 }
             }
+            if (ready && frame != 0) SwayReadyPonytail(output, width, height, phase);
             return output;
+        }
+
+        // skill3_3：横刃下方的发束已与角色分开。沿透明间隙取出，回摆时仍从裤腿后面经过。
+        private static void SwayReadyPonytail(byte[] body, int width, int height, double phase)
+        {
+            const int top = 189;
+            int bottom = Math.Min(height, 312);
+            var hair = new byte[body.Length];
+            for (int y = top; y < bottom; y++)
+            {
+                float left = y < 210 ? 278f + 2f * (y - top) : Math.Max(320f, 313f + 0.62f * (y - 265));
+                int first = Math.Min(width, (int)left);
+                int pos = (y * width + first) * 4, count = (width - first) * 4;
+                Buffer.BlockCopy(body, pos, hair, pos, count);
+                Array.Clear(body, pos, count);
+            }
+
+            float shoulder = (float)Math.Sin(phase);
+            float curl = (float)(Math.Sin(phase - 0.62) + Math.Sin(0.62));
+            float lift = (float)(Math.Sin(phase - 1.12) + Math.Sin(1.12));
+            var sample = new byte[4];
+            for (int y = top; y < bottom; y++)
+            for (int x = 272; x < width; x++)
+            {
+                float sourceX = x, sourceY = y;
+                for (int pass = 0; pass < 3; pass++)
+                {
+                    float bend = Smooth(193f, 294f, sourceY);
+                    float tip = bend * (1f - Smooth(336f, 395f, sourceX));
+                    float swing = shoulder + (curl - shoulder) * (0.55f * bend + 0.45f * tip);
+                    sourceX = x - bend * (11f * swing + 3.1f * tip * curl);
+                    sourceY = y - bend * (3.7f * lift - 0.075f * (sourceX - 376f) * swing);
+                }
+                int pos = (y * width + x) * 4;
+                if (body[pos + 3] == 255) continue;
+                Sample(hair, width, height, sourceX, sourceY, sample, 0);
+                if (sample[3] == 0) continue;
+                var color = new Pixel();
+                color.Add(body, width, height, x, y, 1f);
+                color.Add(sample, 1, 1, 0, 0, 1f - body[pos + 3] / 255f);
+                color.Write(body, pos);
+            }
         }
 
         private static float LucioTailWeight(float x, float y, bool ready)
         {
             if (ready)
             {
-                // 挡在刀线后方的发辫向右下垂，只在刀刃下方开始摆动。
+                // 准备姿势沿用原有的轻微呼吸，横刃下方的摆动另外合成。
                 return Smooth(319f, 353f, x) * Smooth(175f, 251f, y) *
                     (1f - Smooth(419f, 431f, x)) * (1f - Smooth(295f, 305f, y));
             }

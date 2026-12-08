@@ -63,7 +63,6 @@ namespace ValennaBattle
             foreach (BattleRole role in fight.Allies.Concat(fight.CurWaveEnemies))
             {
                 if (!IsFighter(role)) continue;
-                BattleRole target = LucioActions.ReadyTarget(fight, role);
                 if (!LucioBattle.IsPresent(role) || role.CurrentBehaviourData?.IsRunning == true ||
                     !StrikeSequence.HasSprite(role.Model) || Playing.ContainsKey(role.Model)) continue;
                 RoleModel model = role.Model;
@@ -71,7 +70,8 @@ namespace ValennaBattle
                 if (animation != "idle" && animation != "battle_idle" && animation != ReadyIdle) continue;
                 if (!model.CheckSpriteAnimExist(ReadyIdle)) continue;
 
-                if (target?.Model == null)
+                BattleRole target = LucioActions.ReadyTarget(fight, role);
+                if (target?.Model == null || !PartnerAttackHand.HasDeer(fight, role))
                 {
                     RestoreReadyFacing(model);
                     if (animation == ReadyIdle) model.PlayIdle(isFight: true);
@@ -86,8 +86,14 @@ namespace ValennaBattle
                 }
                 if (animation != ReadyIdle) model.PlaySpriteAnim(ReadyIdle, 1f);
                 FaceReadyTarget(model, target.Model, facing);
+                ExecutionReadyEffect.Attach(role);
             }
         }
+
+        internal static bool ShowingReadyPose(BattleRole role) =>
+            role.Model?.SpriteAnim?.CurrentPlayAnimKey == ReadyIdle && role.CurrentBehaviourData?.IsRunning != true &&
+            !Playing.ContainsKey(role.Model) && role.Model.SpriteRender?.sprite != null &&
+            role.Model.SpriteRender.sprite.name.StartsWith(ReadyBreathPrefix, StringComparison.Ordinal);
 
         private static void FaceReadyTarget(RoleModel model, RoleModel target, ReadyFacing facing)
         {

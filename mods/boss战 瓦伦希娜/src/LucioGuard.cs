@@ -103,8 +103,8 @@ namespace ValennaBattle
         private static readonly List<EDamageType> OrdinaryDamage = new() { EDamageType.Ordinary };
         private static readonly ConditionalWeakTable<BattleFightContent, GuardBattle> Battles = new();
         private static readonly Type SlotApi = AccessTools.TypeByName("DuoActionSlot.ExtraActionSlotApi");
-        private static readonly Func<BattleRole, int> GetSlotCount = BindSlotApi<Func<BattleRole, int>>("GetSlotCount");
-        private static readonly Func<BattleRole, int, BattleActiveBehaviorData> GetSlotData =
+        internal static readonly Func<BattleRole, int> GetSlotCount = BindSlotApi<Func<BattleRole, int>>("GetSlotCount");
+        internal static readonly Func<BattleRole, int, BattleActiveBehaviorData> GetSlotData =
             BindSlotApi<Func<BattleRole, int, BattleActiveBehaviorData>>("GetSlotData");
 
         internal static BattleRole OpponentOf(DiceResultData dice) =>

@@ -431,6 +431,7 @@ namespace ValennaBattle
                 ValennaPlugin.Instance.Report($"家族肃清者套装发放到 {role.Data.Name} 的背包");
             }
             if (!hasFamilySupplies) return;
+            if (ValennaPlugin.IsValennaPartner(role)) await PartnerAttackHand.GiveDie(role);
             if (firstEntry)
                 await role.Data.ChangeAttr(true, new ChangeAttrData(ERoleExtraAttribute.Gold, "1000"),
                     playAnim: false, showChangeTip: false);

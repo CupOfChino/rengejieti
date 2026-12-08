@@ -86,12 +86,14 @@ namespace ValennaBattle
                     {
                         await LucioKit.RefreshTraits(role);
                         await LucioBooks.IssueTextbook(role, entering: false);
+                        if (LucioKit.Has(role, LucioKit.DiscipleTrait)) await PartnerAttackHand.GiveDie(role);
                         continue;
                     }
                     if (!ValennaPlugin.IsValennaPartner(role)) continue;
                     try
                     {
                         await ValennaKit.UpgradePartner(role, equipStartingGear: true);
+                        if (LucioKit.Has(role, StrikeProfiles.DisgraceTraitId)) await PartnerAttackHand.GiveDie(role);
                         await EnsureEquipped(role);
                     }
                     catch (Exception error) { ValennaPlugin.Instance.Report(error); }

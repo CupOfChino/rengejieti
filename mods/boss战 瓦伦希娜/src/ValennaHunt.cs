@@ -109,6 +109,7 @@ namespace ValennaBattle
 
         internal static void EndBattle(BattleFightContent fight)
         {
+            PartnerAttackHand.Clear(fight);
             Hunts.Remove(fight);
             BattleDialogue.Clear(fight);
         }

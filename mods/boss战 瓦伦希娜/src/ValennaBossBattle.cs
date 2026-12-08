@@ -341,7 +341,7 @@ namespace ValennaBattle
             return config != null &&
                 (config.ActionType == EBattleActionType.Attack ||
                  (config.ActionType == EBattleActionType.None && config.SkillType is ESkillType.Attack or ESkillType.All)) &&
-                ValennaBossEncounter.IsBoss(skill.Role);
+                (ValennaBossEncounter.IsBoss(skill.Role) || ValennaBossEncounter.IsLucio(skill.Role));
         }
 
         [HarmonyPatch(typeof(BattleSkillData), nameof(BattleSkillData.CanBeCancelled), MethodType.Getter)]

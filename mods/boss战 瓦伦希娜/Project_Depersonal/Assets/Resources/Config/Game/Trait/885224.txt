@@ -16,7 +16,7 @@
       "Localization_Des": {
         "TarKey": "valenna.Trait.885224.Localization_Des",
         "SheetKey": "",
-        "InputText": "⁣最大生命值+100⁤，意志和意志上限⁣+100⁤。免疫<color=#D196C7>昏迷</color>（眩晕）、<color=#D196C7>魅惑</color>、<color=#D196C7>恐惧</color>和骨折。\n受到的负面状态⁣伤害-80%⁤，受到的法术⁣伤害-50%⁤。\n<color=#55D8EF>[战斗开始时]</color> 自身行动槽⁣+1⁤，每有1名非召唤物敌人，再获得1个行动槽。敌方行动顺位第一的角色行动槽⁣+1⁤，持续至战斗结束。",
+        "InputText": "⁣最大生命值+100⁤，意志和意志上限⁣+100⁤。\n攻击无法被取消。免疫<color=#D196C7>昏迷</color>（眩晕）、<color=#D196C7>魅惑</color>、<color=#D196C7>恐惧</color>和骨折。\n受到的负面状态⁣伤害-80%⁤，受到的法术⁣伤害-50%⁤。\n<color=#55D8EF>[战斗开始时]</color> 自身行动槽⁣+1⁤，每有1名非召唤物敌人，再获得1个行动槽。敌方行动顺位第一的角色行动槽⁣+1⁤，持续至战斗结束。",
         "Characteristic": null
       },
       "BuffsLink": [

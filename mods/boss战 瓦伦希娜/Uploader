@@ -15,7 +15,7 @@
         "English"
       ],
       "KeyValueTags": {},
-      "ChangeNote": "伙伴现在是技能抽取了\nCompanions now draw their attack skills."
+      "ChangeNote": "修复了bug\nFixed bugs."
     }
   }
 }

@@ -268,8 +268,8 @@
     "en": "Imperfect Eye of Precognition - Overheat"
   },
   "valenna.Buff.885204.Des": {
-    "zh": "<color=#AAC4D2>护甲</color>⁣+1⁤。\n<color=#55D8EF>[瓦伦希娜登场时]</color> 单人获得⁣300层⁤。完整接待中，双人每人⁣250层⁤，三人每人⁣200层⁤。\n直接接待中，双人每人⁣200层⁤，三人每人⁣150层⁤。\n层数大于0时，扣除相应层数代替扣除生命值，受到的⁣伤害-50%⁤。\n<color=#55D8EF>[回合开始时]</color> 恢复⁣5层⁤。\n<color=#A8E96D>[命中时]</color> 下回合对目标施加⁣1层<color=#8CD6EB>束缚</color>⁤。\n虽然维吉尔不在，但是维吉尔还是给你套上了一次性的盾",
-    "en": "<color=#AAC4D2>Armor</color> +1.\n<color=#55D8EF>[When Valencina Enters]</color> Gain 300 stacks solo. In the Full Reception, gain 250 each in a duo or 200 each in a trio.\nWhen facing Valencina directly, gain 200 each in a duo or 150 each in a trio.\nWhile stacks remain, take 50% less damage and lose 1 stack per point of damage absorbed in place of HP.\n<color=#55D8EF>[Turn Start]</color> Restore 5 stacks.\n<color=#A8E96D>[On Hit]</color> Apply 1 <color=#8CD6EB>Bind</color> next round.\nEven though Vergilius isn't here, he still gave you a one-use shield."
+    "zh": "<color=#AAC4D2>护甲</color>⁣+1⁤。\n<color=#55D8EF>[瓦伦希娜登场时]</color> 单人获得⁣300层⁤。完整接待中，双人每人⁣250层⁤，三人每人⁣200层⁤。\n直接接待中，双人每人⁣200层⁤，三人每人⁣150层⁤。\n层数大于0时，扣除相应层数代替扣除生命值，受到的⁣伤害-50%⁤。\n<color=#55D8EF>[回合开始时]</color> 恢复⁣5层⁤。\n<color=#A8E96D>[命中时]</color> 下回合对目标施加⁣1层<color=#8CD6EB>束缚</color>⁤。\n\n<color=#B48559><i>虽然维吉尔不在，但是维吉尔还是给你套上了一次性的盾</i></color>",
+    "en": "<color=#AAC4D2>Armor</color> +1.\n<color=#55D8EF>[When Valencina Enters]</color> Gain 300 stacks solo. In the Full Reception, gain 250 each in a duo or 200 each in a trio.\nWhen facing Valencina directly, gain 200 each in a duo or 150 each in a trio.\nWhile stacks remain, take 50% less damage and lose 1 stack per point of damage absorbed in place of HP.\n<color=#55D8EF>[Turn Start]</color> Restore 5 stacks.\n<color=#A8E96D>[On Hit]</color> Apply 1 <color=#8CD6EB>Bind</color> next round.\n\n<color=#B48559><i>Even though Vergilius isn't here, he still gave you a one-use shield.</i></color>"
   },
   "valenna.Buff.885204.Name": {
     "zh": "鲜血护盾",
@@ -776,8 +776,8 @@
     "en": "Desperate Struggle"
   },
   "valenna.Trait.885224.Localization_Des": {
-    "zh": "⁣最大生命值+100⁤，意志和意志上限⁣+100⁤。免疫<color=#D196C7>昏迷</color>（眩晕）、<color=#D196C7>魅惑</color>、<color=#D196C7>恐惧</color>和骨折。\n受到的负面状态⁣伤害-80%⁤，受到的法术⁣伤害-50%⁤。\n<color=#55D8EF>[战斗开始时]</color> 自身行动槽⁣+1⁤，每有1名非召唤物敌人，再获得1个行动槽。敌方行动顺位第一的角色行动槽⁣+1⁤，持续至战斗结束。",
-    "en": "Maximum HP +100. Willpower and maximum Willpower +100. Immune to <color=#D196C7>Stun</color>, <color=#D196C7>Charm</color>, <color=#D196C7>Fear</color>, and Fracture.\nTake 80% less damage from negative statuses and 50% less damage from spells.\n<color=#55D8EF>[Battle Start]</color> Gain 1 action slot, plus 1 per non-summoned enemy. The first enemy in action order gains 1 action slot for the rest of the battle."
+    "zh": "⁣最大生命值+100⁤，意志和意志上限⁣+100⁤。\n攻击无法被取消。免疫<color=#D196C7>昏迷</color>（眩晕）、<color=#D196C7>魅惑</color>、<color=#D196C7>恐惧</color>和骨折。\n受到的负面状态⁣伤害-80%⁤，受到的法术⁣伤害-50%⁤。\n<color=#55D8EF>[战斗开始时]</color> 自身行动槽⁣+1⁤，每有1名非召唤物敌人，再获得1个行动槽。敌方行动顺位第一的角色行动槽⁣+1⁤，持续至战斗结束。",
+    "en": "Maximum HP +100. Willpower and maximum Willpower +100.\nAttacks cannot be cancelled. Immune to <color=#D196C7>Stun</color>, <color=#D196C7>Charm</color>, <color=#D196C7>Fear</color>, and Fracture.\nTake 80% less damage from negative statuses and 50% less damage from spells.\n<color=#55D8EF>[Battle Start]</color> Gain 1 action slot, plus 1 per non-summoned enemy. The first enemy in action order gains 1 action slot for the rest of the battle."
   },
   "valenna.Trait.885224.Localization_Name": {
     "zh": "速战速决（卢西奥）",

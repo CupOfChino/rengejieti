@@ -51,6 +51,10 @@ $flavors = [ordered]@{
     'Buff/885138' = @(
         '刀刃越长，碰撞的次数越多，巴勒莫就越会加速。',
         'The longer the blade and the more often it clashes, the faster Palermo becomes.')
+    # 鲜血护盾沿用模组原有风味文案。
+    'Buff/885204' = @(
+        '虽然维吉尔不在，但是维吉尔还是给你套上了一次性的盾',
+        "Even though Vergilius isn't here, he still gave you a one-use shield.")
     'Buff/885139' = @(
         '如果成为伯纳特利家族的目标，将不可避免地被狩猎。',
         'Anyone chosen as a target by the Bognatelli Family will inevitably be hunted.')

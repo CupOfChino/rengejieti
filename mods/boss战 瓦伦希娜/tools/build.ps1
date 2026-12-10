@@ -54,6 +54,8 @@ try {
     $arguments += "-resource:$language,ValennaBattle.Localization.json"
     $lucioShows = (Get-Item -LiteralPath (Join-Path $mod 'resource/lucio-shows.json')).FullName
     $arguments += "-resource:$lucioShows,ValennaBattle.LucioShows.json"
+    $skillCamera = (Get-Item -LiteralPath (Join-Path $mod 'resource/skill-camera.json')).FullName
+    $arguments += "-resource:$skillCamera,ValennaBattle.SkillCamera.json"
     $arguments += @(Get-ChildItem -LiteralPath (Join-Path $mod 'src') -File -Filter '*.cs' | ForEach-Object FullName)
     $effectDir = Join-Path $mod 'Project_Depersonal/Assets/Resources/Texture/Effect'
     foreach ($layer in 'rear', 'front', 'weapon', 'lucio_rear', 'lucio_front') {

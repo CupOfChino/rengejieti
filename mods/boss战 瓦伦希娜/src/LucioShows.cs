@@ -220,7 +220,7 @@ namespace ValennaBattle
                 if (camera == null) camera = Camera.main;
                 if (visible.Length == 0 || camera == null || !StrikeSequence.HasSprite(actor.Model) ||
                     Playing.ContainsKey(actor.Model)) return;
-                playback = new Playback(actor, visible[0], visible, fight, camera.transform, show, hits, attack.AreaAttack);
+                playback = new Playback(actor, visible[0], visible, fight, camera, show, hits, attack.AreaAttack);
                 Playing.Add(actor.Model, playback);
                 ValennaPlugin.Instance.Report($"卢西奥演出 {id}「{show["name"]}」开始，共 {show["contacts"].Count()} 个伤害段落点");
                 try { await playback.Play(); }
@@ -308,6 +308,7 @@ namespace ValennaBattle
             private readonly RoleData _actorData;
             private readonly StrikeSequence.Actor _primary;
             private readonly HitReaction[] _hits;
+            private readonly Camera _camera;
             private readonly Transform _view;
             private readonly Transform _parent;
             private readonly SpriteRenderer _body;
@@ -326,6 +327,7 @@ namespace ValennaBattle
             private readonly JToken _show;
             private readonly ContactDamage _damage;
             private StrikeSorting _sorting;
+            private SkillCamera _skillCamera;
             private StrikeEffects _effects;
             private StrikeEffects _backwardEffects;
             private readonly StrikeAudio _audio = new StrikeAudio();
@@ -333,7 +335,7 @@ namespace ValennaBattle
             private bool _stopped;
 
             internal Playback(BattleRole actor, BattleRole target, BattleRole[] victims, BattleFightContent fight,
-                Transform view, JToken show, ContactDamage damage, bool areaAttack)
+                Camera camera, JToken show, ContactDamage damage, bool areaAttack)
             {
                 _damage = damage;
                 Fight = fight;
@@ -348,6 +350,8 @@ namespace ValennaBattle
                 _hits = victims.Select(role => new HitReaction(role == target ? _primary : new StrikeSequence.Actor(role))).ToArray();
                 _lastTargetCenter = _formation == null ? _primary.Center : AverageTargetPoint(hit => hit.Actor.Center);
                 _body = _model.SpriteRender;
+                _camera = camera;
+                Transform view = camera.transform;
                 _view = view;
                 _slot = actor.PositionInBattle;
                 _parent = _model.transform.parent;
@@ -447,6 +451,7 @@ namespace ValennaBattle
                     _sorting.Refresh();
                 }
                 _effects = new StrikeEffects(Fight.Room?.RoomEntity?.SceneTipRoot, _body, _forward, _view, _height, false, _sorting);
+                _skillCamera = SkillCamera.Begin(_camera, skillId);
                 float frame = 0f, delta = 0f;
                 int poseIndex = 0, effectIndex = 0, contactIndex = 0;
                 int facing = 1;
@@ -534,9 +539,13 @@ namespace ValennaBattle
                         }
                         var feedback = _damage.Send();
                         if (holdFinisher && segment == contacts.Count - 1 && feedback != null)
+                        {
+                            UpdateCamera(frame);
                             while (CanPlay && !feedback.Complete) await new WaitForEndOfFrame();
+                        }
                     }
 
+                    UpdateCamera(frame);
                     if (frame >= lastFrame)
                     {
                         _completed = true;
@@ -557,6 +566,15 @@ namespace ValennaBattle
 
             private StrikeEffects Renderer(int facing) => facing > 0 ? _effects :
                 _backwardEffects ??= new StrikeEffects(Fight.Room?.RoomEntity?.SceneTipRoot, _body, -_forward, _view, _height, false, _sorting);
+
+            private void UpdateCamera(float frame)
+            {
+                if (_skillCamera == null) return;
+                Vector3 target = _formation == null ? _lastTargetCenter : AverageTargetPoint(hit =>
+                    hit.Present ? hit.Actor.Center : hit.Actor.OriginalWorld + _view.up * (_height * 0.49f));
+                Vector3 source = _model.Trans_Center != null ? _model.CenterPos : _body.bounds.center;
+                _skillCamera.Advance(frame, source, target, _formation == null ? 1.8f : 1.28f);
+            }
 
             private static int FacingAt(JArray poses, int frame)
             {
@@ -598,6 +616,7 @@ namespace ValennaBattle
                 if (_stopped) return;
                 _stopped = true;
                 Playing.Remove(_model);
+                _skillCamera?.Dispose();
                 if (_completed) _ = _audio.FinishTail(() => StrikeSequence.CanContinueBattle(Fight));
                 else _audio.Dispose();
                 foreach (HitReaction hit in _hits) hit.Restore();

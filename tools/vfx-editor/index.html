@@ -77,14 +77,16 @@
         <label class="check"><input type="checkbox" id="loop" checked> 循环</label>
         <label class="check"><input type="checkbox" id="guides" checked> 挂点</label>
         <label class="check"><input type="checkbox" id="stage-grid" checked> 网格</label>
+        <label class="check" id="camera-control" style="display:none"><input type="checkbox" id="stage-camera" checked> 预览运镜</label>
         <label class="check">背景 <input type="color" id="stage-background" value="#17201e" aria-label="舞台背景色"></label>
         <button id="review" type="button">保存检查图</button>
       </div>
       <section aria-labelledby="audio-heading">
         <div id="skill-timing" hidden>
-          <div class="timing-title"><h2>动作与音效时间</h2><span id="skill-duration"></span></div>
+          <div class="timing-title"><h2>演出时间</h2><span id="skill-duration"></span></div>
           <div class="timing-track"><span>动作</span><div id="action-times"></div></div>
           <div class="timing-track" id="contact-timing" hidden><span>命中</span><div id="contact-times"></div></div>
+          <div class="timing-track" id="camera-timing" hidden><span>镜头</span><div id="camera-times"></div></div>
           <div class="timing-track"><span>音效</span><div id="sound-times"></div></div>
         </div>
         <h2 id="audio-heading">演示音效</h2>

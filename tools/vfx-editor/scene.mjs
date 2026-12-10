@@ -1,4 +1,4 @@
-import {anchors, anchorLabels, width, height, drawLayer, frameAt, previewDuration} from './animation.mjs';
+import {anchors, anchorLabels, width, height, drawLayer, frameAt, previewDuration, pose} from './animation.mjs';
 import {lucioFramesPerSecond, lucioHeight, lucioMotion, drawLucioEchoes, drawLucioEffects} from './lucio-preview.mjs';
 
 export const sides = ['left','right'];
@@ -34,6 +34,60 @@ Object.assign(actionLabel,{lucio_pose_idle:'站姿',lucio_pose_move:'冲步',luc
 export const modelFor = (project,side) => side==='right' ? project.rightModel : project.model;
 export const actorClip = (model, action) => Object.hasOwn(model?.clips??{},action) ? model.clips[action] : model;
 export const actorCues = actor => [actor,...(actor.cues??[])];
+
+export function readCameraKeys(keys) {
+  if (!Array.isArray(keys) || !keys.length || keys.length > 600) return [];
+  const clean = [];
+  for (const key of keys) {
+    if (!key || ![key.at,key.zoom,key.x,key.y].every(Number.isFinite) ||
+        key.at < 0 || key.at > 60 || key.zoom < .25 || key.zoom > 4 ||
+        Math.abs(key.x) > width*4 || Math.abs(key.y) > height*4 ||
+        (clean.length && key.at <= clean.at(-1).at)) return [];
+    const {at,zoom,x,y,focus}=key;
+    if(focus!==undefined&&(!Number.isFinite(focus)||focus<0||focus>1))return [];
+    clean.push(focus===undefined?{at,zoom,x,y}:{at,zoom,x,y,focus});
+  }
+  return clean;
+}
+
+function cameraAt(keys, time) {
+  const after = keys.findIndex(key => key.at >= time);
+  if (after === -1) return keys.at(-1);
+  if (after === 0) return keys[0];
+  const a = keys[after-1], b = keys[after];
+  let t = (time-a.at)/(b.at-a.at);
+  if(a.focus!==undefined&&b.focus!==undefined){
+    t=t*t*(3-2*t);
+    return {zoom:a.zoom+(b.zoom-a.zoom)*t,x:0,y:0,focus:a.focus+(b.focus-a.focus)*t};
+  }
+  return {zoom:a.zoom+(b.zoom-a.zoom)*t,x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};
+}
+
+function frameSkill(context,project,key,time,positions,layouts,extraTargets){
+  const side=layouts.left||!layouts.right?'left':'right';
+  const other=side==='left'?'right':'left';
+  const source=positions[side].body;
+  let target=positions[other].body;
+  if(extraTargets.length){
+    const group=[positions[other].feet,...extraTargets];
+    target={
+      x:group.reduce((sum,feet)=>sum+feet.x,0)/group.length,
+      y:group.reduce((sum,feet)=>sum+feet.y,0)/group.length-lucioHeight*.49
+    };
+  }else{
+    const shadow=project.layers.find(layer=>layer.name==='靶点投影'&&time>=layer.start&&time<layer.start+layer.duration);
+    if(shadow){
+      const foot=pose(shadow,time,positions[shadow.side??'center']);
+      if(foot)target={x:foot.x,y:foot.y-(anchors.feet.y-anchors.body.y)};
+    }
+  }
+  const zoom=extraTargets.length?Math.min(key.zoom,1.28):key.zoom;
+  const pan=Math.min((zoom-1)/.26,1)*.84;
+  const x=source.x+(target.x-source.x)*key.focus;
+  const y=source.y+(target.y-source.y)*key.focus;
+  const dx=width*.5-x,dy=height*.5-y;
+  context.transform(zoom,0,0,zoom,(1-zoom)*width*.5+zoom*pan*dx,(1-zoom)*height*.5+zoom*pan*dy);
+}
 
 export function clipDuration(clip) {
   if(!clip?.frames?.length)return 0;
@@ -161,10 +215,18 @@ function drawCaption(context,text,head){
 export function drawScene(context,project,time,idleTime,{assetFor,imageFor,drawActor,layoutActor,guides=false,caption=''}) {
   context.fillStyle=project.stage?.background??'#17201e';
   context.fillRect(0,0,width,height);
+  const camera=project.stage?.camera;
+  const moving=camera?.enabled!==false && camera?.keys?.length;
   const characters=sides.filter(side=>modelFor(project,side));
   const {positions,layouts,motion}=scenePlacements(project,time,idleTime,{assetFor,layoutActor});
   const frame=motion?time*lucioFramesPerSecond(project.lucio):0;
   const extraTargets=motion?.targetsAt(frame).slice(1)??[];
+  if(moving){
+    const key=cameraAt(camera.keys,time);
+    context.save();
+    if(key.focus===undefined)context.transform(key.zoom,0,0,key.zoom,key.x,key.y);
+    else if(key.zoom>1)frameSkill(context,project,key,time,positions,layouts,extraTargets);
+  }
   const guidesFor=characters.length ? characters : ['center'];
   if(project.stage?.grid!==false){
     context.strokeStyle='#22312c';
@@ -211,11 +273,13 @@ export function drawScene(context,project,time,idleTime,{assetFor,imageFor,drawA
       drawCaption(context,caption,eye?{x:eye.x,y:eye.y-12}:positions[speaker].head);
     }
   }
-  if(!guides)return;
-  context.fillStyle='#accab9';
-  context.font='12px "Microsoft YaHei", sans-serif';
-  for(const side of guidesFor)for(const [key,{x,y}] of Object.entries(positions[side])){
-    context.fillRect(x-3,y,7,1);context.fillRect(x,y-3,1,7);
-    context.fillText(anchorLabels[key],x+9,y-7);
+  if(guides){
+    context.fillStyle='#accab9';
+    context.font='12px "Microsoft YaHei", sans-serif';
+    for(const side of guidesFor)for(const [key,{x,y}] of Object.entries(positions[side])){
+      context.fillRect(x-3,y,7,1);context.fillRect(x,y-3,1,7);
+      context.fillText(anchorLabels[key],x+9,y-7);
+    }
   }
+  if(moving)context.restore();
 }

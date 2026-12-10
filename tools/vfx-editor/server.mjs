@@ -32,6 +32,19 @@ const audioTypes = {'.ogg':'audio/ogg','.wav':'audio/wav','.mp3':'audio/mpeg','.
   '.aac':'audio/aac','.opus':'audio/ogg','.flac':'audio/flac'};
 const sounds = new Map();
 const valennaRoot=path.join(repo,'mods','boss战 瓦伦希娜');
+async function addSkillCamera(project,id) {
+  const file=path.join(valennaRoot,'resource','skill-camera.json');
+  const {enabled,tracks}=JSON.parse(await fs.readFile(file,'utf8'));
+  const beats=tracks[id];
+  if(!beats?.length)return;
+  const rate=project.lucio?lucioFramesPerSecond(project.lucio):1;
+  const keys=new Map();
+  for(const [start,peak,hold,end,zoom,focus] of beats){
+    for(const [at,scale] of [[start,1],[peak,zoom],[hold,zoom],[end,1]])
+      keys.set(at,{at:at/rate,zoom:scale,x:0,y:0,focus});
+  }
+  project.stage.camera={enabled:enabled===true,keys:[...keys.values()]};
+}
 const soundRoots = [
   ['瓦伦希娜',path.join(valennaRoot,'resource','sound')],
   ['共用音效',path.join(repo,'resource','sound')]
@@ -193,6 +206,7 @@ const server = http.createServer(async (request,response)=>{
       const project=lucioSkill(id)?await readLucioProject(valennaRoot,id):
         await readSkillProject(path.join(valennaRoot,'temp','特效浏览器'),id);
       if(!project){response.writeHead(404).end();return;}
+      await addSkillCamera(project,id);
       response.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});
       response.end(JSON.stringify(project));
     }catch(error){

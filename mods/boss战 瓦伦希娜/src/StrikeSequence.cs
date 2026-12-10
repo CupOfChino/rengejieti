@@ -21,6 +21,7 @@ namespace ValennaBattle
         private readonly StrikeShow _show;
         private readonly Actor _source;
         private readonly Actor _target;
+        private readonly Camera _camera;
         private readonly Transform _view;
         private readonly Vector3 _forward;
         private readonly Vector3 _up;
@@ -29,6 +30,7 @@ namespace ValennaBattle
 
         private StrikeEffects _effects;
         private StrikeSorting _sorting;
+        private SkillCamera _skillCamera;
         private readonly StrikeAudio _audio = new StrikeAudio();
         private float _audioTime;
         private StrikeFootwork _footwork;
@@ -47,6 +49,7 @@ namespace ValennaBattle
             _resolution = resolution;
             _source = new Actor(actor);
             _target = new Actor(target);
+            _camera = camera;
             _view = camera.transform;
             Vector3 right = _view.right;
             _forward = right * (Vector3.Dot(_target.OriginalWorld - _source.OriginalWorld, right) < 0f ? -1f : 1f);
@@ -159,6 +162,7 @@ namespace ValennaBattle
                 if (!CanAnimate()) return;
 
                 var body = _source.Model.SpriteRender;
+                _skillCamera = SkillCamera.Begin(_camera, _show.Id);
                 float spacing = Mathf.Clamp(
                     (body.bounds.size.x + _target.Model.SpriteRender.bounds.size.x) * 0.38f,
                     _size * 0.42f, _size * 0.86f);
@@ -271,6 +275,7 @@ namespace ValennaBattle
             if (_stopped) return;
             _stopped = true;
             Playing.Remove(this);
+            _skillCamera?.Dispose();
             if (finishAudio) _ = FinishAudioTail();
             else _audio.Dispose();
             if (_footwork != null)
@@ -605,6 +610,7 @@ namespace ValennaBattle
             float elapsed = 0f;
             _effects.Advance(0f, frame);
             _audio.Advance(_audioTime);
+            _skillCamera?.Advance(_audioTime, _source.Center, _target.Center);
             while (elapsed < duration)
             {
                 await new WaitForEndOfFrame();
@@ -612,7 +618,9 @@ namespace ValennaBattle
                 float step = exactEnd ? Mathf.Min(FrameStep, duration - elapsed) : FrameStep;
                 elapsed += step;
                 _effects.Advance(step, frame, Mathf.Clamp01(elapsed / duration));
-                _audio.Advance(_audioTime + Mathf.Min(elapsed, duration));
+                float at = _audioTime + Mathf.Min(elapsed, duration);
+                _audio.Advance(at);
+                _skillCamera?.Advance(at, _source.Center, _target.Center);
             }
             _audioTime += duration;
             return true;

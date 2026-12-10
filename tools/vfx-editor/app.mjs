@@ -1,7 +1,7 @@
 import {anchors, anchorLabels, poseAnchors, width, height, drawLayer, presets, blankProject, durationOf, clamp,
   visibleSpriteRows, modelPlacement, maxLayers} from './animation.mjs';
 import {sides, sideLabel, actionLabel, modelFor, actorClip, actorCues, stageAnchors, actorFrame, actorPoseAt, sceneDuration, scenePlacements,
-  sampleTimes, drawScene} from './scene.mjs';
+  sampleTimes, drawScene, readCameraKeys} from './scene.mjs';
 import {lucioFramesPerSecond,lucioRate,lucioEffectIds,readLucioTimeline,lucioGroupLayout,paintedSprite} from './lucio-preview.mjs';
 import {zip} from './zip.mjs';
 import {audioTrack, readAudioCues} from './audio.mjs';
@@ -146,14 +146,19 @@ function renderTimes(){
     actorCues(project.actors[side]).filter(cue=>cue.action!=='hidden'&&cue.action!=='idle'&&!(project.lucio&&cue.hold!==undefined))
       .map(cue=>({at:cue.at,label:describeAction(cue.action)})));
   const contacts=(project.lucio?.contacts??[]).map(([frame],index)=>({at:frame/fps,label:'第 '+(index+1)+' 段命中'}));
+  const keys=project.stage.camera?.keys??[];
+  const camera=keys.flatMap((key,index)=>key.focus!==undefined&&key.zoom>1&&keys[index-1]?.zoom===1?
+    [{at:key.at,label:key.zoom.toFixed(2)+'× 特写'}]:[]);
   const audio=(project.audioCues??[]).map(cue=>({
     at:cue.at,end:cue.at+sounds.durationFor(cue),label:sounds.labelFor(cue.sound)
   }));
-  byId('skill-timing').hidden=!actions.length&&!audio.length;
+  byId('skill-timing').hidden=!actions.length&&!audio.length&&!camera.length;
   byId('contact-timing').hidden=!project.lucio;
+  byId('camera-timing').hidden=!camera.length;
   byId('skill-duration').textContent='动作分镜 '+sceneDuration(project,assetFor).toFixed(2)+' 秒'+
     (project.lucio?' · '+project.lucio.length+' 帧 · 原片 30 fps × '+lucioRate(project.lucio):'');
-  for(const [id,events,empty] of [['action-times',actions,'暂无动作'],['contact-times',contacts,'无攻击落点'],['sound-times',audio,'暂无已编排音效']]){
+  for(const [id,events,empty] of [['action-times',actions,'暂无动作'],['contact-times',contacts,'无攻击落点'],
+    ['camera-times',camera,''],['sound-times',audio,'暂无已编排音效']]){
     const buttons=events.sort((a,b)=>a.at-b.at).map(event=>{
       const button=document.createElement('button');
       button.type='button';
@@ -222,6 +227,8 @@ function refresh(){
   byId('lucio-group-control').hidden=!project.lucio?.formation;
   byId('lucio-group').value=lucioGroupLayout(project.lucio?.previewGroup);
   byId('stage-grid').checked=project.stage.grid;
+  byId('camera-control').style.display=project.stage.camera?'':'none';
+  byId('stage-camera').checked=project.stage.camera?.enabled!==false;
   byId('stage-background').value=project.stage.background;
   const active=layerNow();
   byId('inspector').hidden=!active;
@@ -310,6 +317,12 @@ for(const side of sides){
   };
 }
 byId('stage-grid').onchange=e=>{project.stage.grid=e.target.checked;dirty=true;};
+byId('stage-camera').onchange=e=>{
+  const camera=project.stage.camera;
+  if(!camera)return;
+  camera.enabled=e.target.checked;
+  if(!camera.keys.some(key=>key.focus!==undefined))dirty=true;
+};
 byId('stage-background').oninput=e=>{project.stage.background=e.target.value;dirty=true;};
 byId('project-name').oninput=e=>{project.name=e.target.value;dirty=true;};
 byId('layer-name').onchange=e=>{if(layerNow()){layerNow().name=e.target.value.trim()||'特效';dirty=true;refresh();}};
@@ -419,6 +432,8 @@ function validate(data){
   next.audioCues=readAudioCues(data.audioCues);
   if(isColor(data.stage?.background))next.stage.background=data.stage.background;
   if(typeof data.stage?.grid==='boolean')next.stage.grid=data.stage.grid;
+  const cameraKeys=readCameraKeys(data.stage?.camera?.keys);
+  if(cameraKeys.length)next.stage.camera={enabled:data.stage.camera.enabled!==false,keys:cameraKeys};
   for(const side of sides){
     const field=modelField[side];
     next[field]=typeof data[field]==='string'?data[field]:null;
@@ -480,7 +495,7 @@ showSkill.onclick=async()=>{
     if(serial!==loadRequest)return;
     openProject(data);
     sounds.selectSkill(id==='885130'?'':id);
-    status('已打开「'+name+'」。点击播放，或点击时间跳到对应动作与音效。');
+    status('已打开「'+name+'」。点击播放，或点击演出时间中的条目跳转。');
   }catch(error){if(serial===loadRequest)status('查看失败：'+error.message);}
   finally{if(serial===loadRequest)showSkill.disabled=false;}
 };

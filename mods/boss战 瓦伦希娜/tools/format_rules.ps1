@@ -73,7 +73,7 @@ function Format-ValennaRules([System.Collections.IDictionary]$Tables) {
         '[检定时]' = '55D8EF'; '[检定成功时]' = 'A8E96D'; '[暴击时]' = 'B3F26E'; '[攻击时]' = '55D8EF'
         '[引爆时]' = 'FFA15E'; '[受击时]' = 'EE827B'; '[过热期间]' = 'E77167'; '[生命值归0时]' = 'EE827B'
         '[对抗时]' = '55D8EF'; '[使用前]' = '55D8EF'
-        '[对抗结束后]' = '55D8EF'; '[对抗胜利]' = 'A8E96D'; '[对抗失败]' = 'EE827B'
+        '[处置专属]' = 'EE827B'; '[对抗结束后]' = '55D8EF'; '[对抗胜利]' = 'A8E96D'; '[对抗失败]' = 'EE827B'
         '战斗中进行对抗时' = '55D8EF'; '对抗失败时' = 'EE827B'
     }
     $timingPattern = '(?m)^(?:' + (($timingColors.Keys | ForEach-Object { [regex]::Escape($_) }) -join '|') + ')'

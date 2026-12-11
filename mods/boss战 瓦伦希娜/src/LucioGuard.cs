@@ -24,6 +24,7 @@ namespace ValennaBattle
         internal const int SupportBuff = 885335;
         internal const int ProtectionBuff = 885336;
         private const int StartingSupport = 2;
+        private const int MaximumSupport = 3;
         private const int SupportCost = 1;
 
         private sealed class Stance
@@ -193,7 +194,7 @@ namespace ValennaBattle
         }
 
         internal static int SupportLayers(BattleRole role) =>
-            Math.Min(StartingSupport, LucioBattle.Layers(role, SupportBuff));
+            Math.Min(MaximumSupport, LucioBattle.Layers(role, SupportBuff));
 
         [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.StrickBackProcess))]
         private static class NativeCounter

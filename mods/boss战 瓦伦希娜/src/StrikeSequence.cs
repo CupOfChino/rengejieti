@@ -251,22 +251,39 @@ namespace ValennaBattle
                 Vector3 fromTarget = _target.World;
                 _stepAction = null;
                 TryPose(_source.Model, StrikeProfiles.ReturnPose(_show), "valenna_recover", "move", "walk");
-                completed = await Animate(StrikeProfiles.ReturnTime, t =>
+                float returnTime = StrikeProfiles.ReturnTime;
+                float afterglow = _effects.HasTextured ? StrikeProfiles.ReturnAfterglow : 0f;
+                float voiceTime = _audio.SynchronizedVoiceRemaining * StrikeProfiles.PlaybackRate;
+                if (voiceTime > 0f)
+                {
+                    float ratio = voiceTime / (returnTime + afterglow);
+                    returnTime *= ratio;
+                    afterglow *= ratio;
+                }
+                completed = await Animate(returnTime, t =>
                 {
                     _source.Move(Vector3.Lerp(fromSource, _source.OriginalWorld, Ease(t)));
                     _target.Move(Vector3.Lerp(fromTarget, _target.OriginalWorld, Ease(t)));
                     DrawBlade(18f - 35f * t, 1f, 1f - Mathf.Clamp01(t * 2.5f));
                 });
-                if (completed && _effects.HasTextured)
-                    completed = await Animate(StrikeProfiles.ReturnAfterglow);
+                if (completed && afterglow > 0f)
+                    completed = await Animate(afterglow);
             }
             finally
             {
                 // 最后一击击倒目标时，受击动作可以提前结束，已经起播的音效仍有尾音。
                 bool finishedWithDefeat = _finalImpactStarted && !_pendingImpact.IsFaulted &&
                     !_pendingImpact.IsCanceled && _target.Role.IsDeath && CanHit(_source.Role);
-                try { StopPresentation((completed || finishedWithDefeat) && CanContinueBattle(_fight)); }
-                finally { await _pendingImpact; }
+                try
+                {
+                    if (completed || finishedWithDefeat)
+                        await _audio.WaitSynchronizedVoice(() => CanContinueBattle(_fight) && CanHit(_source.Role));
+                }
+                finally
+                {
+                    try { StopPresentation((completed || finishedWithDefeat) && CanContinueBattle(_fight)); }
+                    finally { await _pendingImpact; }
+                }
             }
         }
 
@@ -420,6 +437,9 @@ namespace ValennaBattle
             float push = cue.Damage ? (elephantFinisher ? _size * StrikeProfiles.ElephantKnockback : recoil) : 0f;
             Vector3 origin = shot ? ShotOrigin(contact, default) : Grip(_forward);
             _effects.Impact(cue, origin, contact, fromAngle, impactAngle, sweepCenter, _forward, leaveScar: false);
+            if (_show.Id == 885126 && next == null && _resolution.HasFocus)
+                _effects.ReleaseWeaponRing(() => ValennaAppearance.DeerWeaponPoint(_source.Model.SpriteRender),
+                    cue.Scale, cue.Hold);
             if (elephantFinisher) _effects.ElephantFinishWind(_source.Center, contact, cue.Scale);
             Task fallback = !_effects.HasTextured && !_effects.HasStrokeMaterial && !shot
                 ? _target.Model.PlayFx("valenna_arc_preview", "idle", false, ERolePointType.Center)

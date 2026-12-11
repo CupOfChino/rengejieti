@@ -170,7 +170,7 @@ Add-Table 'Buff/885229' 'BaseSheetData' $classicAmpule
 Add-Table "Buff/$([ValennaBattle.StrikeProfiles]::BossHuntingPreyId)" 'BaseSheetData' ([ordered]@{
     __type = 'MOD.BuffTableData,Assembly-CSharp'; Id = [ValennaBattle.StrikeProfiles]::BossHuntingPreyId
     Name = Text-Data '狩猎目标'
-    Des = Text-Data ("受到标记者的伤害+20%。`n速度高于10时，速度-50，最低降至10。`n无视状态免疫，无法净化、反弹或转移。`n处置只能锁定狩猎目标，命中后解除标记。")
+    Des = Text-Data ("受到标记者的伤害+20%。`n速度固定为10。`n$huntExecution`n无视状态免疫，无法净化、反弹或转移。`n处置只能锁定狩猎目标，命中后解除标记。")
     IconPathReference = [ordered]@{ ReferenceType = 1007; Key = 'valenna_hunting_prey_icon' }
     BuffType = 4; BuffEffectType = 3; OverlayType = 2; IsShowUI = $true; IsDeathClear = $false
     Duration = 0; PlayFxInBattle = $false; PlayFxInExplore = $false

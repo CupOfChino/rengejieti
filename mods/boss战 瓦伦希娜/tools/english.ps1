@@ -12,11 +12,14 @@ $hitBurnTremor = '[On Hit] Inflict 1 Burn and 1 Tremor.'
 $spentRoundBurn = '[On Hit After Spending Ammo] Inflict 1 Burn.'
 $scorch = '[On Hit] Convert Tremor to Tremor - Scorch.'
 $burst = '[On Hit] Trigger Tremor Burst once.'
+$clashLossEn = '[On Clash Loss] This skill still hits the target, deals 90% less attack damage, and can trigger Tremor Burst only once against that target.'
+$gainFocusEn = '[On Use] With at least 2 SP and while free of Frail and Unhinged, spend 2 SP and gain 1 Mang.'
+$huntExecutionEn = '[Disposal Only] The target takes 50% more critical damage and suffers twice the effect of Tremor Bursts from Disposal.'
 $skillText = @{
     885121 = @('Colpi di Taglio', (
         'Brawl check | 2 hits', $poiseBonus,
         '【I】 1d4', '[On Hit] Inflict 1 Burn.',
-        '【II】 1d4', '[On Hit] Immediately resolve the target''s Burn once.',
+        '【II】 1d4', '[On Hit] Immediately resolve the target''s Burn once using the standard rules (1d3 Fire damage per stack).',
         '[On Critical Hit] Inflict 1 Tremor.' -join "`n"))
     885124 = @('Colpo di Punta', (
         'Combined Brawl and Shoot check | 2 hits', $poiseBonus,
@@ -24,13 +27,13 @@ $skillText = @{
         '【II】 1d4', $spendRound, $hitTremor, $spentRoundBurn -join "`n"))
     885125 = @('Sezionatura di Coniglio', (
         'Brawl check | 2 hits', $poiseBonus,
-        '【I】 1d3', '[On Hit] Inflict 1 Tremor.',
+        '【I】 1d3', '[On Hit] Inflict 2 Tremor.',
         '【II】 1d4', $scorch, $burst -join "`n"))
     885126 = @('Sezionatura di Cervo', (
-        'Combined Brawl and Dexterity check | 3 hits', $poiseBonus, $stackBonus, '[On Use] Gain 4 Poise.',
+        'Combined Brawl and Dexterity check | 3 hits', $poiseBonus, $stackBonus, '[On Use] Gain 4 Poise.', $gainFocusEn, $clashLossEn,
         '【I】 1d6', $hitBurnTremor,
         '【II】 1d6', '[On Hit] Inflict 2 Tremor.',
-        '【III】 1d6', $scorch, '[On Hit] Trigger Tremor Burst twice.' -join "`n"))
+        '【III】 1d6', 'If Mang is spent, this hit gains +2 base damage.', $scorch, '[On Hit] Trigger Tremor Burst twice.' -join "`n"))
     885127 = @('I''ll Gladly Blast a Hole Through You', (
         'Combined Brawl and Shoot check | 3 hits', $poiseBonus,
         '[On Use] At 6 or more combined stacks of Burn and Tremor on the target, each hit deals +1 damage.',
@@ -39,7 +42,7 @@ $skillText = @{
         '【II】 1d4', $spendRound, $hitTremor, $spentRoundBurn,
         '【III】 1d6', $burst -join "`n"))
     885128 = @('Sezionatura di Elefante', (
-        'Combined Brawl and Dexterity check | 4 hits', $poiseBonus, $stackBonus, '[On Use] Gain 3 Poise.',
+        'Combined Brawl and Dexterity check | 4 hits', $poiseBonus, $stackBonus, '[On Use] Gain 3 Poise.', $clashLossEn,
         '【I】 1d4', $spendRound, '[On Hit] Inflict 1 Burn.', '[On Hit] Inflict 2 Tremor.', $spentRoundBurn,
         '【II】 1d4', $spendRound, '[On Hit] Inflict 1 Burn.', '[On Hit] Inflict 2 Tremor.', $spentRoundBurn,
         '【III】 1d6', $spendRound, $spentRoundBurn, $scorch,
@@ -49,9 +52,10 @@ $skillText = @{
         'Automatically locks onto the Game Target. This skill always hits and cannot be cancelled. It skips all clashes and dodges, including Precognition. Allies cannot intercept it.',
         'Each hit deals 1 base damage. Below 10 Eye of Precognition stacks, roll no additional damage die.',
         'At 10 Eye of Precognition stacks, roll 1d2. At 20, roll 1d4. At 30, roll 1d6.',
-        $stackBonus, '[On Use] Double the damage of the hit if the target is at half HP or lower.',
+        $stackBonus, '[On Use] Deal +10% damage for each combined stack of Tremor or Burn on the target, up to +100%. Double this bonus if the target has armor.',
+        '[On Use] Double the damage of the hit if the target is at half HP or lower.',
         '[On Use] Gain 3 Poise.',
-        '[On Use] With at least 2 SP and while free of Frail and Unhinged, spend 2 SP and gain 1 Mang.',
+        $gainFocusEn,
         '[After Attack] Refill Acceleration Rounds to 10.',
         '[After Attack] Remove the target''s Game Target mark.',
         '[On Kill] Mark another enemy next round.',
@@ -103,7 +107,7 @@ $traitText = @{
         '[Battle Start] Randomly mark one enemy as the Game Target.',
         'Valencina is immune to Game Target.',
         'Deal +20% damage to the Game Target.',
-        'If the Game Target has more than 10 Speed, reduce its Speed by 50 to a minimum of 10.',
+        'The Game Target has exactly 10 Speed.', $huntExecutionEn,
         'Disposal locks onto the Game Target and clears the mark after attacking. If it kills the Game Target, mark another enemy next round.',
         'At the end of every third action round, if no mark remains, designate a new Game Target next round.',
         '[On Killing the Game Target] Other human enemies make a Willpower check. On failure, they gain Fear.' -join "`n"))
@@ -130,7 +134,8 @@ $traitText = @{
     885155 = @('Shin (心) - Valencina', (
         "Speed +$([ValennaBattle.StrikeProfiles]::HeartSpeed).",
         '[While Awakened] When a combat skill inflicts Tremor, inflict 1 extra stack.',
-        '[While Awakened] When a combat skill grants Poise, gain 1 extra stack.' -join "`n"))
+        '[While Awakened] When a combat skill grants Poise, gain 1 extra stack.',
+        '[While Awakened] Before attacking, gain +5% attack damage against the target for every 10 points your Speed exceeds theirs, up to +50%.' -join "`n"))
 }
 foreach ($entry in $traitText.GetEnumerator()) {
     Add-ValennaEnglish "Trait/$($entry.Key)" 'Localization_Name' $entry.Value[0] 'Localization_Des' $entry.Value[1]
@@ -279,11 +284,11 @@ $buffText = @{
         $futureRangeRule,
         'At 5 stacks, gain 1 bonus die on checks for actions other than spells.',
         '[On Clash Loss] Lose all stacks.',
-        '[On Attack] The next attack you initiate deals +2.5% damage per stack. Clear all stacks afterward.',
+        '[On Attack] The next attack you initiate deals +5% damage per stack. Clear all stacks afterward.',
         'Sezionatura di Coniglio neither consumes the stacks nor gains their damage bonus.' -join "`n"))
     885139 = @('Game Target', (
         'Take +20% damage from whoever marked you.',
-        'If your Speed is above 10, reduce it by 50 to a minimum of 10.',
+        'Your Speed is fixed at 10.', $huntExecutionEn,
         'Disposal can only select the Game Target.' -join "`n"))
     885140 = @('Shin (心) - Valencina', ($traitText[885155][1].Replace('[While Awakened] ', '')))
     885148 = @('Tremor Burst', 'Trigger the target''s Tremor Burst and resolve each burst separately. If the status has become Tremor - Scorch, also resolve its explosion.')
@@ -293,9 +298,9 @@ $buffText = @{
     885206 = @('The Reception Continues', "[On Gain] Start the battle with 80% of your current HP.`nTake 75% less damage from debuffs.`nWhen a skill inflicts Tremor, inflict 1 additional stack of Tremor.")
     885229 = @('Emergency K Corp. Ampule', "[Battle Start] Non-summoned investigators and companions share 3 ampule stacks.`n[At 0 HP] Spend 1 shared stack to avoid falling, restore all HP, and refill Blood Shield to its starting stack count.")
     885207 = @('Emergency K Corp. Ampule', "[Battle Start] Non-summoned investigators and companions share 6 ampule stacks.`n[At 0 HP] Spend 1 shared stack to avoid falling, and restore all HP. Once Valencina enters, also refill Blood Shield to its entry stack count.")
-    ([ValennaBattle.StrikeProfiles]::BossHuntingPreyId) = @('Game Target', "Take +20% damage from whoever marked you.`nIf your Speed is above 10, reduce it by 50 to a minimum of 10.`nIgnores status immunity. Cannot be cleansed, reflected, or transferred.`nDisposal can only select the Game Target and clears the mark on hit.")
+    ([ValennaBattle.StrikeProfiles]::BossHuntingPreyId) = @('Game Target', "Take +20% damage from whoever marked you.`nYour Speed is fixed at 10.`n$huntExecutionEn`nIgnores status immunity. Cannot be cleansed, reflected, or transferred.`nDisposal can only select the Game Target and clears the mark on hit.")
     885153 = @('Damage Up', "Deal +10% normal damage per stack.`n[Turn End] Clear all stacks.")
-    885154 = @('Mang', 'The fifth hit of this Disposal gains +2 base damage.')
+    885154 = @('Mang', 'Spend this status on the last hit of Sezionatura di Cervo or Disposal to add +2 base damage.')
 }
 $buffText[[ValennaBattle.StrikeProfiles]::MomentaryForesightId] = @($momentaryName,
     (($buffText[885138][1] -split "`n" | Select-Object -SkipLast 1) -join "`n"))
@@ -337,7 +342,7 @@ function Format-ValennaEnglishRule([string]$Text) {
         'On Spending' = '55D8EF'; 'Drink' = '55D8EF'
         'Assisted Dodge' = '55D8EF'; 'On Check' = '55D8EF'; 'On Successful Check' = 'A8E96D'
         'On Critical' = 'B3F26E'; 'On Attack' = '55D8EF'; 'On Burst' = 'FFA15E'; 'When Hit' = 'EE827B'; 'At 0 HP' = 'EE827B'
-        'While Overheated' = 'E77167'
+        'While Overheated' = 'E77167'; 'Disposal Only' = 'EE827B'
         'On Clash' = '55D8EF'; 'Before Use' = '55D8EF'; 'On Clash Win' = 'A8E96D'; 'On Clash Loss' = 'EE827B'
     }
     $keywords = (($colors.Keys + @('Eye of Precognition - Overheat')) | Sort-Object Length -Descending |

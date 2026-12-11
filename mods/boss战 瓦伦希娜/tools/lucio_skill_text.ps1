@@ -9,6 +9,7 @@ function Get-LucioSkillRules($show) {
         Manual = @('[使用时] 自身每有 1 层逐渐完备的教材，本技能造成的伤害+20%。', '[On Use] This skill deals +20% damage for each Evolving Manual stack on the user.')
         DeerTremor = @('[使用时] 若目标至少有 2 层决斗高潮，本技能对其施加震颤时额外施加 1 层。', '[On Use] If the target has at least 2 Duel Climax, inflict 1 additional Tremor each time this skill inflicts Tremor.')
         DeerBurn = @('[使用时] 若目标至少有 3 层决斗高潮，本技能对其施加燃烧时额外施加 1 层。', '[On Use] If the target has at least 3 Duel Climax, inflict 1 additional Burn each time this skill inflicts Burn.')
+        ClashLoss = @('[对抗失败] 此技能依然命中该目标，造成的攻击伤害-90%，对该目标只能触发1次震颤引爆。', '[On Clash Loss] This skill still hits that target, deals 90% less attack damage, and can trigger Tremor Burst only once against that target.')
         Study = @('[攻击后] 获得 1 层逐渐完备的教材。', '[After Attack] Gain 1 Evolving Manual.')
         HuntEnd = @('[攻击后] 若本次解鹿为范围攻击，移除主目标的所有决斗高潮，下回合自身获得 6 层攻击等级提升和 2 层迅捷。', '[After Attack] If this skill became an area attack, remove all Duel Climax from the primary target. Next turn, gain 6 Offense Level Up and 2 Haste.')
         Kill = @('[击杀时] 每击杀一个目标，获得 1 层逐渐完备的教材。', '[On Kill] Gain 1 Evolving Manual for each target killed.')
@@ -33,7 +34,7 @@ function Get-LucioSkillRules($show) {
         885301 { $whole = 'PalermoClash'; $hits = 'TremorOne','TremorOne'; $links = @(885132) }
         885302 { $whole = 'Heat'; $hits = 'TremorTwo','BurnOne','Burst'; $links = 885132,104,885148 }
         885303 { $whole = 'HunterCheck Heat'; $hits = 'TremorTwo','TremorTwo Scorch','Haste HunterBurst'; $links = 885331,885132,104,885134,885337,885148,885334 }
-        885304 { $whole = 'DeerCheck Hunt Manual DeerTremor DeerBurn HuntEnd Study Kill'; $hits = 'TremorTwo BurnTwo','TremorTwo BurnTwo','Scorch BurstTwo','BurstTwo'; $links = 885331,885334,885132,104,885134,885148,885333,885337 }
+        885304 { $whole = 'DeerCheck Hunt Manual DeerTremor DeerBurn ClashLoss HuntEnd Study Kill'; $hits = 'TremorTwo BurnTwo','TremorTwo BurnTwo','Scorch BurstTwo','BurstTwo'; $links = 885331,885334,885132,104,885134,885148,885333,885337 }
         885305 { $whole = 'Equip Counter CounterWin CounterLoss'; $hits = '','TremorOne'; $links = 885335,885336,885132 }
         885306 { $whole = 'Guard GuardWin GuardLoss'; $hits = @(''); $links = 885335,885336 }
         default { throw "未知的卢西奥技能 $($show.id)" }

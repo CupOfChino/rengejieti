@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "valenna.Buff.885154.Des",
         "SheetKey": "",
-        "InputText": "本次<color=#EE827B>处置</color>的⁣第5段⁤⁣基础伤害+2⁤。",
+        "InputText": "本次解鹿或<color=#EE827B>处置</color>的最后一段消耗此状态，⁣基础伤害+2⁤。",
         "Characteristic": null
       },
       "IconPathReference": {

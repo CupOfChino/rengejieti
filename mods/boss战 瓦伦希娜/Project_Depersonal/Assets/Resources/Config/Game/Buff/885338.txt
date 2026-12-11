@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "valenna.lucio.Buff.885338.Description",
         "SheetKey": "",
-        "InputText": "负面状态，上限⁣5层⁤。卢西奥与带有<color=#E76160>决斗高潮</color>的敌人交战时，按其层数获得巴勒莫剑术的加成。",
+        "InputText": "负面状态，上限⁣5层⁤。达到⁣3层⁤时，⁣速度-10⁤。卢西奥与带有<color=#E76160>决斗高潮</color>的敌人交战时，按其层数获得巴勒莫剑术的加成。",
         "Characteristic": null
       },
       "IconPathReference": {

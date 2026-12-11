@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "valenna.Buff.885139.Des",
         "SheetKey": "",
-        "InputText": "受到标记者的⁣伤害+20%⁤。\n⁣速度高于10⁤时：\n⁣速度-50⁤，⁣最低降至10⁤。\n<color=#EE827B>处置</color>只能锁定<color=#E76160>狩猎目标</color>。\n\n<color=#B48559><i>如果成为伯纳特利家族的目标，将不可避免地被狩猎。</i></color>",
+        "InputText": "受到标记者的⁣伤害+20%⁤。\n速度固定为10。\n<color=#EE827B>[处置专属]</color> 此目标受到<color=#EE827B>处置</color>的暴击⁣伤害+50%⁤，受到<color=#EE827B>处置</color>的<color=#FFA15E>震颤引爆</color>影响⁣+100%⁤。\n<color=#EE827B>处置</color>只能锁定<color=#E76160>狩猎目标</color>。\n\n<color=#B48559><i>如果成为伯纳特利家族的目标，将不可避免地被狩猎。</i></color>",
         "Characteristic": null
       },
       "IconPathReference": {

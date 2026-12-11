@@ -180,6 +180,8 @@ namespace ValennaBattle
                 UnityEngine.Object.Destroy(bank._burstNode);
             }
             bank.StopConversation();
+            bank.StopOtherSkillVoices();
+            StopVoice(bank._executionVoice);
             foreach (var clip in bank._owned)
                 if (clip != null) UnityEngine.Object.Destroy(clip);
         }

@@ -302,6 +302,7 @@ namespace ValennaBattle
                     if (Prepared.TryGetValue(__instance, out ActionStrike strike) && strike.Resolution != null)
                         strike.Resolution.Result = __0;
                 }
+
             }
 
             [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.ClearOnActionEnd))]
@@ -326,6 +327,14 @@ namespace ValennaBattle
                 if (__0 == EBattleSkillTrigger.BeforeDiceCheck)
                 {
                     __result = BeginStrikeAfterOriginal(__result, __instance);
+                    return;
+                }
+                if (__0 is EBattleSkillTrigger.DiceFail or EBattleSkillTrigger.DiceGreatFail)
+                {
+                    // 在原生效果回调内播完，原生 ActionEffectProcess 才通知行动队列继续。
+                    var failed = ValennaPrescience.GetClashFollowThrough(__instance);
+                    if (failed.Target != null)
+                        __result = Play(__result, __instance, __1, show, failed.Result, failed.Target);
                     return;
                 }
                 if (__0 != EBattleSkillTrigger.DiceSuccess && __0 != EBattleSkillTrigger.DiceDiffSuccess &&
@@ -362,7 +371,7 @@ namespace ValennaBattle
             }
 
             private static async Task Play(Task original, BattleActiveBehaviorData data,
-                ParamTransmitionData param, StrikeShow show, EDiceResult result)
+                ParamTransmitionData param, StrikeShow show, EDiceResult result, BattleRole lostClashTarget = null)
             {
                 await original;
                 try
@@ -373,7 +382,7 @@ namespace ValennaBattle
                         : null;
                     if (targets == null)
                         targets = data.CurDiceCheckTargets?.Count > 0 ? data.CurDiceCheckTargets : data.Targets;
-                    BattleRole target = targets?.FirstOrDefault(role => role != data.Self &&
+                    BattleRole target = lostClashTarget ?? targets?.FirstOrDefault(role => role != data.Self &&
                         StrikeSequence.CanHit(role) && !role.IsRemoved &&
                         (show.Id != StrikeProfiles.ExecutionId || ValennaHunt.CanExecute(data.Self, role)));
                     if (target == null)
@@ -386,6 +395,15 @@ namespace ValennaBattle
                     strike.Played = true;
                     Instance.Report($"瓦伦希娜动作 {show.Id}「{show.Name}」开始播片，共 {show.Cues.Length} 段");
                     StrikeResolution resolution = strike.Resolution;
+                    if (lostClashTarget != null)
+                    {
+                        if (resolution == null)
+                        {
+                            resolution = new StrikeResolution(data.Self, target, data.BattleSkillData, result);
+                            await resolution.Begin();
+                        }
+                        resolution.LostClash = new LostClashHit();
+                    }
                     if (resolution != null && resolution.Result != EDiceResult.None) result = resolution.Result;
                     await StrikeSequence.Play(data.Self, target, data.BattleSkillData, show, result, resolution);
                 }

@@ -76,10 +76,32 @@ namespace ValennaBattle
             DuelLayers(owner, opponent) >= 3 ? 1 : 0;
 
         [HarmonyPatch(typeof(RoleData), nameof(RoleData.Speed), MethodType.Getter)]
-        private static class HasteSpeed
+        private static class BattleSpeed
+        {
+            [HarmonyPriority(Priority.Last)]
+            private static void Postfix(RoleData __instance, ref int __result)
+            {
+                BattleRole role = __instance.Role;
+                if (ValennaHunt.HasActiveMark(role)) { __result = 10; return; }
+                int duel = Math.Max(Layers(role, DuelBuff), Layers(role, BossDuelBuff));
+                __result += 10 * Layers(role, HasteBuff) + 5 * Layers(role, ManualBuff)
+                    - 5 * Layers(role, TendonBuff) - (duel >= 3 ? 10 : 0);
+            }
+        }
+
+        [HarmonyPatch(typeof(RoleData), nameof(RoleData.Dodge), MethodType.Getter)]
+        private static class TendonDodge
         {
             private static void Postfix(RoleData __instance, ref int __result) =>
-                __result += 10 * Layers(__instance.Role, HasteBuff);
+                __result = Math.Max(0, __result - 5 * Layers(__instance.Role, TendonBuff));
+        }
+
+        internal static int SkillStatusLayers(BattleRole source, int id, int count)
+        {
+            if (count <= 0 || count == int.MaxValue) return count;
+            int manual = Layers(source, ManualBuff);
+            return count + (id == StrikeProfiles.TremorId && manual >= 3 ||
+                id == StrikeProfiles.BurnId && manual >= 5 ? 1 : 0);
         }
 
         internal static int SkillCheckBonus(DiceResultData dice, List<DiceResultData> rolls)

@@ -67,7 +67,8 @@ namespace ValennaBattle
             if (skill is not (EExploreSkill.Combat or EExploreSkill.Motion) || role?.BuffList == null) return 0;
             int id = StatusId(role.Role);
             BuffData future = role.BuffList.Find(buff => buff?.Id == id);
-            int tendonPenalty = (skill == EExploreSkill.Motion ? 5 : 2) * LucioBattle.Layers(role.Role, LucioKit.TendonBuff);
+            int tendon = LucioBattle.Layers(role.Role, LucioKit.TendonBuff);
+            int tendonPenalty = skill == EExploreSkill.Motion ? 5 * tendon : tendon > 0 ? 10 : 0;
             return StackCount(future) - tendonPenalty;
         }
 
@@ -118,7 +119,14 @@ namespace ValennaBattle
             private static void Postfix(BattleRole __0, EDiceValueType __1, int __2, VariableData<int> __3,
                 int __4, float __5, ref int __result)
             {
-                if (__1 is not (EDiceValueType.Skill or EDiceValueType.Unite) || __4 > 0 || __3 == null) return;
+                if (__4 > 0 || __3 == null) return;
+                if (__1 == EDiceValueType.ExtraAttr && __2 == (int)ERoleExtraAttribute.Dodge)
+                {
+                    if (LucioBattle.Layers(__0?.Data?.Role, LucioKit.TendonBuff) > 0)
+                        __result = (int)(__0.Data.Dodge * __5);
+                    return;
+                }
+                if (__1 is not (EDiceValueType.Skill or EDiceValueType.Unite)) return;
                 var skill = (EExploreSkill)__2;
                 int bonus = StatBonus(__0?.Data, skill);
                 if (bonus == 0) return;

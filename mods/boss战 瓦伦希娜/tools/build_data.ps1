@@ -137,13 +137,17 @@ $prescience.Localization_Des = Text-Data (('进入剧本或战斗时，自动装
 $prescience.CreateEvent = $null
 Add-Table "Trait/$prescienceId" 'BaseSheetData' $prescience
 $heartSpeed = [ValennaBattle.StrikeProfiles]::HeartSpeed
-$heartRules = "速度+${heartSpeed}。", '[苏醒期间] 战斗技能施加震颤时，额外施加1层。', '[苏醒期间] 通过战斗技能获得呼吸法时，额外获得1层。' -join "`n"
+$clashLoss = '[对抗失败] 此技能依然命中目标，造成的攻击伤害-90%，对该目标只能触发1次震颤引爆。'
+$gainFocus = '[使用时] 至少有 2 点理智且未陷入精神衰弱或精神枯竭时，消耗 2 点理智并获得 1 层「望」。'
+$huntExecution = '[处置专属] 此目标受到处置的暴击伤害+50%，受到处置的震颤引爆影响+100%。'
+$heartRules = "速度+${heartSpeed}。", '[苏醒期间] 战斗技能施加震颤时，额外施加1层。', '[苏醒期间] 通过战斗技能获得呼吸法时，额外获得1层。', '[苏醒期间] 攻击前，每比目标高10点速度，对其造成的攻击伤害+5%，最高+50%。' -join "`n"
 foreach ($definition in @(
     @{ Id = 885143; Name = '狩猎时刻'; Desc = (@(
        '[战斗开始时] 随机标记一名敌人为狩猎目标。'
        '瓦伦希娜免疫狩猎目标。'
        '对猎物造成的伤害+20%。'
-       '猎物速度高于10时，速度-50，最低降至10。'
+       '猎物的速度固定为10。'
+       $huntExecution
        '处置锁定猎物，攻击后解除标记。若处置击杀猎物，下轮标记另一名敌人。'
        '每3个行动轮结束时，若场上没有标记，下轮重新指定猎物。'
        '[击杀猎物时] 其余人类敌人进行意志检定，失败则陷入恐惧。'
@@ -468,7 +472,7 @@ $skillRules = @{
         '【I】 1d4'
         '[命中时] 施加 1 层燃烧。'
         '【II】 1d4'
-        '[命中时] 立即结算目标的燃烧 1 次。'
+        '[命中时] 立即按原版规则结算目标的燃烧 1 次，每层 1d3 火焰伤害。'
         '[暴击命中时] 对目标施加 1 层震颤。'
     )
     885124 = @(
@@ -485,7 +489,7 @@ $skillRules = @{
     885125 = @(
         '斗殴检定｜2 段'
         '【I】 1d3'
-        '[命中时] 施加 1 层震颤。'
+        '[命中时] 施加 2 层震颤。'
         '【II】 1d4'
         '[命中时] 将震颤转为震颤·灼热。'
         '[命中时] 引爆震颤 1 次。'
@@ -494,11 +498,14 @@ $skillRules = @{
         '斗殴＋敏捷联合检定｜3 段'
         '[使用时] 目标燃烧与震颤每合计 6 层，每段伤害+1，至多+2。'
         '[使用时] 获得 4 层呼吸法。'
+        $gainFocus
+        $clashLoss
         '【I】 1d6'
         $hitBurnTremor
         '【II】 1d6'
         '[命中时] 施加 2 层震颤。'
         '【III】 1d6'
+        '消耗「望」时，本段基础伤害+2。'
         '[命中时] 将震颤转为震颤·灼热。'
         '[命中时] 引爆震颤 2 次。'
     )
@@ -521,6 +528,7 @@ $skillRules = @{
         '斗殴＋敏捷联合检定｜4 段'
         '[使用时] 目标燃烧与震颤每合计 6 层，每段伤害+1，至多+2。'
         '[使用时] 获得 3 层呼吸法。'
+        $clashLoss
         '【I】 1d4'
         '有弹时消耗 1 发加速弹。'
         '[命中时] 施加 1 层燃烧。'
@@ -545,9 +553,10 @@ $skillRules = @{
         '每段基础伤害为 1。预知眼不足 10 层时没有额外伤害骰。'
         '预知眼达到 10 层掷 1d2，20 层掷 1d4，30 层掷 1d6。'
         '[使用时] 目标燃烧与震颤每合计 6 层，每段伤害+1，至多+2。'
+        '[使用时] 目标的震颤与燃烧每合计1层，造成的伤害+10%，最高+100%。若目标有护甲，此增伤效果翻倍。'
         '[使用时] 目标生命值不高于一半时，该段伤害翻倍。'
         '[使用时] 获得 3 层呼吸法。'
-        '[使用时] 至少有 2 点理智且未陷入精神衰弱或精神枯竭时，消耗 2 点理智并获得 1 层「望」。'
+        $gainFocus
         '[攻击后] 加速弹补至 10 发。'
         '[攻击后] 移除目标的狩猎目标印记。'
         '[击杀时] 下回合标记另一名敌人。'
@@ -592,8 +601,8 @@ for ($index = 0; $index -lt $moves.Length; $index++) {
     $skill.MaxSelectCount = 1
     if ($move.Id -eq [ValennaBattle.StrikeProfiles]::ExecutionId) {
         $skill.CannotBeCancelled = $true
-        $skill.BuffsLink += [ValennaBattle.StrikeProfiles]::FocusId
     }
+    if ($move.Id -in 885126,885129) { $skill.BuffsLink += [ValennaBattle.StrikeProfiles]::FocusId }
     $skill.UseWeaponSelectCount = $false
     $skill.NeedDice = $true
     $skill.IgnoreSelfDice = $false
@@ -710,7 +719,7 @@ for ($index = 0; $index -lt $names.Count; $index++) {
             '[回合结束时] 减少1层。'
         ) -join "`n") }
         885137 { ('最多储存10发。', '[消耗时] 每段只掷1次射击暗骰。', '检定失败也会扣弹。', '[检定成功时] 本段伤害+10%。', '每消耗1发，获得1层呼吸法。' -join "`n") }
-        885139 { ('受到标记者的伤害+20%。', '速度高于10时：', '速度-50，最低降至10。', '处置只能锁定狩猎目标。' -join "`n") }
+        885139 { ('受到标记者的伤害+20%。', '速度固定为10。', $huntExecution, '处置只能锁定狩猎目标。' -join "`n") }
         ([ValennaBattle.StrikeProfiles]::EyeChargeId) {
             ('充能上限30层。', '每层使所有检定的成功区间+1。', $eyeClash, '[回合开始] 未过热时，以[预知]替换闪避。', "[回合开始时] 战斗与探索均恢复$([ValennaBattle.StrikeProfiles]::ChargeRecovery)层充能。", '[受击时] 损失5层充能。', $eyeAssist, '耗尽后转为预知眼·过热。', 'Boss 的充能消耗见「boss战——速战速决」。' -join "`n")
         }
@@ -723,7 +732,7 @@ for ($index = 0; $index -lt $names.Count; $index++) {
                 "每层使所有检定的成功区间+$([ValennaBattle.StrikeProfiles]::ForesightRangePerStack)，对抗时每层额外+$([ValennaBattle.StrikeProfiles]::ForesightClashRangePerStack)。"
                 '满5层时，非法术行动的检定获得1颗奖励骰。'
                 '对抗失败时，移除所有层数。'
-                '[攻击时] 每层使下次主动攻击伤害+2.5%，攻击后清空。'
+                '[攻击时] 每层使下次主动攻击伤害+5%，攻击后清空。'
                 '解兔保留层数，也不触发这项增伤。'
             ) -join "`n")
         }
@@ -833,7 +842,7 @@ Add-Table 'Buff/885153' 'BaseSheetData' ([ordered]@{
 Add-Table "Buff/$([ValennaBattle.StrikeProfiles]::FocusId)" 'BaseSheetData' ([ordered]@{
     __type = 'MOD.BuffTableData,Assembly-CSharp'
     Id = [ValennaBattle.StrikeProfiles]::FocusId; Name = Text-Data '望'
-    Des = Text-Data '本次处置的第5段基础伤害+2。'
+    Des = Text-Data '本次解鹿或处置的最后一段消耗此状态，基础伤害+2。'
     IconPathReference = $stockStatus.IconPathReference
     BuffType = 4; BuffEffectType = 1; OverlayType = 1
     InitLayer = 1; MaxLayer = 1; Duration = 0; IsShowUI = $true; IsDeathClear = $true

@@ -61,8 +61,22 @@
       "at": 1.64,
       "volume": 100,
       "speed": 1,
-      "group": 0,
+      "group": 1,
       "subtitle": ""
+    },
+    {
+      "file": "其他语气词/4-2（1）.ogg",
+      "at": 0,
+      "volume": 100,
+      "speed": 1,
+      "group": 1
+    },
+    {
+      "file": "其他语气词/4-4（1）.ogg",
+      "at": 0.5,
+      "volume": 100,
+      "speed": 1,
+      "group": 1
     }
   ]
 }

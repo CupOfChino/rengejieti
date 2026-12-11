@@ -50,6 +50,7 @@ namespace ValennaBattle
             [JsonIgnore] public AudioClip Clip;
             [JsonIgnore] public AudioKind Kind;
             [JsonIgnore] public bool LucioVoice;
+            [JsonIgnore] public bool FinishWithSkill;
         }
 
         private enum AudioKind { Effect, Utterance, Dialogue }
@@ -75,6 +76,7 @@ namespace ValennaBattle
         private int _next;
         private bool _disposed;
         private double _tailEndsAt;
+        private double _synchronizedVoiceEndsAt;
 
         internal async Task Load(int skillId, Func<bool> canAnimate, BattleRole speaker)
         {
@@ -101,6 +103,7 @@ namespace ValennaBattle
                     if (file == null) continue;
                     string relative = cue.file.Replace('\\', '/');
                     cue.Kind = Classify(relative, subtitles.TryGetValue(relative, out var line));
+                    cue.FinishWithSkill = skillId == 885126 && relative == "其他语气词/4-4（1）.ogg";
                     cue.LucioVoice = cue.Kind != AudioKind.Effect && ValennaEventAudio.IsLucioRecording(relative);
                     if (line != null)
                         cue.subtitle = line.ForLanguage(cue.subtitle);
@@ -128,8 +131,11 @@ namespace ValennaBattle
                 }
                 await Task.WhenAll(loading);
                 if (_disposed || !canAnimate()) return;
-                // OrderBy 保留同一时刻在编辑器音轨中的顺序。
-                _cues.AddRange(candidates.Where(cue => cue.Clip != null).OrderBy(cue => cue.at));
+                bool deerDialogue = skillId == 885126 && candidates.Any(cue =>
+                    cue.Clip != null && cue.group == 1 && cue.Kind == AudioKind.Dialogue);
+                // 新台词单独播。抽到原版语气词时保留原有的呼吸和发力声。
+                _cues.AddRange(candidates.Where(cue => cue.Clip != null &&
+                    !(deerDialogue && cue.group == 0 && cue.Kind == AudioKind.Utterance)).OrderBy(cue => cue.at));
 
                 async Task Resolve(Cue cue)
                 {
@@ -314,7 +320,9 @@ namespace ValennaBattle
                     if (handle == 0) continue;
                     _playing.Add((manager, handle));
                     // 给最后一个混音缓冲留出时间，再销毁解码后的 Clip。
-                    _tailEndsAt = Math.Max(_tailEndsAt, AudioSettings.dspTime + clip.length + 0.05);
+                    double endsAt = AudioSettings.dspTime + clip.length;
+                    _tailEndsAt = Math.Max(_tailEndsAt, endsAt + 0.05);
+                    if (cue.FinishWithSkill) _synchronizedVoiceEndsAt = endsAt;
                     if (!string.IsNullOrEmpty(cue.subtitle))
                     {
                         IDisposable caption = StrikeVoiceCaption.Show(_speaker, cue.subtitle, clip.length);
@@ -326,6 +334,15 @@ namespace ValennaBattle
                     ValennaPlugin.Instance.Warn($"瓦伦希娜音效播放失败。{error.Message}");
                 }
             }
+        }
+
+        internal float SynchronizedVoiceRemaining =>
+            (float)Math.Max(0, _synchronizedVoiceEndsAt - AudioSettings.dspTime);
+
+        internal async Task WaitSynchronizedVoice(Func<bool> canContinue)
+        {
+            while (!_disposed && canContinue() && AudioSettings.dspTime < _synchronizedVoiceEndsAt)
+                await new WaitForEndOfFrame();
         }
 
         internal async Task FinishTail(Func<bool> canContinue)

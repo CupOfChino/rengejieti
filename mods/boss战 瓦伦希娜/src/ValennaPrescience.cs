@@ -21,6 +21,58 @@ namespace ValennaBattle
         private static readonly AsyncLocal<List<DiceResultData>> CurrentDice = new AsyncLocal<List<DiceResultData>>();
         private static readonly AsyncLocal<IncomingAttack> ActiveAttack = new AsyncLocal<IncomingAttack>();
 
+        internal static bool IsClashFollowThrough(BattleActiveBehaviorData action, BattleRole target, EDiceResult result)
+        {
+            if (result is not (EDiceResult.Fail or EDiceResult.GreatFail) || !StrikeSequence.CanHit(target) ||
+                target.IsRemoved || !target.CheckCanBeSelectedAsTarget(action.Self) ||
+                !Attacks.TryGetValue(action, out var watch) || !watch.LostClashes.Contains(target)) return false;
+            return action.BattleSkillData?.Id switch
+            {
+                885126 or 885128 => ValennaPlugin.HasPalermo(action.Self),
+                LucioActions.Deer => LucioShows.IsFighter(action.Self),
+                _ => false
+            };
+        }
+
+        private sealed class FollowThrough
+        {
+            internal BattleActiveBehaviorData Action;
+            internal EDiceResult Result;
+            internal readonly List<BattleRole> Targets = new();
+        }
+
+        private static readonly AsyncLocal<FollowThrough> PendingFollowThrough = new();
+
+        internal static (BattleRole Target, EDiceResult Result) GetClashFollowThrough(BattleActiveBehaviorData action) =>
+            PendingFollowThrough.Value is FollowThrough hit && hit.Action == action
+                ? (hit.Targets[0], hit.Result) : (null, EDiceResult.None);
+
+        [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.ActionEffectProcess))]
+        private static class FollowThroughMiss
+        {
+            private static void Prefix(BattleActiveBehaviorData __instance, EDiceResult __0, List<BattleRole> __1,
+                out FollowThrough __state)
+            {
+                __state = PendingFollowThrough.Value;
+                PendingFollowThrough.Value = null;
+                if (__instance.BattleSkillData?.Id is not (885126 or 885128 or LucioActions.Deer) || __1 == null) return;
+                FollowThrough hit = null;
+                foreach (BattleRole role in __1)
+                    if (IsClashFollowThrough(__instance, role, __0))
+                        (hit ??= new FollowThrough { Action = __instance, Result = __0 }).Targets.Add(role);
+                PendingFollowThrough.Value = hit;
+            }
+
+            private static void Finalizer(FollowThrough __state) => PendingFollowThrough.Value = __state;
+        }
+
+        [HarmonyPatch(typeof(HUDElement), nameof(HUDElement.ShowMissTip))]
+        private static class SkipFalseMiss
+        {
+            private static bool Prefix(HUDElement __instance) =>
+                PendingFollowThrough.Value?.Targets.Exists(role => role.Model?.Hud == __instance) != true;
+        }
+
         private static int ChargeId(BattleRole role) => ValennaEyeEquipment.UsesImperfectEye(role)
             ? StrikeProfiles.ImperfectEyeChargeId : StrikeProfiles.EyeChargeId;
 
@@ -197,6 +249,15 @@ namespace ValennaBattle
             internal readonly Dictionary<BattleRole, Defence> Defenders =
                 new Dictionary<BattleRole, Defence>();
             internal readonly Dictionary<BattleRole, Queue<SpecialDodgeRoll>> BatchedDodges = new();
+            internal readonly HashSet<BattleRole> LostClashes = new();
+            private readonly Dictionary<BattleRole, int> _heartDamage = new();
+
+            internal int HeartDamage(BattleRole target)
+            {
+                if (!_heartDamage.TryGetValue(target, out int bonus))
+                    _heartDamage.Add(target, bonus = ValennaHeart.SpeedDamagePercent(Action.Self, target));
+                return bonus;
+            }
             internal readonly Dictionary<DiceResultData, EBattleDefenceType> OriginalDefence =
                 new Dictionary<DiceResultData, EBattleDefenceType>();
 
@@ -205,6 +266,9 @@ namespace ValennaBattle
                 Action = action;
                 Future = future;
                 Previous = ActiveAttack.Value;
+                if (action.Targets != null)
+                    foreach (BattleRole target in action.Targets)
+                        if (target?.Data != null) HeartDamage(target);
             }
 
             internal Defence For(BattleRole role)
@@ -450,8 +514,16 @@ namespace ValennaBattle
                         else if (defenceLevel >= attackLevel && defenceLevel >= successLevel)
                             await LucioBooks.RecoverOnClashWin(target);
                     }
-                    if (attackLevel > defenceLevel) wins++;
-                    else lost = true;
+                    if (attackLevel > defenceLevel)
+                    {
+                        wins++;
+                        watch?.LostClashes.Remove(target);
+                    }
+                    else
+                    {
+                        lost = true;
+                        watch?.LostClashes.Add(target);
+                    }
                     if (defenceLevel >= attackLevel && (defenceLevel >= successLevel || !IsDodge(defence)))
                         await AcceleratedFuture.Grant(target, state?.RollEyeReady ?? AcceleratedFuture.EyeReady(target), opposed: true);
                     else
@@ -518,6 +590,7 @@ namespace ValennaBattle
 
                 foreach (BattleRole defender in __1)
                 {
+                    if (defender?.Data != null) watch.HeartDamage(defender);
                     if (!CanTrackDodge(defender) || defender.IsAlly == __instance.Self.IsAlly) continue;
                     Defence state = watch.For(defender);
                     SpecialDodgeEffects auxiliary = SpecialEffects.Value;
@@ -679,8 +752,19 @@ namespace ValennaBattle
                 await ValennaHunt.PreyDefeated(hit.Attacker, role, hit.Executing);
             if (IsAttackContact(hit.AddData) && (hit.TookDamage || !ValennaBossEncounter.IsBoss(role)))
                 await DrainAfterHit(Task.CompletedTask, role);
-            if (IsAttackContact(hit.AddData)) await ValennaKit.BurstAfterImperfectEyeHit(hit.Attacker, role);
+            if (IsAttackContact(hit.AddData) && ClashHit(hit.AddData) == null)
+                await ValennaKit.BurstAfterImperfectEyeHit(hit.Attacker, role);
         }
+
+        private static LostClashHit ClashHit(DamageAdditionalData data) => data switch
+        {
+            StrikeResolution.SegmentHit strike => strike.LostClash,
+            LucioAttack.Segment lucio => lucio.LostClash,
+            _ => null
+        };
+
+        private static int IncreaseDamage(int damage, int percent) =>
+            (int)Math.Min(int.MaxValue, (damage * (100L + percent) + 50) / 100);
 
         private static async Task DrainAfterHit(Task original, BattleRole role)
         {
@@ -723,7 +807,7 @@ namespace ValennaBattle
                 bool matchingHit = hit != null && hit.Target == __instance && hit.Attacker == attacker &&
                     ReferenceEquals(hit.AddData, __3.AddData);
                 int sourceSkill = matchingHit && hit.SkillId != 0 ? hit.SkillId : __3.SkillID;
-                if (sourceSkill != StrikeProfiles.RabbitId && __3.AddData?.SourceType == EDamageSourceType.BattleSkill)
+                if (__3.AddData?.SourceType == EDamageSourceType.BattleSkill)
                 {
                     // 原版部分战斗效果异步执行，当前行动槽可能已切换。沿实际施招任务找到本招的层数快照。
                     IncomingAttack watch = ActiveAttack.Value;
@@ -735,9 +819,14 @@ namespace ValennaBattle
                             (sourceSkill == 0 || action.BattleSkillData?.Id == sourceSkill) &&
                             Attacks.TryGetValue(action, out IncomingAttack current) ? current : null;
                     }
-                    if (watch?.AttackExecuted == true && watch.Future != null &&
-                        (!matchingHit || hit.SkillId == 0 || watch.Action.BattleSkillData?.Id == hit.SkillId))
-                        damage = watch.Future.Boost(damage);
+                    if (watch != null && (sourceSkill == 0 || watch.Action.BattleSkillData?.Id == sourceSkill))
+                    {
+                        damage = IncreaseDamage(damage, watch.HeartDamage(__instance));
+                        if (sourceSkill != StrikeProfiles.RabbitId && watch.AttackExecuted && watch.Future != null)
+                            damage = watch.Future.Boost(damage);
+                    }
+                    else if (IsAttackContact(__3.AddData))
+                        damage = IncreaseDamage(damage, ValennaHeart.SpeedDamagePercent(attacker, __instance));
                 }
                 damage = ValennaHunt.BoostDamage(attacker, __instance, damage);
 
@@ -749,6 +838,12 @@ namespace ValennaBattle
                     hit.AddData.IsCritical = true;
                     CriticalDamageNumbers.Current = new CriticalDamageNumbers.Scope(__instance.Model?.Hud);
                 }
+                if (__3.AddData is StrikeResolution.SegmentHit strike)
+                    damage = IncreaseDamage(damage, strike.AttackBonus);
+                if (matchingHit && hit.Executing && (__3.AddData?.IsCritical == true ||
+                    __3.AddData?.DiceResult == EDiceResult.GreatSuccess))
+                    damage = IncreaseDamage(damage, 50);
+                if (ClashHit(__3.AddData) is LostClashHit lostClash) damage = lostClash.Reduce(damage);
                 __0 = (uint)damage;
                 __3.Damage = damage;
                 if (matchingHit && damage > 0) hit.TookDamage = true;

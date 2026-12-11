@@ -419,16 +419,20 @@ namespace ValennaBattle
                 1.04f * scale, 0.044f * scale, 0f, StrikeProfiles.BeatPause, 0.03f, 7);
         }
 
-        internal void ReleaseMuzzleRing(SpriteRenderer body, float scale)
+        internal void ReleaseMuzzleRing(SpriteRenderer body, float scale) =>
+            ReleaseWeaponRing(() => ValennaAppearance.GunPoint(body), scale,
+                StrikeProfiles.ExecutionKnockbackTime + StrikeProfiles.ExecutionStandTime);
+
+        internal void ReleaseWeaponRing(Func<Vector3?> anchor, float scale, float duration)
         {
             if (!HasTextured) return;
-            var ring = NewSprite("开火后枪口金环", StrikeArt.Aim[StrikeArt.Aim.Length - 1], 7);
-            Add(ring.gameObject, StrikeProfiles.ExecutionKnockbackTime + StrikeProfiles.ExecutionStandTime, t =>
+            var ring = NewSprite("武器金环", StrikeArt.Aim[StrikeArt.Aim.Length - 1], 7);
+            Add(ring.gameObject, duration, t =>
             {
-                Vector3? muzzle = ValennaAppearance.GunPoint(body);
-                ring.enabled = muzzle.HasValue;
-                if (!muzzle.HasValue) return;
-                Place(ring, muzzle.Value, StrikeProfiles.MuzzleRingWidth * scale, StrikeProfiles.MuzzleRingHeight * scale, 0f);
+                Vector3? point = anchor();
+                ring.enabled = point.HasValue;
+                if (!point.HasValue) return;
+                Place(ring, point.Value, StrikeProfiles.MuzzleRingWidth * scale, StrikeProfiles.MuzzleRingHeight * scale, 0f);
                 ring.color = Tint(Color.white, 1f - Mathf.SmoothStep(0f, 1f, (t - 0.26f) / 0.74f));
             });
         }

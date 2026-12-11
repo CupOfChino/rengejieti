@@ -156,7 +156,7 @@ namespace ValennaBattle
         public const int MaxAccelBullets = 10;
         public const int AcceleratedFutureId = 885138;
         public const int AcceleratedFutureMax = 5;
-        public const int AcceleratedFutureDamagePerMille = 25;
+        public const int AcceleratedFutureDamagePerMille = 50;
         public const int HuntingPreyId = 885139;
         public const int BossHuntingPreyId = 885208;
         public const int HuntTraitId = 885143;

@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "valenna.lucio.Buff.885332.Description",
         "SheetKey": "",
-        "InputText": "上限⁣3层⁤。造成的⁣伤害-1⁤，判定⁣成功区间-5⁤。每层使⁣运动-5⁤、⁣斗殴-2⁤。\n<color=#55D8EF>[回合结束时]</color> 减少⁣1层⁤。",
+        "InputText": "上限⁣3层⁤。造成的⁣伤害-1⁤，判定⁣成功区间-5⁤，⁣斗殴-10⁤。每层使速度、闪避和运动各⁣-5⁤。\n<color=#55D8EF>[回合结束时]</color> 减少⁣1层⁤。",
         "Characteristic": null
       },
       "IconPathReference": {

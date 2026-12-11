@@ -80,6 +80,7 @@ namespace ValennaBattle
             internal LucioAttack Contact;
             internal BurstFeedback Feedback;
             internal bool LastAttempt;
+            internal bool Empowered;
             internal bool Matches(BattleRole source, BattleRole target) => Source == source && Target == target;
         }
         private static readonly AsyncLocal<BattleRole> DeerConversionTarget = new();
@@ -106,11 +107,14 @@ namespace ValennaBattle
         }
 
         internal static async Task BurstBatch(BattleRole source, BattleRole target, int attempts, LucioAttack contact = null,
-            BurstFeedback feedback = null)
+            BurstFeedback feedback = null, bool empowered = false)
         {
             if (feedback?.Expects(target) != true) feedback = new BurstFeedback(source, new[] { target });
             var previous = CurrentBurst.Value;
-            var run = new BurstRun { Source = source, Target = target, Contact = contact, Feedback = feedback };
+            var run = new BurstRun
+            {
+                Source = source, Target = target, Contact = contact, Feedback = feedback, Empowered = empowered
+            };
             CurrentBurst.Value = run;
             try
             {
@@ -140,11 +144,20 @@ namespace ValennaBattle
                 .SelectMany(e => e.Funcs).OfType<Buff_RoleAttrOption>().FirstOrDefault(attr => IsLeiBurstEffect(tremor.Id, attr));
             if (effect != null)
             {
+                if (run.Empowered) effect = DoubleLeiImpact(effect);
                 ValennaKit.RewardBurst(run.Source);
                 var previous = BurstHitNumbers.Enter(target, run.Feedback);
                 try { await effect.OnAction(tremor, target, new object[] { run }); }
                 finally { BurstHitNumbers.Restore(previous); }
             }
+        }
+
+        private static Buff_RoleAttrOption DoubleLeiImpact(Buff_RoleAttrOption effect)
+        {
+            // 配置由雷横的所有攻击共用。只放大这一次引爆的属性变化。
+            var copy = (Buff_RoleAttrOption)AccessTools.Method(typeof(object), "MemberwiseClone").Invoke(effect, null);
+            copy.Datas = effect.Datas.Select(change => BattleHelper.DoubleChangeValue(change.Clone(), 2)).ToList();
+            return copy;
         }
 
         private static bool IsLeiBurstEffect(int id, Buff_RoleAttrOption effect) => id switch
@@ -275,6 +288,7 @@ namespace ValennaBattle
             var run = CurrentBurst.Value;
             var contact = run?.Matches(source, target) == true ? run.Contact : null;
             bool immediate = contact != null && contact.Actor == source;
+            bool empowered = run?.Empowered == true && run.Matches(source, target);
             int layers = tremor.CurLayer;
             int extraCost = BurstExtraCost(layers);
             bool enhanced = extraCost > 0;
@@ -283,6 +297,7 @@ namespace ValennaBattle
             BattleFightContent battle = BattleHelper.FightContent;
             int threshold = Math.Max(0, target.Data.GetAttributeValue(EHeroAttribute.POW));
             int gain = BurstStaggerGain(layers, threshold, enhanced);
+            if (empowered) gain = (int)Math.Min(int.MaxValue, gain * 2L);
             int increase = Accumulate(fight, target, gain, threshold, holdThreshold: false, out bool full);
             if (full) await ApplyStun(fight, source, target, battle);
             ValennaKit.RewardBurst(source);
@@ -299,6 +314,7 @@ namespace ValennaBattle
             }
 
             int damage = ScorchBurstDamage(layers, burning, enhanced);
+            if (empowered) damage = (int)Math.Min(int.MaxValue, damage * 2L);
             if (damage <= 0)
             {
                 PresentBurst(source, target, increase, 0);

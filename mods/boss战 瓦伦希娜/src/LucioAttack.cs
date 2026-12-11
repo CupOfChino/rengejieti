@@ -20,6 +20,7 @@ namespace ValennaBattle
         private static readonly ConditionalWeakTable<BattleActiveBehaviorData, LucioAttack> Actions =
             new ConditionalWeakTable<BattleActiveBehaviorData, LucioAttack>();
         private readonly Dictionary<BattleRole, EDiceResult> _results = new Dictionary<BattleRole, EDiceResult>();
+        private readonly Dictionary<BattleRole, LostClashHit> _lostClashes = new();
         private readonly HashSet<BattleRole> _marked = new HashSet<BattleRole>();
         private readonly Dictionary<BattleRole, (int Duel, int Flat)> _targets = new();
         private readonly HashSet<BattleRole> _kills = new();
@@ -62,6 +63,7 @@ namespace ValennaBattle
             internal ValennaTremor.BurstFeedback Feedback;
             internal int Index;
             internal bool Landed;
+            internal LostClashHit LostClash;
             private bool _effectsStarted;
             internal bool BurstsOnDamage => IsBurstContact(Attack.Skill.Id, Index);
             internal bool FirstMark(BattleRole target) => Attack._marked.Add(target);
@@ -82,11 +84,19 @@ namespace ValennaBattle
             {
                 var skill = __instance.BattleSkillData;
                 if (skill == null || !LucioShows.IsAttackSkill(skill.Id) || !LucioShows.IsFighter(__instance.Self) ||
-                    __0.GetLevel() < EDiceResult.Success.GetLevel() || __1 == null) return;
+                    __1 == null) return;
+                bool success = __0.GetLevel() >= EDiceResult.Success.GetLevel();
+                if (!success && skill.Id != LucioActions.Deer) return;
                 var attack = Actions.GetValue(__instance, Start);
                 foreach (BattleRole target in __1)
                     if (LucioBattle.IsPresent(target) && target.IsAlly != attack.Actor.IsAlly &&
-                        target.CheckCanBeSelectedAsTarget(attack.Actor)) attack._results[target] = __0;
+                        target.CheckCanBeSelectedAsTarget(attack.Actor))
+                    {
+                        if (!success && !ValennaPrescience.IsClashFollowThrough(__instance, target, __0)) continue;
+                        attack._results[target] = __0;
+                        if (!success && !attack._lostClashes.ContainsKey(target))
+                            attack._lostClashes.Add(target, new LostClashHit());
+                    }
             }
         }
 
@@ -161,9 +171,11 @@ namespace ValennaBattle
             damage.DB_Bonus = StrikeProfiles.AttackDbMultiplier;
             var weapon = Skill.CurrentWeapon ?? Actor.Data.Weapons?.Find(item =>
                 item?.Config?.Weapon?.AttackType == EAttackType.Melee);
+            _lostClashes.TryGetValue(target, out var lostClash);
             var additional = new Segment
             {
-                Attack = this, Index = index, Feedback = feedback, DiceResult = result, Weapon = weapon, IsWeaponDamage = weapon != null,
+                Attack = this, Index = index, Feedback = feedback, DiceResult = result, Weapon = weapon,
+                IsWeaponDamage = weapon != null, LostClash = lostClash,
                 EnableChangeDamageValue = true, SourceType = EDamageSourceType.BattleSkill
             };
             var source = new DamageSourceRecord
@@ -214,15 +226,20 @@ namespace ValennaBattle
                     BuffData buff = Singleton<ResManager>.Instance.BuffFactory.GetData(StrikeProfiles.TremorId);
                     if (buff?.Config != null)
                     {
-                        buff.CurLayer = effects.Tremor;
+                        buff.CurLayer = ValennaHeart.SkillLayers(Actor, effects.Tremor, isTremor: true);
                         await target.AddBuff(Actor, buff);
                     }
                 }
-                if (effects.Burn > 0) await ValennaTremor.AddLayers(Actor, target, StrikeProfiles.BurnId, effects.Burn, true, null);
+                if (effects.Burn > 0)
+                    await ValennaTremor.AddLayers(Actor, target, StrikeProfiles.BurnId,
+                        LucioBattle.SkillStatusLayers(Actor, StrikeProfiles.BurnId, effects.Burn), true, null);
                 if (effects.Scorch && ValennaTremor.CountLayers(target) > 0)
                     await ValennaTremor.ConvertOnContact(Actor, target, Skill.Id == LucioActions.Deer);
-                if (effects.Bursts > 0)
-                    await ValennaTremor.BurstBatch(Actor, target, effects.Bursts, IsBurstContact(Skill.Id, index) ? this : null, feedback);
+                int bursts = effects.Bursts;
+                if (bursts > 0 && _lostClashes.TryGetValue(target, out var lostClash))
+                    bursts = lostClash.LimitBursts(target);
+                if (bursts > 0)
+                    await ValennaTremor.BurstBatch(Actor, target, bursts, this, feedback);
             }
         }
 

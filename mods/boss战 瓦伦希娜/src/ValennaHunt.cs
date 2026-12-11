@@ -274,15 +274,11 @@ namespace ValennaBattle
             }
         }
 
-        [HarmonyPatch(typeof(RoleData), "get_Speed")]
-        private static class PreySpeed
+        internal static bool HasActiveMark(BattleRole role)
         {
-            private static void Postfix(RoleData __instance, ref int __result)
-            {
-                Hunt hunt = __instance.Role == null ? null : ForSide(!__instance.Role.IsAlly);
-                if (hunt?.Prey?.Data == __instance && FindMark(hunt) != null)
-                    __result = Math.Min(__result, Math.Max(10, __result - 50));
-            }
+            if (role == null) return false;
+            Hunt hunt = ForSide(!role.IsAlly);
+            return hunt?.Prey == role && FindMark(hunt) != null;
         }
 
         [HarmonyPatch(typeof(UIBattlePanel), nameof(UIBattlePanel.ShowTargetSelectMenu))]

@@ -99,17 +99,28 @@ namespace ValennaBattle
             var heart = source.GetTraitData(StrikeProfiles.HeartTraitId);
             if (heart?.Config != null && heart.CurrentState == ETraitState.Wake) layers++;
             if (isTremor && layers < int.MaxValue && ValennaBossBattle.CanEnhanceSkillTremor(source)) layers++;
-            return layers;
+            return isTremor ? LucioBattle.SkillStatusLayers(source, StrikeProfiles.TremorId, layers) : layers;
+        }
+
+        internal static int SpeedDamagePercent(BattleRole source, BattleRole target)
+        {
+            if (source?.Data == null || target?.Data == null || source == target) return 0;
+            var heart = source.GetTraitData(StrikeProfiles.HeartTraitId);
+            if (heart?.Config == null || heart.CurrentState != ETraitState.Wake) return 0;
+            long difference = (long)source.Data.Speed - target.Data.Speed;
+            return (int)Math.Min(10, Math.Max(0, difference / 10)) * 5;
         }
 
         private static int NativeLayers(int layers, BuffChangeOption effect, BattleActiveBehaviorData action,
             List<BattleRole> targets, int targetIndex)
         {
-            if (effect.BuffId != StrikeProfiles.TremorId && effect.BuffId != StrikeProfiles.BreathId)
+            if (effect.BuffId is not (StrikeProfiles.TremorId or StrikeProfiles.BreathId or StrikeProfiles.BurnId))
                 return layers;
             if (action?.BattleSkillData == null || action.IsThrowItemSkill ||
                 action.ActionType is not (EBattleActionType.Attack or EBattleActionType.Skill))
                 return layers;
+            if (effect.BuffId == StrikeProfiles.BurnId)
+                return LucioBattle.SkillStatusLayers(action.Self, effect.BuffId, layers);
             BattleRole bearer = effect.BuffId == StrikeProfiles.BreathId ? targets[targetIndex] : action.Self;
             return SkillLayers(bearer, layers, isTremor: effect.BuffId == StrikeProfiles.TremorId);
         }

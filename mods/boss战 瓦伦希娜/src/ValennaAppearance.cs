@@ -34,6 +34,10 @@ namespace ValennaBattle
 
         internal static Vector3? GunPoint(SpriteRenderer body) => PosePoint(body, pose => pose.Gun);
 
+        internal static Vector3? DeerWeaponPoint(SpriteRenderer body) =>
+            PosePoint(body, pose => pose.Key is "valenna_pose_cross_out1" or "valenna_pose_cross_out2"
+                ? new ValennaPoint(441, 239) : (ValennaPoint?)null);
+
         // 先用平剑切图的剑尖算好落点，再连续移动到该位置。
         internal static Vector3 ExecutionBladeTip(SpriteRenderer body)
         {

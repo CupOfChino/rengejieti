@@ -37,12 +37,14 @@ namespace ValennaBattle
 
         private Conversation _conversation;
         private (AudioManager Manager, uint Handle) _prescienceVoice;
+        private (AudioManager Manager, uint Handle) _executionVoice;
         private readonly List<(AudioManager Manager, uint Handle)> _skillVoices = new();
         private bool CanSpeak => IsActive() && !_fight.IsFightOver && !BattleHelper.GameOptionIsBreak;
         private Task _transitionPlayback = Task.CompletedTask;
         private int _requestedPhase;
         private bool TransitionSpeaking => !_transitionPlayback.IsCompleted || _conversation?.TransitionSpeaker != null;
-        private bool Busy => TransitionSpeaking || _conversation != null || _skillVoices.Exists(IsPlaying);
+        private bool Busy => TransitionSpeaking || IsPlaying(_executionVoice) || _conversation != null ||
+            _skillVoices.Exists(IsPlaying);
 
         internal static void PlayTransition(bool alone, Func<BattleRole> speaker)
         {
@@ -54,11 +56,8 @@ namespace ValennaBattle
             if (!bank.TransitionSpeaking)
             {
                 bank.StopConversation();
-                foreach (var voice in bank._skillVoices)
-                    if (IsPlaying(voice)) voice.Manager.StopSound(voice.Handle);
-                bank._skillVoices.Clear();
-                bank._prescienceVoice = default;
-                StrikeVoiceCaption.ClearBattle(bank._fight);
+                bank.StopOtherSkillVoices();
+                if (!IsPlaying(bank._executionVoice)) StrikeVoiceCaption.ClearBattle(bank._fight);
             }
             bank._transitionPlayback = bank.PlayTransitionAfter(bank._transitionPlayback,
                 alone ? BossAlone[0] : BossEntrance[0], speaker);
@@ -67,6 +66,7 @@ namespace ValennaBattle
         private async Task PlayTransitionAfter(Task preceding, string file, Func<BattleRole> speaker)
         {
             await preceding;
+            while (CanSpeak && IsPlaying(_executionVoice)) await new WaitForEndOfFrame();
             if (!CanSpeak) return;
             var group = new Conversation { TransitionSpeaker = speaker };
             _conversation = group;
@@ -114,7 +114,22 @@ namespace ValennaBattle
         {
             _ = Prepare();
             var bank = _current;
-            if (bank != null && (!bank.CanSpeak || bank.TransitionSpeaking)) return 0;
+            if (bank != null && !bank.CanSpeak) return 0;
+            bool execution = skillId == StrikeProfiles.ExecutionId && hasWords;
+            if (bank != null)
+            {
+                if (!execution && (bank.TransitionSpeaking || IsPlaying(bank._executionVoice))) return 0;
+                if (execution)
+                {
+                    bank.StopConversation();
+                    bank.StopOtherSkillVoices();
+                    StopVoice(bank._executionVoice);
+                    StrikeVoiceCaption.ClearBattle(bank._fight);
+                    uint priority = PlayVoice(manager, clip, volume, file, lucio);
+                    bank._executionVoice = (manager, priority);
+                    return priority;
+                }
+            }
             bool prescience = skillId == ValennaKit.PrescienceSkillId;
             if (bank != null && (IsPlaying(bank._prescienceVoice) || (prescience && bank.Busy)))
             {
@@ -129,6 +144,18 @@ namespace ValennaBattle
                 if (prescience) bank._prescienceVoice = (manager, handle);
             }
             return handle;
+        }
+
+        private static void StopVoice((AudioManager Manager, uint Handle) voice)
+        {
+            if (IsPlaying(voice)) voice.Manager.StopSound(voice.Handle);
+        }
+
+        private void StopOtherSkillVoices()
+        {
+            foreach (var voice in _skillVoices) StopVoice(voice);
+            _skillVoices.Clear();
+            _prescienceVoice = default;
         }
 
         internal static uint PlayRecording(AudioManager manager, AudioClip clip, float volume, bool lucio)

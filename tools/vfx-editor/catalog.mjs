@@ -173,6 +173,8 @@ async function modRoots(paths) {
   async function add(source, dir) {
     if (await isDir(dir)) roots.set(path.resolve(dir), source);
   }
+  if(paths.authorMod)await add('我的角色',paths.authorMod);
+  if(paths.projectOnly)return roots;
   for (const root of paths.workshop) for (const entry of await list(root)) {
     if (!entry.isDirectory()) continue;
     const folder = path.join(root,entry.name);
@@ -264,6 +266,7 @@ export async function getCatalog(paths, temp, onUpdate) {
       }
     }
   }
+  if(paths.projectOnly){publish(false);return;}
   publish(true);
 
   const streaming = paths.game && path.join(paths.game,'Depersonalization-Release_Data','StreamingAssets');

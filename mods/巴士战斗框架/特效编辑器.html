@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>巴士战斗框架 · 动作与特效编辑器</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d141c;color:#e6edf5;font:14px/1.5 'Microsoft YaHei UI',sans-serif;--line:#2b3848;--ink:#a0b4ca;--gold:#ffcf80;--jade:#73dfcf}
+header,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{padding:15px 2vw;border-bottom:1px solid var(--line);background:#121d29}
+b{font-weight:600}header b{font-size:19px;letter-spacing:1px;margin-right:auto}i{font: bold 13px monospace;color:var(--gold);letter-spacing:2px}main{display:grid;grid-template-columns:minmax(450px,1fr) 362px;gap:17px;max-width:1540px;margin:0 auto;padding:16px 2vw}
+section,aside{min-width:0}section{position:sticky;top:12px;align-self:start}.panel{border:1px solid var(--line);background:#131e2b;border-radius:9px;padding:14px;margin-bottom:12px}
+input,button,select{font:inherit;color:inherit;background:#1b2939;border:1px solid #34465a;border-radius:5px;padding:6px 9px;min-width:0;max-width:100%}
+button,select{cursor:pointer}button:hover{border-color:var(--jade);color:var(--jade)}.go{background:var(--jade);color:#081e24;font-weight:bold}.go:hover{color:#091321;background:#95ffeb}
+input[type=number]{width:76px;padding:5px}input[type=checkbox],input[type=range]{accent-color:var(--jade)}
+#scene,#track{display:block;width:100%;height:auto;border-radius:6px;touch-action:none}#scene{cursor:crosshair;border:1px solid #334357}#track{cursor:pointer}
+p,small,.muted,label{color:var(--ink);font-size:13px}p{margin:9px 0 0}h2{font-size:15px;margin:0 0 10px;letter-spacing:1px}
+label{display:flex;align-items:center;justify-content:space-between;gap:4px}label input,label select{color:#f0f5ff}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;margin-top:10px}.wide{grid-column:1/-1}.wide input{flex:1}
+#time{color:var(--gold);font:15px monospace;margin-left:auto}#seek{width:100%;margin:10px 0}#msg{color:var(--jade);white-space:pre-wrap;overflow-wrap:anywhere}
+#layers,#keys{width:100%;margin-bottom:8px}.space{margin-left:auto}#name{width:220px}#hits{width:146px} .bar{margin-top:10px}#msg.bad{color:#ff998b}a{color:var(--jade)}.pill{font-size:12px;color:var(--jade);border:1px solid #345758;padding:3px 8px;border-radius:15px}
+@media(max-width:930px){main{grid-template-columns:1fr}section{position:static}}
+</style>
+<header><i>BUS / FX</i><b>动作与特效编辑器</b><button id="demo">载入示例</button><button id="blank">新建</button><button id="open">打开工程</button><button id="png">当前帧</button><button class="go" id="save">保存 .vfx.json</button></header>
+<div style="padding:9px 2vw;background:#172532;color:#d8e5ed"><strong style="color:var(--gold)">离线版只供预览。</strong> 可保存视觉工程。真正配置语音和音效，请用完整版接入《人格解体》游戏路径和自己的角色模组目录。<a style="color:#84deff" href="完整版接入指南.md">查看接入指南</a></div>
+<main><section>
+<div class="panel">
+<div class="row" style="margin-bottom:12px"><input id="name" aria-label="工程名" maxlength="64"><span class="pill">离线版 · 仅预览</span><label class="space"><input type="checkbox" id="mirror">右侧出招</label><label><input type="checkbox" id="guide">显示锚点</label></div>
+<canvas id="scene" width="800" height="480"></canvas>
+<div class="row bar"><button class="go" id="play">播放</button><button id="prev">−1 帧</button><button id="next">+1 帧</button><select id="speed" aria-label="播放速度"><option value=".25">0.25 ×</option><option value=".5">0.5 ×</option><option selected value="1">原速</option><option value="2">2 ×</option></select><span id="time"></span></div>
+<input type="range" id="seek" aria-label="时间轴" min="0" max="1" step=".0001">
+<canvas id="track" width="800" height="100"></canvas>
+<div class="row bar"><label>时长（秒）<input type="number" id="duration" min=".1" step=".1"></label><label>命中帧<input id="hits" title="按 30 帧/秒，逗号分隔"></label><button id="hit">标记命中</button></div>
+<p>每秒 30 帧。拖动舞台上的特效可调偏移，点击时间轨跳转。金色竖线为命中，青色菱形为位移关键帧。空格播放，方向键逐帧。</p>
+</div>
+<div class="panel"><h2>预览角色</h2><div class="row"><button id="actor">更换出招方图片</button><button id="target">更换目标图片</button><label>背景 <input type="color" id="bg"></label></div><p>演示角色只用于确定比例。游戏调用角色自身的动作键。右侧出招只影响预览，游戏按站位自动翻转。</p><p id="msg" role="status"></p></div>
+</section><aside>
+<div class="panel"><h2><i>01</i>　人物位移</h2><select id="keys" aria-label="位移关键帧"></select><div class="row"><button id="addStep">此帧加关键帧</button><button id="delStep">删除</button></div><div id="stepFields" class="fields"></div><p>路程 0 为原位，1 到达目标，超过 1 即穿身。偏移按人物高 184 像素换算，右、上为正。瞬移在到达该帧时发生。</p></div>
+<div class="panel"><h2><i>02</i>　特效图层</h2><select id="layers" aria-label="特效图层"></select>
+<div class="row"><button id="add">导入 PNG 序列</button><button id="copy">复制</button><button id="up">↑</button><button id="down">↓</button><button id="del">删除</button></div><div id="fxFields" class="fields"></div>
+<p>帧序列按文件名自然排序。先画后景，再画人物和前景。同组内越靠下越靠前。保存前请核对原速和镜像。</p></div>
+</aside></main>
+<input hidden id="file" type="file">
+<script>
+"use strict";
+// 来自人物特效编辑器的画布、锚点、运动和逐帧采样函数。
+const presets = {
+  still:'原样播放', fade:'渐显', reveal:'逐渐显现', fall:'掉落', spin:'旋转',
+  rise:'上浮淡出', pulse:'呼吸', orbit:'绕身'
+};
+
+const anchors = {head:{x:400,y:185}, body:{x:400,y:276}, feet:{x:400,y:369}};
+const poseAnchorLabels = {eye:'左眼',sheath:'剑鞘口',gun:'铳剑口'};
+const poseAnchors = Object.keys(poseAnchorLabels);
+const anchorLabels = {head:'头顶',body:'身体',feet:'脚边',...poseAnchorLabels};
+const width = 800;
+const height = 480;
+const maxLayers = 96;
+const unitHeight = anchors.feet.y - anchors.head.y;
+const blankProject = () => ({version:1, name:'新特效', model:null, rightModel:null, layers:[],
+  stage:{background:'#17201e',grid:true},
+  actors:{left:{action:'idle',at:0,flip:false,rise:0,cues:[]},right:{action:'idle',at:0,flip:true,rise:16,cues:[]}}});
+const tau = Math.PI * 2;
+const degrees = Math.PI / 180;
+const clamp = (x,min=0,max=1) => Math.min(max,Math.max(min,x));
+const lerp = (a,b,t)=>a+(b-a)*t;
+const ease = n => n*n*(3-2*n);
+
+function pose(layer, time, placement = anchors) {
+  if (time < layer.start || time > layer.start + layer.duration + 0.000001) return null;
+  const progress = clamp((time-layer.start)/layer.duration);
+  const origin = placement[layer.anchor];
+  if (!origin) return null;
+  const p = {x:origin.x+layer.x, y:origin.y-layer.y, size:layer.size, angle:layer.angle, opacity:layer.opacity, reveal:1};
+  if(layer.motionTime>0){
+    const swept=ease(clamp((time-layer.start)/layer.motionTime));
+    p.x+=(layer.travelX??0)*swept;
+    p.y-=(layer.travelY??0)*swept;
+    p.angle+=(layer.turn??0)*swept;
+  }
+  switch (layer.motion) {
+    case 'fade': p.opacity *= ease(clamp(progress * 2.5)); break;
+    case 'reveal': p.reveal = ease(clamp(progress * 1.8)); break;
+    case 'fall': p.y += (progress*progress - 0.55)*unitHeight; p.angle += 110*progress; p.opacity *= clamp((1-progress)*4); break;
+    case 'spin': p.angle += 360*progress; break;
+    case 'rise': p.y -= 0.5*unitHeight*ease(progress); p.opacity *= 1-ease(progress); break;
+    case 'pulse': p.size *= lerp(0.84,1.10,0.5-0.5*Math.cos(progress*tau)); p.opacity *= lerp(0.7,1,0.5-0.5*Math.cos(progress*tau)); break;
+    case 'orbit': p.x += 0.40*unitHeight*Math.sin(progress*tau); p.y += 0.18*unitHeight*Math.cos(progress*tau); break;
+  }
+  return p;
+}
+
+function frameAt(asset, time) {
+  if (!asset.frames?.length) return null;
+  if (asset.frames.length === 1) return asset.frames[0];
+  if (asset.times?.length === asset.frames.length) {
+    const duration = asset.times.reduce((a,b)=>a+b,0);
+    let remaining = asset.loop !== false ? time%duration : Math.min(time,duration);
+    // 累加的帧时长与播放头除以帧率的结果可能只差几个浮点尾数。
+    const epsilon = 1e-9;
+    if(asset.loop!==false && duration-remaining<epsilon)remaining=0;
+    for (let index=0;index<asset.times.length;index++) {
+      if (remaining < asset.times[index]-epsilon) return asset.frames[index];
+      remaining -= asset.times[index];
+    }
+    return asset.frames.at(-1);
+  }
+  const index = Math.floor(time * (asset.fps || 10));
+  return asset.frames[asset.loop === false ? Math.min(index,asset.frames.length-1) : index%asset.frames.length];
+}
+
+function visibleSpriteRows(rgba, pixelWidth, pixelHeight) {
+  let top = pixelHeight, bottom = 0;
+  for (let row = 0; row < pixelHeight; row++) {
+    const end = (row + 1) * pixelWidth * 4;
+    for (let alpha = row * pixelWidth * 4 + 3; alpha < end; alpha += 4) {
+      if (rgba[alpha] < 96) continue;
+      top = Math.min(top, row);
+      bottom = row + 1;
+      break;
+    }
+  }
+  return bottom > top ? {top, bottom} : null;
+}
+
+function modelPlacement(frameWidth, frameHeight, referenceHeight, rows, pivot = .5, frameFeet, idleFeet) {
+  const top = rows?.top ?? 0;
+  const anchored = frameFeet && idleFeet && idleFeet.y > top;
+  const bottom = anchored ? idleFeet.y : (rows?.bottom ?? referenceHeight);
+  const scale = unitHeight / (bottom - top);
+  const feet = anchors.feet;
+  const w = frameWidth * scale, h = frameHeight * scale;
+  if (anchored) return {x:feet.x-frameFeet.x*scale, y:feet.y-frameFeet.y*scale, w, h};
+  const bottomPadding = (referenceHeight - bottom) * scale;
+  return {x:feet.x - w * pivot, y:feet.y - h + bottomPadding, w, h};
+}
+
+function durationOf(project) {
+  return Math.max(0.1, ...project.layers.map(layer=>layer.start+layer.duration), project.layers.length ? 0 : 1);
+}
+
+function previewDuration(project, model) {
+  const effects = durationOf(project);
+  if (project.layers.length || !model?.frames?.length) return effects;
+  const idle = model.times?.length === model.frames.length
+    ? model.times.reduce((total,hold)=>total+hold,0)
+    : model.frames.length/(model.fps || 10);
+  return Math.max(effects,idle);
+}
+
+function drawLayer(ctx, layer, time, asset, imageFor, placement = anchors) {
+  const p = pose(layer,time,placement);
+  if (!p || !asset || p.opacity <= 0 || p.reveal <= 0) return;
+  const frame = frameAt(asset, (time-layer.start)*(layer.playbackRate??1));
+  const img = frame ? imageFor(frame) : null;
+  if (frame && !img) return;
+  ctx.save();
+  ctx.translate(p.x,p.y);
+  ctx.rotate(-p.angle*degrees);
+  ctx.scale((layer.flipX?-1:1)*(layer.scaleX??1),(layer.flipY?-1:1)*(layer.scaleY??1));
+  ctx.globalAlpha=p.opacity;
+  if (img) {
+    const imageWidth=p.size*img.width/Math.max(img.width,img.height);
+    const imageHeight=p.size*img.height/Math.max(img.width,img.height);
+    if(p.reveal < 1){
+      ctx.beginPath();ctx.rect(-imageWidth/2,-imageHeight/2,imageWidth*p.reveal,imageHeight);ctx.clip();
+    }
+    ctx.imageSmoothingEnabled = img.width>128 || img.height>128;
+    ctx.drawImage(img,-imageWidth/2,-imageHeight/2,imageWidth,imageHeight);
+  } else if (asset.shape === 'glow') {
+    const radius = p.size/2;
+    if(p.reveal < 1){
+      ctx.beginPath();ctx.rect(-radius,-radius,p.size*p.reveal,p.size);ctx.clip();
+    }
+    const glow = ctx.createRadialGradient(0,0,0,0,0,radius);
+    glow.addColorStop(0,'#fff8ff');
+    glow.addColorStop(0.18,layer.color);
+    glow.addColorStop(0.57,layer.color+'75');
+    glow.addColorStop(1,layer.color+'00');
+    ctx.fillStyle=glow;ctx.fillRect(-radius,-radius,p.size,p.size);
+  }
+  ctx.restore();
+}
+
+const $=id=>document.getElementById(id),ctx=$('scene').getContext('2d'),tc=$('track').getContext('2d');
+let project,at=0,playing=false,pick=0,key=0,start=0,dirty=false,images=new Map(),models=[null,null],drag=null;
+const note=(s,b=false)=>{$('msg').textContent=s;$('msg').className=b?'bad':''};
+const round=n=>Math.round(n*1e6)/1e6, frame=s=>Math.round(s*30), clock=f=>round(f/30);
+const image=url=>{if(!images.has(url)){const im=new Image();im.onload=()=>paint();im.onerror=()=>note('图片无法解码，请检查素材。',true);images.set(url,im);im.src=url}const im=images.get(url);return im.complete&&im.naturalWidth?im:null};
+function stamp(name,w,h,fn){
+ const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'));
+ return {id:'import-'+name,label:name,frames:[c.toDataURL()],fps:30,loop:false}
+}
+function demo(){
+ const p=blankProject(); p.name='渡光 · 越身';p.duration=1.2;p.stage.background='#263346';p.hits=[clock(11)];
+ p.steps=[[0,0,0,1],[4,-.06,0,1],[9,.62,8,1],[12,1.34,3,-1],[21,1.39,0,-1],[23,0,0,1,true],[36,0,0,1]].map(([f,reach,y,face,snap=false])=>({at:clock(f),reach,x:0,y,face,snap,action:f===9?'attack':'idle'}));
+ const arc=stamp('edge',460,260,g=>{
+  const ramp=g.createLinearGradient(30,0,433,90);['#3278b800','#3ba0ee','#efffff','#91eaff','#faffff'].forEach((c,i)=>ramp.addColorStop(i/4,c));
+  for(const [w,col,dy] of [[22,'#090f27',6],[13,'#245397',2],[7,ramp,0],[2,'#85faff',-6],[1,'#ffffff',13]]){
+   g.beginPath();g.moveTo(16,192+dy);g.bezierCurveTo(131,9+dy,472,-25+dy,432,104+dy);g.bezierCurveTo(410,173+dy,275,211+dy,138,233+dy);
+   g.lineWidth=w;g.strokeStyle=col;g.stroke();
+  }
+  g.globalCompositeOperation='destination-in';
+  const taper=g.createLinearGradient(12,0,277,0);
+  taper.addColorStop(0,'#fff0');taper.addColorStop(.50,'#ffffff66');taper.addColorStop(1,'white');
+  g.fillStyle=taper;g.fillRect(0,0,460,260);
+  g.globalCompositeOperation='source-over';g.strokeStyle='#e1fbff';g.lineWidth=1.25;
+  g.beginPath();g.moveTo(235,37);g.bezierCurveTo(338,8,474,16,424,119);g.stroke();
+ });
+ const spark=stamp('flash',192,192,g=>{
+  g.translate(96,96);const light=g.createRadialGradient(0,0,0,0,0,96);light.addColorStop(0,'white');light.addColorStop(.2,'#72ecff');light.addColorStop(.5,'#3388ee78');light.addColorStop(1,'#275de900');g.fillStyle=light;g.fillRect(-96,-96,192,192);
+  for(let i=0;i<8;i++){g.rotate(Math.PI/4);g.beginPath();g.moveTo(-6,0);g.lineTo(0,i%2?88:41);g.lineTo(6,0);g.fillStyle='#f4ffff';g.fill()}
+ });
+ const dot=stamp('drop',28,42,g=>{g.fillStyle='#091323';g.beginPath();g.moveTo(10,1);g.bezierCurveTo(10,14,35,37,16,40);g.bezierCurveTo(1,39,7,25,10,1);g.fill()});
+ p.imported=[arc,spark,dot];
+ const add=(asset,props)=>p.layers.push({...layer(asset),...props});
+ add(arc,{name:'余锋 · 留在目标处',side:'right',x:-48,angle:-14,start:clock(10),duration:clock(10),size:396,opacity:.48,behind:true,motion:'rise'});
+ add(arc,{name:'主弧 · 随身前移',x:-23,angle:-12,turn:27,motionTime:.3,start:clock(6),duration:clock(9),motion:'reveal',size:396});
+ add(spark,{name:'触点 · 瞬亮',side:'right',start:clock(11),duration:clock(5),motion:'pulse',angle:18,size:212});
+ for(let i=0;i<6;i++)add(dot,{name:'飞墨 '+(i+1),side:'right',x:18*i-48,y:8*i-30,size:12+i*2,start:clock(9+i),duration:.43,motion:'fall',travelX:(i%2?1:-1)*(38+12*i),motionTime:.48,angle:29*i});
+ return p
+}
+function layer(asset){return {asset:asset.id,name:asset.label,side:'left',anchor:'body',motion:'still',size:190,x:0,y:0,angle:0,travelX:0,travelY:0,turn:0,motionTime:0,start:at,duration:.4,opacity:1,playbackRate:1,scaleX:1,scaleY:1,flipX:false,flipY:false,behind:false}}
+function sample(t){
+ let a={at:0,reach:0,x:0,y:0,face:1};
+ for(const b of project.steps){
+  if(b.at<=t+.00001){a=b;continue}
+  const f=b.snap?0:ease(clamp((t-a.at)/(b.at-a.at)));
+  return {...a,reach:lerp(a.reach,b.reach,f),x:lerp(a.x,b.x,f),y:lerp(a.y,b.y,f)}
+ }
+ return a
+}
+function points(){
+ const a=sample(at),origins={left:[172+320*a.reach+a.x,369-a.y],right:[492,369],center:[332,369]};
+ return Object.fromEntries(Object.entries(origins).map(([side,[x,y]])=>[side,{feet:{x,y},body:{x,y:y-93},head:{x,y:y-184}}]))
+}
+function actor(index,{x,y},face){
+ const g=ctx;g.save();g.translate(x,y);g.scale(face,1);
+ const photo=models[index];g.fillStyle='#09112577';g.beginPath();g.ellipse(0,1,48,7,0,0,Math.PI*2);g.fill();
+ if(photo){const w=184*photo.width/photo.height;g.drawImage(photo,-w/2,-184,w,184)}
+ else{
+ const accent=index?'#f4bd78':'#79e7db';g.strokeStyle='#101b2a';g.lineWidth=18;g.lineCap='round';
+ for(const s of [-1,1]){g.beginPath();g.moveTo(0,-86);g.lineTo(19*s,-43);g.lineTo(34*s,-9);g.stroke()}
+ g.fillStyle='#172334';g.beginPath();g.moveTo(-23,-132);g.lineTo(14,-143);g.lineTo(25,-73);g.lineTo(-41,-59);g.fill();
+ g.fillStyle=accent;g.beginPath();g.arc(0,-161,22,0,Math.PI*2);g.fill();g.fillRect(0,-137,6,40);
+ g.strokeStyle='#0e1928';g.lineWidth=6;g.beginPath();g.moveTo(20,-161);g.lineTo(5,-158);g.stroke();
+ }
+ g.restore()
+}
+function paint(){
+ const p=points();ctx.save();ctx.fillStyle=project.stage.background;ctx.fillRect(0,0,800,480);
+ if($('mirror').checked){ctx.translate(800,0);ctx.scale(-1,1)}
+ ctx.fillStyle='#96b1d41a';ctx.fillRect(0,369,800,1);
+ const draw=behind=>project.layers.forEach(l=>{const a=project.imported.find(f=>f.id===l.asset);if(a && !!l.behind===behind)drawLayer(ctx,l,at,a,image,p[l.side])});
+ draw(true);actor(1,p.right.feet,-1);actor(0,p.left.feet,sample(at).face);draw(false);
+ if($('guide').checked){ctx.fillStyle='#fdd585';for(const obj of Object.values(p))for(const pt of Object.values(obj))ctx.fillRect(pt.x-2,pt.y-2,5,5)}
+ ctx.restore();
+ $('seek').value=at;$('time').textContent='F '+String(frame(at)).padStart(3,'0')+'   /  '+at.toFixed(3)+' s';
+ tc.fillStyle='#0e1722';tc.fillRect(0,0,800,100);tc.font='14px sans-serif';tc.fillStyle='#b1c5d9';['位移','图层','命中'].forEach((s,i)=>tc.fillText(s,14,24+30*i));
+ const px=s=>65+715*s/project.duration;tc.fillStyle='#304355';for(let i=0;i<3;i++)tc.fillRect(65,18+30*i,715,1);
+ const l=project.layers[pick];if(l){tc.fillStyle='#4485c1';tc.fillRect(px(l.start),41,px(l.duration)-65,14)}
+ for(const k of project.steps){tc.save();tc.translate(px(k.at),18);tc.rotate(.7854);tc.fillStyle='#73dfcf';tc.fillRect(-5,-5,10,10);tc.restore()}
+ tc.fillStyle='#ffcf80';for(const s of project.hits)tc.fillRect(px(s)-1,65,3,24);
+ tc.fillStyle='white';tc.fillRect(px(at),6,1,86)
+}
+const fieldList=[
+ ['name','图层名','text'],['side','锚定',{left:'出招方',right:'目标',center:'场中'}],['anchor','位置',{feet:'脚边',body:'身体',head:'头顶'}],
+ ['start','起始秒'],['duration','持续秒'],['x','右移'],['y','上移'],['size','尺寸'],['angle','角度'],['scaleX','横比'],['scaleY','纵比'],['opacity','透明度'],['playbackRate','帧速比'],
+ ['motion','动态',presets],['motionTime','运动秒'],['travelX','横移量'],['travelY','纵移量'],['turn','转动量'],['behind','放后景','checkbox'],['flipX','左右翻转','checkbox'],['flipY','上下翻转','checkbox']];
+const moveFields=[['at','时间秒'],['reach','路程'],['x','右移'],['y','上移'],['face','朝向',{'1':'向前','-1':'回身'}],['snap','瞬移','checkbox'],['action','动作键','text']];
+function bounds(){return Math.max(.1,...project.steps.map(s=>s.at),...project.hits,...project.layers.map(l=>round(l.start+l.duration)))}
+function inputPanel(el,target,fields){
+ const pane=$(el);pane.replaceChildren();if(!target)return;
+ for(const [id,title,type] of fields){
+  const select=typeof type==='object',node=document.createElement(select?'select':'input'),label=document.createElement('label');
+  label.textContent=title;
+  if(select)for(const [v,s] of Object.entries(type))node.add(new Option(s,v));else node.type=type||'number';
+  if(!type)node.step=['x','y','size','angle','travelX','travelY','turn'].includes(id)?1:.01;
+  if(type==='text')label.className='wide';
+  if(type==='checkbox')node.checked=!!target[id];else node.value=target[id]??'';
+  node.id=el+'-'+id;label.append(node);pane.append(label);
+  node.onchange=()=>{
+   let value=type==='checkbox'?node.checked:(!type||id==='face'?Number(node.value):node.value);
+   if(id==='opacity')value=clamp(value);
+   if(['duration','size','playbackRate'].includes(id))value=Math.max(.001,value);
+   if(['at','motionTime','start'].includes(id))value=Math.max(0,value);
+   if(id==='at'&&project.steps.some(s=>s!==target&&s.at===value)){note('这个时间已有关键帧。',true);node.value=target.at;return}
+   target[id]=value;
+   if(id==='at'){project.steps.sort((a,b)=>a.at-b.at);key=project.steps.indexOf(target);at=value}
+   changed()
+  }
+ }
+}
+function changed(){dirty=true;project.duration=Math.max(project.duration,bounds());refresh()}
+function refresh(){
+ $('name').value=project.name;$('bg').value=project.stage.background;$('duration').value=project.duration;$('seek').max=project.duration;$('hits').value=project.hits.map(frame).join(', ');
+ $('keys').replaceChildren(...project.steps.map((v,i)=>new Option('F '+frame(v.at)+'　'+(v.action||'保持姿势')+'　·　'+Math.round(v.reach*100)+'%',i)));
+ $('layers').replaceChildren(...project.layers.map((v,i)=>new Option((i+1)+'　'+v.name+(v.behind?'　· 后景':''),i)));
+ $('keys').value=key;$('layers').value=pick;
+ inputPanel('fxFields',project.layers[pick],fieldList);inputPanel('stepFields',project.steps[key],moveFields);
+ at=clamp(at,0,project.duration);paint()
+}
+function load(p){
+ const info=[];
+ if(!p||!Array.isArray(p.layers)||p.layers.length>maxLayers)throw Error('需要人物特效工程，最多 96 层');
+ p.imported??=[];p.steps??=[];p.hits??=[];p.stage??={};p.stage.background??='#263346';
+ if(p.model||p.rightModel||p.stage.camera||p.lucio||p.audioCues?.length)info.push('原工程的模型、专属运镜或音轨仅保留数据。请为社区版单独设定位移和动作键。');
+ if(p.imported.some(f=>!f.frames?.length||f.frames.some(u=>!/^data:image\/(png|jpeg);base64,/.test(u))))throw Error('请使用内嵌 PNG 或 JPEG');
+ p.layers=p.layers.map(l=>({...layer({id:l.asset,label:l.asset}),...l}));
+ if(p.layers.some(l=>!p.imported.some(f=>f.id===l.asset)))info.push('有外部贴图缺失，游戏需由 SpriteFor 提供。');
+ if(p.layers.some(l=>!['feet','body','head'].includes(l.anchor)))throw Error('请先在原编辑器将专用锚点改为脚边、身体或头顶。');
+ if(!Array.isArray(p.steps)||!Array.isArray(p.hits)||p.steps.some((s,i)=>!Number.isFinite(s.at)||s.at<0||i&&s.at<=p.steps[i-1].at))throw Error('请检查位移关键帧时间。');
+ p.steps=p.steps.map(s=>({x:0,y:0,reach:0,face:1,snap:false,action:'',...s}));
+ if(!p.steps.length)p.steps.push({at:0,x:0,y:0,reach:0,face:1,snap:false,action:'idle'});
+ project=p;images.clear();at=0;playing=false;dirty=false;key=pick=0;project.duration=Math.max(p.duration||0,bounds());note(info.join(' ')||'素材留在本机，保存工程会下载一个新文件。');seek(0);refresh()
+}
+function seek(t){playing=false;$('play').textContent='播放';at=clamp(t,0,project.duration);paint()}
+function tick(now){if(playing){at=(at+Math.min(.1,(now-start)/1000)*Number($('speed').value))%project.duration;paint()}start=now;requestAnimationFrame(tick)}
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'暂停':'播放'};
+$('prev').onclick=()=>seek(clock(frame(at)-1));$('next').onclick=()=>seek(clock(frame(at)+1));$('seek').oninput=e=>seek(+e.target.value);
+$('track').onclick=e=>seek((e.offsetX*800/e.currentTarget.clientWidth-65)/715*project.duration);
+$('keys').onchange=e=>{key=Number(e.target.value);seek(project.steps[key].at);refresh()};
+$('layers').onchange=e=>{pick=Number(e.target.value);const l=project.layers[pick];seek(l.start+Math.min(.13,l.duration/2));refresh()};
+$('name').onchange=e=>{project.name=e.target.value;changed()};$('bg').oninput=e=>{project.stage.background=e.target.value;dirty=true;paint()};
+$('mirror').onchange=$('guide').onchange=paint;
+$('duration').onchange=e=>{project.duration=Math.max(+e.target.value,bounds());changed()};
+function hits(v){project.hits=[...new Set(v.filter(x=>Number.isFinite(x)&&x>=0))].sort((a,b)=>a-b);changed()}
+$('hits').onchange=e=>hits(e.target.value.split(/[，,\s]+/).filter(Boolean).map(x=>clock(+x)));
+$('hit').onclick=()=>hits([...project.hits,clock(frame(at))]);
+$('addStep').onclick=()=>{
+ seek(clock(frame(at)));const s={...sample(at),at,snap:false};
+ if(project.steps.some(f=>f.at===at))return note('当前帧已有位移键。',true);
+ project.steps.push(s);project.steps.sort((a,b)=>a.at-b.at);key=project.steps.indexOf(s);changed()
+};
+$('delStep').onclick=()=>{project.steps.splice(key,1);key=0;changed()};
+$('copy').onclick=()=>{if(project.layers[pick]&&project.layers.length<96){const a=project.layers[pick];project.layers.splice(++pick,0,{...a,name:a.name+' · 副本'});changed()}};
+$('del').onclick=()=>{project.layers.splice(pick,1);pick=Math.max(0,pick-1);changed()};
+for(const [id,d] of [['up',-1],['down',1]])$(id).onclick=()=>{const p=project.layers;if(!p[pick+d])return;p.splice(pick+d,0,p.splice(pick,1)[0]);pick+=d;changed()};
+$('scene').onpointerdown=e=>{const l=project.layers[pick];if(!l)return;seek(at);drag={x:e.clientX,y:e.clientY,left:l.x,top:l.y};e.target.setPointerCapture(e.pointerId)};
+$('scene').onpointermove=e=>{if(!drag)return;const l=project.layers[pick],k=800/e.target.clientWidth;l.x=Math.round(drag.left+(e.clientX-drag.x)*k*($('mirror').checked?-1:1));l.y=Math.round(drag.top-(e.clientY-drag.y)*k);dirty=true;paint()};
+$('scene').onlostpointercapture=()=>{drag=null;refresh()};
+function file(accept,multi,fn){const el=$('file');el.value='';el.accept=accept;el.multiple=multi;el.onchange=async()=>{try{if(el.files.length)await fn([...el.files])}catch(e){note(e.message,true)}};el.click()}
+function data(f){return new Promise((ok,bad)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=bad;r.readAsDataURL(f)})}
+const discard=()=>!dirty||confirm('当前修改还没保存，放弃并继续吗？');
+$('open').onclick=()=>file('.json',false,async fs=>{if(discard())load(JSON.parse((await fs[0].text()).replace(/^\uFEFF/,'')))});
+$('demo').onclick=()=>{if(discard()){load(demo());seek(clock(11))}};
+$('blank').onclick=()=>{if(discard()){const p=blankProject();p.duration=1;load(p)}};
+$('add').onclick=()=>file('image/png,image/jpeg',true,async fs=>{
+ if(project.layers.length>=96||fs.length>180||fs.reduce((sum,f)=>sum+f.size,0)>48*1024*1024)throw Error('一次最多导入 180 张、48 MB，工程最多 96 层');
+ const f={id:'import-'+crypto.randomUUID(),label:fs[0].name,frames:[],fps:30,loop:false};
+ for(const item of fs.sort((a,b)=>a.name.localeCompare(b.name,'zh',{numeric:true})))f.frames.push(await data(item));
+ project.imported.push(f);pick=project.layers.length;project.layers.push({...layer(f),duration:Math.max(.3,round(fs.length/30))});changed()
+});
+for(const [id,n] of [['actor',0],['target',1]])$(id).onclick=()=>file('image/*',false,async fs=>{const im=new Image();im.src=await data(fs[0]);await im.decode();models[n]=im;paint()});
+function download(url,ext){const a=document.createElement('a');a.href=url;a.download=(project.name||'bus').replace(/[\\/:*?"<>|]/g,'_')+ext;a.click()}
+function serialize(){return JSON.stringify({...project,imported:project.imported.filter(f=>project.layers.some(l=>l.asset===f.id))})}
+$('save').onclick=()=>{const url=URL.createObjectURL(new Blob([serialize()],{type:'application/json'}));download(url,'.vfx.json');setTimeout(()=>URL.revokeObjectURL(url),3000);dirty=false;note('已发起下载。工程自带特效图片，角色预览图不写入文件。')};
+$('png').onclick=()=>download($('scene').toDataURL(),'-F'+frame(at)+'.png');
+window.onkeydown=e=>{if(e.target.matches('input,select,button'))return;const id={Space:'play',ArrowLeft:'prev',ArrowRight:'next'}[e.code];if(id){e.preventDefault();$(id).click()}};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
+load(demo());seek(clock(11));requestAnimationFrame(tick);
+</script></html>

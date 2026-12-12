@@ -241,7 +241,8 @@ export function audioTrack({byId,currentTime,preciseTime,onEdit:notifyEdit,onJum
   };
   let busy=false;
   function updateSkillButtons(){
-    loadSkill.disabled=applySkill.disabled=!skill.value||busy;
+    loadSkill.disabled=!skill.value||busy;
+    applySkill.disabled=loadSkill.disabled||!!skill.dataset.readonly;
   }
   async function configureSkill(apply){
     if(busy||!skill.value)return;

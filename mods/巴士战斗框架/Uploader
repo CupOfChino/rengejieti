@@ -1,0 +1,21 @@
+{
+  "Uploader": {
+    "__type": "UGCUploaderData,Assembly-CSharp",
+    "value": {
+      "FileId": 3854908953,
+      "Title": "巴士战斗框架",
+      "PreviewPath": "工坊图片/封面.png",
+      "Description": "这个模组是边狱巴士的框架mod，后续我的巴士模组都会依赖于它。\n模组本身记录了我做瓦伦希娜的一些方法和效果实现，例如巴士风格的描述、部分巴士的通用buff效果等。让gpt大人总结整理了一下。\n你不需要能读懂代码，把这个模组地址直接丢给agent，让她帮你读、帮你做。我们只需要给她找参考、验收就行。\n当然，不代表所有巴士模组必须按我的来，发这个的目的仅仅只是分享一下自己的经验，希望能在工坊玩到更多有意思的巴士模组，毕竟东西藏着掖着没有意义。\n话又说回来，我的工作流其实也比较笨重，一些内容也并不成熟，所以也仅仅只是参考啦。\n项目地址（当然我本人基本不看的）：\nhttps://github.com/CupOfChino/rengejieti/tree/master/mods/%E5%B7%B4%E5%A3%AB%E6%88%98%E6%96%97%E6%A1%86%E6%9E%B6",
+      "ContentPath": "",
+      "Visibility": 0,
+      "Tags": [
+        "Plugin",
+        "Chinese",
+        "English"
+      ],
+      "KeyValueTags": {},
+      "MetaData": null,
+      "ChangeNote": "0.1.0　首次发布巴士战斗框架，附进阶规则示例、技能描述指南、完整版特效编辑器和离线预览。"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "ResourceReferenceConfigure": {
+    "__type": "ResourceReferenceConfigure,Assembly-CSharp",
+    "value": {
+      "BgmResUnitDatas": [],
+      "SoundResUnitDatas": [],
+      "VoiceResUnitDatas": [],
+      "HeadIconResUnitDatas": [],
+      "CGResUnitDatas": [],
+      "CloseUpResUnitDatas": [],
+      "ItemIconResUnitDaras": [],
+      "MythologicalResUnitDatas": [],
+      "SkillIconResUnitDatas": [],
+      "BuffIconResUnitDatas": [],
+      "MagicIconResUnitDatas": [],
+      "ModuleCoverResUnitDatas": [],
+      "RelationSkillIconDatas": [],
+      "CharaSprUnitDatas": [],
+      "EffectResUnitDatas": [],
+      "RoleModelUnitDatas": [],
+      "SpecUnitDatas": [],
+      "MeshMapNodeIconResUnitDatas": [],
+      "TextModSceneDatas": [],
+      "ExploreSkillDatas": [],
+      "LogoDatas": [],
+      "OptionTipDatas": [],
+      "GameAchievementDatas": [],
+      "RoleModelAnimDatas": [],
+      "ShopRoleTextureDatas": [],
+      "MapBgDatas": [],
+      "SceneTextureDatas": [],
+      "ScenePreviewDatas": [],
+      "ExtraAndEffectDatas": [],
+      "ResourceMap": {
+        1007: [
+          {
+            "Key": "bus97264_tremor",
+            "Path": "Resources/Texture/BuffIcon/bus97264_tremor",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_scorchtremor",
+            "Path": "Resources/Texture/BuffIcon/bus97264_scorchtremor",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_tremorburst",
+            "Path": "Resources/Texture/BuffIcon/bus97264_tremorburst",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_attackup",
+            "Path": "Resources/Texture/BuffIcon/bus97264_attackup",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_protection",
+            "Path": "Resources/Texture/BuffIcon/bus97264_protection",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_attacklevel",
+            "Path": "Resources/Texture/BuffIcon/bus97264_attacklevel",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_haste",
+            "Path": "Resources/Texture/BuffIcon/bus97264_haste",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_bind",
+            "Path": "Resources/Texture/BuffIcon/bus97264_bind",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_powerdown",
+            "Path": "Resources/Texture/BuffIcon/bus97264_powerdown",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_breath",
+            "Path": "Resources/Texture/BuffIcon/bus97264_breath",
+            "Ext": ".png"
+          }
+        ]
+      }
+    }
+  }
+}

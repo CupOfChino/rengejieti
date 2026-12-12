@@ -4,11 +4,12 @@ import {spawn} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {setTimeout as wait} from 'node:timers/promises';
 import {parseArgs} from 'node:util';
-import {getCatalog, locate} from './catalog.mjs';
+import {openEditor} from './author.mjs';
+import {getCatalog} from './catalog.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 const repo=path.resolve(here,'../..');
-const cache=path.join(repo,'mods','可视化攻击目标','temp','特效编辑器缓存');
+const {temp:cache,paths}=await openEditor(repo);
 const usage=[
   'node tools/vfx-editor/check-scene.mjs --list 素材关键词',
   'node tools/vfx-editor/check-scene.mjs 工程.vfx.json [--time 秒] [--times 秒,秒,...] [--reference 工程.vfx.json或图片] [--guides] [--json]',
@@ -47,7 +48,7 @@ async function listAssets(input){
   const search=input.trim().toLocaleLowerCase();
   if(!search)throw new Error('请提供素材关键词');
   let catalog;
-  await getCatalog(await locate(repo),cache,snapshot=>{catalog=snapshot;});
+  await getCatalog(paths,cache,snapshot=>{catalog=snapshot;});
   const matches=catalog.assets.filter(asset=>[asset.label,asset.displayLabel,asset.source,asset.id]
     .some(text=>text?.toLocaleLowerCase().includes(search)));
   const assets=matches.slice(0,80).map(asset=>({id:asset.id,kind:asset.kind,
@@ -132,7 +133,7 @@ async function run(){
     await listAssets(values.list);
     return;
   }
-  if(values.skill!==undefined ? !/^\d{6}$/.test(values.skill)||positionals.length : positionals.length!==1)
+  if(values.skill!==undefined ? !/^[1-9]\d{0,9}$/.test(values.skill)||positionals.length : positionals.length!==1)
     throw new Error(usage);
   const times=values.times===undefined?undefined:[...new Set(values.times.split(',').map(timestamp))].sort((a,b)=>a-b);
   if(times?.length>8)throw new Error('一次最多选择 8 个不同的时间点');

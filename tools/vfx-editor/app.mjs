@@ -1,7 +1,7 @@
 import {anchors, anchorLabels, poseAnchors, width, height, drawLayer, presets, blankProject, durationOf, clamp,
   visibleSpriteRows, modelPlacement, maxLayers} from './animation.mjs';
 import {sides, sideLabel, actionLabel, modelFor, actorClip, actorCues, stageAnchors, actorFrame, actorPoseAt, sceneDuration, scenePlacements,
-  sampleTimes, drawScene, readCameraKeys} from './scene.mjs';
+  sampleTimes, drawScene, readCameraKeys, readFracture} from './scene.mjs';
 import {lucioFramesPerSecond,lucioRate,lucioEffectIds,readLucioTimeline,lucioGroupLayout,paintedSprite} from './lucio-preview.mjs';
 import {zip} from './zip.mjs';
 import {audioTrack, readAudioCues} from './audio.mjs';
@@ -392,7 +392,9 @@ function download(blob,name){
 function projectData(source=project){
   const used=[...new Set(source.layers.map(layer=>layer.asset))];
   const imported=used.map(id=>uploads.get(id)).filter(Boolean);
-  return {...source,imported};
+  const data={...source,imported};
+  if(data.steps||data.hits)data.duration=Math.max(data.duration??0,...data.layers.map(l=>l.start+l.duration));
+  return data;
 }
 byId('save-project').onclick=()=>{
   download(new Blob([JSON.stringify(projectData(),null,2)],{type:'application/json'}),safeName(project.name)+'.vfx.json');
@@ -411,7 +413,7 @@ function validate(data){
       !Array.isArray(item.frames)||!item.frames.length||item.frames.length>96||!item.frames.every(isDataImage)){
       throw new Error('工程内的导入素材不完整');
     }
-    imported.set(item.id,{...item,fps:10,kind:'effect'});
+    imported.set(item.id,{...item,fps:Number.isFinite(item.fps)&&item.fps>0?item.fps:10,kind:'effect'});
   }
   const safeLayers=data.layers.map(layer=>{
     if(!layer||typeof layer.asset!=='string')throw new Error('图层内容不完整');
@@ -427,6 +429,21 @@ function validate(data){
     return result;
   });
   const next={...blankProject(),name:String(data.name||'新特效').slice(0,72),layers:safeLayers};
+  // 完整版重存离线版工程时，不能丢失命中时刻和游戏位移。
+  if(data.steps!==undefined||data.hits!==undefined){
+    const track=(values,at)=>{
+      if(!Array.isArray(values)||values.some((item,i)=>!Number.isFinite(at(item))||at(item)<0||i&&at(item)<=at(values[i-1])))
+        throw Error('位移和命中时间必须非负且逐项递增');
+      return values;
+    };
+    next.hits=track(data.hits??[],x=>x);
+    next.steps=track(data.steps??[],s=>s?.at).map(raw=>{
+      const s={x:0,y:0,reach:0,face:1,...raw};
+      if(![s.x,s.y,s.reach].every(Number.isFinite))throw Error('位移坐标无效');
+      return s;
+    });
+    next.duration=Math.max(Number.isFinite(data.duration)?data.duration:0,next.hits.at(-1)??0,next.steps.at(-1)?.at??0);
+  }
   const timeline=readLucioTimeline(data.lucio);
   if(timeline)next.lucio=timeline;
   next.audioCues=readAudioCues(data.audioCues);
@@ -434,6 +451,8 @@ function validate(data){
   if(typeof data.stage?.grid==='boolean')next.stage.grid=data.stage.grid;
   const cameraKeys=readCameraKeys(data.stage?.camera?.keys);
   if(cameraKeys.length)next.stage.camera={enabled:data.stage.camera.enabled!==false,keys:cameraKeys};
+  const fracture=readFracture(data.stage?.fracture);
+  if(fracture)next.stage.fracture=fracture;
   for(const side of sides){
     const field=modelField[side];
     next[field]=typeof data[field]==='string'?data[field]:null;
@@ -467,6 +486,7 @@ function openProject(data){
   updateMaterials();refresh();
 }
 
+const legacySkills=!byId('sound-skill').dataset.author;
 const previewSkill=byId('preview-skill'),showSkill=byId('show-skill');
 byId('lucio-group').onchange=event=>{
   if(project.lucio?.formation)project.lucio.previewGroup=lucioGroupLayout(event.target.value);
@@ -486,7 +506,7 @@ showSkill.onclick=async()=>{
   status('正在读取「'+name+'」的整招分镜…');
   try{
     const [scene,track]=await Promise.all([
-      fetch('/skill-preview/'+id),id==='885130'?null:fetch('/skill-audio/'+id,{cache:'no-store'})
+      fetch('/skill-preview/'+id),legacySkills&&id==='885130'?null:fetch('/skill-audio/'+id,{cache:'no-store'})
     ]);
     if(!scene.ok)throw new Error('找不到该技能的本地分镜工程');
     if(track&&!track.ok&&track.status!==404)throw new Error('读取技能音效配置失败');
@@ -494,7 +514,7 @@ showSkill.onclick=async()=>{
     if(track?.ok)data.audioCues=(await track.json()).cues;
     if(serial!==loadRequest)return;
     openProject(data);
-    sounds.selectSkill(id==='885130'?'':id);
+    sounds.selectSkill(legacySkills&&id==='885130'?'':id);
     status('已打开「'+name+'」。点击播放，或点击演出时间中的条目跳转。');
   }catch(error){if(serial===loadRequest)status('查看失败：'+error.message);}
   finally{if(serial===loadRequest)showSkill.disabled=false;}
@@ -791,7 +811,8 @@ byId('export').onclick=async ()=>{
     const entries=[];
     for(let i=0;i<count;i++){
       const t=i/fps;
-      const placement=review?scenePlacements(snapshot,t,t,review.settings).positions:positions;
+      const placement=review||snapshot.steps?.length?
+        scenePlacements(snapshot,t,t,review?.settings??{assetFor}).positions:positions;
       output.clearRect(0,0,width,height);
       for(const layer of [...snapshot.layers.filter(layer=>layer.behind),...snapshot.layers.filter(layer=>!layer.behind)]){
         drawLayer(output,layer,t,material.get(layer.asset),imageFor,placement[layer.side??'center']);

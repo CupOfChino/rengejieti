@@ -5,7 +5,8 @@ import { createReadStream } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
-import { getCatalog, locate } from './catalog.mjs';
+import { openEditor, authorPage } from './author.mjs';
+import { getCatalog } from './catalog.mjs';
 import { previewBridge } from './bridge.mjs';
 import { reviewRoutes } from './reviews.mjs';
 import { readSkillProject } from './skill-projects.mjs';
@@ -13,7 +14,8 @@ import { lucioSkill, lucioFramesPerSecond, lucioMaterials, readLucioProject } fr
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here,'../..');
-const temp = path.join(repo,'mods','可视化攻击目标','temp','特效编辑器缓存');
+const editor=await openEditor(repo);
+const {temp,paths,author,skills}=editor;
 const review = reviewRoutes(path.join(temp,'检查记录'));
 const pages = new Map([
   ['/',['index.html','text/html; charset=utf-8']],
@@ -31,7 +33,8 @@ const contentTypes = {'.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg
 const audioTypes = {'.ogg':'audio/ogg','.wav':'audio/wav','.mp3':'audio/mpeg','.m4a':'audio/mp4',
   '.aac':'audio/aac','.opus':'audio/ogg','.flac':'audio/flac'};
 const sounds = new Map();
-const valennaRoot=path.join(repo,'mods','boss战 瓦伦希娜');
+const valennaRoot=editor.root;
+const libraryName=author?'角色音效':'瓦伦希娜';
 async function addSkillCamera(project,id) {
   const file=path.join(valennaRoot,'resource','skill-camera.json');
   const {enabled,tracks}=JSON.parse(await fs.readFile(file,'utf8'));
@@ -46,7 +49,7 @@ async function addSkillCamera(project,id) {
   project.stage.camera={enabled:enabled===true,keys:[...keys.values()]};
 }
 const soundRoots = [
-  ['瓦伦希娜',path.join(valennaRoot,'resource','sound')],
+  [libraryName,path.join(valennaRoot,'resource','sound')],
   ['共用音效',path.join(repo,'resource','sound')]
 ];
 async function scanSounds(label,root,directory=root) {
@@ -60,7 +63,7 @@ async function scanSounds(label,root,directory=root) {
       const parts=path.relative(root,filename).split(path.sep);
       const display=label+' / '+parts.join(' / ');
       const id=createHash('sha256').update(display).digest('hex').slice(0,20);
-      const installable=label==='瓦伦希娜' && path.extname(filename).toLowerCase()==='.ogg';
+      const installable=label===libraryName && path.extname(filename).toLowerCase()==='.ogg';
       const title=installable&&parts[0]==='卢西奥'?parts.join(' / '):display;
       sounds.set(id,{id,label:title,filename,valenna:installable?parts.join('/'):null});
     }
@@ -74,13 +77,13 @@ try{
     if(typeof line.file==='string'&&typeof line.text==='string')defaultSubtitles.set(line.file,line.text);
   }
 }catch(error){if(error.code!=='ENOENT')console.warn('读取默认台词失败：'+error.message);}
-const lucio=await lucioMaterials(valennaRoot).catch(error=>{
+const lucio=author?{assets:[],media:new Map()}:await lucioMaterials(valennaRoot).catch(error=>{
   console.warn('读取卢西奥分镜素材失败：'+error.message);
   return {assets:[],media:new Map()};
 });
 let catalog = {assets:lucio.assets,notes:[],loading:true};
 let media = lucio.media;
-const paths = await locate(repo);
+
 const handlePreview = await previewBridge(paths);
 const valennaSounds=new Map([...sounds.values()].filter(sound=>sound.valenna).map(sound=>[sound.valenna,sound.id]));
 const skillAudioFilename=(root,id)=>path.join(root,'resource','skill-audio',id+'.json');
@@ -114,12 +117,13 @@ async function skillAudio(request,response,host,id) {
   }
   if(!post&&request.method!=='GET')return reply(405,{error:'请求方式不支持'});
   if(post&&request.headers.origin!=='http://'+host)return reply(403,{error:'来源不受信任'});
+  if(post && (editor.reason || !paths.game))return reply(409,{error:editor.reason||'保存语音和音效需要接入游戏路径'});
   const filename=skillAudioFilename(valennaRoot,id);
   if(!post){
     try{
       const data=JSON.parse((await fs.readFile(filename,'utf8')).replace(/^\uFEFF/,''));
       reply(200,{cues:data.cues.map(({file,at,volume,speed=1,group=0,subtitle})=>({
-        sound:valennaSounds.get(file)??createHash('sha256').update('瓦伦希娜 / '+file.split('/').join(' / ')).digest('hex').slice(0,20),
+        sound:valennaSounds.get(file)??createHash('sha256').update(libraryName+' / '+file.split('/').join(' / ')).digest('hex').slice(0,20),
         at,volume,speed,group,subtitle:subtitle??defaultSubtitles.get(file)??''
       }))});
     }catch(error){
@@ -147,13 +151,13 @@ async function skillAudio(request,response,host,id) {
     if(!Array.isArray(cues)||cues.length>64||cues.some(cue=>
       !sounds.get(cue?.sound)?.valenna||!Number.isFinite(cue.at)||cue.at<0||cue.at>60||
       !Number.isFinite(cue.volume)||cue.volume<0||cue.volume>100)){
-      return reply(400,{error:'技能只支持瓦伦希娜音效库中的 OGG，请检查缺失素材、时间和音量'});
+      return reply(400,{error:'技能只支持角色模组 resource/sound 中的 OGG，请检查缺失素材、时间和音量'});
     }
     if(cues.some(({speed=1,group=0,subtitle=''})=>!Number.isFinite(speed)||speed<0.5||speed>2||
       !Number.isInteger(group)||group<0||group>32||typeof subtitle!=='string'||subtitle.length>240)){
       return reply(400,{error:'请检查语速、随机组和字幕长度（最多 240 字）'});
     }
-    if(lucioSkill(id)){
+    if(!author&&lucioSkill(id)){
       const project=await readLucioProject(valennaRoot,id);
       if(!project)return reply(404,{error:'找不到该招式的分镜'});
       if(cues.some(cue=>cue.at>project.lucio.length/lucioFramesPerSecond(project.lucio)))return reply(400,{error:'音效须在招式结束前起播，尾音可以延续到收招后'});
@@ -163,6 +167,7 @@ async function skillAudio(request,response,host,id) {
     }))},null,2)+'\n';
     if(Buffer.byteLength(body)>256*1024)return reply(413,{error:'音效配置过大'});
     await writeSkillAudio(filename,body);
+    if(author)return reply(200,{synced:false});
     const hosts=paths.workshop.flatMap(directory=>['3845388588','3813306323'].map(id=>path.join(directory,id)));
     let synced=false;
     let missingSounds=false;
@@ -203,10 +208,12 @@ const server = http.createServer(async (request,response)=>{
   if(previewSkill && request.method==='GET'){
     try{
       const id=previewSkill[1];
-      const project=lucioSkill(id)?await readLucioProject(valennaRoot,id):
+      if(author&&!skills.has(id)){response.writeHead(404).end();return;}
+      const project=author ? JSON.parse((await fs.readFile(path.join(valennaRoot,'resource','vfx',id+'.vfx.json'),'utf8')).replace(/^\uFEFF/,'')) :
+        lucioSkill(id)?await readLucioProject(valennaRoot,id):
         await readSkillProject(path.join(valennaRoot,'temp','特效浏览器'),id);
       if(!project){response.writeHead(404).end();return;}
-      await addSkillCamera(project,id);
+      if(!author)await addSkillCamera(project,id);
       response.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});
       response.end(JSON.stringify(project));
     }catch(error){
@@ -214,7 +221,10 @@ const server = http.createServer(async (request,response)=>{
     }
     return;
   }
-  const skill= /^\/skill-audio\/(88512[1456789]|88530[1-6])$/.exec(route);
+  const skill=/^\/skill-audio\/(\d+)$/.exec(route);
+  if(skill && !(author?skills.has(skill[1]):/^(88512[1456789]|88530[1-6])$/.test(skill[1]))){
+    response.writeHead(404).end();return;
+  }
   if(skill){await skillAudio(request,response,host,skill[1]);return;}
   if (route.startsWith('/live/')) {
     if (request.method !== 'GET' && !(request.method === 'POST' && request.headers.origin === 'http://'+host)) {
@@ -238,6 +248,11 @@ const server = http.createServer(async (request,response)=>{
     response.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});
     response.end(JSON.stringify(catalog));
     return;
+  }
+  if(author && route==='/'){
+    const html=await fs.readFile(path.join(here,'index.html'),'utf8');
+    response.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
+    response.end(authorPage(html,editor));return;
   }
   const page = pages.get(route);
   const isMedia = /^\/media\/[a-f0-9]{20}$/.test(route);

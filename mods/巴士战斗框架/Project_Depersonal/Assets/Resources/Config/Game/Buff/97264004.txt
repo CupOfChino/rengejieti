@@ -1,0 +1,41 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 97264004,
+      "Name": {
+        "TarKey": "bus97264.Buff.97264004.Name",
+        "SheetKey": "",
+        "InputText": "攻击强化",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "bus97264.Buff.97264004.Des",
+        "SheetKey": "",
+        "InputText": "每层使造成的⁣普通伤害+10%⁤。\n<color=#55D8EF>[回合结束时]</color> 清除全部层数。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "bus97264_attackup"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 1,
+      "OverlayType": 1,
+      "InitLayer": 1,
+      "OverrideInitLayer": true,
+      "LayerCount": {
+        "Value": "1"
+      },
+      "MaxLayer": 0,
+      "Duration": 0,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "PlayFxInBattle": false,
+      "PlayFxInExplore": false,
+      "Arrts": [],
+      "Events": []
+    }
+  }
+}

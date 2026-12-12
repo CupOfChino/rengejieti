@@ -50,8 +50,11 @@ export function frameAt(asset, time) {
   if (asset.times?.length === asset.frames.length) {
     const duration = asset.times.reduce((a,b)=>a+b,0);
     let remaining = asset.loop !== false ? time%duration : Math.min(time,duration);
+    // 累加的帧时长与播放头除以帧率的结果可能只差几个浮点尾数。
+    const epsilon = 1e-9;
+    if(asset.loop!==false && duration-remaining<epsilon)remaining=0;
     for (let index=0;index<asset.times.length;index++) {
-      if (remaining < asset.times[index]) return asset.frames[index];
+      if (remaining < asset.times[index]-epsilon) return asset.frames[index];
       remaining -= asset.times[index];
     }
     return asset.frames.at(-1);

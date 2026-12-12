@@ -1,0 +1,39 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 97264003,
+      "Name": {
+        "TarKey": "bus97264.Buff.97264003.Name",
+        "SheetKey": "",
+        "InputText": "震颤引爆",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "bus97264.Buff.97264003.Des",
+        "SheetKey": "",
+        "InputText": "引爆目标的<color=#FFA15E>震颤</color>，每次分别结算。若已转为<color=#F35D50>震颤·灼热</color>，同时结算其爆炸效果。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "bus97264_tremorburst"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 2,
+      "OverlayType": 3,
+      "IsShowUI": false,
+      "IsDeathClear": true,
+      "Duration": 0,
+      "PlayFxInBattle": false,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": []
+    }
+  }
+}

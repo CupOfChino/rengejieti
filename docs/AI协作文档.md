@@ -1110,6 +1110,7 @@ num += OffHandWeapon.ExtraContinuousAttackCount.Value + OffHandWeapon.ExtraConti
 **人物特效编辑器（2026-11-20）**
 
 - 仓库根目录 `tools/打开特效编辑器.cmd` 是入口。双击会启动本地页面，窗口随用随关。实现位于 `tools/vfx-editor/`，需要本机 Node.js。游戏安装目录和工坊库从 Steam 常用位置、`libraryfolders.vdf` 查找。非标准路径可通过 `DEPERSONAL_GAME`、`DEPERSONAL_WORKSHOP`、`DEPERSONAL_LOCAL` 指定。
+- **巴士战斗框架同步**。改动本地人物特效编辑器后，同步 [模组内完整版及配置说明](../mods/巴士战斗框架/完整版接入指南.md) 和 [离线预览](../mods/巴士战斗框架/特效编辑器.html)。仓库根运行 `node tools/vfx-editor/sync-bus.mjs --write` 和 `node tools/vfx-editor/sync-bus.mjs --check`。完整版专属改动如何核对、游戏端如何联测见 [框架协作约定](../mods/巴士战斗框架/AI协作文档.md)。
 - 左右角色可分别选择动作、延迟、镜像和前后站位。图层的「定位角色」决定头顶、身体与脚边挂点。动作时序和场景绘制统一由 `scene.mjs` 处理。原有单角色工程保持保存的模型 ID 与画面中央挂点。动作列表只显示能够从实有精灵帧还原的动作。
 - 「保存检查图」写入 `mods/可视化攻击目标/temp/特效编辑器缓存/检查记录/`。从 `latest.json` 找最新编号，取该目录里的 `current.png`、`timeline.png`、`manifest.json` 和可原样打开的 `project.vfx.json`。检查图使用编辑器本身的渲染代码。
 - [Agent 自查指南](../tools/vfx-editor/Agent自查指南.md)记录素材搜索、定时截图、与目标工程或参考图并排对照的命令。用脚本返回的图片路径检查实际画面。替换原贴图前先保存参考截图，避免新旧工程同时读取当前素材。

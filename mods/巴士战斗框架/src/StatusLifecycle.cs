@@ -1,0 +1,176 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Reflection.Emit;
+using System.Runtime.CompilerServices;
+using System.Threading;
+using System.Threading.Tasks;
+using Game;
+using Game.SkillData;
+using GamePlayEvent;
+using HarmonyLib;
+using MOD;
+using UnityEngine;
+namespace BusCombat
+{
+    using static BattleStatus;
+    internal static class StatusLifecycle
+    {
+        private const int ProtectionBuff = ProtectionId;
+        private static readonly List<EDamageType> OrdinaryDamage = new() { EDamageType.Ordinary };
+
+        [HarmonyPatch(typeof(RoleData), nameof(RoleData.Speed), MethodType.Getter)]
+        private static class Speed
+        {
+            [HarmonyPriority(Priority.Normal)]
+            private static void Postfix(RoleData __instance, ref int __result) =>
+                __result += 10 * Layers(__instance.Role, HasteId);
+        }
+
+        [HarmonyPatch(typeof(BuffData), nameof(BuffData.TriggerBuff))]
+        private static class BindSpeed
+        {
+            private static void Postfix(BuffData __instance, BattleRole __0, EBuffTriggerType __1, ref Task __result)
+            {
+                if (__instance.Id == BindId && __0?.Data?.ExtraSpeed != null &&
+                    __1 is EBuffTriggerType.Stable or EBuffTriggerType.LayerChanged or EBuffTriggerType.RoundStart)
+                    __result = Sync(__result, __instance, __0);
+            }
+
+            private static async Task Sync(Task original, BuffData bind, BattleRole target)
+            {
+                await original;
+                target.Data.ExtraSpeed.Remove(bind.SourceKey);
+                if (bind.DisableBuff || bind.CurLayer <= 0 || !ReferenceEquals(target.GetBuff(BindId), bind)) return;
+                int speed = target.Data.GetRoleExtraAttrValue(ERoleExtraAttribute.Speed);
+                int cut = (int)Math.Min(Math.Max(0L, speed - 10L), bind.CurLayer * 10L);
+                if (cut > 0) target.Data.ExtraSpeed.Add(bind.SourceKey, -cut);
+            }
+        }
+
+        [HarmonyPatch(typeof(BuffData), nameof(BuffData.RemoveBuff))]
+        private static class ClearSpeed
+        {
+            private static void Prefix(BuffData __instance, BattleRole __0)
+            {
+                if (__instance.Id == BindId) __0?.Data?.ExtraSpeed?.Remove(__instance.SourceKey);
+            }
+        }
+
+        // 与自定义领域的守护一样，使用原生普通受伤百分比表和 SourceKey 撤销。
+        [HarmonyPatch(typeof(BuffData), nameof(BuffData.TriggerBuff))]
+        private static class ProtectionLayers
+        {
+            private static void Postfix(BuffData __instance, BattleRole __0, EBuffTriggerType __1, ref Task __result)
+            {
+                if ((__instance.Id == ProtectionBuff || __instance.Id == AttackUpId) && (__1 is EBuffTriggerType.Stable or EBuffTriggerType.LayerChanged))
+                    __result = Sync(__result, __instance, __0);
+            }
+
+            private static async Task Sync(Task original, BuffData buff, BattleRole role)
+            {
+                await original;
+                if (buff.Id == AttackUpId)
+                {
+                    var outgoing = role?.Data?.CauseDamageChangePercentData;
+                    if (outgoing == null) return;
+                    outgoing.Remove(buff.SourceKey);
+                    if (ReferenceEquals(role.GetBuff(AttackUpId), buff) && !buff.DisableBuff && buff.CurLayer > 0)
+                        outgoing.Add(buff.SourceKey, false, buff.CurLayer / 10f, 0, 0, OrdinaryDamage);
+                    return;
+                }
+                var modifiers = role?.Data?.BeDamageChangePercentData;
+                if (modifiers == null) return;
+                modifiers.Remove(buff.SourceKey);
+                if (ReferenceEquals(role.GetBuff(ProtectionBuff), buff) && !buff.DisableBuff && buff.CurLayer > 0)
+                    modifiers.Add(buff.SourceKey, false, -Math.Min(10, buff.CurLayer) / 10f, 0, 0, OrdinaryDamage);
+            }
+        }
+
+        [HarmonyPatch(typeof(BuffData), nameof(BuffData.RemoveBuff))]
+        private static class ClearProtection
+        {
+            private static void Prefix(BuffData __instance, BattleRole __0)
+            {
+                if (__instance.Id == ProtectionBuff) __0?.Data?.BeDamageChangePercentData?.Remove(__instance.SourceKey);
+            }
+        }
+
+        [HarmonyPatch(typeof(BuffData), nameof(BuffData.RemoveBuff))]
+        private static class RemoveDamageBonus
+        {
+            private static void Prefix(BuffData __instance, BattleRole __0)
+            {
+                if (__instance.Id == AttackUpId)
+                    __0?.Data?.CauseDamageChangePercentData?.Remove(__instance.SourceKey);
+            }
+        }
+
+
+        [HarmonyPatch(typeof(BattleFightContent), nameof(BattleFightContent.UninstallOnRestart))]
+        private static class Restart
+        {
+            private static void Prefix(BattleFightContent __instance)
+            {
+                Clear(__instance.Allies);
+                Clear(__instance.CurWaveEnemies);
+            }
+
+            private static void Clear(IEnumerable<BattleRole> roles)
+            {
+                if (roles == null) return;
+                foreach (var role in roles)
+                {
+                    if (role?.Data?.BuffList == null) continue;
+                    foreach (var status in role.Data.BuffList)
+                    {
+                        if (status?.Id == AttackUpId) role.Data.CauseDamageChangePercentData?.Remove(status.SourceKey);
+                        if (status?.Id == ProtectionId) role.Data.BeDamageChangePercentData?.Remove(status.SourceKey);
+                        if (status?.Id == BindId) role.Data.ExtraSpeed?.Remove(status.SourceKey);
+                    }
+                }
+            }
+        }
+
+        private static readonly int[] Temporary = { PowerDownId, AttackLevelId, BindId, AttackUpId, ProtectionId, HasteId };
+        [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.TriggerBuffs), new[] { typeof(EBuffTriggerType), typeof(object[]) })]
+        private static class Tick
+        {
+            private static void Postfix(BattleRole __instance, EBuffTriggerType __0, ref Task __result)
+            {
+                if (__0 != EBuffTriggerType.BattleEnd && (__0 != EBuffTriggerType.RoundEnd || !BattleHelper.IsInBattle)) return;
+                if (__instance.Data?.BuffList?.Exists(b => b != null &&
+                    (b.Id is BreathId or TremorId or ScorchTremorId or StunnedId || Array.IndexOf(Temporary, b.Id) >= 0)) == true)
+                    __result = Expire(__result, __instance, __0 == EBuffTriggerType.BattleEnd);
+            }
+
+            private static async Task Expire(Task original, BattleRole role, bool end)
+            {
+                await original;
+                if (end)
+                {
+                    foreach (int id in new[] { BreathId, TremorId, ScorchTremorId })
+                        if (role.GetBuff(id) != null) await role.RemoveBuff(id, showChangeTip: false);
+                    await Tremor.ClearBurstStun(role, endOfBattle: true);
+                }
+                else
+                {
+                    await DecayBreath(role);
+                    await Tremor.RoundEnd(role);
+                }
+                // 守护、迅捷及领域预设也有原生移除事件。只处理仍在角色身上的项。
+                foreach (int id in Temporary)
+                    if (role.GetBuff(id) != null) await role.RemoveBuff(id, showChangeTip: false);
+            }
+        }
+
+        internal static async Task DecayBreath(BattleRole role)
+        {
+            BuffData breath = role.GetBuff(BattleStatus.BreathId);
+            if (breath != null && breath.CurLayer > 0 && !breath.DisableBuff)
+                await breath.ChangeLayer(role, -1);
+        }
+
+    }
+}

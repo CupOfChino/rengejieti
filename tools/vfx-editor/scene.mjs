@@ -89,6 +89,101 @@ function frameSkill(context,project,key,time,positions,layouts,extraTargets){
   context.transform(zoom,0,0,zoom,(1-zoom)*width*.5+zoom*pan*dx,(1-zoom)*height*.5+zoom*pan*dy);
 }
 
+export function readFracture(value) {
+  if(!value)return undefined;
+  const {start,peak,end,from,to,slide,gap}=value;
+  const isPoint=point=>Array.isArray(point)&&point.length===2&&point.every(Number.isFinite)&&
+    Math.abs(point[0])<=width*4&&Math.abs(point[1])<=height*4;
+  if(![start,peak,end,slide,gap].every(Number.isFinite)||start<0||start>=peak||peak>=end||end>60||
+     Math.abs(slide)>96||gap<0||gap>96||!isPoint(from)||!isPoint(to)||
+     Math.hypot(to[0]-from[0],to[1]-from[1])<.01)return undefined;
+  return {start,peak,end,from:from.slice(),to:to.slice(),slide,gap};
+}
+
+let fractureBuffer;
+function clipFractureViewport(context,viewport,x,y){
+  const ax=viewport.a*width,ay=viewport.b*width;
+  const bx=viewport.c*height,by=viewport.d*height;
+  context.beginPath();
+  context.moveTo(x,y);
+  context.lineTo(x+ax,y+ay);
+  context.lineTo(x+ax+bx,y+ay+by);
+  context.lineTo(x+bx,y+by);
+  context.closePath();
+  context.clip();
+}
+
+function fractureHalf(context,bitmap,left,top,x,y,alongX,alongY,dx,dy,side){
+  x+=dx;y+=dy;
+  const acrossX=-alongY*side,acrossY=alongX*side;
+  context.save();
+  context.beginPath();
+  context.moveTo(x-alongX,y-alongY);
+  context.lineTo(x+alongX,y+alongY);
+  context.lineTo(x+alongX+acrossX,y+alongY+acrossY);
+  context.lineTo(x-alongX+acrossX,y-alongY+acrossY);
+  context.closePath();
+  context.clip();
+  context.drawImage(bitmap,left+dx,top+dy);
+  context.restore();
+}
+
+function drawFracture(context,fracture,time,viewport){
+  const {start,peak,end,from,to,slide,gap}=fracture;
+  const part=time<=peak?(time-start)/(peak-start):(end-time)/(end-peak);
+  const strength=part*part*(3-2*part)*.5;
+  const transform=context.getTransform();
+  const wx=to[0]-from[0],wy=to[1]-from[1];
+  const length=Math.hypot(wx,wy);
+  const x=transform.a*from[0]+transform.c*from[1]+transform.e;
+  const y=transform.b*from[0]+transform.d*from[1]+transform.f;
+  const tx=transform.a*wx+transform.c*wy,ty=transform.b*wx+transform.d*wy;
+  const dx=strength*(tx*slide+(transform.c*wx-transform.a*wy)*gap)/length;
+  const dy=strength*(ty*slide+(transform.d*wx-transform.b*wy)*gap)/length;
+  if(Math.hypot(dx,dy)<.12)return;
+
+  const canvas=context.canvas;
+  const ax=viewport.a*width,ay=viewport.b*width,bx=viewport.c*height,by=viewport.d*height;
+  const left=Math.max(0,Math.floor(viewport.e+Math.min(0,ax)+Math.min(0,bx)));
+  const top=Math.max(0,Math.floor(viewport.f+Math.min(0,ay)+Math.min(0,by)));
+  const right=Math.min(canvas.width,Math.ceil(viewport.e+Math.max(0,ax)+Math.max(0,bx)));
+  const bottom=Math.min(canvas.height,Math.ceil(viewport.f+Math.max(0,ay)+Math.max(0,by)));
+  const w=right-left,h=bottom-top;
+  if(w<=0||h<=0)return;
+  fractureBuffer??=canvas.ownerDocument.createElement('canvas').getContext('2d');
+  const bitmap=fractureBuffer.canvas;
+  if(bitmap.width!==w||bitmap.height!==h){
+    bitmap.width=w;
+    bitmap.height=h;
+  }
+  fractureBuffer.clearRect(0,0,w,h);
+  fractureBuffer.save();
+  clipFractureViewport(fractureBuffer,viewport,viewport.e-left,viewport.f-top);
+  fractureBuffer.drawImage(canvas,left,top,w,h,0,0,w,h);
+  fractureBuffer.restore();
+
+  const extent=(Math.hypot(canvas.width,canvas.height)+Math.hypot(x,y)+Math.hypot(dx,dy)+2)/Math.hypot(tx,ty);
+  const alongX=tx*extent,alongY=ty*extent;
+  context.save();
+  context.setTransform(1,0,0,1,0,0);
+  clipFractureViewport(context,viewport,viewport.e,viewport.f);
+  context.globalCompositeOperation='source-over';
+  context.imageSmoothingEnabled=false;
+  if(gap>0){
+    context.fillStyle='#0b0810';
+    context.beginPath();
+    context.moveTo(x-alongX-dx,y-alongY-dy);
+    context.lineTo(x+alongX-dx,y+alongY-dy);
+    context.lineTo(x+alongX+dx,y+alongY+dy);
+    context.lineTo(x-alongX+dx,y-alongY+dy);
+    context.closePath();
+    context.fill();
+  }
+  fractureHalf(context,bitmap,left,top,x,y,alongX,alongY,-dx,-dy,-1);
+  fractureHalf(context,bitmap,left,top,x,y,alongX,alongY,dx,dy,1);
+  context.restore();
+}
+
 export function clipDuration(clip) {
   if(!clip?.frames?.length)return 0;
   return clip.times?.length===clip.frames.length ? clip.times.reduce((sum,hold)=>sum+hold,0) :
@@ -104,8 +199,9 @@ export function stageAnchors(project, side) {
 }
 
 export function sceneDuration(project, assetFor) {
-  if(project.lucio)return Math.max(project.lucio.length/lucioFramesPerSecond(project.lucio),...project.layers.map(layer=>layer.start+layer.duration));
-  let length=previewDuration(project,assetFor(project.model));
+  const fractureEnd=project.stage?.fracture?.end??0;
+  if(project.lucio)return Math.max(fractureEnd,project.lucio.length/lucioFramesPerSecond(project.lucio),...project.layers.map(layer=>layer.start+layer.duration));
+  let length=Math.max(project.duration??0,fractureEnd,previewDuration(project,assetFor(project.model)));
   for(const side of sides){
     const model=assetFor(modelFor(project,side));
     if(!model)continue;
@@ -143,7 +239,7 @@ export function actorFrame(model, actor, time, idleTime, pose=actorPoseAt(actor,
 }
 
 export function sampleTimes(project, time, length) {
-  const points=[0,time,length];
+  const points=[0,time,length,...(project.hits??[])];
   for(const side of sides){
     if(!modelFor(project,side))continue;
     for(const cue of actorCues(project.actors[side]))
@@ -157,10 +253,28 @@ export function sampleTimes(project, time, length) {
   return unique.filter((_,index)=>Array.from({length:8},(_,i)=>Math.round(i*(unique.length-1)/7)).includes(index));
 }
 
+// 框架轨道的坐标以双方脚点为基准。与 CombatClip.Sample 共用时间容差。
+export function busStep(steps,t) {
+  let a={at:0,x:0,y:0,reach:0,face:1};
+  for(const b of steps) {
+    if(b.at<=t+.00001){a=b;continue;}
+    const u=b.snap?0:Math.max(0,Math.min(1,(t-a.at)/(b.at-a.at)));
+    const f=u*u*(3-2*u);
+    const between=k=>a[k]+(b[k]-a[k])*f;
+    return {...a,reach:between('reach'),x:between('x'),y:between('y')};
+  }
+  return a;
+}
+
 export function scenePlacements(project,time,idleTime,{assetFor,layoutActor}) {
   const positions=Object.fromEntries([...sides,'center'].map(side=>[side,stageAnchors(project,side)]));
   const layouts={};
   let motion;
+  const step=!project.lucio && project.steps?.length ? busStep(project.steps,time) : null;
+  if(step){
+    const dx=(positions.right.feet.x-positions.left.feet.x)*step.reach+step.x;
+    for(const point of Object.values(positions.left)){point.x+=dx;point.y-=step.y;}
+  }
   if(project.lucio){
     const models=sides.map(side=>assetFor(modelFor(project,side)));
     const standing=sides.map((side,i)=>layoutActor?.(models[i],{...project.actors[side],action:'idle',cues:[]},positions[side].feet,0,0));
@@ -177,7 +291,10 @@ export function scenePlacements(project,time,idleTime,{assetFor,layoutActor}) {
     if(!model)continue;
     const flip=motion?(side==='left'?motion.facingAt(time*lucioFramesPerSecond(project.lucio))>0:
       project.actors[side].flip!==(motion.direction<0)):undefined;
-    const layout=layoutActor(assetFor(model),project.actors[side],positions[side].feet,time,idleTime,flip);
+    let actor=project.actors[side];
+    if(side==='left'&&step?.action)actor={...actor,action:step.action,at:step.at,cues:[]};
+    const facing=side==='left'&&step ? actor.flip!==(step.face<0) : flip;
+    const layout=layoutActor(assetFor(model),actor,positions[side].feet,time,idleTime,facing);
     layouts[side]=layout;
     if(layout)Object.assign(positions[side],layout.points);
   }
@@ -213,6 +330,8 @@ function drawCaption(context,text,head){
 }
 
 export function drawScene(context,project,time,idleTime,{assetFor,imageFor,drawActor,layoutActor,guides=false,caption=''}) {
+  const fracture=project.stage?.fracture;
+  const viewport=fracture&&time>fracture.start&&time<fracture.end?context.getTransform():null;
   context.fillStyle=project.stage?.background??'#17201e';
   context.fillRect(0,0,width,height);
   const camera=project.stage?.camera;
@@ -266,6 +385,7 @@ export function drawScene(context,project,time,idleTime,{assetFor,imageFor,drawA
     drawActor(context,assetFor(modelFor(project,side)),project.actors[side],feet,time,idleTime,layout);
   drawLucioEffects(context,project,time,motion,assetFor,imageFor);
   for(const layer of project.layers)if(!layer.behind)paintLayer(layer);
+  if(viewport)drawFracture(context,fracture,time,viewport);
   if(caption){
     const speaker=sides.find(side=>layouts[side]);
     if(speaker){

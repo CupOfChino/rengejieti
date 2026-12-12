@@ -1,130 +1,125 @@
 {
-	"ResourceReferenceConfigure" : {
-		"__type" : "ResourceReferenceConfigure,Assembly-CSharp",
-		"value" : {
-			"BgmResUnitDatas" : [
-				
-			],
-			"SoundResUnitDatas" : [
-				
-			],
-			"VoiceResUnitDatas" : [
-				
-			],
-			"HeadIconResUnitDatas" : [
-				
-			],
-			"CGResUnitDatas" : [
-				
-			],
-			"CloseUpResUnitDatas" : [
-				
-			],
-			"ItemIconResUnitDaras" : [
-				
-			],
-			"MythologicalResUnitDatas" : [
-				
-			],
-			"SkillIconResUnitDatas" : [
-				
-			],
-			"BuffIconResUnitDatas" : [
-				
-			],
-			"MagicIconResUnitDatas" : [
-				
-			],
-			"ModuleCoverResUnitDatas" : [
-				
-			],
-			"RelationSkillIconDatas" : [
-				
-			],
-			"CharaSprUnitDatas" : [
-				
-			],
-			"EffectResUnitDatas" : [
-				
-			],
-			"RoleModelUnitDatas" : [
-				
-			],
-			"SpecUnitDatas" : [
-				
-			],
-			"MeshMapNodeIconResUnitDatas" : [
-				
-			],
-			"TextModSceneDatas" : [
-				
-			],
-			"ExploreSkillDatas" : [
-				
-			],
-			"LogoDatas" : [
-				
-			],
-			"OptionTipDatas" : [
-				
-			],
-			"GameAchievementDatas" : [
-				
-			],
-			"RoleModelAnimDatas" : [
-				
-			],
-			"ShopRoleTextureDatas" : [
-				
-			],
-			"MapBgDatas" : [
-				
-			],
-			"SceneTextureDatas" : [
-				
-			],
-			"ScenePreviewDatas" : [
-				
-			],
-			"ExtraAndEffectDatas" : [
-				
-			],
-			"ResourceMap" : {1007:[
-					{
-						"Key" : "icon_domain_magic_down",
-						"Path" : "Resources\/Texture\/Buff\/icon_domain_magic_down",
-						"Ext" : ".png"
-					},{
-						"Key" : "icon_domain_magic_guard",
-						"Path" : "Resources\/Texture\/Buff\/icon_domain_magic_guard",
-						"Ext" : ".png"
-					},{
-						"Key" : "icon_domain_magic_up",
-						"Path" : "Resources\/Texture\/Buff\/icon_domain_magic_up",
-						"Ext" : ".png"
-					},{
-						"Key" : "icon_domain_magic_vuln",
-						"Path" : "Resources\/Texture\/Buff\/icon_domain_magic_vuln",
-						"Ext" : ".png"
-					},{
-						"Key" : "icon_domain_phys_down",
-						"Path" : "Resources\/Texture\/Buff\/icon_domain_phys_down",
-						"Ext" : ".png"
-					},{
-						"Key" : "icon_domain_phys_guard",
-						"Path" : "Resources\/Texture\/Buff\/icon_domain_phys_guard",
-						"Ext" : ".png"
-					},{
-						"Key" : "icon_domain_phys_up",
-						"Path" : "Resources\/Texture\/Buff\/icon_domain_phys_up",
-						"Ext" : ".png"
-					},{
-						"Key" : "icon_domain_phys_vuln",
-						"Path" : "Resources\/Texture\/Buff\/icon_domain_phys_vuln",
-						"Ext" : ".png"
-					}
-				]
-			}
-		}
-	}
+  "ResourceReferenceConfigure": {
+    "__type": "ResourceReferenceConfigure,Assembly-CSharp",
+    "value": {
+      "BgmResUnitDatas": [],
+      "SoundResUnitDatas": [],
+      "VoiceResUnitDatas": [],
+      "HeadIconResUnitDatas": [],
+      "CGResUnitDatas": [],
+      "CloseUpResUnitDatas": [],
+      "ItemIconResUnitDaras": [],
+      "MythologicalResUnitDatas": [],
+      "SkillIconResUnitDatas": [],
+      "BuffIconResUnitDatas": [],
+      "MagicIconResUnitDatas": [],
+      "ModuleCoverResUnitDatas": [],
+      "RelationSkillIconDatas": [],
+      "CharaSprUnitDatas": [],
+      "EffectResUnitDatas": [],
+      "RoleModelUnitDatas": [],
+      "SpecUnitDatas": [],
+      "MeshMapNodeIconResUnitDatas": [],
+      "TextModSceneDatas": [],
+      "ExploreSkillDatas": [],
+      "LogoDatas": [],
+      "OptionTipDatas": [],
+      "GameAchievementDatas": [],
+      "RoleModelAnimDatas": [],
+      "ShopRoleTextureDatas": [],
+      "MapBgDatas": [],
+      "SceneTextureDatas": [],
+      "ScenePreviewDatas": [],
+      "ExtraAndEffectDatas": [],
+      "ResourceMap": {
+        1007: [
+          {
+            "Key": "icon_domain_magic_down",
+            "Path": "Resources/Texture/Buff/icon_domain_magic_down",
+            "Ext": ".png"
+          },
+          {
+            "Key": "icon_domain_magic_guard",
+            "Path": "Resources/Texture/Buff/icon_domain_magic_guard",
+            "Ext": ".png"
+          },
+          {
+            "Key": "icon_domain_magic_up",
+            "Path": "Resources/Texture/Buff/icon_domain_magic_up",
+            "Ext": ".png"
+          },
+          {
+            "Key": "icon_domain_magic_vuln",
+            "Path": "Resources/Texture/Buff/icon_domain_magic_vuln",
+            "Ext": ".png"
+          },
+          {
+            "Key": "icon_domain_phys_down",
+            "Path": "Resources/Texture/Buff/icon_domain_phys_down",
+            "Ext": ".png"
+          },
+          {
+            "Key": "icon_domain_phys_guard",
+            "Path": "Resources/Texture/Buff/icon_domain_phys_guard",
+            "Ext": ".png"
+          },
+          {
+            "Key": "icon_domain_phys_up",
+            "Path": "Resources/Texture/Buff/icon_domain_phys_up",
+            "Ext": ".png"
+          },
+          {
+            "Key": "icon_domain_phys_vuln",
+            "Path": "Resources/Texture/Buff/icon_domain_phys_vuln",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_breath_icon",
+            "Path": "Resources/Texture/BuffIcon/valenna_breath_icon",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_bind_icon",
+            "Path": "Resources/Texture/BuffIcon/valenna_bind_icon",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_ignition_icon",
+            "Path": "Resources/Texture/BuffIcon/valenna_ignition_icon",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_tremor_burst_icon",
+            "Path": "Resources/Texture/BuffIcon/valenna_tremor_burst_icon",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_tremor_icon",
+            "Path": "Resources/Texture/BuffIcon/valenna_tremor_icon",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_power_down_icon",
+            "Path": "Resources/Texture/BuffIcon/lucio_power_down_icon",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_attack_level_icon",
+            "Path": "Resources/Texture/BuffIcon/lucio_attack_level_icon",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_guard_protection_icon",
+            "Path": "Resources/Texture/BuffIcon/lucio_guard_protection_icon",
+            "Ext": ".png"
+          },
+          {
+            "Key": "lucio_haste_icon",
+            "Path": "Resources/Texture/BuffIcon/lucio_haste_icon",
+            "Ext": ".png"
+          }
+        ]
+      }
+    }
+  }
 }

@@ -424,10 +424,7 @@ Stage-Icon 'Resources/Texture/BuffIcon/valenna_accelerated_future_icon.png' $fut
 Stage-Icon 'Resources/Texture/BuffIcon/valenna_accel_bullet_icon.png' 'D:/HuaweiMoveData/Users/huawei/Desktop/钢丝/加速弹.webp'
 Stage-Icon 'Resources/Texture/BuffIcon/valenna_ampule_icon.png' 'D:/HuaweiMoveData/Users/huawei/Desktop/钢丝/紧急用K公司安瓿.webp'
 foreach ($icon in @(
-    @{ Name = 'breath'; Key = 'Breath' },
-    @{ Name = 'tremor'; Key = 'Vibration' },
-    @{ Name = 'burn'; Key = 'Burn' },
-    @{ Name = 'ignition'; Key = 'VibrationIgnition' }
+    @{ Name = 'burn'; Key = 'Burn' }
 )) {
     Stage-Icon "Resources/Texture/BuffIcon/valenna_$($icon.Name)_icon.png" `
         "E:/lim/_save/素材库/_状态图标/$($icon.Key)/$($icon.Key).png"
@@ -449,15 +446,13 @@ $swords = [ValennaBattle.HuntingMarkArt]::Extract($huntImage.Bytes, $huntImage.W
 $huntSize = [ValennaBattle.HuntingMarkArt]::Size
 $huntTexture = 'Resources/Texture/Effect/valenna_hunt_marker/idle'
 Stage-Icon "$huntTexture/valenna_tremor_burst_icon.png" 'D:/HuaweiMoveData/Users/huawei/Desktop/钢丝/震颤引爆.webp'
-Stage-Image 'Resources/Texture/BuffIcon/valenna_tremor_burst_icon.png' (Join-Path $assets "$huntTexture/valenna_tremor_burst_icon.png")
-Stage-Image "$huntTexture/valenna_scorch_burst_icon.png" (Join-Path $assets 'Resources/Texture/BuffIcon/valenna_ignition_icon.png')
+Stage-Image "$huntTexture/valenna_scorch_burst_icon.png" (Join-Path (Split-Path -Parent $mod) '自定义播放战斗背景和BGM/Project_Depersonal/Assets/Resources/Texture/BuffIcon/valenna_ignition_icon.png')
 $swordPath = Join-Path $assets "$huntTexture/valenna_hunt_swords_00.png"
 Write-Picture $swordPath $huntSize $huntSize $swords
 Write-Picture (Join-Path $assets "$huntTexture/valenna_hunt_glow_00.png") $huntSize $huntSize `
     ([ValennaBattle.HuntingMarkArt]::Glow($swords))
 Stage-Image 'Resources/Texture/BuffIcon/valenna_damage_up_icon.png' (Join-Path $sourceDirectory '装备与头像/伤害强化.png')
 Stage-Image 'Resources/Texture/BuffIcon/valenna_hunting_prey_icon.png' (Join-Path $sourceDirectory '装备与头像/狩猎目标.png')
-Stage-Image 'Resources/Texture/BuffIcon/valenna_bind_icon.png' (Join-Path $sourceDirectory '装备与头像/束缚.png')
 Save-EffectSequence 'valenna_hunt_swords' 'valenna_hunt_swords_' 1 0.825 0.825
 Save-EffectSequence 'valenna_hunt_glow' 'valenna_hunt_glow_' 1 0.825 0.825
 Write-Picture (Join-Path $assets "$huntTexture/valenna_execution_frame.png") `

@@ -128,16 +128,6 @@ Add-Table 'Buff/885204' 'BaseSheetData' ([ordered]@{
     UseFxPrefab = [ordered]@{ UseFrameEffect = $false; FxPath = $null }
     Arrts = @((Attr-Change 'RoleExAttr' 112 '1')); Events = @()
 })
-Add-Table 'Buff/885205' 'BaseSheetData' ([ordered]@{
-    __type = 'MOD.BuffTableData,Assembly-CSharp'; Id = 885205
-    Name = Text-Data '束缚'; Des = Text-Data ("每层速度-10；不会令速度低于10。`n[回合结束时] 清除全部层数。")
-    IconPathReference = [ordered]@{ ReferenceType = 1007; Key = 'valenna_bind_icon' }
-    BuffType = 4; BuffEffectType = 2; OverlayType = 1; IsShowUI = $true; IsDeathClear = $true
-    InitLayer = 1; OverrideInitLayer = $true; LayerCount = [ordered]@{ Value = '1' }; MaxLayer = 0; Duration = 1
-    PlayFxInBattle = $false; PlayFxInExplore = $false
-    UseFxPrefab = [ordered]@{ UseFrameEffect = $false; FxPath = $null }
-    Arrts = @(); Events = @()
-})
 Add-Table 'Buff/885206' 'BaseSheetData' ([ordered]@{
     __type = 'MOD.BuffTableData,Assembly-CSharp'; Id = 885206
     Name = Text-Data '接待继续'; Des = Text-Data ("[获得时] 以当时生命值的80%开始战斗。`n受到的负面状态伤害-75%。`n技能施加震颤时，额外施加1层震颤。")

@@ -1,3 +1,4 @@
+using CustomBattleBg.Status;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,8 +14,8 @@ using MOD;
 namespace ValennaBattle
 {
     [BepInDependency("codex.depersonal.xineditor", BepInDependency.DependencyFlags.HardDependency)]
-    [BepInDependency("codex.depersonal.custombattlebg", BepInDependency.DependencyFlags.HardDependency)]
-    [BepInPlugin("ttrpg.valenna-battle", "boss战 瓦伦希娜", "0.7.0")]
+    [BepInDependency("codex.depersonal.custombattlebg", "0.3.0")]
+    [BepInPlugin("ttrpg.valenna-battle", "boss战 瓦伦希娜", "0.8.0")]
     [BepInDependency("codex.depersonal.duoactionslot", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("codex.depersonal.attacktargetvisualizer", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class ValennaPlugin : BaseUnityPlugin
@@ -31,6 +32,20 @@ namespace ValennaBattle
             Instance = this;
             StrikeArt.Load();
             new Harmony("ttrpg.valenna-battle").PatchAll(typeof(ValennaPlugin).Assembly);
+            StatusHooks.BurstRewarded += ValennaKit.RewardBurst;
+            StatusHooks.GearTriggered += LucioBattle.TremorBurst;
+            StatusHooks.HasBurstGear = HasBurstGear;
+            StatusHooks.ShowsMeter = ShowsMeter;
+            StatusHooks.PreviewDamage = ValennaBossBattle.BossDamage;
+            StatusHooks.HudMark = ValennaHunt.BossMarkForHud;
+            StatusHooks.PinnedBuffId = ValennaBossBattle.AmpuleId;
+            StatusHooks.BurstSound = ValennaEventAudio.PlayBurst;
+            StatusHooks.IsAttackSkill = StrikeSequence.Clips.ContainsKey;
+            StatusHooks.BattleBonus = ValennaPrescience.BattleBonus;
+            StatusHooks.ExploreBonus = ValennaPrescience.ExploreBonus;
+            StatusHooks.IsOpposed = ValennaPrescience.IsOpposed;
+            StatusHooks.Bonus = LucioBattle.Bonuses;
+            StatusHooks.FinalDamage = LucioBattle.CounterDamage;
             ValennaBossBattle.RegisterSlots();
             ValennaBattleScene.Register(Info.Location);
             if (Singleton<LocalizationHandler>.HasInstance && Singleton<LocalizationHandler>.Instance.Data?.LocalizationMaps.Count > 0)
@@ -47,8 +62,27 @@ namespace ValennaBattle
 
         private void LateUpdate() => LucioShows.UpdateIdle();
 
+        private static bool HasBurstGear(BattleRole source) =>
+            LucioKit.Equipped(source, LucioKit.SwordId) || LucioKit.Equipped(source, LucioKit.CutlassId);
+
+        private static bool ShowsMeter(BattleRole role) => IsValennaPartner(role) || HasPalermo(role);
+
         private void OnDestroy()
         {
+            StatusHooks.BurstRewarded -= ValennaKit.RewardBurst;
+            StatusHooks.GearTriggered -= LucioBattle.TremorBurst;
+            StatusHooks.HasBurstGear = null;
+            StatusHooks.ShowsMeter = null;
+            StatusHooks.PreviewDamage = null;
+            StatusHooks.HudMark = null;
+            StatusHooks.PinnedBuffId = -1;
+            StatusHooks.BurstSound = null;
+            StatusHooks.IsAttackSkill = null;
+            StatusHooks.BattleBonus = null;
+            StatusHooks.ExploreBonus = null;
+            StatusHooks.IsOpposed = null;
+            StatusHooks.Bonus = null;
+            StatusHooks.FinalDamage = null;
             ValennaReceptionMusic.End();
             ValennaEyeEquipment.StopListening();
             ValennaBossBattle.UnregisterSlots();
@@ -152,14 +186,6 @@ namespace ValennaBattle
                 {
                     __result = RestoreAfterRoundStart(__result, __instance);
                 }
-                else if (__0 == EBuffTriggerType.RoundEnd && BattleHelper.IsInBattle &&
-                    __instance.Data?.BuffList?.Exists(buff => buff != null &&
-                        (buff.Id == StrikeProfiles.BreathId || buff.Id == StrikeProfiles.TremorId ||
-                         buff.Id == StrikeProfiles.ScorchTremorId ||
-                         buff.Id == StrikeProfiles.StunnedId)) == true)
-                {
-                    __result = OnRoundEnded(__result, __instance);
-                }
                 else if (__0 == EBuffTriggerType.BattleEnd)
                 {
                     if (__instance.Data?.BuffList != null &&
@@ -167,11 +193,7 @@ namespace ValennaBattle
                          __instance.GetBuff(StrikeProfiles.AcceleratedFutureId) != null ||
                          __instance.GetBuff(StrikeProfiles.MomentaryForesightId) != null ||
                          __instance.GetBuff(StrikeProfiles.AccelBulletId) != null ||
-                         __instance.GetBuff(StrikeProfiles.HuntingPreyId) != null ||
-                         __instance.GetBuff(StrikeProfiles.BreathId) != null ||
-                         __instance.GetBuff(StrikeProfiles.TremorId) != null ||
-                         __instance.GetBuff(StrikeProfiles.ScorchTremorId) != null ||
-                         __instance.GetBuff(StrikeProfiles.StunnedId) != null))
+                         __instance.GetBuff(StrikeProfiles.HuntingPreyId) != null))
                         __result = ClearBattleStatus(__result, __instance);
                 }
             }
@@ -200,17 +222,6 @@ namespace ValennaBattle
                 await role.RemoveBuff(StrikeProfiles.MomentaryForesightId, showChangeTip: false);
                 await role.RemoveBuff(StrikeProfiles.AccelBulletId, showChangeTip: false);
                 await role.RemoveBuff(StrikeProfiles.HuntingPreyId, showChangeTip: false);
-                await role.RemoveBuff(StrikeProfiles.BreathId, showChangeTip: false);
-                await role.RemoveBuff(StrikeProfiles.TremorId, showChangeTip: false);
-                await role.RemoveBuff(StrikeProfiles.ScorchTremorId, showChangeTip: false);
-                await ValennaTremor.ClearBurstStun(role, endOfBattle: true);
-            }
-
-            private static async Task OnRoundEnded(Task original, BattleRole role)
-            {
-                await original;
-                await ValennaBattleStatus.DecayBreath(role);
-                await ValennaTremor.RoundEnd(role);
             }
 
             internal static async Task ShowHeart(BattleRole role)

@@ -22,7 +22,7 @@ namespace ValennaBattle
         internal const int CounterSkill = 885305;
         internal const int SkillId = 885306;
         internal const int SupportBuff = 885335;
-        internal const int ProtectionBuff = 885336;
+        internal const int ProtectionBuff = CustomBattleBg.Status.BattleStatus.ProtectionId;
         private const int StartingSupport = 2;
         private const int MaximumSupport = 3;
         private const int SupportCost = 1;
@@ -101,7 +101,6 @@ namespace ValennaBattle
         private static readonly ConditionalWeakTable<BattleActiveBehaviorData, RollBatch> ActionReactions = new();
         private static readonly ConditionalWeakTable<BattleActiveBehaviorData, RollBatch> DelayedImpacts = new();
         private static readonly AsyncLocal<(DiceResultData First, DiceResultData Second, BattleRole Opponent)> GuardRoll = new();
-        private static readonly List<EDamageType> OrdinaryDamage = new() { EDamageType.Ordinary };
         private static readonly ConditionalWeakTable<BattleFightContent, GuardBattle> Battles = new();
         private static readonly Type SlotApi = AccessTools.TypeByName("DuoActionSlot.ExtraActionSlotApi");
         internal static readonly Func<BattleRole, int> GetSlotCount = BindSlotApi<Func<BattleRole, int>>("GetSlotCount");
@@ -263,36 +262,6 @@ namespace ValennaBattle
             if (fresh?.Config == null) return;
             fresh.CurLayer = layers;
             await role.AddBuff(role, fresh);
-        }
-
-        // 与自定义领域的守护一样，使用原生普通受伤百分比表和 SourceKey 撤销。
-        [HarmonyPatch(typeof(BuffData), nameof(BuffData.TriggerBuff))]
-        private static class ProtectionLayers
-        {
-            private static void Postfix(BuffData __instance, BattleRole __0, EBuffTriggerType __1, ref Task __result)
-            {
-                if (__instance.Id == ProtectionBuff && (__1 is EBuffTriggerType.Stable or EBuffTriggerType.LayerChanged))
-                    __result = Sync(__result, __instance, __0);
-            }
-
-            private static async Task Sync(Task original, BuffData buff, BattleRole role)
-            {
-                await original;
-                var modifiers = role?.Data?.BeDamageChangePercentData;
-                if (modifiers == null) return;
-                modifiers.Remove(buff.SourceKey);
-                if (!buff.DisableBuff && buff.CurLayer > 0)
-                    modifiers.Add(buff.SourceKey, false, -Math.Min(10, buff.CurLayer) / 10f, 0, 0, OrdinaryDamage);
-            }
-        }
-
-        [HarmonyPatch(typeof(BuffData), nameof(BuffData.RemoveBuff))]
-        private static class ClearProtection
-        {
-            private static void Prefix(BuffData __instance, BattleRole __0)
-            {
-                if (__instance.Id == ProtectionBuff) __0?.Data?.BeDamageChangePercentData?.Remove(__instance.SourceKey);
-            }
         }
 
         [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.DiceShowAndTriggerEffectProcess))]

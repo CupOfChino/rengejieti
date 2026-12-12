@@ -11,26 +11,26 @@ using HarmonyLib;
 using MOD;
 using UnityEngine;
 
-namespace ValennaBattle
+namespace CustomBattleBg.Status
 {
     // 保留经过护甲、护盾等结算后的原版跳字，在同一刀的所有目标结算完毕时一起显示。
-    internal static class BurstHitNumbers
+    public static class BurstHitNumbers
     {
-        internal sealed class Scorch : DamageAdditionalData
+        public sealed class Scorch : DamageAdditionalData
         {
-            internal ValennaTremor.BurstFeedback Feedback;
+            internal Tremor.BurstFeedback Feedback;
         }
 
         internal sealed class Capture
         {
             internal BattleRole Target;
-            internal ValennaTremor.BurstFeedback Feedback;
+            internal Tremor.BurstFeedback Feedback;
             internal bool Queued;
         }
 
         private static readonly AsyncLocal<Capture> Active = new();
 
-        internal static Capture Enter(BattleRole target, ValennaTremor.BurstFeedback feedback)
+        internal static Capture Enter(BattleRole target, Tremor.BurstFeedback feedback)
         {
             var previous = Active.Value;
             Active.Value = feedback?.SynchronizeDamage == true && feedback.Expects(target)
@@ -84,8 +84,7 @@ namespace ValennaBattle
             [HarmonyPriority(Priority.First)]
             private static void Prefix(BattleRole __instance, RoleHitData __3, out Capture __state) =>
                 __state = Enter(__instance, __3?.AddData switch {
-                    LucioAttack.Segment hit => hit.Feedback,
-                    StrikeResolution.SegmentHit hit => hit.Feedback,
+                    IBurstHit hit => hit.Feedback,
                     Scorch hit => hit.Feedback,
                     _ => null
                 });
@@ -158,7 +157,7 @@ namespace ValennaBattle
                         return code;
                     }
                 }
-                ValennaPlugin.Instance.Warn("原版受击跳字的等待位置已变更，将保留原版等待并合并显示本刀数字。");
+                CustomBattleBgPlugin.LogError("原版受击跳字的等待位置已变更，将保留原版等待并合并显示本刀数字。");
                 return code;
             }
         }

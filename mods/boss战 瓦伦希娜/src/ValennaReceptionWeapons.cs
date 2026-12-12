@@ -1,3 +1,4 @@
+using CustomBattleBg.Status;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -44,8 +45,8 @@ namespace ValennaBattle
             if (!shot.IsSuccess || ammo == null || ammo.DisableBuff || ammo.CurLayer <= 0 ||
                 !StrikeSequence.CanHit(target)) return;
             await ammo.ChangeLayer(source, -1);
-            await ValennaTremor.AddLayers(source, source, StrikeProfiles.BreathId, 1, true, null);
-            await ValennaTremor.AddLayers(source, target, StrikeProfiles.BurnId, 1, true, null);
+            await BattleStatus.Grant(source, source, StrikeProfiles.BreathId, 1, true, null);
+            await BattleStatus.Grant(source, target, StrikeProfiles.BurnId, 1, true, null);
             await target.AddBuff(source, StrikeProfiles.TremorId);
 
             var data = new DamageData { Value = "1D6", DamageType = EDamageType.Ordinary, DB_Bonus = 0 };
@@ -53,7 +54,7 @@ namespace ValennaBattle
             int harm = BattleHelper.CalculationDamage(data, source, target, extra);
             var hit = new RoleHitData(data, extra, harm, 0, false) { Attacker = source, Target = target };
             await target.SetDamage((uint)Math.Max(0, harm), hitData: hit);
-            if (StrikeSequence.CanHit(target)) await ValennaTremor.BurstBatch(source, target, 1);
+            if (StrikeSequence.CanHit(target)) await Tremor.BurstBatch(source, target, 1);
         }
 
         private static async Task Cut(Task original, BattleRole source, BattleRole target, bool counter)
@@ -62,9 +63,9 @@ namespace ValennaBattle
             if (!BattleHelper.IsInBattle || !StrikeSequence.CanHit(source) || !StrikeSequence.CanHit(target)) return;
             await target.AddBuff(source, StrikeProfiles.TremorId);
             await target.AddBuff(source, StrikeProfiles.TremorId);
-            if (!counter || ValennaTremor.CountLayers(target) <= 0) return;
+            if (!counter || Tremor.CountLayers(target) <= 0) return;
             await target.AddBuff(source, StrikeProfiles.ScorchTremorId);
-            await ValennaTremor.BurstBatch(source, target, 1);
+            await Tremor.BurstBatch(source, target, 1);
         }
 
         [HarmonyPatch]

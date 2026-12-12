@@ -80,6 +80,9 @@ foreach ($dir in @($GameManaged, $BepInExCore)) {
     $cscArgs += "-r:$($f.FullName)"
   }
 }
+foreach ($asset in Get-ChildItem -LiteralPath (Join-Path $ModRoot 'resource/status') -File | Where-Object Extension -in '.png','.json') {
+  $cscArgs += "-resource:$($asset.FullName),CustomBattleBg.Status.$($asset.Name)"
+}
 foreach ($s in $sources) { $cscArgs += $s.FullName }
 $cscArgs += Join-Path $RepoRoot 'tools\shared\BuffPreview.cs'
 $cscArgs += Join-Path $RepoRoot 'tools\shared\BuffPreviewInfo.cs'
@@ -129,6 +132,14 @@ if ($InstallHost) {
       New-Item -ItemType Directory -Force -Path (Split-Path -Parent $dst) | Out-Null
       Copy-Item -LiteralPath $f.FullName -Destination $dst -Force
       $installed += ('Project_Depersonal\' + $rel)
+    }
+    # 未装瓦伦希娜时，引爆仍需要独立的音效。只登记本次新增的文件。
+    $soundRel = 'resource\status\tremor.ogg'
+    $soundPath = Join-Path $hostDir $soundRel
+    if (!(Test-Path -LiteralPath $soundPath)) {
+      [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($soundPath))
+      Copy-Item -LiteralPath (Join-Path $ModRoot $soundRel) -Destination $soundPath
+      $installed += $soundRel
     }
     $installed = $installed | Select-Object -Unique
     Set-Content -LiteralPath $manifestPath -Value $installed -Encoding UTF8

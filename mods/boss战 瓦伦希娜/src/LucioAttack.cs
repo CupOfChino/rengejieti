@@ -1,3 +1,4 @@
+using CustomBattleBg.Status;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,8 +16,11 @@ using UnityEngine;
 namespace ValennaBattle
 {
     // 原版会将范围攻击按各目标的判定结果分组回调。收齐结果后，同一次出手只播放一次。
-    internal sealed class LucioAttack
+    internal sealed class LucioAttack : IBurstContact
     {
+        BattleRole IBurstContact.Actor => Actor;
+        Task IBurstContact.CreditKill(Task damage, BattleRole target) => CreditKill(damage, target);
+
         private static readonly ConditionalWeakTable<BattleActiveBehaviorData, LucioAttack> Actions =
             new ConditionalWeakTable<BattleActiveBehaviorData, LucioAttack>();
         private readonly Dictionary<BattleRole, EDiceResult> _results = new Dictionary<BattleRole, EDiceResult>();
@@ -47,7 +51,7 @@ namespace ValennaBattle
         {
             if (_targets.TryGetValue(target, out var snapshot)) return snapshot;
             int flat = Skill.Id is 885302 or 885303
-                ? (int)Math.Min(2, (ValennaTremor.CountLayers(target) + (long)LucioBattle.Layers(target, StrikeProfiles.BurnId)) / 6)
+                ? (int)Math.Min(2, (Tremor.CountLayers(target) + (long)LucioBattle.Layers(target, StrikeProfiles.BurnId)) / 6)
                 : 0;
             return _targets[target] = (LucioBattle.Layers(target, LucioKit.DuelStatus(Actor)), flat);
         }
@@ -57,10 +61,10 @@ namespace ValennaBattle
                 action.IsAOEAction || action.TargetSelectType == ETargetSelect.Enemy_All)
             { _huntPrimary = action.BattleSkillData.Id == LucioActions.Deer ? LucioActions.TakePrimary(action) : null };
 
-        internal sealed class Segment : DamageAdditionalData
+        internal sealed class Segment : DamageAdditionalData, IBurstHit
         {
             internal LucioAttack Attack;
-            internal ValennaTremor.BurstFeedback Feedback;
+            public Tremor.BurstFeedback Feedback { get; set; }
             internal int Index;
             internal bool Landed;
             internal LostClashHit LostClash;
@@ -160,7 +164,7 @@ namespace ValennaBattle
             return half;
         }
 
-        internal async Task Hit(BattleRole target, int index, ValennaTremor.BurstFeedback feedback)
+        internal async Task Hit(BattleRole target, int index, Tremor.BurstFeedback feedback)
         {
             if (!LucioBattle.IsPresent(Actor) || !LucioBattle.IsPresent(target) ||
                 !_results.TryGetValue(target, out EDiceResult result)) return;
@@ -212,7 +216,7 @@ namespace ValennaBattle
         internal static bool IsBurstContact(int skill, int index) =>
             (skill, index) is (885302 or 885303, 2) or (LucioActions.Deer, 2 or 3);
 
-        private async Task ApplyContact(BattleRole target, int index, ValennaTremor.BurstFeedback feedback)
+        private async Task ApplyContact(BattleRole target, int index, Tremor.BurstFeedback feedback)
         {
             int duel = TargetAtUse(target).Duel;
             if (!StrikeSequence.CanContinueBattle(_fight) || BattleHelper.GameOptionIsBreak || !LucioBattle.IsPresent(Actor)) return;
@@ -231,15 +235,15 @@ namespace ValennaBattle
                     }
                 }
                 if (effects.Burn > 0)
-                    await ValennaTremor.AddLayers(Actor, target, StrikeProfiles.BurnId,
+                    await BattleStatus.Grant(Actor, target, StrikeProfiles.BurnId,
                         LucioBattle.SkillStatusLayers(Actor, StrikeProfiles.BurnId, effects.Burn), true, null);
-                if (effects.Scorch && ValennaTremor.CountLayers(target) > 0)
-                    await ValennaTremor.ConvertOnContact(Actor, target, Skill.Id == LucioActions.Deer);
+                if (effects.Scorch && Tremor.CountLayers(target) > 0)
+                    await Tremor.ConvertOnContact(Actor, target, Skill.Id == LucioActions.Deer);
                 int bursts = effects.Bursts;
                 if (bursts > 0 && _lostClashes.TryGetValue(target, out var lostClash))
                     bursts = lostClash.LimitBursts(target);
                 if (bursts > 0)
-                    await ValennaTremor.BurstBatch(Actor, target, bursts, this, feedback);
+                    await Tremor.BurstBatch(Actor, target, bursts, this, feedback);
             }
         }
 

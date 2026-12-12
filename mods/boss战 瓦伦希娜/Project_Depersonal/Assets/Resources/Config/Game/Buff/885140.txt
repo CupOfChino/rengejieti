@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "valenna.Buff.885140.Des",
         "SheetKey": "",
-        "InputText": "⁣速度+50⁤。\n战斗技能施加<color=#FFA15E>震颤</color>时，额外施加⁣1层⁤。\n通过战斗技能获得<color=#EBC556>呼吸法</color>时，额外获得⁣1层⁤。\n攻击前，每比目标高⁣10点⁤速度，对其造成的⁣攻击伤害+5%⁤，最高⁣+50%⁤。",
+        "InputText": "⁣速度+50⁤。\n战斗技能施加<color=#FFA15E>震颤</color>时，额外施加⁣1层⁤。\n通过战斗技能获得<color=#EBC556>呼吸法</color>时，额外获得⁣1层⁤。\n攻击前，每比目标高⁣10点⁤速度，对其造成的⁣攻击伤害+2.5%⁤，最高⁣+25%⁤。",
         "Characteristic": null
       },
       "IconPathReference": {

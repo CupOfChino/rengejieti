@@ -1,3 +1,4 @@
+using CustomBattleBg.Status;
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
@@ -18,7 +19,6 @@ namespace ValennaBattle
             new Dictionary<BattleActiveBehaviorData, IncomingAttack>();
         private static readonly ConditionalWeakTable<DiceResultData, Defence> DodgeRolls =
             new ConditionalWeakTable<DiceResultData, Defence>();
-        private static readonly AsyncLocal<List<DiceResultData>> CurrentDice = new AsyncLocal<List<DiceResultData>>();
         private static readonly AsyncLocal<IncomingAttack> ActiveAttack = new AsyncLocal<IncomingAttack>();
 
         internal static bool IsClashFollowThrough(BattleActiveBehaviorData action, BattleRole target, EDiceResult result)
@@ -158,7 +158,7 @@ namespace ValennaBattle
 
         private static bool IsOrdinaryOpposedRoll(DiceResultData dice)
         {
-            var rolls = CurrentDice.Value;
+            var rolls = StatusDice.Current;
             if (dice.IsSkillCompareDice || rolls == null || rolls.Count < 2) return false;
             var attack = rolls[0];
             var action = ActiveAttack.Value?.Action;
@@ -255,7 +255,7 @@ namespace ValennaBattle
             internal int HeartDamage(BattleRole target)
             {
                 if (!_heartDamage.TryGetValue(target, out int bonus))
-                    _heartDamage.Add(target, bonus = ValennaHeart.SpeedDamagePercent(Action.Self, target));
+                    _heartDamage.Add(target, bonus = ValennaHeart.SpeedDamagePerMille(Action.Self, target));
                 return bonus;
             }
             internal readonly Dictionary<DiceResultData, EBattleDefenceType> OriginalDefence =
@@ -697,13 +697,10 @@ namespace ValennaBattle
             internal BattleRole Target;
             internal BattleRole Attacker;
             internal HitContext Previous;
-            internal BuffData Breath;
             internal DamageAdditionalData AddData;
             internal int SkillId;
             internal bool HitPrey;
             internal bool Executing;
-            internal bool EnhancedCritical;
-            internal bool CriticalApplied;
             internal bool TookDamage;
         }
 
@@ -721,15 +718,13 @@ namespace ValennaBattle
                 bool hitPrey = ValennaHunt.IsMarkedBy(__0, __instance);
                 int skillId = __4?.BattleSkill?.Id ?? 0;
                 bool executing = hitPrey && skillId == StrikeProfiles.ExecutionId;
-                BuffData breath = ValennaBattleStatus.TryCritical(__0, __3, __4, __1);
-                if (!hitPrey && breath == null && skillId == 0 &&
+                if (!hitPrey && !Poise.HasRoll && skillId == 0 &&
                     (!(ValennaEyeEquipment.HasEquippedEye(__instance) || ValennaEyeEquipment.UsesImperfectEye(__0)) ||
                      !IsAttackContact(__3))) return;
 
                 __state = new HitContext
                 {
                     Target = __instance, Attacker = __0, Previous = ActiveHit.Value,
-                    Breath = breath, EnhancedCritical = breath?.CurLayer > 10,
                     HitPrey = hitPrey, Executing = executing, AddData = __3, SkillId = skillId
                 };
                 ActiveHit.Value = __state;
@@ -746,8 +741,6 @@ namespace ValennaBattle
         private static async Task FinishHit(Task original, BattleRole role, HitContext hit)
         {
             await original;
-            if (hit.CriticalApplied && ReferenceEquals(hit.Attacker.GetBuff(StrikeProfiles.BreathId), hit.Breath))
-                await hit.Breath.ChangeLayer(hit.Attacker, hit.EnhancedCritical ? -2 : -1);
             if (hit.HitPrey && role.IsDeath)
                 await ValennaHunt.PreyDefeated(hit.Attacker, role, hit.Executing);
             if (IsAttackContact(hit.AddData) && (hit.TookDamage || !ValennaBossEncounter.IsBoss(role)))
@@ -763,8 +756,8 @@ namespace ValennaBattle
             _ => null
         };
 
-        private static int IncreaseDamage(int damage, int percent) =>
-            (int)Math.Min(int.MaxValue, (damage * (100L + percent) + 50) / 100);
+        private static int IncreaseDamage(int damage, int perMille) =>
+            (int)Math.Min(int.MaxValue, (damage * (1000L + perMille) + 500) / 1000);
 
         private static async Task DrainAfterHit(Task original, BattleRole role)
         {
@@ -782,12 +775,9 @@ namespace ValennaBattle
             new[] { typeof(uint), typeof(bool), typeof(bool), typeof(RoleHitData) })]
         private static class CheckContact
         {
-            private static void Prefix(BattleRole __instance, ref uint __0, RoleHitData __3,
-                out CriticalDamageNumbers.Scope __state)
+            [HarmonyPriority(Priority.High)]
+            private static void Prefix(BattleRole __instance, ref uint __0, RoleHitData __3)
             {
-                __state = CriticalDamageNumbers.Current;
-                // 原版扣血前会等待受击前效果，期间可能有独立的嵌套伤害。
-                CriticalDamageNumbers.Current = null;
                 BattleRole attacker = __3?.Attacker;
                 if (attacker == null || attacker == __instance) return;
 
@@ -826,33 +816,43 @@ namespace ValennaBattle
                             damage = watch.Future.Boost(damage);
                     }
                     else if (IsAttackContact(__3.AddData))
-                        damage = IncreaseDamage(damage, ValennaHeart.SpeedDamagePercent(attacker, __instance));
+                        damage = IncreaseDamage(damage, ValennaHeart.SpeedDamagePerMille(attacker, __instance));
                 }
                 damage = ValennaHunt.BoostDamage(attacker, __instance, damage);
 
-                if (matchingHit && hit.Breath != null && !hit.CriticalApplied)
-                {
-                    long multiplier = hit.EnhancedCritical ? 14L : 12L;
-                    damage = (int)Math.Min(int.MaxValue, (multiplier * damage + 5) / 10);
-                    hit.CriticalApplied = true;
-                    hit.AddData.IsCritical = true;
-                    CriticalDamageNumbers.Current = new CriticalDamageNumbers.Scope(__instance.Model?.Hud);
-                }
+                __0 = (uint)damage;
+                __3.Damage = damage;
+            }
+
+        }
+
+        [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.SetDamage),
+            new[] { typeof(uint), typeof(bool), typeof(bool), typeof(RoleHitData) })]
+        private static class AfterCritical
+        {
+            [HarmonyPriority(Priority.Low)]
+            private static void Prefix(BattleRole __instance, ref uint __0, RoleHitData __3)
+            {
+                var attacker = __3?.Attacker;
+                if (__0 == 0 || attacker == null || attacker == __instance) return;
+                int damage = (int)Math.Min((uint)int.MaxValue, __0);
+                HitContext hit = ActiveHit.Value;
+                bool matchingHit = hit != null && hit.Target == __instance && hit.Attacker == attacker &&
+                    ReferenceEquals(hit.AddData, __3.AddData);
                 if (__3.AddData is StrikeResolution.SegmentHit strike)
-                    damage = IncreaseDamage(damage, strike.AttackBonus);
+                    damage = IncreaseDamage(damage, strike.AttackBonusPerMille);
                 if (matchingHit && hit.Executing && (__3.AddData?.IsCritical == true ||
                     __3.AddData?.DiceResult == EDiceResult.GreatSuccess))
-                    damage = IncreaseDamage(damage, 50);
+                    damage = IncreaseDamage(damage, 500);
                 if (ClashHit(__3.AddData) is LostClashHit lostClash) damage = lostClash.Reduce(damage);
                 __0 = (uint)damage;
                 __3.Damage = damage;
                 if (matchingHit && damage > 0) hit.TookDamage = true;
             }
 
-            private static void Postfix(BattleRole __instance, uint __0, RoleHitData __3, CriticalDamageNumbers.Scope __state,
+            private static void Postfix(BattleRole __instance, uint __0, RoleHitData __3,
                 ref Task __result)
             {
-                CriticalDamageNumbers.Current = __state;
                 BattleRole attacker = __3?.Attacker;
                 if (attacker == null || attacker == __instance || !IsAttackContact(__3.AddData)) return;
                 if (__0 == 0 && ValennaBossEncounter.IsBoss(__instance)) return;
@@ -869,11 +869,6 @@ namespace ValennaBattle
                 await ValennaKit.BurstAfterImperfectEyeHit(attacker, target);
             }
 
-            private static void Finalizer(Exception __exception, CriticalDamageNumbers.Scope __state)
-            {
-                if (__exception != null)
-                    CriticalDamageNumbers.Current = __state;
-            }
         }
 
         [HarmonyPatch(typeof(BuffData), nameof(BuffData.TriggerRoundStartEffectOnRoundChangeInMap))]
@@ -897,30 +892,6 @@ namespace ValennaBattle
             }
         }
 
-        private sealed class CheckRange
-        {
-            private int _base;
-            private int _adjusted;
-
-            internal CheckRange(int value) { _base = _adjusted = value; }
-
-            internal int Apply(int value, int layers)
-            {
-                _base = Revert(value);
-                _adjusted = Expand(_base, layers);
-                return _adjusted;
-            }
-
-            internal int Revert(int value) => value == _adjusted ? _base : value;
-
-            internal static int Expand(int value, int layers) =>
-                value > 0 && (value < 100 || layers < 0) ? Math.Max(1, Math.Min(100, value + layers)) : value;
-        }
-
-        private static readonly ConditionalWeakTable<DiceResultData, CheckRange> BattleRanges =
-            new ConditionalWeakTable<DiceResultData, CheckRange>();
-        private static readonly ConditionalWeakTable<CheckDiceData, CheckRange> ExploreRanges =
-            new ConditionalWeakTable<CheckDiceData, CheckRange>();
         [ThreadStatic] private static EBattleActionType? _previewAction;
 
         [HarmonyPatch(typeof(UIBattlePanel), "_ShowSelectSkillInfo")]
@@ -941,7 +912,7 @@ namespace ValennaBattle
         {
             private static void Postfix(BattleRole __0, bool __4, ref int __result)
             {
-                if (_previewAction.HasValue) __result = CheckRange.Expand(__result, CheckBonus(__0, withPrescience: __4));
+                if (_previewAction.HasValue) __result = StatusDice.Expand(__result, CheckBonus(__0, withPrescience: __4));
             }
         }
 
@@ -953,7 +924,7 @@ namespace ValennaBattle
             {
                 if (__0?.Data == null || __result == null) return;
                 // 明示对抗的战斗骰和探索骰都从此处计算；普通攻击对闪避在实际投骰时识别。
-                if (__4?.IsSkillCompareCheck == true && (CurrentDice.Value == null || HasClashOpponent(__0, CurrentDice.Value)) &&
+                if (__4?.IsSkillCompareCheck == true && (StatusDice.Current == null || HasClashOpponent(__0, StatusDice.Current)) &&
                     ValennaEyeEquipment.IsWorn(__0) &&
                     !__0.Data.CheckDisableRewardDice(__1, __2))
                     __result.Add(BuffDetail(__0, IsOverheated(__0) ? OverheatId(__0) : ChargeId(__0), 1));
@@ -976,35 +947,22 @@ namespace ValennaBattle
             };
         }
 
-        [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.UpdateDiceResultData))]
-        private static class RollBattleRange
-        {
-            private static void Prefix(List<DiceResultData> __0, out List<DiceResultData> __state)
-            {
-                __state = CurrentDice.Value;
-                CurrentDice.Value = __0;
-                if (__0 == null) return;
-                foreach (DiceResultData dice in __0)
-                {
-                    if (dice?.Role == null || dice.IsNoRoll || dice.CheckType == EDiceValueType.None) continue;
-                    int bonus = DodgeRolls.TryGetValue(dice, out Defence defence)
-                        ? defence.RollRangeBonus : CheckBonus(dice.Role, withPrescience: IsDodge(dice) && BattleHelper.IsInBattle);
-                    bonus += LucioBattle.CheckBonus(dice.Role, dice.CheckType, dice.CheckId, LucioBattle.CheckOpponent(dice, __0));
-                    bonus += LucioBattle.SkillCheckBonus(dice, __0);
-                    if (dice.IsSkillCompareDice ? HasClashOpponent(dice.Role, __0) : IsOrdinaryOpposedRoll(dice))
-                        bonus += AcceleratedFuture.RangeBonus(dice.Role, clashOnly: true) - 5 * LucioBattle.Layers(dice.Role, LucioKit.PowerDownBuff);
-                    if (!BattleRanges.TryGetValue(dice, out CheckRange range))
-                    {
-                        if (bonus == 0) continue;
-                        range = new CheckRange(dice.CheckValue);
-                        BattleRanges.Add(dice, range);
-                    }
-                    dice.CheckValue = range.Apply(dice.CheckValue, bonus);
-                }
-            }
+        internal static bool IsOpposed(DiceResultData dice, List<DiceResultData> rolls) =>
+            dice.IsSkillCompareDice ? HasClashOpponent(dice.Role, rolls) : IsOrdinaryOpposedRoll(dice);
 
-            private static void Finalizer(List<DiceResultData> __state) => CurrentDice.Value = __state;
+        internal static int BattleBonus(DiceResultData dice, List<DiceResultData> rolls, bool clash)
+        {
+            int bonus = DodgeRolls.TryGetValue(dice, out Defence defence)
+                ? defence.RollRangeBonus : CheckBonus(dice.Role, withPrescience: IsDodge(dice) && BattleHelper.IsInBattle);
+            bonus += LucioBattle.CheckBonus(dice.Role, dice.CheckType, dice.CheckId, LucioBattle.CheckOpponent(dice, rolls));
+            bonus += LucioBattle.SkillCheckBonus(dice, rolls);
+            if (clash) bonus += AcceleratedFuture.RangeBonus(dice.Role, clashOnly: true);
+            return bonus;
         }
+
+        internal static int ExploreBonus(BattleRole role, CheckDiceData dice) =>
+            CheckBonus(role) + LucioBattle.CheckBonus(role, dice.RollType, dice.RollId) +
+            (dice.CheckDetailAddData?.IsSkillCompareCheck == true ? AcceleratedFuture.RangeBonus(role, clashOnly: true) : 0);
 
         [HarmonyPatch(typeof(RoleData), nameof(RoleData.GetDiceBorderAddValue))]
         private static class EyeSuccessGrades
@@ -1019,54 +977,17 @@ namespace ValennaBattle
                 };
                 if (layersPerPoint == 0 || !ValennaEyeEquipment.IsWorn(__instance.Role)) return;
 
-                int charge = __3 == ERoleExtraAttribute.Dodge && CurrentDice.Value != null
+                int charge = __3 == ERoleExtraAttribute.Dodge && StatusDice.Current != null
                     ? DodgeCharge(__instance) : EyeCharge(__instance.Role);
                 __result += charge / layersPerPoint;
             }
 
             private static int DodgeCharge(RoleData role)
             {
-                foreach (DiceResultData dice in CurrentDice.Value)
+                foreach (DiceResultData dice in StatusDice.Current)
                     if (ReferenceEquals(dice?.Role?.Data, role) && DodgeRolls.TryGetValue(dice, out Defence state))
                         return state.RollDedicatedCharge;
                 return EyeCharge(role.Role);
-            }
-        }
-
-        [HarmonyPatch(typeof(DiceResultData), nameof(DiceResultData.ClearDiceResultList))]
-        private static class ClearBattleRange
-        {
-            private static void Prefix(DiceResultData __instance)
-            {
-                if (!BattleRanges.TryGetValue(__instance, out CheckRange range)) return;
-                __instance.CheckValue = range.Revert(__instance.CheckValue);
-                BattleRanges.Remove(__instance);
-            }
-        }
-
-        [HarmonyPatch(typeof(BattleDiceHelper), nameof(BattleDiceHelper.LimitCheckSkillValue))]
-        private static class RollExploreRange
-        {
-            private static void Prefix(CheckDiceData __0)
-            {
-                if (__0 != null && ExploreRanges.TryGetValue(__0, out CheckRange range))
-                {
-                    __0.CheckValue = range.Revert(__0.CheckValue);
-                    ExploreRanges.Remove(__0);
-                }
-            }
-
-            private static void Postfix(CheckDiceData __0)
-            {
-                if (__0 == null || __0.RollType == EDiceValueType.None || (__0.UsShopConfig && __0.Source == null)) return;
-                BattleRole role = __0.Source ?? BattleHelper.SceneHeroInfo;
-                int layers = CheckBonus(role) + LucioBattle.CheckBonus(role, __0.RollType, __0.RollId);
-                if (__0.CheckDetailAddData?.IsSkillCompareCheck == true)
-                    layers += AcceleratedFuture.RangeBonus(role, clashOnly: true) - 5 * LucioBattle.Layers(role, LucioKit.PowerDownBuff);
-                if (layers == 0) return;
-                var range = new CheckRange(__0.CheckValue);
-                __0.CheckValue = range.Apply(__0.CheckValue, layers);
-                ExploreRanges.Add(__0, range);
             }
         }
 
@@ -1083,7 +1004,7 @@ namespace ValennaBattle
                 bool magic = !prepared && action?.IsRunning == true &&
                     (action.MagicData != null || action.ActionType == EBattleActionType.Magic);
                 int reward = AcceleratedFuture.RewardDice(role, magic) +
-                    LucioBattle.RewardDice(role, LucioBattle.CheckOpponent(__instance, CurrentDice.Value));
+                    LucioBattle.RewardDice(role, LucioBattle.CheckOpponent(__instance, StatusDice.Current));
                 if (IsOrdinaryOpposedRoll(__instance))
                     reward += LucioBooks.OrdinaryClashDice(role) + (ValennaEyeEquipment.IsWorn(role) ? 1 : 0);
                 int penalty = 0;

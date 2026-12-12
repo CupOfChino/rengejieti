@@ -1,3 +1,4 @@
+using CustomBattleBg.Status;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -19,7 +20,7 @@ namespace ValennaBattle
     {
         internal const int ShieldId = 885204;
         private const int BindId = 880050;
-        private const int LocalBindId = 885205;
+        private const int LocalBindId = BattleStatus.BindId;
         private const int ContinueId = 885206;
         internal const int AmpuleId = 885207;
         private const int ClassicAmpuleId = 885229;
@@ -782,7 +783,7 @@ namespace ValennaBattle
         {
             private static void Postfix(BuffData __instance, BattleRole __0, EBuffTriggerType __1, ref Task __result)
             {
-                if (__instance.Id != LocalBindId && (__instance.Id != BindId || _syncSharedBind == null)) return;
+                if (__instance.Id != BindId || _syncSharedBind == null) return;
                 if (__1 is not (EBuffTriggerType.Stable or EBuffTriggerType.LayerChanged or EBuffTriggerType.RoundStart) ||
                     __0?.Data?.ExtraSpeed == null || BattleHelper.Record?.ModuleKey != ValennaBossEncounter.ModuleKey) return;
                 __result = Sync(__result, __instance, __0);
@@ -791,24 +792,7 @@ namespace ValennaBattle
             private static async Task Sync(Task original, BuffData bind, BattleRole target)
             {
                 await original;
-                if (bind.Id == BindId)
-                {
-                    _syncSharedBind(target);
-                    return;
-                }
-                target.Data.ExtraSpeed.Remove(bind.SourceKey);
-                int speed = target.Data.GetRoleExtraAttrValue(ERoleExtraAttribute.Speed);
-                int cut = Math.Min(Math.Max(0, speed - 10), Math.Max(0, bind.CurLayer) * 10);
-                if (cut > 0) target.Data.ExtraSpeed.Add(bind.SourceKey, -cut);
-            }
-        }
-
-        [HarmonyPatch(typeof(BuffData), nameof(BuffData.RemoveBuff))]
-        private static class ClearBindSpeed
-        {
-            private static void Prefix(BuffData __instance, BattleRole __0)
-            {
-                if (__instance.Id == LocalBindId) __0?.Data?.ExtraSpeed?.Remove(__instance.SourceKey);
+                _syncSharedBind(target);
             }
         }
     }

@@ -76,7 +76,7 @@ try {
         'valenna_pose_echoes', 'valenna_vfx', 'lucio_pose_echoes') {
         $assets = @(Get-ChildItem -LiteralPath (Join-Path $effectDir $folder) -File -Filter '*.png')
         if (!$assets.Count) { throw "请先生成演出贴图 $folder" }
-        $arguments += @($assets | ForEach-Object { "-resource:$($_.FullName),ValennaBattle.Art.$($_.Name)" })
+        $arguments += @($assets | Where-Object BaseName -notin 'valenna_stagger_badge','valenna_stagger_nib','valenna_tremor_burst_icon','valenna_scorch_burst_icon' | ForEach-Object { "-resource:$($_.FullName),ValennaBattle.Art.$($_.Name)" })
     }
     $peak = @(Get-ChildItem -LiteralPath (Join-Path $effectDir 'valenna_peak_sweep/idle') -File -Filter '*.png' | Sort-Object Name)
     $tail = @(Get-ChildItem -LiteralPath (Join-Path $effectDir 'valenna_arc_preview/idle') -File -Filter '*.png' | Sort-Object Name |

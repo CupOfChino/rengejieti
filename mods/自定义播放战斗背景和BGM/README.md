@@ -1,5 +1,7 @@
 # 自定义播放战斗背景和BGM（插件）
 
+从 0.3.0 起，本模组也为瓦伦希娜和里恩提供[共用战斗状态](共享战斗状态.md)。状态独立于领域配置，使用它们无需切换背景或 BGM。
+
 给每个调查员配一套**自己的战斗背景 + 战斗 BGM**：特质【领域】苏醒时进入战斗自动展开；
 沉睡时不会在战斗开始自动播放，但不影响「领域展开」技艺和挂载行动；
 战斗中还能用技艺「领域展开」手动再展开一次；战斗结束（离开战斗）时背景与 BGM 都会复原。
@@ -193,4 +195,4 @@ powershell -File "tools\build.ps1" -UninstallHost 2919360679
 
 - 数据表在 `Project_Depersonal\Assets\Resources\Config\Game\`（特质 / 幕间入口 / 技艺）；
 - 插件源码在 `src\`，界面照抄「自定义心」的 UIFactory；
-- 玩家资源与配置不进上传包（上传目录里只该有 `Project_Depersonal`、`plugins`、`Uploader`、`README.md`）。
+- 工坊包包含 `Project_Depersonal`、`plugins/CustomBattleBg.dll`、`resource/status/tremor.ogg`、`Uploader` 及说明文档。玩家个人资源和配置保留在本机。

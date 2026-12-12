@@ -16,7 +16,7 @@ using HarmonyLib;
 
 namespace CustomBattleBg
 {
-    [BepInPlugin(Guid, "自定义播放战斗背景和BGM", "0.2.1")]
+    [BepInPlugin(Guid, "自定义播放战斗背景和BGM", "0.3.0")]
     public class CustomBattleBgPlugin : BaseUnityPlugin
     {
         public const string Guid = "codex.depersonal.custombattlebg";
@@ -90,6 +90,7 @@ namespace CustomBattleBg
                 PatchOne(harmony, typeof(Patch_KeyboardEventManager_MoveDir));
                 PatchOne(harmony, typeof(Patch_InputModule_Move));
                 PatchOne(harmony, typeof(Patch_InputModule_Submit));
+                Status.BattleStatus.Install(harmony);
                 LogInfo("钩子挂载结束");
             }
             catch (Exception e)

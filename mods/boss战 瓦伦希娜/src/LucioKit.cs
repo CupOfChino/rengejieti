@@ -24,13 +24,13 @@ namespace ValennaBattle
         internal const int ManualTrait = 885325;
         internal const int DuelBuff = 885331;
         internal const int BossDuelBuff = 885338;
-        internal const int PowerDownBuff = 885339;
+        internal const int PowerDownBuff = CustomBattleBg.Status.BattleStatus.PowerDownId;
         internal static int DuelStatus(BattleRole source) =>
             ValennaBossEncounter.IsLucio(source) ? BossDuelBuff : DuelBuff;
         internal const int TendonBuff = 885332;
-        internal const int AttackLevelBuff = 885333;
+        internal const int AttackLevelBuff = CustomBattleBg.Status.BattleStatus.AttackLevelId;
         internal const int ManualBuff = 885334;
-        internal const int HasteBuff = 885337;
+        internal const int HasteBuff = CustomBattleBg.Status.BattleStatus.HasteId;
 
         private static readonly ConditionalWeakTable<RoleData, SemaphoreSlim> TraitGates =
             new ConditionalWeakTable<RoleData, SemaphoreSlim>();

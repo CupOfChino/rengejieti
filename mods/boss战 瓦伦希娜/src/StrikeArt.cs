@@ -40,10 +40,6 @@ namespace ValennaBattle
         internal static Sprite ForeseenMark { get; private set; }
         internal static Sprite HuntSwords { get; private set; }
         internal static Sprite HuntGlow { get; private set; }
-        internal static Sprite TremorBurstIcon { get; private set; }
-        internal static Sprite ScorchBurstIcon { get; private set; }
-        internal static Sprite StaggerNib { get; private set; }
-        internal static Sprite StaggerBadge { get; private set; }
         internal static Sprite Flare { get; private set; }
         internal static Sprite Streak { get; private set; }
         internal static Sprite HitLine { get; private set; }
@@ -81,10 +77,6 @@ namespace ValennaBattle
                 ForeseenMark = LoadSprite("foreseen_mark_00");
                 HuntSwords = LoadSprite("hunt_swords_00");
                 HuntGlow = LoadSprite("hunt_glow_00");
-                TremorBurstIcon = LoadSprite("tremor_burst_icon");
-                ScorchBurstIcon = LoadSprite("scorch_burst_icon");
-                StaggerNib = LoadSprite("stagger_nib");
-                StaggerBadge = LoadSprite("stagger_badge");
                 Flare = LoadSprite("flare");
                 Streak = LoadSprite("streak");
                 HitLine = LoadSprite("hit_line");
@@ -185,8 +177,7 @@ namespace ValennaBattle
             Loaded.Clear();
             Silhouettes.Clear();
             Sweep = ExecutionWave = CuttingWind = ElephantWind = Companion = TwinThrust = Eye = Sheath = Aim = Wake = Pierce = Impact = Parry = null;
-            ForeseenMark = HuntSwords = HuntGlow = TremorBurstIcon = ScorchBurstIcon =
-                StaggerNib = StaggerBadge = Flare = Streak = HitLine = Smoke = null;
+            ForeseenMark = HuntSwords = HuntGlow = Flare = Streak = HitLine = Smoke = null;
             LongThrust = Shot = ExecutionSweep = ExecutionCompanion = AttackSweep = AttackCompanion = TwinThrustSweep = PeakSweep = null;
             LucioBlade = LucioCompanion = LucioWind = LucioWake = LucioShot = null;
         }

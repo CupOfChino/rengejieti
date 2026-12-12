@@ -187,11 +187,21 @@ namespace ValennaBattle
                 _footwork = body.gameObject.AddComponent<StrikeFootwork>();
                 _footwork.BeforeRender = UpdateDisplayedPose;
                 StrikeOpenings opening = StrikeOpenings.For(_show);
-                TryPose(_source.Model, StrikeProfiles.OpeningPose(_show), "valenna_draw", "battle_idle", "idle");
-                _effects.Prime(body, opening);
                 StrikeCue first = _show.Cues[0];
                 float drawTime = opening.Duration;
                 float approachTime = _show.Id == 885121 ? StrikeProfiles.CutApproachTime : StrikeProfiles.ApproachTime;
+                if (_show.Id == 885126)
+                {
+                    // 先播完整台词。留够连斩和回位的时间再拔剑，各刀和原有音效仍使用原时钟。
+                    _audio.Advance(0f);
+                    float animationTime = drawTime + approachTime + _show.Cues.Sum(cue => cue.Windup + cue.Hold) +
+                        StrikeProfiles.ReturnTime + (_effects.HasTextured ? StrikeProfiles.ReturnAfterglow : 0f);
+                    while (CanAnimate() && _audio.SynchronizedVoiceRemaining > animationTime / StrikeProfiles.PlaybackRate)
+                        await new WaitForEndOfFrame();
+                    if (!CanAnimate()) return;
+                }
+                TryPose(_source.Model, StrikeProfiles.OpeningPose(_show), "valenna_draw", "battle_idle", "idle");
+                _effects.Prime(body, opening);
                 if (_show.Charged)
                 {
                     _effects.ExecutionOpening(_source.Center, opening);

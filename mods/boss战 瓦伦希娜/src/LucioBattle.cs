@@ -1,3 +1,4 @@
+using CustomBattleBg.Status;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -67,8 +68,6 @@ namespace ValennaBattle
             if (type == EDiceValueType.None) return 0;
             int bonus = 2 * Math.Min(5, Layers(owner, ManualBuff)) + 2 * DuelLayers(owner, opponent);
             if (Layers(owner, TendonBuff) > 0) bonus -= 5;
-            if ((type == EDiceValueType.Skill || type == EDiceValueType.Unite) && id == (int)EExploreSkill.Combat)
-                bonus += Layers(owner, AttackLevelBuff) / 3;
             return bonus;
         }
 
@@ -84,7 +83,7 @@ namespace ValennaBattle
                 BattleRole role = __instance.Role;
                 if (ValennaHunt.HasActiveMark(role)) { __result = 10; return; }
                 int duel = Math.Max(Layers(role, DuelBuff), Layers(role, BossDuelBuff));
-                __result += 10 * Layers(role, HasteBuff) + 5 * Layers(role, ManualBuff)
+                __result += 5 * Layers(role, ManualBuff)
                     - 5 * Layers(role, TendonBuff) - (duel >= 3 ? 10 : 0);
             }
         }
@@ -116,7 +115,7 @@ namespace ValennaBattle
                 885301 when rolls.Exists(other => other?.Role == target && !other.IsNoRoll &&
                     other.CheckType != EDiceValueType.None && other.CheckValue > 0 && other.FixedResult == EDiceResult.None &&
                     (dice.IsSkillCompareDice || other.IsSkillCompareDice || other.OriginExtraAttr == ERoleExtraAttribute.Dodge))
-                    && ValennaTremor.CountLayers(target) >= 3 => 5,
+                    && Tremor.CountLayers(target) >= 3 => 5,
                 885303 when duel >= 2 => 5,
                 885304 => 5 * (Math.Min(5, duel) / 2),
                 _ => 0
@@ -177,15 +176,12 @@ namespace ValennaBattle
             (data?.SourceType is EDamageSourceType.BattleSkill or EDamageSourceType.Pursuit or EDamageSourceType.StrickBack) &&
             data.MagicId == 0;
 
-        private static int AdjustDamage(int damage, DamageAdditionalData extra, BattleRole source, BattleRole target,
-            DamageData data)
+        internal static DamageBonus Bonuses(DamageAdditionalData extra, BattleRole source, BattleRole target, DamageData data)
         {
-            if (!Fighting() || damage <= 0 || target?.Data == null) return damage;
-
+            bool exclusive = false;
             int duel = DuelLayers(source, target);
             int defendingDuel = DuelLayers(target, source);
             int flat = (duel >= 2 ? 1 : 0) + (duel >= 4 ? 1 : 0) - (Layers(source, TendonBuff) > 0 ? 1 : 0);
-            flat -= Layers(source, PowerDownBuff);
             int outgoing = 2 * duel + 5 * Math.Min(5, Layers(source, ManualBuff));
             if (extra is LucioAttack.Segment deer && deer.Attack.Skill.Id == LucioActions.Deer)
                 outgoing += 20 * deer.Attack.ManualAtUse;
@@ -194,52 +190,15 @@ namespace ValennaBattle
             {
                 int skillId = AttackSkillId(source, extra);
                 if (WithWeapon(source, extra.Weapon, CutlassId, skillId))
-                    outgoing += 2 * Math.Min(10, ValennaTremor.CountLayers(target));
-                if (data.DamageType == EDamageType.Ordinary && extra.IsWeaponDamage &&
-                    skillId is not (>= 885301 and <= 885305))
-                    outgoing += Layers(source, AttackLevelBuff);
+                    outgoing += 2 * Math.Min(10, Tremor.CountLayers(target));
+                exclusive = skillId is >= 885301 and <= 885305;
             }
-            // 原版百分比伤害向上取整，使 1D8 普攻也能吃到少量攻击等级增伤。
-            // 合并本组增减伤后取整一次，原版继续结算其它减免与护甲。
-            int divisor = ValennaBossBattle.FightingAlone(BattleHelper.FightContent, source) ? 20000 : 10000;
-            if (flat != 0 || outgoing != 0 || incoming != 0 || divisor != 10000)
-            {
-                long value = Math.Max(0L, damage + (long)flat) * (100L + outgoing) * Math.Max(0, 100 - incoming);
-                damage = (int)Math.Min(int.MaxValue, (value + divisor - 1) / divisor);
-            }
-            return extra is LucioAttack.Segment segment ? segment.Attack.CounterDamage(damage) : damage;
+            return new DamageBonus { Flat = flat, Outgoing = outgoing, Incoming = incoming,
+                Half = ValennaBossBattle.FightingAlone(BattleHelper.FightContent, source), ExcludeAttackLevel = exclusive };
         }
 
-        [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.CalculationDamage))]
-        private static class DamageBeforeArmor
-        {
-            private static readonly MethodInfo Adjust = AccessTools.Method(typeof(LucioBattle), nameof(AdjustDamage));
-
-            private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> code)
-            {
-                bool inserted = false;
-                foreach (CodeInstruction instruction in code)
-                {
-                    if (!inserted && (instruction.opcode == OpCodes.Call || instruction.opcode == OpCodes.Callvirt) &&
-                        instruction.operand is MethodInfo method && method.Name == "CalculateReducDamage")
-                    {
-                        var source = new CodeInstruction(OpCodes.Ldarg_1);
-                        source.labels.AddRange(instruction.labels);
-                        source.blocks.AddRange(instruction.blocks);
-                        instruction.labels.Clear();
-                        instruction.blocks.Clear();
-                        yield return source;
-                        yield return new CodeInstruction(OpCodes.Ldarg_2);
-                        yield return new CodeInstruction(OpCodes.Ldarg_0);
-                        yield return new CodeInstruction(OpCodes.Call, Adjust);
-                        yield return new CodeInstruction(OpCodes.Ldarg_3);
-                        inserted = true;
-                    }
-                    yield return instruction;
-                }
-                if (!inserted) ValennaPlugin.Instance.Warn("卢西奥：未找到原版伤害计算的护甲前入口");
-            }
-        }
+        internal static int CounterDamage(int damage, DamageAdditionalData extra) =>
+            extra is LucioAttack.Segment segment ? segment.Attack.CounterDamage(damage) : damage;
 
         internal static async Task GrantManual(BattleRole source)
         {
@@ -341,10 +300,10 @@ namespace ValennaBattle
             private static void Postfix(BattleRole __instance, EBuffTriggerType __0, ref Task __result)
             {
                 if (__0 == EBuffTriggerType.RoundEnd && __instance.Data?.BuffList?.Exists(
-                    buff => buff?.Id is TendonBuff or AttackLevelBuff or PowerDownBuff) == true)
+                    buff => buff?.Id == TendonBuff) == true)
                     __result = RoundEnd(__result, __instance);
                 else if (__0 == EBuffTriggerType.BattleEnd && __instance.Data?.BuffList?.Exists(
-                    buff => buff?.Id is (>= DuelBuff and <= ManualBuff) or BossDuelBuff or PowerDownBuff) == true)
+                    buff => buff?.Id is DuelBuff or TendonBuff or ManualBuff or BossDuelBuff) == true)
                     __result = BattleEnd(__result, __instance);
             }
 
@@ -353,16 +312,13 @@ namespace ValennaBattle
                 await original;
                 var tendon = role.GetBuff(TendonBuff);
                 if (tendon?.CurLayer > 0) await tendon.ChangeLayer(role, -1);
-                if (role.GetBuff(PowerDownBuff) != null) await role.RemoveBuff(PowerDownBuff, showChangeTip: false);
-                if (role.GetBuff(AttackLevelBuff) != null) await role.RemoveBuff(AttackLevelBuff, showChangeTip: false);
             }
 
             private static async Task BattleEnd(Task original, BattleRole role)
             {
                 await original;
                 if (role.GetBuff(BossDuelBuff) != null) await role.RemoveBuff(BossDuelBuff, showChangeTip: false);
-                if (role.GetBuff(PowerDownBuff) != null) await role.RemoveBuff(PowerDownBuff, showChangeTip: false);
-                for (int id = DuelBuff; id <= ManualBuff; id++)
+                foreach (int id in new[] { DuelBuff, TendonBuff, ManualBuff })
                     if (role.GetBuff(id) != null) await role.RemoveBuff(id, showChangeTip: false);
             }
         }

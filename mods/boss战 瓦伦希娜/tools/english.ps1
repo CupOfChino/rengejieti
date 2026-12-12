@@ -135,7 +135,7 @@ $traitText = @{
         "Speed +$([ValennaBattle.StrikeProfiles]::HeartSpeed).",
         '[While Awakened] When a combat skill inflicts Tremor, inflict 1 extra stack.',
         '[While Awakened] When a combat skill grants Poise, gain 1 extra stack.',
-        '[While Awakened] Before attacking, gain +5% attack damage against the target for every 10 points your Speed exceeds theirs, up to +50%.' -join "`n"))
+        '[While Awakened] Before attacking, gain +2.5% attack damage against the target for every 10 points your Speed exceeds theirs, up to +25%.' -join "`n"))
 }
 foreach ($entry in $traitText.GetEnumerator()) {
     Add-ValennaEnglish "Trait/$($entry.Key)" 'Localization_Name' $entry.Value[0] 'Localization_Des' $entry.Value[1]
@@ -242,27 +242,6 @@ $ValennaEnglish["MythicalItem/$imperfectId"] = @{
     Localization_Effct = $imperfectEyeRules
 }
 $buffText = @{
-    885131 = @('Poise', (
-        '[On Hit] Each hit rolls for a critical independently. Each stack adds 5% critical chance, up to 100%.',
-        '[On Critical] Deal 1.2 times damage for this hit and spend 1 stack.',
-        'With more than 10 Poise when you roll for the critical, deal 1.4 times damage and spend 1 additional stack.',
-        '[Turn End] Lose 1 stack.' -join "`n"))
-    885132 = @('Tremor', (
-        '[On Burst] Increase the Stagger meter by half of the Tremor stacks, rounded up, then consume 1 Tremor.',
-        'With at least 5 Tremor stacks before the burst, consume an additional third of those stacks, rounded down, up to 3 extra stacks.',
-        'This increases the Stagger gain by 25%, rounded up.',
-        'Each increase is capped at one third of the target''s Willpower, rounded down. If Willpower is positive, the cap is at least 1.',
-        'The Stagger meter fills at the target''s Willpower. At full, the target falls into a Coma for 1 action round. Afterward, the meter resets to zero.',
-        'The meter cannot build while the target is in a Coma.',
-        '[Turn End] Lose 1 stack.' -join "`n"))
-    885133 = @('Burn', 'This status follows the standard Burn rules.')
-    885134 = @('Tremor - Scorch', (
-        'Converted from Tremor. Retains existing stacks and absorbs new Tremor stacks.',
-        '[On Burst] Resolve a normal Tremor Burst, then deal explosion damage.',
-        'Explosion damage equals half of the combined Burn and Tremor stacks before the burst.',
-        'With at least 5 Tremor stacks before the burst, increase this explosion damage by 25%. Round down the result.',
-        'Also consume 1 Burn stack.',
-        '[Turn End] Lose 1 stack.' -join "`n"))
     885135 = @($eyeName, ((@('Maximum charge is 30.', $eyeRangeRule, $eyeClashRule, $eyeDodgeRule) + @(
         "[Turn Start] Recover $([ValennaBattle.StrikeProfiles]::ChargeRecovery) charge in combat and exploration.",
         '[When Hit] Lose 5 charge.',
@@ -291,15 +270,12 @@ $buffText = @{
         'Your Speed is fixed at 10.', $huntExecutionEn,
         'Disposal can only select the Game Target.' -join "`n"))
     885140 = @('Shin (心) - Valencina', ($traitText[885155][1].Replace('[While Awakened] ', '')))
-    885148 = @('Tremor Burst', 'Trigger the target''s Tremor Burst and resolve each burst separately. If the status has become Tremor - Scorch, also resolve its explosion.')
     885150 = @('Drunk', "Lasts 8 rounds, counting both combat and exploration.`n[On Check] Action checks gain 1 penalty die.")
     885204 = @('Blood Shield', "Armor +1.`n[When Valencina Enters] Gain 300 stacks solo. In the Full Reception, gain 250 each in a duo or 200 each in a trio.`nWhen facing Valencina directly, gain 200 each in a duo or 150 each in a trio.`nWhile stacks remain, take 50% less damage and lose 1 stack per point of damage absorbed in place of HP.`n[Turn Start] Restore 5 stacks.`n[On Hit] Apply 1 Bind next round.")
-    885205 = @('Bind', "Speed -10 per stack. Cannot reduce Speed below 10.`n[Turn End] Clear all stacks.")
     885206 = @('The Reception Continues', "[On Gain] Start the battle with 80% of your current HP.`nTake 75% less damage from debuffs.`nWhen a skill inflicts Tremor, inflict 1 additional stack of Tremor.")
     885229 = @('Emergency K Corp. Ampule', "[Battle Start] Non-summoned investigators and companions share 3 ampule stacks.`n[At 0 HP] Spend 1 shared stack to avoid falling, restore all HP, and refill Blood Shield to its starting stack count.")
     885207 = @('Emergency K Corp. Ampule', "[Battle Start] Non-summoned investigators and companions share 6 ampule stacks.`n[At 0 HP] Spend 1 shared stack to avoid falling, and restore all HP. Once Valencina enters, also refill Blood Shield to its entry stack count.")
     ([ValennaBattle.StrikeProfiles]::BossHuntingPreyId) = @('Game Target', "Take +20% damage from whoever marked you.`nYour Speed is fixed at 10.`n$huntExecutionEn`nIgnores status immunity. Cannot be cleansed, reflected, or transferred.`nDisposal can only select the Game Target and clears the mark on hit.")
-    885153 = @('Damage Up', "Deal +10% normal damage per stack.`n[Turn End] Clear all stacks.")
     885154 = @('Mang', 'Spend this status on the last hit of Sezionatura di Cervo or Disposal to add +2 base damage.')
 }
 $buffText[[ValennaBattle.StrikeProfiles]::MomentaryForesightId] = @($momentaryName,
@@ -364,8 +340,6 @@ function Format-ValennaEnglishRule([string]$Text) {
 
 function Add-ValennaTableLocalization([System.Collections.IDictionary]$Tables) {
     $lexicon = [ordered]@{
-        'valenna.damageUp.total' = [ordered]@{ zh = '当前普通伤害加成：+{0}%。'; en = 'Current normal damage bonus: +{0}%.' }
-        'valenna.buff.nextRound' = [ordered]@{ zh = '下回合开始时生效。'; en = 'Activates at the start of the next round.' }
         'valenna.profession' = [ordered]@{ zh = '蜘蛛巢 拇指父辈'; en = 'House of Spiders · The Thumb Nursefather' }
         'valenna.lucio.profession' = [ordered]@{ zh = '蜘蛛巢 拇指子辈'; en = 'House of Spiders · The Thumb Apprentice' }
         'valenna.fixedHeart' = [ordered]@{ zh = '瓦伦希娜已固定装备专属「心」。'; en = 'Valencina has her exclusive Shin permanently equipped.' }

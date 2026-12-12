@@ -75,15 +75,9 @@ $buffSpecs = @(
     @{ Id = 885338; Name = '决斗高潮'; En = 'Duel Climax'; Key = 'lucio_duel_icon'; Max = 5; Effect = 2;
         Text = '负面状态，上限5层。达到3层时，速度-10。卢西奥与带有决斗高潮的敌人交战时，按其层数获得巴勒莫剑术的加成。';
         RuleEn = 'Negative status. Maximum 5 stacks. At 3 or more stacks, Speed -10. Lucio gains Palermo Swordsmanship bonuses based on the stacks of Duel Climax on the enemy he engages.' },
-    @{ Id = 885339; Name = '威力降低'; En = 'Power Down'; Key = 'lucio_power_down_icon'; File = 'PowerDown.png'; Max = 0; Effect = 2;
-        Text = "每层使造成的伤害-1、对抗判定成功区间-5。`n[回合结束时] 移除全部层数。";
-        RuleEn = "Each stack reduces damage dealt by 1 and the success range of clash checks by 5.`n[Turn End] Remove all stacks." },
     @{ Id = 885332; Name = '肌腱切断'; En = 'Severed Tendon'; Key = 'lucio_tendon_icon'; File = 'SeveredTendon.png'; Max = 3; Effect = 2;
         Text = ('上限3层。造成的伤害-1，判定成功区间-5，斗殴-10。每层使速度、闪避和运动各-5。', '[回合结束时] 减少1层。' -join "`n");
         RuleEn = "Maximum 3 stacks. Damage dealt -1, check success range -5, and Brawl -10. Each stack reduces Speed, Dodge, and Sport by 5.`n[Turn End] Lose 1 stack." },
-    @{ Id = 885333; Name = '攻击等级提升'; En = 'Offense Level Up'; Key = 'lucio_attack_level_icon'; File = '15px-攻击等级提升.png'; Max = 0; Effect = 1;
-        Text = ('每层使普通攻击伤害+1%，每有3层使斗殴判定成功区间+1。', '[回合结束时] 清空。' -join "`n");
-        RuleEn = "Each stack increases basic attack damage by 1%. Every 3 stacks grant +1 to the Brawl check success range.`n[Turn End] Remove all stacks." },
     @{ Id = 885334; Name = '逐渐完备的教材'; En = 'Evolving Manual'; Key = 'lucio_manual_icon'; File = 'EvolvingManual.png'; Max = 5; Effect = 1;
         Text = "上限5层。每层使速度+5、所有判定成功区间+2、造成的伤害+5%、受到的伤害-5%。`n达到3层时，技能施加震颤时额外施加1层。`n达到5层时，技能施加燃烧时额外施加1层。";
         RuleEn = "Maximum 5 stacks. Each stack grants +5 Speed, +2 to all check success ranges, +5% damage dealt, and -5% damage taken.`nAt 3 or more stacks, skills that inflict Tremor inflict 1 extra stack.`nAt 5 stacks, skills that inflict Burn inflict 1 extra stack." }

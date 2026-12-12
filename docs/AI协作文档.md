@@ -1136,6 +1136,10 @@ num += OffHandWeapon.ExtraContinuousAttackCount.Value + OffHandWeapon.ExtraConti
 - 狩猎印记所属者是卢西奥，标记狩猎目标并减速的狩猎时刻所属者是瓦伦希娜。合流保留前者。完整接待记录卢西奥阵亡的下一轮，在 `EnterNextRound` 的回合入口优先播放独战语音，再由瓦伦希娜的回合开始处理设置 `HuntActive` 并开启后者；`ValennaHunt.BattleStart` 和 `Assign` 都复核阶段，避免登场或每三轮补标提前施加狩猎目标。直接接待 885227 仍在开场标记。本剧本选队时，`ValennaBossEncounter.IsBanned` 同时过滤两位伙伴的候选名单和已选队伍，两条路线共用。接待语音依次为 9SV-BAT8-13、9SV-BAT8-15，由 `BattleDialogueAudio.PlayTransition` 独占语音直到句末。登场台词可以先起声，模型入场后再挂字幕。`ValennaReceptionPhases` 在卢西奥开场分帧预载父辈独立贴图，登场仍走原生增援。行动槽提供者只读已发放的加成，`CaptureFatherSlots` 在合流和卢西奥阵亡时分别比较一次，两名调查员的受赠资格在各自发槽时固定。`ValennaBossSkillPool` 管理双方 Boss 的详情卡，威胁等级统一查 `ValennaWarningArt.Level`。完整接待开场共享 6 层安瓿，父辈登场时按在场非召唤队员数发盾（一至三人分别为每人 300、250、200 层）。直接接待沿用 3 层安瓿和 300、200、150 层护盾。两条路线共用护盾表，安瓿只在已发盾后按当场记录的层数补盾。两人的速战速决均在实际扣血入口按来源减伤。核对负面状态与法术时，用法术直伤、法术施加后单独跳伤的负面状态，以及普通攻击分别复查。
 - 数据与双语文字由 `tools/boss_data.ps1`、`tools/english.ps1`、`tools/flavor.ps1` 生成。核对危险等级及棕色风味段落时，以本地「巴士本地wiki/主线战斗9-42」角色的对应被动为准。
 
+### 跨模组战斗状态（2026-12-12）
+
+自定义播放战斗背景和BGM 0.3.0 统一维护呼吸法、震颤、伤害强化等 11 张表及下回合队列。瓦伦希娜 0.8.0、里恩伙伴 0.2.0 均依赖它，角色彼此独立。优先查[前置接口与迁移清单](../mods/自定义播放战斗背景和BGM/共享战斗状态.md)。里恩图标索引位于本地开发目录 `mods/里恩/resource/状态图标/说明.md`。旧笔记中的状态路径以此前置为准。生成角色包后运行前置的 `tools/verify_status.ps1` 排查重复表和图标。
+
 ### 新伙伴制作经验（瓦伦希娜与卢西奥）
 
 - 伙伴攻击抽取见 `PartnerAttackHand.cs`。原版攻击菜单分批调用 `_SetSkillSelectButtonElement`，按每张牌自己的 `BattleSkillData` 生成按钮，可区分同名牌；选槽只预留，真正经过 `ActionStart` 才消耗。测试时覆盖撤选、两个同名槽、防守和免费追击、跨池补牌、处置目标丢失、重开和饰品切换。骰子 885316 由两名伙伴各自的进本特质发到个人背包，按剧本记录领取。Boss 的就绪提示读取 AI 实际排定的处置。
@@ -1164,7 +1168,7 @@ num += OffHandWeapon.ExtraContinuousAttackCount.Value + OffHandWeapon.ExtraConti
 
 **瓦伦希娜战斗规则、卡面与音轨（0.5.4）**
 
-- 0.5.4 在 BepInEx 声明自定义心、领域两个硬前置。心的展示状态 885140 只引用 880901 的外观。领域按配置动态生成伤害强化；铳剑保留 885153 以兼容旧档，`ValennaDomainDamage.cs` 调用现有领域程序集的构建器获取稳定效果，再按装备自己的叠层与战斗期管理生命周期。构建瓦伦希娜只引用前置 DLL，工坊包只分发自己的插件。
+- 0.5.4 在 BepInEx 声明自定义心、领域两个硬前置。心的展示状态 885140 只引用 880901 的外观。领域按配置动态生成伤害强化；铳剑保留 885153 以兼容旧档，自定义背景的 `StatusDamageUp.cs` 调用现有领域程序集的构建器获取稳定效果，再按装备自己的叠层与战斗期管理生命周期。构建瓦伦希娜只引用前置 DLL，工坊包只分发自己的插件。
 
 - 瓦伦希娜发布包从当前工程复制，运行资源范围见模组 README。Steam 标题和正文分别用 `SetItemUpdateLanguage` 指定 `schinese` 和 `english`，同一次内容更新的改动说明写中英文两行。多行动槽只更新内容和改动说明时，仅提交内容路径，保留条目现有双语标题和介绍。开发目录的 `temp/特效浏览器` 保存实际分镜和对照图。
 
@@ -1196,7 +1200,7 @@ num += OffHandWeapon.ExtraContinuousAttackCount.Value + OffHandWeapon.ExtraConti
 
 - 伙伴资料与装备风味用桌面 `111]/卡14-瓦伦娜.md`。战斗数值以玩家确认的游戏版为准。解象和处置使用时各给 3 层呼吸法。预知眼与技艺的闪避回理智分别计数，技艺每战最多两次。七招效果在 `StrikeResolution.cs`，装备与补弹在 `ValennaEquipmentRules.cs`，分段时序仍由 `StrikeProfiles.cs` 控制。原生联合技能配置只能填两个探索技能，解鹿和解象在构造主动骰时取斗殴技能值与 DEX 属性值，依原生联合公式相加并按主技能上下限截取。
 - 构建入口为模组 `tools/build_presentation.ps1`、`build_data.ps1`、`build.ps1` 和 `test_install.ps1`。铳剑、切斩刀由原武器图等比缩小，独立头像和四件装备图标的源文件在 `resource/装备与头像`。「狩猎目标」状态图和战场双剑分别由图标资源与 `ValennaHunt.cs` 管理。
-- 接待 Boss 的「狩猎目标」由 `ValennaHunt.cs` 随战斗保存，`ValennaNextRoundBuffs.cs` 把标记合入战斗 HUD。不要放进原版角色 Buff 列表或走 `AddBuff`，否则工坊技能可拦截、净化或反弹。伙伴施放仍走普通状态 885139，伙伴和 Boss 瓦伦希娜都从可标记对象中排除。校验应覆盖处置对有效猎物的保底命中、无有效猎物时按钮置灰，以及重开后重新选标。
+- 接待 Boss 的「狩猎目标」由 `ValennaHunt.cs` 随战斗保存，自定义背景的 `NextRoundBuffs.cs` 把标记合入战斗 HUD。不要放进原版角色 Buff 列表或走 `AddBuff`，否则工坊技能可拦截、净化或反弹。伙伴施放仍走普通状态 885139，伙伴和 Boss 瓦伦希娜都从可标记对象中排除。校验应覆盖处置对有效猎物的保底命中、无有效猎物时按钮置灰，以及重开后重新选标。
 - 本地音效编辑器可在同一秒叠放多条音效并分别调音量。「演示音效」标题下的「保存技能音效」同步 `resource/skill-audio/<技能ID>.json`，`StrikeAudio.cs` 在下次使用技能时读取。同一套分镜时间用于编辑器和游戏。维护技能 ID 或音频路径时同时核对编辑器、运行时与安装脚本。[编辑器音效操作](../tools/vfx-editor/Agent自查指南.md#配置演示音效)
 
 - 技能音轨的 `speed` 是保音高语速（0.5～2），`group` 为 0 时独立播放，正整数为随机组号。编辑器可勾选两条或更多语音编入同一组，每次施招每组只抽一条。旧的双句组沿用相同格式。`subtitle` 缺省时依 `resource/voice-subtitles.json` 回填，显式空串关闭该句字幕。默认表的 22 条由敌方单位 1314 的语音文件与本地 OGG 核对哈希，再按对白 ID 对应本机汉化 `LLC_zh-CN/BattleSpeechBubbleDlg-a1c9p3.json`。武器音效默认无台词。游戏变速与头顶字幕分别在 `VoiceTempo.cs` 和 `StrikeVoiceCaption.cs`，预览对应 `audio.mjs` 和 `scene.mjs`。测试保存与同步时请使用临时工程和宿主，玩家正在编辑的技能音轨只读。
@@ -1238,7 +1242,7 @@ num += OffHandWeapon.ExtraContinuousAttackCount.Value + OffHandWeapon.ExtraConti
 - 0.3.7 把反击与发放挂在「预知」特质 `885142`，充能、闪避奖惩和「加速的未来」挂在预知眼装备 `885112`。`ValennaEyeEquipment.cs` 走 `EnterModule` 和入战入口，查装备与背包后使用原版 `EquipItem` 穿戴护具栏（`EEquipType.Cloth`）。神话、绑定和不可卸写进物品数据。`ValennaPrescience.cs` 在受击和直接伤害入口共用命中记录，同一次命中只扣一次。`AcceleratedFuture.cs` 叠层后由招式入口保留整招倍率，解兔跳过倍率与清层。装备图标取 `饰品-9256.webp`，状态图标取 `加速的未来.webp`，原图路径及登记键见模组内 `状态图标索引.md`。
 
 - 0.4.0 将“大行动轮开始”对齐到选择行动前的原版 `BeforeRoundStart`，该事件在首轮 `LookStage` 和以后各轮 `PreprepareStage` 触发。原版 `RoundStart` 已在行动选择后。`ValennaHunt.cs` 在每第 3 轮的 `ResultStage` 完成后决定是否安排补标，下一大行动轮实际开始时施加。处置条件同时走按钮遮罩、目标过滤和提交后的再校验。七项招式配置与预知数值仍在 `StrikeProfiles.cs`。
-- 普通与灼热震颤的配置及代理入口见 `ValennaTremor.cs`。原生燃烧为 104，原生昏迷为 101。雷横默工坊号 `3587695213`，运行时查四张状态表 686122775、68612299、68614495、68612256 来决定是否调用它的状态。瓦伦希娜出战时对手模型右侧从开战起显示空的混乱条；引爆增长，满槽触发原生昏迷。联动模式跟踪本模组发起的引爆及其实际意志降幅。
+- 普通与灼热震颤的配置及代理入口见 自定义背景的 `Tremor.cs`。原生燃烧为 104，原生昏迷为 101。雷横默工坊号 `3587695213`，运行时查四张状态表 686122775、68612299、68614495、68612256 来决定是否调用它的状态。瓦伦希娜出战时对手模型右侧从开战起显示空的混乱条；引爆增长，满槽触发原生昏迷。联动模式跟踪本模组发起的引爆及其实际意志降幅。
 - 每次有效引爆占一行，附一条晃动提示。连爆从上到下排列，新的一次放底部。普通引爆的推条数字居中，有特殊伤害时左栏画推条值、右栏画对应伤害。雷横默联动读取同一次引爆实际扣掉的生命。数字使用独立的动态字体和置顶画布。金色断环与斜置文字组成混乱标记，绑定本模组引爆挂上的原生昏迷实例，状态移除后消失。实机检查应覆盖普通与特殊引爆混排、推条量为零、屏幕边缘和恢复后的退场。
 - 瓦伦希娜自带的普通和灼热震颤每次引爆消耗 1 层震颤，灼热额外消耗 1 层燃烧。每次按引爆前的震颤层数独立判断，至少 5 层时额外消耗震颤层数的三分之一，向下取整，封顶 3 层。同时将混乱值增量提高 25%，向上取整后套用单次上限。灼热爆炸伤害取扣层前的燃烧与震颤总层数的一半，达门槛时提高 25%，在伤害公式末尾统一向下取整。解象在第 IV 段命中时引爆两次，暴击增加两次。轮末的自然衰减独立结算。
 - 0.5.11 的下回合 Buff 用 `ValennaNextRoundBuffs.Queue` 按战斗、角色和 `fight.Round + 1` 排队。待生效对象只交给 `HUDElement.ShowRoleBuff`，正式 Buff 在 `BattleFightContent.EnterPhase` 分发 `BeforeRoundStart` 之前走原生 `AddBuff`。铳剑的普通和雷横默联动引爆共用 `ValennaKit.RewardBurst`，每行动轮最多安排 3 层 885153。其生效、增层和回合末清理继续调用 `ValennaDomainDamage` 使用的「自定义领域」物理伤害强化预设。

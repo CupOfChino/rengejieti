@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-namespace ValennaBattle
+namespace CustomBattleBg.Status
 {
     internal static class CriticalDamageNumbers
     {

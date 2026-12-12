@@ -1,3 +1,4 @@
+using CustomBattleBg.Status;
 using System;
 using System.Threading.Tasks;
 using Game;
@@ -22,7 +23,7 @@ namespace ValennaBattle
 
         internal int LimitBursts(BattleRole target)
         {
-            if (_burstUsed || ValennaTremor.CountLayers(target) <= 0) return 0;
+            if (_burstUsed || Tremor.CountLayers(target) <= 0) return 0;
             _burstUsed = true;
             return 1;
         }
@@ -31,10 +32,10 @@ namespace ValennaBattle
     internal sealed class StrikeResolution
     {
         // 切斩刀的层数加成已在分段掷骰后处理，原生武器回调只需处理其它攻击。
-        internal sealed class SegmentHit : DamageAdditionalData
+        internal sealed class SegmentHit : DamageAdditionalData, IBurstHit
         {
-            internal ValennaTremor.BurstFeedback Feedback;
-            internal int AttackBonus;
+            public Tremor.BurstFeedback Feedback { get; set; }
+            internal int AttackBonusPerMille;
             internal LostClashHit LostClash;
         }
 
@@ -51,7 +52,7 @@ namespace ValennaBattle
         private int _segment;
         internal bool HasFocus { get; private set; }
         internal LostClashHit LostClash { get; set; }
-        private int _executionBonus;
+        private int _executionBonusPerMille;
 
         internal StrikeResolution(BattleRole actor, BattleRole target, BattleSkillData skill, EDiceResult result)
         {
@@ -65,9 +66,9 @@ namespace ValennaBattle
         {
             if (_skill.Id == StrikeProfiles.ExecutionId)
             {
-                long layers = Layers(_target, StrikeProfiles.BurnId) + (long)ValennaTremor.CountLayers(_target);
-                _executionBonus = (int)Math.Min(10, layers) * 10;
-                if (_target.HaveArmor() && _target.GetArmorValue() > 0) _executionBonus *= 2;
+                long layers = Layers(_target, StrikeProfiles.BurnId) + (long)Tremor.CountLayers(_target);
+                _executionBonusPerMille = (int)Math.Min(10, layers) * 100;
+                if (_target.HaveArmor() && _target.GetArmorValue() > 0) _executionBonusPerMille *= 2;
             }
             int breath = _skill.Id switch { 885126 => 4, 885127 => 2, 885128 or 885129 => 3, _ => 0 };
             if (breath > 0) await Add(_actor, StrikeProfiles.BreathId, ValennaHeart.SkillLayers(_actor, breath));
@@ -89,17 +90,17 @@ namespace ValennaBattle
 
         internal void SetTarget(BattleRole target) => _target = target;
 
-        internal ValennaTremor.BurstFeedback CreateBurstFeedback() =>
-            new ValennaTremor.BurstFeedback(_actor, new[] { _target }, synchronizeDamage: true);
+        internal Tremor.BurstFeedback CreateBurstFeedback() =>
+            new Tremor.BurstFeedback(_actor, new[] { _target }, synchronizeDamage: true);
 
-        internal async Task Hit(ValennaTremor.BurstFeedback feedback = null)
+        internal async Task Hit(Tremor.BurstFeedback feedback = null)
         {
             int segment = _segment++;
             try { await ResolveHit(segment, feedback); }
             finally { feedback?.FinishTarget(_target); }
         }
 
-        private async Task ResolveHit(int segment, ValennaTremor.BurstFeedback feedback)
+        private async Task ResolveHit(int segment, Tremor.BurstFeedback feedback)
         {
             int index = _skill.Id == 885121 ? 0 : _skill.Id - 885123;
             int sides = Dice[index][segment];
@@ -117,7 +118,7 @@ namespace ValennaBattle
             int amount = sides > 0 ? UnityEngine.Random.Range(1, sides + 1) : 0;
             if (execution) amount++;
             if (Layers(_actor, StrikeProfiles.BreathId) >= 6) amount++;
-            int conditions = Layers(_target, StrikeProfiles.BurnId) + ValennaTremor.CountLayers(_target);
+            int conditions = Layers(_target, StrikeProfiles.BurnId) + Tremor.CountLayers(_target);
             if (_skill.Id == 885127) amount += Math.Min(1, conditions / 6);
             if (_skill.Id == 885126 || _skill.Id == 885128 || execution) amount += Math.Min(2, conditions / 6);
             if (HasFocus && ((execution && segment == 4) || (_skill.Id == 885126 && segment == 2)))
@@ -140,7 +141,7 @@ namespace ValennaBattle
             var additional = new SegmentHit
             {
                 Feedback = feedback,
-                AttackBonus = _executionBonus,
+                AttackBonusPerMille = _executionBonusPerMille,
                 LostClash = LostClash,
                 SourceType = EDamageSourceType.BattleSkill,
                 Weapon = weapon,
@@ -168,7 +169,7 @@ namespace ValennaBattle
             await ApplyEffects(segment, consumed, additional.IsCritical || Result == EDiceResult.GreatSuccess, feedback);
         }
 
-        private async Task ApplyEffects(int segment, bool consumed, bool critical, ValennaTremor.BurstFeedback feedback)
+        private async Task ApplyEffects(int segment, bool consumed, bool critical, Tremor.BurstFeedback feedback)
         {
             int burn = (_skill.Id, segment) switch {
                 (885121 or 885126, 0) or (885128, 0 or 1) or (885129, _) => 1,
@@ -193,8 +194,8 @@ namespace ValennaBattle
                 }
             }
             if ((_skill.Id, segment) is (885125, 1) or (885126, 2) or (885128, 2) or (885129, 3) &&
-                ValennaTremor.CountLayers(_target) > 0)
-                await ValennaTremor.ConvertOnContact(_actor, _target, feedback?.SynchronizeDamage == true);
+                Tremor.CountLayers(_target) > 0)
+                await Tremor.ConvertOnContact(_actor, _target, feedback?.SynchronizeDamage == true);
 
             int bursts = (_skill.Id, segment) switch {
                 (885125, 1) or (885127, 2) => 1,
@@ -205,7 +206,7 @@ namespace ValennaBattle
             };
             if (bursts > 0 && LostClash != null) bursts = LostClash.LimitBursts(_target);
             if (bursts > 0)
-                await ValennaTremor.BurstBatch(_actor, _target, bursts, feedback: feedback,
+                await Tremor.BurstBatch(_actor, _target, bursts, feedback: feedback,
                     empowered: _skill.Id == StrikeProfiles.ExecutionId && ValennaHunt.IsMarkedBy(_actor, _target));
 
             if (_skill.Id == 885121 && segment == 1)
@@ -213,7 +214,7 @@ namespace ValennaBattle
         }
 
         private Task Add(BattleRole role, int id, int count) =>
-            ValennaTremor.AddLayers(_actor, role, id, count, true, null);
+            BattleStatus.Grant(_actor, role, id, count, true, null);
 
         private static int Layers(BattleRole role, int id)
         {

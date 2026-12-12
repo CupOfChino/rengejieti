@@ -6,22 +6,15 @@ using Game;
 using HarmonyLib;
 using MOD;
 
-namespace ValennaBattle
+namespace CustomBattleBg.Status
 {
-    internal static class ValennaDomainDamage
+    internal static class StatusDamageUp
     {
-        // 领域的公开展开接口会同时替换当前领域。这里只向它的状态构建器取得友方预设。
-        private static readonly Type Builder = typeof(DomainApi).Assembly.GetType("CustomBattleBg.DomainBuffBuilder", true);
-        private static readonly Func<DomainProfile, int, int, BuffTableData> BuildPreset =
-            (Func<DomainProfile, int, int, BuffTableData>)Delegate.CreateDelegate(
-                typeof(Func<DomainProfile, int, int, BuffTableData>),
-                AccessTools.DeclaredMethod(Builder, "Build", new[] { typeof(DomainProfile), typeof(int), typeof(int) }));
-        private static readonly int AllyKind = (int)AccessTools.DeclaredField(Builder, "KindAlly").GetRawConstantValue();
         private static readonly ConditionalWeakTable<LocalizationKeyData, DamageTotal> Totals =
             new ConditionalWeakTable<LocalizationKeyData, DamageTotal>();
         private sealed class DamageTotal { internal int Percent; }
         private static readonly LocalizationKeyData TotalText =
-            ValennaText.Key("damageUp.total", "当前普通伤害加成：+{0}%。");
+            StatusText.Key("damageUp.total", "当前普通伤害加成：+{0}%。");
 
         internal static BuffTableData Create(int layers)
         {
@@ -31,8 +24,8 @@ namespace ValennaBattle
                 AllyEffectType = DomainEffectPreset.PhysicalDamageBonus,
                 AllyEffectValue = layers
             };
-            BuffTableData config = BuildPreset(profile, AllyKind, ValennaKit.DamageUpId);
-            var definition = Singleton<ResManager>.Instance.BuffFactory.GetConfig(ValennaKit.DamageUpId);
+            BuffTableData config = DomainBuffBuilder.Build(profile, DomainBuffBuilder.KindAlly, BattleStatus.DamageUpId);
+            var definition = Singleton<ResManager>.Instance.BuffFactory.GetConfig(BattleStatus.DamageUpId);
             var rules = definition?.Des;
             if (!string.IsNullOrEmpty(rules?.InputText))
             {
@@ -58,7 +51,7 @@ namespace ValennaBattle
         {
             private static void Prefix(BuffData __instance)
             {
-                if (__instance.Id == ValennaKit.DamageUpId)
+                if (__instance.Id == BattleStatus.DamageUpId)
                     __instance.Config = Create(__instance.CurLayer);
             }
         }
@@ -68,7 +61,7 @@ namespace ValennaBattle
         {
             private static void Postfix(BuffData __instance, BattleRole __0, ref Task __result)
             {
-                if (__instance.Id == ValennaKit.DamageUpId)
+                if (__instance.Id == BattleStatus.DamageUpId)
                     __result = RefreshAfter(__result, __instance, __0);
             }
         }
@@ -78,7 +71,7 @@ namespace ValennaBattle
         {
             private static void Postfix(BuffData __instance, BattleRole __0, ref Task __result)
             {
-                if (__instance.Id == ValennaKit.DamageUpId)
+                if (__instance.Id == BattleStatus.DamageUpId)
                     __result = RefreshAfter(__result, __instance, __0);
             }
         }

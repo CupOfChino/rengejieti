@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CustomBattleBg.Status;
+using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
@@ -15,7 +16,7 @@ namespace ValennaBattle
     {
         internal const int ReloadId = 885151;
         internal const int PrescienceSkillId = 885152;
-        internal const int DamageUpId = 885153;
+        internal const int DamageUpId = BattleStatus.DamageUpId;
 
         private sealed class EquipmentRound
         {
@@ -64,7 +65,7 @@ namespace ValennaBattle
             await BattleHelper.UpdateDiceResultData(new List<DiceResultData> { shot });
             int before = Layers(role, StrikeProfiles.BreathId);
             if (shot.IsSuccess)
-                await ValennaTremor.AddLayers(role, role, StrikeProfiles.BreathId, count, true, null);
+                await BattleStatus.Grant(role, role, StrikeProfiles.BreathId, count, true, null);
             ValennaPlugin.Instance.Report($"加速弹：消耗{count}发，射击暗骰{shot.ResultValue}/{shot.CheckValue}（{shot.Result}），呼吸法{before}→{Layers(role, StrikeProfiles.BreathId)}");
             return shot.IsSuccess;
         }
@@ -78,7 +79,7 @@ namespace ValennaBattle
         internal static async Task ApplyShotHit(BattleRole source, BattleRole target)
         {
             if (!Wields(source, IsGunblade) || !StrikeSequence.CanHit(target)) return;
-            await ValennaTremor.AddLayers(source, target, StrikeProfiles.BurnId, 1, true, null);
+            await BattleStatus.Grant(source, target, StrikeProfiles.BurnId, 1, true, null);
             await target.AddBuff(source, StrikeProfiles.TremorId);
         }
 
@@ -97,7 +98,7 @@ namespace ValennaBattle
         {
             if (damage <= 0) return damage;
             int layers = (int)Math.Min(20L, (long)Layers(target, StrikeProfiles.BurnId) +
-                ValennaTremor.CountLayers(target));
+                Tremor.CountLayers(target));
             int percent = layers * (target.HaveArmor() && target.GetArmorValue() > 0 ? 10 : 5);
             return (int)Math.Min(int.MaxValue, (damage * (100L + percent) + 50) / 100);
         }
@@ -115,13 +116,13 @@ namespace ValennaBattle
         {
             if (!BattleHelper.IsInBattle || BattleHelper.GameOptionIsBreak ||
                 !ValennaEyeEquipment.UsesImperfectEye(source) || !StrikeSequence.CanHit(target) ||
-                source.IsAlly == target.IsAlly || ValennaTremor.CountLayers(target) == 0)
+                source.IsAlly == target.IsAlly || Tremor.CountLayers(target) == 0)
                 return Task.CompletedTask;
 
             EquipmentRound state = EquipmentState(source);
             if (state == null || state.ImperfectEyeBurstUsed) return Task.CompletedTask;
             state.ImperfectEyeBurstUsed = true;
-            return ValennaTremor.BurstBatch(source, target, 1);
+            return Tremor.BurstBatch(source, target, 1);
         }
 
         internal static async Task RewardDodge(BattleRole role)
@@ -141,7 +142,7 @@ namespace ValennaBattle
                 {
                     state.BreathTriggers++;
                     // 这是预知技能的直接奖励，加速弹和装备效果不经此处。
-                    await ValennaTremor.AddLayers(role, role, StrikeProfiles.BreathId,
+                    await BattleStatus.Grant(role, role, StrikeProfiles.BreathId,
                         ValennaHeart.SkillLayers(role, 1), true, null);
                 }
             }
@@ -168,9 +169,6 @@ namespace ValennaBattle
             {
                 if (__0 == EBuffTriggerType.BattleStart)
                     __result = Register(__result, __instance);
-                else if (__0 == EBuffTriggerType.BattleEnd && __instance.Data?.BuffList != null &&
-                    __instance.GetBuff(DamageUpId) != null)
-                    __result = ClearBonus(__result, __instance);
             }
 
             private static async Task Register(Task original, BattleRole role)
@@ -188,40 +186,12 @@ namespace ValennaBattle
                 else if (skill.Config == null) skill.Reload(role);
             }
 
-            private static async Task ClearBonus(Task original, BattleRole role)
-            {
-                await original;
-                await role.RemoveBuff(DamageUpId, showChangeTip: false);
-            }
         }
 
         [HarmonyPatch(typeof(BattleFightContent), nameof(BattleFightContent.UninstallOnRestart))]
         private static class ResetRoundState
         {
-            private static void Prefix(BattleFightContent __instance)
-            {
-                if (!EquipmentFights.TryGetValue(__instance, out Dictionary<BattleRole, EquipmentRound> roles))
-                    return;
-
-                // 重开绕过部分战斗结束事件，先清理角色面板保存的加成记录。
-                foreach (BattleRole role in roles.Keys)
-                {
-                    BuffData bonus = role.GetBuff(DamageUpId);
-                    if (bonus != null)
-                        role.Data.CauseDamageChangePercentData.Remove(bonus.SourceKey);
-                }
-                EquipmentFights.Remove(__instance);
-            }
-        }
-
-        [HarmonyPatch(typeof(BuffData), nameof(BuffData.RemoveBuff))]
-        private static class RemoveDamageBonus
-        {
-            private static void Prefix(BuffData __instance, BattleRole __0)
-            {
-                if (__instance.Id == DamageUpId)
-                    __0?.Data?.CauseDamageChangePercentData?.Remove(__instance.SourceKey);
-            }
+            private static void Prefix(BattleFightContent __instance) => EquipmentFights.Remove(__instance);
         }
 
         [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.TriggeOptionEffect),

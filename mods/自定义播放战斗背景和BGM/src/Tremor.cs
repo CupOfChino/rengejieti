@@ -12,15 +12,15 @@ using MOD;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace ValennaBattle
+namespace CustomBattleBg.Status
 {
-    internal static class ValennaTremor
+    public static class Tremor
     {
         private const int LeiCount = 686122775;
         private const int LeiStrength = 68612299;
         private const int LeiScorch = 68614495;
         private const int LeiBurst = 68612256;
-        private const int RetiredBurn = 885133;
+        private const int RetiredBurn = BattleStatus.LegacyBurnId;
         private const int EnhancedBurstLayers = 5;
         private const int MaxExtraBurstCost = 3;
 
@@ -28,7 +28,7 @@ namespace ValennaBattle
         private static readonly AsyncLocal<BurstRun> CurrentBurst = new();
 
         // 同一刀只提交一次音效。各目标保留每一次实际引爆的数值，最后一个目标结算时一起起字。
-        internal sealed class BurstFeedback
+        public sealed class BurstFeedback
         {
             private readonly BattleFightContent _fight = BattleHelper.FightContent;
             private readonly BattleRole _source;
@@ -36,10 +36,10 @@ namespace ValennaBattle
             private readonly List<(BattleRole Target, int Increase, int? Scorch)> _rows = new();
 
             private readonly List<BurstHitNumbers.Number> _numbers = new();
-            internal readonly bool SynchronizeDamage;
-            internal bool Complete => _pending.Count == 0;
+            public readonly bool SynchronizeDamage;
+            public bool Complete => _pending.Count == 0;
 
-            internal BurstFeedback(BattleRole source, IEnumerable<BattleRole> targets, bool synchronizeDamage = false)
+            public BurstFeedback(BattleRole source, IEnumerable<BattleRole> targets, bool synchronizeDamage = false)
             {
                 _source = source;
                 SynchronizeDamage = synchronizeDamage;
@@ -55,7 +55,7 @@ namespace ValennaBattle
                 if (_pending.Contains(target)) _rows.Add((target, increase, scorch));
             }
 
-            internal void FinishTarget(BattleRole target)
+            public void FinishTarget(BattleRole target)
             {
                 if (!_pending.Remove(target) || !Complete || (_rows.Count == 0 && _numbers.Count == 0) ||
                     !ReferenceEquals(_fight, BattleHelper.FightContent) || !BattleHelper.IsInBattle ||
@@ -63,7 +63,7 @@ namespace ValennaBattle
                 foreach (var number in _numbers) number.Show();
                 if (_rows.Count == 0) return;
                 float start = Time.unscaledTime;
-                ValennaEventAudio.PlayBurst(_source, _rows.Count);
+                BurstArt.Play(_source, _rows.Count);
                 foreach (var targetRows in _rows.GroupBy(row => row.Target))
                 {
                     TremorBurstDisplay display = null;
@@ -77,7 +77,7 @@ namespace ValennaBattle
         private sealed class BurstRun
         {
             internal BattleRole Source, Target;
-            internal LucioAttack Contact;
+            internal IBurstContact Contact;
             internal BurstFeedback Feedback;
             internal bool LastAttempt;
             internal bool Empowered;
@@ -94,7 +94,7 @@ namespace ValennaBattle
                 new Dictionary<BattleRole, (BuffData Status, int Round)>();
             internal readonly ConditionalWeakTable<BuffData, BattleRole> LeiBursts =
                 new ConditionalWeakTable<BuffData, BattleRole>();
-            internal readonly ConditionalWeakTable<BuffData, BattleRole> LucioBursts =
+            internal readonly ConditionalWeakTable<BuffData, BattleRole> GearBursts =
                 new ConditionalWeakTable<BuffData, BattleRole>();
             internal bool? UsesLeiHeng;
         }
@@ -106,7 +106,7 @@ namespace ValennaBattle
             internal bool StunPending;
         }
 
-        internal static async Task BurstBatch(BattleRole source, BattleRole target, int attempts, LucioAttack contact = null,
+        public static async Task BurstBatch(BattleRole source, BattleRole target, int attempts, IBurstContact contact = null,
             BurstFeedback feedback = null, bool empowered = false)
         {
             if (feedback?.Expects(target) != true) feedback = new BurstFeedback(source, new[] { target });
@@ -119,11 +119,11 @@ namespace ValennaBattle
             try
             {
                 bool immediateLei = (contact != null || feedback.SynchronizeDamage) && UsesLeiHeng(Meters.GetValue(BattleHelper.FightContent, _ => new StunMeters()));
-                for (int i = 0; i < attempts && StrikeSequence.CanHit(target); i++)
+                for (int i = 0; i < attempts && BattleStatus.CanHit(target); i++)
                 {
                     run.LastAttempt = i + 1 == attempts;
                     if (immediateLei) await ApplyContactLeiBurst(run, target);
-                    else await target.AddBuff(source, StrikeProfiles.TremorBurstId);
+                    else await target.AddBuff(source, BattleStatus.TremorBurstId);
                 }
             }
             finally
@@ -145,7 +145,7 @@ namespace ValennaBattle
             if (effect != null)
             {
                 if (run.Empowered) effect = DoubleLeiImpact(effect);
-                ValennaKit.RewardBurst(run.Source);
+                StatusHooks.RewardBurst(run.Source);
                 var previous = BurstHitNumbers.Enter(target, run.Feedback);
                 try { await effect.OnAction(tremor, target, new object[] { run }); }
                 finally { BurstHitNumbers.Restore(previous); }
@@ -167,11 +167,11 @@ namespace ValennaBattle
             _ => false
         };
 
-        internal static async Task ConvertOnContact(BattleRole source, BattleRole target, bool deer)
+        public static async Task ConvertOnContact(BattleRole source, BattleRole target, bool deer)
         {
             var previous = DeerConversionTarget.Value;
             DeerConversionTarget.Value = deer ? target : null;
-            try { await target.AddBuff(source, StrikeProfiles.ScorchTremorId); }
+            try { await target.AddBuff(source, BattleStatus.ScorchTremorId); }
             finally { DeerConversionTarget.Value = previous; }
         }
 
@@ -199,19 +199,19 @@ namespace ValennaBattle
             return fight.UsesLeiHeng.Value;
         }
 
-        internal static bool IsScorching(BattleRole role) =>
-            role.GetBuff(StrikeProfiles.ScorchTremorId) != null || role.GetBuff(LeiScorch) != null;
+        public static bool IsScorching(BattleRole role) =>
+            role.GetBuff(BattleStatus.ScorchTremorId) != null || role.GetBuff(LeiScorch) != null;
 
-        internal static int CountLayers(BattleRole role)
+        public static int CountLayers(BattleRole role)
         {
-            BuffData count = role.GetBuff(LeiCount) ?? role.GetBuff(StrikeProfiles.ScorchTremorId) ??
-                role.GetBuff(StrikeProfiles.TremorId);
+            BuffData count = role.GetBuff(LeiCount) ?? role.GetBuff(BattleStatus.ScorchTremorId) ??
+                role.GetBuff(BattleStatus.TremorId);
             return count == null || count.DisableBuff ? 0 : Math.Max(0, count.CurLayer);
         }
 
         internal static async Task RoundEnd(BattleRole role)
         {
-            BuffData tremor = role.GetBuff(StrikeProfiles.ScorchTremorId) ?? role.GetBuff(StrikeProfiles.TremorId);
+            BuffData tremor = role.GetBuff(BattleStatus.ScorchTremorId) ?? role.GetBuff(BattleStatus.TremorId);
             if (tremor != null && tremor.CurLayer > 0)
                 await tremor.ChangeLayer(role, -1);
             await ClearBurstStun(role, endOfBattle: false);
@@ -225,15 +225,15 @@ namespace ValennaBattle
                 return;
 
             fight.Stuns.Remove(role);
-            if (!role.IsDeath && ReferenceEquals(role.GetBuff(StrikeProfiles.StunnedId), stun.Status))
-                await role.RemoveBuff(StrikeProfiles.StunnedId, showChangeTip: false);
+            if (!role.IsDeath && ReferenceEquals(role.GetBuff(BattleStatus.StunnedId), stun.Status))
+                await role.RemoveBuff(BattleStatus.StunnedId, showChangeTip: false);
         }
 
-        internal static float StunProgress(BattleFightContent battle, BattleRole target)
+        public static float StunProgress(BattleFightContent battle, BattleRole target)
         {
             if (!Meters.TryGetValue(battle, out StunMeters fight)) return 0f;
             if (fight.Stuns.TryGetValue(target, out var stun) &&
-                ReferenceEquals(target.GetBuff(StrikeProfiles.StunnedId), stun.Status)) return 1f;
+                ReferenceEquals(target.GetBuff(BattleStatus.StunnedId), stun.Status)) return 1f;
             if (!fight.Values.TryGetValue(target, out StunMeter meter)) return 0f;
             int threshold = meter.StartingWillpower > 0 ? meter.StartingWillpower :
                 Math.Max(1, target.Data.GetAttributeValue(EHeroAttribute.POW));
@@ -244,7 +244,7 @@ namespace ValennaBattle
             bool holdThreshold, out bool full)
         {
             full = false;
-            if (gain <= 0 || target.IsDeath || target.GetBuff(StrikeProfiles.StunnedId) != null) return 0;
+            if (gain <= 0 || target.IsDeath || target.GetBuff(BattleStatus.StunnedId) != null) return 0;
             if (!fight.Values.TryGetValue(target, out StunMeter meter))
             {
                 if (willpower <= 0) return 0;
@@ -266,11 +266,11 @@ namespace ValennaBattle
         {
             try
             {
-                if (target.IsDeath || target.GetBuff(StrikeProfiles.StunnedId) != null) return;
-                BuffData stun = Singleton<ResManager>.Instance.BuffFactory.GetData(StrikeProfiles.StunnedId);
+                if (target.IsDeath || target.GetBuff(BattleStatus.StunnedId) != null) return;
+                BuffData stun = Singleton<ResManager>.Instance.BuffFactory.GetData(BattleStatus.StunnedId);
                 if (stun?.Config == null) return;
                 await target.AddBuff(source, stun);
-                if (ReferenceEquals(target.GetBuff(StrikeProfiles.StunnedId), stun))
+                if (ReferenceEquals(target.GetBuff(BattleStatus.StunnedId), stun))
                 {
                     fight.Stuns[target] = (stun, battle.Round + 1);
                     TremorBurstDisplay.TrackStun(target, stun);
@@ -281,8 +281,8 @@ namespace ValennaBattle
 
         private static async Task Burst(BattleRole source, BattleRole target, StunMeters fight)
         {
-            BuffData scorch = target.GetBuff(StrikeProfiles.ScorchTremorId);
-            BuffData tremor = scorch ?? target.GetBuff(StrikeProfiles.TremorId);
+            BuffData scorch = target.GetBuff(BattleStatus.ScorchTremorId);
+            BuffData tremor = scorch ?? target.GetBuff(BattleStatus.TremorId);
             if (tremor == null || tremor.CurLayer <= 0 || tremor.DisableBuff || target.IsDeath) return;
 
             var run = CurrentBurst.Value;
@@ -292,7 +292,7 @@ namespace ValennaBattle
             int layers = tremor.CurLayer;
             int extraCost = BurstExtraCost(layers);
             bool enhanced = extraCost > 0;
-            BuffData burn = scorch == null ? null : target.GetBuff(StrikeProfiles.BurnId);
+            BuffData burn = scorch == null ? null : target.GetBuff(BattleStatus.BurnId);
             int burning = Math.Max(0, burn?.CurLayer ?? 0);
             BattleFightContent battle = BattleHelper.FightContent;
             int threshold = Math.Max(0, target.Data.GetAttributeValue(EHeroAttribute.POW));
@@ -300,11 +300,11 @@ namespace ValennaBattle
             if (empowered) gain = (int)Math.Min(int.MaxValue, gain * 2L);
             int increase = Accumulate(fight, target, gain, threshold, holdThreshold: false, out bool full);
             if (full) await ApplyStun(fight, source, target, battle);
-            ValennaKit.RewardBurst(source);
-            LucioBattle.TremorBurst(source);
+            StatusHooks.RewardBurst(source);
+            StatusHooks.GearBurst(source);
 
             await tremor.ChangeLayer(target, -1 - extraCost);
-            if (burning > 0 && ReferenceEquals(target.GetBuff(StrikeProfiles.BurnId), burn))
+            if (burning > 0 && ReferenceEquals(target.GetBuff(BattleStatus.BurnId), burn))
                 await burn.ChangeLayer(target, -1);
 
             if (scorch == null || target.IsDeath)
@@ -327,7 +327,7 @@ namespace ValennaBattle
                 SourceType = EDamageSourceType.Buff, EnableChangeDamageValue = true
             };
             int result = Math.Max(0, BattleHelper.CalculationDamage(fire, source, target, additional));
-            PresentBurst(source, target, increase, (int)ValennaBossBattle.BossDamage(target, (uint)result, fire, additional));
+            PresentBurst(source, target, increase, (int)(StatusHooks.PreviewDamage?.Invoke(target, (uint)result, fire, additional) ?? (uint)result));
             var hit = new RoleHitData(fire, additional, result, 0, false) { Attacker = source, Target = target };
             Task applied = target.SetDamage((uint)result, hitData: hit);
             if (result > 0 && immediate)
@@ -344,7 +344,7 @@ namespace ValennaBattle
                 if (run.LastAttempt && !run.Feedback.SynchronizeDamage) run.Feedback.FinishTarget(target);
                 return;
             }
-            ValennaEventAudio.PlayBurst(source, 1);
+            BurstArt.Play(source, 1);
             TremorBurstDisplay.Show(target, increase, scorchDamage, Time.unscaledTime)?.RefreshNumbers();
         }
 
@@ -405,7 +405,7 @@ namespace ValennaBattle
         private static class LeiBurstApplied
         {
             private static void Prefix(Buff_RoleAttrOption __instance, BuffData __0, BattleRole __1, object[] __2,
-                out (BattleFightContent Battle, BattleRole Source, BattleRole GearOwner, RoleData Data, int Willpower, int Hp, LucioAttack Contact) __state)
+                out (BattleFightContent Battle, BattleRole Source, BattleRole GearOwner, RoleData Data, int Willpower, int Hp, IBurstContact Contact) __state)
             {
                 __state = default;
                 if (!BattleHelper.IsInBattle || __1?.Data == null || __0 == null || __0.CurLayer <= 0) return;
@@ -420,7 +420,7 @@ namespace ValennaBattle
                 if (run != null)
                 {
                     source = run.Source;
-                    gearOwner = LucioKit.Equipped(source, LucioKit.SwordId) || LucioKit.Equipped(source, LucioKit.CutlassId)
+                    gearOwner = StatusHooks.HasBurstGear?.Invoke(source) == true
                         ? source : null;
                 }
                 else
@@ -428,8 +428,8 @@ namespace ValennaBattle
                     BuffData mark = __1.GetBuff(LeiBurst);
                     if (mark == null) return;
                     fight.LeiBursts.TryGetValue(mark, out source);
-                    fight.LucioBursts.TryGetValue(mark, out gearOwner);
-                    if (gearOwner != null) fight.LucioBursts.Remove(mark);
+                    fight.GearBursts.TryGetValue(mark, out gearOwner);
+                    if (gearOwner != null) fight.GearBursts.Remove(mark);
                 }
                 if (source == null && gearOwner == null) return;
 
@@ -437,7 +437,7 @@ namespace ValennaBattle
             }
 
             private static void Postfix(BuffData __0, BattleRole __1,
-                (BattleFightContent Battle, BattleRole Source, BattleRole GearOwner, RoleData Data, int Willpower, int Hp, LucioAttack Contact) __state, ref Task __result)
+                (BattleFightContent Battle, BattleRole Source, BattleRole GearOwner, RoleData Data, int Willpower, int Hp, IBurstContact Contact) __state, ref Task __result)
             {
                 if (__state.Data == null) return;
                 if (__0.Id == LeiScorch && __state.Hp > 0 && __state.Contact != null)
@@ -452,7 +452,7 @@ namespace ValennaBattle
                 await original;
                 if (battle == null || !ReferenceEquals(BattleHelper.FightContent, battle) ||
                     !ReferenceEquals(target.Data, data)) return;
-                if (gearOwner != null) LucioBattle.TremorBurst(gearOwner);
+                if (gearOwner != null) StatusHooks.GearBurst(gearOwner);
                 if (source == null) return;
                 // 雷横直接降低意志。读取这次结算的实际降幅，并以本轮积累前的意志为条的上限。
                 int gain = Math.Max(0, willpowerBefore - data.GetAttributeValue(EHeroAttribute.POW));
@@ -467,18 +467,18 @@ namespace ValennaBattle
             bool showChangeTip, object[] arguments)
         {
             int id = incoming.Id;
-            int layers = id == StrikeProfiles.ScorchTremorId
+            int layers = id == BattleStatus.ScorchTremorId
                 ? Math.Max(0, incoming.CurLayer) : Math.Max(1, incoming.CurLayer);
             if (id == RetiredBurn)
             {
-                await AddLayers(source, target, StrikeProfiles.BurnId, layers, showChangeTip, arguments);
+                await AddLayers(source, target, BattleStatus.BurnId, layers, showChangeTip, arguments);
                 return;
             }
 
             StunMeters fight = Meters.GetValue(BattleHelper.FightContent, _ => new StunMeters());
             if (UsesLeiHeng(fight))
             {
-                if (id == StrikeProfiles.TremorBurstId)
+                if (id == BattleStatus.TremorBurstId)
                 {
                     bool triggered = CountLayers(target) > 0 && !target.HaveImmunizationBuff(LeiBurst);
                     BuffData mark = Singleton<ResManager>.Instance.BuffFactory.GetData(LeiBurst);
@@ -486,11 +486,11 @@ namespace ValennaBattle
                     // 这是雷横在后续伤害结算读取的原生标记。按具体实例绑定，防止把其他来源算入。
                     if (triggered && source != null) fight.LeiBursts.Add(mark, source);
                     await target.AddBuff(source, mark, showChangeTip, arguments);
-                    if (triggered) ValennaKit.RewardBurst(source);
+                    if (triggered) StatusHooks.RewardBurst(source);
                     return;
                 }
 
-                bool scorching = id == StrikeProfiles.ScorchTremorId || target.GetBuff(LeiScorch) != null;
+                bool scorching = id == BattleStatus.ScorchTremorId || target.GetBuff(LeiScorch) != null;
                 if (layers > 0)
                 {
                     await AddLayers(source, target, LeiCount, layers, showChangeTip, arguments);
@@ -502,21 +502,21 @@ namespace ValennaBattle
                 return;
             }
 
-            if (id == StrikeProfiles.TremorBurstId)
+            if (id == BattleStatus.TremorBurstId)
             {
                 await Burst(source, target, fight);
                 return;
             }
 
-            if (id == StrikeProfiles.TremorId && target.GetBuff(StrikeProfiles.ScorchTremorId) != null)
-                id = StrikeProfiles.ScorchTremorId;
-            if (id == StrikeProfiles.ScorchTremorId && !target.HaveImmunizationBuff(id))
+            if (id == BattleStatus.TremorId && target.GetBuff(BattleStatus.ScorchTremorId) != null)
+                id = BattleStatus.ScorchTremorId;
+            if (id == BattleStatus.ScorchTremorId && !target.HaveImmunizationBuff(id))
             {
-                BuffData normal = target.GetBuff(StrikeProfiles.TremorId);
+                BuffData normal = target.GetBuff(BattleStatus.TremorId);
                 if (normal != null)
                 {
                     layers = (int)Math.Min(int.MaxValue, (long)layers + normal.CurLayer);
-                    await target.RemoveBuff(StrikeProfiles.TremorId, showChangeTip: false);
+                    await target.RemoveBuff(BattleStatus.TremorId, showChangeTip: false);
                 }
             }
             if (layers > 0)
@@ -561,16 +561,16 @@ namespace ValennaBattle
                 if (__0?.Data == null || __2 == null || ReferenceEquals(__2, InternalGrant.Value)) return true;
                 int id = __2.Id;
                 if (id == LeiBurst && BattleHelper.IsInBattle && BattleHelper.FightContent != null &&
-                    (LucioKit.Equipped(__1, LucioKit.SwordId) || LucioKit.Equipped(__1, LucioKit.CutlassId)) &&
+                    (StatusHooks.HasBurstGear?.Invoke(__1) == true) &&
                     CountLayers(__0) > 0 && !__0.HaveImmunizationBuff(LeiBurst))
                 {
                     // 兼容其它技能直接施放雷横引爆。奖励等到原生标记实际结算才发。
                     var fight = Meters.GetValue(BattleHelper.FightContent, _ => new StunMeters());
-                    fight.LucioBursts.GetValue(__2, _ => __1);
+                    fight.GearBursts.GetValue(__2, _ => __1);
                 }
                 if (id != RetiredBurn && (!BattleHelper.IsInBattle || BattleHelper.FightContent == null ||
-                    (id != StrikeProfiles.TremorId && id != StrikeProfiles.ScorchTremorId &&
-                     id != StrikeProfiles.TremorBurstId))) return true;
+                    (id != BattleStatus.TremorId && id != BattleStatus.ScorchTremorId &&
+                     id != BattleStatus.TremorBurstId))) return true;
 
                 __result = Apply(__1, __0, __2, __3, __4);
                 return false;
@@ -634,7 +634,7 @@ namespace ValennaBattle
         private SpriteRenderer _gaugeTrack;
         private SpriteRenderer _gaugeFill;
         private bool _scorching;
-        private BattleRole _opposingValenna;
+        private BattleRole _opposingActor;
         private RectTransform _overlay;
         private RectTransform _numbersOverlay;
         private RectTransform _stunBadge;
@@ -659,25 +659,25 @@ namespace ValennaBattle
         {
             if (!BattleHelper.IsInBattle || !fight.IsRunning || !ReferenceEquals(fight, BattleHelper.FightContent)) return;
 
-            BattleRole alliedValenna = fight.Allies.Find(IsValennaCombatant);
-            BattleRole enemyValenna = fight.CurWaveEnemies.Find(IsValennaCombatant);
+            BattleRole alliedActor = fight.Allies.Find(ShowsGauge);
+            BattleRole enemyActor = fight.CurWaveEnemies.Find(ShowsGauge);
             foreach (BattleRole enemy in fight.CurWaveEnemies)
-                WatchCombatant(fight, enemy, alliedValenna);
+                WatchCombatant(fight, enemy, alliedActor);
             foreach (BattleRole ally in fight.Allies)
-                WatchCombatant(fight, ally, enemyValenna);
+                WatchCombatant(fight, ally, enemyActor);
         }
 
-        private static bool IsValennaCombatant(BattleRole role) => IsTargetable(role) &&
-            (ValennaPlugin.IsValennaPartner(role) || ValennaPlugin.HasPalermo(role));
+        private static bool ShowsGauge(BattleRole role) => IsTargetable(role) &&
+            StatusHooks.ShowsMeter?.Invoke(role) == true;
 
-        private static bool IsTargetable(BattleRole role) => StrikeSequence.CanHit(role) && !role.IsRemoved;
+        private static bool IsTargetable(BattleRole role) => BattleStatus.CanHit(role) && !role.IsRemoved;
 
-        private static void WatchCombatant(BattleFightContent fight, BattleRole target, BattleRole opposingValenna)
+        private static void WatchCombatant(BattleFightContent fight, BattleRole target, BattleRole opposingActor)
         {
             if (!IsTargetable(target) || target.Model == null) return;
-            TremorBurstDisplay display = opposingValenna != null ? GetDisplay(target) :
+            TremorBurstDisplay display = opposingActor != null ? GetDisplay(target) :
                 target.Model.GetComponent<TremorBurstDisplay>();
-            if (display != null && display.Matches(fight, target)) display._opposingValenna = opposingValenna;
+            if (display != null && display.Matches(fight, target)) display._opposingActor = opposingActor;
         }
 
         internal static void Watch(BattleRole target) => GetDisplay(target);
@@ -741,9 +741,9 @@ namespace ValennaBattle
             }
 
             bool alive = IsTargetable(_target);
-            float progress = alive ? ValennaTremor.StunProgress(_fight, _target) : 0f;
+            float progress = alive ? Tremor.StunProgress(_fight, _target) : 0f;
             bool showGauge = alive &&
-                (progress > 0f || ValennaTremor.CountLayers(_target) > 0 || IsTargetable(_opposingValenna));
+                (progress > 0f || Tremor.CountLayers(_target) > 0 || IsTargetable(_opposingActor));
             if (showGauge) UpdateGauge(progress);
             else HideGauge();
             // 看本次引爆实际挂上的昏迷。其它来源的昏迷和移除后重挂的昏迷各自独立。
@@ -753,7 +753,7 @@ namespace ValennaBattle
         }
 
         private bool IsBurstStunned() => _burstStun != null && !_burstStun.DisableBuff && IsTargetable(_target) &&
-            ReferenceEquals(_target.GetBuff(StrikeProfiles.StunnedId), _burstStun);
+            ReferenceEquals(_target.GetBuff(BattleStatus.StunnedId), _burstStun);
 
         private void UpdatePopups(bool stunned)
         {
@@ -838,7 +838,7 @@ namespace ValennaBattle
 
         private void BuildOverlay()
         {
-            var node = new GameObject("ValennaTremorOverlay", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
+            var node = new GameObject("TremorOverlay", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
             _overlay = (RectTransform)node.transform;
             Canvas canvas = node.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -861,15 +861,15 @@ namespace ValennaBattle
 
         private void BuildGain(GainPopup popup)
         {
-            popup.Numbers = NewRect("ValennaTremorNumbers", _numbersOverlay);
+            popup.Numbers = NewRect("TremorNumbers", _numbersOverlay);
             popup.NumberFade = FadeGroup(popup.Numbers);
             float availableWidth = popup.ScorchDamage.HasValue ? NumberColumnWidth : 2f * NumberColumnWidth;
-            var gain = BuildNumber(popup.Numbers, popup.Value, 66, Ink, Gold, StrikeArt.StaggerNib, availableWidth);
+            var gain = BuildNumber(popup.Numbers, popup.Value, 66, Ink, Gold, BurstArt.StaggerNib, availableWidth);
             Vector2 size = gain.Size;
             if (popup.ScorchDamage is int damage)
             {
                 var heat = BuildNumber(popup.Numbers, damage, 54, new Color32(142, 36, 30, 255), Color.white,
-                    StrikeArt.ScorchBurstIcon, availableWidth);
+                    BurstArt.ScorchBurstIcon, availableWidth);
                 gain.Row.anchoredPosition = new Vector2(-(heat.Size.x + NumberColumnGap) * 0.5f, 0f);
                 heat.Row.anchoredPosition = new Vector2((gain.Size.x + NumberColumnGap) * 0.5f, 0f);
                 size = new Vector2(gain.Size.x + NumberColumnGap + heat.Size.x, Mathf.Max(gain.Size.y, heat.Size.y));
@@ -877,9 +877,9 @@ namespace ValennaBattle
 
             popup.Notice = NewRect("BurstNotice", _overlay);
             popup.NoticeFade = FadeGroup(popup.Notice);
-            Text notice = NewLabel(popup.Notice, ValennaText.IsEnglish ? "Tremor Burst!" : "震颤引爆！",
+            Text notice = NewLabel(popup.Notice, StatusText.IsEnglish ? "Tremor Burst!" : "震颤引爆！",
                 PopupFont(), 25, Gold, Ink, 1.6f);
-            PositionWithIcon(notice, StrikeArt.TremorBurstIcon, 24f, 0f);
+            PositionWithIcon(notice, BurstArt.TremorBurstIcon, 24f, 0f);
             popup.NumberHalfHeight = size.y * 0.5f;
             popup.HalfWidth = Mathf.Max(size.x * 0.5f, (notice.rectTransform.sizeDelta.x + 28f) * 0.5f + 8f);
         }
@@ -915,8 +915,8 @@ namespace ValennaBattle
             if (_stunBadge == null)
             {
                 _stunBadge = NewRect("ValennaStaggered", _overlay);
-                NewIcon(_stunBadge, StrikeArt.StaggerBadge, Vector2.zero, new Vector2(144f, 144f));
-                Text caption = NewLabel(_stunBadge, ValennaText.IsEnglish ? "STAGGERED" : "陷入混乱",
+                NewIcon(_stunBadge, BurstArt.StaggerBadge, Vector2.zero, new Vector2(144f, 144f));
+                Text caption = NewLabel(_stunBadge, StatusText.IsEnglish ? "STAGGERED" : "陷入混乱",
                     PopupFont(), 26, Color.white, Ink, 1.8f);
                 caption.rectTransform.anchoredPosition = new Vector2(0f, 1f);
                 caption.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 12f);
@@ -1027,7 +1027,7 @@ namespace ValennaBattle
             _gaugeFill.enabled = progress > 0f;
             if (progress <= 0f) return;
 
-            bool scorching = ValennaTremor.IsScorching(_target) || _scorching;
+            bool scorching = Tremor.IsScorching(_target) || _scorching;
             Color fill = progress >= 1f ? new Color32(255, 239, 165, 255) :
                 scorching ? new Color32(245, 91, 55, 255) : new Color32(255, 197, 76, 255);
             PlaceGaugeLayer(_gaugeFill, body, view, center - up * (innerHeight * (1f - progress) * 0.5f),

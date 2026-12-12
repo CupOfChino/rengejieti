@@ -102,13 +102,13 @@ namespace ValennaBattle
             return isTremor ? LucioBattle.SkillStatusLayers(source, StrikeProfiles.TremorId, layers) : layers;
         }
 
-        internal static int SpeedDamagePercent(BattleRole source, BattleRole target)
+        internal static int SpeedDamagePerMille(BattleRole source, BattleRole target)
         {
             if (source?.Data == null || target?.Data == null || source == target) return 0;
             var heart = source.GetTraitData(StrikeProfiles.HeartTraitId);
             if (heart?.Config == null || heart.CurrentState != ETraitState.Wake) return 0;
             long difference = (long)source.Data.Speed - target.Data.Speed;
-            return (int)Math.Min(10, Math.Max(0, difference / 10)) * 5;
+            return (int)Math.Min(10, Math.Max(0, difference / 10)) * 25;
         }
 
         private static int NativeLayers(int layers, BuffChangeOption effect, BattleActiveBehaviorData action,

@@ -15,7 +15,7 @@
         "English"
       ],
       "KeyValueTags": {},
-      "ChangeNote": "优化了一些buff效果"
+      "ChangeNote": "0.8.0　共用战斗状态已迁入「自定义播放战斗背景和BGM」，请同步更新至 0.3.0 或更高版本。解鹿改用完整语音。瓦伦希娜「心」的速度差增伤调整为每高 10 点速度增加 2.5%，上限 25%。\n\n0.8.0  Shared combat effects now require Custom Battle Background & BGM 0.3.0 or later. Please update both mods. Sezionatura di Cervo now uses a continuous voice line. Valencina’s Shin now grants 2.5% bonus damage per 10 points of Speed advantage, up to 25%."
     }
   }
 }

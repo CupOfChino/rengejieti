@@ -1,12 +1,4 @@
 {
-  "valenna.damageUp.total": {
-    "zh": "当前普通伤害加成：+{0}%。",
-    "en": "Current normal damage bonus: +{0}%."
-  },
-  "valenna.buff.nextRound": {
-    "zh": "下回合开始时生效。",
-    "en": "Activates at the start of the next round."
-  },
   "valenna.profession": {
     "zh": "蜘蛛巢 拇指父辈",
     "en": "House of Spiders · The Thumb Nursefather"
@@ -131,38 +123,6 @@
     "zh": "预知",
     "en": "Precognition"
   },
-  "valenna.Buff.885131.Des": {
-    "zh": "<color=#A8E96D>[命中时]</color> 各段独立判定暴击。每层提供⁣5%⁤暴击率，上限⁣100%⁤。\n<color=#B3F26E>[暴击时]</color> 本段伤害按⁣1.2倍⁤结算，消耗⁣1层⁤。\n若暴击判定时<color=#EBC556>呼吸法</color>超过⁣10层⁤，本段伤害改为⁣1.4倍⁤，额外消耗⁣1层⁤。\n<color=#55D8EF>[回合结束时]</color> 减少⁣1层⁤。",
-    "en": "<color=#A8E96D>[On Hit]</color> Each hit rolls for a critical independently. Each stack adds 5% critical chance, up to 100%.\n<color=#B3F26E>[On Critical]</color> Deal 1.2 times damage for this hit and spend 1 stack.\nWith more than 10 <color=#EBC556>Poise</color> when you roll for the critical, deal 1.4 times damage and spend 1 additional stack.\n<color=#55D8EF>[Turn End]</color> Lose 1 stack."
-  },
-  "valenna.Buff.885131.Name": {
-    "zh": "呼吸法",
-    "en": "Poise"
-  },
-  "valenna.Buff.885132.Des": {
-    "zh": "<color=#FFA15E>[引爆时]</color> 混乱值增加<color=#FFA15E>震颤</color>层数的一半，向上取整，再消耗⁣1层<color=#FFA15E>震颤</color>⁤。\n引爆前至少有⁣5层<color=#FFA15E>震颤</color>⁤时，额外消耗其三分之一，向下取整，最多⁣3层⁤。\n本次混乱值增量提高⁣25%⁤，向上取整。\n单次增量上限为目标意志的三分之一，向下取整；意志大于零时，上限至少为⁣1点⁤。\n混乱条上限等于目标意志。填满后<color=#D196C7>昏迷</color>⁣1个行动轮⁤，解除后从零开始。\n<color=#D196C7>昏迷</color>期间暂停积累混乱值。\n<color=#55D8EF>[回合结束时]</color> 减少⁣1层⁤。",
-    "en": "<color=#FFA15E>[On Burst]</color> Increase the Stagger meter by half of the <color=#FFA15E>Tremor</color> stacks, rounded up, then consume 1 <color=#FFA15E>Tremor</color>.\nWith at least 5 <color=#FFA15E>Tremor</color> stacks before the burst, consume an additional third of those stacks, rounded down, up to 3 extra stacks.\nThis increases the Stagger gain by 25%, rounded up.\nEach increase is capped at one third of the target's Willpower, rounded down. If Willpower is positive, the cap is at least 1.\nThe Stagger meter fills at the target's Willpower. At full, the target falls into a <color=#D196C7>Coma</color> for 1 action round. Afterward, the meter resets to zero.\nThe meter cannot build while the target is in a <color=#D196C7>Coma</color>.\n<color=#55D8EF>[Turn End]</color> Lose 1 stack."
-  },
-  "valenna.Buff.885132.Name": {
-    "zh": "震颤",
-    "en": "Tremor"
-  },
-  "valenna.Buff.885133.Des": {
-    "zh": "<color=#F35D50>烧伤</color>按<color=#F35D50>燃烧</color>的规则结算。",
-    "en": "This status follows the standard <color=#F35D50>Burn</color> rules."
-  },
-  "valenna.Buff.885133.Name": {
-    "zh": "烧伤",
-    "en": "Burn"
-  },
-  "valenna.Buff.885134.Des": {
-    "zh": "由<color=#FFA15E>震颤</color>转化，保留已有层数。后续施加的<color=#FFA15E>震颤</color>并入此状态。\n<color=#FFA15E>[引爆时]</color> 结算普通<color=#FFA15E>震颤引爆</color>，再造成爆炸伤害。\n爆炸伤害为引爆前<color=#F35D50>燃烧</color>与<color=#FFA15E>震颤</color>总层数的一半。\n引爆前至少有⁣5层<color=#FFA15E>震颤</color>⁤时，爆炸伤害提高⁣25%⁤。最后向下取整。\n额外消耗⁣1层<color=#F35D50>燃烧</color>⁤。\n<color=#55D8EF>[回合结束时]</color> 减少⁣1层⁤。",
-    "en": "Converted from <color=#FFA15E>Tremor</color>. Retains existing stacks and absorbs new <color=#FFA15E>Tremor</color> stacks.\n<color=#FFA15E>[On Burst]</color> Resolve a normal <color=#FFA15E>Tremor Burst</color>, then deal explosion damage.\nExplosion damage equals half of the combined <color=#F35D50>Burn</color> and <color=#FFA15E>Tremor</color> stacks before the burst.\nWith at least 5 <color=#FFA15E>Tremor</color> stacks before the burst, increase this explosion damage by 25%. Round down the result.\nAlso consume 1 <color=#F35D50>Burn</color> stack.\n<color=#55D8EF>[Turn End]</color> Lose 1 stack."
-  },
-  "valenna.Buff.885134.Name": {
-    "zh": "震颤·灼热",
-    "en": "Tremor - Scorch"
-  },
   "valenna.Buff.885135.Des": {
     "zh": "⁣充能上限30层⁤。\n每层使所有检定的⁣成功区间+1⁤。\n<color=#55D8EF>[对抗时]</color> 获得⁣1颗奖励骰⁤。\n<color=#55D8EF>[回合开始]</color> 未过热时，以<color=#8CD6EB>[预知]</color>替换闪避。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索均⁣恢复10层充能⁤。\n<color=#EE827B>[受击时]</color> ⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> ⁣消耗5层充能⁤，获得⁣2颗奖励骰⁤。\n耗尽后转为<color=#8CD6EB>预知眼</color><color=#E77167>·过热</color>。\nBoss 的充能消耗见「boss战——速战速决」。\n\n<color=#B48559><i>“并非像魔法那样预测未来。这只眼睛更接近于通过分析进入视野的一切，预测即将到来的瞬间的计算机。”</i></color>",
     "en": "Maximum charge is 30.\nEach stack of charge increases the success range of all checks by 1.\n<color=#55D8EF>[On Clash]</color> Gain 1 bonus die.\n<color=#55D8EF>[Turn Start]</color> If the <color=#8CD6EB>Eye of Precognition</color> is not overheated, replace your Dodge with [<color=#8CD6EB>Precognition</color>].\n<color=#55D8EF>[Turn Start]</color> Recover 10 charge in combat and exploration.\n<color=#EE827B>[When Hit]</color> Lose 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 5 charge to gain 2 bonus dice.\nAt zero charge, enter <color=#8CD6EB>Eye of Precognition</color><color=#E77167> - Overheat</color>.\nFor the boss charge costs, see Boss Battle - Finish It Quickly.\n\n<color=#B48559><i>\"It does not predict the future through magic. The eye is more like a computer that analyzes everything in its field of view to predict the moment to come.\"</i></color>"
@@ -204,20 +164,12 @@
     "en": "Game Target"
   },
   "valenna.Buff.885140.Des": {
-    "zh": "⁣速度+50⁤。\n战斗技能施加<color=#FFA15E>震颤</color>时，额外施加⁣1层⁤。\n通过战斗技能获得<color=#EBC556>呼吸法</color>时，额外获得⁣1层⁤。\n攻击前，每比目标高⁣10点⁤速度，对其造成的⁣攻击伤害+5%⁤，最高⁣+50%⁤。",
-    "en": "Speed +50.\nWhen a combat skill inflicts <color=#FFA15E>Tremor</color>, inflict 1 extra stack.\nWhen a combat skill grants <color=#EBC556>Poise</color>, gain 1 extra stack.\nBefore attacking, gain +5% attack damage against the target for every 10 points your Speed exceeds theirs, up to +50%."
+    "zh": "⁣速度+50⁤。\n战斗技能施加<color=#FFA15E>震颤</color>时，额外施加⁣1层⁤。\n通过战斗技能获得<color=#EBC556>呼吸法</color>时，额外获得⁣1层⁤。\n攻击前，每比目标高⁣10点⁤速度，对其造成的⁣攻击伤害+2.5%⁤，最高⁣+25%⁤。",
+    "en": "Speed +50.\nWhen a combat skill inflicts <color=#FFA15E>Tremor</color>, inflict 1 extra stack.\nWhen a combat skill grants <color=#EBC556>Poise</color>, gain 1 extra stack.\nBefore attacking, gain +2.5% attack damage against the target for every 10 points your Speed exceeds theirs, up to +25%."
   },
   "valenna.Buff.885140.Name": {
     "zh": "心——瓦伦希娜",
     "en": "Shin (心) - Valencina"
-  },
-  "valenna.Buff.885148.Des": {
-    "zh": "引爆目标的<color=#FFA15E>震颤</color>，每次分别结算。若已转为<color=#F35D50>震颤·灼热</color>，同时结算其爆炸效果。",
-    "en": "Trigger the target's <color=#FFA15E>Tremor Burst</color> and resolve each burst separately. If the status has become <color=#F35D50>Tremor - Scorch</color>, also resolve its explosion."
-  },
-  "valenna.Buff.885148.Name": {
-    "zh": "震颤引爆",
-    "en": "Tremor Burst"
   },
   "valenna.Buff.885150.Des": {
     "zh": "持续8个回合，战斗轮和探索回合均计入。\n<color=#55D8EF>[检定时]</color> 行动获得⁣1颗惩罚骰⁤。",
@@ -226,14 +178,6 @@
   "valenna.Buff.885150.Name": {
     "zh": "醉酒",
     "en": "Drunk"
-  },
-  "valenna.Buff.885153.Des": {
-    "zh": "每层使造成的⁣普通伤害+10%⁤。\n<color=#55D8EF>[回合结束时]</color> 清除全部层数。",
-    "en": "Deal +10% normal damage per stack.\n<color=#55D8EF>[Turn End]</color> Clear all stacks."
-  },
-  "valenna.Buff.885153.Name": {
-    "zh": "伤害强化",
-    "en": "Damage Up"
   },
   "valenna.Buff.885154.Des": {
     "zh": "本次解鹿或<color=#EE827B>处置</color>的最后一段消耗此状态，⁣基础伤害+2⁤。",
@@ -274,14 +218,6 @@
   "valenna.Buff.885204.Name": {
     "zh": "鲜血护盾",
     "en": "Blood Shield"
-  },
-  "valenna.Buff.885205.Des": {
-    "zh": "每层⁣速度-10⁤；不会令速度低于10。\n<color=#55D8EF>[回合结束时]</color> 清除全部层数。",
-    "en": "Speed -10 per stack. Cannot reduce Speed below 10.\n<color=#55D8EF>[Turn End]</color> Clear all stacks."
-  },
-  "valenna.Buff.885205.Name": {
-    "zh": "束缚",
-    "en": "Bind"
   },
   "valenna.Buff.885206.Des": {
     "zh": "<color=#55D8EF>[获得时]</color> 以当时生命值的⁣80%⁤开始战斗。\n受到的负面状态⁣伤害-75%⁤。\n技能施加<color=#FFA15E>震颤</color>时，额外施加⁣1层<color=#FFA15E>震颤</color>⁤。",
@@ -720,8 +656,8 @@
     "en": "Golden Ticket from a Dream"
   },
   "valenna.Trait.885155.Localization_Des": {
-    "zh": "⁣速度+50⁤。\n<color=#55D8EF>[苏醒期间]</color> 战斗技能施加<color=#FFA15E>震颤</color>时，额外施加⁣1层⁤。\n<color=#55D8EF>[苏醒期间]</color> 通过战斗技能获得<color=#EBC556>呼吸法</color>时，额外获得⁣1层⁤。\n<color=#55D8EF>[苏醒期间]</color> 攻击前，每比目标高⁣10点⁤速度，对其造成的⁣攻击伤害+5%⁤，最高⁣+50%⁤。\n\n<color=#B48559><i>“呼……说到底就是按那狂信徒的计划潜入进去，然后大闹一通就行了吧……这样做真能把券券弄回来吗？”</i></color>",
-    "en": "Speed +50.\n<color=#55D8EF>[While Awakened]</color> When a combat skill inflicts <color=#FFA15E>Tremor</color>, inflict 1 extra stack.\n<color=#55D8EF>[While Awakened]</color> When a combat skill grants <color=#EBC556>Poise</color>, gain 1 extra stack.\n<color=#55D8EF>[While Awakened]</color> Before attacking, gain +5% attack damage against the target for every 10 points your Speed exceeds theirs, up to +50%.\n\n<color=#B48559><i>\"Whew... So all we have to do is sneak in according to that zealot's plan and raise hell, huh... Will that really get Ticket back?\"</i></color>"
+    "zh": "⁣速度+50⁤。\n<color=#55D8EF>[苏醒期间]</color> 战斗技能施加<color=#FFA15E>震颤</color>时，额外施加⁣1层⁤。\n<color=#55D8EF>[苏醒期间]</color> 通过战斗技能获得<color=#EBC556>呼吸法</color>时，额外获得⁣1层⁤。\n<color=#55D8EF>[苏醒期间]</color> 攻击前，每比目标高⁣10点⁤速度，对其造成的⁣攻击伤害+2.5%⁤，最高⁣+25%⁤。\n\n<color=#B48559><i>“呼……说到底就是按那狂信徒的计划潜入进去，然后大闹一通就行了吧……这样做真能把券券弄回来吗？”</i></color>",
+    "en": "Speed +50.\n<color=#55D8EF>[While Awakened]</color> When a combat skill inflicts <color=#FFA15E>Tremor</color>, inflict 1 extra stack.\n<color=#55D8EF>[While Awakened]</color> When a combat skill grants <color=#EBC556>Poise</color>, gain 1 extra stack.\n<color=#55D8EF>[While Awakened]</color> Before attacking, gain +2.5% attack damage against the target for every 10 points your Speed exceeds theirs, up to +25%.\n\n<color=#B48559><i>\"Whew... So all we have to do is sneak in according to that zealot's plan and raise hell, huh... Will that really get Ticket back?\"</i></color>"
   },
   "valenna.Trait.885155.Localization_Name": {
     "zh": "心——瓦伦希娜",
@@ -870,14 +806,6 @@
   "valenna.lucio.Buff.885332.Description": {
     "zh": "上限⁣3层⁤。造成的⁣伤害-1⁤，判定⁣成功区间-5⁤，⁣斗殴-10⁤。每层使速度、闪避和运动各⁣-5⁤。\n<color=#55D8EF>[回合结束时]</color> 减少⁣1层⁤。",
     "en": "Maximum 3 stacks. Damage dealt -1, check success range -5, and Brawl -10. Each stack reduces Speed, Dodge, and Sport by 5.\n<color=#55D8EF>[Turn End]</color> Lose 1 stack."
-  },
-  "valenna.lucio.Buff.885333.Name": {
-    "zh": "攻击等级提升",
-    "en": "Offense Level Up"
-  },
-  "valenna.lucio.Buff.885333.Description": {
-    "zh": "每层使普通⁣攻击伤害+1%⁤，每有⁣3层⁤使斗殴判定⁣成功区间+1⁤。\n<color=#55D8EF>[回合结束时]</color> 清空。",
-    "en": "Each stack increases basic attack damage by 1%. Every 3 stacks grant +1 to the Brawl check success range.\n<color=#55D8EF>[Turn End]</color> Remove all stacks."
   },
   "valenna.lucio.Buff.885334.Name": {
     "zh": "逐渐完备的教材",
@@ -1031,22 +959,6 @@
     "zh": "上限⁣3层⁤。每层使自身受到的所有伤害减少⁣1点⁤。\n友方因对抗失败或陷入混乱而即将受到单体攻击时，消耗⁣1层⁤，使用<color=#8CD6EB>「我将守护」</color>替其迎击。优先由层数最高的友方援护，层数相同时由速度最快者援护。\n<color=#55D8EF>[回合结束时]</color> 清空。",
     "en": "Up to 3 stacks. Each stack reduces all damage taken by 1.\nWhen an ally is about to take a single-target hit after losing a clash or while Staggered, spend 1 stack to intercept with I Will Protect. The ally with the most stacks intercepts. Ties go to the faster ally.\n<color=#55D8EF>[Turn End]</color> Remove all stacks."
   },
-  "valenna.lucio.Buff.885336.Name": {
-    "zh": "守护",
-    "en": "Protection"
-  },
-  "valenna.lucio.Buff.885336.Description": {
-    "zh": "每层使受到的普通伤害减少⁣10%⁤。\n<color=#55D8EF>[回合结束时]</color> 清空。",
-    "en": "Each stack reduces ordinary damage taken by 10%.\n<color=#55D8EF>[Turn End]</color> Remove all stacks."
-  },
-  "valenna.lucio.Buff.885337.Name": {
-    "zh": "迅捷",
-    "en": "Haste"
-  },
-  "valenna.lucio.Buff.885337.Description": {
-    "zh": "每层使⁣速度+10⁤。\n<color=#55D8EF>[回合结束时]</color> 清空。",
-    "en": "Each stack grants +10 Speed.\n<color=#55D8EF>[Turn End]</color> Remove all stacks."
-  },
   "valenna.lucio.Buff.885338.Name": {
     "zh": "决斗高潮",
     "en": "Duel Climax"
@@ -1054,14 +966,6 @@
   "valenna.lucio.Buff.885338.Description": {
     "zh": "负面状态，上限⁣5层⁤。达到⁣3层⁤时，⁣速度-10⁤。卢西奥与带有<color=#E76160>决斗高潮</color>的敌人交战时，按其层数获得巴勒莫剑术的加成。",
     "en": "Negative status. Maximum 5 stacks. At 3 or more stacks, Speed -10. Lucio gains Palermo Swordsmanship bonuses based on the stacks of <color=#E76160>Duel Climax</color> on the enemy he engages."
-  },
-  "valenna.lucio.Buff.885339.Name": {
-    "zh": "威力降低",
-    "en": "Power Down"
-  },
-  "valenna.lucio.Buff.885339.Description": {
-    "zh": "每层使造成的⁣伤害-1⁤、对抗判定⁣成功区间-5⁤。\n<color=#55D8EF>[回合结束时]</color> 移除全部层数。",
-    "en": "Each stack reduces damage dealt by 1 and the success range of clash checks by 5.\n<color=#55D8EF>[Turn End]</color> Remove all stacks."
   },
   "valenna.lucio.Item.885316.Name": {
     "zh": "骰子",

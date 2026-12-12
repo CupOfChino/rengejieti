@@ -18,32 +18,6 @@ namespace ValennaBattle
                 await ammo.ChangeLayer(role, StrikeProfiles.MaxAccelBullets - ammo.CurLayer);
         }
 
-        internal static async Task DecayBreath(BattleRole role)
-        {
-            BuffData breath = role.GetBuff(StrikeProfiles.BreathId);
-            if (breath != null && breath.CurLayer > 0 && !breath.DisableBuff)
-                await breath.ChangeLayer(role, -1);
-        }
-
-        internal static BuffData TryCritical(BattleRole source, DamageAdditionalData damageData,
-            DamageSourceRecord record, int damage)
-        {
-            if (!BattleHelper.IsInBattle || damage <= 0 || damageData == null || damageData.IsCritical) return null;
-
-            BattleActiveBehaviorData action = source.CurrentBehaviourData;
-            bool attack = damageData.IsWeaponDamage || (record?.BattleSkill != null &&
-                StrikeSequence.Clips.ContainsKey(record.BattleSkill.Id)) ||
-                (damageData.SourceType == EDamageSourceType.BattleSkill &&
-                 action?.IsRunning == true && action.IsAttackAction);
-            if (!attack) return null;
-
-            BuffData breath = source.GetBuff(StrikeProfiles.BreathId);
-            if (breath == null || breath.DisableBuff || breath.CurLayer <= 0 ||
-                UnityEngine.Random.Range(0, 100) >= Math.Min(breath.CurLayer, 20) * 5) return null;
-
-            return breath;
-        }
-
         [HarmonyPatch(typeof(BuffData), nameof(BuffData.ChangeLayer))]
         private static class KeepEmptyMagazine
         {

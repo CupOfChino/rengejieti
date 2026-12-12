@@ -103,7 +103,8 @@ namespace ValennaBattle
                     if (file == null) continue;
                     string relative = cue.file.Replace('\\', '/');
                     cue.Kind = Classify(relative, subtitles.TryGetValue(relative, out var line));
-                    cue.FinishWithSkill = skillId == 885126 && relative == "其他语气词/4-4（1）.ogg";
+                    cue.FinishWithSkill = skillId == 885126 &&
+                        (relative is "技能音频/解鹿-完整语音.ogg" or "其他语气词/4-4（1）.ogg");
                     cue.LucioVoice = cue.Kind != AudioKind.Effect && ValennaEventAudio.IsLucioRecording(relative);
                     if (line != null)
                         cue.subtitle = line.ForLanguage(cue.subtitle);

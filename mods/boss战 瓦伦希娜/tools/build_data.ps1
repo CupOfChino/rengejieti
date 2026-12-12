@@ -140,7 +140,7 @@ $heartSpeed = [ValennaBattle.StrikeProfiles]::HeartSpeed
 $clashLoss = '[对抗失败] 此技能依然命中目标，造成的攻击伤害-90%，对该目标只能触发1次震颤引爆。'
 $gainFocus = '[使用时] 至少有 2 点理智且未陷入精神衰弱或精神枯竭时，消耗 2 点理智并获得 1 层「望」。'
 $huntExecution = '[处置专属] 此目标受到处置的暴击伤害+50%，受到处置的震颤引爆影响+100%。'
-$heartRules = "速度+${heartSpeed}。", '[苏醒期间] 战斗技能施加震颤时，额外施加1层。', '[苏醒期间] 通过战斗技能获得呼吸法时，额外获得1层。', '[苏醒期间] 攻击前，每比目标高10点速度，对其造成的攻击伤害+5%，最高+50%。' -join "`n"
+$heartRules = "速度+${heartSpeed}。", '[苏醒期间] 战斗技能施加震颤时，额外施加1层。', '[苏醒期间] 通过战斗技能获得呼吸法时，额外获得1层。', '[苏醒期间] 攻击前，每比目标高10点速度，对其造成的攻击伤害+2.5%，最高+25%。' -join "`n"
 foreach ($definition in @(
     @{ Id = 885143; Name = '狩猎时刻'; Desc = (@(
        '[战斗开始时] 随机标记一名敌人为狩猎目标。'
@@ -688,36 +688,14 @@ foreach ($retiredId in 885122, 885123, 885130) {
 }
 
 $stockStatus = Read-Table 'Buff/113'
-$names = '呼吸法', '震颤', '烧伤', '震颤·灼热', '预知眼', '预知眼·过热', '加速弹', '加速的未来', '狩猎目标', '心——瓦伦希娜'
+$names = '预知眼', '预知眼·过热', '加速弹', '加速的未来', '狩猎目标', '心——瓦伦希娜'
 $stackedStatuses = @{
-    885131 = @{ Icon = 'valenna_breath_icon'; Initial = 1; Maximum = 0 }
-    885132 = @{ Icon = 'valenna_tremor_icon'; Initial = 1; Maximum = 0 }
-    885134 = @{ Icon = 'valenna_ignition_icon'; Initial = 0; Maximum = 0 }
     885137 = @{ Icon = 'valenna_accel_bullet_icon'; Initial = 10; Maximum = 10 }
     885138 = @{ Icon = 'valenna_accelerated_future_icon'; Initial = 1; Maximum = 5 }
 }
 for ($index = 0; $index -lt $names.Count; $index++) {
-    $id = 885131 + $index
+    $id = 885135 + $index
     $description = switch ($id) {
-        885131 { ('[命中时] 各段独立判定暴击。每层提供5%暴击率，上限100%。', '[暴击时] 本段伤害按1.2倍结算，消耗1层。', '若暴击判定时呼吸法超过10层，本段伤害改为1.4倍，额外消耗1层。', '[回合结束时] 减少1层。' -join "`n") }
-        885132 { (@(
-            '[引爆时] 混乱值增加震颤层数的一半，向上取整，再消耗1层震颤。'
-            '引爆前至少有5层震颤时，额外消耗其三分之一，向下取整，最多3层。'
-            '本次混乱值增量提高25%，向上取整。'
-            '单次增量上限为目标意志的三分之一，向下取整；意志大于零时，上限至少为1点。'
-            '混乱条上限等于目标意志。填满后昏迷1个行动轮，解除后从零开始。'
-            '昏迷期间暂停积累混乱值。'
-            '[回合结束时] 减少1层。'
-        ) -join "`n") }
-        885133 { '烧伤按燃烧的规则结算。' }
-        885134 { (@(
-            '由震颤转化，保留已有层数。后续施加的震颤并入此状态。'
-            '[引爆时] 结算普通震颤引爆，再造成爆炸伤害。'
-            '爆炸伤害为引爆前燃烧与震颤总层数的一半。'
-            '引爆前至少有5层震颤时，爆炸伤害提高25%。最后向下取整。'
-            '额外消耗1层燃烧。'
-            '[回合结束时] 减少1层。'
-        ) -join "`n") }
         885137 { ('最多储存10发。', '[消耗时] 每段只掷1次射击暗骰。', '检定失败也会扣弹。', '[检定成功时] 本段伤害+10%。', '每消耗1发，获得1层呼吸法。' -join "`n") }
         885139 { ('受到标记者的伤害+20%。', '速度固定为10。', $huntExecution, '处置只能锁定狩猎目标。' -join "`n") }
         ([ValennaBattle.StrikeProfiles]::EyeChargeId) {
@@ -760,11 +738,7 @@ for ($index = 0; $index -lt $names.Count; $index++) {
         $buff.InitLayer = $stacked.Initial
         $buff.MaxLayer = $stacked.Maximum
     }
-    if ($id -in 885132, 885134, 885139) { $buff.BuffEffectType = 2 }
-    if ($id -eq 885133) {
-        $buff.IsShowUI = $false
-        $buff.IconPathReference = (Read-Table 'Buff/104').IconPathReference
-    }
+    if ($id -eq 885139) { $buff.BuffEffectType = 2 }
     if ($id -eq 885140) {
         # 只登记原模组的外观引用，专属特质独立处理数值。
         $heart = (Get-Content -LiteralPath (Join-Path $mod '../自定义心/Project_Depersonal/Assets/Resources/Config/Game/Buff/880901.txt') -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable).Data.value
@@ -812,8 +786,6 @@ foreach ($variant in @(
     Add-Table "Buff/$($buff.Id)" 'BaseSheetData' $buff
 }
 foreach ($definition in @(
-    @{ Id = 885148; Name = '震颤引爆'; Des = '引爆目标的震颤，每次分别结算。若已转为震颤·灼热，同时结算其爆炸效果。'; Visible = $false; Duration = 0
-       Icon = [ordered]@{ ReferenceType = 1007; Key = 'valenna_tremor_burst_icon' } },
     @{ Id = 885150; Name = '醉酒'; Des = ('持续8个回合，战斗轮和探索回合均计入。', '[检定时] 行动获得1颗惩罚骰。' -join "`n"); Visible = $true; Duration = 8
        Icon = $stockStatus.IconPathReference }
 )) {
@@ -828,16 +800,6 @@ foreach ($definition in @(
         Arrts = @(); Events = @()
     })
 }
-
-Add-Table 'Buff/885153' 'BaseSheetData' ([ordered]@{
-    __type = 'MOD.BuffTableData,Assembly-CSharp'
-    Id = 885153; Name = Text-Data '伤害强化'; Des = Text-Data ('每层使造成的普通伤害+10%。', '[回合结束时] 清除全部层数。' -join "`n")
-    IconPathReference = [ordered]@{ ReferenceType = 1007; Key = 'icon_domain_phys_up' }
-    BuffType = 4; BuffEffectType = 1; OverlayType = 1
-    InitLayer = 1; OverrideInitLayer = $true; LayerCount = [ordered]@{ Value = '1' }; MaxLayer = 0; Duration = 0; IsShowUI = $true; IsDeathClear = $true
-    PlayFxInBattle = $false; PlayFxInExplore = $false
-    Arrts = @(); Events = @() # 由领域的物理伤害强化预设生成实例事件。
-})
 
 Add-Table "Buff/$([ValennaBattle.StrikeProfiles]::FocusId)" 'BaseSheetData' ([ordered]@{
     __type = 'MOD.BuffTableData,Assembly-CSharp'

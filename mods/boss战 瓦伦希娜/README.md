@@ -1,5 +1,7 @@
 # boss战 瓦伦希娜
 
+0.8.0 需要自定义播放战斗背景和BGM 0.3.0 以上，保留自定义心依赖。通用状态、引爆跳字和下回合队列由[自定义背景统一处理](../自定义播放战斗背景和BGM/共享战斗状态.md)。角色的技能、装备和专属状态仍在本模组。
+
 ## 文字模组 Boss 战
 
 在开团列表选择「众创模组」，按「文字模组」筛选，找到「拇指大厅 · 瓦伦希娜」。文字剧本最多带三人，选队时无法携带伙伴瓦伦希娜或卢西奥。进本后队长获得 500 材料和 5000 金币。准备页可和黑市商人交易或购置药品。「开始接待」会打开两个入口，选择后可查看该路线的提示，再确认开战或返回。
@@ -101,7 +103,7 @@
 
 ## 给招式配音
 
-处置出手时记录猎物的震颤和燃烧总层数。每层使本次攻击伤害 +10%，加成上限为 +100%，有护甲时上限也随这项加成翻倍。瓦伦希娜的「心」苏醒时，出手前记录双方速度，每快 10 点攻击伤害 +5%，上限 +50%。加速的未来每层为下次主动攻击增伤 5%。
+处置出手时记录猎物的震颤和燃烧总层数。每层使本次攻击伤害 +10%，加成上限为 +100%，有护甲时上限也随这项加成翻倍。瓦伦希娜的「心」苏醒时，出手前记录双方速度，每快 10 点攻击伤害 +2.5%，上限 +25%。加速的未来每层为下次主动攻击增伤 5%。
 
 瓦伦希娜的解象、解鹿和卢西奥的解鹿在真正输掉对抗时仍会命中。每个败方目标单独计算 90% 的攻击伤害减免，整招只对该目标引爆一次。切割攻击第二段按原版规则触发燃烧。5 层结算 5d3 火焰伤害，范围 5–15，平均 10，触发后仍尝试增层至上限 5。
 
@@ -143,7 +145,7 @@
 - 游戏的中文与英文共用同一套角色与战斗表。中文在 `tools/build_data.ps1`，英文在 `tools/english.ps1`。先运行 `build_data.ps1` 生成带键的数据表和 `resource/localization.json`，再运行 `build.ps1`。插件把双语词条注册进游戏原生语言表。副本和幕间通过 `RoleData.ProfessionName` 显示瓦伦希娜的专属职业。
 - `resource/voice-subtitles.json` 按语音 ID 保存双语台词。英文可对照本机《边狱巴士》安装目录的 `LimbusCompany_Data/Assets/Resources_moved/Localize/en/EN_BattleSpeechBubbleDlg-a1c9p3.json`。音轨里自己改写的字幕优先于默认译文。
 
-- 瓦伦希娜的固定心由本模组的 `src/ValennaHeart.cs` 约束。按伙伴编号 885101 识别幕间操作和战斗模型，心气焰位于模型挂点的局部坐标 (0, 0)。旧档速度按特质来源更新。特质 885155 与状态 885140 在 `tools/build_data.ps1` 共用说明，速度只由特质提供。伤害强化的当前总加成取自领域的运行时预设，显示入口是 `src/ValennaDomainDamage.cs`。
+- 瓦伦希娜的固定心由本模组的 `src/ValennaHeart.cs` 约束。按伙伴编号 885101 识别幕间操作和战斗模型，心气焰位于模型挂点的局部坐标 (0, 0)。旧档速度按特质来源更新。特质 885155 与状态 885140 在 `tools/build_data.ps1` 共用说明，速度只由特质提供。伤害强化的当前总加成取自领域的运行时预设，显示入口是 前置的 `src/StatusDamageUp.cs`。
 - 技能代码可通过 `ValennaNextRoundBuffs.Queue(source, target, buffId, applications: 1)` 将任意已注册 Buff 排到下回合。`applications` 表示调用原生附加流程的次数，叠层、替换、免疫与持续时间均由对应 Buff 处理。可见 Buff 的待生效图标出现在战场角色状态栏，当前已有同名 Buff 时分别显示生效层数与待生效层数。
 
 - 状态悬浮框的宽度取自带图标的原文，高度取自断行后的正文，入口在 `src/ValennaRuleVisuals.cs`。技能警示等级统一在 `src/ValennaWarningArt.cs` 映射。解鹿和解象用二级，处置和预知用三级。两级的徽标与滚动条原图均可在桌面的「主线战斗9-42」网页资源目录找到。
@@ -152,7 +154,7 @@
 - `src/ValennaPlugin.cs` 入战补齐专属招式，从 `BattleActiveBehaviorData.TriggeOptionEffect` 的成功事件接入演出。在原生攻击栏创建按钮前按当前行动槽选中角色的特质筛选。
 - `src/ValennaPrescience.cs` 按敌方单次 `BattleActiveBehaviorData.Run()` 处理闪避链，在原版掷骰前计算奖励或惩罚骰。在战斗轮和探索时钟事件中回层。`tools/build_data.ps1` 登记两个叠层状态。
 - `src/ValennaEyeEquipment.cs` 在剧本与战斗入口发放预知眼，使用原版穿戴流程。`src/AcceleratedFuture.cs` 记录闪避叠层和技能加值，主动伤害与消耗通过 `ValennaPrescience.cs` 的行动和实际扣血入口。
-- `src/ValennaHunt.cs` 记录狩猎轮次、筛选处置目标及其终结技边框。`src/ValennaTremor.cs` 处理震颤引爆、原生昏迷和模型右侧的混乱条。`tools/HuntingMarkArt.cs` 读取双剑对照图生成剑身和独立红光。
+- `src/ValennaHunt.cs` 记录狩猎轮次、筛选处置目标及其终结技边框。前置的 `src/Tremor.cs` 处理震颤引爆、原生昏迷和模型右侧的混乱条。`tools/HuntingMarkArt.cs` 读取双剑对照图生成剑身和独立红光。
 - `src/ValennaKit.cs` 在幕间刷新伙伴库时补齐旧伙伴，管理剧本补给。原版会在主角和每位随行伙伴进本时分别触发 `EnterModule`，`src/ValennaEyeEquipment.cs` 按该角色穿戴预知眼，并在读取旧剧本存档后补齐瓦伦希娜。`src/ValennaBattleStatus.cs` 负责加速弹与呼吸法，`src/CriticalDamageNumbers.cs` 单独调整一次命中的伤害数字。
 - `src/StrikeSequence.cs` 负责位移、姿势切换、命中和回位。`src/StrikeEffects.cs` 负责放置刀光、火星、残影与枪刃闪光。比例以人物模型在战斗中的身高计算。
 - `src/ValennaPoses.cs` 记录单图文件名、脚下落点和眼、剑鞘口、铳剑口的像素坐标。`ValennaAppearance.cs` 用每单位 550 像素统一导入动作，待机包围盒高约 0.87，接近海琳娜和原版调查员约 0.77 到 0.88 的范围。`tools/build_presentation.ps1` 的 `Model-Clip` 记录分镜，编译生成的 `pose-pivots.json` 供浏览器共享锚点。

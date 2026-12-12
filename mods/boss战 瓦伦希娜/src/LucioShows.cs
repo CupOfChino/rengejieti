@@ -1,3 +1,4 @@
+using CustomBattleBg.Status;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -259,17 +260,17 @@ namespace ValennaBattle
 
             internal bool Connected(BattleRole target) => _attack.Connected(target);
 
-            internal ValennaTremor.BurstFeedback Send()
+            internal Tremor.BurstFeedback Send()
             {
                 int index = _sent++;
                 var feedback = LucioAttack.IsBurstContact(_attack.Skill.Id, index)
-                    ? new ValennaTremor.BurstFeedback(_attack.Actor, _victims, synchronizeDamage: true) : null;
+                    ? new Tremor.BurstFeedback(_attack.Actor, _victims, synchronizeDamage: true) : null;
                 for (int i = 0; i < _victims.Length; i++)
                     _pending[i] = HitAfter(_pending[i], _victims[i], index, feedback);
                 return feedback;
             }
 
-            private async Task HitAfter(Task previous, BattleRole target, int index, ValennaTremor.BurstFeedback feedback)
+            private async Task HitAfter(Task previous, BattleRole target, int index, Tremor.BurstFeedback feedback)
             {
                 try
                 {

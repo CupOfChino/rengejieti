@@ -423,7 +423,7 @@ namespace CustomBattleBg
             return false;
         }
 
-        private static BuffTableData Build(DomainProfile p, int kind, int id)
+        internal static BuffTableData Build(DomainProfile p, int kind, int id)
         {
             if (kind == KindStatus)
             {

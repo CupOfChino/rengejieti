@@ -207,10 +207,17 @@ namespace ValennaBattle
             }
         }
 
-        internal void BeginSweep(StrikeCue cue, Vector3 center, float startAngle, float endAngle, float age, bool execution)
+        internal void BeginSweep(StrikeCue cue, Vector3 center, float startAngle, float endAngle, float age,
+            bool execution, Func<Vector3> followPass = null)
         {
             if (HasTextured)
             {
+                if (cue.TwinThrust)
+                {
+                    Vector3 back = center - (_right * 0.73f + _up * 0.17f) * _height;
+                    PlayFrames("尖端背后粉色卷风", StrikeArt.CuttingWind, () => back,
+                        3.25f, 3.04f, 14f, -age, 2, new Color(1f, 0.81f, 0.88f, 0.82f), 2.55f);
+                }
                 if (cue.Pose == "valenna_cut_crosscut")
                 {
                     Vector3 origin = center + (_right * 0.06f - _up * 0.06f) * _height;
@@ -221,15 +228,15 @@ namespace ValennaBattle
                 SweepShape shape = cue.SweepStyle ?? StrikeProfiles.Shape(cue.Beat);
                 Sprite[] mainBlade = execution ? StrikeArt.ExecutionSweep : cue.Pose switch
                 {
-                    "valenna_elephant_prepare" or "valenna_bullet_recoil" => StrikeArt.Sweep,
+                    "valenna_elephant_prepare" or "valenna_bullet_recoil" or "valenna_point_recoil" => StrikeArt.Sweep,
                     "valenna_cut_crosscut" or "valenna_cut_rise" or "valenna_deer_open" or "valenna_deer_raise"
-                        or "valenna_elephant_sweep" => StrikeArt.PeakSweep,
+                        or "valenna_elephant_sweep" or "valenna_rabbit_open" or "valenna_rabbit_sweep" => StrikeArt.PeakSweep,
                     _ when cue.TwinThrust => StrikeArt.TwinThrustSweep,
                     _ => StrikeArt.AttackSweep
                 };
                 SweepSprite(SweepOrigin(center, shape), shape, cue.Scale, Color.white, -age,
                     tailExtension: cue.PauseAfter ? StrikeProfiles.BeatPause : 0f,
-                    frames: mainBlade);
+                    frames: mainBlade, followPass: followPass);
                 if (cue.CompanionSweep is SweepShape companion)
                 {
                     SweepSprite(SweepOrigin(center, companion), companion, cue.Scale,
@@ -398,15 +405,6 @@ namespace ValennaBattle
                 4f, StrikeProfiles.ExecutionInsertPoseTime - 0.02f, 3, new Color(1f, 0.66f, 0.62f, 0.81f), 1.39f, reverse: true);
         }
 
-        internal void LongThrustWind(Vector3 center, float scale, float age)
-        {
-            if (!HasTextured) return;
-            var wind = new SweepShape(52f, 1.02f, 0.79f, mirrorX: true, elevation: 0.12f,
-                forward: -0.17f, travel: 0.39f, turn: 19f, motionTime: 0.17f, speed: 1.85f);
-            SweepSprite(SweepOrigin(center, wind), wind, scale, new Color(1f, 0.66f, 0.60f, 0.86f), -age,
-                tailExtension: StrikeProfiles.BeatPause);
-        }
-
         internal void PinBlade(SpriteRenderer body, Vector3 contact, float scale)
         {
             if (!HasTextured) return;
@@ -533,15 +531,6 @@ namespace ValennaBattle
                 11f, StrikeProfiles.ElephantWindDelay, 2, Color.white, speed);
         }
 
-        internal void TwinThrust(Vector3 origin, Vector3 hit, float scale, float age)
-        {
-            if (!HasTextured) return;
-            Vector3 center = Vector3.Lerp(origin, hit, 0.58f) + _right * (_height * 0.42f);
-            PlayFrames("一长一短双刺", StrikeArt.TwinThrust, () => center,
-                StrikeProfiles.TwinWidth * scale, StrikeProfiles.TwinHeight * scale,
-                2f, -age, 8, Color.white);
-        }
-
         internal void BeginStraight(StrikeCue cue, Vector3 origin, Vector3 hit, Vector3 direction, float age)
         {
             if (!HasTextured) return;
@@ -593,6 +582,12 @@ namespace ValennaBattle
                         ExecutionBlastWind(hit, scale);
                     }
                 }
+            }
+
+            if (cue.TwinThrust || cue.Pose == "valenna_point_pass")
+            {
+                PointImpact(hit, scale, cue.LongThrust);
+                return;
             }
 
             if (cue.Ring)
@@ -674,7 +669,7 @@ namespace ValennaBattle
 
         private void SweepSprite(Vector3 center, SweepShape shape, float scale, Color color, float delay,
             bool companion = false, float tailExtension = 0f, Sprite[] frames = null, Func<Vector3> startAt = null,
-            float fadeFrom = 1f, Vector3 stride = default, float strideTime = 0f)
+            float fadeFrom = 1f, Vector3 stride = default, float strideTime = 0f, Func<Vector3> followPass = null)
         {
             frames ??= companion ? StrikeArt.Companion : StrikeArt.Sweep;
             SpriteRenderer image = NewSprite(companion ? "错时副刃" : "流动刀光与余弧", frames[0], companion ? 4 : 3);
@@ -684,6 +679,8 @@ namespace ValennaBattle
             float span = StrikeProfiles.SweepSpan * scale;
             float duration = frames.Length * StrikeProfiles.SweepInterval / shape.Speed;
             Vector3 drift = (_right * shape.Travel + _up * shape.Lift) * _height;
+            Vector3 passStart = followPass?.Invoke() ?? Vector3.zero;
+            Vector3 passOffset = Vector3.zero;
             Place(image, center, span * shape.Width, span * shape.Height, shape.Angle);
             Add(image.gameObject, duration + tailExtension, t =>
             {
@@ -699,7 +696,13 @@ namespace ValennaBattle
                 float eased = Mathf.SmoothStep(0f, 1f, elapsed / shape.MotionTime);
                 // 短突进的主刃和错时副刃都走到落点，余弧从收刀处散掉。
                 float carried = strideTime > 0f ? Mathf.SmoothStep(0f, 1f, (elapsed + delay) / strideTime) : 0f;
-                Place(image, center + drift * eased + stride * carried, span * shape.Width, span * shape.Height,
+                // 解兔和尖端的红弧随穿身，靶点切痕和已伸出的刺线留在原处。定势后锁住余风。
+                if (followPass != null)
+                {
+                    passOffset = followPass() - passStart;
+                    if (elapsed >= 0.52f) followPass = null;
+                }
+                Place(image, center + drift * eased + stride * carried + passOffset, span * shape.Width, span * shape.Height,
                     shape.Angle + shape.Turn * eased);
             }, delay);
         }

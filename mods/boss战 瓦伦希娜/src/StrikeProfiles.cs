@@ -204,6 +204,7 @@ namespace ValennaBattle
         public const float DrawTime = 0.24f * PlaybackRate;
         public const float ApproachTime = 0.26f;
         public const float CutApproachTime = 0.08f;
+        public static float ApproachDuration(int id) => id == 885121 ? CutApproachTime : ApproachTime;
         public const float BeatPause = 0.20f * PlaybackRate;
         public const float ExecutionOpeningTime = 0.80f * PlaybackRate;
         public const float ExecutionOpeningTail = 0.30f * PlaybackRate;
@@ -304,17 +305,26 @@ namespace ValennaBattle
                         sweepStyle: new SweepShape(17f, 1.01f, 1.03f, elevation: 0.03f, speed: 1.12f,
                             mirrorX: true, forward: -0.03f, travel: -0.12f, lift: 0.05f, turn: -14f))
                 }),
-            new StrikeShow(885124, "尖端打击", "首段突刺后后仰蓄势，再接两段直刺。",
+            new StrikeShow(885124, "尖端打击", "交替连刺，收剑回旋，再平刺穿身。",
                 new[] {
-                    new StrikeCue(StrikeBeat.Thrust, 0.14f, 0.40f, 1.04f, ring: true, twinThrust: true, motionFlashFrames: 3,
-                        sweepLead: 0.100f,
-                        sweepStyle: new SweepShape(-27f, 1.29f, 0.81f, true, elevation: 0.15f, speed: 1.20f,
-                            mirrorX: true, forward: 0.08f, travel: 0.36f, turn: 17f)),
-                    new StrikeCue(StrikeBeat.Thrust, 0.17f, 0.06f, 0.91f, damage: false,
-                        pose: "valenna_point_recoil", preparation: 0.12f, sweep: false, raisedBlade: true,
-                        thrustTravel: -0.24f),
-                    new StrikeCue(StrikeBeat.Thrust, 0.15f, 0.34f, 1.20f, ring: true, sweep: false, raisedBlade: true,
+                    // 792–817 帧，弧顶从背后翻过帽檐，刺线从弧的开口穿出。
+                    new StrikeCue(StrikeBeat.Thrust, 0.14f, 0.31f, 1.04f, twinThrust: true, motionFlashFrames: 3,
+                        sweepLead: 0.112f,
+                        sweepStyle: new SweepShape(-88f, 0.58f, 1.61f, true, elevation: 0.22f, speed: 1.14f,
+                            mirrorX: true, forward: -0.22f, travel: 0.08f, lift: -0.14f, turn: 16f, motionTime: 0.28f)),
+                    // 原片 820–827 帧是回身带刃，靶点只剩上一刺的尾光。
+                    new StrikeCue(StrikeBeat.Rising, 0.17f, 0.06f, 0.91f, damage: false,
+                        pose: "valenna_point_recoil", sweepLead: 0.15f,
+                        sweepStyle: new SweepShape(-65f, 0.82f, 0.85f, true, elevation: 0.04f, speed: 1.87f,
+                            mirrorX: true, forward: 0.02f, travel: 0.10f, turn: -67f, motionTime: 0.20f),
+                        companionDelay: 0.036f,
+                        companionSweep: new SweepShape(-18f, 1.02f, 0.27f, elevation: -0.13f, speed: 1.63f,
+                            forward: 0.29f, travel: 0.09f, lift: 0.15f, turn: 40f, motionTime: 0.18f)),
+                    new StrikeCue(StrikeBeat.Thrust, 0.15f, 0.34f, 1.20f, raisedBlade: true,
                         pose: "valenna_point_pass", longThrust: true, passDistance: 0.89f, passMoveTime: 0.49f * (10f / 24f),
+                        sweepLead: 0.042f,
+                        sweepStyle: new SweepShape(-84f, 0.60f, 1.18f, true, elevation: 0.13f, speed: 2.08f,
+                            mirrorX: true, forward: -0.23f, travel: 0.09f, lift: -0.08f, turn: 22f, motionTime: 0.22f),
                         pauseBeforePose: "valenna_thrust_brace", pauseAfter: true, motionFlashFrames: 2)
                 }),
             new StrikeShow(885127, "我很乐意用这颗子弹把你贯穿", "首刺和两次枪刃直闪结算伤害，最后冲出一圈红金余光。",
@@ -339,22 +349,23 @@ namespace ValennaBattle
                 }),
             new StrikeShow(RabbitId, "解兔", "起手环斩，压低扫过，接窄长的穿刺。",
                 new[] {
-                    new StrikeCue(StrikeBeat.Orbit, 0.14f, 0.10f, 0.86f, damage: false, pose: "valenna_rabbit_open",
-                        sweepStyle: new SweepShape(-36f, 1.32f, 1.02f, true, elevation: 0.13f, speed: 1.72f,
-                            mirrorX: true, forward: 0.01f, travel: 0.24f, turn: 34f, motionTime: 0.115f),
-                        sweepLead: 0.113f, companionDelay: 0.029f,
-                        companionSweep: new SweepShape(13f, 1.37f, 0.49f, elevation: -0.22f, speed: 1.24f,
-                            forward: 0.18f, travel: 0.34f, lift: -0.05f, turn: -9f, motionTime: 0.13f)),
+                    new StrikeCue(StrikeBeat.Orbit, 0.14f, 0.10f, 0.86f,
+                        damage: false, pose: "valenna_rabbit_open",
+                        sweepStyle: new SweepShape(-45f, 1.12f, 0.91f, true, elevation: 0.09f, speed: 1.80f,
+                            mirrorX: true, forward: -0.03f, travel: -0.12f, turn: 48f, motionTime: 0.19f),
+                        sweepLead: 0.138f, companionDelay: 0.047f,
+                        companionSweep: new SweepShape(19f, 1.13f, 0.54f, elevation: -0.14f, speed: 1.12f,
+                            forward: -0.06f, travel: 0.12f, lift: -0.07f, turn: -8f, motionTime: 0.16f)),
                     new StrikeCue(StrikeBeat.Crosscut, 0.16f, 0.26f, 1.16f, pose: "valenna_rabbit_sweep", motionFlashFrames: 3,
-                        sweepLead: SweepPoseLead,
-                        sweepStyle: new SweepShape(24f, 1.38f, 0.53f, elevation: -0.20f, speed: 1.18f,
-                            mirrorX: true, forward: 0.09f, travel: 0.38f, lift: -0.13f, turn: -21f, motionTime: 0.115f)),
+                        sweepLead: 0.111f,
+                        sweepStyle: new SweepShape(22f, 1.24f, 0.52f, elevation: -0.13f, speed: 1.12f,
+                            forward: -0.12f, travel: 0.23f, lift: -0.085f, turn: -14f, motionTime: 0.14f)),
                     new StrikeCue(StrikeBeat.Thrust, 0.18f, 0.41f, 1.16f, ring: true, passDistance: 0.85f,
                         passMoveTime: 0.59f * (18f / 27f),
                         pose: "valenna_rabbit_pass", pauseBeforePose: "valenna_rabbit_brace", pauseAfter: true, motionFlashFrames: 4,
                         sweepLead: SweepPoseLead,
-                        sweepStyle: new SweepShape(22f, 1.19f, 0.85f, true, elevation: 0.19f,
-                            mirrorX: true, forward: 0.10f, travel: 0.29f, lift: 0.10f, turn: 14f))
+                        sweepStyle: new SweepShape(-16f, 1.10f, 0.76f, true, elevation: 0.13f, speed: 1.32f,
+                            mirrorX: true, forward: -0.06f, travel: 0.12f, lift: 0.07f, turn: 32f))
                 }),
             new StrikeShow(885126, "解鹿", "交替换向连斩，金环落在靶点，最后扩成一轮大弧。",
                 new[] {

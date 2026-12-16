@@ -208,6 +208,23 @@ namespace ValennaBattle
                     __result = Task.CompletedTask;
                     return false;
                 }
+                // 原版已判定闪避可以反击。只借用测量的回击段，保留原版触发次数和黑手套限制。
+                // 按槽进行的斗殴已在上方排除。不要在此消耗槽、发放援护或重做守方对抗。
+                if (__1 != null && rolls?.Action.Self == __1 && LucioShows.IsFighter(__0) &&
+                    rolls.Defences?.Exists(die => die != null && die.Role == __0 && !die.IsNoRoll &&
+                        die.OriginExtraAttr == ERoleExtraAttribute.Dodge &&
+                        die.Result.GetLevel() >= EDiceResult.Success.GetLevel()) == true)
+                {
+                    __result = Task.CompletedTask;
+                    if (!rolls.IsCurrent || !CanAct(rolls.Fight, __0) || !LucioBattle.IsPresent(__1) ||
+                        __0.IsAlly == __1.IsAlly) return false;
+                    if (__1.EnableExtraCheck && BattleHelper.GetExtraVaule(ERoleExtraAttribute.Dodge, __0.Data) <
+                        BattleHelper.GetSkillVaule(EExploreSkill.Combat, __1.Data)) return false;
+
+                    ValennaPlugin.Instance.Report("卢西奥普通闪避反击，以剑锋测量");
+                    __result = LucioShows.PlayCounter(__0, __1, weakened: false);
+                    return false;
+                }
                 if (!CanReact(BattleHelper.FightContent, __0) || !LucioBattle.IsPresent(__1) ||
                     __0.IsAlly == __1.IsAlly || !RoundStance(BattleHelper.FightContent, __0).TrySpend()) return true;
                 if (rolls?.Action.Self == __1) rolls.Countered.Add(__0);

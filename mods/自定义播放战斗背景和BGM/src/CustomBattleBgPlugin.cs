@@ -16,7 +16,7 @@ using HarmonyLib;
 
 namespace CustomBattleBg
 {
-    [BepInPlugin(Guid, "自定义播放战斗背景和BGM", "0.3.0")]
+    [BepInPlugin(Guid, "自定义播放战斗背景和BGM", "0.3.1")]
     public class CustomBattleBgPlugin : BaseUnityPlugin
     {
         public const string Guid = "codex.depersonal.custombattlebg";

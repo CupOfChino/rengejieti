@@ -252,7 +252,8 @@ $model.AnimationList = @(
             Model-Clip $pose $false $opening.FrameTime @('idle','draw') @($opening.GripFrames, ($opening.Frames - $opening.GripFrames))
         }
     }
-    (Model-Clip 'valenna_dash' $true 0.07 @('dash1', 'dash2'))
+    # 通用近身用 mov.png。切割攻击保留原本的 skill1_3，出刀后的换姿独立处理。
+    (Model-Clip 'valenna_dash' $true 0.07 @('dash1'))
     (Model-Clip 'valenna_cut_approach' $false ([ValennaBattle.StrikeProfiles]::CutApproachTime) @('dash2'))
     (Model-Clip 'valenna_rise' $false 0.05 @('dash2', 'rise', 'rise_end') @(1, 2, 9))
     (Model-Clip 'valenna_cut_rise' $false 0.04 @('dash2','rise') @(1, 12))
@@ -272,8 +273,8 @@ $model.AnimationList = @(
     (Model-Clip 'valenna_elephant_spin' $false 0.019 @('rise','cross','finish_spin') @(4, 3, 2))
     (Model-Clip 'valenna_elephant_sweep' $false 0.0188 @('finish_low','finish_turn','cross','cross_out1','cross_out2') @(4, 4, 3, 1, 45))
     (Model-Clip 'valenna_orbit' $false 0.06 @('finish_cut', 'finish_turn', 'finish_guard') @(1, 2, 8))
-    (Model-Clip 'valenna_thrust' $false 0.02 @('aim','aim_double','aim','aim_double','aim') @(4, 4, 4, 4, 11))
-    (Model-Clip 'valenna_point_recoil' $false 0.025 @('aim','thrust_out2') @(1, 9))
+    (Model-Clip 'valenna_thrust' $false 0.018 @('aim','aim_double','aim','aim_double','aim') @(4, 4, 4, 4, 9))
+    (Model-Clip 'valenna_point_recoil' $false 0.023 @('thrust_out1','thrust_out2') @(3, 7))
     (Model-Clip 'valenna_thrust_brace' $false ([ValennaBattle.StrikeProfiles]::BeatPause) @('cross'))
     (Model-Clip 'valenna_rabbit_brace' $false ([ValennaBattle.StrikeProfiles]::BeatPause) @('finish_spin'))
     (Model-Clip 'valenna_point_pass' $false 0.03 @('cross','aim') @(1, 16))

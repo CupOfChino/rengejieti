@@ -13,9 +13,13 @@ namespace ValennaBattle
             {
                 // 890 帧，压低扫过后另一侧刀锋转入低位。
                 case "valenna_rabbit_sweep":
-                    TurnSweep(center, cue.Scale * 0.90f, 0.168f, 0.91f,
-                        new SweepShape(-54f, 1.14f, 0.64f, elevation: -0.18f, speed: 2.08f,
-                            mirrorX: true, forward: 0.02f, travel: 0.22f, lift: -0.05f, turn: 36f, motionTime: 0.12f));
+                    TurnSweep(center, cue.Scale * 0.94f, 0.115f, 0.98f,
+                        new SweepShape(-64f, 1.03f, 0.72f, true, elevation: 0.04f, speed: 1.52f,
+                            forward: -0.08f, travel: 0.15f, lift: -0.10f, turn: 36f, motionTime: 0.16f));
+                    // 原片 886–889 帧两刃交会时的短闪，随低扫出现，固定在交点。
+                    PlayFrames("解兔低扫交刃金闪", StrikeArt.Sheath,
+                        () => center() + (_right * 0.32f - _up * 0.24f) * _height,
+                        1.65f, 0.48f, 24f, 0.09f, 6, Core, 2.55f);
                     break;
                 // 996–997 帧，低身回转后从另一侧翻起，接末段的横刃。
                 case "valenna_deer_spin":

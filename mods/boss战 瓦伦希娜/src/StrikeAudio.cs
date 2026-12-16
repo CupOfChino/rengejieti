@@ -50,7 +50,6 @@ namespace ValennaBattle
             [JsonIgnore] public AudioClip Clip;
             [JsonIgnore] public AudioKind Kind;
             [JsonIgnore] public bool LucioVoice;
-            [JsonIgnore] public bool FinishWithSkill;
         }
 
         private enum AudioKind { Effect, Utterance, Dialogue }
@@ -76,7 +75,6 @@ namespace ValennaBattle
         private int _next;
         private bool _disposed;
         private double _tailEndsAt;
-        private double _synchronizedVoiceEndsAt;
 
         internal async Task Load(int skillId, Func<bool> canAnimate, BattleRole speaker)
         {
@@ -103,8 +101,6 @@ namespace ValennaBattle
                     if (file == null) continue;
                     string relative = cue.file.Replace('\\', '/');
                     cue.Kind = Classify(relative, subtitles.TryGetValue(relative, out var line));
-                    cue.FinishWithSkill = skillId == 885126 &&
-                        (relative is "技能音频/解鹿-完整语音.ogg" or "其他语气词/4-4（1）.ogg");
                     cue.LucioVoice = cue.Kind != AudioKind.Effect && ValennaEventAudio.IsLucioRecording(relative);
                     if (line != null)
                         cue.subtitle = line.ForLanguage(cue.subtitle);
@@ -323,7 +319,6 @@ namespace ValennaBattle
                     // 给最后一个混音缓冲留出时间，再销毁解码后的 Clip。
                     double endsAt = AudioSettings.dspTime + clip.length;
                     _tailEndsAt = Math.Max(_tailEndsAt, endsAt + 0.05);
-                    if (cue.FinishWithSkill) _synchronizedVoiceEndsAt = endsAt;
                     if (!string.IsNullOrEmpty(cue.subtitle))
                     {
                         IDisposable caption = StrikeVoiceCaption.Show(_speaker, cue.subtitle, clip.length);
@@ -335,15 +330,6 @@ namespace ValennaBattle
                     ValennaPlugin.Instance.Warn($"瓦伦希娜音效播放失败。{error.Message}");
                 }
             }
-        }
-
-        internal float SynchronizedVoiceRemaining =>
-            (float)Math.Max(0, _synchronizedVoiceEndsAt - AudioSettings.dspTime);
-
-        internal async Task WaitSynchronizedVoice(Func<bool> canContinue)
-        {
-            while (!_disposed && canContinue() && AudioSettings.dspTime < _synchronizedVoiceEndsAt)
-                await new WaitForEndOfFrame();
         }
 
         internal async Task FinishTail(Func<bool> canContinue)

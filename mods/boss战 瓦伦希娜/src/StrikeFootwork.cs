@@ -13,14 +13,14 @@ namespace ValennaBattle
         // 单位为人物身高，正数朝向对手。仅在真正显示了另一张切图时取一步。
         internal static float Step(string action, string previous, string current)
         {
-            if (current == previous) return 0f;
+            if (current == previous || action == "valenna_rabbit_open") return 0f;
             return current switch
             {
                 "valenna_pose_aim_double" => 0.15f,
                 "valenna_pose_aim" when previous == "valenna_pose_aim_double" => -0.055f,
                 "valenna_pose_aim" => 0.11f,
                 "valenna_pose_thrust_out1" => -0.06f,
-                "valenna_pose_thrust_out2" when action == "valenna_point_recoil" => -0.20f,
+                "valenna_pose_thrust_out2" when action == "valenna_point_recoil" => -0.14f,
                 "valenna_pose_thrust_out2" => -0.12f,
                 "valenna_pose_finish_guard" => -0.065f,
                 "valenna_pose_finish_turn" => -0.075f,

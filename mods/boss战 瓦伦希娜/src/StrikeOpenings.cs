@@ -43,7 +43,7 @@ namespace ValennaBattle
         {
             float duration = StrikeProfiles.ReturnTime + StrikeProfiles.ReturnAfterglow;
             if (!show.Charged)
-                duration += show.Id == 885121 ? StrikeProfiles.CutApproachTime : StrikeProfiles.ApproachTime;
+                duration += StrikeProfiles.ApproachDuration(show.Id);
 
             foreach (StrikeCue cue in show.Cues)
             {

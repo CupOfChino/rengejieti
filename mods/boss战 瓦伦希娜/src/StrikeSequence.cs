@@ -189,17 +189,8 @@ namespace ValennaBattle
                 StrikeOpenings opening = StrikeOpenings.For(_show);
                 StrikeCue first = _show.Cues[0];
                 float drawTime = opening.Duration;
-                float approachTime = _show.Id == 885121 ? StrikeProfiles.CutApproachTime : StrikeProfiles.ApproachTime;
-                if (_show.Id == 885126)
-                {
-                    // 先播完整台词。留够连斩和回位的时间再拔剑，各刀和原有音效仍使用原时钟。
-                    _audio.Advance(0f);
-                    float animationTime = drawTime + approachTime + _show.Cues.Sum(cue => cue.Windup + cue.Hold) +
-                        StrikeProfiles.ReturnTime + (_effects.HasTextured ? StrikeProfiles.ReturnAfterglow : 0f);
-                    while (CanAnimate() && _audio.SynchronizedVoiceRemaining > animationTime / StrikeProfiles.PlaybackRate)
-                        await new WaitForEndOfFrame();
-                    if (!CanAnimate()) return;
-                }
+                float approachTime = StrikeProfiles.ApproachDuration(_show.Id);
+                // 解鹿的整句台词由首个 Animate 在第 0 帧起播，拔剑、连斩和回位都走分镜时钟。
                 TryPose(_source.Model, StrikeProfiles.OpeningPose(_show), "valenna_draw", "battle_idle", "idle");
                 _effects.Prime(body, opening);
                 if (_show.Charged)
@@ -237,6 +228,7 @@ namespace ValennaBattle
                 }
                 else
                 {
+                    // 解兔也先走通用冲步，到近身位后才立剑起环。
                     TryPose(_source.Model, StrikeProfiles.ApproachPose(_show), "move");
                     _effects.LeadCue(first, () => _source.Center, approachTime);
                     if (!await Animate(approachTime, t =>
@@ -263,13 +255,6 @@ namespace ValennaBattle
                 TryPose(_source.Model, StrikeProfiles.ReturnPose(_show), "valenna_recover", "move", "walk");
                 float returnTime = StrikeProfiles.ReturnTime;
                 float afterglow = _effects.HasTextured ? StrikeProfiles.ReturnAfterglow : 0f;
-                float voiceTime = _audio.SynchronizedVoiceRemaining * StrikeProfiles.PlaybackRate;
-                if (voiceTime > 0f)
-                {
-                    float ratio = voiceTime / (returnTime + afterglow);
-                    returnTime *= ratio;
-                    afterglow *= ratio;
-                }
                 completed = await Animate(returnTime, t =>
                 {
                     _source.Move(Vector3.Lerp(fromSource, _source.OriginalWorld, Ease(t)));
@@ -284,16 +269,8 @@ namespace ValennaBattle
                 // 最后一击击倒目标时，受击动作可以提前结束，已经起播的音效仍有尾音。
                 bool finishedWithDefeat = _finalImpactStarted && !_pendingImpact.IsFaulted &&
                     !_pendingImpact.IsCanceled && _target.Role.IsDeath && CanHit(_source.Role);
-                try
-                {
-                    if (completed || finishedWithDefeat)
-                        await _audio.WaitSynchronizedVoice(() => CanContinueBattle(_fight) && CanHit(_source.Role));
-                }
-                finally
-                {
-                    try { StopPresentation((completed || finishedWithDefeat) && CanContinueBattle(_fight)); }
-                    finally { await _pendingImpact; }
-                }
+                try { StopPresentation((completed || finishedWithDefeat) && CanContinueBattle(_fight)); }
+                finally { await _pendingImpact; }
             }
         }
 
@@ -365,6 +342,7 @@ namespace ValennaBattle
             bool shot = StrikeEffects.IsStraight(beat);
             bool thrust = beat == StrikeBeat.Thrust;
             bool passing = cue.PassDistance > 0f;
+            bool stationary = cue.Pose == "valenna_rabbit_open";
             float fromAngle = beat == StrikeBeat.Rising ? -78f : 60f;
             float impactAngle = beat == StrikeBeat.Rising ? 37f : -26f;
             if (shot) fromAngle = impactAngle = 3f;
@@ -409,7 +387,7 @@ namespace ValennaBattle
             if (!await Animate(cue.Windup, t =>
             {
                 float elapsed = cue.Windup * t;
-                if (!poseSteps)
+                if (!poseSteps && !stationary)
                 {
                     float advance = Mathf.Clamp01((elapsed - cue.Preparation) / (cue.Windup - cue.Preparation));
                     float lean = cue.Preparation > 0f
@@ -424,7 +402,9 @@ namespace ValennaBattle
                     sweepCenter = _effects.HasTextured
                         ? _source.Center
                         : Vector3.Lerp(_source.Center, _target.Center, 0.56f) - _up * (_size * 0.04f);
-                    _effects.BeginSweep(cue, sweepCenter.Value, fromAngle, impactAngle, age, _show.Id == StrikeProfiles.ExecutionId);
+                    _effects.BeginSweep(cue, sweepCenter.Value, fromAngle, impactAngle, age,
+                        _show.Id == StrikeProfiles.ExecutionId,
+                        cue.Pose is "valenna_rabbit_pass" or "valenna_point_pass" ? () => _source.World : null);
                 }
                 if (shot && !shotStarted && elapsed >= shotAt)
                 {
@@ -432,8 +412,7 @@ namespace ValennaBattle
                     Vector3 hit = _target.Center;
                     Vector3 muzzle = ShotOrigin(hit, poseSteps ? Vector3.zero : finish - _source.World);
                     float shotAge = elapsed - shotAt;
-                    if (cue.TwinThrust) _effects.TwinThrust(muzzle, hit, cue.Scale, shotAge);
-                    else _effects.BeginStraight(cue, muzzle, hit, _forward, shotAge);
+                    if (!cue.TwinThrust) _effects.BeginStraight(cue, muzzle, hit, _forward, shotAge);
                     _effects.RepeatThrust(cue, muzzle, hit, _forward, shotAge, () => _source.World);
                     if (elephant && beat == StrikeBeat.Volley)
                         _effects.ElephantRay(muzzle, hit, cue.Scale, shotAge);
@@ -468,9 +447,7 @@ namespace ValennaBattle
             float passTravel = passing
                 ? Mathf.Max(0f, Vector3.Dot(targetBeforeHit - sourceBeforeHit, _forward) + push + _size * cue.PassDistance)
                 : 0f;
-            bool passWindStarted = false;
             float passMoveTime = cue.PassMoveTime > 0f ? Mathf.Min(cue.PassMoveTime, cue.Hold) : 0.73f * cue.Hold;
-            float windAt = passMoveTime * (0.36f / 0.73f);
             float recoilTime = cue.RecoilTime > 0f ? Mathf.Min(cue.RecoilTime, cue.Hold) : cue.Hold;
             if (next != null)
                 _effects.LeadCue(next, () => _source.Center,
@@ -494,11 +471,6 @@ namespace ValennaBattle
                 if (passing)
                 {
                     _source.Move(sourceBeforeHit + _forward * (passTravel * Ease(Mathf.Clamp01(elapsed / passMoveTime))));
-                    if (cue.LongThrust && !passWindStarted && elapsed >= windAt)
-                    {
-                        passWindStarted = true;
-                        _effects.LongThrustWind(_source.Center, cue.Scale, elapsed - windAt);
-                    }
                 }
                 DrawBlade(impactAngle + (shot ? 12f : 21f) * t, 1f, 1f);
             })) return false;
@@ -670,6 +642,13 @@ namespace ValennaBattle
                 float duration = model.PlaySpriteAnim(key, StrikeProfiles.PlaybackRate);
                 PlaySpriteAnimation anim = model.SpriteAnim;
                 SpriteAnimationData clip = anim?.CurrentAnimation;
+                // Play 只重置计时器。通用冲步必须从第一帧显示移动图，切割等专用动作沿用原时序。
+                if (anim != null && anim.CurrentPlayAnimKey == key && clip != null && !clip.IsUseOldMode &&
+                    clip.SpriteDatas?.Count > 0 && key == "valenna_dash")
+                {
+                    Sprite sprite = clip.SpriteDatas[0].Sprite;
+                    if (sprite != null) body.sprite = sprite;
+                }
                 if (duration > 0f && clip != null && !clip.IsUseOldMode && clip.SpriteDatas?.Count > 1)
                 {
                     // 原生 Update 先计时再显示。短起势至少留给当前帧率一次绘制机会。

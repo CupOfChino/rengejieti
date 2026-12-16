@@ -205,6 +205,20 @@ namespace ValennaBattle
             internal EDiceResult VoiceDodgeRoll;
             internal MarkLifetime Mark;
 
+            // 同一行动可先掷多段再逐段落地。仅保存该次闪避所用的骰面与标记，共享计数仍留在本体。
+            internal Defence Snapshot() => (Defence)MemberwiseClone();
+
+            internal void RestoreRoll(Defence roll)
+            {
+                PendingRoll = roll.PendingRoll;
+                RollEyeReady = roll.RollEyeReady;
+                RollWasOpposed = roll.RollWasOpposed;
+                VoiceEligible = roll.VoiceEligible;
+                VoiceAttackRoll = roll.VoiceAttackRoll;
+                VoiceDodgeRoll = roll.VoiceDodgeRoll;
+                Mark = roll.Mark;
+            }
+
             internal bool FullyEvaded => Evaded && !Incomplete;
 
             internal void BreakChain()
@@ -248,6 +262,7 @@ namespace ValennaBattle
             internal Task Resolution = Task.CompletedTask;
             internal readonly Dictionary<BattleRole, Defence> Defenders =
                 new Dictionary<BattleRole, Defence>();
+            internal readonly Dictionary<DiceResultData, Defence> Deferred = new();
             internal readonly Dictionary<BattleRole, Queue<SpecialDodgeRoll>> BatchedDodges = new();
             internal readonly HashSet<BattleRole> LostClashes = new();
             private readonly Dictionary<BattleRole, int> _heartDamage = new();
@@ -431,7 +446,10 @@ namespace ValennaBattle
                         }
                     }
 
-                    if (state.Bonus > 0 && valennaEye && ValennaEyeEquipment.HasPrescience(defender))
+                    // 过热不取消完整闪避后的解兔。普通闪避也只保留防御，整招结束再统一判定反击。
+                    bool overheatedCounter = state.RollOverheated && CanCounterAction(action) &&
+                        defence.DefenceType != EBattleDefenceType.None;
+                    if ((state.Bonus > 0 || overheatedCounter) && valennaEye && ValennaEyeEquipment.HasPrescience(defender))
                     {
                         if (!watch.OriginalDefence.ContainsKey(dice))
                             watch.OriginalDefence.Add(dice, defence.DefenceType);
@@ -575,6 +593,28 @@ namespace ValennaBattle
             }
         }
 
+        // 只接管被延后展示的独立攻闪对。原版群攻和立即播放的单段维持原流程。
+        [HarmonyPatch(typeof(UIBattlePanel), nameof(UIBattlePanel.CreateDiceElement),
+            new[] { typeof(List<BattleDiceData>), typeof(bool) })]
+        private static class SaveDeferredDodge
+        {
+            private static void Postfix(List<BattleDiceData> __0, bool __runOriginal, Task __result)
+            {
+                if (__runOriginal || __result == null || __result.IsCompleted || __0?.Count != 1) return;
+                BattleDiceData pair = __0[0];
+                BattleRole actor = pair.SelfData?.Role, target = pair.TargetData?.Role;
+                if (actor == null || target == null) return;
+                var action = ActiveAttack.Value?.Action;
+                if (action?.Self != actor) action = actor.CurrentBehaviourData;
+                if (action?.RollDice == null || !Attacks.TryGetValue(action, out var watch) ||
+                    !watch.Defenders.TryGetValue(target, out var state) ||
+                    !ReferenceEquals(state.PendingRoll, pair.TargetData)) return;
+                watch.Deferred[action.RollDice] = state.Snapshot();
+                state.ClearRoll();
+                if (pair.BattleDiceResult.GetLevel() >= EDiceResult.Success.GetLevel()) state.Bonus = 0;
+            }
+        }
+
         [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.ActionEffectProcess))]
         private static class RecordSegment
         {
@@ -593,6 +633,12 @@ namespace ValennaBattle
                     if (defender?.Data != null) watch.HeartDamage(defender);
                     if (!CanTrackDodge(defender) || defender.IsAlly == __instance.Self.IsAlly) continue;
                     Defence state = watch.For(defender);
+                    if (__instance.RollDice != null &&
+                        watch.Deferred.TryGetValue(__instance.RollDice, out var saved) && saved.PendingRoll?.Role == defender)
+                    {
+                        state.RestoreRoll(saved);
+                        watch.Deferred.Remove(__instance.RollDice);
+                    }
                     SpecialDodgeEffects auxiliary = SpecialEffects.Value;
                     if (auxiliary?.Action == __instance && auxiliary.Evaded.Contains(defender))
                     {

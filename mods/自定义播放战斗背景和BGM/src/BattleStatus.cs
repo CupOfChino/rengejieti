@@ -28,7 +28,9 @@ namespace CustomBattleBg.Status
         public static event Action<BattleRole> GearTriggered;
         internal static void RewardBurst(BattleRole role) => BurstRewarded?.Invoke(role);
         internal static void GearBurst(BattleRole role) => GearTriggered?.Invoke(role);
-        public static Func<BattleRole, bool> HasBurstGear, ShowsMeter;
+        // 旧版角色插件会在加载时写入此字段。装备奖励现由 GearTriggered 的订阅者自行判定。
+        public static Func<BattleRole, bool> HasBurstGear;
+        public static Func<BattleRole, bool> ShowsMeter;
         public static Func<BattleRole, BuffData> HudMark;
         public static int PinnedBuffId = -1;
         public static Func<BattleRole, uint, DamageData, DamageAdditionalData, uint> PreviewDamage;
@@ -61,7 +63,7 @@ namespace CustomBattleBg.Status
             return status == null || status.DisableBuff ? 0 : Math.Max(0, status.CurLayer);
         }
 
-        // 震颤的合并、转化、雷横路由必须经过 AddBuff，不能直接改 CurLayer。
+        // 震颤的合并、转化和引爆必须经过 AddBuff，不能直接改 CurLayer。
         public static async Task Grant(BattleRole source, BattleRole target, int id, int count = 1,
             bool showChangeTip = true, object[] arguments = null)
         {

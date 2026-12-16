@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>师徒招式对照 · 瓦伦希娜与卢西奥</title>
+<style>
+#trial{scroll-margin-top:14px}
+.sample{position:relative;overflow:hidden;aspect-ratio:5/3;background:#191a1e}
+#sample-frame{position:absolute;display:block;width:207.5%;height:auto}
+@media(max-width:680px){#comparison{grid-template-columns:1fr}#moments button{padding:2px 8px}}
+:root{color-scheme:dark;--gold:#f6ce87;--rust:#f29981;--muted:#b6b4b1;--line:#3c3c41}
+*{box-sizing:border-box}
+body{margin:0;background:#141519;color:#f6f2e9;font:15px/1.7 "Microsoft YaHei UI",sans-serif}
+main{max-width:1200px;margin:auto;padding:18px 26px 42px}
+header,nav,.bar,figcaption,.ctrl,.flex{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,figcaption,.bar{justify-content:space-between}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:24px;letter-spacing:1.4px}h2{font-size:19px}h3{font-size:17px}
+small,.note{font-size:13px;color:var(--muted)}
+b,a{color:var(--gold)}a{text-underline-offset:4px}
+button,select{font:inherit;color:inherit;cursor:pointer;background:#26272c;border:1px solid var(--line);border-radius:5px;padding:4px 12px}
+button:hover,select:hover{border-color:#dcad70}
+button[aria-pressed=true],#play{background:var(--gold);border-color:var(--gold);color:#221a13;font-weight:700}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#modes{border-top:1px solid var(--line);padding:12px 0 8px;margin-top:12px}
+#phases button{padding:2px 11px;font-size:14px;background:none;border-color:transparent;color:var(--muted)}
+#phases button[aria-pressed=true]{border-bottom-color:var(--rust);color:#ffb59c;border-radius:0}
+#phases:empty{display:none}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+figure{min-width:0;border-radius:6px;overflow:hidden;background:#25252a}
+figcaption{padding:6px 11px;font-size:14px}figcaption strong{font-size:15px}
+time,output{font:13px Consolas,monospace;color:var(--gold);font-variant-numeric:tabular-nums}
+.screen{position:relative;aspect-ratio:16/9;overflow:hidden;background:#18181b}
+video{width:100%;height:100%;object-fit:contain;display:block}
+.screen.preview video{height:auto;position:absolute;top:-24.7%;left:0}
+.problem{display:none;position:absolute;inset:0;text-align:center;place-content:center;padding:20px;background:#261e1f}
+.error .problem{display:grid}
+.ctrl{padding:12px 0;gap:7px}.ctrl button,.ctrl select{padding:3px 10px;font-size:14px}
+#play{min-width:98px}input{flex:1;min-width:80px;accent-color:var(--gold);cursor:pointer}output{min-width:66px;text-align:center}
+#info{border-left:3px solid #c88365;padding:6px 16px;background:#252327}
+#info h2{color:#ffc3a7}#idea{color:var(--gold)}
+#status{margin-top:6px}
+section{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.strip{margin:12px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.strip figure{background:#77767b}
+.strip img{width:100%;height:122px;display:block;object-fit:contain;padding:7px 5px}
+.strip figcaption{background:#292a30;justify-content:center}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+td,th{text-align:left;vertical-align:top;padding:6px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted)}td:first-child{color:var(--gold);white-space:nowrap}
+details{margin-top:15px;padding:12px;background:#212227}summary{cursor:pointer;color:var(--gold)}
+code{font:14px Consolas,monospace;overflow-wrap:anywhere}
+@media(max-width:800px){main{padding:14px}.strip{grid-template-columns:1fr 1fr}.ctrl input{flex-basis:55%}h1{font-size:20px}#info{font-size:14px}.pair{gap:7px}figcaption{gap:0;padding:5px 7px}time{font-size:12px}td,th{padding:5px}td:first-child{white-space:normal}}
+@media(max-width:540px){.pair{grid-template-columns:1fr}.ctrl input{flex-basis:70%}.strip img{height:86px}button,select{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>瓦伦希娜 <span style="color:#be876d">/</span> 卢西奥　招式对照</h1><small><a href="#trial">看 0.8.3 试版分镜</a>　·　2026.12.16</small></header>
+<div class="bar" id="modes">
+<nav aria-label="突刺对照方式">
+<button data-mode="edit">两招分镜</button><button data-mode="film">两招原片</button>
+<button data-mode="point">尖端打击对原片</button><button data-mode="bullet">子弹贯穿对原片</button>
+</nav>
+<select id="more" aria-label="其他招式与原片比较"><option value="">其他招式对原片…</option></select>
+</div>
+<nav id="phases" aria-label="出招阶段"></nav>
+<div class="pair">
+<figure><figcaption><strong></strong><time></time></figcaption><div class="screen"><video preload="auto" muted playsinline></video><div class="problem">找不到本机片段，请检查下方素材路径。</div></div></figure>
+<figure><figcaption><strong></strong><time></time></figcaption><div class="screen"><video preload="auto" muted playsinline></video><div class="problem">找不到本机片段，请检查下方素材路径。</div></div></figure>
+</div>
+<div class="ctrl">
+<button id="play">慢放这段</button>
+<select id="speed" aria-label="播放速度"><option value="0.25">¼ 倍</option><option value="0.5" selected>½ 倍</option><option value="1">原速</option></select>
+<button id="back" title="键盘左方向键">‹ 前一帧</button><button id="next" title="键盘右方向键">后一帧 ›</button>
+<input type="range" id="offset" min="-12" max="12" step="1" value="0" aria-label="相对关键画面的帧数">
+<output id="delta" for="offset">0 帧</output>
+<button id="reset">回关键帧</button>
+</div>
+<div id="info" aria-live="polite"><h2 id="title"></h2><p id="finding"></p><p id="idea"></p></div>
+<p class="note" id="status">点「整招」可以连看两次出手。滑杆同时前后移动两段视频，左右键可单帧查看，空格慢放。画面按各自视频的 30 帧/秒取样，两个时间轴并非逐帧同步。</p>
+<p class="note">上方视频是修改前的 12 月 9 日编辑器录屏和原片对照，录屏为固定站位，局部使用演示运镜。游戏内特写已关闭，瓦伦希娜在编辑器中固定站位。游戏的前踏、穿身和结算等待请以实际战斗为准。</p>
+<section>
+<h2 id="trial">尖端打击　原片与 0.8.3 试版</h2>
+<nav id="moments" aria-label="对照尖端打击的动作节点" style="margin:10px 0"></nav>
+<div class="pair" id="comparison">
+<figure><figcaption>原片 <time id="ref-position"></time></figcaption>
+<div class="sample"><video id="trial-video" muted playsinline preload="metadata" aria-label="尖端打击原片参考帧"></video></div></figure>
+<figure><figcaption>试版固定站位 <time id="sample-position"></time></figcaption>
+<div class="sample"><img id="sample-frame" alt="尖端打击试版对应动作" src="temp/技能镜头校对/尖端打击-0.8.3-固定站位.png"></div></figure>
+</div>
+<p class="note" style="margin:6px 0 15px">按动作对齐，原片有推拉和位移。下方是两招的完整分镜图。</p>
+<h3>通用冲步和两招分镜</h3>
+<p>通用冲步全程使用前倾移动图。切割攻击保留专用起手，解兔现在先移动，到位才举刀起环。</p>
+<div class="pair">
+<a href="temp/技能镜头校对/尖端打击-0.8.3-固定站位.png"><img style="display:block;width:100%;height:auto" alt="尖端打击从上下连刺、收肩到穿身的八格分镜" src="temp/技能镜头校对/尖端打击-0.8.3-固定站位.png"></a>
+<a href="temp/技能镜头校对/解兔-0.8.3-固定站位.png"><img style="display:block;width:100%;height:auto" alt="解兔先冲步、举刀起环、低扫交刃再穿身的八格分镜" src="temp/技能镜头校对/解兔-0.8.3-固定站位.png"></a>
+</div>
+<p class="note">点击放大。图中是固定站位的分镜时间。正常游戏速度约为图示时间的 0.6 倍，前踏、穿身和余弧跟随需在战斗中看。</p>
+<p><b>尖端打击</b>　金弧从背后翻起，上下两路先后亮起再汇成中路长光，首轮仍为约 0.270 秒。靶点保留斜红切痕。收肩后披风翻开，直光换成贴身回弧。保留两次伤害和压身停顿。</p>
+<p><b>解兔</b>　冲步近身，举刀起环，随后压低横扫接斜弧，交点短闪。穿身时红弧随人，金环留在目标身上。</p>
+</section>
+<section>
+<h2>改动前的「尖端打击」为什么像一张图在移动？</h2>
+<p>先遮住两张突刺图的前手和剑尖，只看帽檐、肩背和披风。单刺换双刺时，身体几乎保持同一轮廓。亮线又正好盖住手，远看很难分清换了几次。末刺回到首刺用过的伸剑图，直到开始回位都没有明显的收身。</p>
+<div class="strip" id="poses"></div>
+<table><thead><tr><th>阶段</th><th>尖端打击</th><th>子弹贯穿</th></tr></thead><tbody>
+<tr><td>首轮突刺</td><td>单、双、单、双、单。前四张各约 0.048 秒，整串到后撤约 0.34 秒。</td><td>同类伸手图也用了约 0.36 秒，分成首刺和枪刃两拍，随后换成明显的回斩。</td></tr>
+<tr><td>后撤</td><td>手臂收回，新的直线却往前亮。后续蓄力才有一圈较淡的风。</td><td>收手时亮弧跟着身体转向，下一刀有清楚的发力起点。</td></tr>
+<tr><td>最后定势</td><td>伸剑约 0.54 秒。首尾反复看到同一张图，连回位也由它开头。</td><td>低身约 0.69 秒。先压低，再翻动披风，最后保持的是新轮廓。</td></tr>
+</tbody></table>
+<h3>试版收手和末刺的观察点</h3>
+<p>如果末刺仍像平移，优先在起冲时多留一拍压身，靠近靶点再伸直手。穿过目标后保留原片的伸剑定势，让金影、余风先后退掉。必要时只试缩短回位前的重复伸剑，让身体早点收回，避免改成贯穿的低身斩。</p>
+<div class="strip" id="recover"></div>
+<details><summary>核对依据与计时口径</summary>
+<p>原版对比表使用修改前的 0.8.1 动作表和插件时序，按正常游戏速度、演出倍率 5/3 估算。首轮统计从首次伸手到真正切成后撤。末段从最后一次换入该图算到回位第一张同姿结束。非循环序列走完后仍显示最后一张，命中等待、低帧率和其他速度设置都可能延长实际体感。</p>
+<p>尖端末段约为 <code>(0.15 − 0.03 + 0.34 + 0.20 × 5/3 + 0.11) × 3/5</code> 秒。贯穿末段约为 <code>(0.15 − 0.15 + 0.70 + 0.20 × 5/3 + 0.11) × 3/5</code> 秒。两招的停顿均保留 0.20 秒。</p>
+<p>动作和特效位置见 <a href="src/StrikeProfiles.cs">招式参数</a>、<a href="src/StrikeSequence.cs">演出流程</a>、<a href="src/StrikeEffects.cs">刀光与残影</a>、<a href="src/StrikeFootwork.cs">脚步</a>、<a href="resource/lucio-shows.json">卢西奥分镜</a>。卢西奥「我将守护」在这段原片中没有对应示范。</p>
+<p>本地素材　<a href="video/39860503251-1-192.mp4">原片</a>　<a href="temp/技能镜头校对/瓦伦希娜-技能镜头录屏.mp4">瓦伦希娜录屏</a>　<a href="temp/技能镜头校对/卢西奥-技能镜头录屏.mp4">卢西奥录屏</a>。上方逐帧播放的是旧录屏。试版换姿和特效见<a href="#trial">新版分镜</a>。</p>
+</details>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const files=['video/39860503251-1-192.mp4','temp/技能镜头校对/瓦伦希娜-技能镜头录屏.mp4','temp/技能镜头校对/卢西奥-技能镜头录屏.mp4'];
+const phaseData=[
+['双刺',794,453,1066,661,'看头肩有没有跟着出手','两招都使用单刺、双刺交替。尖端的两道平行亮线很容易遮住前手，贯穿下方另有一道弧光，看起来更有方向。','试版把上下两路的亮锋错开，中路长光收尾，换姿时继续前踏和轻退。'],
+['长刺',807,461,1104,686,'让这一刺有一个清楚的终点','原片的长光逐渐变细，靶点先远离，再接回身。分镜中白芯横穿脸和前臂，出手轮廓容易被盖住。','亮芯贴着剑走，靠身体一端先淡掉。靶点和剑尖附近保留亮度。'],
+['收手',822,470,1122,695,'最值得先改的一拍 · 身体回收，光却还在往前走','原片 27.40 秒和 37.40 秒都有贴身回弧。分镜里尖端收手时又亮了一道直线，贯穿则跟着肩膀转出金红弧。两招收手用的是同一张人物图。','试版后撤已接回弧。这里没有第三次伤害，原有两次命中都保留。'],
+['蓄势',832,479,1130,704,'压身之后留出一小段静止','原片里身体压低，余风转暗，下一次金闪才引出穿身。当前两招共用压身姿势，尖端接下来很快就伸直手臂。','让回弧先变细，膝前一点金光带出下一步。保留蓄势的停顿。'],
+['穿身',840,488,1140,712,'同样越过靶点，收尾姿势不同','尖端再次用首刺的伸剑图。贯穿从压身转为低身斩，披风再翻动一次。原片两招在靶点都留有金色残影。','尖端可稍晚伸手，让压身进入起冲。保留穿身后的平刺，金影停在靶点，红风跟着本人走。'],
+['定势',846,494,1146,718,'定势要看前后的变化','原片尖端已经越过靶点，细红弧在身后退掉。贯穿落地更低。分镜里人物固定在一处，不能据此判断游戏的穿身距离。','先看上一拍的肩背和披风。若还僵，再试把回位第一张重复伸剑换成收手，不要让整招一起加速。']
+];
+phaseData.push(['整招',775,414,1047,629,'先连着看两次出手','点「慢放这段」，先只看肩膀和披风，第二遍再看剑光。两招均从起手附近开始，短的一侧播完会停在末帧。','原片和录屏长度不同。单独看收手、穿身时，可点上方对应的阶段重新对齐。']);
+const others=[
+['瓦伦希娜 · 切割攻击',742,359,1,'挑斩时给帽檐留出空隙','原片第二道亮边斜向上挑，角色的帽子和抬手仍露在弧内。分镜的弧较满，容易把抬手藏进去。','让下层横光先退，挑斩的亮边留在身体外侧。'],
+['瓦伦希娜 · 解兔',890,145,1,'让压身和第二道亮边连上','原片低扫转向时，另一侧已有一条窄亮边。当前分镜里第一弧退下后，压身相对醒目。游戏另有转刀补光。','试版已前移转刀补光并加交刃短闪。实机看手臂压低时两道亮边能否接上。'],
+['瓦伦希娜 · 解鹿',1017,585,1,'末刀贴低，露出上半身','原片低处的宽弧顺着前踏往下走，分镜里的上沿和几颗大星会压到人物。','保留末刀的伤害与引爆时刻，压低近身部分，远端继续放开。'],
+['瓦伦希娜 · 解象',1299,841,1,'转向时让前一刀先收','原片中帽檐与俯身方向清楚，分镜里橙、白两弧和靶点十字挤在同一处。','前一弧先转为细尾，给最后一刀留出明暗差。保留命中和推退。'],
+['瓦伦希娜 · 处置',1558,1035,1,'开火后让靶点比枪线更醒目','原片先出白金线，随后靶点的红屑、星闪和交叉痕迹接过来。分镜里较宽的平行光带与交叉弧同时盖住了目标。','保持主开火和引爆峰值，先收靠脸的两条副光，靶点的红叉留到最后。'],
+['瓦伦希娜 · 预知',1623,35,1,'眼标与闪避动作分开看','原片中闪避要配合来袭。录屏使用演示目标，实际节拍取决于敌人的攻击。','暂不改闪避时长。实战再看眼标是否遮脸、退光是否抢下一招。'],
+['卢西奥 · 巴勒莫之剑',9,17,2,'第一刀要从下方扬起','原片金刃从低处翻起，薄粉尾随后越过人物背后。分镜中亮弧收得较圆。','让靠脚一侧先亮，跟随抬手扫向外侧，保留收手时的淡粉余弧。'],
+['卢西奥 · 纵斩',140,137,2,'第三刀要看得清伸出的手','原片平剑伸直，下弧先退，上弧仍亮。预览两弧同时较厚，手和剑尖落在亮区里。','把下弧先收细，保留平剑水平线和远端黄环。第三刀接触帧不动。'],
+['卢西奥 · 猎人',247,253,2,'穿过目标后，金环留在原地','原片的靶心和冲出去的人彼此分开。预览里宽亮弧还把两者包住，金色人影不容易辨认。','让亮弧在穿过靶点后早点退粉，金影与黄环短留原地。'],
+['卢西奥 · 解鹿',402,387,2,'末刀先看低身折返，再看交弧','原片身体压到一侧，竖弧靠人，扁横弧指向靶点。预览两道近乎闭合的金环同时发亮，容易看不见本体。','优先把横弧压扁、打开缺口，让上一道先淡。招内第 119 帧保留交点、跳字与引爆。'],
+['卢西奥 · 以剑锋测量',475,470,2,'让蓝影从第二刀后面露出来','原片的冷蓝残影和低位白金刃分得很开。旧分镜里刀光离上身较近。','先验收第二刀的低位轮廓。起手在录屏后另有修正，不据此回改。']
+];
+const videos=[...document.querySelectorAll('.screen video')], range=$('offset'), more=$('more');
+let phase=2,mode='edit',centers=[0,0],playing=false,run=0,ends=[0,0];
+const frameAt=(i,n)=>Math.min(ends[i],centers[i]+n);
+const full=()=>mode!=='single'&&phase===6;
+for(const [i,row] of others.entries())more.add(new Option(row[0],String(i)));
+const buttons=[...document.querySelectorAll('[data-mode]')];
+buttons.forEach(btn=>btn.onclick=()=>{mode=btn.dataset.mode;more.value='';show()});
+more.onchange=()=>{mode=more.value===''?'edit':'single';show()};
+phaseData.forEach(([label],i)=>{
+  const button=document.createElement('button');
+  button.textContent=label; button.onclick=()=>{phase=i;show()};$('phases').append(button);
+});
+for(const [row,poses] of [
+  ['poses',[['aim','尖端首刺与末刺'],['aim_double','双刺 · 前手变化'],['cross_out1','贯穿 · 压低'],['cross_out2','贯穿 · 披风落下']]],
+  ['recover',[['thrust_out1','试版后撤 · 收肩'],['thrust_out2','接着展开披风'],['cross','共同蓄势 · 压身'],['aim','尖端穿身 · 再伸剑']]]
+]){
+  for(const [file,label] of poses){
+    const fig=document.createElement('figure'), img=document.createElement('img'),cap=document.createElement('figcaption');
+    img.alt=label;img.src='Project_Depersonal/Assets/Resources/Texture/Charator/valenna_test_model/valenna_pose_'+file+'.png';
+    cap.textContent=label;fig.append(img,cap);$(row).append(fig);
+  }
+}
+function times(n){
+  range.value=String(n);$('delta').textContent=(n>0?'+':'')+n+' 帧';
+  videos.forEach((v,i)=>{
+    const f=frameAt(i,n);
+    v.closest('figure').querySelector('time').textContent=(f/30).toFixed(2)+' 秒 · '+f+' 帧';
+  });
+}
+function seekOne(v,i){if(v.readyState>=1)v.currentTime=(frameAt(i,Number(range.value))+0.35)/30}
+function seek(n){n=Math.min(Number(range.max),Math.max(Number(range.min),n));times(n);videos.forEach(seekOne)}
+function stop(){run++;playing=false;videos.forEach(v=>v.pause());$('play').textContent='慢放这段'}
+function jump(n){stop();seek(n)}
+function show(){
+  stop();
+  buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+  $('phases').style.display=mode==='single'?'none':'flex';
+  [...$('phases').children].forEach((b,i)=>b.setAttribute('aria-pressed',phase===i));
+  const [,p,pe,b,be,...notes]=phaseData[phase];
+  const a=[0,p,'尖端打击 · 原片'],c=[0,b,'子弹贯穿 · 原片'],d=[1,pe,'尖端打击 · 分镜'],e=[1,be,'子弹贯穿 · 分镜'];
+  let pair={edit:[d,e],film:[a,c],point:[a,d],bullet:[c,e]}[mode],copy=notes;
+  if(mode==='single'){
+    const [name,ref,edit,file,...otherNotes]=others[Number(more.value)];
+    pair=[[0,ref,name+' · 原片'],[file,edit,name+' · 分镜']];copy=otherNotes;
+  }
+  ['title','finding','idea'].forEach((id,i)=>$(id).textContent=copy[i]);
+  centers=pair.map(row=>row[1]);
+  const lasts={775:860,414:518,1047:1187,629:752};
+  ends=centers.map(f=>full()?lasts[f]:f+12);
+  range.min=full()?0:-12;
+  range.max=Math.max(...ends.map((f,i)=>f-centers[i]));
+  $('reset').textContent=full()?'回起点':'回关键帧';
+  times(0);
+  videos.forEach((video,i)=>{
+    const [type,,title]=pair[i];
+    video.closest('figure').querySelector('strong').textContent=title;
+    video.parentElement.className=type?'screen preview':'screen';
+    video.setAttribute('aria-label',title);
+    video.onerror=()=>{stop();video.parentElement.classList.add('error')};
+    video.onloadedmetadata=()=>seekOne(video,i);
+    if(video.getAttribute('src')!==files[type])video.src=files[type];else seekOne(video,i);
+  });
+}
+async function play(){
+  if(playing){jump(Number(range.value));return}
+  if(videos.some(v=>v.readyState<1||v.error))return;
+  seek(Number(range.min));playing=true;const token=++run;$('play').textContent='暂停';
+  try{
+    await Promise.all(videos.map(v=>{v.playbackRate=Number($('speed').value);return v.play()}));
+    const tick=()=>{
+      if(!playing||token!==run)return;
+      const n=Math.max(...videos.map((v,i)=>{
+        const frame=Math.floor(v.currentTime*30);
+        if(frame>=ends[i]&&!v.paused){v.pause();v.currentTime=(ends[i]+.35)/30}
+        return Math.min(frame,ends[i])-centers[i];
+      }));
+      if(videos.every(v=>v.paused)){jump(Number(range.max));return}
+      times(Math.max(Number(range.min),n));requestAnimationFrame(tick);
+    };tick();
+  }catch(err){if(token===run){stop();$('play').textContent='重试慢放'}}
+}
+$('play').onclick=play;
+$('speed').onchange=()=>{for(const v of videos)v.playbackRate=Number($('speed').value)};
+range.oninput=()=>jump(Number(range.value));
+$('back').onclick=()=>jump(Number(range.value)-1);
+$('next').onclick=()=>jump(Number(range.value)+1);
+$('reset').onclick=()=>jump(0);
+document.addEventListener('keydown',event=>{
+  if(event.ctrlKey||event.altKey||event.metaKey||event.target.tagName==='SELECT')return;
+  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+    event.preventDefault(); jump(Number(range.value)+(event.key==='ArrowLeft'?-1:1));
+  }else if(event.code==='Space'&&event.target.tagName!=='BUTTON'){event.preventDefault();play()}
+});
+show();
+const markers=[
+  ['上刺',793,0.965],['下刺',795,1.008],['再次上刺',798,1.079],['续刺',800,1.13],
+  ['长光',810,1.226],['收肩',820,1.410],['回弧',826,1.515],['穿身',847,2.190]
+];
+const reference=$('trial-video'), sample=$('sample-frame'), tabs=$('moments');
+let selected=0;
+function selectMoment(index){
+  selected=index;
+  const [label,frame,stamp]=markers[index];
+  for(const [n,button] of [...tabs.children].entries())button.setAttribute('aria-pressed',String(n===index));
+  $('ref-position').textContent=(frame/30).toFixed(2)+' 秒 · '+frame+' 帧';
+  $('sample-position').textContent=stamp.toFixed(3)+' 分镜秒';
+  sample.alt='试版 · '+label;
+  sample.style.left=-(12+492*(index%2))*100/480+'%';
+  sample.style.top=-(48+328*Math.floor(index/2))*100/288+'%';
+  if(reference.readyState>=1)reference.currentTime=(frame+.35)/30;
+}
+markers.forEach(([label],i)=>{
+  const button=document.createElement('button');
+  button.textContent=label;
+  button.onclick=()=>selectMoment(i);
+  tabs.append(button);
+});
+reference.onloadedmetadata=()=>selectMoment(selected);
+reference.onerror=()=>{$('ref-position').textContent='原片暂时无法读取'};
+reference.src=files[0];
+selectMoment(0);
+</script>
+</body>
+</html>

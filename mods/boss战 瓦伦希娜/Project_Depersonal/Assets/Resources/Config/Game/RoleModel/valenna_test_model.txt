@@ -1009,7 +1009,7 @@
           "Key": "valenna_draw_885124",
           "IsLoop": false,
           "IsUseOldMode": false,
-          "IntervalTime": 0.037922702729701996,
+          "IntervalTime": 0.03661835566163063,
           "Sprites": null,
           "SpriteDatas": [
             {
@@ -1211,16 +1211,6 @@
               "AnimSprite": {
                 "ReferenceType": 1018,
                 "Key": "valenna_pose_dash1"
-              },
-              "ShowCount": 1,
-              "ActiveChild": false,
-              "ChildSprites": []
-            },
-            {
-              "Sprite": null,
-              "AnimSprite": {
-                "ReferenceType": 1018,
-                "Key": "valenna_pose_dash2"
               },
               "ShowCount": 1,
               "ActiveChild": false,
@@ -1933,7 +1923,7 @@
           "Key": "valenna_thrust",
           "IsLoop": false,
           "IsUseOldMode": false,
-          "IntervalTime": 0.02,
+          "IntervalTime": 0.018,
           "Sprites": null,
           "SpriteDatas": [
             {
@@ -1982,7 +1972,7 @@
                 "ReferenceType": 1018,
                 "Key": "valenna_pose_aim"
               },
-              "ShowCount": 11,
+              "ShowCount": 9,
               "ActiveChild": false,
               "ChildSprites": []
             }
@@ -1992,16 +1982,16 @@
           "Key": "valenna_point_recoil",
           "IsLoop": false,
           "IsUseOldMode": false,
-          "IntervalTime": 0.025,
+          "IntervalTime": 0.023,
           "Sprites": null,
           "SpriteDatas": [
             {
               "Sprite": null,
               "AnimSprite": {
                 "ReferenceType": 1018,
-                "Key": "valenna_pose_aim"
+                "Key": "valenna_pose_thrust_out1"
               },
-              "ShowCount": 1,
+              "ShowCount": 3,
               "ActiveChild": false,
               "ChildSprites": []
             },
@@ -2011,7 +2001,7 @@
                 "ReferenceType": 1018,
                 "Key": "valenna_pose_thrust_out2"
               },
-              "ShowCount": 9,
+              "ShowCount": 7,
               "ActiveChild": false,
               "ChildSprites": []
             }

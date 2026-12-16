@@ -16,10 +16,6 @@ namespace CustomBattleBg.Status
 {
     public static class Tremor
     {
-        private const int LeiCount = 686122775;
-        private const int LeiStrength = 68612299;
-        private const int LeiScorch = 68614495;
-        private const int LeiBurst = 68612256;
         private const int RetiredBurn = BattleStatus.LegacyBurnId;
         private const int EnhancedBurstLayers = 5;
         private const int MaxExtraBurstCost = 3;
@@ -83,7 +79,6 @@ namespace CustomBattleBg.Status
             internal bool Empowered;
             internal bool Matches(BattleRole source, BattleRole target) => Source == source && Target == target;
         }
-        private static readonly AsyncLocal<BattleRole> DeerConversionTarget = new();
         private static readonly ConditionalWeakTable<BattleFightContent, StunMeters> Meters =
             new ConditionalWeakTable<BattleFightContent, StunMeters>();
 
@@ -92,17 +87,11 @@ namespace CustomBattleBg.Status
             internal readonly Dictionary<BattleRole, StunMeter> Values = new Dictionary<BattleRole, StunMeter>();
             internal readonly Dictionary<BattleRole, (BuffData Status, int Round)> Stuns =
                 new Dictionary<BattleRole, (BuffData Status, int Round)>();
-            internal readonly ConditionalWeakTable<BuffData, BattleRole> LeiBursts =
-                new ConditionalWeakTable<BuffData, BattleRole>();
-            internal readonly ConditionalWeakTable<BuffData, BattleRole> GearBursts =
-                new ConditionalWeakTable<BuffData, BattleRole>();
-            internal bool? UsesLeiHeng;
         }
 
         private sealed class StunMeter
         {
             internal int Value;
-            internal int StartingWillpower;
             internal bool StunPending;
         }
 
@@ -118,12 +107,10 @@ namespace CustomBattleBg.Status
             CurrentBurst.Value = run;
             try
             {
-                bool immediateLei = (contact != null || feedback.SynchronizeDamage) && UsesLeiHeng(Meters.GetValue(BattleHelper.FightContent, _ => new StunMeters()));
                 for (int i = 0; i < attempts && BattleStatus.CanHit(target); i++)
                 {
                     run.LastAttempt = i + 1 == attempts;
-                    if (immediateLei) await ApplyContactLeiBurst(run, target);
-                    else await target.AddBuff(source, BattleStatus.TremorBurstId);
+                    await target.AddBuff(source, BattleStatus.TremorBurstId);
                 }
             }
             finally
@@ -133,78 +120,16 @@ namespace CustomBattleBg.Status
             }
         }
 
-        // 雷横的原表先检查一次性标记，再执行属性效果并移除标记。
-        // 与跳字同步的刀段在命中时执行原生属性效果。每次引爆读取当前层数，保留其它来源的待引爆标记。
-        private static async Task ApplyContactLeiBurst(BurstRun run, BattleRole target)
-        {
-            if (CountLayers(target) <= 0 || target.HaveImmunizationBuff(LeiBurst)) return;
-            var tremor = target.GetBuff(LeiScorch) ?? target.GetBuff(LeiStrength);
-            if (tremor == null || tremor.DisableBuff || tremor.CurLayer <= 0) return;
-            var effect = tremor.Config?.Events?.Where(e => e?.EBuffTrigger == EBuffTriggerType.BeDamage_Before && e.Funcs != null)
-                .SelectMany(e => e.Funcs).OfType<Buff_RoleAttrOption>().FirstOrDefault(attr => IsLeiBurstEffect(tremor.Id, attr));
-            if (effect != null)
-            {
-                if (run.Empowered) effect = DoubleLeiImpact(effect);
-                StatusHooks.RewardBurst(run.Source);
-                var previous = BurstHitNumbers.Enter(target, run.Feedback);
-                try { await effect.OnAction(tremor, target, new object[] { run }); }
-                finally { BurstHitNumbers.Restore(previous); }
-            }
-        }
-
-        private static Buff_RoleAttrOption DoubleLeiImpact(Buff_RoleAttrOption effect)
-        {
-            // 配置由雷横的所有攻击共用。只放大这一次引爆的属性变化。
-            var copy = (Buff_RoleAttrOption)AccessTools.Method(typeof(object), "MemberwiseClone").Invoke(effect, null);
-            copy.Datas = effect.Datas.Select(change => BattleHelper.DoubleChangeValue(change.Clone(), 2)).ToList();
-            return copy;
-        }
-
-        private static bool IsLeiBurstEffect(int id, Buff_RoleAttrOption effect) => id switch
-        {
-            LeiStrength => effect.SourceKey == "1470691050Buff_RoleAttrOption",
-            LeiScorch => effect.SourceKey == "2129000652Buff_RoleAttrOption",
-            _ => false
-        };
-
-        public static async Task ConvertOnContact(BattleRole source, BattleRole target, bool deer)
-        {
-            var previous = DeerConversionTarget.Value;
-            DeerConversionTarget.Value = deer ? target : null;
-            try { await target.AddBuff(source, BattleStatus.ScorchTremorId); }
-            finally { DeerConversionTarget.Value = previous; }
-        }
-
-        [HarmonyPatch(typeof(Buff_DelayOption), nameof(Buff_DelayOption.OnAction))]
-        private static class DeerScorchDelay
-        {
-            private static bool Prefix(Buff_DelayOption __instance, BuffData __0, BattleRole __1, ref Task __result)
-            {
-                // 雷横转灼热时先逐层搬运，再停 0.1 秒才清理旧强度。解鹿只跳过搬运完成后的停顿。
-                if (__0?.Id != LeiScorch || __1 == null || !ReferenceEquals(__1, DeerConversionTarget.Value) ||
-                    __instance.SourceKey != "-1348293312Buff_DelayOption") return true;
-                __result = Task.CompletedTask;
-                return false;
-            }
-        }
-
-        private static bool UsesLeiHeng(StunMeters fight)
-        {
-            if (!fight.UsesLeiHeng.HasValue)
-            {
-                var buffs = Singleton<ResManager>.Instance.BuffFactory;
-                fight.UsesLeiHeng = buffs.GetConfig(LeiCount) != null && buffs.GetConfig(LeiStrength) != null &&
-                    buffs.GetConfig(LeiScorch) != null && buffs.GetConfig(LeiBurst) != null;
-            }
-            return fight.UsesLeiHeng.Value;
-        }
+        // 保留已编译角色插件调用的三参数签名。所有招式均按本前置的规则转化。
+        public static Task ConvertOnContact(BattleRole source, BattleRole target, bool deer) =>
+            target.AddBuff(source, BattleStatus.ScorchTremorId);
 
         public static bool IsScorching(BattleRole role) =>
-            role.GetBuff(BattleStatus.ScorchTremorId) != null || role.GetBuff(LeiScorch) != null;
+            role.GetBuff(BattleStatus.ScorchTremorId) != null;
 
         public static int CountLayers(BattleRole role)
         {
-            BuffData count = role.GetBuff(LeiCount) ?? role.GetBuff(BattleStatus.ScorchTremorId) ??
+            BuffData count = role.GetBuff(BattleStatus.ScorchTremorId) ??
                 role.GetBuff(BattleStatus.TremorId);
             return count == null || count.DisableBuff ? 0 : Math.Max(0, count.CurLayer);
         }
@@ -235,25 +160,23 @@ namespace CustomBattleBg.Status
             if (fight.Stuns.TryGetValue(target, out var stun) &&
                 ReferenceEquals(target.GetBuff(BattleStatus.StunnedId), stun.Status)) return 1f;
             if (!fight.Values.TryGetValue(target, out StunMeter meter)) return 0f;
-            int threshold = meter.StartingWillpower > 0 ? meter.StartingWillpower :
-                Math.Max(1, target.Data.GetAttributeValue(EHeroAttribute.POW));
+            int threshold = Math.Max(1, target.Data.GetAttributeValue(EHeroAttribute.POW));
             return Mathf.Clamp01((float)meter.Value / threshold);
         }
 
-        private static int Accumulate(StunMeters fight, BattleRole target, int gain, int willpower,
-            bool holdThreshold, out bool full)
+        private static int Accumulate(StunMeters fight, BattleRole target, int gain, int willpower, out bool full)
         {
             full = false;
             if (gain <= 0 || target.IsDeath || target.GetBuff(BattleStatus.StunnedId) != null) return 0;
             if (!fight.Values.TryGetValue(target, out StunMeter meter))
             {
                 if (willpower <= 0) return 0;
-                meter = new StunMeter { StartingWillpower = holdThreshold ? willpower : 0 };
+                meter = new StunMeter();
                 fight.Values.Add(target, meter);
             }
             if (meter.StunPending) return 0;
 
-            int threshold = meter.StartingWillpower > 0 ? meter.StartingWillpower : Math.Max(1, willpower);
+            int threshold = Math.Max(1, willpower);
             int applied = Math.Min(gain, Math.Max(0, threshold - meter.Value));
             meter.Value += applied;
             full = meter.Value >= threshold;
@@ -298,7 +221,7 @@ namespace CustomBattleBg.Status
             int threshold = Math.Max(0, target.Data.GetAttributeValue(EHeroAttribute.POW));
             int gain = BurstStaggerGain(layers, threshold, enhanced);
             if (empowered) gain = (int)Math.Min(int.MaxValue, gain * 2L);
-            int increase = Accumulate(fight, target, gain, threshold, holdThreshold: false, out bool full);
+            int increase = Accumulate(fight, target, gain, threshold, out bool full);
             if (full) await ApplyStun(fight, source, target, battle);
             StatusHooks.RewardBurst(source);
             StatusHooks.GearBurst(source);
@@ -366,103 +289,6 @@ namespace CustomBattleBg.Status
             return (int)Math.Min(damage, int.MaxValue);
         }
 
-        // 雷横原生标记可能到后续受击才兑现。以这次受击实际执行的属性效果计数。
-        [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.TriggerBuffs), new[] { typeof(EBuffTriggerType), typeof(object[]) })]
-        private static class DeferredLeiFeedback
-        {
-            private static void Prefix(BattleRole __instance, EBuffTriggerType __0, out (BurstRun Run, BurstRun Previous) __state)
-            {
-                __state = default;
-                if (__0 != EBuffTriggerType.BeDamage_Before || BattleHelper.FightContent is not BattleFightContent battle ||
-                    !Meters.TryGetValue(battle, out var meters) || __instance.GetBuff(LeiBurst) is not BuffData mark ||
-                    !meters.LeiBursts.TryGetValue(mark, out var source)) return;
-                var previous = CurrentBurst.Value;
-                if (previous?.Matches(source, __instance) == true) return;
-                var run = new BurstRun { Source = source, Target = __instance,
-                    Feedback = new BurstFeedback(source, new[] { __instance }) };
-                __state = (run, previous);
-                CurrentBurst.Value = run;
-            }
-
-            private static void Postfix((BurstRun Run, BurstRun Previous) __state, ref Task __result)
-            {
-                if (__state.Run != null) __result = Finish(__result, __state.Run);
-            }
-
-            private static async Task Finish(Task original, BurstRun run)
-            {
-                try { await original; }
-                finally { run.Feedback.FinishTarget(run.Target); }
-            }
-
-            private static void Finalizer((BurstRun Run, BurstRun Previous) __state)
-            {
-                if (__state.Run != null) CurrentBurst.Value = __state.Previous;
-            }
-        }
-
-        [HarmonyPatch(typeof(Buff_RoleAttrOption), nameof(Buff_RoleAttrOption.OnAction))]
-        private static class LeiBurstApplied
-        {
-            private static void Prefix(Buff_RoleAttrOption __instance, BuffData __0, BattleRole __1, object[] __2,
-                out (BattleFightContent Battle, BattleRole Source, BattleRole GearOwner, RoleData Data, int Willpower, int Hp, IBurstContact Contact) __state)
-            {
-                __state = default;
-                if (!BattleHelper.IsInBattle || __1?.Data == null || __0 == null || __0.CurLayer <= 0) return;
-
-                // 雷横先施加引爆标记，直到伤害结算才执行强度或灼热的引爆属性变化。
-                BattleFightContent battle = BattleHelper.FightContent;
-                if (!IsLeiBurstEffect(__0.Id, __instance) || battle == null || !Meters.TryGetValue(battle, out StunMeters fight)) return;
-                var run = __2 is { Length: 1 } ? __2[0] as BurstRun : null;
-                if (run != null && (!ReferenceEquals(run, CurrentBurst.Value) || run.Target != __1)) return;
-                var contact = run?.Contact;
-                BattleRole source, gearOwner;
-                if (run != null)
-                {
-                    source = run.Source;
-                    gearOwner = StatusHooks.HasBurstGear?.Invoke(source) == true
-                        ? source : null;
-                }
-                else
-                {
-                    BuffData mark = __1.GetBuff(LeiBurst);
-                    if (mark == null) return;
-                    fight.LeiBursts.TryGetValue(mark, out source);
-                    fight.GearBursts.TryGetValue(mark, out gearOwner);
-                    if (gearOwner != null) fight.GearBursts.Remove(mark);
-                }
-                if (source == null && gearOwner == null) return;
-
-                __state = (battle, source, gearOwner, __1.Data, __1.Data.GetAttributeValue(EHeroAttribute.POW), __1.Data.Hp.Value, contact);
-            }
-
-            private static void Postfix(BuffData __0, BattleRole __1,
-                (BattleFightContent Battle, BattleRole Source, BattleRole GearOwner, RoleData Data, int Willpower, int Hp, IBurstContact Contact) __state, ref Task __result)
-            {
-                if (__state.Data == null) return;
-                if (__0.Id == LeiScorch && __state.Hp > 0 && __state.Contact != null)
-                    __result = __state.Contact.CreditKill(__result, __1);
-                __result = RecordAfter(__result, __state.Source, __state.GearOwner, __1, __0.Id == LeiScorch, __state.Battle,
-                    __state.Data, __state.Willpower, __state.Hp);
-            }
-
-            private static async Task RecordAfter(Task original, BattleRole source, BattleRole gearOwner, BattleRole target, bool scorching,
-                BattleFightContent battle, RoleData data, int willpowerBefore, int hpBefore)
-            {
-                await original;
-                if (battle == null || !ReferenceEquals(BattleHelper.FightContent, battle) ||
-                    !ReferenceEquals(target.Data, data)) return;
-                if (gearOwner != null) StatusHooks.GearBurst(gearOwner);
-                if (source == null) return;
-                // 雷横直接降低意志。读取这次结算的实际降幅，并以本轮积累前的意志为条的上限。
-                int gain = Math.Max(0, willpowerBefore - data.GetAttributeValue(EHeroAttribute.POW));
-                StunMeters fight = Meters.GetValue(battle, _ => new StunMeters());
-                int increase = Accumulate(fight, target, gain, willpowerBefore, holdThreshold: true, out bool full);
-                PresentBurst(source, target, increase, scorching ? Math.Max(0, hpBefore - data.Hp.Value) : null);
-                if (full) await ApplyStun(fight, source, target, battle);
-            }
-        }
-
         private static async Task Apply(BattleRole source, BattleRole target, BuffData incoming,
             bool showChangeTip, object[] arguments)
         {
@@ -476,31 +302,6 @@ namespace CustomBattleBg.Status
             }
 
             StunMeters fight = Meters.GetValue(BattleHelper.FightContent, _ => new StunMeters());
-            if (UsesLeiHeng(fight))
-            {
-                if (id == BattleStatus.TremorBurstId)
-                {
-                    bool triggered = CountLayers(target) > 0 && !target.HaveImmunizationBuff(LeiBurst);
-                    BuffData mark = Singleton<ResManager>.Instance.BuffFactory.GetData(LeiBurst);
-                    if (mark == null) return;
-                    // 这是雷横在后续伤害结算读取的原生标记。按具体实例绑定，防止把其他来源算入。
-                    if (triggered && source != null) fight.LeiBursts.Add(mark, source);
-                    await target.AddBuff(source, mark, showChangeTip, arguments);
-                    if (triggered) StatusHooks.RewardBurst(source);
-                    return;
-                }
-
-                bool scorching = id == BattleStatus.ScorchTremorId || target.GetBuff(LeiScorch) != null;
-                if (layers > 0)
-                {
-                    await AddLayers(source, target, LeiCount, layers, showChangeTip, arguments);
-                    await AddLayers(source, target, scorching ? LeiScorch : LeiStrength, layers, showChangeTip, arguments);
-                    if (CountLayers(target) > 0) TremorBurstDisplay.Watch(target);
-                }
-                else if (target.GetBuff(LeiStrength) != null && target.GetBuff(LeiScorch) == null)
-                    await target.AddBuff(source, LeiScorch, showChangeTip, arguments);
-                return;
-            }
 
             if (id == BattleStatus.TremorBurstId)
             {
@@ -560,14 +361,6 @@ namespace CustomBattleBg.Status
             {
                 if (__0?.Data == null || __2 == null || ReferenceEquals(__2, InternalGrant.Value)) return true;
                 int id = __2.Id;
-                if (id == LeiBurst && BattleHelper.IsInBattle && BattleHelper.FightContent != null &&
-                    (StatusHooks.HasBurstGear?.Invoke(__1) == true) &&
-                    CountLayers(__0) > 0 && !__0.HaveImmunizationBuff(LeiBurst))
-                {
-                    // 兼容其它技能直接施放雷横引爆。奖励等到原生标记实际结算才发。
-                    var fight = Meters.GetValue(BattleHelper.FightContent, _ => new StunMeters());
-                    fight.GearBursts.GetValue(__2, _ => __1);
-                }
                 if (id != RetiredBurn && (!BattleHelper.IsInBattle || BattleHelper.FightContent == null ||
                     (id != BattleStatus.TremorId && id != BattleStatus.ScorchTremorId &&
                      id != BattleStatus.TremorBurstId))) return true;

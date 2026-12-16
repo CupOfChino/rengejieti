@@ -1,0 +1,2908 @@
+{
+  "Data": {
+    "__type": "RoleModelData,Assembly-CSharp",
+    "value": {
+      "ModelName": "rien_partner_model",
+      "MoveStates": [
+        {
+          "MoveType": 1,
+          "Anim": null,
+          "MoveSound": {
+            "IntervalTime": 0.6,
+            "AudioData": {
+              "AudioRes": "Sound/Audio/FX/Footsteps/FOOTSTEP_Trainers_Wood_Boards_Walk_RR1_mono",
+              "AudioReference": {
+                "ReferenceType": 2,
+                "Key": "FOOTSTEP_Trainers_Wood_Boards_Walk_RR1_mono"
+              },
+              "Volume": 1,
+              "FadeTime": 0
+            }
+          }
+        },
+        {
+          "MoveType": 2,
+          "Anim": null,
+          "MoveSound": {
+            "IntervalTime": 0.4,
+            "AudioData": {
+              "AudioRes": "Sound/Audio/FX/Footsteps/FOOTSTEP_Trainers_Wood_Boards_Walk_RR6_mono",
+              "AudioReference": {
+                "ReferenceType": 2,
+                "Key": "FOOTSTEP_Trainers_Wood_Boards_Walk_RR6_mono"
+              },
+              "Volume": 1,
+              "FadeTime": 0
+            }
+          }
+        }
+      ],
+      "Speaker": "里恩",
+      "HeadIcons": [
+        {
+          "MatchParames": [],
+          "Type": 0,
+          "Offset": {
+            "y": 0,
+            "x": 0
+          },
+          "Icon": null,
+          "IconResference": {
+            "ReferenceType": 1001,
+            "Key": "rien_partner_portrait"
+          }
+        }
+      ],
+      "PointPosDatas": [
+        {
+          "AnimKeys": [
+            "idle",
+            "battle_idle",
+            "sp_idle",
+            "move",
+            "walk",
+            "run",
+            "attack",
+            "cast",
+            "shoot",
+            "guard",
+            "gethit",
+            "hurt",
+            "dodge",
+            "death",
+            "coma",
+            "open_idle",
+            "open_battle_idle",
+            "open_sp_idle",
+            "open_move",
+            "open_walk",
+            "open_run",
+            "open_attack",
+            "open_cast",
+            "open_shoot",
+            "open_guard",
+            "open_gethit",
+            "open_hurt",
+            "open_dodge",
+            "open_death",
+            "open_coma"
+          ],
+          "HeadPos": {
+            "x": 0,
+            "y": 0.74,
+            "z": 0
+          },
+          "CenterPos": {
+            "x": 0,
+            "y": 0.43,
+            "z": 0
+          },
+          "BasePos": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Col_Center": {
+            "x": 0,
+            "y": 0.4,
+            "z": 0
+          },
+          "Col_Size": {
+            "x": 0.34,
+            "y": 0.8,
+            "z": 0
+          },
+          "Shadow_Pos": {
+            "x": 0,
+            "y": 0.01,
+            "z": 0
+          },
+          "Shadow_Size": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "ExtendPointActive": false
+        },
+        {
+          "AnimKeys": [
+            "death"
+          ],
+          "HeadPos": {
+            "x": 0.411,
+            "y": 0.208,
+            "z": 0
+          },
+          "CenterPos": {
+            "x": 0,
+            "y": 0.081,
+            "z": 0
+          },
+          "BasePos": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "Col_Center": {
+            "x": 0,
+            "y": 0.4,
+            "z": 0
+          },
+          "Col_Size": {
+            "x": 0.34,
+            "y": 0.8,
+            "z": 0
+          },
+          "Shadow_Pos": {
+            "x": 0.0308,
+            "y": 0.0616,
+            "z": 0
+          },
+          "Shadow_Size": {
+            "x": 2.046731,
+            "y": 0.9585925,
+            "z": 1
+          },
+          "ExtendPointActive": false
+        }
+      ],
+      "AnimationList": [
+        {
+          "Key": "idle",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.125,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_1"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_2"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_3"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_4"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_5"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_6"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_7"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_8"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_9"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_10"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_11"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_12"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_13"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_14"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_15"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_16"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_17"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_18"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_19"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_20"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_21"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_22"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_23"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "battle_idle",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.125,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_1"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_2"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_3"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_4"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_5"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_6"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_7"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_8"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_9"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_10"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_11"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_12"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_13"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_14"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_15"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_16"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_17"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_18"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_19"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_20"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_21"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_22"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_23"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "sp_idle",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.125,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_1"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_2"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_3"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_4"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_5"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_6"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_7"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_8"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_9"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_10"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_11"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_12"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_13"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_14"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_15"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_16"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_17"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_18"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_19"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_20"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_21"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_22"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_23"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "move",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.1,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_move_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_move_1"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_move_2"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_move_1"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "walk",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.1,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_move_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_move_1"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_move_2"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_move_1"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "run",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.1,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_move_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_move_1"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_move_2"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_move_1"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "attack",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.1,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_tuck"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_spread"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_spread"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_reach"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "cast",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.1,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_reach"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_tuck"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_spread"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_reach"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "shoot",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.1,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_tuck"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_spread"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_reach"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "guard",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.1,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_guard"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_guard"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_guard"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_idle_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "gethit",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.2,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_hit"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "hurt",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.2,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_hit"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "dodge",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.2,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_evade"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "death",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.03333333333333333,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_react_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_react_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_react_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_hit"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_tilt"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_down"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_recoil"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_react_5"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_react_6"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_react_7"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_react_7"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_react_7"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_react_8"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_recoil"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_down"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "coma",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.1,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_down"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "open_idle",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.125,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_1"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_2"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_3"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_4"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_5"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_6"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_7"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_8"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_9"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_10"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_11"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_12"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_13"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_14"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_15"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_16"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_17"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_18"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_19"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_20"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_21"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_22"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_23"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "open_battle_idle",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.125,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_1"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_2"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_3"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_4"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_5"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_6"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_7"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_8"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_9"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_10"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_11"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_12"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_13"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_14"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_15"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_16"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_17"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_18"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_19"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_20"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_21"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_22"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_23"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "open_sp_idle",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.125,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_1"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_2"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_3"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_4"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_5"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_6"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_7"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_8"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_9"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_10"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_11"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_12"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_13"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_14"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_15"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_16"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_17"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_18"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_19"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_20"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_21"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_22"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_23"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "open_move",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.1,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_move_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_move_1"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_move_2"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_move_1"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "open_walk",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.1,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_move_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_move_1"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_move_2"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_move_1"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "open_run",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.1,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_move_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_move_1"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_move_2"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_move_1"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "open_attack",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.1,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_tuck"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_spread"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_spread"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_reach"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "open_cast",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.1,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_reach"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_tuck"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_spread"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_reach"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "open_shoot",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.1,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_tuck"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_spread"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_reach"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "open_guard",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.1,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_guard"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_guard"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_guard"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_idle_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "open_gethit",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.2,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_hit"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "open_hurt",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.2,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_hit"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "open_dodge",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.2,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_evade"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "open_death",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.03333333333333333,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_react_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_react_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_react_0"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_hit"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_tilt"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_down"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_recoil"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_react_5"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_react_6"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_react_7"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_react_7"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_react_7"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_react_8"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_recoil"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_down"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "open_coma",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.1,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "rien_p_open_down"
+              },
+              "ShowCount": 1,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        }
+      ],
+      "DefaultName": "idle",
+      "CurrentPlayAnimKey": "idle",
+      "IsAwakePlay": true,
+      "AnimSpeed": 1,
+      "IsRandomNoise": false,
+      "DeathOpts": [],
+      "ShadowSize": {
+        "x": 1,
+        "y": 1
+      },
+      "ShadowPos": {
+        "x": 0,
+        "y": 0.01
+      },
+      "BackPos": {
+        "x": -0.17,
+        "y": 0.4
+      },
+      "BasePos": {
+        "x": 0,
+        "y": 0
+      },
+      "CenterPos": {
+        "x": 0,
+        "y": 0.4
+      },
+      "FrontPos": {
+        "x": 0.17,
+        "y": 0.4
+      },
+      "HeadPos": {
+        "x": 0,
+        "y": 0.8
+      },
+      "ModelBoxColiderSize": {
+        "x": 0.34,
+        "y": 0.8
+      },
+      "ModelBoxColiderCenter": {
+        "x": 0,
+        "y": 0.4
+      },
+      "IsShowPre": true,
+      "PreAnimName": null,
+      "EditorSheetKey": null
+    }
+  }
+}

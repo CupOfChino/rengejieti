@@ -1,8 +1,14 @@
-# 巴士战斗框架 0.1.0
+# 巴士战斗框架 0.2.1
 
 给《人格解体》角色模组作者的独立前置。使用游戏自身的程序集、BepInEx 和 Harmony。无需订阅自定义背景、自定义心、瓦伦希娜、里恩或多行动槽。默认不占用任何伙伴或技能。检测到兼容的多行动槽接口时可为额外槽显示警告和锁定已选手牌。
 
 [工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3854908953) · [Git 项目与源码](https://github.com/CupOfChino/rengejieti/tree/master/mods/%E5%B7%B4%E5%A3%AB%E6%88%98%E6%96%97%E6%A1%86%E6%9E%B6) · [必需的插件支持](https://steamcommunity.com/sharedfiles/filedetails/?id=2925170762)
+
+## 战斗规则接入
+
+[作者接口手册](接口手册.md)列出 27 种状态、下回合预告、援护、职业标签及特质回调。[援护与特质示例](examples/SupportExample.cs)展示如何绑定技能和开启双栏阅读。流血与烧伤直接使用人格解体的流血 103 和燃烧 104。
+
+0.2.1 起，普通攻击默认把攻击强化、等级差和易损相加。角色额外加值可在注册时填入 `BusProfile.DamageBonus`，见[可编译示例](examples/AdvancedRules.cs)。呼吸法暴击单独结算。
 
 ## 选择编辑器
 
@@ -35,7 +41,7 @@ using BusCombat;
 using Game;
 
 [BepInPlugin("example.author.partner", "示例伙伴", "1.0.0")]
-[BepInDependency(BusPlugin.Id, "0.1.0")]
+[BepInDependency(BusPlugin.Id, "0.2.1")]
 public sealed class PartnerPlugin : BaseUnityPlugin
 {
     private ExamplePartner partner;
@@ -55,7 +61,7 @@ public sealed class PartnerPlugin : BaseUnityPlugin
 
 ## 兼容和发布
 
-- 本版使用独立的 `97264001–97264010`、`bus97264_` 图标和 `bus97264.` 文本键。请在自己的表中为新内容选择另一段。注册时发现同类 ID 冲突会拒绝整份新配置，先注册的作者保持不变。
+- 本版使用独立的 `97264001–97264027`、`bus97264_` 图标和 `bus97264.` 文本键。请在自己的表中为新内容选择另一段。注册时发现同类 ID 冲突会拒绝整份新配置，先注册的作者保持不变。
 - 已发布角色继续使用它们原来的状态和前置。本框架不会迁移旧存档、修改旧 Buff 或自动合并两个来源的混乱进度。请为同一招选择一套状态接口。两种不同编号的增益同时施加时，各自按独立来源生效。
 - 工坊仅要求插件支持这个前置。示例和测试默认不会加载。接口插件可用性以你自己的游戏环境为准。
 - 从 Git 项目源码编译用 PowerShell 7 运行 `./tools/build.ps1`。可传 `-Managed`、`-Core`、`-Sdk` 覆盖路径，SDK 根须包含 dotnet.exe 与 sdk/8.0.425。加 `-Tests` 会额外编译示例和后台验证插件到 temp。发布包请排除 temp 和 tests。

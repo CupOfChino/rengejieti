@@ -1,0 +1,2832 @@
+{
+  "Room": {
+    "__type": "BaseRoomConfig,Assembly-CSharp",
+    "value": {
+      "__type": "BattleRoomConfig,Assembly-CSharp",
+      "ModuleKey": "战斗场景",
+      "RoomKey": "RIENASHES",
+      "Localization_RoomName": null,
+      "Auido": {
+        "DefaultAudio": {
+          "AudioRes": null,
+          "AudioReference": {
+            "ReferenceType": 1,
+            "Key": "rien_roof_saikai"
+          },
+          "Volume": 1,
+          "FadeTime": 1
+        },
+        "AudioTriggers": []
+      },
+      "Battlefield": null,
+      "IsActiveTransferMap": false,
+      "NodeKeys": [],
+      "NpcKeys": [],
+      "DoorKeys": [],
+      "WayKeys": [],
+      "PerformaceStatusKeys": [],
+      "DefaultBattleScene": null,
+      "OverrideBattleScenes": [],
+      "IsNoise": false,
+      "CameraSize": 2.8,
+      "CameraOffset": {
+        "x": 0,
+        "y": 0
+      },
+      "SceneType": 0
+    }
+  },
+  "Art": {
+    "__type": "GameObject",
+    "value": {
+      "_ES3Ref": "8863012000000075",
+      "transformID": "8863012000000076",
+      "layer": 0,
+      "tag": "Untagged",
+      "name": "ArtRoot",
+      "hideFlags": 0,
+      "active": true,
+      "children": [
+        {
+          "_ES3Ref": "8863012000000087",
+          "transformID": "8863012000000088",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "rien_roof",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8863012000000088",
+              "goID": "8863012000000087",
+              "parent": {
+                "_ES3Ref": "8863012000000076"
+              },
+              "localPosition": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 0.384,
+                "y": 0.384,
+                "z": 1
+              },
+              "siblingIndex": 0
+            },
+            {
+              "__type": "CustomSpriteRenderEditor,Assembly-CSharp",
+              "_ES3Ref": "8863012000000090",
+              "goID": "8863012000000087",
+              "Config": {
+                "EffectSetConfig": false,
+                "SpriteTexture": {
+                  "ReferenceType": 1021,
+                  "Key": "rien_roof"
+                },
+                "SortName": "BG",
+                "SortOrder": -18,
+                "FlipX": false,
+                "FlipY": false,
+                "SpriteColor": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                },
+                "SpriteMaskMode": 0,
+                "IsCustomPivot": true,
+                "SpritePivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "RenderDrawMode": 0,
+                "SpriteSizeX": 1,
+                "SpriteSizeY": 1,
+                "TileMode": 0,
+                "StartSpriteSize": {
+                  "x": 31.25,
+                  "y": 18.75
+                }
+              }
+            },
+            {
+              "__type": "UnityEngine.SpriteRenderer,UnityEngine.CoreModule",
+              "_ES3Ref": "8863012000000091",
+              "goID": "8863012000000087",
+              "size": {
+                "x": 31.25,
+                "y": 18.75
+              },
+              "color": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 1
+              },
+              "maskInteraction": 0,
+              "flipX": false,
+              "flipY": false,
+              "spriteSortPoint": 1,
+              "enabled": true,
+              "sortingLayerName": "BG",
+              "sortingLayerID": 1679819639,
+              "sortingOrder": -18,
+              "renderingLayerMask": 1
+            }
+          ]
+        },
+        {
+          "_ES3Ref": "8863012000000092",
+          "transformID": "8863012000000093",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "rien_roof_fall",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8863012000000093",
+              "goID": "8863012000000092",
+              "parent": {
+                "_ES3Ref": "8863012000000076"
+              },
+              "localPosition": {
+                "x": 2.1,
+                "y": 2.334,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 0.34565557163531113,
+                "y": 0.34565557163531113,
+                "z": 1
+              },
+              "siblingIndex": 1
+            },
+            {
+              "__type": "CustomSpriteRenderEditor,Assembly-CSharp",
+              "_ES3Ref": "8863012000000095",
+              "goID": "8863012000000092",
+              "Config": {
+                "EffectSetConfig": false,
+                "SpriteTexture": {
+                  "ReferenceType": 1021,
+                  "Key": "rien_roof_fall"
+                },
+                "SortName": "BG",
+                "SortOrder": -17,
+                "FlipX": false,
+                "FlipY": false,
+                "SpriteColor": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 0.83
+                },
+                "SpriteMaskMode": 0,
+                "IsCustomPivot": true,
+                "SpritePivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "RenderDrawMode": 0,
+                "SpriteSizeX": 1,
+                "SpriteSizeY": 1,
+                "TileMode": 0,
+                "StartSpriteSize": {
+                  "x": 4.0625,
+                  "y": 10.796875
+                }
+              }
+            },
+            {
+              "__type": "UnityEngine.SpriteRenderer,UnityEngine.CoreModule",
+              "_ES3Ref": "8863012000000096",
+              "goID": "8863012000000092",
+              "size": {
+                "x": 4.0625,
+                "y": 10.796875
+              },
+              "color": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 0.83
+              },
+              "maskInteraction": 0,
+              "flipX": false,
+              "flipY": false,
+              "spriteSortPoint": 1,
+              "enabled": true,
+              "sortingLayerName": "BG",
+              "sortingLayerID": 1679819639,
+              "sortingOrder": -17,
+              "renderingLayerMask": 1
+            }
+          ]
+        },
+        {
+          "_ES3Ref": "8863012000000097",
+          "transformID": "8863012000000098",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "rien_roof_fall_next",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8863012000000098",
+              "goID": "8863012000000097",
+              "parent": {
+                "_ES3Ref": "8863012000000076"
+              },
+              "localPosition": {
+                "x": 2.1,
+                "y": 6.066,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 0.34565557163531113,
+                "y": 0.34565557163531113,
+                "z": 1
+              },
+              "siblingIndex": 2
+            },
+            {
+              "__type": "CustomSpriteRenderEditor,Assembly-CSharp",
+              "_ES3Ref": "8863012000000100",
+              "goID": "8863012000000097",
+              "Config": {
+                "EffectSetConfig": false,
+                "SpriteTexture": {
+                  "ReferenceType": 1021,
+                  "Key": "rien_roof_fall"
+                },
+                "SortName": "BG",
+                "SortOrder": -16,
+                "FlipX": false,
+                "FlipY": false,
+                "SpriteColor": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 0.83
+                },
+                "SpriteMaskMode": 0,
+                "IsCustomPivot": true,
+                "SpritePivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "RenderDrawMode": 0,
+                "SpriteSizeX": 1,
+                "SpriteSizeY": 1,
+                "TileMode": 0,
+                "StartSpriteSize": {
+                  "x": 4.0625,
+                  "y": 10.796875
+                }
+              }
+            },
+            {
+              "__type": "UnityEngine.SpriteRenderer,UnityEngine.CoreModule",
+              "_ES3Ref": "8863012000000101",
+              "goID": "8863012000000097",
+              "size": {
+                "x": 4.0625,
+                "y": 10.796875
+              },
+              "color": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 0.83
+              },
+              "maskInteraction": 0,
+              "flipX": false,
+              "flipY": false,
+              "spriteSortPoint": 1,
+              "enabled": true,
+              "sortingLayerName": "BG",
+              "sortingLayerID": 1679819639,
+              "sortingOrder": -16,
+              "renderingLayerMask": 1
+            }
+          ]
+        },
+        {
+          "_ES3Ref": "8863012000000102",
+          "transformID": "8863012000000103",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "rien_roof_rise",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8863012000000103",
+              "goID": "8863012000000102",
+              "parent": {
+                "_ES3Ref": "8863012000000076"
+              },
+              "localPosition": {
+                "x": 0.0,
+                "y": 1.368,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 0.384,
+                "y": 0.384,
+                "z": 1
+              },
+              "siblingIndex": 3
+            },
+            {
+              "__type": "CustomSpriteRenderEditor,Assembly-CSharp",
+              "_ES3Ref": "8863012000000105",
+              "goID": "8863012000000102",
+              "Config": {
+                "EffectSetConfig": false,
+                "SpriteTexture": {
+                  "ReferenceType": 1021,
+                  "Key": "rien_roof_rise"
+                },
+                "SortName": "BG",
+                "SortOrder": -15,
+                "FlipX": false,
+                "FlipY": false,
+                "SpriteColor": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 0.89
+                },
+                "SpriteMaskMode": 0,
+                "IsCustomPivot": true,
+                "SpritePivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "RenderDrawMode": 0,
+                "SpriteSizeX": 1,
+                "SpriteSizeY": 1,
+                "TileMode": 0,
+                "StartSpriteSize": {
+                  "x": 31.25,
+                  "y": 11.625
+                }
+              }
+            },
+            {
+              "__type": "UnityEngine.SpriteRenderer,UnityEngine.CoreModule",
+              "_ES3Ref": "8863012000000106",
+              "goID": "8863012000000102",
+              "size": {
+                "x": 31.25,
+                "y": 11.625
+              },
+              "color": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 0.89
+              },
+              "maskInteraction": 0,
+              "flipX": false,
+              "flipY": false,
+              "spriteSortPoint": 1,
+              "enabled": true,
+              "sortingLayerName": "BG",
+              "sortingLayerID": 1679819639,
+              "sortingOrder": -15,
+              "renderingLayerMask": 1
+            }
+          ]
+        },
+        {
+          "_ES3Ref": "8863012000000107",
+          "transformID": "8863012000000108",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "rien_roof_rise_next",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8863012000000108",
+              "goID": "8863012000000107",
+              "parent": {
+                "_ES3Ref": "8863012000000076"
+              },
+              "localPosition": {
+                "x": 0.0,
+                "y": -3.096,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 0.384,
+                "y": 0.384,
+                "z": 1
+              },
+              "siblingIndex": 4
+            },
+            {
+              "__type": "CustomSpriteRenderEditor,Assembly-CSharp",
+              "_ES3Ref": "8863012000000110",
+              "goID": "8863012000000107",
+              "Config": {
+                "EffectSetConfig": false,
+                "SpriteTexture": {
+                  "ReferenceType": 1021,
+                  "Key": "rien_roof_rise"
+                },
+                "SortName": "BG",
+                "SortOrder": -14,
+                "FlipX": false,
+                "FlipY": false,
+                "SpriteColor": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 0.89
+                },
+                "SpriteMaskMode": 0,
+                "IsCustomPivot": true,
+                "SpritePivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "RenderDrawMode": 0,
+                "SpriteSizeX": 1,
+                "SpriteSizeY": 1,
+                "TileMode": 0,
+                "StartSpriteSize": {
+                  "x": 31.25,
+                  "y": 11.625
+                }
+              }
+            },
+            {
+              "__type": "UnityEngine.SpriteRenderer,UnityEngine.CoreModule",
+              "_ES3Ref": "8863012000000111",
+              "goID": "8863012000000107",
+              "size": {
+                "x": 31.25,
+                "y": 11.625
+              },
+              "color": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 0.89
+              },
+              "maskInteraction": 0,
+              "flipX": false,
+              "flipY": false,
+              "spriteSortPoint": 1,
+              "enabled": true,
+              "sortingLayerName": "BG",
+              "sortingLayerID": 1679819639,
+              "sortingOrder": -14,
+              "renderingLayerMask": 1
+            }
+          ]
+        },
+        {
+          "_ES3Ref": "8863012000000112",
+          "transformID": "8863012000000113",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "rien_roof_pole",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8863012000000113",
+              "goID": "8863012000000112",
+              "parent": {
+                "_ES3Ref": "8863012000000076"
+              },
+              "localPosition": {
+                "x": 0.0,
+                "y": 1.92,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 0.384,
+                "y": 0.384,
+                "z": 1
+              },
+              "siblingIndex": 5
+            },
+            {
+              "__type": "CustomSpriteRenderEditor,Assembly-CSharp",
+              "_ES3Ref": "8863012000000115",
+              "goID": "8863012000000112",
+              "Config": {
+                "EffectSetConfig": false,
+                "SpriteTexture": {
+                  "ReferenceType": 1021,
+                  "Key": "rien_roof_pole"
+                },
+                "SortName": "BG",
+                "SortOrder": -13,
+                "FlipX": false,
+                "FlipY": false,
+                "SpriteColor": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 0.96
+                },
+                "SpriteMaskMode": 0,
+                "IsCustomPivot": true,
+                "SpritePivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "RenderDrawMode": 0,
+                "SpriteSizeX": 1,
+                "SpriteSizeY": 1,
+                "TileMode": 0,
+                "StartSpriteSize": {
+                  "x": 31.25,
+                  "y": 8.75
+                }
+              }
+            },
+            {
+              "__type": "UnityEngine.SpriteRenderer,UnityEngine.CoreModule",
+              "_ES3Ref": "8863012000000116",
+              "goID": "8863012000000112",
+              "size": {
+                "x": 31.25,
+                "y": 8.75
+              },
+              "color": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 0.96
+              },
+              "maskInteraction": 0,
+              "flipX": false,
+              "flipY": false,
+              "spriteSortPoint": 1,
+              "enabled": true,
+              "sortingLayerName": "BG",
+              "sortingLayerID": 1679819639,
+              "sortingOrder": -13,
+              "renderingLayerMask": 1
+            }
+          ]
+        },
+        {
+          "_ES3Ref": "8863012000000117",
+          "transformID": "8863012000000118",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "rien_roof_wall",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8863012000000118",
+              "goID": "8863012000000117",
+              "parent": {
+                "_ES3Ref": "8863012000000076"
+              },
+              "localPosition": {
+                "x": 0.0,
+                "y": 1.959,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 0.384,
+                "y": 0.384,
+                "z": 1
+              },
+              "siblingIndex": 6
+            },
+            {
+              "__type": "CustomSpriteRenderEditor,Assembly-CSharp",
+              "_ES3Ref": "8863012000000120",
+              "goID": "8863012000000117",
+              "Config": {
+                "EffectSetConfig": false,
+                "SpriteTexture": {
+                  "ReferenceType": 1021,
+                  "Key": "rien_roof_wall"
+                },
+                "SortName": "BG",
+                "SortOrder": -12,
+                "FlipX": false,
+                "FlipY": false,
+                "SpriteColor": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                },
+                "SpriteMaskMode": 0,
+                "IsCustomPivot": true,
+                "SpritePivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "RenderDrawMode": 0,
+                "SpriteSizeX": 1,
+                "SpriteSizeY": 1,
+                "TileMode": 0,
+                "StartSpriteSize": {
+                  "x": 31.25,
+                  "y": 8.546875
+                }
+              }
+            },
+            {
+              "__type": "UnityEngine.SpriteRenderer,UnityEngine.CoreModule",
+              "_ES3Ref": "8863012000000121",
+              "goID": "8863012000000117",
+              "size": {
+                "x": 31.25,
+                "y": 8.546875
+              },
+              "color": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 1
+              },
+              "maskInteraction": 0,
+              "flipX": false,
+              "flipY": false,
+              "spriteSortPoint": 1,
+              "enabled": true,
+              "sortingLayerName": "BG",
+              "sortingLayerID": 1679819639,
+              "sortingOrder": -12,
+              "renderingLayerMask": 1
+            }
+          ]
+        },
+        {
+          "_ES3Ref": "8863012000000122",
+          "transformID": "8863012000000123",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "rien_roof_floor",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8863012000000123",
+              "goID": "8863012000000122",
+              "parent": {
+                "_ES3Ref": "8863012000000076"
+              },
+              "localPosition": {
+                "x": 0.0,
+                "y": -1.566,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 0.384,
+                "y": 0.384,
+                "z": 1
+              },
+              "siblingIndex": 7
+            },
+            {
+              "__type": "CustomSpriteRenderEditor,Assembly-CSharp",
+              "_ES3Ref": "8863012000000125",
+              "goID": "8863012000000122",
+              "Config": {
+                "EffectSetConfig": false,
+                "SpriteTexture": {
+                  "ReferenceType": 1021,
+                  "Key": "rien_roof_floor"
+                },
+                "SortName": "BG",
+                "SortOrder": -11,
+                "FlipX": false,
+                "FlipY": false,
+                "SpriteColor": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                },
+                "SpriteMaskMode": 0,
+                "IsCustomPivot": true,
+                "SpritePivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "RenderDrawMode": 0,
+                "SpriteSizeX": 1,
+                "SpriteSizeY": 1,
+                "TileMode": 0,
+                "StartSpriteSize": {
+                  "x": 31.25,
+                  "y": 10.59375
+                }
+              }
+            },
+            {
+              "__type": "UnityEngine.SpriteRenderer,UnityEngine.CoreModule",
+              "_ES3Ref": "8863012000000126",
+              "goID": "8863012000000122",
+              "size": {
+                "x": 31.25,
+                "y": 10.59375
+              },
+              "color": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 1
+              },
+              "maskInteraction": 0,
+              "flipX": false,
+              "flipY": false,
+              "spriteSortPoint": 1,
+              "enabled": true,
+              "sortingLayerName": "BG",
+              "sortingLayerID": 1679819639,
+              "sortingOrder": -11,
+              "renderingLayerMask": 1
+            }
+          ]
+        },
+        {
+          "_ES3Ref": "8863012000000127",
+          "transformID": "8863012000000128",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "rien_roof_fog1",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8863012000000128",
+              "goID": "8863012000000127",
+              "parent": {
+                "_ES3Ref": "8863012000000076"
+              },
+              "localPosition": {
+                "x": 0,
+                "y": 0.79,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 0.4224,
+                "y": 0.4224,
+                "z": 1
+              },
+              "siblingIndex": 8
+            },
+            {
+              "__type": "CustomSpriteRenderEditor,Assembly-CSharp",
+              "_ES3Ref": "8863012000000130",
+              "goID": "8863012000000127",
+              "Config": {
+                "EffectSetConfig": false,
+                "SpriteTexture": {
+                  "ReferenceType": 1021,
+                  "Key": "rien_roof_fog1"
+                },
+                "SortName": "BG",
+                "SortOrder": -10,
+                "FlipX": false,
+                "FlipY": false,
+                "SpriteColor": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 0.2
+                },
+                "SpriteMaskMode": 0,
+                "IsCustomPivot": true,
+                "SpritePivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "RenderDrawMode": 0,
+                "SpriteSizeX": 1,
+                "SpriteSizeY": 1,
+                "TileMode": 0,
+                "StartSpriteSize": {
+                  "x": 31.25,
+                  "y": 8.984375
+                }
+              }
+            },
+            {
+              "__type": "UnityEngine.SpriteRenderer,UnityEngine.CoreModule",
+              "_ES3Ref": "8863012000000131",
+              "goID": "8863012000000127",
+              "size": {
+                "x": 31.25,
+                "y": 8.984375
+              },
+              "color": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 0.2
+              },
+              "maskInteraction": 0,
+              "flipX": false,
+              "flipY": false,
+              "spriteSortPoint": 1,
+              "enabled": true,
+              "sortingLayerName": "BG",
+              "sortingLayerID": 1679819639,
+              "sortingOrder": -10,
+              "renderingLayerMask": 1
+            }
+          ]
+        },
+        {
+          "_ES3Ref": "8863012000000132",
+          "transformID": "8863012000000133",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "rien_roof_fog2",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8863012000000133",
+              "goID": "8863012000000132",
+              "parent": {
+                "_ES3Ref": "8863012000000076"
+              },
+              "localPosition": {
+                "x": 0,
+                "y": 1.0,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 0.4224,
+                "y": 0.4224,
+                "z": 1
+              },
+              "siblingIndex": 9
+            },
+            {
+              "__type": "CustomSpriteRenderEditor,Assembly-CSharp",
+              "_ES3Ref": "8863012000000135",
+              "goID": "8863012000000132",
+              "Config": {
+                "EffectSetConfig": false,
+                "SpriteTexture": {
+                  "ReferenceType": 1021,
+                  "Key": "rien_roof_fog2"
+                },
+                "SortName": "BG",
+                "SortOrder": -9,
+                "FlipX": false,
+                "FlipY": false,
+                "SpriteColor": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 0.13
+                },
+                "SpriteMaskMode": 0,
+                "IsCustomPivot": true,
+                "SpritePivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "RenderDrawMode": 0,
+                "SpriteSizeX": 1,
+                "SpriteSizeY": 1,
+                "TileMode": 0,
+                "StartSpriteSize": {
+                  "x": 31.25,
+                  "y": 15.75
+                }
+              }
+            },
+            {
+              "__type": "UnityEngine.SpriteRenderer,UnityEngine.CoreModule",
+              "_ES3Ref": "8863012000000136",
+              "goID": "8863012000000132",
+              "size": {
+                "x": 31.25,
+                "y": 15.75
+              },
+              "color": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 0.13
+              },
+              "maskInteraction": 0,
+              "flipX": false,
+              "flipY": false,
+              "spriteSortPoint": 1,
+              "enabled": true,
+              "sortingLayerName": "BG",
+              "sortingLayerID": 1679819639,
+              "sortingOrder": -9,
+              "renderingLayerMask": 1
+            }
+          ]
+        },
+        {
+          "_ES3Ref": "8863012000000137",
+          "transformID": "8863012000000138",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "rien_roof_fog3",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8863012000000138",
+              "goID": "8863012000000137",
+              "parent": {
+                "_ES3Ref": "8863012000000076"
+              },
+              "localPosition": {
+                "x": 0,
+                "y": 0.93,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 0.4224,
+                "y": 0.4224,
+                "z": 1
+              },
+              "siblingIndex": 10
+            },
+            {
+              "__type": "CustomSpriteRenderEditor,Assembly-CSharp",
+              "_ES3Ref": "8863012000000140",
+              "goID": "8863012000000137",
+              "Config": {
+                "EffectSetConfig": false,
+                "SpriteTexture": {
+                  "ReferenceType": 1021,
+                  "Key": "rien_roof_fog3"
+                },
+                "SortName": "BG",
+                "SortOrder": -8,
+                "FlipX": false,
+                "FlipY": false,
+                "SpriteColor": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 0.12
+                },
+                "SpriteMaskMode": 0,
+                "IsCustomPivot": true,
+                "SpritePivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "RenderDrawMode": 0,
+                "SpriteSizeX": 1,
+                "SpriteSizeY": 1,
+                "TileMode": 0,
+                "StartSpriteSize": {
+                  "x": 31.25,
+                  "y": 16.59375
+                }
+              }
+            },
+            {
+              "__type": "UnityEngine.SpriteRenderer,UnityEngine.CoreModule",
+              "_ES3Ref": "8863012000000141",
+              "goID": "8863012000000137",
+              "size": {
+                "x": 31.25,
+                "y": 16.59375
+              },
+              "color": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 0.12
+              },
+              "maskInteraction": 0,
+              "flipX": false,
+              "flipY": false,
+              "spriteSortPoint": 1,
+              "enabled": true,
+              "sortingLayerName": "BG",
+              "sortingLayerID": 1679819639,
+              "sortingOrder": -8,
+              "renderingLayerMask": 1
+            }
+          ]
+        },
+        {
+          "_ES3Ref": "8863012000000142",
+          "transformID": "8863012000000143",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "rien_roof_fog4",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8863012000000143",
+              "goID": "8863012000000142",
+              "parent": {
+                "_ES3Ref": "8863012000000076"
+              },
+              "localPosition": {
+                "x": 0,
+                "y": -0.42,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 0.4224,
+                "y": 0.4224,
+                "z": 1
+              },
+              "siblingIndex": 11
+            },
+            {
+              "__type": "CustomSpriteRenderEditor,Assembly-CSharp",
+              "_ES3Ref": "8863012000000145",
+              "goID": "8863012000000142",
+              "Config": {
+                "EffectSetConfig": false,
+                "SpriteTexture": {
+                  "ReferenceType": 1021,
+                  "Key": "rien_roof_fog4"
+                },
+                "SortName": "BG",
+                "SortOrder": -7,
+                "FlipX": false,
+                "FlipY": false,
+                "SpriteColor": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 0.12
+                },
+                "SpriteMaskMode": 0,
+                "IsCustomPivot": true,
+                "SpritePivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "RenderDrawMode": 0,
+                "SpriteSizeX": 1,
+                "SpriteSizeY": 1,
+                "TileMode": 0,
+                "StartSpriteSize": {
+                  "x": 31.25,
+                  "y": 9.375
+                }
+              }
+            },
+            {
+              "__type": "UnityEngine.SpriteRenderer,UnityEngine.CoreModule",
+              "_ES3Ref": "8863012000000146",
+              "goID": "8863012000000142",
+              "size": {
+                "x": 31.25,
+                "y": 9.375
+              },
+              "color": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 0.12
+              },
+              "maskInteraction": 0,
+              "flipX": false,
+              "flipY": false,
+              "spriteSortPoint": 1,
+              "enabled": true,
+              "sortingLayerName": "BG",
+              "sortingLayerID": 1679819639,
+              "sortingOrder": -7,
+              "renderingLayerMask": 1
+            }
+          ]
+        },
+        {
+          "_ES3Ref": "8863012000000147",
+          "transformID": "8863012000000148",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "rien_roof_fog5",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8863012000000148",
+              "goID": "8863012000000147",
+              "parent": {
+                "_ES3Ref": "8863012000000076"
+              },
+              "localPosition": {
+                "x": 0,
+                "y": -0.6,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 0.4224,
+                "y": 0.4224,
+                "z": 1
+              },
+              "siblingIndex": 12
+            },
+            {
+              "__type": "CustomSpriteRenderEditor,Assembly-CSharp",
+              "_ES3Ref": "8863012000000150",
+              "goID": "8863012000000147",
+              "Config": {
+                "EffectSetConfig": false,
+                "SpriteTexture": {
+                  "ReferenceType": 1021,
+                  "Key": "rien_roof_fog5"
+                },
+                "SortName": "BG",
+                "SortOrder": -6,
+                "FlipX": false,
+                "FlipY": false,
+                "SpriteColor": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 0.18
+                },
+                "SpriteMaskMode": 0,
+                "IsCustomPivot": true,
+                "SpritePivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "RenderDrawMode": 0,
+                "SpriteSizeX": 1,
+                "SpriteSizeY": 1,
+                "TileMode": 0,
+                "StartSpriteSize": {
+                  "x": 31.25,
+                  "y": 5.890625
+                }
+              }
+            },
+            {
+              "__type": "UnityEngine.SpriteRenderer,UnityEngine.CoreModule",
+              "_ES3Ref": "8863012000000151",
+              "goID": "8863012000000147",
+              "size": {
+                "x": 31.25,
+                "y": 5.890625
+              },
+              "color": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 0.18
+              },
+              "maskInteraction": 0,
+              "flipX": false,
+              "flipY": false,
+              "spriteSortPoint": 1,
+              "enabled": true,
+              "sortingLayerName": "BG",
+              "sortingLayerID": 1679819639,
+              "sortingOrder": -6,
+              "renderingLayerMask": 1
+            }
+          ]
+        },
+        {
+          "_ES3Ref": "8863012000000152",
+          "transformID": "8863012000000153",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "rien_roof_fog6",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8863012000000153",
+              "goID": "8863012000000152",
+              "parent": {
+                "_ES3Ref": "8863012000000076"
+              },
+              "localPosition": {
+                "x": 0,
+                "y": -0.86,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 0.4224,
+                "y": 0.4224,
+                "z": 1
+              },
+              "siblingIndex": 13
+            },
+            {
+              "__type": "CustomSpriteRenderEditor,Assembly-CSharp",
+              "_ES3Ref": "8863012000000155",
+              "goID": "8863012000000152",
+              "Config": {
+                "EffectSetConfig": false,
+                "SpriteTexture": {
+                  "ReferenceType": 1021,
+                  "Key": "rien_roof_fog6"
+                },
+                "SortName": "BG",
+                "SortOrder": -5,
+                "FlipX": false,
+                "FlipY": false,
+                "SpriteColor": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 0.14
+                },
+                "SpriteMaskMode": 0,
+                "IsCustomPivot": true,
+                "SpritePivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "RenderDrawMode": 0,
+                "SpriteSizeX": 1,
+                "SpriteSizeY": 1,
+                "TileMode": 0,
+                "StartSpriteSize": {
+                  "x": 31.25,
+                  "y": 5.546875
+                }
+              }
+            },
+            {
+              "__type": "UnityEngine.SpriteRenderer,UnityEngine.CoreModule",
+              "_ES3Ref": "8863012000000156",
+              "goID": "8863012000000152",
+              "size": {
+                "x": 31.25,
+                "y": 5.546875
+              },
+              "color": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 0.14
+              },
+              "maskInteraction": 0,
+              "flipX": false,
+              "flipY": false,
+              "spriteSortPoint": 1,
+              "enabled": true,
+              "sortingLayerName": "BG",
+              "sortingLayerID": 1679819639,
+              "sortingOrder": -5,
+              "renderingLayerMask": 1
+            }
+          ]
+        }
+      ],
+      "components": [
+        {
+          "__type": "Transform",
+          "_ES3Ref": "8863012000000076",
+          "goID": "8863012000000075",
+          "parent": {
+            "_ES3Ref": "8863012000000000"
+          },
+          "localPosition": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "localRotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "localScale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "siblingIndex": 1
+        }
+      ]
+    }
+  },
+  "Design": {
+    "__type": "GameObject",
+    "value": {
+      "_ES3Ref": "8863012000000001",
+      "transformID": "8863012000000002",
+      "layer": 0,
+      "tag": "Untagged",
+      "name": "DesignRoot",
+      "hideFlags": 0,
+      "active": true,
+      "children": [
+        {
+          "_ES3Ref": "8863012000000004",
+          "transformID": "8863012000000005",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "Common",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8863012000000005",
+              "goID": "8863012000000004",
+              "parent": {
+                "_ES3Ref": "8863012000000002"
+              },
+              "localPosition": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "siblingIndex": 0
+            }
+          ]
+        },
+        {
+          "_ES3Ref": "8863012000000007",
+          "transformID": "8863012000000008",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "Branch01",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8863012000000008",
+              "goID": "8863012000000007",
+              "parent": {
+                "_ES3Ref": "8863012000000002"
+              },
+              "localPosition": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "siblingIndex": 1
+            }
+          ]
+        },
+        {
+          "_ES3Ref": "8863012000000011",
+          "transformID": "8863012000000012",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "BattleNode",
+          "hideFlags": 0,
+          "active": true,
+          "children": [
+            {
+              "_ES3Ref": "8863012000000014",
+              "transformID": "8863012000000015",
+              "layer": 0,
+              "tag": "Untagged",
+              "name": "Hero",
+              "hideFlags": 0,
+              "active": true,
+              "children": [
+                {
+                  "_ES3Ref": "8863012000000017",
+                  "transformID": "8863012000000018",
+                  "layer": 0,
+                  "tag": "Untagged",
+                  "name": "One",
+                  "hideFlags": 0,
+                  "active": true,
+                  "children": [
+                    {
+                      "_ES3Ref": "8863012000000020",
+                      "transformID": "8863012000000021",
+                      "layer": 0,
+                      "tag": "Untagged",
+                      "name": "Node_0",
+                      "hideFlags": 0,
+                      "active": true,
+                      "children": [],
+                      "components": [
+                        {
+                          "__type": "Transform",
+                          "_ES3Ref": "8863012000000021",
+                          "goID": "8863012000000020",
+                          "parent": {
+                            "_ES3Ref": "8863012000000018"
+                          },
+                          "localPosition": {
+                            "x": -0.94,
+                            "y": -0.39,
+                            "z": 0
+                          },
+                          "localRotation": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                          },
+                          "localScale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "siblingIndex": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "components": [
+                    {
+                      "__type": "Transform",
+                      "_ES3Ref": "8863012000000018",
+                      "goID": "8863012000000017",
+                      "parent": {
+                        "_ES3Ref": "8863012000000015"
+                      },
+                      "localPosition": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 0
+                    }
+                  ]
+                },
+                {
+                  "_ES3Ref": "8863012000000023",
+                  "transformID": "8863012000000024",
+                  "layer": 0,
+                  "tag": "Untagged",
+                  "name": "Two",
+                  "hideFlags": 0,
+                  "active": true,
+                  "children": [
+                    {
+                      "_ES3Ref": "8863012000000026",
+                      "transformID": "8863012000000027",
+                      "layer": 0,
+                      "tag": "Untagged",
+                      "name": "Node_0",
+                      "hideFlags": 0,
+                      "active": true,
+                      "children": [],
+                      "components": [
+                        {
+                          "__type": "Transform",
+                          "_ES3Ref": "8863012000000027",
+                          "goID": "8863012000000026",
+                          "parent": {
+                            "_ES3Ref": "8863012000000024"
+                          },
+                          "localPosition": {
+                            "x": -0.94,
+                            "y": -0.39,
+                            "z": 0
+                          },
+                          "localRotation": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                          },
+                          "localScale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "siblingIndex": 0
+                        }
+                      ]
+                    },
+                    {
+                      "_ES3Ref": "8863012000000029",
+                      "transformID": "8863012000000030",
+                      "layer": 0,
+                      "tag": "Untagged",
+                      "name": "Node_1",
+                      "hideFlags": 0,
+                      "active": true,
+                      "children": [],
+                      "components": [
+                        {
+                          "__type": "Transform",
+                          "_ES3Ref": "8863012000000030",
+                          "goID": "8863012000000029",
+                          "parent": {
+                            "_ES3Ref": "8863012000000024"
+                          },
+                          "localPosition": {
+                            "x": -0.38,
+                            "y": 0.1,
+                            "z": 0
+                          },
+                          "localRotation": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                          },
+                          "localScale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "siblingIndex": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "components": [
+                    {
+                      "__type": "Transform",
+                      "_ES3Ref": "8863012000000024",
+                      "goID": "8863012000000023",
+                      "parent": {
+                        "_ES3Ref": "8863012000000015"
+                      },
+                      "localPosition": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 1
+                    }
+                  ]
+                },
+                {
+                  "_ES3Ref": "8863012000000032",
+                  "transformID": "8863012000000033",
+                  "layer": 0,
+                  "tag": "Untagged",
+                  "name": "Three",
+                  "hideFlags": 0,
+                  "active": true,
+                  "children": [
+                    {
+                      "_ES3Ref": "8863012000000035",
+                      "transformID": "8863012000000036",
+                      "layer": 0,
+                      "tag": "Untagged",
+                      "name": "Node_0",
+                      "hideFlags": 0,
+                      "active": true,
+                      "children": [],
+                      "components": [
+                        {
+                          "__type": "Transform",
+                          "_ES3Ref": "8863012000000036",
+                          "goID": "8863012000000035",
+                          "parent": {
+                            "_ES3Ref": "8863012000000033"
+                          },
+                          "localPosition": {
+                            "x": -0.94,
+                            "y": -0.39,
+                            "z": 0
+                          },
+                          "localRotation": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                          },
+                          "localScale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "siblingIndex": 0
+                        }
+                      ]
+                    },
+                    {
+                      "_ES3Ref": "8863012000000038",
+                      "transformID": "8863012000000039",
+                      "layer": 0,
+                      "tag": "Untagged",
+                      "name": "Node_1",
+                      "hideFlags": 0,
+                      "active": true,
+                      "children": [],
+                      "components": [
+                        {
+                          "__type": "Transform",
+                          "_ES3Ref": "8863012000000039",
+                          "goID": "8863012000000038",
+                          "parent": {
+                            "_ES3Ref": "8863012000000033"
+                          },
+                          "localPosition": {
+                            "x": -0.38,
+                            "y": 0.1,
+                            "z": 0
+                          },
+                          "localRotation": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                          },
+                          "localScale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "siblingIndex": 1
+                        }
+                      ]
+                    },
+                    {
+                      "_ES3Ref": "8863012000000041",
+                      "transformID": "8863012000000042",
+                      "layer": 0,
+                      "tag": "Untagged",
+                      "name": "Node_2",
+                      "hideFlags": 0,
+                      "active": true,
+                      "children": [],
+                      "components": [
+                        {
+                          "__type": "Transform",
+                          "_ES3Ref": "8863012000000042",
+                          "goID": "8863012000000041",
+                          "parent": {
+                            "_ES3Ref": "8863012000000033"
+                          },
+                          "localPosition": {
+                            "x": -1.88,
+                            "y": -0.12,
+                            "z": 0
+                          },
+                          "localRotation": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                          },
+                          "localScale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "siblingIndex": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "components": [
+                    {
+                      "__type": "Transform",
+                      "_ES3Ref": "8863012000000033",
+                      "goID": "8863012000000032",
+                      "parent": {
+                        "_ES3Ref": "8863012000000015"
+                      },
+                      "localPosition": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 2
+                    }
+                  ]
+                }
+              ],
+              "components": [
+                {
+                  "__type": "Transform",
+                  "_ES3Ref": "8863012000000015",
+                  "goID": "8863012000000014",
+                  "parent": {
+                    "_ES3Ref": "8863012000000012"
+                  },
+                  "localPosition": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "localRotation": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "w": 1
+                  },
+                  "localScale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                  },
+                  "siblingIndex": 0
+                }
+              ]
+            },
+            {
+              "_ES3Ref": "8863012000000044",
+              "transformID": "8863012000000045",
+              "layer": 0,
+              "tag": "Untagged",
+              "name": "Enemy",
+              "hideFlags": 0,
+              "active": true,
+              "children": [
+                {
+                  "_ES3Ref": "8863012000000047",
+                  "transformID": "8863012000000048",
+                  "layer": 0,
+                  "tag": "Untagged",
+                  "name": "One",
+                  "hideFlags": 0,
+                  "active": true,
+                  "children": [
+                    {
+                      "_ES3Ref": "8863012000000050",
+                      "transformID": "8863012000000051",
+                      "layer": 0,
+                      "tag": "Untagged",
+                      "name": "Node_0",
+                      "hideFlags": 0,
+                      "active": true,
+                      "children": [],
+                      "components": [
+                        {
+                          "__type": "Transform",
+                          "_ES3Ref": "8863012000000051",
+                          "goID": "8863012000000050",
+                          "parent": {
+                            "_ES3Ref": "8863012000000048"
+                          },
+                          "localPosition": {
+                            "x": 1.84,
+                            "y": -0.23,
+                            "z": 0
+                          },
+                          "localRotation": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                          },
+                          "localScale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "siblingIndex": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "components": [
+                    {
+                      "__type": "Transform",
+                      "_ES3Ref": "8863012000000048",
+                      "goID": "8863012000000047",
+                      "parent": {
+                        "_ES3Ref": "8863012000000045"
+                      },
+                      "localPosition": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 0
+                    }
+                  ]
+                },
+                {
+                  "_ES3Ref": "8863012000000053",
+                  "transformID": "8863012000000054",
+                  "layer": 0,
+                  "tag": "Untagged",
+                  "name": "Two",
+                  "hideFlags": 0,
+                  "active": true,
+                  "children": [
+                    {
+                      "_ES3Ref": "8863012000000056",
+                      "transformID": "8863012000000057",
+                      "layer": 0,
+                      "tag": "Untagged",
+                      "name": "Node_0",
+                      "hideFlags": 0,
+                      "active": true,
+                      "children": [],
+                      "components": [
+                        {
+                          "__type": "Transform",
+                          "_ES3Ref": "8863012000000057",
+                          "goID": "8863012000000056",
+                          "parent": {
+                            "_ES3Ref": "8863012000000054"
+                          },
+                          "localPosition": {
+                            "x": 1.84,
+                            "y": -0.23,
+                            "z": 0
+                          },
+                          "localRotation": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                          },
+                          "localScale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "siblingIndex": 0
+                        }
+                      ]
+                    },
+                    {
+                      "_ES3Ref": "8863012000000059",
+                      "transformID": "8863012000000060",
+                      "layer": 0,
+                      "tag": "Untagged",
+                      "name": "Node_1",
+                      "hideFlags": 0,
+                      "active": true,
+                      "children": [],
+                      "components": [
+                        {
+                          "__type": "Transform",
+                          "_ES3Ref": "8863012000000060",
+                          "goID": "8863012000000059",
+                          "parent": {
+                            "_ES3Ref": "8863012000000054"
+                          },
+                          "localPosition": {
+                            "x": 2.59,
+                            "y": 0.05,
+                            "z": 0
+                          },
+                          "localRotation": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                          },
+                          "localScale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "siblingIndex": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "components": [
+                    {
+                      "__type": "Transform",
+                      "_ES3Ref": "8863012000000054",
+                      "goID": "8863012000000053",
+                      "parent": {
+                        "_ES3Ref": "8863012000000045"
+                      },
+                      "localPosition": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 1
+                    }
+                  ]
+                },
+                {
+                  "_ES3Ref": "8863012000000062",
+                  "transformID": "8863012000000063",
+                  "layer": 0,
+                  "tag": "Untagged",
+                  "name": "Three",
+                  "hideFlags": 0,
+                  "active": true,
+                  "children": [
+                    {
+                      "_ES3Ref": "8863012000000065",
+                      "transformID": "8863012000000066",
+                      "layer": 0,
+                      "tag": "Untagged",
+                      "name": "Node_0",
+                      "hideFlags": 0,
+                      "active": true,
+                      "children": [],
+                      "components": [
+                        {
+                          "__type": "Transform",
+                          "_ES3Ref": "8863012000000066",
+                          "goID": "8863012000000065",
+                          "parent": {
+                            "_ES3Ref": "8863012000000063"
+                          },
+                          "localPosition": {
+                            "x": 1.84,
+                            "y": -0.23,
+                            "z": 0
+                          },
+                          "localRotation": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                          },
+                          "localScale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "siblingIndex": 0
+                        }
+                      ]
+                    },
+                    {
+                      "_ES3Ref": "8863012000000068",
+                      "transformID": "8863012000000069",
+                      "layer": 0,
+                      "tag": "Untagged",
+                      "name": "Node_1",
+                      "hideFlags": 0,
+                      "active": true,
+                      "children": [],
+                      "components": [
+                        {
+                          "__type": "Transform",
+                          "_ES3Ref": "8863012000000069",
+                          "goID": "8863012000000068",
+                          "parent": {
+                            "_ES3Ref": "8863012000000063"
+                          },
+                          "localPosition": {
+                            "x": 2.59,
+                            "y": 0.05,
+                            "z": 0
+                          },
+                          "localRotation": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                          },
+                          "localScale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "siblingIndex": 1
+                        }
+                      ]
+                    },
+                    {
+                      "_ES3Ref": "8863012000000071",
+                      "transformID": "8863012000000072",
+                      "layer": 0,
+                      "tag": "Untagged",
+                      "name": "Node_2",
+                      "hideFlags": 0,
+                      "active": true,
+                      "children": [],
+                      "components": [
+                        {
+                          "__type": "Transform",
+                          "_ES3Ref": "8863012000000072",
+                          "goID": "8863012000000071",
+                          "parent": {
+                            "_ES3Ref": "8863012000000063"
+                          },
+                          "localPosition": {
+                            "x": 3.32,
+                            "y": -0.35,
+                            "z": 0
+                          },
+                          "localRotation": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                          },
+                          "localScale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "siblingIndex": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "components": [
+                    {
+                      "__type": "Transform",
+                      "_ES3Ref": "8863012000000063",
+                      "goID": "8863012000000062",
+                      "parent": {
+                        "_ES3Ref": "8863012000000045"
+                      },
+                      "localPosition": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 2
+                    }
+                  ]
+                }
+              ],
+              "components": [
+                {
+                  "__type": "Transform",
+                  "_ES3Ref": "8863012000000045",
+                  "goID": "8863012000000044",
+                  "parent": {
+                    "_ES3Ref": "8863012000000012"
+                  },
+                  "localPosition": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "localRotation": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "w": 1
+                  },
+                  "localScale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                  },
+                  "siblingIndex": 1
+                }
+              ]
+            }
+          ],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8863012000000012",
+              "goID": "8863012000000011",
+              "parent": {
+                "_ES3Ref": "8863012000000002"
+              },
+              "localPosition": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "siblingIndex": 2
+            },
+            {
+              "__type": "BattleRoomNodeData,Assembly-CSharp",
+              "_ES3Ref": "8863012000000074",
+              "goID": "8863012000000011",
+              "HeroPosDatas": [
+                {
+                  "Type": 1,
+                  "PosNodes": [
+                    {
+                      "_ES3Ref": "8863012000000021",
+                      "goID": "8863012000000020",
+                      "parent": {
+                        "_ES3Ref": "8863012000000018"
+                      },
+                      "localPosition": {
+                        "x": -0.94,
+                        "y": -0.39,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 0
+                    }
+                  ]
+                },
+                {
+                  "Type": 2,
+                  "PosNodes": [
+                    {
+                      "_ES3Ref": "8863012000000027",
+                      "goID": "8863012000000026",
+                      "parent": {
+                        "_ES3Ref": "8863012000000024"
+                      },
+                      "localPosition": {
+                        "x": -0.94,
+                        "y": -0.39,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 0
+                    },
+                    {
+                      "_ES3Ref": "8863012000000030",
+                      "goID": "8863012000000029",
+                      "parent": {
+                        "_ES3Ref": "8863012000000024"
+                      },
+                      "localPosition": {
+                        "x": -0.38,
+                        "y": 0.1,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 1
+                    }
+                  ]
+                },
+                {
+                  "Type": 3,
+                  "PosNodes": [
+                    {
+                      "_ES3Ref": "8863012000000036",
+                      "goID": "8863012000000035",
+                      "parent": {
+                        "_ES3Ref": "8863012000000033"
+                      },
+                      "localPosition": {
+                        "x": -0.94,
+                        "y": -0.39,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 0
+                    },
+                    {
+                      "_ES3Ref": "8863012000000039",
+                      "goID": "8863012000000038",
+                      "parent": {
+                        "_ES3Ref": "8863012000000033"
+                      },
+                      "localPosition": {
+                        "x": -0.38,
+                        "y": 0.1,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 1
+                    },
+                    {
+                      "_ES3Ref": "8863012000000042",
+                      "goID": "8863012000000041",
+                      "parent": {
+                        "_ES3Ref": "8863012000000033"
+                      },
+                      "localPosition": {
+                        "x": -1.88,
+                        "y": -0.12,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 2
+                    }
+                  ]
+                }
+              ],
+              "EnemyPosDatas": [
+                {
+                  "Type": 1,
+                  "PosNodes": [
+                    {
+                      "_ES3Ref": "8863012000000051",
+                      "goID": "8863012000000050",
+                      "parent": {
+                        "_ES3Ref": "8863012000000048"
+                      },
+                      "localPosition": {
+                        "x": 1.84,
+                        "y": -0.23,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 0
+                    }
+                  ]
+                },
+                {
+                  "Type": 2,
+                  "PosNodes": [
+                    {
+                      "_ES3Ref": "8863012000000057",
+                      "goID": "8863012000000056",
+                      "parent": {
+                        "_ES3Ref": "8863012000000054"
+                      },
+                      "localPosition": {
+                        "x": 1.84,
+                        "y": -0.23,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 0
+                    },
+                    {
+                      "_ES3Ref": "8863012000000060",
+                      "goID": "8863012000000059",
+                      "parent": {
+                        "_ES3Ref": "8863012000000054"
+                      },
+                      "localPosition": {
+                        "x": 2.59,
+                        "y": 0.05,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 1
+                    }
+                  ]
+                },
+                {
+                  "Type": 3,
+                  "PosNodes": [
+                    {
+                      "_ES3Ref": "8863012000000066",
+                      "goID": "8863012000000065",
+                      "parent": {
+                        "_ES3Ref": "8863012000000063"
+                      },
+                      "localPosition": {
+                        "x": 1.84,
+                        "y": -0.23,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 0
+                    },
+                    {
+                      "_ES3Ref": "8863012000000069",
+                      "goID": "8863012000000068",
+                      "parent": {
+                        "_ES3Ref": "8863012000000063"
+                      },
+                      "localPosition": {
+                        "x": 2.59,
+                        "y": 0.05,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 1
+                    },
+                    {
+                      "_ES3Ref": "8863012000000072",
+                      "goID": "8863012000000071",
+                      "parent": {
+                        "_ES3Ref": "8863012000000063"
+                      },
+                      "localPosition": {
+                        "x": 3.32,
+                        "y": -0.35,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 2
+                    }
+                  ]
+                }
+              ],
+              "ObserverPosDatas": {
+                "Type": 100,
+                "PosNodes": []
+              }
+            }
+          ]
+        }
+      ],
+      "components": [
+        {
+          "__type": "Transform",
+          "_ES3Ref": "8863012000000002",
+          "goID": "8863012000000001",
+          "parent": {
+            "_ES3Ref": "8863012000000000"
+          },
+          "localPosition": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "localRotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "localScale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "siblingIndex": 0
+        },
+        {
+          "__type": "MapRoomDesignRoot,Assembly-CSharp",
+          "_ES3Ref": "8863012000000010",
+          "goID": "8863012000000001",
+          "Common": {
+            "_ES3Ref": "8863012000000005"
+          },
+          "Branchs": [],
+          "BranchDatas": [
+            {
+              "Index": 0,
+              "CanLoopActive": false,
+              "IsJoinCheck": false,
+              "Checks": [],
+              "Node": {
+                "_ES3Ref": "8863012000000008"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "Light": {
+    "__type": "GameObject",
+    "value": {
+      "_ES3Ref": "8863012000000078",
+      "transformID": "8863012000000079",
+      "layer": 0,
+      "tag": "Untagged",
+      "name": "LightRoot",
+      "hideFlags": 0,
+      "active": true,
+      "children": [
+        {
+          "_ES3Ref": "8863012000000081",
+          "transformID": "8863012000000082",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "DefaultLight",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8863012000000082",
+              "goID": "8863012000000081",
+              "parent": {
+                "_ES3Ref": "8863012000000079"
+              },
+              "localPosition": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "siblingIndex": 0
+            },
+            {
+              "__type": "UnityEngine.Rendering.Universal.Light2D,Unity.RenderPipelines.Universal.2D.Runtime",
+              "_ES3Ref": "8863012000000084",
+              "goID": "8863012000000081",
+              "m_LightType": 4,
+              "m_BlendStyleIndex": 0,
+              "m_Color": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 1
+              },
+              "m_Intensity": 1,
+              "m_ApplyToSortingLayers": [
+                0,
+                -311234991,
+                -662981373,
+                1679819639
+              ]
+            },
+            {
+              "__type": "CustomLight2D,Assembly-CSharp",
+              "_ES3Ref": "8863012000000085",
+              "goID": "8863012000000081",
+              "Config": {
+                "LightTag": null,
+                "LightType": 4,
+                "LightColor": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                },
+                "LightIntensity": 1,
+                "LightOrder": 0,
+                "LightSprite": {
+                  "ReferenceType": 1021,
+                  "Key": null
+                },
+                "RadiusInner": 0,
+                "RadiusOuter": 1,
+                "InnerSpotAngle": 0,
+                "OuterSpotAngle": 360,
+                "FalloffStrength": 0
+              }
+            }
+          ]
+        }
+      ],
+      "components": [
+        {
+          "__type": "Transform",
+          "_ES3Ref": "8863012000000079",
+          "goID": "8863012000000078",
+          "parent": {
+            "_ES3Ref": "8863012000000000"
+          },
+          "localPosition": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "localRotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "localScale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "siblingIndex": 2
+        },
+        {
+          "__type": "MapRoomLightRoot,Assembly-CSharp",
+          "_ES3Ref": "8863012000000086",
+          "goID": "8863012000000078",
+          "Branchs": [
+            {
+              "UseBranchIds": [
+                0
+              ],
+              "Node": {
+                "_ES3Ref": "8863012000000082"
+              }
+            }
+          ],
+          "DefaultLight": {
+            "_ES3Ref": "8863012000000084"
+          }
+        }
+      ]
+    }
+  }
+}

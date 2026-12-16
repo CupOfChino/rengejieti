@@ -1,0 +1,46 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 886156,
+      "Name": {
+        "TarKey": "rien.partner.886156.Name",
+        "SheetKey": "",
+        "InputText": "代行【赫尔墨斯】",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "rien.partner.886156.Des",
+        "SheetKey": "",
+        "InputText": "每种武器首次抽到时获得1层。至多9层，可跨战斗保留。\n<color=#55D8EF>[回合开始时]</color> 达到9层时解锁<color=#F9CA75>Furioso</color>。\n<color=#A8E96D>[攻击后]</color> 若使用<color=#F9CA75>Furioso</color>，清空所有层数并重置武器记录。\n<color=#B48559><i>「遵从神之旨意。」</i></color>",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "rien_buff_886156"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 1,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": false,
+      "FxPlayType": 0,
+      "PlayFxInBattle": true,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": [],
+      "LayerCount": {
+        "Value": "1"
+      },
+      "OverrideInitLayer": true,
+      "InitLayer": 1,
+      "MaxLayer": 9,
+      "IconPath": "UI/Textures/Icon/Buff/rien_buff_886156"
+    }
+  }
+}

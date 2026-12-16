@@ -1,0 +1,46 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 97264026,
+      "Name": {
+        "TarKey": "bus97264.Buff.97264026.Name",
+        "SheetKey": "",
+        "InputText": "充能",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "bus97264.Buff.97264026.Des",
+        "SheetKey": "",
+        "InputText": "记录充能层数。\n<color=#55D8EF>[回合结束时]</color> 消耗1层。\n<color=#BFA4EB>[战斗结束时]</color> 移除。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "bus97264_charge"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 1,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "FxPlayType": 0,
+      "PlayFxInBattle": true,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": [],
+      "LayerCount": {
+        "Value": "1"
+      },
+      "OverrideInitLayer": true,
+      "InitLayer": 1,
+      "MaxLayer": 0,
+      "IconPath": "UI/Textures/Icon/Buff/bus97264_charge"
+    }
+  }
+}

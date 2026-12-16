@@ -6,17 +6,28 @@ using BepInEx;
 using Game;
 using HarmonyLib;
 using UnityEngine.UI;
+using UnityEngine;
+using Game.SkillData;
 
 namespace BusCombat
 {
     [BepInPlugin(Id, "巴士战斗框架", Version)]
+    [BepInDependency("codex.depersonal.custombattlebg", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class BusPlugin : BaseUnityPlugin
     {
         public const string Id = "ttrpg.bus-combat";
-        public const string Version = "0.1.0";
+        public const string Version = "0.3.2";
         internal static string Root;
         private static BusPlugin _instance;
         internal static void LogError(string message) => _instance?.Logger.LogError(message);
+        private void Update()=>BattleInspection.Update();
+        private void LateUpdate()=>BattleInspection.LateUpdate();
+        private void OnDisable()=>BattleInspection.Reset();
+        private void Start()
+        {
+            try { LucioCompatibility.Connect(); }
+            catch (Exception ex) { LogError("卢西奥可选兼容接口未接入 " + ex); }
+        }
         private void Awake()
         {
             _instance = this;
@@ -40,18 +51,31 @@ namespace BusCombat
     }
 
     // 配置在注册时复制。允许同一个数字分别用于技能和特质。
-    public sealed class BusProfile
+    public sealed partial class BusProfile
     {
         public readonly Dictionary<int, int> Skills = new();
+        public readonly Dictionary<int, Color32> SkillColors = new();
         public readonly Dictionary<int, int> Traits = new();
         public readonly Dictionary<int, Deck> Hands = new();
         public readonly HashSet<int> MeterActors = new();
+        // 参数依次为承受者、状态 ID、当前结算量。只改本次效果，不改变层数及消耗。
+        public Func<BattleRole,int,int,int> StatusImpact;
+        internal static int Impact(BattleRole target,int id,int value){
+            foreach(var p in BusApi.Profiles){
+                if(p.StatusImpact==null)continue;
+                try{value=Math.Max(0,p.StatusImpact(target,id,value));}
+                catch(Exception ex){BusPlugin.LogError("状态结算 "+ex);}
+            }
+            return value;
+        }
     }
 
     public sealed class Deck
     {
         public Func<BattleRole, bool> Eligible;
         public Func<int, int, IReadOnlyList<int>, int> Pick;
+        // 在抽走基础牌后决定同档变体。只接受该组显式登记过的 ID。
+        public readonly Dictionary<int,int[]> Variants = new();
         public readonly int HandSize;
         public readonly List<int> Cards = new();
         public Deck(int handSize = 3) { HandSize = handSize; }
@@ -67,12 +91,18 @@ namespace BusCombat
             if (HandSize < 1 || HandSize > Cards.Count || Cards.Count > 256 || Cards.Any(i => i <= 0))
                 throw new ArgumentException("请检查手牌数、牌堆张数和技能编号。");
             var deck = new Deck(HandSize) { Pick = Pick, Eligible = Eligible };
+            foreach (var pair in Variants)
+            {
+                if (!Cards.Contains(pair.Key) || pair.Value == null || pair.Value.Length == 0 || pair.Value.Any(i => i <= 0))
+                    throw new ArgumentException("变体必须对应有效的基础牌。");
+                deck.Variants.Add(pair.Key, (int[])pair.Value.Clone());
+            }
             deck.Cards.AddRange(Cards);
             return deck;
         }
     }
 
-    public static class BusApi
+    public static partial class BusApi
     {
         private sealed class Registration : IDisposable
         {
@@ -84,7 +114,7 @@ namespace BusCombat
                 if (!All.TryGetValue(Owner, out var current) || current != this) return;
                 All.Remove(Owner);
                 foreach (var id in Profile.Hands.Keys) Decks.Remove(id);
-                foreach (var id in Profile.Skills.Keys) Skills.Remove(id);
+                foreach (var id in Profile.Skills.Keys) { Skills.Remove(id); Colors.Remove(id); }
                 foreach (var id in Profile.Traits.Keys) Traits.Remove(id);
                 foreach (var id in Profile.MeterActors) Meters.Remove(id);
             }
@@ -94,6 +124,17 @@ namespace BusCombat
         private static readonly Dictionary<int, Deck> Decks = new();
         private static readonly Dictionary<int, int> Skills = new(), Traits = new();
         private static readonly HashSet<int> Meters = new();
+        private static readonly Dictionary<int, Color32> Colors = new();
+        internal static bool TrySkillColor(int id, out Color32 color) => Colors.TryGetValue(id, out color);
+
+        // 原生行动格和多行动槽走同一个回调。清空或复用图标时 skill 可为空。
+        public static event Action<Image, BattleRole, BattleSkillData> ActionIconChanged;
+        internal static void RefreshIcon(Image icon, BattleRole role, BattleSkillData skill)
+        {
+            if (icon == null || ActionIconChanged == null) return;
+            try { ActionIconChanged(icon, role, skill); }
+            catch (Exception error) { BusPlugin.LogError(error.ToString()); }
+        }
 
         public static IDisposable Register(string owner, BusProfile config)
         {
@@ -110,13 +151,18 @@ namespace BusCombat
                 foreach (var item in values)
                 {
                     Check(item.Key, existing.ContainsKey(item.Key), kind);
-                    if (item.Value != 0 && item.Value != 2 && item.Value != 3)
-                        throw new ArgumentException("警告等级须为 0、2 或 3。");
+                    if (item.Value < 0 || item.Value > 3)
+                        throw new ArgumentException("警告等级须为 0、1、2 或 3。");
                     target.Add(item.Key, item.Value);
                 }
             }
             Copy(config.Skills, Skills, profile.Skills, "技能");
             Copy(config.Traits, Traits, profile.Traits, "特质");
+            foreach (var pair in config.SkillColors)
+            {
+                if (!profile.Skills.ContainsKey(pair.Key)) throw new ArgumentException("请先登记对应的技能编号");
+                profile.SkillColors.Add(pair.Key, pair.Value);
+            }
             foreach (var pair in config.Hands)
             {
                 Check(pair.Key, Decks.ContainsKey(pair.Key), "牌组角色");
@@ -127,10 +173,15 @@ namespace BusCombat
                 Check(id, Meters.Contains(id), "混乱条角色");
                 profile.MeterActors.Add(id);
             }
+            profile.DamageBonus = config.DamageBonus;
+            profile.BeforeReduction = config.BeforeReduction;
+            profile.StatusImpact = config.StatusImpact;
+            CopyRules(config, profile);
             var handle = new Registration(owner, profile);
             All.Add(owner, handle);
             foreach (var pair in profile.Hands) Decks.Add(pair.Key, pair.Value);
             foreach (var pair in profile.Skills) Skills.Add(pair.Key, pair.Value);
+            foreach (var pair in profile.SkillColors) Colors.Add(pair.Key, pair.Value);
             foreach (var pair in profile.Traits) Traits.Add(pair.Key, pair.Value);
             Meters.UnionWith(profile.MeterActors);
             return handle;

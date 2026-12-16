@@ -1,0 +1,215 @@
+{
+  "Data": {
+    "__type": "MOD.ItemData,Assembly-CSharp",
+    "value": {
+      "IconPath": "UI/Textures/Icon/Item/rien_111",
+      "ItemId": 886362,
+      "UniqueKey": "rien_886362",
+      "ItemName": {
+        "TarKey": "rien.partner.886362.Name",
+        "SheetKey": "",
+        "InputText": "遗落的神谕",
+        "Characteristic": null
+      },
+      "ItemDes": {
+        "TarKey": "rien.partner.886119.ItemDes",
+        "SheetKey": "",
+        "InputText": "<color=#B48559><i>由通过电波传达指令的都市之神赫尔墨斯所赐的最强的武器，同时也是诅咒。</i></color>",
+        "Characteristic": null
+      },
+      "ItemEffectDes": {
+        "TarKey": "rien.partner.886362.ItemEffectDes",
+        "SheetKey": "",
+        "InputText": "神话装备。不可缴械或出售。\n<color=#55D8EF>[装备时]</color> 斗殴+10，最大生命值+5。\n<color=#FFA15E>[攻击前]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，造成的伤害+2.5%（至多+25%）。\n<color=#EE827B>[受到攻击时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与攻击者[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，受到的伤害-5%（至多-50%）。\n<color=#8CD6EB>[被闪避时]</color> 不触发普通闪避反击。预知的「解兔」仍可发动。\n其他角色仅可装备在「其他」栏。\n<color=#EBC556>[里恩专属]</color> 仅里恩可以将其作为双手武器装备。\n<color=#55D8EF>[战斗开始时]</color> 对所有敌人施加5层[[buff:97264016]]<color=#68ADFF>沉沦</color>，所有友方获得5层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#A8E96D>[攻击命中时]</color> 对目标施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>，自身获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。两项每回合各至多3层，不计开场效果。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1004,
+        "Key": "rien_111"
+      },
+      "Price": 0,
+      "ChargingCount": 0,
+      "ReplaceChargingConfig": [],
+      "AutoDestruct": false,
+      "Disassemble": {
+        "Items": {
+          "Type": 0,
+          "Ids": []
+        },
+        "PartsCount": 0
+      },
+      "IsCantDisboard": true,
+      "DesignTag": 2,
+      "TagList": [],
+      "ItemAttrValue": [
+        3,
+        6
+      ],
+      "MythicalId": 886361,
+      "ItemType": 2,
+      "ItemStaticAffixList": [],
+      "ItemDynamicAffixList": [],
+      "IsBindCharacter": false,
+      "BuffsLink": [
+        97264010,
+        97264016
+      ],
+      "Terms": [],
+      "ConfigData": [],
+      "EquipmentConfigData": {
+        "__type": "MOD.WeaponConfigData,Assembly-CSharp",
+        "WeaponTypes": [
+          2
+        ],
+        "CheckSkill": 101,
+        "UniteCheckSkill": 0,
+        "DiceCheckType": 1,
+        "ResultCheckType": 1,
+        "DoubleWeapon": true,
+        "TargetSelect": 2,
+        "AttackType": 1,
+        "DifferentRondom": false,
+        "RandomCount": 0,
+        "AttackCount": 1,
+        "ContinuousAttackCount": 1,
+        "Damage": {
+          "DamageType": 0,
+          "AttackType": 0,
+          "AddAttrs": [],
+          "Value": "",
+          "DB_Bonus": 0,
+          "WithSuckBlood": false,
+          "SuckBloodRatio": 0,
+          "UseCommonEffect": true,
+          "CommonEffectId": 4,
+          "EffectShow": {
+            "Duration": 0,
+            "EffectShows": []
+          },
+          "IsDirectDeath": false,
+          "IsNotBlock": false
+        },
+        "NeedReloadEffect": false,
+        "ReloadEffect": 3,
+        "ShowConfirmEquipPopup": false,
+        "ConfirmEquipDesc": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "InfoDatas": [
+          {
+            "DisableTrigger": false,
+            "TriggerType": 2,
+            "ItemCheckList": [],
+            "BaseOptions": [
+              {
+                "__type": "MOD.Item_AddAttrMaxValueOption,Assembly-CSharp",
+                "IsConversionBuff": false,
+                "Attribute": 0,
+                "Skill": 0,
+                "ExtraAttr": 101,
+                "AddValue": "5",
+                "IsRemove": false,
+                "SourceKey": null
+              }
+            ]
+          },
+          {
+            "DisableTrigger": false,
+            "TriggerType": 7,
+            "ItemCheckList": [],
+            "BaseOptions": [
+              {
+                "__type": "MOD.Item_AddAttrMaxValueOption,Assembly-CSharp",
+                "IsConversionBuff": false,
+                "Attribute": 0,
+                "Skill": 0,
+                "ExtraAttr": 101,
+                "AddValue": "5",
+                "IsRemove": true,
+                "SourceKey": null
+              }
+            ]
+          }
+        ],
+        "EnableOverrideDesc": true,
+        "OverrideDesc": {
+          "TarKey": "rien.partner.886362.ItemEffectDes",
+          "SheetKey": "",
+          "InputText": "神话装备。不可缴械或出售。\n<color=#55D8EF>[装备时]</color> 斗殴+10，最大生命值+5。\n<color=#FFA15E>[攻击前]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，造成的伤害+2.5%（至多+25%）。\n<color=#EE827B>[受到攻击时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与攻击者[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，受到的伤害-5%（至多-50%）。\n<color=#8CD6EB>[被闪避时]</color> 不触发普通闪避反击。预知的「解兔」仍可发动。\n其他角色仅可装备在「其他」栏。\n<color=#EBC556>[里恩专属]</color> 仅里恩可以将其作为双手武器装备。\n<color=#55D8EF>[战斗开始时]</color> 对所有敌人施加5层[[buff:97264016]]<color=#68ADFF>沉沦</color>，所有友方获得5层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#A8E96D>[攻击命中时]</color> 对目标施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>，自身获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。两项每回合各至多3层，不计开场效果。",
+          "Characteristic": null
+        },
+        "Arrts": [
+          {
+            "IsTrackSource": true,
+            "RoleAttr": {
+              "Type": 0,
+              "Value": null,
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "RoleExAttr": {
+              "Type": 0,
+              "Value": null,
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "RoleSkill": {
+              "Type": 101,
+              "Value": "10",
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "RoleSystemAttr": {
+              "Type": 0,
+              "Value": null,
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "ExDiceData": {
+              "ExploreSkill": {
+                "Type": 0,
+                "ChangeAll": false,
+                "IsTemp": false,
+                "Value": 0
+              },
+              "HeroAttribute": {
+                "Type": 0,
+                "ChangeAll": false,
+                "IsTemp": false,
+                "Value": 0
+              },
+              "ExtraAttribute": {
+                "Type": 0,
+                "ChangeAll": false,
+                "IsTemp": false,
+                "Value": 0
+              }
+            }
+          }
+        ],
+        "Skills": [],
+        "Def": {
+          "FxPath": "Effect/",
+          "PointType": 0,
+          "AudioClip": {
+            "AudioRes": null,
+            "AudioReference": {
+              "ReferenceType": 0,
+              "Key": null
+            },
+            "Volume": 1,
+            "FadeTime": 1
+          },
+          "ArmorValue": 0
+        }
+      },
+      "ThrowConfigData": null,
+      "GetItemOpts": [],
+      "EndingOpts": [],
+      "EditorSheetKey": null
+    }
+  }
+}

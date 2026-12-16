@@ -1,0 +1,163 @@
+{
+  "Module": {
+    "__type": "ModuleConfig,Assembly-CSharp",
+    "value": {
+      "EditionKey": 0,
+      "ShowOrder": 999,
+      "IsLock": false,
+      "IsGuide": false,
+      "ModuleKey": "RIENBOSS",
+      "Type": 1,
+      "IntroduceConfig": {
+        "Localization_Name": {
+          "TarKey": "rien.partner.roof.title",
+          "SheetKey": "",
+          "InputText": "蜘蛛巢 屋顶",
+          "Characteristic": null
+        },
+        "Localization_Des": {
+          "TarKey": "rien.partner.roof.intro",
+          "SheetKey": "",
+          "InputText": "良秀紧紧抓着蜘蛛丝，从奈落中爬出，缓步走来。挡在她面前的，正是被称为「食指父辈」的人......",
+          "Characteristic": null
+        },
+        "ModuleCover": null,
+        "ModuleCoverReference": {
+          "ReferenceType": 1009,
+          "Key": "rien_roof"
+        },
+        "Audio": {
+          "AudioRes": null,
+          "AudioReference": {
+            "ReferenceType": 1,
+            "Key": "rien_roof_call_new_index"
+          },
+          "Volume": 1,
+          "FadeTime": 1
+        },
+        "Year": 0,
+        "Freedom": 2,
+        "Duration": 1,
+        "PrefabRoleId": 0,
+        "ItemList": {
+          "Type": 0,
+          "Names": [],
+          "Ids": []
+        },
+        "BeforeStartConfig": null
+      },
+      "Stages": [
+        {
+          "Name": "RIENBOSS",
+          "Rooms": [
+            {
+              "IsBornRoom": true,
+              "ModuleKey": "RIENBOSS",
+              "DataKey": "RIENROOF",
+              "ActiveBranchId": 0
+            }
+          ]
+        }
+      ],
+      "Map": {
+        "BigMapKey": null,
+        "MapKeys": []
+      },
+      "MeshMap": {
+        "Configs": []
+      },
+      "Shop": [
+        {
+          "ShopKey": "医院药店",
+          "ShopRoleId": 628,
+          "RoleImgPath": null,
+          "IsUseSceneRole": false,
+          "RoleImgReference": {
+            "ReferenceType": 1019,
+            "Key": "rien_roof"
+          },
+          "CanSell": false,
+          "ShopMoney": 100000,
+          "ShopItemData": [
+            {
+              "ItemId": 30060,
+              "Price": 25,
+              "Count": 10
+            },
+            {
+              "ItemId": 30055,
+              "Price": 50,
+              "Count": 5
+            },
+            {
+              "ItemId": 30052,
+              "Price": 50,
+              "Count": 5
+            },
+            {
+              "ItemId": 30058,
+              "Price": 100,
+              "Count": 5
+            },
+            {
+              "ItemId": 30059,
+              "Price": 100,
+              "Count": 5
+            },
+            {
+              "ItemId": 30057,
+              "Price": 200,
+              "Count": 5
+            },
+            {
+              "ItemId": 10658,
+              "Price": 200,
+              "Count": 5
+            },
+            {
+              "ItemId": 3012,
+              "Price": 500,
+              "Count": 5
+            },
+            {
+              "ItemId": 30056,
+              "Price": 500,
+              "Count": 5
+            },
+            {
+              "ItemId": 1024,
+              "Price": 500,
+              "Count": 5
+            }
+          ],
+          "OpenOpt": [],
+          "CloseOpt": [],
+          "TouchRoleCheck": [],
+          "TouchRoleOpt": [],
+          "ItemOptDatas": [],
+          "OverridePriceConfig": false,
+          "PriceSucOpt": {
+            "Checks": [],
+            "options": []
+          },
+          "PriceFailOpt": {
+            "Checks": [],
+            "options": []
+          }
+        }
+      ],
+      "PersonDialog": {
+        "PersonDialogs": []
+      },
+      "TeamLimit": 3
+    }
+  },
+  "ModuleRecord": {
+    "__type": "RecordSignConfig,Assembly-CSharp",
+    "value": {
+      "ChaptRecordConfigs": [],
+      "ChaptClueConfigs": [],
+      "ModuleKey": "RIENBOSS"
+    }
+  }
+}

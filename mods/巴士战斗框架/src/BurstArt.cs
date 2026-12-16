@@ -23,6 +23,8 @@ namespace BusCombat
         internal static Sprite StaggerBadge => Get("stagger_badge");
         internal static Sprite TremorBurstIcon => Get("tremor_burst_icon");
         internal static Sprite ScorchBurstIcon => Get("scorch_burst_icon");
+        internal static Sprite RuptureIcon => Get("bus97264_rupture");
+        internal static Sprite SinkingIcon => Get("bus97264_sinking");
         private static Task<AudioClip> sound;
 
         internal static Sprite Get(string key)

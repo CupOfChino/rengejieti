@@ -1,0 +1,318 @@
+{
+  "Data": {
+    "__type": "MOD.CharacterData,Assembly-CSharp",
+    "value": {
+      "CharacterId": 886301,
+      "UseNamePool": false,
+      "CharacterName": {
+        "TarKey": "rien.partner.roof.886301.name",
+        "SheetKey": "",
+        "InputText": "食指父辈-里恩",
+        "Characteristic": null
+      },
+      "CharacterNamePool": [],
+      "CharacterDes": {
+        "TarKey": "rien.partner.roof.886301.tags",
+        "SheetKey": "",
+        "InputText": "神谕代行者 · 手指 · 食指 · 蜘蛛巢 · 食指父辈",
+        "Characteristic": null
+      },
+      "CharacterIconReference": {
+        "ReferenceType": 1001,
+        "Key": "rien_partner_portrait"
+      },
+      "ModelPathReference": {
+        "ReferenceType": 10002,
+        "Key": "rien_partner_model"
+      },
+      "RoleModeName": "rien_partner_model",
+      "BattleTips": [],
+      "Strength": 80,
+      "Dexterity": 40,
+      "Intelligence": 60,
+      "WillPower": 300,
+      "Constitution": 2165,
+      "HP_Extra": 0,
+      "MP_Extra": 0,
+      "DB_Extra": null,
+      "WalkSpeed": 1,
+      "Dodge_Extra": 0,
+      "Gold": 0,
+      "Bullets": 0,
+      "MoonLightStone": 0,
+      "Components": 0,
+      "Luck": 50,
+      "Armor": 0,
+      "AutoRecoverHp": 0,
+      "AutoRecoverMp": 0,
+      "SkillSets": [
+        {
+          "Id": 101,
+          "Value": 85
+        },
+        {
+          "Id": 102,
+          "Value": 70
+        },
+        {
+          "Id": 201,
+          "Value": 75
+        },
+        {
+          "Id": 203,
+          "Value": 65
+        },
+        {
+          "Id": 301,
+          "Value": 65
+        },
+        {
+          "Id": 302,
+          "Value": 70
+        },
+        {
+          "Id": 403,
+          "Value": 40
+        },
+        {
+          "Id": 405,
+          "Value": 55
+        },
+        {
+          "Id": 501,
+          "Value": 40
+        },
+        {
+          "Id": 502,
+          "Value": 25
+        },
+        {
+          "Id": 601,
+          "Value": 50
+        },
+        {
+          "Id": 603,
+          "Value": 30
+        }
+      ],
+      "ItemBagList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemEquipmentList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemWeaponList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemBagBindList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemEquipmentBindList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemWeaponBindList": {
+        "Type": 7,
+        "Ids": [
+          886111
+        ]
+      },
+      "BaseWeapon": 886111,
+      "ItemPoolList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "MinItemCount": 0,
+      "MaxItemCount": 0,
+      "Magiclist": {
+        "Type": 6,
+        "Ids": []
+      },
+      "Bufflist": {
+        "Type": 5,
+        "Ids": []
+      },
+      "Specialist": {
+        "Type": 2,
+        "Ids": [
+          886340,
+          886341,
+          886342,
+          886343,
+          886344,
+          886345,
+          886346,
+          886347
+        ]
+      },
+      "CharacterSkillList": {
+        "Type": 8,
+        "Ids": [
+          886121,
+          886122,
+          886123,
+          886124,
+          886125,
+          886126,
+          886127,
+          886128,
+          886129,
+          886130,
+          886131,
+          886132,
+          886133,
+          886134
+        ]
+      },
+      "MonsterSkillList": {
+        "Type": 9,
+        "Ids": []
+      },
+      "Career": {
+        "Type": 1,
+        "Id": 5
+      },
+      "AlarmDistance": 0,
+      "CharacterType": 0,
+      "CharacterTags": [],
+      "CustomTags": [
+        "神谕代行者",
+        "手指",
+        "食指",
+        "蜘蛛巢"
+      ],
+      "BattleClueOption": null,
+      "CanControlInBattle": false,
+      "AI": {
+        "CommonActions": [
+          {
+            "IsMonster": false,
+            "IsMagic": false,
+            "IsItemUsage": false,
+            "IsThrowItem": false,
+            "Name": "施加重量下压，破坏身体",
+            "Id": 886121,
+            "RandomUseItem": false,
+            "ItemId": 0,
+            "ItemConfigIndex": -1,
+            "PreferData": null,
+            "Priority": 0
+          },
+          {
+            "IsMonster": false,
+            "IsMagic": false,
+            "IsItemUsage": false,
+            "IsThrowItem": false,
+            "Name": "立起刃端，刺入至核心",
+            "Id": 886122,
+            "RandomUseItem": false,
+            "ItemId": 0,
+            "ItemConfigIndex": -1,
+            "PreferData": null,
+            "Priority": 0
+          },
+          {
+            "IsMonster": false,
+            "IsMagic": false,
+            "IsItemUsage": false,
+            "IsThrowItem": false,
+            "Name": "横置刀刃，如绝息般斩切",
+            "Id": 886123,
+            "RandomUseItem": false,
+            "ItemId": 0,
+            "ItemConfigIndex": -1,
+            "PreferData": null,
+            "Priority": 0
+          },
+          {
+            "IsMonster": false,
+            "IsMagic": false,
+            "IsItemUsage": false,
+            "IsThrowItem": false,
+            "Name": "挥舞下压，令其倒伏于地",
+            "Id": 886124,
+            "RandomUseItem": false,
+            "ItemId": 0,
+            "ItemConfigIndex": -1,
+            "PreferData": null,
+            "Priority": 0
+          },
+          {
+            "IsMonster": false,
+            "IsMagic": false,
+            "IsItemUsage": false,
+            "IsThrowItem": false,
+            "Name": "瞄准一点，使其内部震荡",
+            "Id": 886125,
+            "RandomUseItem": false,
+            "ItemId": 0,
+            "ItemConfigIndex": -1,
+            "PreferData": null,
+            "Priority": 0
+          },
+          {
+            "IsMonster": false,
+            "IsMagic": false,
+            "IsItemUsage": false,
+            "IsThrowItem": false,
+            "Name": "压低刃轨，剥离残留",
+            "Id": 886126,
+            "RandomUseItem": false,
+            "ItemId": 0,
+            "ItemConfigIndex": -1,
+            "PreferData": null,
+            "Priority": 0
+          },
+          {
+            "IsMonster": false,
+            "IsMagic": false,
+            "IsItemUsage": false,
+            "IsThrowItem": false,
+            "Name": "粉碎声音，踏平思维",
+            "Id": 886127,
+            "RandomUseItem": false,
+            "ItemId": 0,
+            "ItemConfigIndex": -1,
+            "PreferData": null,
+            "Priority": 0
+          },
+          {
+            "IsMonster": false,
+            "IsMagic": false,
+            "IsItemUsage": false,
+            "IsThrowItem": false,
+            "Name": "刺入静寂的心，贯穿记忆",
+            "Id": 886128,
+            "RandomUseItem": false,
+            "ItemId": 0,
+            "ItemConfigIndex": -1,
+            "PreferData": null,
+            "Priority": 0
+          },
+          {
+            "IsMonster": false,
+            "IsMagic": false,
+            "IsItemUsage": false,
+            "IsThrowItem": false,
+            "Name": "以淬炼锋利的秘技，斩落其形",
+            "Id": 886129,
+            "RandomUseItem": false,
+            "ItemId": 0,
+            "ItemConfigIndex": -1,
+            "PreferData": null,
+            "Priority": 0
+          }
+        ],
+        "FixedOrderAction": false,
+        "RandomAction": true,
+        "ReserveAfterSelect": false,
+        "Strategys": []
+      },
+      "Speed_Extra": 0
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BattleSkillTableData,Assembly-CSharp",
+      "Id": 886332,
+      "IsCover": true,
+      "Name": {
+        "TarKey": "rien.partner.886132.Name",
+        "SheetKey": "",
+        "InputText": "Furioso [Lacrimosa-Crescendo]",
+        "Characteristic": null
+      },
+      "IsOverrideName": false,
+      "OverrideNames": [],
+      "Description": {
+        "TarKey": "rien.partner.roof.886332.description",
+        "SheetKey": "",
+        "InputText": "<color=#F9CA75>广域乱射｜9段｜全体敌人</color>\n<color=#55D8EF>[回合开始时]</color> 与所有选中目标各进行1次斗殴对抗。\n<color=#79CAD7>[对抗时]</color> 敌人的闪避类对抗成功区间-40。\n<color=#EE827B>[对抗失败时]</color> 每失败1次，本回合获得2层[[buff:886356]]<color=#EE827B>伤害弱化</color>。\n首段锁定[[buff:886153]]<color=#62B9FF>食指的指令对象</color>，其余各段从范围内随机选择1名敌人。\n出招时确定各段目标并掷完对抗骰，每名敌人只展示首次对抗。\n若某段目标已阵亡，轮到该段时另选存活敌人并暗骰对抗。\n每回合限装备1次。\n每段以抽到的武器与目标的闪避独立对抗，命中后投伤害骰。\n失败仍计入抽取次数，继续下一段。\n前8段从9种武器中等权抽取，可以重复。\n<color=#55D8EF>[战斗开始时]</color> 本回合无法获得[[buff:886156]]<color=#79DFFF>代行【赫尔墨斯】</color>。\n<color=#A8E96D>[命中时]</color> 随机触发以下一种效果。\n对目标施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n自身获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#8CD6EB>[使用前]</color> 理智值不为0且未陷入精神衰竭时，消耗9点理智值，生成3层[[buff:97264018]]<color=#F9CA75>望</color>。\n生成[[buff:97264018]]<color=#F9CA75>望</color>后，对抗时获得3颗奖励骰。\n生成[[buff:97264018]]<color=#F9CA75>望</color>后，武器伤害骰+3。\n<color=#79CAD7>[对抗时]</color> 对抗成功区间+30。\n每20层[[buff:97264019]]<color=#CBB1DD>业</color>使该加成减少3点。\n<color=#55D8EF>[使用时]</color> 获得9层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#55D8EF>[使用时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计6层，武器伤害骰+1（至多+3）。\n<color=#A8E96D>[攻击后]</color> 下回合对范围内所有敌人施加3层[[buff:104]]<color=#F35D50>燃烧</color>。\n<color=#A8E96D>[攻击后]</color> 下回合对范围内所有敌人施加3层[[buff:103]]<color=#E76160>流血</color>。\n<color=#A8E96D>[攻击后]</color> 下回合对范围内所有敌人施加3层[[buff:97264008]]<color=#8CD6EB>束缚</color>。\n<color=#A8E96D>[攻击后]</color> 下回合对范围内所有敌人施加3层[[buff:97264017]]<color=#EE827B>易损</color>。\n[[stage:IX]]　固定抽取镰刀。\n<color=#EE827B>[对抗失败]</color> 仍然命中，本段造成的伤害-80%。\n<color=#A8E96D>[命中时]</color> 额外施加3层[[buff:97264016]]<color=#68ADFF>沉沦</color>。",
+        "Characteristic": null
+      },
+      "EffectDesc": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "",
+        "Characteristic": null
+      },
+      "Comment": null,
+      "IsMonster": false,
+      "ShowPriority": 19,
+      "SkillType": 1,
+      "ActionType": 1,
+      "TriggerWeaponType": 0,
+      "IsMachiningSkill": true,
+      "IsUseItem": false,
+      "CannotBeCancelled": true,
+      "HideInSkillSelectList": true,
+      "CanShowInUnselectSkillList": true,
+      "BuffsLink": [
+        886356,
+        886153,
+        886156,
+        97264016,
+        97264010,
+        97264018,
+        97264019,
+        104,
+        103,
+        97264008,
+        97264017
+      ],
+      "Terms": [],
+      "UseCustomIcon": true,
+      "BattleSkillIcon": "UI/Textures/Icon/Skill/rien_skill_132",
+      "BattleSkillIconReference": {
+        "ReferenceType": 1006,
+        "Key": "rien_skill_132"
+      },
+      "MonsterSkillIcon": null,
+      "MonsterSkillIconReference": {
+        "ReferenceType": 0,
+        "Key": null
+      },
+      "UseCustomSkillElementIcon": true,
+      "CustomSkillElementIconPath": "UI/Textures/Icon/Skill/rien_skill_132",
+      "CustomSkillElementIconReference": {
+        "ReferenceType": 1006,
+        "Key": "rien_skill_132"
+      },
+      "ShowCheck": [],
+      "AnyCheckReach": false,
+      "UseItemTargetType": false,
+      "TargetSelectDatas": [
+        {
+          "Checks": [],
+          "TargetType": 3,
+          "TargetId": 0,
+          "UseWeaponTargetType": false,
+          "RandomSelectTarget": false,
+          "CanChooseDeathRole": false
+        }
+      ],
+      "UseWeaponSelectCount": false,
+      "MaxSelectCount": 1,
+      "NeedDice": true,
+      "UseWeaponDiceConfig": false,
+      "DiceType": 1,
+      "DiceCheckType": 1,
+      "ResultCheckType": 1,
+      "UseWeaponAttackEffectType": false,
+      "UseCustomAttackEffectType": false,
+      "UseThrowItemEffectType": false,
+      "AttackEffectType": 0,
+      "IgnoreSelfDice": false,
+      "IgnoreTargetDice": false,
+      "DiceConfig": {
+        "SelfDiceData": {
+          "CheckType": 1,
+          "Attr": 0,
+          "ExtraAttr": 0,
+          "Skill": 101,
+          "UniteSkill": 0,
+          "TargetResult": 2,
+          "IsOverrideCheck": false,
+          "OverrideCheckValue": 0,
+          "OverrideCheckString": null,
+          "CheckValueRatio": 1,
+          "TargetType": 0
+        },
+        "TargetDiceData": {
+          "CheckType": 3,
+          "Attr": 0,
+          "ExtraAttr": 118,
+          "Skill": 0,
+          "UniteSkill": 0,
+          "TargetResult": 4,
+          "IsOverrideCheck": false,
+          "OverrideCheckValue": 0,
+          "OverrideCheckString": null,
+          "CheckValueRatio": 1,
+          "TargetType": 1
+        }
+      },
+      "SkillValue": 0,
+      "NeedDamage": false,
+      "DirectDamage": false,
+      "UseWeaponDamage": false,
+      "CustomDamage": {
+        "DamageType": 0,
+        "AttackType": 0,
+        "AddAttrs": [],
+        "Value": "1D2",
+        "DB_Bonus": 1,
+        "UseCommonEffect": false,
+        "EffectShow": {
+          "Duration": 0,
+          "EffectShows": []
+        }
+      },
+      "DamageValueType": 1,
+      "IsCritical": false,
+      "DamageRatio": 1,
+      "DisableOffhandWeapon": true,
+      "EffectList": [],
+      "BindingCharacter": false,
+      "BindingHero": false,
+      "BindingCharacterId": 0,
+      "BindingCharacters": false,
+      "BindingDataList": [],
+      "EditorSheetKey": null
+    }
+  }
+}

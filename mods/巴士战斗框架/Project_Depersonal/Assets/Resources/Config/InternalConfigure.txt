@@ -82,6 +82,91 @@
             "Key": "bus97264_breath",
             "Path": "Resources/Texture/BuffIcon/bus97264_breath",
             "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_attackdown",
+            "Path": "Resources/Texture/BuffIcon/bus97264_attackdown",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_defenseup",
+            "Path": "Resources/Texture/BuffIcon/bus97264_defenseup",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_defensedown",
+            "Path": "Resources/Texture/BuffIcon/bus97264_defensedown",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_resultenhancement",
+            "Path": "Resources/Texture/BuffIcon/bus97264_resultenhancement",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_strong",
+            "Path": "Resources/Texture/BuffIcon/bus97264_strong",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_sinking",
+            "Path": "Resources/Texture/BuffIcon/bus97264_sinking",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_vulnerable",
+            "Path": "Resources/Texture/BuffIcon/bus97264_vulnerable",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_shin",
+            "Path": "Resources/Texture/BuffIcon/bus97264_shin",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_karma",
+            "Path": "Resources/Texture/BuffIcon/bus97264_karma",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_rupture",
+            "Path": "Resources/Texture/BuffIcon/bus97264_rupture",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_clash_up",
+            "Path": "Resources/Texture/BuffIcon/bus97264_clash_up",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_clash_down",
+            "Path": "Resources/Texture/BuffIcon/bus97264_clash_down",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_weak",
+            "Path": "Resources/Texture/BuffIcon/bus97264_weak",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_endurance",
+            "Path": "Resources/Texture/BuffIcon/bus97264_endurance",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_disarm",
+            "Path": "Resources/Texture/BuffIcon/bus97264_disarm",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_charge",
+            "Path": "Resources/Texture/BuffIcon/bus97264_charge",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_support",
+            "Path": "Resources/Texture/BuffIcon/bus97264_support",
+            "Ext": ".png"
           }
         ]
       }

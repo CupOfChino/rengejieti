@@ -1,6 +1,7 @@
 param(
     [string]$Managed = 'E:/SteamLibrary/steamapps/common/Depersonalization/Depersonalization-Release_Data/Managed',
-    [string]$ProjectPath
+    [string]$ProjectPath,
+    [string[]]$TextureFolders = @('Charator','Effect','MagicCard','Item','Buff','HeadIcon')
 )
 $ErrorActionPreference='Stop'
 $project = if ($ProjectPath) {
@@ -10,7 +11,7 @@ $project = if ($ProjectPath) {
 }
 $texture=Join-Path $project 'Assets/Resources/Texture'
 $versionFile=Join-Path $project 'Project.rtmeta'
-$pngs=@(foreach($folder in 'Charator','Effect','MagicCard','Item','Buff','HeadIcon'){
+$pngs=@(foreach($folder in $TextureFolders){
     $path=Join-Path $texture $folder
     if(Test-Path -LiteralPath $path){
         Get-ChildItem -LiteralPath $path -Recurse -File -Filter '*.png' | Sort-Object FullName

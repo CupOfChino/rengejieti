@@ -1,0 +1,4064 @@
+{
+  "version": 1,
+  "fps": 30,
+  "frameRangeConvention": "zeroBasedHalfOpen",
+  "contactConvention": "visualContactOnset",
+  "roleModel": "Assets/Resources/Config/Game/RoleModel/rien_editor_preview.txt",
+  "weapons": {
+    "01": {
+      "name": "手斧",
+      "actions": {
+        "hatchet_reverse_arc": {
+          "name": "背身上抡",
+          "variant": "unmasked",
+          "project": "特效预览/01 手斧-摘面具.vfx.json",
+          "gif": "特效预览/01 手斧-摘面具.gif",
+          "actorSide": "right",
+          "frames": [
+            0,
+            13
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              3403,
+              3416
+            ]
+          },
+          "segments": [
+            {
+              "id": "draw",
+              "name": "换握聚墨",
+              "frames": [
+                0,
+                3
+              ],
+              "actorAction": "w3_open_axe_ready"
+            },
+            {
+              "id": "raise",
+              "name": "背身举斧，左靶爆光",
+              "frames": [
+                3,
+                7
+              ],
+              "actorAction": "w3_open_axe_over"
+            },
+            {
+              "id": "hold",
+              "name": "高举定势，蓝弧收窄",
+              "frames": [
+                7,
+                11
+              ],
+              "actorAction": "w3_open_axe_over"
+            },
+            {
+              "id": "link",
+              "name": "背身高举，短柄显露，墨弧收束",
+              "frames": [
+                11,
+                13
+              ],
+              "actorAction": "w3_open_axe_over"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "first",
+              "frame": 3,
+              "layer": "import-batch-01-impact"
+            }
+          ]
+        },
+        "hatchet_low_sweep": {
+          "name": "开步低挥留斧",
+          "variant": "masked",
+          "project": "特效预览/01 手斧-开步低挥留斧-戴面具.vfx.json",
+          "gif": "特效预览/01 手斧-开步低挥留斧-戴面具.gif",
+          "actorSide": "left",
+          "frames": [
+            0,
+            26
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              497,
+              523
+            ]
+          },
+          "segments": [
+            {
+              "id": "open0",
+              "name": "回身聚墨",
+              "frames": [
+                0,
+                3
+              ],
+              "actorAction": "b11_axe_0_open"
+            },
+            {
+              "id": "crouch1",
+              "name": "压低身体带墨向前",
+              "frames": [
+                3,
+                10
+              ],
+              "actorAction": "b11_axe_1_crouch"
+            },
+            {
+              "id": "axe2",
+              "name": "展开双臂，低位挥过右靶",
+              "frames": [
+                10,
+                18
+              ],
+              "actorAction": "b11_axe_2_axe"
+            },
+            {
+              "id": "axe3",
+              "name": "收住短斧，斧侧余墨滴落",
+              "frames": [
+                18,
+                26
+              ],
+              "actorAction": "b11_axe_3_axe"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "first",
+              "frame": 12,
+              "layer": "import-b11-axe-hit0"
+            }
+          ],
+          "events": [
+            {
+              "id": "open0",
+              "frame": 0
+            },
+            {
+              "id": "crouch1",
+              "frame": 3
+            },
+            {
+              "id": "axe2",
+              "frame": 10
+            },
+            {
+              "id": "axe3",
+              "frame": 18
+            }
+          ]
+        }
+      }
+    },
+    "02": {
+      "name": "锥",
+      "actions": {
+        "awl_level_thrust": {
+          "name": "开步平刺",
+          "variant": "unmasked",
+          "project": "特效预览/02 锥-摘面具.vfx.json",
+          "gif": "特效预览/02 锥-摘面具.gif",
+          "actorSide": "right",
+          "frames": [
+            0,
+            38
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              2304,
+              2342
+            ]
+          },
+          "segments": [
+            {
+              "id": "gather",
+              "name": "单脚持柄聚墨",
+              "frames": [
+                0,
+                6
+              ],
+              "actorAction": "w3_open_awl_lift"
+            },
+            {
+              "id": "open",
+              "name": "开步架势",
+              "frames": [
+                6,
+                13
+              ],
+              "actorAction": "w3_open_awl_open"
+            },
+            {
+              "id": "extend",
+              "name": "水平伸锥，锋线展开",
+              "frames": [
+                13,
+                15
+              ],
+              "actorAction": "w3_open_awl_thrust"
+            },
+            {
+              "id": "impact",
+              "name": "靶侧斜芒与白芯",
+              "frames": [
+                15,
+                23
+              ],
+              "actorAction": "w3_open_awl_thrust"
+            },
+            {
+              "id": "wake",
+              "name": "直刺余芒退去",
+              "frames": [
+                23,
+                30
+              ],
+              "actorAction": "w3_open_awl_thrust"
+            },
+            {
+              "id": "hold",
+              "name": "十字护手与窄锥定姿",
+              "frames": [
+                30,
+                38
+              ],
+              "actorAction": "w3_open_awl_set"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "first",
+              "frame": 15,
+              "layer": "import-batch-02-impact"
+            }
+          ],
+          "variants": {
+            "unmasked_crossing": {
+              "name": "越靶回身平刺",
+              "variant": "unmasked",
+              "project": "特效预览/02 锥-越靶回身平刺-摘面具.vfx.json",
+              "gif": "特效预览/02 锥-越靶回身平刺-摘面具.gif",
+              "actorSide": "right",
+              "frames": [
+                0,
+                22
+              ],
+              "source": {
+                "video": "video/39982270738-1-192.mp4",
+                "frames": [
+                  2367,
+                  2389
+                ]
+              },
+              "segments": [
+                {
+                  "id": "run0",
+                  "name": "压身向靶",
+                  "frames": [
+                    0,
+                    6
+                  ],
+                  "actorAction": "b10_open_crossing_awl_run0"
+                },
+                {
+                  "id": "grip1",
+                  "name": "越靶转身，腰间引墨",
+                  "frames": [
+                    6,
+                    9
+                  ],
+                  "actorAction": "b10_open_crossing_awl_grip1"
+                },
+                {
+                  "id": "grip2",
+                  "name": "定步聚墨",
+                  "frames": [
+                    9,
+                    13
+                  ],
+                  "actorAction": "b10_open_crossing_awl_grip2"
+                },
+                {
+                  "id": "thrust3",
+                  "name": "回身伸锥，左靶首闪",
+                  "frames": [
+                    13,
+                    18
+                  ],
+                  "actorAction": "b10_open_crossing_awl_thrust3"
+                },
+                {
+                  "id": "hold4",
+                  "name": "伸臂留锥，墨口松开",
+                  "frames": [
+                    18,
+                    22
+                  ],
+                  "actorAction": "b10_open_crossing_awl_hold4"
+                }
+              ],
+              "contacts": [
+                {
+                  "id": "first",
+                  "frame": 13,
+                  "layer": "import-b10-crossing_awl-impact"
+                }
+              ],
+              "events": [
+                {
+                  "id": "pass",
+                  "frame": 6
+                },
+                {
+                  "id": "brace",
+                  "frame": 9
+                },
+                {
+                  "id": "thrust",
+                  "frame": 13
+                },
+                {
+                  "id": "hold",
+                  "frame": 18
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "03": {
+      "name": "手半剑",
+      "actions": {
+        "bastard_sword_overhead": {
+          "name": "双手压劈",
+          "variant": "masked",
+          "project": "特效预览/03 手半剑-戴面具.vfx.json",
+          "gif": "特效预览/03 手半剑-戴面具.gif",
+          "actorSide": "left",
+          "frames": [
+            0,
+            42
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              885,
+              927
+            ]
+          },
+          "segments": [
+            {
+              "id": "lift",
+              "name": "双手举剑，腰墨展开",
+              "frames": [
+                0,
+                11
+              ],
+              "actorAction": "w3_mask_sword_high"
+            },
+            {
+              "id": "fall",
+              "name": "压身落剑",
+              "frames": [
+                11,
+                14
+              ],
+              "actorAction": "w3_mask_sword_low"
+            },
+            {
+              "id": "impact",
+              "name": "靶侧白芒入画",
+              "frames": [
+                14,
+                23
+              ],
+              "actorAction": "w3_mask_sword_low"
+            },
+            {
+              "id": "wake",
+              "name": "宽刃退成断墨",
+              "frames": [
+                23,
+                34
+              ],
+              "actorAction": "w3_mask_sword_low"
+            },
+            {
+              "id": "hold",
+              "name": "保持低姿，余痕消散",
+              "frames": [
+                34,
+                42
+              ],
+              "actorAction": "w3_mask_sword_low"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "first",
+              "frame": 14,
+              "layer": "import-batch-03-impact"
+            }
+          ]
+        },
+        "backcut": {
+          "name": "贴靶越身回斩",
+          "variant": "masked",
+          "project": "特效预览/03 手半剑-贴靶越身回斩-戴面具.vfx.json",
+          "gif": "特效预览/03 手半剑-贴靶越身回斩-戴面具.gif",
+          "actorSide": "right",
+          "frames": [
+            0,
+            39
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              1397,
+              1436
+            ]
+          },
+          "segments": [
+            {
+              "id": "run",
+              "name": "压身冲到靶前",
+              "frames": [
+                0,
+                14
+              ],
+              "actorAction": "b2_mask_backcut_run"
+            },
+            {
+              "id": "pass",
+              "name": "肩后横剑越身",
+              "frames": [
+                14,
+                16
+              ],
+              "actorAction": "b2_mask_backcut_pass"
+            },
+            {
+              "id": "cut",
+              "name": "靶后回斩",
+              "frames": [
+                16,
+                36
+              ],
+              "actorAction": "b2_mask_backcut_cut"
+            },
+            {
+              "id": "fade",
+              "name": "收剑前留影",
+              "frames": [
+                36,
+                38
+              ],
+              "actorAction": "hidden"
+            },
+            {
+              "id": "turn",
+              "name": "翻面斜垂收剑",
+              "frames": [
+                38,
+                39
+              ],
+              "actorAction": "b2_mask_backcut_turn"
+            }
+          ],
+          "contacts": [],
+          "events": [
+            {
+              "id": "pass",
+              "frame": 15
+            },
+            {
+              "id": "blade",
+              "frame": 16
+            }
+          ]
+        },
+        "side_cut": {
+          "name": "侧身横切",
+          "variant": "unmasked",
+          "project": "特效预览/03 手半剑-侧身横切-摘面具.vfx.json",
+          "gif": "特效预览/03 手半剑-侧身横切-摘面具.gif",
+          "actorSide": "left",
+          "frames": [
+            0,
+            25
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              2806,
+              2831
+            ]
+          },
+          "segments": [
+            {
+              "id": "knee0",
+              "name": "提膝聚墨",
+              "frames": [
+                0,
+                1
+              ],
+              "actorAction": "b8_open_side_cut_0"
+            },
+            {
+              "id": "knee1",
+              "name": "换至靶左，墨带拉开",
+              "frames": [
+                1,
+                9
+              ],
+              "actorAction": "b8_open_side_cut_1"
+            },
+            {
+              "id": "cut2",
+              "name": "开步横切，右靶亮闪",
+              "frames": [
+                9,
+                16
+              ],
+              "actorAction": "b8_open_side_cut_2"
+            },
+            {
+              "id": "cut3",
+              "name": "横展定势，墨弧裂开",
+              "frames": [
+                16,
+                25
+              ],
+              "actorAction": "b8_open_side_cut_3"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "first",
+              "frame": 9,
+              "layer": "import-b8-side_cut-hit"
+            }
+          ],
+          "events": [
+            {
+              "id": "cross",
+              "frame": 1
+            },
+            {
+              "id": "cut",
+              "frame": 9
+            }
+          ]
+        },
+        "crossing_low_cut": {
+          "name": "横斩穿身接低位收剑",
+          "variant": "masked",
+          "project": "特效预览/03 手半剑-横斩穿身接低位收剑-戴面具.vfx.json",
+          "gif": "特效预览/03 手半剑-横斩穿身接低位收剑-戴面具.gif",
+          "actorSide": "right",
+          "frames": [
+            0,
+            30
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              437,
+              467
+            ]
+          },
+          "segments": [
+            {
+              "id": "open0",
+              "name": "提柄，腰侧聚墨",
+              "frames": [
+                0,
+                2
+              ],
+              "actorAction": "b9_mask_crossing_low_cut_0"
+            },
+            {
+              "id": "guard1",
+              "name": "举剑至额侧",
+              "frames": [
+                2,
+                6
+              ],
+              "actorAction": "b9_mask_crossing_low_cut_1"
+            },
+            {
+              "id": "across2",
+              "name": "横展起弧",
+              "frames": [
+                6,
+                8
+              ],
+              "actorAction": "b9_mask_crossing_low_cut_2"
+            },
+            {
+              "id": "across3",
+              "name": "贴腰横斩穿身",
+              "frames": [
+                8,
+                11
+              ],
+              "actorAction": "b9_mask_crossing_low_cut_3"
+            },
+            {
+              "id": "low4",
+              "name": "越靶压剑",
+              "frames": [
+                11,
+                17
+              ],
+              "actorAction": "b9_mask_crossing_low_cut_4"
+            },
+            {
+              "id": "low5",
+              "name": "双手压在膝边，墨弧撕开",
+              "frames": [
+                17,
+                30
+              ],
+              "actorAction": "b9_mask_crossing_low_cut_5"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "first",
+              "frame": 10,
+              "layer": "import-b9-crossing_low_cut-hit"
+            }
+          ],
+          "events": [
+            {
+              "id": "draw",
+              "frame": 2
+            },
+            {
+              "id": "cut",
+              "frame": 6
+            },
+            {
+              "id": "dash",
+              "frame": 8
+            },
+            {
+              "id": "pass",
+              "frame": 10
+            },
+            {
+              "id": "settle",
+              "frame": 17
+            }
+          ]
+        },
+        "sword_onehand_settle": {
+          "name": "越靶单手斜垂收剑",
+          "variant": "unmasked",
+          "project": "特效预览/03 手半剑-越靶单手斜垂收剑-摘面具.vfx.json",
+          "gif": "特效预览/03 手半剑-越靶单手斜垂收剑-摘面具.gif",
+          "actorSide": "right",
+          "frames": [
+            0,
+            32
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              3028,
+              3060
+            ]
+          },
+          "segments": [
+            {
+              "id": "open0",
+              "name": "起手，腰间卷墨",
+              "frames": [
+                0,
+                5
+              ],
+              "actorAction": "b11_sword_0_open"
+            },
+            {
+              "id": "leg1",
+              "name": "收臂穿过靶侧",
+              "frames": [
+                5,
+                9
+              ],
+              "actorAction": "b11_sword_1_leg"
+            },
+            {
+              "id": "shoulder2",
+              "name": "越靶亮剑，剑在肩后",
+              "frames": [
+                9,
+                17
+              ],
+              "actorAction": "b11_sword_2_shoulder"
+            },
+            {
+              "id": "shoulder3",
+              "name": "剑尖蓄在肩头",
+              "frames": [
+                17,
+                18
+              ],
+              "actorAction": "b11_sword_3_shoulder"
+            },
+            {
+              "id": "lower4",
+              "name": "单手落刃，左靶亮起",
+              "frames": [
+                18,
+                26
+              ],
+              "actorAction": "b11_sword_4_lower"
+            },
+            {
+              "id": "lower5",
+              "name": "垂剑停步，墨屑斜落",
+              "frames": [
+                26,
+                32
+              ],
+              "actorAction": "b11_sword_5_lower"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "first",
+              "frame": 18,
+              "layer": "import-b11-sword-hit0"
+            }
+          ],
+          "events": [
+            {
+              "id": "open0",
+              "frame": 0
+            },
+            {
+              "id": "leg1",
+              "frame": 5
+            },
+            {
+              "id": "shoulder2",
+              "frame": 9
+            },
+            {
+              "id": "shoulder3",
+              "frame": 17
+            },
+            {
+              "id": "lower4",
+              "frame": 18
+            },
+            {
+              "id": "lower5",
+              "frame": 26
+            }
+          ]
+        }
+      }
+    },
+    "04": {
+      "name": "刺剑",
+      "actions": {
+        "rapier_masked_barrage": {
+          "name": "戴面具·双高度连刺",
+          "variant": "masked",
+          "project": "特效预览/04 刺剑-戴面具.vfx.json",
+          "gif": "特效预览/04 刺剑-戴面具.gif",
+          "actorSide": "right",
+          "frames": [
+            0,
+            38
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              346,
+              384
+            ]
+          },
+          "segments": [
+            {
+              "id": "step_in",
+              "name": "分步持柄",
+              "frames": [
+                0,
+                3
+              ],
+              "actorAction": "r2_rp2_prep"
+            },
+            {
+              "id": "ink_coil",
+              "name": "腰间聚墨",
+              "frames": [
+                3,
+                12
+              ],
+              "actorAction": "r2_rp2_prep"
+            },
+            {
+              "id": "horizontal_ready",
+              "name": "横剑跨步",
+              "frames": [
+                12,
+                15
+              ],
+              "actorAction": "r2_rp2_draw"
+            },
+            {
+              "id": "paired_thrusts",
+              "name": "高低交替连刺",
+              "frames": [
+                15,
+                23
+              ],
+              "actorAction": "r2_rp2_pair"
+            },
+            {
+              "id": "last_thrust",
+              "name": "最后一刺与近竖直打点",
+              "frames": [
+                23,
+                27
+              ],
+              "actorAction": "r2_rp2_pair"
+            },
+            {
+              "id": "point_held",
+              "name": "单剑前伸，余光收尖",
+              "frames": [
+                27,
+                38
+              ],
+              "actorAction": "r2_rp2_point"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "first",
+              "frame": 16,
+              "layer": "import-rp2-impacts"
+            },
+            {
+              "id": "second",
+              "frame": 18,
+              "layer": "import-rp2-impacts"
+            },
+            {
+              "id": "third",
+              "frame": 23,
+              "layer": "import-rp2-impacts"
+            }
+          ]
+        },
+        "upper": {
+          "name": "仰身挑刺",
+          "variant": "unmasked",
+          "project": "特效预览/04 刺剑-仰身挑刺-摘面具.vfx.json",
+          "gif": "特效预览/04 刺剑-仰身挑刺-摘面具.gif",
+          "actorSide": "right",
+          "frames": [
+            0,
+            26
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              2780,
+              2806
+            ]
+          },
+          "segments": [
+            {
+              "id": "gather",
+              "name": "聚墨引近",
+              "frames": [
+                0,
+                3
+              ],
+              "actorAction": "b2_open_upper_gather"
+            },
+            {
+              "id": "brace",
+              "name": "屈膝举柄",
+              "frames": [
+                3,
+                4
+              ],
+              "actorAction": "b2_open_upper_brace"
+            },
+            {
+              "id": "set",
+              "name": "压身立剑",
+              "frames": [
+                4,
+                5
+              ],
+              "actorAction": "b2_open_upper_set"
+            },
+            {
+              "id": "rise",
+              "name": "仰身上挑",
+              "frames": [
+                5,
+                10
+              ],
+              "actorAction": "b2_open_upper_rise"
+            },
+            {
+              "id": "repeat",
+              "name": "副锋上穿",
+              "frames": [
+                10,
+                14
+              ],
+              "actorAction": "b2_open_upper_repeat"
+            },
+            {
+              "id": "hold",
+              "name": "单剑定在高位",
+              "frames": [
+                14,
+                26
+              ],
+              "actorAction": "b2_open_upper_hold"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "first",
+              "frame": 5,
+              "layer": "import-rien-b2-upper-hit0"
+            }
+          ]
+        },
+        "cross_thrust": {
+          "name": "越靶突刺",
+          "variant": "masked",
+          "project": "特效预览/04 刺剑-越靶突刺-戴面具.vfx.json",
+          "gif": "特效预览/04 刺剑-越靶突刺-戴面具.gif",
+          "actorSide": "right",
+          "frames": [
+            0,
+            38
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              616,
+              654
+            ]
+          },
+          "segments": [
+            {
+              "id": "gather",
+              "name": "护脸聚墨",
+              "frames": [
+                0,
+                8
+              ],
+              "actorAction": "b4_mask_cross_thrust_gather"
+            },
+            {
+              "id": "aim",
+              "name": "露剑定步",
+              "frames": [
+                8,
+                14
+              ],
+              "actorAction": "b4_mask_cross_thrust_aim"
+            },
+            {
+              "id": "lunge",
+              "name": "平剑踏入",
+              "frames": [
+                14,
+                19
+              ],
+              "actorAction": "b4_mask_cross_thrust_lunge"
+            },
+            {
+              "id": "pass",
+              "name": "越靶穿出",
+              "frames": [
+                19,
+                24
+              ],
+              "actorAction": "b4_mask_cross_thrust_pass"
+            },
+            {
+              "id": "brake",
+              "name": "弓步收力",
+              "frames": [
+                24,
+                31
+              ],
+              "actorAction": "b4_mask_cross_thrust_brake"
+            },
+            {
+              "id": "hold",
+              "name": "靶后平剑定身",
+              "frames": [
+                31,
+                38
+              ],
+              "actorAction": "b4_mask_cross_thrust_hold"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "first",
+              "frame": 18,
+              "layer": "import-rien-b4-cross_thrust-hit1"
+            }
+          ],
+          "events": [
+            {
+              "id": "blade",
+              "frame": 14
+            },
+            {
+              "id": "pass",
+              "frame": 21
+            }
+          ]
+        },
+        "rapier_two_thrusts": {
+          "name": "收手再刺两段贯穿",
+          "variant": "unmasked",
+          "project": "特效预览/04 刺剑-收手再刺两段贯穿-摘面具.vfx.json",
+          "gif": "特效预览/04 刺剑-收手再刺两段贯穿-摘面具.gif",
+          "actorSide": "right",
+          "frames": [
+            0,
+            62
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              2961,
+              3023
+            ]
+          },
+          "segments": [
+            {
+              "id": "open0",
+              "name": "收回上一把武器",
+              "frames": [
+                0,
+                3
+              ],
+              "actorAction": "b11_foil_0_open"
+            },
+            {
+              "id": "leg1",
+              "name": "提膝缩身聚墨",
+              "frames": [
+                3,
+                9
+              ],
+              "actorAction": "b11_foil_1_leg"
+            },
+            {
+              "id": "cover2",
+              "name": "遮额架剑",
+              "frames": [
+                9,
+                12
+              ],
+              "actorAction": "b11_foil_2_cover"
+            },
+            {
+              "id": "line3",
+              "name": "第一刺平直出线",
+              "frames": [
+                12,
+                23
+              ],
+              "actorAction": "b11_foil_3_line"
+            },
+            {
+              "id": "line4",
+              "name": "稳腕，第一道靶光退去",
+              "frames": [
+                23,
+                28
+              ],
+              "actorAction": "b11_foil_4_line"
+            },
+            {
+              "id": "cover5",
+              "name": "收手架剑，重新蓄力",
+              "frames": [
+                28,
+                31
+              ],
+              "actorAction": "b11_foil_5_cover"
+            },
+            {
+              "id": "foil6",
+              "name": "第二刺前突",
+              "frames": [
+                31,
+                39
+              ],
+              "actorAction": "b11_foil_6_foil"
+            },
+            {
+              "id": "foil7",
+              "name": "持剑越靶，尾迹留在来路",
+              "frames": [
+                39,
+                49
+              ],
+              "actorAction": "b11_foil_7_foil"
+            },
+            {
+              "id": "foil8",
+              "name": "停在靶左收住剑尖",
+              "frames": [
+                49,
+                62
+              ],
+              "actorAction": "b11_foil_8_foil"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "first",
+              "frame": 16,
+              "layer": "import-b11-foil-hit0"
+            },
+            {
+              "id": "second",
+              "frame": 31,
+              "layer": "import-b11-foil-hit1"
+            }
+          ],
+          "events": [
+            {
+              "id": "open0",
+              "frame": 0
+            },
+            {
+              "id": "leg1",
+              "frame": 3
+            },
+            {
+              "id": "cover2",
+              "frame": 9
+            },
+            {
+              "id": "line3",
+              "frame": 12
+            },
+            {
+              "id": "line4",
+              "frame": 23
+            },
+            {
+              "id": "cover5",
+              "frame": 28
+            },
+            {
+              "id": "foil6",
+              "frame": 31
+            },
+            {
+              "id": "foil7",
+              "frame": 39
+            },
+            {
+              "id": "foil8",
+              "frame": 49
+            }
+          ]
+        }
+      }
+    },
+    "05": {
+      "name": "锤子",
+      "actions": {
+        "hammer_masked_sweep": {
+          "name": "戴面具·低位横扫",
+          "variant": "masked",
+          "project": "特效预览/05 锤子-戴面具.vfx.json",
+          "gif": "特效预览/05 锤子-戴面具.gif",
+          "actorSide": "left",
+          "frames": [
+            0,
+            33
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              523,
+              556
+            ]
+          },
+          "segments": [
+            {
+              "id": "turn_into_coil",
+              "name": "转势聚墨",
+              "frames": [
+                0,
+                6
+              ],
+              "actorAction": "r2_hm2_gather"
+            },
+            {
+              "id": "single_foot_load",
+              "name": "单脚蓄锤",
+              "frames": [
+                6,
+                11
+              ],
+              "actorAction": "r2_hm2_load"
+            },
+            {
+              "id": "low_swing",
+              "name": "开腿挥锤，低位银弧掠出",
+              "frames": [
+                11,
+                12
+              ],
+              "actorAction": "r2_hm2_hit"
+            },
+            {
+              "id": "impact",
+              "name": "横扫击中，银弧逐步收窄",
+              "frames": [
+                12,
+                21
+              ],
+              "actorAction": "r2_hm2_hit"
+            },
+            {
+              "id": "swing_wake",
+              "name": "碎墨退散，锤头定势",
+              "frames": [
+                21,
+                33
+              ],
+              "actorAction": "r2_hm2_hit"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "sweep",
+              "frame": 12,
+              "layer": "import-hm2-impact"
+            }
+          ]
+        },
+        "hammer": {
+          "name": "背身上抡",
+          "variant": "masked",
+          "project": "特效预览/05 锤子-背身上抡-戴面具.vfx.json",
+          "gif": "特效预览/05 锤子-背身上抡-戴面具.gif",
+          "actorSide": "right",
+          "frames": [
+            0,
+            29
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              1100,
+              1129
+            ]
+          },
+          "segments": [
+            {
+              "id": "grip",
+              "name": "持柄聚墨",
+              "frames": [
+                0,
+                2
+              ],
+              "actorAction": "b2_mask_hammer_grip"
+            },
+            {
+              "id": "open",
+              "name": "开步横臂",
+              "frames": [
+                2,
+                10
+              ],
+              "actorAction": "b2_mask_hammer_open"
+            },
+            {
+              "id": "swing",
+              "name": "背身举起方锤",
+              "frames": [
+                10,
+                16
+              ],
+              "actorAction": "b2_mask_hammer_swing"
+            },
+            {
+              "id": "hold",
+              "name": "亮刃退去，方锤显露",
+              "frames": [
+                16,
+                29
+              ],
+              "actorAction": "b2_mask_hammer_hold"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "first",
+              "frame": 11,
+              "layer": "import-rien-b2-hammer-hit"
+            }
+          ],
+          "variants": {
+            "masked_clash_crossing": {
+              "name": "越靶背抡接压身",
+              "variant": "masked",
+              "project": "特效预览/05 锤子-越靶背抡接压身-戴面具.vfx.json",
+              "gif": "特效预览/05 锤子-越靶背抡接压身-戴面具.gif",
+              "actorSide": "left",
+              "frames": [
+                0,
+                17
+              ],
+              "source": {
+                "video": "video/39982270738-1-192.mp4",
+                "frames": [
+                  46,
+                  63
+                ]
+              },
+              "segments": [
+                {
+                  "id": "spread0",
+                  "name": "横展进身",
+                  "frames": [
+                    0,
+                    1
+                  ],
+                  "actorAction": "b9_mask_hammer_clash_0"
+                },
+                {
+                  "id": "spread1",
+                  "name": "换到靶右",
+                  "frames": [
+                    1,
+                    2
+                  ],
+                  "actorAction": "b9_mask_hammer_clash_1"
+                },
+                {
+                  "id": "over2",
+                  "name": "背身举锤，右侧大弧展开",
+                  "frames": [
+                    2,
+                    9
+                  ],
+                  "actorAction": "b9_mask_hammer_clash_2"
+                },
+                {
+                  "id": "run3",
+                  "name": "俯身冲步，头顶余墨继续翻转",
+                  "frames": [
+                    9,
+                    17
+                  ],
+                  "actorAction": "b9_mask_hammer_clash_3"
+                }
+              ],
+              "contacts": [],
+              "events": [
+                {
+                  "id": "pass",
+                  "frame": 1
+                },
+                {
+                  "id": "overhead",
+                  "frame": 2
+                },
+                {
+                  "id": "crouch",
+                  "frame": 9
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "06": {
+      "name": "大剑",
+      "actions": {
+        "greatsword_masked_cleave": {
+          "name": "戴面具·越肩下劈",
+          "variant": "masked",
+          "project": "特效预览/06 大剑-戴面具.vfx.json",
+          "gif": "特效预览/06 大剑-戴面具.gif",
+          "actorSide": "right",
+          "frames": [
+            0,
+            41
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              395,
+              436
+            ]
+          },
+          "segments": [
+            {
+              "id": "reach_for_grip",
+              "name": "伸手持柄",
+              "frames": [
+                0,
+                14
+              ],
+              "actorAction": "r2_gs2_start"
+            },
+            {
+              "id": "ink_coil",
+              "name": "腰间墨纹前后围拢",
+              "frames": [
+                14,
+                22
+              ],
+              "actorAction": "r2_gs2_start"
+            },
+            {
+              "id": "over_shoulder",
+              "name": "举剑越肩",
+              "frames": [
+                22,
+                30
+              ],
+              "actorAction": "r2_gs2_shoulder"
+            },
+            {
+              "id": "first_drop",
+              "name": "先落刃，后亮银边",
+              "frames": [
+                30,
+                33
+              ],
+              "actorAction": "r2_gs2_cleave"
+            },
+            {
+              "id": "impact",
+              "name": "着刃闪与弧外银屑",
+              "frames": [
+                33,
+                39
+              ],
+              "actorAction": "r2_gs2_cleave"
+            },
+            {
+              "id": "cleave_wake",
+              "name": "落刃定势，墨弧与碎屑收淡",
+              "frames": [
+                39,
+                41
+              ],
+              "actorAction": "r2_gs2_cleave"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "cleave",
+              "frame": 33,
+              "layer": "import-gs2-star"
+            }
+          ]
+        },
+        "reverse_cast": {
+          "name": "反手甩斩",
+          "variant": "masked",
+          "project": "特效预览/06 大剑-反手甩斩-戴面具.vfx.json",
+          "gif": "特效预览/06 大剑-反手甩斩-戴面具.gif",
+          "actorSide": "right",
+          "frames": [
+            0,
+            36
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              217,
+              253
+            ]
+          },
+          "segments": [
+            {
+              "id": "low_sword_1",
+              "name": "垂刃",
+              "frames": [
+                0,
+                2
+              ],
+              "actorAction": "b3_mask_reverse_cast_1"
+            },
+            {
+              "id": "grip_2",
+              "name": "回收持柄",
+              "frames": [
+                2,
+                5
+              ],
+              "actorAction": "b3_mask_reverse_cast_2"
+            },
+            {
+              "id": "load_3",
+              "name": "横臂压剑",
+              "frames": [
+                5,
+                18
+              ],
+              "actorAction": "b3_mask_reverse_cast_3"
+            },
+            {
+              "id": "cast_4",
+              "name": "反手甩出",
+              "frames": [
+                18,
+                34
+              ],
+              "actorAction": "b3_mask_reverse_cast_4"
+            },
+            {
+              "id": "cast_fade_5",
+              "name": "剑身淡去",
+              "frames": [
+                34,
+                35
+              ],
+              "actorAction": "b3_mask_reverse_cast_5"
+            },
+            {
+              "id": "rest_fade_6",
+              "name": "回到站姿",
+              "frames": [
+                35,
+                36
+              ],
+              "actorAction": "b3_mask_reverse_cast_6"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "first",
+              "frame": 21,
+              "layer": "import-rien-b3-reverse_cast-hit1"
+            }
+          ]
+        },
+        "crossing_cleave": {
+          "name": "越身回劈",
+          "variant": "masked",
+          "project": "特效预览/06 大剑-越身回劈-戴面具.vfx.json",
+          "gif": "特效预览/06 大剑-越身回劈-戴面具.gif",
+          "actorSide": "right",
+          "frames": [
+            0,
+            56
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              697,
+              753
+            ]
+          },
+          "segments": [
+            {
+              "id": "grip0",
+              "name": "聚墨抽柄",
+              "frames": [
+                0,
+                1
+              ],
+              "actorAction": "b6_mask_crossing_cleave_grip0"
+            },
+            {
+              "id": "load1",
+              "name": "右肩架剑",
+              "frames": [
+                1,
+                14
+              ],
+              "actorAction": "b6_mask_crossing_cleave_load1"
+            },
+            {
+              "id": "cast2",
+              "name": "反手甩刃",
+              "frames": [
+                14,
+                20
+              ],
+              "actorAction": "b6_mask_crossing_cleave_cast2"
+            },
+            {
+              "id": "high3",
+              "name": "裹墨过靶、翻面举剑",
+              "frames": [
+                20,
+                33
+              ],
+              "actorAction": "b6_mask_crossing_cleave_high3"
+            },
+            {
+              "id": "down4",
+              "name": "压低身位回劈",
+              "frames": [
+                33,
+                55
+              ],
+              "actorAction": "b6_mask_crossing_cleave_down4"
+            },
+            {
+              "id": "down_fade5",
+              "name": "持剑淡出",
+              "frames": [
+                55,
+                56
+              ],
+              "actorAction": "b6_mask_crossing_cleave_down_fade5"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "first",
+              "frame": 17,
+              "layer": "import-rien-b6-crossing_cleave-hit"
+            }
+          ],
+          "events": [
+            {
+              "id": "lead",
+              "frame": 12
+            },
+            {
+              "id": "cast",
+              "frame": 14
+            },
+            {
+              "id": "pass",
+              "frame": 21
+            },
+            {
+              "id": "secondLead",
+              "frame": 31
+            },
+            {
+              "id": "cleave",
+              "frame": 33
+            }
+          ]
+        },
+        "guard_sweep": {
+          "name": "架剑横斩",
+          "variant": "unmasked",
+          "project": "特效预览/06 大剑-架剑横斩-摘面具.vfx.json",
+          "gif": "特效预览/06 大剑-架剑横斩-摘面具.gif",
+          "actorSide": "right",
+          "frames": [
+            0,
+            20
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              2566,
+              2586
+            ]
+          },
+          "segments": [
+            {
+              "id": "guard0",
+              "name": "额侧架剑，枪尾退墨",
+              "frames": [
+                0,
+                5
+              ],
+              "actorAction": "b7_open_guard_sweep_0"
+            },
+            {
+              "id": "cast1",
+              "name": "拧身横斩，刃尖落于右侧",
+              "frames": [
+                5,
+                12
+              ],
+              "actorAction": "b7_open_guard_sweep_1"
+            },
+            {
+              "id": "cast2",
+              "name": "持剑，弧面裂墨",
+              "frames": [
+                12,
+                19
+              ],
+              "actorAction": "b7_open_guard_sweep_2"
+            },
+            {
+              "id": "grip3",
+              "name": "撤剑换握",
+              "frames": [
+                19,
+                20
+              ],
+              "actorAction": "b7_open_guard_sweep_3"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "first",
+              "frame": 6,
+              "layer": "import-b7-sword-hit"
+            }
+          ],
+          "events": [
+            {
+              "id": "draw",
+              "frame": 0
+            },
+            {
+              "id": "sweep",
+              "frame": 5
+            },
+            {
+              "id": "release",
+              "frame": 19
+            }
+          ]
+        },
+        "knee_press_cleave": {
+          "name": "双手膝边压刃",
+          "variant": "unmasked",
+          "project": "特效预览/06 大剑-双手膝边压刃-摘面具.vfx.json",
+          "gif": "特效预览/06 大剑-双手膝边压刃-摘面具.gif",
+          "actorSide": "left",
+          "frames": [
+            0,
+            45
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              2493,
+              2538
+            ]
+          },
+          "segments": [
+            {
+              "id": "step0",
+              "name": "鞭弧退去，收身换握",
+              "frames": [
+                0,
+                4
+              ],
+              "actorAction": "b12_sword_0_step"
+            },
+            {
+              "id": "open1",
+              "name": "脚下站开，墨聚向身后",
+              "frames": [
+                4,
+                7
+              ],
+              "actorAction": "b12_sword_1_open"
+            },
+            {
+              "id": "shoulder2",
+              "name": "宽刃成形，提柄齐肩",
+              "frames": [
+                7,
+                13
+              ],
+              "actorAction": "b12_sword_2_shoulder"
+            },
+            {
+              "id": "knee3",
+              "name": "双手压到膝边，剑尖贴地",
+              "frames": [
+                13,
+                28
+              ],
+              "actorAction": "b12_sword_3_knee"
+            },
+            {
+              "id": "knee4",
+              "name": "定住宽刃，碎墨从弧面脱开",
+              "frames": [
+                28,
+                45
+              ],
+              "actorAction": "b12_sword_4_knee"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "hit",
+              "frame": 16,
+              "layer": "import-b12-sword-hit"
+            }
+          ],
+          "events": [
+            {
+              "id": "step0",
+              "frame": 0
+            },
+            {
+              "id": "open1",
+              "frame": 4
+            },
+            {
+              "id": "shoulder2",
+              "frame": 7
+            },
+            {
+              "id": "knee3",
+              "frame": 13
+            },
+            {
+              "id": "knee4",
+              "frame": 28
+            }
+          ]
+        }
+      }
+    },
+    "07": {
+      "name": "长枪",
+      "actions": {
+        "lance_unmasked_thrust": {
+          "name": "摘面具·长枪贯刺",
+          "variant": "unmasked",
+          "project": "特效预览/07 长枪-摘面具.vfx.json",
+          "gif": "特效预览/07 长枪-摘面具.gif",
+          "actorSide": "right",
+          "frames": [
+            0,
+            26
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              3213,
+              3239
+            ]
+          },
+          "segments": [
+            {
+              "id": "cross_step",
+              "name": "持柄叉步聚墨",
+              "frames": [
+                0,
+                7
+              ],
+              "actorAction": "r2_ln_windup"
+            },
+            {
+              "id": "black_point",
+              "name": "黑锥枪尖先伸出",
+              "frames": [
+                7,
+                9
+              ],
+              "actorAction": "r2_ln_extend"
+            },
+            {
+              "id": "steel_track",
+              "name": "银蓝枪轨亮起",
+              "frames": [
+                9,
+                10
+              ],
+              "actorAction": "r2_ln_extend"
+            },
+            {
+              "id": "pressure_ring",
+              "name": "竖向破风环展开",
+              "frames": [
+                10,
+                13
+              ],
+              "actorAction": "r2_ln_extend"
+            },
+            {
+              "id": "pierce",
+              "name": "贯刺打点与枪轨余光",
+              "frames": [
+                13,
+                23
+              ],
+              "actorAction": "r2_ln_extend"
+            },
+            {
+              "id": "held_lance",
+              "name": "长枪定势，斜锋退场",
+              "frames": [
+                23,
+                26
+              ],
+              "actorAction": "r2_ln_hold"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "pierce",
+              "frame": 13,
+              "layer": "import-ln-impact"
+            }
+          ],
+          "variants": {
+            "unmasked_crossing": {
+              "name": "越靶回身贯刺",
+              "variant": "unmasked",
+              "project": "特效预览/07 长枪-越靶回身贯刺-摘面具.vfx.json",
+              "gif": "特效预览/07 长枪-越靶回身贯刺-摘面具.gif",
+              "actorSide": "right",
+              "frames": [
+                0,
+                21
+              ],
+              "source": {
+                "video": "video/39982270738-1-192.mp4",
+                "frames": [
+                  2545,
+                  2566
+                ]
+              },
+              "segments": [
+                {
+                  "id": "dash0",
+                  "name": "压身接近",
+                  "frames": [
+                    0,
+                    2
+                  ],
+                  "actorAction": "b7_open_crossing_lance_0"
+                },
+                {
+                  "id": "grip1",
+                  "name": "过靶翻身聚墨",
+                  "frames": [
+                    2,
+                    9
+                  ],
+                  "actorAction": "b7_open_crossing_lance_1"
+                },
+                {
+                  "id": "pike2",
+                  "name": "回身贯刺",
+                  "frames": [
+                    9,
+                    15
+                  ],
+                  "actorAction": "b7_open_crossing_lance_2"
+                },
+                {
+                  "id": "pike3",
+                  "name": "定枪、气浪退去",
+                  "frames": [
+                    15,
+                    21
+                  ],
+                  "actorAction": "b7_open_crossing_lance_3"
+                }
+              ],
+              "contacts": [
+                {
+                  "id": "first",
+                  "frame": 9,
+                  "layer": "import-b7-lance-hit"
+                }
+              ],
+              "events": [
+                {
+                  "id": "pass",
+                  "frame": 2
+                },
+                {
+                  "id": "turn",
+                  "frame": 4
+                },
+                {
+                  "id": "thrust",
+                  "frame": 9
+                }
+              ]
+            }
+          }
+        },
+        "double_lance": {
+          "name": "二次贯刺",
+          "variant": "masked",
+          "project": "特效预览/07 长枪-二次贯刺-戴面具.vfx.json",
+          "gif": "特效预览/07 长枪-二次贯刺-戴面具.gif",
+          "actorSide": "right",
+          "frames": [
+            0,
+            57
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              795,
+              852
+            ]
+          },
+          "segments": [
+            {
+              "id": "brace",
+              "name": "开步持枪",
+              "frames": [
+                0,
+                1
+              ],
+              "actorAction": "b4_mask_double_lance_brace"
+            },
+            {
+              "id": "first",
+              "name": "第一刺踏入",
+              "frames": [
+                1,
+                8
+              ],
+              "actorAction": "b4_mask_double_lance_first"
+            },
+            {
+              "id": "first_hold",
+              "name": "第一刺定枪",
+              "frames": [
+                8,
+                25
+              ],
+              "actorAction": "b4_mask_double_lance_first_hold"
+            },
+            {
+              "id": "pull",
+              "name": "撤枪提膝",
+              "frames": [
+                25,
+                30
+              ],
+              "actorAction": "b4_mask_double_lance_pull"
+            },
+            {
+              "id": "load",
+              "name": "落脚重新聚墨",
+              "frames": [
+                30,
+                36
+              ],
+              "actorAction": "b4_mask_double_lance_load"
+            },
+            {
+              "id": "chamber",
+              "name": "横枪蓄劲",
+              "frames": [
+                36,
+                38
+              ],
+              "actorAction": "b4_mask_double_lance_chamber"
+            },
+            {
+              "id": "second",
+              "name": "第二刺前踏",
+              "frames": [
+                38,
+                46
+              ],
+              "actorAction": "b4_mask_double_lance_second"
+            },
+            {
+              "id": "settle",
+              "name": "收步留枪",
+              "frames": [
+                46,
+                57
+              ],
+              "actorAction": "b4_mask_double_lance_settle"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "first",
+              "frame": 1,
+              "layer": "import-rien-b4-double_lance-hit1"
+            },
+            {
+              "id": "second",
+              "frame": 42,
+              "layer": "import-rien-b4-double_lance-hit2"
+            }
+          ]
+        }
+      }
+    },
+    "08": {
+      "name": "鞭子",
+      "actions": {
+        "whip_unmasked_sweep": {
+          "name": "摘面具·甩鞭与低沿续甩",
+          "variant": "unmasked",
+          "project": "特效预览/08 鞭子-摘面具.vfx.json",
+          "gif": "特效预览/08 鞭子-摘面具.gif",
+          "actorSide": "left",
+          "frames": [
+            0,
+            35
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              2208,
+              2243
+            ]
+          },
+          "segments": [
+            {
+              "id": "readjust_grip",
+              "name": "收手举柄",
+              "frames": [
+                0,
+                2
+              ],
+              "actorAction": "r2_wh_regrip_open"
+            },
+            {
+              "id": "throw_back",
+              "name": "鞭链抛向后方",
+              "frames": [
+                2,
+                6
+              ],
+              "actorAction": "r2_wh_raise"
+            },
+            {
+              "id": "cast",
+              "name": "翻腕甩链，墨弧铺开",
+              "frames": [
+                6,
+                10
+              ],
+              "actorAction": "r2_wh_cast"
+            },
+            {
+              "id": "impact",
+              "name": "首甩扫到目标",
+              "frames": [
+                10,
+                18
+              ],
+              "actorAction": "r2_wh_cast"
+            },
+            {
+              "id": "low_follow_through",
+              "name": "海蓝锋芒沿下沿续甩",
+              "frames": [
+                18,
+                27
+              ],
+              "actorAction": "r2_wh_follow"
+            },
+            {
+              "id": "whip_wake",
+              "name": "鞭链后摆，余蓝与碎墨退场",
+              "frames": [
+                27,
+                34
+              ],
+              "actorAction": "r2_wh_follow"
+            },
+            {
+              "id": "regrip",
+              "name": "握柄回位",
+              "frames": [
+                34,
+                35
+              ],
+              "actorAction": "r2_wh_return"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "first_sweep",
+              "frame": 10,
+              "layer": "import-wh-contact"
+            }
+          ]
+        },
+        "overhead_chain": {
+          "name": "过顶盘链再甩",
+          "variant": "unmasked",
+          "project": "特效预览/08 鞭子-过顶盘链再甩-摘面具.vfx.json",
+          "gif": "特效预览/08 鞭子-过顶盘链再甩-摘面具.gif",
+          "actorSide": "left",
+          "frames": [
+            0,
+            63
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              3118,
+              3181
+            ]
+          },
+          "segments": [
+            {
+              "id": "crouch_1",
+              "name": "屈身持柄",
+              "frames": [
+                0,
+                3
+              ],
+              "actorAction": "b3_open_overhead_chain_1"
+            },
+            {
+              "id": "guard_2",
+              "name": "抬手放链",
+              "frames": [
+                3,
+                5
+              ],
+              "actorAction": "b3_open_overhead_chain_2"
+            },
+            {
+              "id": "lift_3",
+              "name": "提链过头",
+              "frames": [
+                5,
+                7
+              ],
+              "actorAction": "b3_open_overhead_chain_3"
+            },
+            {
+              "id": "extend_4",
+              "name": "横链从背后带过",
+              "frames": [
+                7,
+                9
+              ],
+              "actorAction": "b3_open_overhead_chain_4"
+            },
+            {
+              "id": "crown_5",
+              "name": "过顶转腕",
+              "frames": [
+                9,
+                13
+              ],
+              "actorAction": "b3_open_overhead_chain_5"
+            },
+            {
+              "id": "guard_6",
+              "name": "面前换手",
+              "frames": [
+                13,
+                17
+              ],
+              "actorAction": "b3_open_overhead_chain_6"
+            },
+            {
+              "id": "extend_7",
+              "name": "拉平链身",
+              "frames": [
+                17,
+                20
+              ],
+              "actorAction": "b3_open_overhead_chain_7"
+            },
+            {
+              "id": "crown_8",
+              "name": "举链盘绕",
+              "frames": [
+                20,
+                31
+              ],
+              "actorAction": "b3_open_overhead_chain_8"
+            },
+            {
+              "id": "drop_9",
+              "name": "甩出并放低链梢",
+              "frames": [
+                31,
+                63
+              ],
+              "actorAction": "b3_open_overhead_chain_9"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "first",
+              "frame": 6,
+              "layer": "import-rien-b3-overhead_chain-hit1"
+            },
+            {
+              "id": "second",
+              "frame": 34,
+              "layer": "import-rien-b3-overhead_chain-hit2"
+            }
+          ]
+        },
+        "high_cast_drop": {
+          "name": "高位横甩接落链",
+          "variant": "unmasked",
+          "project": "特效预览/08 鞭子-高位横甩接落链-摘面具.vfx.json",
+          "gif": "特效预览/08 鞭子-高位横甩接落链-摘面具.gif",
+          "actorSide": "left",
+          "frames": [
+            0,
+            31
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              2433,
+              2464
+            ]
+          },
+          "segments": [
+            {
+              "id": "crouch0",
+              "name": "俯身拾链",
+              "frames": [
+                0,
+                3
+              ],
+              "actorAction": "b8_open_high_cast_drop_0"
+            },
+            {
+              "id": "crouch1",
+              "name": "压身向前引链",
+              "frames": [
+                3,
+                6
+              ],
+              "actorAction": "b8_open_high_cast_drop_1"
+            },
+            {
+              "id": "spread2",
+              "name": "横甩过顶，右靶亮闪",
+              "frames": [
+                6,
+                14
+              ],
+              "actorAction": "b8_open_high_cast_drop_2"
+            },
+            {
+              "id": "spread3",
+              "name": "余链拖向身左",
+              "frames": [
+                14,
+                17
+              ],
+              "actorAction": "b8_open_high_cast_drop_3"
+            },
+            {
+              "id": "fall4",
+              "name": "压柄向右，鞭梢落下",
+              "frames": [
+                17,
+                24
+              ],
+              "actorAction": "b8_open_high_cast_drop_4"
+            },
+            {
+              "id": "fall5",
+              "name": "波动传至鞭梢，落链定势",
+              "frames": [
+                24,
+                31
+              ],
+              "actorAction": "b8_open_high_cast_drop_5"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "first",
+              "frame": 6,
+              "layer": "import-b8-high_cast_drop-hit"
+            }
+          ],
+          "events": [
+            {
+              "id": "throw",
+              "frame": 6
+            },
+            {
+              "id": "lower",
+              "frame": 17
+            },
+            {
+              "id": "orange_flash",
+              "frame": 17
+            }
+          ]
+        }
+      }
+    },
+    "09": {
+      "name": "镰刀",
+      "actions": {
+        "scythe_unmasked_space_cut": {
+          "name": "摘面具·越身断空与背后落镰",
+          "variant": "unmasked",
+          "project": "特效预览/09 镰刀-摘面具.vfx.json",
+          "gif": "特效预览/09 镰刀-摘面具.gif",
+          "actorSide": "left",
+          "frames": [
+            0,
+            51
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              3735,
+              3786
+            ]
+          },
+          "segments": [
+            {
+              "id": "wheel",
+              "name": "镰身回旋",
+              "frames": [
+                0,
+                2
+              ],
+              "actorAction": "r2_sc_wheel"
+            },
+            {
+              "id": "lift",
+              "name": "举镰蓄势，握柄预闪",
+              "frames": [
+                2,
+                20
+              ],
+              "actorAction": "r2_sc_lift"
+            },
+            {
+              "id": "dash",
+              "name": "举镰冲步",
+              "frames": [
+                20,
+                21
+              ],
+              "actorAction": "r2_sc_raised_dash"
+            },
+            {
+              "id": "pass_target",
+              "name": "举镰逼近靶位",
+              "frames": [
+                21,
+                22
+              ],
+              "actorAction": "r2_sc_raised_dash"
+            },
+            {
+              "id": "rest_before_target",
+              "name": "贴靶前换收势",
+              "frames": [
+                22,
+                23
+              ],
+              "actorAction": "r2_sc_visible_rest"
+            },
+            {
+              "id": "open_fracture",
+              "name": "断空切线张开",
+              "frames": [
+                23,
+                25
+              ],
+              "actorAction": "r2_sc_visible_rest"
+            },
+            {
+              "id": "fracture_contact",
+              "name": "切面错层达峰，原靶位爆光",
+              "frames": [
+                25,
+                26
+              ],
+              "actorAction": "r2_sc_visible_rest"
+            },
+            {
+              "id": "land_behind",
+              "name": "靶后持镰收稳，切面合拢",
+              "frames": [
+                26,
+                28
+              ],
+              "actorAction": "r2_sc_visible_rest"
+            },
+            {
+              "id": "cut_afterline",
+              "name": "背后定势，原靶位留斜裂线",
+              "frames": [
+                28,
+                45
+              ],
+              "actorAction": "r2_sc_visible_rest"
+            },
+            {
+              "id": "scythe_wake",
+              "name": "墨刃退场，保留背后落点",
+              "frames": [
+                45,
+                51
+              ],
+              "actorAction": "r2_sc_visible_rest"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "space_cut",
+              "frame": 25,
+              "layer": "import-sc-impact"
+            }
+          ],
+          "variants": {
+            "masked": {
+              "name": "越身断空",
+              "variant": "masked",
+              "project": "特效预览/09 镰刀-越身断空-戴面具.vfx.json",
+              "gif": "特效预览/09 镰刀-越身断空-戴面具.gif",
+              "actorSide": "left",
+              "frames": [
+                0,
+                54
+              ],
+              "source": {
+                "video": "video/39982270738-1-192.mp4",
+                "frames": [
+                  1910,
+                  1964
+                ]
+              },
+              "segments": [
+                {
+                  "id": "finish0",
+                  "name": "接住盘镰，高举蓄势",
+                  "frames": [
+                    0,
+                    14
+                  ],
+                  "actorAction": "b6_mask_masked_space_cut_finish0"
+                },
+                {
+                  "id": "finish1",
+                  "name": "举镰裹墨，向靶冲步",
+                  "frames": [
+                    14,
+                    17
+                  ],
+                  "actorAction": "b6_mask_masked_space_cut_finish1"
+                },
+                {
+                  "id": "rest2",
+                  "name": "将与靶位重叠，换收势穿过",
+                  "frames": [
+                    17,
+                    54
+                  ],
+                  "actorAction": "b6_mask_masked_space_cut_rest2"
+                }
+              ],
+              "contacts": [
+                {
+                  "id": "first",
+                  "frame": 20,
+                  "layer": "import-rien-b6-masked_space_cut-hit"
+                }
+              ],
+              "events": [
+                {
+                  "id": "grip",
+                  "frame": 1
+                },
+                {
+                  "id": "lead",
+                  "frame": 12
+                },
+                {
+                  "id": "dash",
+                  "frame": 15
+                },
+                {
+                  "id": "rest",
+                  "frame": 17
+                },
+                {
+                  "id": "pass",
+                  "frame": 18
+                }
+              ]
+            }
+          }
+        },
+        "same_side_reel": {
+          "name": "原侧回环连扫",
+          "variant": "masked",
+          "project": "特效预览/09 镰刀-原侧回环连扫-戴面具.vfx.json",
+          "gif": "特效预览/09 镰刀-原侧回环连扫-戴面具.gif",
+          "actorSide": "left",
+          "frames": [
+            0,
+            35
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              1812,
+              1847
+            ]
+          },
+          "segments": [
+            {
+              "id": "crouch_1",
+              "name": "低身抽柄",
+              "frames": [
+                0,
+                5
+              ],
+              "actorAction": "b3_mask_same_side_reel_1"
+            },
+            {
+              "id": "crouch_2",
+              "name": "贴地起弧",
+              "frames": [
+                5,
+                7
+              ],
+              "actorAction": "b3_mask_same_side_reel_2"
+            },
+            {
+              "id": "hook_up_3",
+              "name": "向上带镰",
+              "frames": [
+                7,
+                13
+              ],
+              "actorAction": "b3_mask_same_side_reel_3"
+            },
+            {
+              "id": "hook_out_4",
+              "name": "回身护脸，镰刃留左",
+              "frames": [
+                13,
+                17
+              ],
+              "actorAction": "b3_mask_same_side_reel_4"
+            },
+            {
+              "id": "hook_low_5",
+              "name": "反手向右下回扫",
+              "frames": [
+                17,
+                28
+              ],
+              "actorAction": "b3_mask_same_side_reel_5"
+            },
+            {
+              "id": "step_6",
+              "name": "屈膝接步",
+              "frames": [
+                28,
+                33
+              ],
+              "actorAction": "b3_mask_same_side_reel_6"
+            },
+            {
+              "id": "finish_7",
+              "name": "举镰衔接",
+              "frames": [
+                33,
+                35
+              ],
+              "actorAction": "b3_mask_same_side_reel_7"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "first",
+              "frame": 8,
+              "layer": "import-rien-b3-same_side_reel-hit1"
+            },
+            {
+              "id": "second",
+              "frame": 17,
+              "layer": "import-rien-b3-same_side_reel-hit2"
+            }
+          ]
+        },
+        "overhead_reap": {
+          "name": "举镰回身横扫",
+          "variant": "masked",
+          "project": "特效预览/09 镰刀-举镰回身横扫-戴面具.vfx.json",
+          "gif": "特效预览/09 镰刀-举镰回身横扫-戴面具.gif",
+          "actorSide": "left",
+          "frames": [
+            0,
+            31
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              1847,
+              1878
+            ]
+          },
+          "segments": [
+            {
+              "id": "finish1",
+              "name": "举镰承接",
+              "frames": [
+                0,
+                5
+              ],
+              "actorAction": "b5_mask_overhead_reap_finish1"
+            },
+            {
+              "id": "hook_low2",
+              "name": "翻腕带刃向靶",
+              "frames": [
+                5,
+                16
+              ],
+              "actorAction": "b5_mask_overhead_reap_hook_low2"
+            },
+            {
+              "id": "back3",
+              "name": "镰梢甩回身后",
+              "frames": [
+                16,
+                27
+              ],
+              "actorAction": "b5_mask_overhead_reap_back3"
+            },
+            {
+              "id": "step4",
+              "name": "提膝收柄",
+              "frames": [
+                27,
+                31
+              ],
+              "actorAction": "b5_mask_overhead_reap_step4"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "first",
+              "frame": 11,
+              "layer": "import-rien-b5-overhead_reap-impact"
+            }
+          ],
+          "events": [
+            {
+              "id": "turn",
+              "frame": 5
+            },
+            {
+              "id": "reverse",
+              "frame": 16
+            },
+            {
+              "id": "recover",
+              "frame": 27
+            }
+          ],
+          "variants": {
+            "masked_clash_crossing": {
+              "name": "举镰越靶横扫",
+              "variant": "masked",
+              "project": "特效预览/09 镰刀-举镰越靶横扫-戴面具.vfx.json",
+              "gif": "特效预览/09 镰刀-举镰越靶横扫-戴面具.gif",
+              "actorSide": "left",
+              "frames": [
+                0,
+                12
+              ],
+              "source": {
+                "video": "video/39982270738-1-192.mp4",
+                "frames": [
+                  136,
+                  148
+                ]
+              },
+              "segments": [
+                {
+                  "id": "raise0",
+                  "name": "举镰进身",
+                  "frames": [
+                    0,
+                    2
+                  ],
+                  "actorAction": "b9_mask_scythe_clash_0"
+                },
+                {
+                  "id": "raise1",
+                  "name": "越到靶右，镰在头顶",
+                  "frames": [
+                    2,
+                    3
+                  ],
+                  "actorAction": "b9_mask_scythe_clash_1"
+                },
+                {
+                  "id": "sweep2",
+                  "name": "压柄，右侧镰刃入弧",
+                  "frames": [
+                    3,
+                    4
+                  ],
+                  "actorAction": "b9_mask_scythe_clash_2"
+                },
+                {
+                  "id": "sweep3",
+                  "name": "回扫，刃尖落向靶侧",
+                  "frames": [
+                    4,
+                    5
+                  ],
+                  "actorAction": "b9_mask_scythe_clash_3"
+                },
+                {
+                  "id": "run4",
+                  "name": "俯身，脚前低弧开裂",
+                  "frames": [
+                    5,
+                    12
+                  ],
+                  "actorAction": "b9_mask_scythe_clash_4"
+                }
+              ],
+              "contacts": [],
+              "events": [
+                {
+                  "id": "overlap",
+                  "frame": 1
+                },
+                {
+                  "id": "pass",
+                  "frame": 2
+                },
+                {
+                  "id": "sweep",
+                  "frame": 3
+                },
+                {
+                  "id": "crouch",
+                  "frame": 5
+                }
+              ]
+            }
+          }
+        },
+        "cross_reel": {
+          "name": "低身连扫接盘镰",
+          "variant": "masked",
+          "project": "特效预览/09 镰刀-低身连扫接盘镰-戴面具.vfx.json",
+          "gif": "特效预览/09 镰刀-低身连扫接盘镰-戴面具.gif",
+          "actorSide": "left",
+          "frames": [
+            0,
+            32
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              1878,
+              1910
+            ]
+          },
+          "segments": [
+            {
+              "id": "crouch1",
+              "name": "低身抽出枝柄",
+              "frames": [
+                0,
+                10
+              ],
+              "actorAction": "b5_mask_cross_reel_crouch1"
+            },
+            {
+              "id": "hook_up2",
+              "name": "向上带镰",
+              "frames": [
+                10,
+                12
+              ],
+              "actorAction": "b5_mask_cross_reel_hook_up2"
+            },
+            {
+              "id": "catch3",
+              "name": "反手平持镰柄",
+              "frames": [
+                12,
+                15
+              ],
+              "actorAction": "b5_mask_cross_reel_catch3"
+            },
+            {
+              "id": "finish4",
+              "name": "过顶换手再扫",
+              "frames": [
+                15,
+                17
+              ],
+              "actorAction": "b5_mask_cross_reel_finish4"
+            },
+            {
+              "id": "hook_low5",
+              "name": "斜压镰刃",
+              "frames": [
+                17,
+                24
+              ],
+              "actorAction": "b5_mask_cross_reel_hook_low5"
+            },
+            {
+              "id": "palms6",
+              "name": "双手托起横盘",
+              "frames": [
+                24,
+                31
+              ],
+              "actorAction": "b5_mask_cross_reel_palms6"
+            },
+            {
+              "id": "finish7",
+              "name": "接住过顶长镰",
+              "frames": [
+                31,
+                32
+              ],
+              "actorAction": "b5_mask_cross_reel_finish7"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "first",
+              "frame": 10,
+              "layer": "import-rien-b5-cross_reel-impact"
+            }
+          ],
+          "events": [
+            {
+              "id": "lead",
+              "frame": 8
+            },
+            {
+              "id": "cross",
+              "frame": 10
+            },
+            {
+              "id": "overhead",
+              "frame": 15
+            },
+            {
+              "id": "return",
+              "frame": 18
+            },
+            {
+              "id": "spin",
+              "frame": 24
+            },
+            {
+              "id": "catch",
+              "frame": 31
+            }
+          ]
+        },
+        "scythe_first_draw": {
+          "name": "首抽低架翻镰",
+          "variant": "masked",
+          "project": "特效预览/09 镰刀-首抽低架翻镰-戴面具.vfx.json",
+          "gif": "特效预览/09 镰刀-首抽低架翻镰-戴面具.gif",
+          "actorSide": "left",
+          "frames": [
+            0,
+            22
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              324,
+              346
+            ]
+          },
+          "segments": [
+            {
+              "id": "step0",
+              "name": "收臂等镰柄成形",
+              "frames": [
+                0,
+                3
+              ],
+              "actorAction": "b11_mask_0_step"
+            },
+            {
+              "id": "crouch1",
+              "name": "低架开步",
+              "frames": [
+                3,
+                7
+              ],
+              "actorAction": "b11_mask_1_crouch"
+            },
+            {
+              "id": "hook_low2",
+              "name": "马步压柄，镰刃尚低",
+              "frames": [
+                7,
+                9
+              ],
+              "actorAction": "b11_mask_2_hook_low"
+            },
+            {
+              "id": "hook_up3",
+              "name": "举镰翻出第一道弧",
+              "frames": [
+                9,
+                11
+              ],
+              "actorAction": "b11_mask_3_hook_up"
+            },
+            {
+              "id": "catch4",
+              "name": "稳住马步回转长柄",
+              "frames": [
+                11,
+                15
+              ],
+              "actorAction": "b11_mask_4_catch"
+            },
+            {
+              "id": "hook_low5",
+              "name": "翻向另一侧回扫",
+              "frames": [
+                15,
+                22
+              ],
+              "actorAction": "b11_mask_5_hook_low"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "first",
+              "frame": 12,
+              "layer": "import-b11-mask-hit0"
+            },
+            {
+              "id": "second",
+              "frame": 15,
+              "layer": "import-b11-mask-hit1"
+            }
+          ],
+          "events": [
+            {
+              "id": "step0",
+              "frame": 0
+            },
+            {
+              "id": "crouch1",
+              "frame": 3
+            },
+            {
+              "id": "hook_low2",
+              "frame": 7
+            },
+            {
+              "id": "hook_up3",
+              "frame": 9
+            },
+            {
+              "id": "catch4",
+              "frame": 11
+            },
+            {
+              "id": "hook_low5",
+              "frame": 15
+            }
+          ],
+          "variants": {
+            "unmasked_reference_take": {
+              "name": "首抽低架翻镰",
+              "variant": "unmasked",
+              "project": "特效预览/09 镰刀-首抽低架翻镰-摘面具.vfx.json",
+              "gif": "特效预览/09 镰刀-首抽低架翻镰-摘面具.gif",
+              "actorSide": "left",
+              "frames": [
+                0,
+                32
+              ],
+              "source": {
+                "video": "video/39982270738-1-192.mp4",
+                "frames": [
+                  2666,
+                  2698
+                ]
+              },
+              "segments": [
+                {
+                  "id": "step0",
+                  "name": "首抽，收膝换握",
+                  "frames": [
+                    0,
+                    4
+                  ],
+                  "actorAction": "b11_open_0_step"
+                },
+                {
+                  "id": "crouch1",
+                  "name": "开步低架",
+                  "frames": [
+                    4,
+                    8
+                  ],
+                  "actorAction": "b11_open_1_crouch"
+                },
+                {
+                  "id": "hook_low2",
+                  "name": "低处长柄成形",
+                  "frames": [
+                    8,
+                    9
+                  ],
+                  "actorAction": "b11_open_2_hook_low"
+                },
+                {
+                  "id": "hook_up3",
+                  "name": "翻举第一弧",
+                  "frames": [
+                    9,
+                    13
+                  ],
+                  "actorAction": "b11_open_3_hook_up"
+                },
+                {
+                  "id": "catch4",
+                  "name": "持柄回身",
+                  "frames": [
+                    13,
+                    21
+                  ],
+                  "actorAction": "b11_open_4_catch"
+                },
+                {
+                  "id": "hook_low5",
+                  "name": "翻腕回扫，靶侧再亮",
+                  "frames": [
+                    21,
+                    32
+                  ],
+                  "actorAction": "b11_open_5_hook_low"
+                }
+              ],
+              "contacts": [
+                {
+                  "id": "first",
+                  "frame": 9,
+                  "layer": "import-b11-open-hit0"
+                },
+                {
+                  "id": "second",
+                  "frame": 21,
+                  "layer": "import-b11-open-hit1"
+                }
+              ],
+              "events": [
+                {
+                  "id": "step0",
+                  "frame": 0
+                },
+                {
+                  "id": "crouch1",
+                  "frame": 4
+                },
+                {
+                  "id": "hook_low2",
+                  "frame": 8
+                },
+                {
+                  "id": "hook_up3",
+                  "frame": 9
+                },
+                {
+                  "id": "catch4",
+                  "frame": 13
+                },
+                {
+                  "id": "hook_low5",
+                  "frame": 21
+                }
+              ]
+            }
+          }
+        },
+        "scythe_repeat_draw": {
+          "name": "连抽换握举镰再扫",
+          "variant": "unmasked",
+          "project": "特效预览/09 镰刀-连抽换握举镰再扫-摘面具.vfx.json",
+          "gif": "特效预览/09 镰刀-连抽换握举镰再扫-摘面具.gif",
+          "actorSide": "left",
+          "frames": [
+            0,
+            27
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              2698,
+              2725
+            ]
+          },
+          "segments": [
+            {
+              "id": "open0",
+              "name": "前一弧退墨，回身换握",
+              "frames": [
+                0,
+                3
+              ],
+              "actorAction": "b11_again_0_open"
+            },
+            {
+              "id": "step1",
+              "name": "收臂凝墨",
+              "frames": [
+                3,
+                6
+              ],
+              "actorAction": "b11_again_1_step"
+            },
+            {
+              "id": "finish2",
+              "name": "举镰过顶，马步站定",
+              "frames": [
+                6,
+                12
+              ],
+              "actorAction": "b11_again_2_finish"
+            },
+            {
+              "id": "catch3",
+              "name": "双手换柄，向靶位送出",
+              "frames": [
+                12,
+                14
+              ],
+              "actorAction": "b11_again_3_catch"
+            },
+            {
+              "id": "hook_low4",
+              "name": "落刃向右横扫",
+              "frames": [
+                14,
+                22
+              ],
+              "actorAction": "b11_again_4_hook_low"
+            },
+            {
+              "id": "catch5",
+              "name": "面朝右，左后回勾，手收在脸侧",
+              "frames": [
+                22,
+                26
+              ],
+              "actorAction": "b11_again_3_catch"
+            },
+            {
+              "id": "open6",
+              "name": "长柄化墨，原侧回身换握",
+              "frames": [
+                26,
+                27
+              ],
+              "actorAction": "b11_again_0_open"
+            }
+          ],
+          "contacts": [
+            {
+              "id": "first",
+              "frame": 14,
+              "layer": "import-b11-again-hit0"
+            }
+          ],
+          "events": [
+            {
+              "id": "open0",
+              "frame": 0
+            },
+            {
+              "id": "step1",
+              "frame": 3
+            },
+            {
+              "id": "finish2",
+              "frame": 6
+            },
+            {
+              "id": "catch3",
+              "frame": 12
+            },
+            {
+              "id": "hook_low4",
+              "frame": 14
+            },
+            {
+              "id": "catch5",
+              "frame": 22
+            },
+            {
+              "id": "open6",
+              "frame": 26
+            }
+          ]
+        }
+      }
+    }
+  },
+  "specialActions": {
+    "furioso_replica_masked_prep": {
+      "name": "Furioso-Replica · 戴面具准备",
+      "variant": "masked",
+      "project": "特效预览/Furioso-Replica 戴面具准备 Spine05/戴面具准备.vfx.json",
+      "gif": "特效预览/Furioso-Replica 戴面具准备 Spine05/戴面具准备.gif",
+      "frames": [
+        0,
+        133
+      ],
+      "source": {
+        "video": "video/39982270738-1-192.mp4",
+        "frames": [
+          1264,
+          1397
+        ]
+      },
+      "segments": [
+        {
+          "id": "standing_pressure",
+          "name": "戴面具站姿蓄势与环身黑气",
+          "frames": [
+            0,
+            124
+          ],
+          "actorLayer": "import-furioso-stand"
+        },
+        {
+          "id": "forward_step",
+          "name": "蓄势结束压身冲步",
+          "frames": [
+            124,
+            133
+          ],
+          "actorLayer": "import-furioso-step"
+        }
+      ],
+      "contacts": []
+    },
+    "shared_clash_guard": {
+      "name": "共用架柄格挡",
+      "variant": "masked",
+      "project": "特效预览/拼点-共用架柄格挡-戴面具.vfx.json",
+      "gif": "特效预览/拼点-共用架柄格挡-戴面具.gif",
+      "actorSide": "left",
+      "frames": [
+        0,
+        20
+      ],
+      "source": {
+        "video": "video/39982270738-1-192.mp4",
+        "frames": [
+          26,
+          46
+        ]
+      },
+      "segments": [
+        {
+          "id": "guard0",
+          "name": "抬柄斜架",
+          "frames": [
+            0,
+            7
+          ],
+          "actorAction": "b10_mask_shared_clash_guard_guard0"
+        },
+        {
+          "id": "guard1",
+          "name": "架稳待接",
+          "frames": [
+            7,
+            11
+          ],
+          "actorAction": "b10_mask_shared_clash_guard_guard1"
+        },
+        {
+          "id": "guard2",
+          "name": "格挡首闪，重心后坐",
+          "frames": [
+            11,
+            15
+          ],
+          "actorAction": "b10_mask_shared_clash_guard_guard2"
+        },
+        {
+          "id": "guard3",
+          "name": "碎光退去，重新架稳",
+          "frames": [
+            15,
+            20
+          ],
+          "actorAction": "b10_mask_shared_clash_guard_guard3"
+        }
+      ],
+      "contacts": [],
+      "events": [
+        {
+          "id": "raise",
+          "frame": 0
+        },
+        {
+          "id": "block",
+          "frame": 11
+        },
+        {
+          "id": "falling_sparks",
+          "frame": 12
+        },
+        {
+          "id": "last_ember",
+          "frame": 17
+        }
+      ]
+    },
+    "furioso_crescendo_unmasked_prep": {
+      "name": "Furioso-Crescendo 摘面具准备",
+      "variant": "unmasked",
+      "project": "特效预览/Furioso-Crescendo 摘面具准备.vfx.json",
+      "gif": "特效预览/Furioso-Crescendo 摘面具准备.gif",
+      "actorSide": "right",
+      "frames": [
+        0,
+        60
+      ],
+      "source": {
+        "video": "video/39982270738-1-192.mp4",
+        "frames": [
+          3272,
+          3332
+        ]
+      },
+      "segments": [
+        {
+          "id": "stand0",
+          "name": "按胸，金焰与足边翻墨",
+          "frames": [
+            0,
+            36
+          ],
+          "actorAction": "b10_open_crescendo_stand0"
+        },
+        {
+          "id": "ghost1",
+          "name": "收势，冲步残像",
+          "frames": [
+            36,
+            43
+          ],
+          "actorAction": "b10_open_crescendo_ghost1"
+        },
+        {
+          "id": "run2",
+          "name": "实身向左冲步",
+          "frames": [
+            43,
+            54
+          ],
+          "actorAction": "b10_open_crescendo_run2"
+        },
+        {
+          "id": "run3",
+          "name": "临靶减速，压身定步",
+          "frames": [
+            54,
+            60
+          ],
+          "actorAction": "b10_open_crescendo_run3"
+        }
+      ],
+      "contacts": [],
+      "events": [
+        {
+          "id": "charge",
+          "frame": 0
+        },
+        {
+          "id": "afterimage",
+          "frame": 36
+        },
+        {
+          "id": "advance",
+          "frame": 43
+        },
+        {
+          "id": "settle",
+          "frame": 54
+        }
+      ]
+    },
+    "shared_weapon_ink_handoff": {
+      "name": "回身收势等墨成形",
+      "variant": "masked",
+      "project": "特效预览/共用衔接-回身收势等墨成形-戴面具.vfx.json",
+      "gif": "特效预览/共用衔接-回身收势等墨成形-戴面具.gif",
+      "actorSide": "left",
+      "frames": [
+        0,
+        11
+      ],
+      "source": {
+        "video": "video/39982270738-1-192.mp4",
+        "frames": [
+          523,
+          534
+        ]
+      },
+      "segments": [
+        {
+          "id": "turn",
+          "name": "回身开步，腕旁引墨",
+          "frames": [
+            0,
+            6
+          ],
+          "actorAction": "shared_turn_ink_masked"
+        },
+        {
+          "id": "tuck",
+          "name": "提膝收臂，等墨聚成形",
+          "frames": [
+            6,
+            11
+          ],
+          "actorAction": "shared_turn_ink_masked"
+        }
+      ],
+      "contacts": [],
+      "events": [
+        {
+          "id": "turn",
+          "frame": 0
+        },
+        {
+          "id": "tuck",
+          "frame": 6
+        }
+      ],
+      "nextActionFrame": 11,
+      "variants": {
+        "unmasked": {
+          "name": "回身收势等墨成形",
+          "variant": "unmasked",
+          "project": "特效预览/共用衔接-回身收势等墨成形-摘面具.vfx.json",
+          "gif": "特效预览/共用衔接-回身收势等墨成形-摘面具.gif",
+          "actorSide": "left",
+          "frames": [
+            0,
+            11
+          ],
+          "source": {
+            "video": "video/39982270738-1-192.mp4",
+            "frames": [
+              523,
+              534
+            ]
+          },
+          "segments": [
+            {
+              "id": "turn",
+              "name": "回身开步，腕旁引墨",
+              "frames": [
+                0,
+                6
+              ],
+              "actorAction": "shared_turn_ink_unmasked"
+            },
+            {
+              "id": "tuck",
+              "name": "提膝收臂，等墨聚成形",
+              "frames": [
+                6,
+                11
+              ],
+              "actorAction": "shared_turn_ink_unmasked"
+            }
+          ],
+          "contacts": [],
+          "events": [
+            {
+              "id": "turn",
+              "frame": 0
+            },
+            {
+              "id": "tuck",
+              "frame": 6
+            }
+          ],
+          "nextActionFrame": 11
+        }
+      }
+    },
+    "mask_transition": {
+      "name": "摘面具",
+      "variant": "masked_to_unmasked",
+      "project": "特效预览/形态转换-摘面具.vfx.json",
+      "gif": "特效预览/形态转换-摘面具.gif",
+      "actorSide": "left",
+      "frames": [
+        0,
+        38
+      ],
+      "source": {
+        "poses": [
+          "resource/sd/左脸/面具演出/skill_19.png",
+          "resource/sd/左脸/面具演出/skill_1.png",
+          "resource/sd/左脸/面具演出/skill_4.png",
+          "resource/sd/左脸/面具演出/skill_8.png",
+          "resource/sd/左脸/面具演出/skill_14_#9801.png"
+        ],
+        "timingStatus": "authored-preview",
+        "note": "抬手触脸、松手摘下面具，露出伤口。参考本地切图，原片帧长待核。"
+      },
+      "segments": [
+        {
+          "id": "start0",
+          "name": "站稳",
+          "frames": [
+            0,
+            5
+          ],
+          "actorAction": "b12_take_0_start"
+        },
+        {
+          "id": "raise1",
+          "name": "抬手",
+          "frames": [
+            5,
+            10
+          ],
+          "actorAction": "b12_take_1_raise"
+        },
+        {
+          "id": "cover2",
+          "name": "手掌贴脸",
+          "frames": [
+            10,
+            16
+          ],
+          "actorAction": "b12_take_2_cover"
+        },
+        {
+          "id": "loosen3",
+          "name": "指尖松开",
+          "frames": [
+            16,
+            19
+          ],
+          "actorAction": "b12_take_3_loosen"
+        },
+        {
+          "id": "bare_away4",
+          "name": "松手",
+          "frames": [
+            19,
+            22
+          ],
+          "actorAction": "b12_take_4_bare_away"
+        },
+        {
+          "id": "land5",
+          "name": "放低手腕",
+          "frames": [
+            22,
+            26
+          ],
+          "actorAction": "b12_take_5_land"
+        },
+        {
+          "id": "rest6",
+          "name": "站定",
+          "frames": [
+            26,
+            33
+          ],
+          "actorAction": "b12_take_6_rest"
+        },
+        {
+          "id": "end7",
+          "name": "回到目标形态待机",
+          "frames": [
+            33,
+            38
+          ],
+          "actorAction": "b12_take_7_end"
+        }
+      ],
+      "contacts": [],
+      "events": [
+        {
+          "id": "start0",
+          "frame": 0
+        },
+        {
+          "id": "raise1",
+          "frame": 5
+        },
+        {
+          "id": "cover2",
+          "frame": 10
+        },
+        {
+          "id": "loosen3",
+          "frame": 16
+        },
+        {
+          "id": "bare_away4",
+          "frame": 19
+        },
+        {
+          "id": "land5",
+          "frame": 22
+        },
+        {
+          "id": "rest6",
+          "frame": 26
+        },
+        {
+          "id": "end7",
+          "frame": 33
+        }
+      ]
+    },
+    "received_hit": {
+      "name": "后仰受击",
+      "variant": "masked",
+      "project": "特效预览/共用反应-后仰受击-戴面具.vfx.json",
+      "gif": "特效预览/共用反应-后仰受击-戴面具.gif",
+      "actorSide": "left",
+      "frames": [
+        0,
+        21
+      ],
+      "source": {
+        "poses": [
+          "resource/sd/左脸/基础动作/dmg_#3941.png"
+        ],
+        "timingStatus": "authored-preview",
+        "note": "本地反应切图，退步与复位帧长暂定。"
+      },
+      "segments": [
+        {
+          "id": "idle0",
+          "name": "站稳",
+          "frames": [
+            0,
+            3
+          ],
+          "actorAction": "b12_hurt_mask_0_idle"
+        },
+        {
+          "id": "react1",
+          "name": "受力后仰",
+          "frames": [
+            3,
+            9
+          ],
+          "actorAction": "b12_hurt_mask_1_react"
+        },
+        {
+          "id": "react2",
+          "name": "后脚承重，留墨落地",
+          "frames": [
+            9,
+            15
+          ],
+          "actorAction": "b12_hurt_mask_2_react"
+        },
+        {
+          "id": "idle3",
+          "name": "收肩复位",
+          "frames": [
+            15,
+            21
+          ],
+          "actorAction": "b12_hurt_mask_3_idle"
+        }
+      ],
+      "contacts": [],
+      "events": [
+        {
+          "id": "idle0",
+          "frame": 0
+        },
+        {
+          "id": "react1",
+          "frame": 3
+        },
+        {
+          "id": "react2",
+          "frame": 9
+        },
+        {
+          "id": "idle3",
+          "frame": 15
+        }
+      ],
+      "variants": {
+        "unmasked": {
+          "name": "后仰受击",
+          "variant": "unmasked",
+          "project": "特效预览/共用反应-后仰受击-摘面具.vfx.json",
+          "gif": "特效预览/共用反应-后仰受击-摘面具.gif",
+          "actorSide": "left",
+          "frames": [
+            0,
+            21
+          ],
+          "source": {
+            "poses": [
+              "resource/sd/左脸/基础动作/dmg.png"
+            ],
+            "timingStatus": "authored-preview",
+            "note": "本地反应切图，退步与复位帧长暂定。"
+          },
+          "segments": [
+            {
+              "id": "idle0",
+              "name": "站稳",
+              "frames": [
+                0,
+                3
+              ],
+              "actorAction": "b12_hurt_open_0_idle"
+            },
+            {
+              "id": "react1",
+              "name": "受力后仰",
+              "frames": [
+                3,
+                9
+              ],
+              "actorAction": "b12_hurt_open_1_react"
+            },
+            {
+              "id": "react2",
+              "name": "后脚承重，留墨落地",
+              "frames": [
+                9,
+                15
+              ],
+              "actorAction": "b12_hurt_open_2_react"
+            },
+            {
+              "id": "idle3",
+              "name": "收肩复位",
+              "frames": [
+                15,
+                21
+              ],
+              "actorAction": "b12_hurt_open_3_idle"
+            }
+          ],
+          "contacts": [],
+          "events": [
+            {
+              "id": "idle0",
+              "frame": 0
+            },
+            {
+              "id": "react1",
+              "frame": 3
+            },
+            {
+              "id": "react2",
+              "frame": 9
+            },
+            {
+              "id": "idle3",
+              "frame": 15
+            }
+          ]
+        }
+      }
+    },
+    "evade_step": {
+      "name": "侧身抬手闪避",
+      "variant": "masked",
+      "project": "特效预览/共用反应-侧身抬手闪避-戴面具.vfx.json",
+      "gif": "特效预览/共用反应-侧身抬手闪避-戴面具.gif",
+      "actorSide": "left",
+      "frames": [
+        0,
+        24
+      ],
+      "source": {
+        "poses": [
+          "resource/sd/左脸/基础动作/miss_#4351.png"
+        ],
+        "timingStatus": "authored-preview",
+        "note": "本地反应切图，退步与复位帧长暂定。"
+      },
+      "segments": [
+        {
+          "id": "idle0",
+          "name": "等来招",
+          "frames": [
+            0,
+            3
+          ],
+          "actorAction": "b12_evade_mask_0_idle"
+        },
+        {
+          "id": "react1",
+          "name": "侧身抬手让开",
+          "frames": [
+            3,
+            10
+          ],
+          "actorAction": "b12_evade_mask_1_react"
+        },
+        {
+          "id": "react2",
+          "name": "重心停住",
+          "frames": [
+            10,
+            16
+          ],
+          "actorAction": "b12_evade_mask_2_react"
+        },
+        {
+          "id": "idle3",
+          "name": "收脚复位",
+          "frames": [
+            16,
+            24
+          ],
+          "actorAction": "b12_evade_mask_3_idle"
+        }
+      ],
+      "contacts": [],
+      "events": [
+        {
+          "id": "idle0",
+          "frame": 0
+        },
+        {
+          "id": "react1",
+          "frame": 3
+        },
+        {
+          "id": "react2",
+          "frame": 10
+        },
+        {
+          "id": "idle3",
+          "frame": 16
+        }
+      ],
+      "variants": {
+        "unmasked": {
+          "name": "侧身抬手闪避",
+          "variant": "unmasked",
+          "project": "特效预览/共用反应-侧身抬手闪避-摘面具.vfx.json",
+          "gif": "特效预览/共用反应-侧身抬手闪避-摘面具.gif",
+          "actorSide": "left",
+          "frames": [
+            0,
+            24
+          ],
+          "source": {
+            "poses": [
+              "resource/sd/左脸/基础动作/miss_#9338.png"
+            ],
+            "timingStatus": "authored-preview",
+            "note": "本地反应切图，退步与复位帧长暂定。"
+          },
+          "segments": [
+            {
+              "id": "idle0",
+              "name": "等来招",
+              "frames": [
+                0,
+                3
+              ],
+              "actorAction": "b12_evade_open_0_idle"
+            },
+            {
+              "id": "react1",
+              "name": "侧身抬手让开",
+              "frames": [
+                3,
+                10
+              ],
+              "actorAction": "b12_evade_open_1_react"
+            },
+            {
+              "id": "react2",
+              "name": "重心停住",
+              "frames": [
+                10,
+                16
+              ],
+              "actorAction": "b12_evade_open_2_react"
+            },
+            {
+              "id": "idle3",
+              "name": "收脚复位",
+              "frames": [
+                16,
+                24
+              ],
+              "actorAction": "b12_evade_open_3_idle"
+            }
+          ],
+          "contacts": [],
+          "events": [
+            {
+              "id": "idle0",
+              "frame": 0
+            },
+            {
+              "id": "react1",
+              "frame": 3
+            },
+            {
+              "id": "react2",
+              "frame": 10
+            },
+            {
+              "id": "idle3",
+              "frame": 16
+            }
+          ]
+        }
+      }
+    }
+  }
+}

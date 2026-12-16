@@ -1,0 +1,23 @@
+{
+  "Uploader": {
+    "__type": "UGCUploaderData,Assembly-CSharp",
+    "value": {
+      "FileId": 3856165907,
+      "Title": "[limbus]里恩-伙伴前瞻",
+      "Description": "老规矩，还是先把伙伴放出来。\n里恩接待战我想做的还原一些，我看塔2就有非常还原的，我也想做一个。具体时间不太清楚，毕竟我平时工作也挺忙的，慢慢来吧。\n数值我没有认真调，基本照着巴士填的，有些地方还加强了的。所以你会看到一锤子敲了40、50点猎奇伤害。当然这不代表最终数值。最终我肯定会认真调整的。\n然后里恩动作是真多，特效和动作给我和ai做的要哈气了，就算有老瓦的经验也依然做了快1个星期，而且没有完全复刻。我真希望能找到一个记录了里恩每把武器、每个动作对应特效的地方，方便我对照着复刻，可惜没有。先将就着吧。也是慢慢调整补上漏掉的或者衔接错误的动作吧。\n这个前瞻版遇到bug或者觉得哪里需要改进的，都欢迎留言\n瓦伦希娜会先放一放，最多调整数值，剩下的维导、蟑螂皇帝只能说会考虑的，可能会做的，如果有时间的话。当然要是工坊能长出对应mod就好了，做个兼容性直接接进去多爽:)\n最后祝愿各位玩的开心哦~",
+      "PreviewPath": "工坊图片/1.png",
+      "ContentPath": "",
+      "Visibility": 0,
+      "Tags": [
+        "Character",
+        "Trait",
+        "Plugin",
+        "Chinese",
+        "English"
+      ],
+      "KeyValueTags": {},
+      "MetaData": null,
+      "ChangeNote": "0.4.29 里恩改用巴士战斗框架 0.2.1 的通用伤害公式，沿用上版数值。请一并更新框架。尚未实战测试数值平衡。\n0.4.29 Rien now uses the shared damage formula in Bus Combat Framework 0.2.1. Please update the framework too. Bonus values are unchanged. Balance has not been playtested."
+    }
+  }
+}

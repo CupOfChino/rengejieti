@@ -1,0 +1,134 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BattleSkillTableData,Assembly-CSharp",
+      "Id": 886133,
+      "IsCover": false,
+      "Name": {
+        "TarKey": "rien.partner.886133.Name",
+        "SheetKey": "",
+        "InputText": "不足之处填补3次",
+        "Characteristic": null
+      },
+      "IsOverrideName": false,
+      "OverrideNames": [],
+      "Description": {
+        "TarKey": "rien.partner.886133.Description",
+        "SheetKey": "",
+        "InputText": "<color=#E8B450>斗殴反击｜3段</color>\n<color=#55D8EF>[装备时]</color> 其他伤害计算完成后，每个装备本技能的行动槽使最终伤害-5%。\n若此时伤害<color=#F9CA75>≥10</color>，改为每槽-10%。各槽减伤可叠加。\n<color=#55D8EF>[下令战斗时]</color> 每个装备本技能的行动槽获得1层[[buff:97264005]]<color=#8CD6EB>守护</color>。\n<color=#EE827B>[受到攻击时]</color> 每个已装备的行动槽可反击1次。\n无法与「处置」对抗，不消耗反击次数。\n<color=#79CAD7>[对抗时]</color> 以斗殴代替闪避，与攻击者对抗。\n<color=#A8E96D>[对抗胜利]</color> 免受本次攻击。\n<color=#EE827B>[对抗失败]</color> 受击后仍可反击，反击伤害-80%。\n<color=#FFA15E>[反击时]</color> 向攻击者发动3段攻击。\n每段从本次反击开始时尚未抽取的武器中随机抽取，允许重复。\n若已抽齐，从全部9种武器中随机抽取。\n出招时一次掷完各段对抗骰，仅展示首次对抗。\n每段以抽到的武器与目标的闪避独立对抗，胜利才投伤害骰。\n失败仍计入抽取次数，继续下一段。\n所选目标阵亡后结束本次攻击。\n<color=#55D8EF>[回合结束时]</color> 每个未触发的本技能行动槽获得3层[[buff:886156]]<color=#79DFFF>代行【赫尔墨斯】</color>。\n<color=#55D8EF>[回合结束时]</color> 每个未触发的本技能行动槽获得10层[[buff:97264019]]<color=#CBB1DD>业</color>。",
+        "Characteristic": null
+      },
+      "EffectDesc": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "",
+        "Characteristic": null
+      },
+      "Comment": null,
+      "IsMonster": false,
+      "ShowPriority": 9,
+      "SkillType": 2,
+      "ActionType": 2,
+      "TriggerWeaponType": 0,
+      "IsMachiningSkill": true,
+      "IsUseItem": false,
+      "CannotBeCancelled": false,
+      "HideInSkillSelectList": false,
+      "CanShowInUnselectSkillList": true,
+      "BuffsLink": [
+        97264005,
+        886156,
+        97264019
+      ],
+      "Terms": [],
+      "UseCustomIcon": true,
+      "BattleSkillIcon": "UI/Textures/Icon/Skill/rien_skill_133",
+      "BattleSkillIconReference": {
+        "ReferenceType": 1006,
+        "Key": "rien_skill_133"
+      },
+      "MonsterSkillIcon": null,
+      "MonsterSkillIconReference": {
+        "ReferenceType": 0,
+        "Key": null
+      },
+      "UseCustomSkillElementIcon": true,
+      "CustomSkillElementIconPath": "UI/Textures/Icon/Skill/rien_skill_133",
+      "CustomSkillElementIconReference": {
+        "ReferenceType": 1006,
+        "Key": "rien_skill_133"
+      },
+      "ShowCheck": [
+        {
+          "__type": "BattleSkillEvent.FilterCheck,Assembly-CSharp",
+          "FilterType": 3,
+          "SelfTraitFilter": {
+            "TraitFilter": [
+              {
+                "FilterType": 0,
+                "TraitId": 886141,
+                "Not": false
+              }
+            ]
+          },
+          "CompareType": 3,
+          "CompareValue": 0
+        }
+      ],
+      "AnyCheckReach": false,
+      "UseItemTargetType": false,
+      "TargetSelectDatas": [
+        {
+          "Checks": [],
+          "TargetType": 1,
+          "TargetId": 0,
+          "UseWeaponTargetType": false,
+          "RandomSelectTarget": false,
+          "CanChooseDeathRole": false
+        }
+      ],
+      "UseWeaponSelectCount": false,
+      "MaxSelectCount": 1,
+      "NeedDice": false,
+      "UseWeaponDiceConfig": false,
+      "DiceType": 1,
+      "DiceCheckType": 1,
+      "ResultCheckType": 1,
+      "UseWeaponAttackEffectType": false,
+      "UseCustomAttackEffectType": false,
+      "UseThrowItemEffectType": false,
+      "AttackEffectType": 0,
+      "IgnoreSelfDice": false,
+      "IgnoreTargetDice": false,
+      "DiceConfig": null,
+      "SkillValue": 0,
+      "NeedDamage": false,
+      "DirectDamage": false,
+      "UseWeaponDamage": false,
+      "CustomDamage": {
+        "DamageType": 0,
+        "AttackType": 0,
+        "AddAttrs": [],
+        "Value": "1D2",
+        "DB_Bonus": 1,
+        "UseCommonEffect": false,
+        "EffectShow": {
+          "Duration": 0,
+          "EffectShows": []
+        }
+      },
+      "DamageValueType": 1,
+      "IsCritical": false,
+      "DamageRatio": 1,
+      "DisableOffhandWeapon": true,
+      "EffectList": [],
+      "BindingCharacter": false,
+      "BindingHero": false,
+      "BindingCharacterId": 0,
+      "BindingCharacters": false,
+      "BindingDataList": [],
+      "EditorSheetKey": null
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 886349,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "rien.partner.roof.886349.title",
+        "SheetKey": "",
+        "InputText": "指令执行",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "rien.partner.roof.886349.desc",
+        "SheetKey": "",
+        "InputText": "每回合仅结算本回合的1条指令。\n<color=#A8E96D>[指令完成时]</color> 恢复7点理智值，获得1层[[buff:886154]]<color=#79DFFF>指令加护</color>。\n<color=#EE827B>[指令未完成时]</color> 获得10层[[buff:886314]]<color=#CBB1DD>业【福尔图娜】</color>并失去1层[[buff:886154]]<color=#79DFFF>指令加护</color>。使用强力技能的回合改为获得15层并失去3层。\n指令未完成时，指令对象下回合获得2层[[buff:97264021]]<color=#EABA6D>拼点威力提升</color>。\n<color=#B48559><i>我失去了……家庭。\n「别走……」\n「不要就这样走掉……爸爸……救救……我们……」</i></color>",
+        "Characteristic": null
+      },
+      "BuffsLink": [
+        886154,
+        886314,
+        97264021
+      ],
+      "Terms": [],
+      "CreateEvent": null,
+      "WakeEvent": null
+    }
+  }
+}

@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>蜘蛛巢屋顶 · 里恩 | 分镜试听</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101012;color:#d6ccc0;font:14px "Microsoft YaHei",sans-serif}
+main{width:min(1100px,96vw);margin:2.5vh auto}header,nav,footer,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{justify-content:space-between;margin:12px 0}h1{font-size:21px;font-weight:500;letter-spacing:3px;margin:0}small,footer{color:#ada49b;font-size:12px;line-height:1.85}
+button,select{color:inherit;background:#1d1c20;border:1px solid #423f3f;padding:7px 14px;cursor:pointer;font:inherit;border-radius:3px}
+button:hover,button[aria-pressed=true]{color:#fbd5a4;border-color:#d29b5c;background:#37281d}
+canvas{display:block;background:#000;width:100%;height:auto;max-height:70vh;object-fit:contain}
+.row{margin:12px 0}input{accent-color:#cf955a;flex:1;min-width:110px}output{font:14px Consolas;letter-spacing:1px}
+nav{padding:10px 0;border-top:1px solid #393436}nav button{font-size:13px}footer{margin-top:8px}
+body.review main{margin:0;width:100%}body.review canvas{max-height:none}body.review main>:not(canvas){display:none}
+</style>
+<main>
+<header><div><h1>蜘蛛巢屋顶　·　里恩</h1><small>第九章　/　屋顶战演出预览</small></div>
+<div><button id="quick">三段连播</button> <button data-id="opening">开场</button> <button data-id="mask">敌方摘面具</button> <button data-id="ally">我方摘面具</button> <button data-id="ending">终局与回忆</button> <button data-id="lyrics">背景飘词</button></div></header>
+<canvas id="film" width="1440" height="900"></canvas>
+<div class="row"><button id="play">播放</button><output id="time"></output>
+<input id="bar" type="range" min="0" step=".01" aria-label="拖动时间">
+<select id="rate" aria-label="速度"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option></select>
+<select id="ratio" aria-label="宽高比"><option value="1440">16∶10</option><option value="1600">16∶9</option></select>
+<button id="mute">静音</button></div>
+<nav id="marks"></nav>
+<footer id="songNote" hidden>《SAIKAI》　Mili　／　<span id="arrangement">原唱</span>　伴奏时收起金色飘词。二阶段先回到前段，再在间奏换声。可点「高潮伴奏」试听，拖动进度条恢复整曲。终局始终从人声高潮开始。</footer>
+<footer id="filmNote">三段连播会在题字淡出后跳到金色钟面，接着播放 IRA。空格暂停，左右键逐帧。纹章和终局与插件共用分镜表。终局回忆含 21 句原声，回场时第一名调查员只显示字幕。点「约定」可从回忆末尾连看屋顶四句。调查员用剪影示意，碎镜后切入良秀的立刀和挥刀，回到屋顶时恢复调查员。钢琴尾奏延续到最后一句。我方摘面具从松手前 1 秒起播，按开关后收镜，共 4.1 秒。网页以暗场代替现场，里恩伙伴和佩戴假面的调查员均无对白。</footer>
+</main>
+<script src="resource/屋顶/飘词.js"></script>
+<script src="../巴士战斗框架/tools/scene_lyrics.js"></script>
+<script src="resource/屋顶/镜头.js"></script>
+<script src="resource/屋顶/终局.js"></script>
+<script src="resource/屋顶/开场音效.js"></script>
+<script src="../巴士战斗框架/resource/ui/cinema_motion.js"></script>
+<script>
+const $=id=>document.getElementById(id),canvas=$('film'),ctx=canvas.getContext('2d',{alpha:false}),frames={};
+const scene=document.createElement('canvas'),ground=scene.getContext('2d',{alpha:false});
+let cacheKey='',lastFrame=-1,slowFrames=0,light=false;
+let W=1440,H=900,M=720,position=0,part,track,start,end,playing=false,quick=false,muted=false,prev=0,rate=1,sounds=[];
+const gold='#f3bd70',red='#f42124',tau=2*Math.PI;
+function picture(name,url){let im=new Image();frames[name]=im;im.src=url;im.onload=()=>{if(!playing)paint()}}
+const dir='resource/sd/左脸/';
+for(const t of Object.values(RienReels))for(const [s,k] of t.poses)if(!frames[k])
+  picture(k,dir+(k==='grip'?'持柄与衔接/skill1_6_%239222.png':'面具演出/skill_'+encodeURIComponent(k)+'.png'));
+for(let name of BusPlates.names.slice(1))picture(name,'../巴士战斗框架/resource/ui/cinema_'+name+'.png');
+picture('roof','resource/屋顶/battle_house_spiders_rooftop_ashes.png');
+picture('rise','resource/屋顶/back_structure01.png');
+picture('fall','resource/屋顶/back_structure_prob02.png');
+picture('pole','resource/屋顶/back_pole_ashes.png');
+picture('wall','resource/屋顶/floor_wall_ashes.png');
+picture('floor','resource/屋顶/floor_ashes.png');
+picture('edge','../巴士战斗框架/resource/ui/cinema_edge.png');
+picture('letters','resource/屋顶/飘词.png');
+const vocal=new Audio(),backing=new Audio();
+vocal.preload=backing.preload='none';vocal.src='resource/屋顶/SAIKAI.mp3';backing.src='resource/屋顶/SAIKAI_Inst.ogg';
+const tail=new Audio();
+let song=vocal,cross=null,pendingSwap=false,loopElapsed=0;
+let introSample=false,loopTest=0;
+const score=RienFinale.music;
+function activeShot(t){
+ let local=t;
+ for(const cut of RienFinale.board.inserts){
+  if(t<cut.at)break;
+  if(t<cut.at+cut.shot.duration)return [cut.shot,t-cut.at];
+  local-=cut.shot.duration
+ }
+ return [RienFinale.board,local]
+}
+vocal.onended=()=>{if(part==='lyrics'&&playing&&song===vocal){position=end;toggle()}};
+vocal.onerror=()=>{if(part==='lyrics')$('arrangement').textContent='本地原曲无法播放，暂用无声时间轴。'};
+backing.onerror=()=>{if(part==='lyrics'&&song===backing){resetSong();playSong(true)}};
+function resetSong(phase=0,inst=false,pending=false){
+ for(const a of [vocal,backing,tail]){a.pause();a.volume=1}
+ pendingSwap=pending;loopElapsed=0;
+ cross=null;loopTest=phase;song=inst&&!backing.error?backing:vocal;
+ songLabel();
+ if(phase&&!backing.error)backing.preload='auto'
+}
+function songLabel(){
+ $('arrangement').textContent=(loopTest===2?'二阶段 · ':loopTest?'一阶段 · ':'')+(song===backing?'伴奏':'原唱');
+ if(loopTest===2&&tail.src!==song.src){tail.preload='auto';tail.src=song.src}
+}
+function updateLoop(){
+ const two=loopTest===2,inst=song===backing,long=two&&!backing.error;
+ const boundary=long&&inst?score.backingEnd:two?score.second:score.first;
+ const target=long&&inst?score.backingReturn:two?score.returnTo:score.repeat;
+ if(!cross&&long&&pendingSwap&&position>=score.swapAt){
+  pendingSwap=false;cross={old:song,begin:position,duration:score.swapFade,aligned:true};
+  song=inst?vocal:backing;song.volume=0;song.currentTime=position;songLabel();playSong(true)
+ }else if(!cross&&position>=boundary){
+  const old=long?tail:song;
+  if(long)old.currentTime=position;
+  loopElapsed+=boundary-target;
+  position+=target-boundary;
+  if(!backing.error){
+   if(long)pendingSwap=true;
+   else song=inst?vocal:backing;
+   const duration=long?(inst?score.backingTail:score.vocalTail):(inst?score.toVocal:score.toBacking);
+   cross={old,begin:position,duration};
+   song.volume=0;songLabel()
+  }
+  song.currentTime=position;playSong(true)
+ }
+ if(cross){
+  const k=Math.min(1,Math.max(0,(position-cross.begin)/cross.duration));
+  song.volume=cross.aligned?k:Math.sin(k*Math.PI/2);cross.old.volume=cross.aligned?1-k:Math.cos(k*Math.PI/2);
+  if(k>=1){cross.old.pause();cross=null}
+ }
+}
+function playSong(reset){
+ if(!reset)return;
+ if(Math.abs(song.currentTime-position)>.028)song.currentTime=position;
+ for(const a of cross?[song,cross.old]:[song]){
+  a.muted=muted;a.playbackRate=rate;
+  if(!playing)a.pause();
+  else if(a.paused&&!a.error)a.play().catch(e=>{
+   if(e.name==='NotAllowedError'&&part==='lyrics'&&playing)toggle()
+  })
+ }
+}
+['back_fog03','back_fog02','back_fog01','floor_fog03','floor_fog02','floor_fog01'].forEach((k,i)=>picture('fog'+i,'resource/屋顶/'+k+'_ashes.png'));
+const artwork=new Set(['standin',...[...RienFinale.board.layers,...RienFinale.board.inserts.flatMap(i=>i.shot.layers),...RienFinale.board.overlay].map(x=>x.art).filter(x=>/^[a-z]+$/.test(x))]);
+for(let key of artwork)picture('end_'+key,'resource/屋顶/终局/'+key+'.png');
+function sections(){
+ for(let s of sounds)s.audio?.pause();sounds=[];
+ resetSong();
+ $('songNote').style.display=part==='lyrics'?'block':'none';
+ $('filmNote').style.display=part==='lyrics'?'none':'block';
+ loopTest=0;
+ if(part==='opening'||part==='lyrics'){
+  for(const [,at,path,vol] of window.RienEmblemCues||[]){
+   if(part==='lyrics'&&at<46.2)continue;
+   const name=path.trim().replaceAll('\\','/'),time=part==='lyrics'?at-.033:at;
+   if(!/\.ogg$/i.test(name)||name.startsWith('/')||name.includes(':')||name.split('/').includes('..'))continue;
+   sounds.push({time,file:'resource/sound/'+name.split('/').map(encodeURIComponent).join('/'),volume:Math.max(0,Math.min(1,vol)),seek:0,until:Math.min(end,time+15)})
+  }
+ }
+ if(part==='lyrics')return;
+ if(part==='ending'){
+  const {sections,overlap}=score.mix;
+  sections.forEach(([time,seek],i)=>{
+   const until=sections[i+1]?sections[i+1][0]+overlap:end;
+   sounds.push({time,seek,until,file:'resource/屋顶/SAIKAI.mp3',volume:.7,section:i})
+  });
+  for(const row of RienFinale.voices)if(row)cue(row.time,'03 剧情与反应/屋顶回忆/'+row.id,1,0,row.until);
+  return
+ }
+ function cue(time,file,volume=1,seek=0,until=end){sounds.push({time,file:'resource/sound/'+file+'.ogg',volume,seek,until})}
+ function fx(t,group,n,vol=.83){cue(t,'04 战斗音效/演出 '+group+'/indexfather_'+group+'_'+n,vol,0,Math.min(end,t+8))}
+ if(part==='opening'){
+  sounds.push({time:.033,file:'resource/屋顶/SAIKAI.mp3',volume:.42,seek:0,until:end});
+  const voice='03 剧情与反应/其他/9SV-BAT17-01 ……如果就这么放你走，你大概';
+  cue(4.92,voice,1,0,29.53);cue(29.53,voice,1,28.47,35.6);
+  fx(4.62,'showsq',0);
+  [9.72,14.31,19.62,25.57,25.95,28.30,0,36.17,37.64].forEach((t,i)=>{if(t)fx(t,'showsq',i+1)});
+  // 仅在摘面具段播放开关声。
+ }else{
+  if(part==='mask')['这处伤口……没有治愈的必要','既然一旦你回到家，这伤口最终','那么，倒不如习惯它',null,'女儿啊，只要你留下就好。如此','所以……不要走'].forEach((name,i)=>{
+   if(name)cue([.72,5.03,10.34,0,22.37,29.97][i],'03 剧情与反应/摘面具/9SV-BAT17-26-'+(i+1)+' '+name,1,0,[4.7,10.1,13.1,0,29.7,33.3][i])
+  });
+  if(part==='mask')fx(19.35,'sq2',1);
+  [23.16,23.76,25.7,29.98].forEach((t,i)=>fx(mapCut(t,1),'sq2',i+2));
+ }
+}
+function musicLevel(s,t){
+ if(s.section===undefined)return s.volume;
+ const {gain,overlap,sections}=score.mix;
+ let v=gain.at(-1)[1];
+ for(let i=1;i<gain.length;i++){
+  const [a,x]=gain[i-1],[b,y]=gain[i];
+  if(t<=b){v=x+(y-x)*ease(a,b,t);break}
+ }
+ if(s.section>0&&t<s.time+overlap)v*=Math.sin(Math.PI*.5*Math.max(0,t-s.time)/overlap);
+ if(s.section+1<sections.length&&t>s.until-overlap)v*=Math.sin(Math.PI*.5*Math.max(0,s.until-t)/overlap);
+ return s.volume*v
+}
+function sync(reset=false){
+ if(part==='lyrics')playSong(reset);
+ for(const s of sounds){
+  // 短句的第一个音节很靠前。提前打开即将用到的音频，暂停在回场入口时也能准备好。
+  if(part==='ending'&&!muted&&!s.audio&&position>=s.time-3&&position<s.until){
+   s.audio=new Audio(s.file);s.audio.preload='auto';
+  }
+  if(!playing||muted||part==='lyrics'&&!introSample||position<s.time||position>=s.until){s.audio?.pause();s.on=false;continue}
+  const a=s.audio??=new Audio(s.file);
+  a.volume=musicLevel(s,position);
+  if(!s.on||reset){
+   const offset=position-s.time+s.seek;
+   // 自然播放跨过句首时保留起音，拖动时间条、切入歌曲和继续播放则按原时间定位。
+   if(part!=='ending'||reset||s.seek||a.currentTime!==0||offset>.1)a.currentTime=offset;
+   a.playbackRate=rate;
+   a.play().catch(()=>{});s.on=true;
+  }
+ }
+}
+function sourceTime(elapsed){return mapCut(elapsed,0)}
+function mapCut(time,from){
+ if(part!=='ally')return time;
+ const cut=track.shortCut,to=1-from;
+ for(let i=1;i<cut.length;i++){
+  const a=cut[i-1],b=cut[i];
+  if(time<=b[from])return a[to]+(b[to]-a[to])*Math.max(0,(time-a[from])/(b[from]-a[from]))
+ }
+ const tail=cut.at(-1);return time+tail[to]-tail[from]
+}
+function select(id){
+ quick=false;$('quick').setAttribute('aria-pressed',false);playing=false;part=id;track=id==='lyrics'?RienLyrics:id==='ending'?RienFinale.board:RienReels[part==='opening'?part:'mask'];start=0;end=id==='ally'?track.shortDuration:track.duration;
+ document.querySelectorAll('button[data-id]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+ // 预览里多留几秒屋顶给 IRA 收尾，实战在镜头结束时已经交回操作。
+ if(id==='opening')end=Math.max(end,58.5);
+ $('bar').max=end-start;sections();$('marks').replaceChildren();
+ const marks=id==='lyrics'?[[0,'前奏'],[29.75,'首句'],[36.6,'换句'],[48.94,'IRA 退场'],[58.67,'长句'],[86.15,'快段'],[112.05,'间奏前'],[142.65,'第二段'],[222.95,'尾段'],[275.4,'末句'],[score.first-3,'一阶段回环'],[score.second-3,'二阶段回环']]:id==='ending'?[[0,'高潮切入'],[1,'脚边起风'],[2.54,'白雾起势'],[4.93,'阵风上卷'],[7.2,'风眼散开'],[9.62,'碎镜变身'],[10.9,'立刀'],[15.62,'转身蓄力'],[16.1,'第一股气浪'],[18.2,'对峙'],[21.94,'风势扩张'],[24.076,'脚边卷刃'],[26.35,'出鞘十字光'],[26.606,'挥刀'],[27.076,'红闪'],[27.876,'水墨斜斩'],[28.31,'黑影受击'],[29.626,'散刃复色'],[31.826,'刃光断裂'],[34.076,'海滩'],[53.58,'末句红字'],[63.93,'红字退场'],[85.6,'钢琴回环'],[107.576,'岸边'],[110.436,'走廊'],[146.60,'约定'],[150.406,'屋顶四句']]:id==='ally'?[[0,'松手前 1 秒'],[1,'松手'],[1.58,'向下追'],[2.09,'落地'],[2.54,'回脸'],[3.71,'按下开关']]:id==='opening'?[[.49,'Proelium Fatale'],[7.5,'从脚抬镜'],[14.3,'手套'],[19.55,'血线'],[28.3,'终端'],[37.45,'握柄'],[41.65,'拉远'],[47.1,'Malkuth'],[48.45,'金环'],[49.5,'IRA'],[51,'红环']]:[[.7,'伤口'],[13.5,'调查员回应'],[20.35,'终端'],[23.15,'松手'],[23.74,'向下追'],[24.25,'落地'],[25.64,'回脸'],[29.95,'溅血']];
+ introSample=id==='lyrics';
+ if(id==='opening')marks.splice(1,0,[4.32,'脚步与提示音']);
+ if(id==='mask')marks.splice(2,0,[19.05,'特殊 2-1']);
+ if(id==='lyrics'){
+  marks.splice(-2,2,[score.first-3,'一阶段回环',1],[score.first-3,'伴奏回原唱',1,true],[32,'同段伴奏',1,true],
+   [score.second-3,'二阶段回环',2],[score.swapAt-2,'二阶段转伴奏',2,false,true],
+   [score.climax-2,'高潮伴奏',2,true],[score.backingEnd-3,'伴奏回环',2,true],[score.swapAt-2,'二阶段回原唱',2,true,true])
+ }
+ for(const [at,label,phase,inst,pending] of marks)if(at>=start){
+  const b=document.createElement('button');b.textContent=label;
+  b.onclick=()=>{
+   introSample=label==='IRA 退场';
+   if(id==='lyrics')resetSong(phase,inst,pending);
+   seek(at)
+  };
+  $('marks').appendChild(b)
+ }
+ seek(id==='lyrics'?48.94:start);$('play').textContent='播放';
+}
+function setQuick(active){quick=active;$('quick').setAttribute('aria-pressed',quick)}
+$('quick').onclick=()=>{select('opening');setQuick(true);toggle()};
+function seek(t){setQuick(false);position=Math.max(start,Math.min(end,t));prev=performance.now();paint();sync(true)}
+function toggle(){
+ if(!playing&&position>=end)seek(start);
+ playing=!playing;lastFrame=-1;prev=performance.now();$('play').textContent=playing?'暂停':'播放';
+ if(!playing)paint();
+ sync(true)
+}
+function filmRate(){
+ return part==='ending'&&position<RienFinale.impact+7?60:30
+}
+function advance(delta){
+ position=part==='lyrics'&&!song.error?Math.min(end,song.currentTime):Math.min(end,position+delta);
+ if(loopTest)updateLoop();
+ if(quick&&position>=3.48&&position<46.72){position+=46.72-3.48;sync(true)}
+ const frame=Math.floor(position*filmRate()+.0001);
+ if(frame!==lastFrame){paint();lastFrame=frame}
+ sync();
+ if(position>=end){toggle();setQuick(false)}
+}
+function tick(now){
+ if(playing){
+  const ms=Math.max(0,now-prev);prev=now;
+  if(!light&&ms>42&&++slowFrames>=4)light=true;
+  advance(ms/1000*rate)
+ }
+ requestAnimationFrame(tick)
+}
+function ease(a,b,t){const f=Math.min(1,Math.max(0,(t-a)/(b-a)));return f*f*(3-2*f)}
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
+function dim(a){rect(0,0,W,H,'rgba(0,0,0,'+a+')')}
+function line(x,y,len,h,angle,col){ctx.save();ctx.translate(x,y);ctx.rotate(angle);rect(-len/2,-h/2,len,h,col);ctx.restore()}
+function glow(x,y,w,h,col){ctx.save();ctx.translate(x,y);ctx.scale(w/2,h/2);let g=ctx.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,col);g.addColorStop(1,'transparent');rect(-1,-1,2,2,g);ctx.restore()}
+function label(str,x,y,px,col,serif=false){ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=col;ctx.font=(serif?'bold ':'')+px+'px '+(serif?'"Palatino Linotype",Georgia,serif':'"Microsoft YaHei"');ctx.fillText(str,x,y,W*.82)}
+const links=new Map(),tints=new Map();
+function tint(im,col){
+ const key=im.src+col;
+ if(!tints.has(key)){
+  const plate=document.createElement('canvas');plate.width=im.width;plate.height=im.height;
+  const g=plate.getContext('2d');g.drawImage(im,0,0);
+  g.globalCompositeOperation=im===frames.wood?'multiply':'source-in';g.fillStyle=col;g.fillRect(0,0,im.width,im.height);
+  tints.set(key,plate)
+ }
+ return tints.get(key)
+}
+function chain(len,h,col,elapsed,upper,held){
+ const key=col+'/'+len+'/'+h;
+ const span=256*len/(h*10),offset=(upper?1:-1)*elapsed*.1;
+ if(!links.has(key)){
+  const tile=document.createElement('canvas');tile.width=Math.ceil(span)+257;tile.height=32;
+  const g=tile.getContext('2d');
+  for(let x=0;x<tile.width;x+=256)g.drawImage(frames.chain,0,112,256,32,x,0,256,32);
+  g.globalCompositeOperation='multiply';g.fillStyle=col;g.fillRect(0,0,tile.width,32);links.set(key,tile)
+ }
+ if(held>0)ctx.globalAlpha*=1-.78*Math.pow(.5-.5*Math.cos(held*Math.PI*.4),1.5);
+ ctx.globalCompositeOperation='screen';
+ ctx.drawImage(links.get(key),(offset-Math.floor(offset))*256,0,span,32,-len/2,-h/2,len,h)
+}
+function plate(name,elapsed,held=0){
+ const commands=BusPlates[name][Math.floor(elapsed*30+.0001)];if(!commands)return;
+ for(const [id,x,y,sw,sh,angle,a,r,g,b,anchor,uv] of commands){
+  let im=frames[BusPlates.names[id]];if(id&&!im?.naturalWidth)continue;
+  let X=x*1.875+(anchor===1?0:anchor===2?W-1440:(W-1440)*.5);
+  let w=sw*(anchor===3?W/768:1.875),h=sh*1.875;
+  const rgb='rgb('+Math.round(255*r)+','+Math.round(255*g)+','+Math.round(255*b)+')';
+  ctx.save();ctx.translate(X,y*1.875);ctx.rotate(angle*Math.PI/180);ctx.globalAlpha=a;
+  if(!id)rect(-w/2,-h/2,w,h,rgb);
+  else if(uv===3)chain(w,h,rgb,held>0?BusPlates.blade.length/30+held:elapsed,y<240,held);
+  else if(uv===1)ctx.drawImage(im,0,1024,1024,512,-w/2,-h/2,w,h);
+  else if(uv===2)ctx.drawImage(im,1280,512,512,512,-w/2,-h/2,w,h);
+  else{
+   if((r!==1||g!==1||b!==1)&&im!==frames.chain)im=tint(im,rgb);
+   ctx.drawImage(im,-w/2,-h/2,w,h)
+  }
+  ctx.restore()
+ }
+}
+function edgeFog(t){
+ if(!frames.edge.naturalWidth)return;
+ function flow(x,y,r,len,s,side){
+  ctx.save();ctx.translate(x,y);ctx.rotate(r);
+  function band(depth,tile,offset,col,opacity){
+   const im=tint(frames.edge,col);
+   ctx.globalAlpha=opacity;
+   for(let i=-(offset-Math.floor(offset))*tile;i<len;i+=tile)ctx.drawImage(im,i,0,tile+.25,depth)
+  }
+  band(62+5*Math.sin(1.56*s),620,.071*s,'#d6b88f',side?.34:.23);
+  if(side)band(37+5*Math.sin(2.27*s),476,-.112*s+.41,'#f5d4a3',.36);
+  else band(40+6*Math.sin(1.87*s),620,-.074*s,'#ff0703',.72);
+  ctx.restore()
+ }
+ flow(0,H,-Math.PI/2,H,t,true);flow(W,0,Math.PI/2,H,t+9.7,true);
+ flow(0,0,0,W,t+2.1,false);flow(W,H,Math.PI,W,t+5.4,false)
+}
+function drawRoof(g,left,top,w,h,t){
+ const sway=Math.sin(tau*t*.05);
+ const x=left+w*.01*sway;
+ if(frames.roof.naturalWidth)g.drawImage(frames.roof,x,top,w,h);
+ g.save();
+ g.beginPath();g.rect(x,top,w,h*522/1200);g.clip();
+ const opacity=g.globalAlpha;
+ function row(name,cx,y,width,height,alpha){
+  if(!frames[name].naturalWidth)return;
+  g.globalAlpha=opacity*alpha;
+  g.drawImage(frames[name],cx-width*w/4000,top+y*h/1200,width*w/2000,height*h/1200)
+ }
+ const rise=t*.03%1,fall=t*.15%1;
+ for(let i=0;i<2;i++)row('fall',left+w*(.675+sway*.16/12),522-622*(1+i-fall),260*622/691,622,.83);
+ for(let i=0;i<2;i++)row('rise',x+w/2,744*(i-rise),2000,744,.89);
+ row('pole',x+w/2,0,2000,560,.96);
+ row('wall',x+w/2,0,2000,547,1);
+ g.restore();
+ if(frames.floor.naturalWidth)g.drawImage(frames.floor,left-w*.0015*sway,top+h*522/1200,w,h*678/1200)
+}
+function battleLyrics(t){
+ // 只在预览页模拟正常战场。实际游戏把字画到角色背后的 BG 层。
+ ctx.save();ctx.translate(M,0);
+ const intro=introSample||part==='opening';
+ if(song===vocal)BusLyrics.paint(ctx,RienLyrics,frames.letters,t,intro&&t>=46.2&&t<54?3:0);
+ ctx.restore();
+ const actor=(im,x,foot,h,pivot)=>{
+  if(!im?.naturalWidth)return;
+  const scale=h/im.height;
+  glow(x,foot,h*1.1,12,'#000');
+  ctx.drawImage(im,x-pivot*scale,foot-h+.55*Math.sin(t*2.6),im.width*scale,h)
+ };
+ actor(frames.end_standin,M-151,501,112,frames.end_standin.width/2);
+ if(loopTest===2)actor(frames.end_rien,M+245,452,113,frames.end_rien.width/2);
+ else actor(frames.grip,M+245,452,113,108);
+ const motion=t+loopElapsed,held=Math.max(0,motion-49.467-BusPlates.blade.length/30);
+ if(!intro||t>52.03)edgeFog(motion);
+ if(intro&&t>=46.967&&t<49.467)plate('clock',t-46.967);
+ else if(intro&&t>=49.467)plate('blade',Math.min(77/30,t-49.467),held);
+ else if(!intro||t<46.2)plate('blade',77/30,motion)
+}
+const shadowTextures=new WeakMap();
+function silhouetteOf(image){
+ if(shadowTextures.has(image))return shadowTextures.get(image);
+ const texture=document.createElement('canvas');
+ texture.width=image.naturalWidth;texture.height=image.naturalHeight;
+ const g=texture.getContext('2d');
+ g.drawImage(image,0,0);g.globalCompositeOperation='source-in';
+ g.fillStyle='black';g.fillRect(0,0,texture.width,texture.height);
+ shadowTextures.set(image,texture);
+ return texture
+}
+function paintEndingLayers(layers,local,t){
+ const data=RienFinale;
+ for(const {art,linear,keys,cover,sheet,silhouette} of layers){
+  if(local<keys[0][0]||local>keys.at(-1)[0])continue;
+  if(art==='@hero'&&t>=data.projection[0]&&t<data.projection[1])continue;
+  let i=0;while(i+1<keys.length&&keys[i+1][0]<=local)i++;
+  let a=keys[i],b=keys[i+1]||a,f=b===a?0:(local-a[0])/(b[0]-a[0]);
+  if(!linear)f=f*f*(3-2*f);
+  let [,x,y,w,h,r,alpha]=a.map((v,n)=>v+(b[n]-v)*f);
+  if(alpha<=.001)continue;
+  if(cover&&w<W){h*=W/w;w=W}
+  ctx.save();ctx.translate(M+x,y);ctx.rotate(r*Math.PI/180);ctx.globalAlpha=alpha;
+  if(art==='@roof')drawRoof(ctx,-w/2,-h/2,w,h,t);
+  else if(art.startsWith('#'))rect(-w/2,-h/2,w,h,art);
+  else{
+   const id=art==='@hero'?'end_standin':'end_'+art;
+   const source=frames[id];
+   const im=silhouette&&source?.naturalWidth?silhouetteOf(source):source;
+   if(source?.naturalWidth&&sheet){
+    const n=Math.floor((local-keys[0][0])*sheet.fps+.0001);
+    const tile=sheet.frames[sheet.loop?n%sheet.frames.length:n];
+    ctx.translate(-w/2,-h/2);ctx.scale(w/sheet.width,h/sheet.height);
+    if(tile)for(let j=0;j<tile.length;j+=6){
+     const tw=tile[j+2],th=tile[j+3];
+     ctx.drawImage(im,tile[j+4],tile[j+5],tw,th,tile[j],tile[j+1],tw,th)
+    }
+   }else if(source?.naturalWidth)ctx.drawImage(im,-w/2,-h/2,w,h);
+  }
+  ctx.restore()
+ }
+}
+function paintEnding(t){
+ const data=RienFinale;
+ const [shot,local]=activeShot(t);
+ paintEndingLayers(shot.layers,local,t);
+ paintEndingLayers(data.board.overlay,t,t);
+ for(let [a,b,name] of data.places)if(t>=a&&t<b){
+  ctx.save();ctx.globalAlpha=ease(a,a+.5,t)*(1-ease(b-.5,b,t));ctx.shadowColor='#000';ctx.shadowBlur=7;
+  label(name,209,65,23,'#fbd08a');ctx.restore()
+ }
+ caption(data.dialogue,t)
+}
+function caption(lines,t){
+ for(const [lo,hi,who,text] of lines)if(t>=lo&&t<hi){
+  let w=Math.min(W*.87,1240);
+  ctx.save();ctx.globalAlpha=ease(lo,lo+.09,t)*(1-ease(hi-.12,hi,t));
+  rect(M-w/2,716,w,141,'#060506e9');rect(M-w/2,716,w,2,gold);rect(M-w/2,716,5,141,gold);
+  label(who==='$lead'?'第一名调查员':who,M-w/2+128,753,24,gold);label(text,M,805,28,'#f7e9db');ctx.restore()
+ }
+}
+function paint(){
+ if(!track)return;
+ // 播放掉帧时降低画布分辨率，暂停和逐帧查看始终按 900 高度绘制。
+ const h=playing&&light?(W===1440?480:486):H,w=Math.round(W*h/H);
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ ctx.setTransform(w/W,0,0,h/H,0,0);
+ let t=sourceTime(position-start),boss=part!=='ally',opening=part==='opening';
+ $('time').textContent=(position-start).toFixed(2)+' / '+(end-start).toFixed(2)+' s';$('bar').value=position-start;
+ rect(0,0,W,H,'black');
+ if(part==='ending'){paintEnding(t);return}
+ if(opening&&t<3.6){plate('title',t);return}
+ const lyric=part==='lyrics'||opening&&t>=track.duration;
+ if(lyric&&opening)t-=.033;
+ const cam=lyric?RienReels.opening.camera:track.camera,a=cam.filter(k=>k[0]<=t).at(-1),b=cam.find(k=>k[0]>t)||a,f=b===a?0:ease(a[0],b[0],t);
+ const [,height,fx,fy,cx,cy]=a.map((v,i)=>v+(b[i]-v)*f);
+ const [,id,anchor]=(lyric?RienReels.opening:track).poses.filter(k=>k[0]<=t).at(-1),s=height/450,x=cx*W-fx*s,y=cy*H-fy*s,foot=y+height;
+ const zoom=lyric?0:Math.max(0,Math.min(1,(s-.298)/3.6)),floor=Math.max(0,Math.min(1,(440-y)/s/450));
+ if(boss){
+ // 回环只跳音乐时钟，屋顶、雾气、飘灰在同一条连续时间线上。
+ const motion=lyric?t+loopElapsed:t;
+ const key=[w,h,zoom,zoom?floor:0,Math.floor(motion*24)].join('/');
+ if(!playing||key!==cacheKey){
+ cacheKey=key;
+ if(scene.width!==w||scene.height!==h){scene.width=w;scene.height=h}
+ ground.setTransform(w/W,0,0,h/H,0,0);ground.fillStyle='#000';ground.fillRect(0,0,W,H);
+ const width=Math.max(1500,W)*(1.2+.73*zoom),cy=450-zoom*(floor-.35)*375;
+ drawRoof(ground,M-width/2,cy-width*.3,width,width*.6,motion);
+ for(let i=1;i<=6;i++){
+ let im=frames['fog'+(i-1)];if(!im?.naturalWidth)continue;
+ let w=width*(1.1+.018*i*zoom),h=w*im.height/im.width,p=tau*(motion*([2,3].includes(i)?.05:.025)+i*.237);
+ let left=M-w/2+Math.sin(p)*(.1+i*.029)*(i%2?1:-1)*w/12,top=cy-h/2-([0,.79,1,.93,-.42,-.6,-.86][i]+.035*Math.cos(p*.73))*w/13.2;
+ ground.globalAlpha=[1,.20,.13,.12,.12,.18,.14][i]*(.83+.17*Math.sin(p*1.6));ground.drawImage(im,left,top,w,h)
+ }ground.globalAlpha=1;ground.fillStyle='rgba(0,0,0,.12)';ground.fillRect(0,0,W,H);
+ }
+ ctx.drawImage(scene,0,0,W,H);
+ for(let i=0;i<56;i++){let d=1+i%5*.26;line(((i*78.92-motion*17*d)%(W+80)+W+80)%(W+80)-40,(i*117.17+motion*34*d)%960-30,d*4,d*1.9,i*13+motion*1.5,'#140d10bc')}
+ }else glow(M,420,W,960,'#413637');
+ if(lyric){battleLyrics(t);return}
+ if(opening&&t>=46.24){
+  ctx.save();ctx.translate(M,0);
+  BusLyrics.paint(ctx,RienLyrics,frames.letters,t-.033,3);ctx.restore()
+ }
+ if(opening&&t>=41.7){ctx.save();ctx.translate(x-4.10*height,foot+123*s);ctx.scale(height/160,height/160);
+ glow(0,0,140,19,'#000');ctx.fillStyle='#0c0b0d';ctx.beginPath();ctx.ellipse(0,-137,17,23,0,0,tau);ctx.fill();ctx.fill(new Path2D('M-12 -118 L16 -118 27 -60 19 -58 14 -81 19 -3 25 0 5 0 0 -60 -9 0 -20 0 -16 -60 -29 -51 Z'));ctx.restore()}
+ let im=frames[id];glow(x,foot,230*s,27*s,'#000');if(im?.naturalWidth)ctx.drawImage(im,x-anchor*s,y,im.width*s,im.height*s);
+ if(!opening||t>=25.87&&t<36.86)for(let i=0;i<15;i++){let p=(i/15+t*.57)%1,w=(9+37*p)*s;ctx.globalAlpha=.26*(1-p);glow(x+(11+13*p+Math.sin(5*p+i*.2)*5)*s,y+(66-121*p)*s,w,w*1.48,'white')}ctx.globalAlpha=1;
+ if(!opening&&t>=24&&t<=24.25)glow(x+104*s,foot-2*s,170*s,8*s,'white');
+ if(!opening&&t>=29.98&&t<30.84){let p=(t-29.98)/.86;for(let i=0;i<19;i++){let u=p*(93+37*Math.sin(i*52));line(x+(11+u)*s,y+(83+u*Math.sin(i*8.5)*.42+p*p*53)*s,12*s*(1-p),2*s,Math.sin(i*8.5)*.42+.79*p,'#ab0607')}}
+ if(!opening||t<45.7){rect(0,0,W,43,'black');rect(0,857,W,43,'black')}
+ let st=opening?6.4:1.19;dim(1-ease(st,st+(opening?1.25:.6),t));
+ if(opening&&t>3.9&&t<10.5)label('蜘蛛巢   /   屋顶',176,91,25,gold);
+ if(boss)caption(track.dialogue,t)
+ if(opening){dim(1-Math.abs(2*ease(45.15,46.24,t)-1));if(t<49.5)plate('clock',t-47);else plate('blade',t-49.5)}
+ else if(part==='ally')dim(ease(end-.22,end,position))
+ else dim(ease(32.76,33.68,t))
+}
+document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>select(b.dataset.id));
+$('play').onclick=toggle;$('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'恢复声音':'静音';sync(true)};
+$('bar').oninput=e=>{if(part==='lyrics')resetSong();if(+e.target.value<46.2)introSample=false;seek(start+Number(e.target.value))};$('rate').onchange=e=>{rate=+e.target.value;sync(true)};
+$('ratio').onchange=e=>{canvas.width=W=+e.target.value;M=W/2;paint()};
+document.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();toggle()}else if(['ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();if(playing)toggle();seek(position+(e.code==='ArrowLeft'?-1:1)/filmRate())}};
+select(['#lyrics','#loop','#vocal','#roof','#chains','#phase2','#instrumental'].includes(location.hash)?'lyrics':['#ending','#return','#mirror','#piano'].includes(location.hash)?'ending':'opening');
+if(['#loop','#vocal'].includes(location.hash)){
+ introSample=false;resetSong(1,location.hash==='#vocal');seek(score.first-3);
+}
+if(location.hash==='#phase2'){introSample=false;resetSong(2);seek(score.second-3)}
+if(location.hash==='#instrumental'){introSample=false;resetSong(2,true);seek(score.climax-2)}
+if(location.hash==='#roof'){introSample=false;resetSong(1);seek(57.5)}
+if(location.hash==='#chains'){introSample=true;resetSong();seek(46.7)}
+if(location.hash==='#step')seek(4.32);
+if(location.hash==='#maskfx'){select('mask');seek(19.05)}
+if(location.hash==='#return')seek(146.60);
+if(location.hash==='#mirror')seek(9.62);
+if(location.hash==='#piano')seek(85.6);
+requestAnimationFrame(tick);
+window.probe=(id,t)=>{document.body.className='review';canvas.width=W=innerHeight<650?1600:1440;M=W/2;select(id);seek(t);return Object.keys(frames).filter(k=>!frames[k].naturalWidth).join(',')||'OK'};
+</script></html>

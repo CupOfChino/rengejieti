@@ -1,0 +1,46 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 886171,
+      "Name": {
+        "TarKey": "rien.partner.886171.Name",
+        "SheetKey": "",
+        "InputText": "用手斧将肋骨砍下时…",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "rien.partner.886171.Des",
+        "SheetKey": "",
+        "InputText": "手斧｜斗殴检定｜1d4\n<color=#A8E96D>[命中时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#B48559><i>「基本上没什么用，但比叉子好得多。」</i></color>",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "rien_buff_886171"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 1,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "FxPlayType": 0,
+      "PlayFxInBattle": true,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": [],
+      "LayerCount": {
+        "Value": "1"
+      },
+      "OverrideInitLayer": true,
+      "InitLayer": 1,
+      "MaxLayer": 1,
+      "IconPath": "UI/Textures/Icon/Buff/rien_buff_886171"
+    }
+  }
+}

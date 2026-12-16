@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>屋顶歌词字形</title>
+<style>body{background:#201d20;color:#eee;font:16px sans-serif;padding:2em}canvas{display:block;max-width:100%}a{color:#ffda99}</style>
+<p>选本地汉化包的 Font/Context/ChineseFont.ttf。检查字形后保存到 resource/屋顶，替换前先备份。</p>
+<input id="font" type="file" accept=".ttf,.otf"><a id="save" download="飘词.png" hidden>保存字形图集</a>
+<script src="../resource/屋顶/飘词.js"></script><script src="../../巴士战斗框架/tools/scene_lyrics.js"></script>
+<script>
+async function makeSheet(file){
+ const sheet=await BusLyrics.atlas(RienLyrics,file);
+ document.querySelector('canvas')?.remove();document.body.append(sheet);
+ const link=document.querySelector('#save');link.href=sheet.toDataURL();link.hidden=false;return link.href
+}
+document.querySelector('#font').onchange=async e=>{if(e.target.files.length)await makeSheet(await e.target.files[0].arrayBuffer())};
+</script></html>

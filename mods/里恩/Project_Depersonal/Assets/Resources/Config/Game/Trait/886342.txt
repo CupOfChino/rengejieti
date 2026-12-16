@@ -1,0 +1,36 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 886342,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "rien.partner.roof.886342.title",
+        "SheetKey": "",
+        "InputText": "食指父辈 里恩",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "rien.partner.roof.886342.desc",
+        "SheetKey": "",
+        "InputText": "受到的全部伤害及[[buff:97264001]]<color=#EBC556>震颤</color>、[[buff:97264020]]<color=#92D76B>破裂</color>、[[buff:97264016]]<color=#68ADFF>沉沦</color>的影响-50%。\n受到的<color=#79DFFF>法术伤害</color>额外减半。\n本场战斗中，力量、敏捷、智力、意志、体质等基础属性和全部技能值不会因外界因素降低。闪避、速度、体力和对抗区间仍可被削减。\n<color=#55D8EF>[战斗开始时]</color> 获得[[buff:886316]]<color=#AAC4D2>里恩的假面</color>。体力不高于55%时锁定于241点，下回合开始时改变模式，清除外来状态，重置[[buff:886319]]<color=#79DFFF>代行【赫尔墨斯】</color>。所有[[buff:97264019]]<color=#CBB1DD>业</color>转为[[buff:886314]]<color=#CBB1DD>业【福尔图娜】</color>，再获得10层。\n<color=#B48559><i>按着指令之言，我一直在等待那个时刻。\n女儿离开之后，我也一直、一直在继续等待。\n有一天，我收到了来自边狱公司的联络，后门也开启了。\n终端发出了声响，我明白，该是把女儿接回家的时候了。</i></color>",
+        "Characteristic": null
+      },
+      "BuffsLink": [
+        97264001,
+        97264020,
+        97264016,
+        886316,
+        886319,
+        97264019,
+        886314
+      ],
+      "Terms": [],
+      "CreateEvent": null,
+      "WakeEvent": null
+    }
+  }
+}

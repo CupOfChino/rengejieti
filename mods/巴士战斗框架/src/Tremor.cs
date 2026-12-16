@@ -147,7 +147,7 @@ namespace BusCombat
             var battle = BattleHelper.FightContent;
             var fight = Meters.GetValue(battle, _ => new StunMeters());
             int applied = Accumulate(fight, target, amount, Threshold(target), false, out bool full);
-            if (applied > 0) TremorBurstDisplay.Watch(target);
+            if (applied > 0) TremorBurstDisplay.ShowStagger(target, applied);
             if (full) await ApplyStun(fight, source, target, battle);
             return applied;
         }
@@ -206,6 +206,7 @@ namespace BusCombat
             bool holdThreshold, out bool full)
         {
             full = false;
+            gain = BusProfile.Impact(target, BattleStatus.TremorId, gain);
             if (gain <= 0 || target.IsDeath || target.GetBuff(BattleStatus.StunnedId) != null) return 0;
             if (!fight.Values.TryGetValue(target, out StunMeter meter))
             {
@@ -463,8 +464,11 @@ namespace BusCombat
         private RectTransform _stunBadge;
         private BuffData _burstStun;
 
+        private enum PopupKind { Burst, Stagger, Sinking, Rupture }
+
         private sealed class GainPopup
         {
+            internal PopupKind Kind;
             internal int Value;
             internal float Starts;
             internal int? ScorchDamage;
@@ -475,7 +479,8 @@ namespace BusCombat
             internal float HalfWidth;
             internal float NumberHalfHeight;
             internal float NoticeOffset => NumberHalfHeight + NoticeGap + NoticeHalfHeight;
-            internal float Height => NumberHalfHeight + NoticeOffset + NoticeHalfHeight;
+            internal float Height => Kind == PopupKind.Burst
+                ? NumberHalfHeight + NoticeOffset + NoticeHalfHeight : 2f * NumberHalfHeight;
         }
 
         internal static void RefreshCombatants(BattleFightContent fight)
@@ -505,6 +510,27 @@ namespace BusCombat
 
         internal static void Watch(BattleRole target) => GetDisplay(target);
 
+        internal static void ShowStagger(BattleRole target, int applied) =>
+            ShowValue(target, PopupKind.Stagger, applied);
+
+        internal static void ShowRupture(BattleRole target, int cost) =>
+            ShowValue(target, PopupKind.Rupture, cost);
+
+        internal static void ShowSinking(BattleRole target, int cost) =>
+            ShowValue(target, PopupKind.Sinking, cost);
+
+        // 普通前移和沉沦只占一行，沿用最高层数字画布和同一目标的堆叠顺序。
+        private static void ShowValue(BattleRole target, PopupKind kind, int value)
+        {
+            if (value <= 0) return;
+            var display = GetDisplay(target);
+            if (display == null) return;
+            display._gains.Add(new GainPopup {
+                Kind = kind, Value = kind is PopupKind.Sinking or PopupKind.Rupture ? -value : value, Starts = Time.unscaledTime
+            });
+            display.RefreshNumbers();
+        }
+
         internal static void TrackStun(BattleRole target, BuffData stun)
         {
             TremorBurstDisplay display = GetDisplay(target);
@@ -519,6 +545,7 @@ namespace BusCombat
             burst._scorching = scorchDamage.HasValue;
             burst._gains.Add(new GainPopup
             {
+                Kind = PopupKind.Burst,
                 Value = increase,
                 ScorchDamage = scorchDamage,
                 Starts = start
@@ -649,12 +676,16 @@ namespace BusCombat
                 GainPopup popup = _gains[index];
                 float age = now - popup.Starts;
                 Vector2 position = new Vector2(x, rowTop - popup.NumberHalfHeight * scale);
-                float wobble = Mathf.Sin(age * 63f) * 8f * (1f - Mathf.Clamp01(age / 0.44f));
                 popup.Numbers.anchoredPosition = position;
-                popup.Notice.anchoredPosition = position + new Vector2(wobble, -popup.NoticeOffset) * scale;
-                popup.NumberFade.alpha = popup.NoticeFade.alpha =
-                    1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.56f, GainDuration, age));
-                popup.Numbers.localScale = popup.Notice.localScale = Vector3.one * scale;
+                popup.NumberFade.alpha = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.56f, GainDuration, age));
+                popup.Numbers.localScale = Vector3.one * scale;
+                if (popup.Notice != null)
+                {
+                    float wobble = Mathf.Sin(age * 63f) * 8f * (1f - Mathf.Clamp01(age / 0.44f));
+                    popup.Notice.anchoredPosition = position + new Vector2(wobble, -popup.NoticeOffset) * scale;
+                    popup.NoticeFade.alpha = popup.NumberFade.alpha;
+                    popup.Notice.localScale = popup.Numbers.localScale;
+                }
                 rowTop -= (popup.Height + BurstRowGap) * scale;
             }
         }
@@ -687,7 +718,13 @@ namespace BusCombat
             popup.Numbers = NewRect("TremorNumbers", _numbersOverlay);
             popup.NumberFade = FadeGroup(popup.Numbers);
             float availableWidth = popup.ScorchDamage.HasValue ? NumberColumnWidth : 2f * NumberColumnWidth;
-            var gain = BuildNumber(popup.Numbers, popup.Value, 66, Ink, Gold, BurstArt.StaggerNib, availableWidth);
+            var gain = popup.Kind == PopupKind.Rupture
+                ? BuildNumber(popup.Numbers, popup.Value, 66, Color.black,
+                    new Color32(77, 242, 135, 255), BurstArt.RuptureIcon, availableWidth)
+                : popup.Kind == PopupKind.Sinking
+                ? BuildNumber(popup.Numbers, popup.Value, 66, new Color32(75, 185, 255, 255),
+                    new Color32(178, 22, 35, 255), BurstArt.SinkingIcon, availableWidth)
+                : BuildNumber(popup.Numbers, popup.Value, 66, Ink, Gold, BurstArt.StaggerNib, availableWidth);
             Vector2 size = gain.Size;
             if (popup.ScorchDamage is int damage)
             {
@@ -698,13 +735,15 @@ namespace BusCombat
                 size = new Vector2(gain.Size.x + NumberColumnGap + heat.Size.x, Mathf.Max(gain.Size.y, heat.Size.y));
             }
 
+            popup.NumberHalfHeight = size.y * 0.5f;
+            popup.HalfWidth = size.x * 0.5f;
+            if (popup.Kind != PopupKind.Burst) return;
             popup.Notice = NewRect("BurstNotice", _overlay);
             popup.NoticeFade = FadeGroup(popup.Notice);
             Text notice = NewLabel(popup.Notice, StatusText.IsEnglish ? "Tremor Burst!" : "震颤引爆！",
                 PopupFont(), 25, Gold, Ink, 1.6f);
             PositionWithIcon(notice, BurstArt.TremorBurstIcon, 24f, 0f);
-            popup.NumberHalfHeight = size.y * 0.5f;
-            popup.HalfWidth = Mathf.Max(size.x * 0.5f, (notice.rectTransform.sizeDelta.x + 28f) * 0.5f + 8f);
+            popup.HalfWidth = Mathf.Max(popup.HalfWidth, (notice.rectTransform.sizeDelta.x + 28f) * 0.5f + 8f);
         }
 
         private static CanvasGroup FadeGroup(RectTransform node)

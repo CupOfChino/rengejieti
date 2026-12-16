@@ -15,7 +15,7 @@
       ],
       "KeyValueTags": {},
       "MetaData": null,
-      "ChangeNote": "0.1.0　首次发布巴士战斗框架，附进阶规则示例、技能描述指南、完整版特效编辑器和离线预览。"
+      "ChangeNote": "0.2.1 普通攻击默认合并攻击强化、等级和易损，统一取整。新增角色伤害加值接口和示例，呼吸法暴击保持独立。尚未实战测试数值平衡。\n0.2.1 Ordinary attacks now add Attack Up, level modifiers and Vulnerable before rounding once. Added damage hooks and an example. Poise criticals stay separate. Balance has not been playtested."
     }
   }
 }

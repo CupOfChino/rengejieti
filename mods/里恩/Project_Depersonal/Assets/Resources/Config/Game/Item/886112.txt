@@ -1,0 +1,144 @@
+{
+  "Data": {
+    "__type": "MOD.ItemData,Assembly-CSharp",
+    "value": {
+      "IconPath": "UI/Textures/Icon/Item/rien_112",
+      "ItemId": 886112,
+      "UniqueKey": "rien_886112",
+      "ItemName": {
+        "TarKey": "rien.partner.886112.Name",
+        "SheetKey": "",
+        "InputText": "遮盖伤口的假面",
+        "Characteristic": null
+      },
+      "ItemDes": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "",
+        "Characteristic": null
+      },
+      "ItemEffectDes": {
+        "TarKey": "rien.partner.886112.ItemEffectDes",
+        "SheetKey": "",
+        "InputText": "<color=#EBC556>[里恩专属]</color> 自动装备，不可卸下。\n<color=#55D8EF>[装备时]</color> 获得[[buff:886151]]<color=#AAC4D2>遮盖伤口的假面</color>。\n战斗中生命值不高于上限的60%时，本回合内不再损失生命值。\n<color=#55D8EF>[下回合开始时]</color> 假面转为[[buff:886152]]<color=#E76160>灼烧着的伤口</color>。\n<color=#BFA4EB>[战斗结束时]</color> 若生命值高于上限的60%，恢复假面。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1004,
+        "Key": "rien_112"
+      },
+      "Price": 0,
+      "ChargingCount": 0,
+      "ReplaceChargingConfig": [],
+      "AutoDestruct": false,
+      "Disassemble": {
+        "Items": {
+          "Type": 7,
+          "Ids": []
+        },
+        "PartsCount": 0
+      },
+      "IsCantDisboard": true,
+      "DesignTag": 1,
+      "TagList": [],
+      "ItemAttrValue": [],
+      "MythicalId": 0,
+      "ItemType": 3,
+      "ItemStaticAffixList": [],
+      "ItemDynamicAffixList": [],
+      "IsBindCharacter": false,
+      "BuffsLink": [
+        886151,
+        886152
+      ],
+      "Terms": [],
+      "ConfigData": [],
+      "EquipmentConfigData": {
+        "__type": "MOD.EquipConfigData,Assembly-CSharp",
+        "EquipType": 1,
+        "ShowConfirmEquipPopup": false,
+        "ConfirmEquipDesc": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "InfoDatas": [],
+        "EnableOverrideDesc": true,
+        "OverrideDesc": {
+          "TarKey": "rien.partner.886112.ItemEffectDes",
+          "SheetKey": "",
+          "InputText": "<color=#EBC556>[里恩专属]</color> 自动装备，不可卸下。\n<color=#55D8EF>[装备时]</color> 获得[[buff:886151]]<color=#AAC4D2>遮盖伤口的假面</color>。\n战斗中生命值不高于上限的60%时，本回合内不再损失生命值。\n<color=#55D8EF>[下回合开始时]</color> 假面转为[[buff:886152]]<color=#E76160>灼烧着的伤口</color>。\n<color=#BFA4EB>[战斗结束时]</color> 若生命值高于上限的60%，恢复假面。",
+          "Characteristic": null
+        },
+        "Arrts": [],
+        "Skills": [],
+        "Def": {
+          "FxPath": null,
+          "PointType": 0,
+          "AudioClip": {
+            "AudioRes": null,
+            "AudioReference": {
+              "ReferenceType": 0,
+              "Key": null
+            },
+            "Volume": 1,
+            "FadeTime": 1
+          },
+          "ArmorValue": 0
+        }
+      },
+      "ThrowConfigData": {
+        "CanThrowOnNoCharge": false,
+        "PlayThrowAnim": false,
+        "ThrowAnimtorName": null,
+        "ThrowSpriteAnimName": null,
+        "DiceCheckType": 1,
+        "ResultCheckType": 1,
+        "ExploreSkill": 201,
+        "UseTag": 1002,
+        "LimitType": 1,
+        "TargetSelect": 0,
+        "CanSelectDeathRole": false,
+        "TargetFilter": {
+          "RoleFilter": [],
+          "EnableMaxMinFilter": false,
+          "Attribute": 0,
+          "Skill": 0,
+          "ExtraAttr": 0,
+          "MaxMinType": 0,
+          "EnableDistanceFilter": false,
+          "DistanceFilterType": 0,
+          "EnableBuffLayerFilter": false,
+          "BuffId": 0,
+          "BuffLayerMaxMinType": 0
+        },
+        "FxPath": null,
+        "PointType": 0,
+        "AudioClip": {
+          "AudioRes": null,
+          "AudioReference": {
+            "ReferenceType": 0,
+            "Key": null
+          },
+          "Volume": 1,
+          "FadeTime": 1
+        },
+        "UsageCheck": [],
+        "ConfigResultFuncs": null,
+        "ResultFuncs": {},
+        "EnableOverrideDesc": false,
+        "OverrideDesc": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": null,
+          "Characteristic": null
+        },
+        "IgnoreInfoDesc": false
+      },
+      "GetItemOpts": [],
+      "EndingOpts": [],
+      "EditorSheetKey": null
+    }
+  }
+}

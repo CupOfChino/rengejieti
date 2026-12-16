@@ -28,6 +28,8 @@ namespace BusCombat
         }
         internal readonly Card[] Slots;
         public int Count => Slots.Length;
+        /// 同名技能可占不同手牌位，按实例识别本回合标记。
+        public int SlotOf(BattleSkillData skill) => Array.FindIndex(Slots, card => card?.Matches(skill) == true);
         public int SkillId(int slot) => Slots[slot]?.Id ?? 0;
         public bool IsSpent(int slot) => Slots[slot]?.Spent == true;
         public bool Spend(int slot)
@@ -59,7 +61,10 @@ namespace BusCombat
                     catch (Exception ex) { BusPlugin.LogError(ex.Message); }
                 }
                 if (index < 0 || index >= _pool.Count) index = _random.Next(_pool.Count);
-                Slots[i] = new Card(_pool[index]);
+                int id = _pool[index];
+                if (_deck.Variants.TryGetValue(id, out int[] variants))
+                    id = variants[_random.Next(variants.Length)];
+                Slots[i] = new Card(id);
                 _pool.RemoveAt(index);
             }
         }
@@ -144,7 +149,10 @@ namespace BusCombat
             var deck = BusApi.For(actor);
             // 缺少牌源时保留完整原菜单，避免玩家只抽到不可用的技能。
             if (deck == null || deck.Cards.Exists(id => !options.Exists(e => e?.Skill?.Id == id))) return false;
-            var shown = new List<SkillInfoElementData>(3);
+            var available = new HashSet<int>(deck.Cards);
+            foreach (var variants in deck.Variants.Values) available.UnionWith(variants);
+            foreach (var id in available) if (!options.Exists(entry => entry?.Skill?.Id == id)) return false;
+            var shown = new List<SkillInfoElementData>(hand.Count);
             foreach (var card in hand.Slots)
             {
                 var source = options.Find(entry => entry?.Skill?.Id == card.Id);
@@ -162,7 +170,7 @@ namespace BusCombat
                 shown.Add(new SkillInfoElementData { Skill = card.Skill, Targets = source.Targets, ConditionTable = source.ConditionTable });
             }
             if (shown.Count == 0) return false;
-            options.RemoveAll(e => e?.Skill != null && deck.Cards.Contains(e.Skill.Id));
+            options.RemoveAll(e => e?.Skill != null && available.Contains(e.Skill.Id));
             options.AddRange(shown);
             return true;
         }

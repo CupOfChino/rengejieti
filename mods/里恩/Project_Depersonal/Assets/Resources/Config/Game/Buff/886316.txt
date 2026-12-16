@@ -1,0 +1,46 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 886316,
+      "Name": {
+        "TarKey": "rien.partner.roof.886316.name",
+        "SheetKey": "",
+        "InputText": "里恩的假面",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "rien.partner.roof.886316.desc",
+        "SheetKey": "",
+        "InputText": "造成伤害-15%。\n<color=#55D8EF>[回合开始时]</color> 防御等级-5。\n<color=#B48559><i>「即便是看到也会感到疼痛，因而将其遮起。」</i></color>",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "rien_buff_886151"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 1,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "FxPlayType": 0,
+      "PlayFxInBattle": true,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": [],
+      "LayerCount": {
+        "Value": "1"
+      },
+      "OverrideInitLayer": true,
+      "InitLayer": 1,
+      "MaxLayer": 1,
+      "IconPath": "UI/Textures/Icon/Buff/rien_buff_886151"
+    }
+  }
+}

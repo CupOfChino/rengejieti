@@ -99,17 +99,17 @@ namespace BusCombat
             }
         }
 
-        internal sealed class Actor
+        public sealed class Actor
         {
             internal readonly BattleRole Role;
             internal readonly RoleModel Model;
-            internal readonly Vector3 OriginalWorld;
+            public readonly Vector3 OriginalWorld;
             private readonly Transform _parent;
             private readonly Vector3 _originalLocal;
             private readonly int _slot;
             private readonly RoleData _data;
 
-            internal Actor(BattleRole role)
+            public Actor(BattleRole role)
             {
                 Role = role;
                 _data = role.Data;
@@ -121,17 +121,17 @@ namespace BusCombat
                 OriginalWorld = root.position;
             }
 
-            internal bool IsCurrent => Model != null && Role.Model == Model && ReferenceEquals(Role.Data, _data) &&
+            public bool IsCurrent => Model != null && Role.Model == Model && ReferenceEquals(Role.Data, _data) &&
                 Model.transform.parent == _parent && Role.PositionInBattle == _slot;
             internal Vector3 World => Model.transform.position;
             internal Vector3 Center => Model.Trans_Center != null ? Model.CenterPos : Model.SpriteRender.bounds.center;
 
-            internal void Move(Vector3 position)
+            public void Move(Vector3 position)
             {
                 if (IsCurrent) Model.transform.position = position;
             }
 
-            internal void Restore()
+            public void Restore()
             {
                 if (IsCurrent) Model.transform.localPosition = _originalLocal;
             }

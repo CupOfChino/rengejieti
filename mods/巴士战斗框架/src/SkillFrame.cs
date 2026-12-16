@@ -9,6 +9,7 @@ namespace BusCombat
     internal sealed class BusSkillFrame : MaskableGraphic
     {
         private const string OverlayName = "BusSkillFrame";
+        private static readonly Color32 Yellow = new Color32(255, 213, 54, 255);
         private static readonly Color32 Orange = new Color32(255, 151, 58, 255);
         private static readonly Color32 Red = new Color32(249, 49, 64, 255);
         private Color _accent;
@@ -19,9 +20,10 @@ namespace BusCombat
 
         internal static bool TryColor(int skillId, out Color32 accent)
         {
+            if (BusApi.TrySkillColor(skillId, out accent)) return true;
             accent = BusApi.SkillLevel(skillId) switch
             {
-                2 => Orange, 3 => Red, _ => default
+                1 => Yellow, 2 => Orange, 3 => Red, _ => default
             };
             return accent.a != 0;
         }
@@ -94,7 +96,7 @@ namespace BusCombat
             int level = TraitLevel(traitId);
             if (heading != null) BusWarningArt.SetTraitHeadingBadge(heading, level);
             if (level == 0) Hide(background);
-            else Show(background, level == 2 ? Orange : Red, level, selected: false, masked: false, warningStyle: style);
+            else Show(background, level == 1 ? Yellow : level == 2 ? Orange : Red, level, selected: false, masked: false, warningStyle: style);
         }
 
         private static int TraitLevel(int traitId) => BusApi.TraitLevel(traitId);
@@ -153,6 +155,7 @@ namespace BusCombat
         internal static void SetActionFrame(Transform parent, BattleRole actor, Game.SkillData.BattleSkillData skill)
         {
             if (parent == null) return;
+            BusApi.RefreshIcon(parent.GetComponent<Image>(), actor, skill);
             if (skill?.IsItemSkill != false || !TryColor(skill.Id, out Color32 color))
             {
                 Hide(parent);
@@ -166,7 +169,11 @@ namespace BusCombat
         [HarmonyPatch(typeof(HUDElement), nameof(HUDElement.CloseSkillIcon))]
         private static class ResetActionIcon
         {
-            private static void Prefix(HUDElement __instance) => Hide(__instance.Image_SkillIcon?.transform);
+            private static void Prefix(HUDElement __instance)
+            {
+                BusApi.RefreshIcon(__instance.Image_SkillIcon, __instance.Model?.Role, null);
+                Hide(__instance.Image_SkillIcon?.transform);
+            }
         }
 
         protected override void OnPopulateMesh(VertexHelper mesh)

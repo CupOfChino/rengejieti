@@ -1,0 +1,5946 @@
+{
+  "Data": {
+    "value": {
+      "ModelName": "里恩武器动作预览",
+      "Speaker": "里恩 · 武器动作预览",
+      "AnimationList": [
+        {
+          "Key": "idle",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": true,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_mask_idle_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "r2_sc_wheel",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_scythe_bare_ready_-76"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "r2_sc_lift",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_scythe_raise_-71"
+              }
+            },
+            {
+              "ShowCount": 7,
+              "AnimSprite": {
+                "Key": "rien_scythe_raise_-63"
+              }
+            },
+            {
+              "ShowCount": 7,
+              "AnimSprite": {
+                "Key": "rien_scythe_raise_-53"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "r2_sc_dash",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_scythe_lean_-20"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "hidden",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_scythe_lean_074"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_scythe_lean_178"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_scythe_lean_295"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_scythe_lean_412"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_scythe_lean_479"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "r2_sc_end",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_scythe_finish_505"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_scythe_finish_522"
+              }
+            },
+            {
+              "ShowCount": 5,
+              "AnimSprite": {
+                "Key": "rien_scythe_finish_529"
+              }
+            },
+            {
+              "ShowCount": 15,
+              "AnimSprite": {
+                "Key": "rien_scythe_finish_526"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "r2_rp2_prep",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_rapier_grip_000"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_rapier_grip_003"
+              }
+            },
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_rapier_grip_007"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_rapier_grip_011"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "r2_rp2_draw",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_rapier_windup_015"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_rapier_windup_019"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_rapier_windup_024"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "r2_rp2_pair",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_rapier_double_034"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_rapier_double_044"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_rapier_double_052"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_rapier_double_047"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_rapier_double_061"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_rapier_double_056"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_rapier_double_065"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "r2_rp2_point",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_rapier_finish_065"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_rapier_finish_061"
+              }
+            },
+            {
+              "ShowCount": 6,
+              "AnimSprite": {
+                "Key": "rien_rapier_finish_058"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "r2_hm2_gather",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_hammer_windup_-03"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_hammer_windup_000"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_hammer_windup_005"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "r2_hm2_load",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_hammer_windup_009"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_hammer_windup_013"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_hammer_windup_016"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "r2_hm2_hit",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_hammer_low_021"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_hammer_low_033"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_hammer_low_040"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_hammer_low_038"
+              }
+            },
+            {
+              "ShowCount": 15,
+              "AnimSprite": {
+                "Key": "rien_hammer_low_035"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "r2_gs2_start",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_mask_idle_000"
+              }
+            },
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_reach_000"
+              }
+            },
+            {
+              "ShowCount": 17,
+              "AnimSprite": {
+                "Key": "rien_grip_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "r2_gs2_shoulder",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_sword_raised_004"
+              }
+            },
+            {
+              "ShowCount": 6,
+              "AnimSprite": {
+                "Key": "rien_sword_raised_009"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "r2_gs2_cleave",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 11,
+              "AnimSprite": {
+                "Key": "rien_sword_down_022"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "r2_ln_windup",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_lance_grip_012"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_lance_bare_brace_021"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_lance_bare_brace_031"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_lance_bare_brace_048"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "r2_ln_extend",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_lance_cross_061"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_lance_cross_073"
+              }
+            },
+            {
+              "ShowCount": 6,
+              "AnimSprite": {
+                "Key": "rien_lance_cross_081"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_lance_cross_085"
+              }
+            },
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_lance_cross_088"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "r2_ln_hold",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_lance_finish_090"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "r2_wh_regrip_open",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_wh_regrip_002"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_wh_regrip_006"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "r2_wh_raise",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_chain_up_010"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_chain_up_015"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_chain_up_021"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "r2_wh_cast",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_chain_out_026"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_chain_out_034"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_chain_out_038"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_chain_out_035"
+              }
+            },
+            {
+              "ShowCount": 5,
+              "AnimSprite": {
+                "Key": "rien_chain_out_031"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "r2_wh_follow",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_chain_back_037"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_chain_back_032"
+              }
+            },
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_chain_back_024"
+              }
+            },
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_chain_back_018"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_chain_back_012"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "r2_wh_return",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_open_idle_008"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "gs_reach",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_reach_000"
+              }
+            },
+            {
+              "ShowCount": 17,
+              "AnimSprite": {
+                "Key": "rien_grip_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "gs_raise",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_sword_raised_004"
+              }
+            },
+            {
+              "ShowCount": 7,
+              "AnimSprite": {
+                "Key": "rien_sword_raised_011"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "gs_cut",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_sword_down_030"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_sword_down_047"
+              }
+            },
+            {
+              "ShowCount": 12,
+              "AnimSprite": {
+                "Key": "rien_sword_down_054"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "gs_return",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_grip_025"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_reach_009"
+              }
+            },
+            {
+              "ShowCount": 10,
+              "AnimSprite": {
+                "Key": "rien_mask_idle_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "rp_ready",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 12,
+              "AnimSprite": {
+                "Key": "rien_rapier_grip_004"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "rp_thrust_prepare",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_rapier_windup_013"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "rp_thrust_pair",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_rapier_double_025"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_rapier_double_038"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_rapier_finish_032"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_rapier_double_039"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_rapier_double_031"
+              }
+            },
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_rapier_finish_043"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "rp_finish",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 19,
+              "AnimSprite": {
+                "Key": "rien_rapier_finish_039"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "rp_return",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_rapier_grip_025"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_reach_010"
+              }
+            },
+            {
+              "ShowCount": 7,
+              "AnimSprite": {
+                "Key": "rien_mask_idle_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "wh_open_still",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_open_idle_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "wh_raise",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_chain_up_007"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_chain_up_016"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "wh_cast",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_chain_out_020"
+              }
+            },
+            {
+              "ShowCount": 10,
+              "AnimSprite": {
+                "Key": "rien_chain_out_025"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "wh_follow",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_chain_back_021"
+              }
+            },
+            {
+              "ShowCount": 5,
+              "AnimSprite": {
+                "Key": "rien_chain_back_017"
+              }
+            },
+            {
+              "ShowCount": 7,
+              "AnimSprite": {
+                "Key": "rien_chain_back_015"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "wh_return",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_open_idle_010"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_open_idle_004"
+              }
+            },
+            {
+              "ShowCount": 8,
+              "AnimSprite": {
+                "Key": "rien_open_idle_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "hm_wait",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 6,
+              "AnimSprite": {
+                "Key": "rien_right_mask_idle_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "hm_cock",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_hammer_windup_008"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_hammer_windup_017"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "hm_swing",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_hammer_low_031"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_hammer_low_047"
+              }
+            },
+            {
+              "ShowCount": 21,
+              "AnimSprite": {
+                "Key": "rien_hammer_low_040"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "hm_return",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 5,
+              "AnimSprite": {
+                "Key": "rien_right_mask_idle_021"
+              }
+            },
+            {
+              "ShowCount": 8,
+              "AnimSprite": {
+                "Key": "rien_right_mask_idle_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "ln_windup",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_lance_grip_003"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_lance_raise_011"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "ln_extend",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_lance_cross_015"
+              }
+            },
+            {
+              "ShowCount": 8,
+              "AnimSprite": {
+                "Key": "rien_lance_cross_025"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "ln_hold",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 6,
+              "AnimSprite": {
+                "Key": "rien_lance_finish_035"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "ln_return",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_lance_grip_020"
+              }
+            },
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_open_idle_009"
+              }
+            },
+            {
+              "ShowCount": 10,
+              "AnimSprite": {
+                "Key": "rien_open_idle_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "sc_lift",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 7,
+              "AnimSprite": {
+                "Key": "rien_scythe_raise_-02"
+              }
+            },
+            {
+              "ShowCount": 11,
+              "AnimSprite": {
+                "Key": "rien_scythe_raise_-14"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "sc_pass",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_scythe_raise_-40"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_scythe_raise_-58"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_scythe_finish_-88"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "sc_end",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 19,
+              "AnimSprite": {
+                "Key": "rien_scythe_finish_-40"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "sc_return",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_open_idle_-24"
+              }
+            },
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_open_idle_-10"
+              }
+            },
+            {
+              "ShowCount": 8,
+              "AnimSprite": {
+                "Key": "rien_open_idle_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "w3_open_axe_ready",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_w3_open_axe_ready_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "w3_open_axe_over",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 10,
+              "AnimSprite": {
+                "Key": "rien_w3_open_axe_over_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "w3_open_awl_lift",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 6,
+              "AnimSprite": {
+                "Key": "rien_w3_open_awl_lift_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "w3_open_awl_open",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_w3_open_awl_open_001"
+              }
+            },
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_w3_open_awl_open_003"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "w3_open_awl_thrust",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_w3_open_awl_thrust_006"
+              }
+            },
+            {
+              "ShowCount": 9,
+              "AnimSprite": {
+                "Key": "rien_w3_open_awl_thrust_008"
+              }
+            },
+            {
+              "ShowCount": 7,
+              "AnimSprite": {
+                "Key": "rien_w3_open_awl_thrust_007"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "w3_open_awl_set",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 8,
+              "AnimSprite": {
+                "Key": "rien_w3_open_awl_set_007"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "w3_mask_sword_high",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_w3_mask_sword_high_000"
+              }
+            },
+            {
+              "ShowCount": 7,
+              "AnimSprite": {
+                "Key": "rien_w3_mask_sword_high_001"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "w3_mask_sword_low",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_w3_mask_sword_low_005"
+              }
+            },
+            {
+              "ShowCount": 7,
+              "AnimSprite": {
+                "Key": "rien_w3_mask_sword_low_007"
+              }
+            },
+            {
+              "ShowCount": 15,
+              "AnimSprite": {
+                "Key": "rien_w3_mask_sword_low_006"
+              }
+            },
+            {
+              "ShowCount": 7,
+              "AnimSprite": {
+                "Key": "rien_w3_mask_sword_low_006"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b2_mask_backcut_run",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b2_mask_run_-170"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b2_mask_run_-141"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b2_mask_run_-119"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b2_mask_run_-101"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b2_mask_run_-83"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b2_mask_run_-68"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b2_mask_run_-57"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b2_mask_backcut_pass",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b2_mask_shoulder_-47"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b2_mask_shoulder_087"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b2_mask_backcut_cut",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b2_mask_lower_205"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b2_mask_lower_213"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b2_mask_lower_223"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b2_mask_lower_234"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b2_mask_lower_244"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b2_mask_lower_253"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b2_mask_lower_260"
+              }
+            },
+            {
+              "ShowCount": 6,
+              "AnimSprite": {
+                "Key": "rien_b2_mask_lower_264"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b2_mask_backcut_fade",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b2_mask_lower_264"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b2_mask_backcut_turn",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b2_mask_lower_-264"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b2_open_upper_gather",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b2_open_grip_-04"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b2_open_grip_010"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b2_open_grip_033"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b2_open_upper_brace",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b2_open_leg_055"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b2_open_upper_set",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b2_open_brace_069"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b2_open_upper_rise",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b2_open_point_079"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b2_open_point_081"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b2_open_upper_repeat",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_b2_open_double_081"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b2_open_upper_hold",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 12,
+              "AnimSprite": {
+                "Key": "rien_b2_open_finish_080"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b2_mask_hammer_grip",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b2_mask_grip_-02"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b2_mask_hammer_open",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b2_mask_open_002"
+              }
+            },
+            {
+              "ShowCount": 5,
+              "AnimSprite": {
+                "Key": "rien_b2_mask_open_007"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b2_mask_hammer_swing",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b2_mask_over_010"
+              }
+            },
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_b2_mask_over_009"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b2_mask_hammer_hold",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 13,
+              "AnimSprite": {
+                "Key": "rien_b2_mask_over_009"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b3_mask_reverse_cast_1",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b3_mask_low_sword_-15"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b3_mask_reverse_cast_2",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b3_mask_grip_-09"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b3_mask_reverse_cast_3",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 13,
+              "AnimSprite": {
+                "Key": "rien_b3_mask_load_007"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b3_mask_reverse_cast_4",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 16,
+              "AnimSprite": {
+                "Key": "rien_b3_mask_cast_009"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b3_mask_reverse_cast_5",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b3_mask_cast_fade_009"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b3_mask_reverse_cast_6",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b3_mask_rest_fade_009"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b3_open_overhead_chain_1",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b3_open_crouch_-16"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b3_open_overhead_chain_2",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b3_open_guard_008"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b3_open_overhead_chain_3",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b3_open_lift_-06"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b3_open_overhead_chain_4",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b3_open_extend_005"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b3_open_overhead_chain_5",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_b3_open_crown_-05"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b3_open_overhead_chain_6",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_b3_open_guard_003"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b3_open_overhead_chain_7",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b3_open_extend_002"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b3_open_overhead_chain_8",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 11,
+              "AnimSprite": {
+                "Key": "rien_b3_open_crown_-02"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b3_open_overhead_chain_9",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 32,
+              "AnimSprite": {
+                "Key": "rien_b3_open_drop_006"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b3_mask_same_side_reel_1",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 5,
+              "AnimSprite": {
+                "Key": "rien_b3_mask_crouch_017"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b3_mask_same_side_reel_2",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b3_mask_crouch_008"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b3_mask_same_side_reel_3",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 6,
+              "AnimSprite": {
+                "Key": "rien_b3_mask_hook_up_-03"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b3_mask_same_side_reel_4",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_b3_mask_hook_out_-07"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b3_mask_same_side_reel_5",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 11,
+              "AnimSprite": {
+                "Key": "rien_b3_mask_hook_low_-12"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b3_mask_same_side_reel_6",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 5,
+              "AnimSprite": {
+                "Key": "rien_b3_mask_step_-09"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b3_mask_same_side_reel_7",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b3_mask_finish_-08"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b4_mask_cross_thrust_gather",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_cover_005"
+              }
+            },
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_cover_004"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b4_mask_cross_thrust_aim",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_cover_002"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_cover_003"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b4_mask_cross_thrust_lunge",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_foil_-07"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_foil_-05"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_foil_-02"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_foil_-01"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_foil_005"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b4_mask_cross_thrust_pass",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_foil_072"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_foil_191"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_foil_288"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_foil_330"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_foil_351"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b4_mask_cross_thrust_brake",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_foil_362"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_foil_368"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_foil_370"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b4_mask_cross_thrust_hold",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 7,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_foil_369"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b4_mask_double_lance_brace",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_short_-25"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b4_mask_double_lance_first",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_pike_001"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_pike_006"
+              }
+            },
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_pike_010"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b4_mask_double_lance_first_hold",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 5,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_pike_001"
+              }
+            },
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_pike_-13"
+              }
+            },
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_pike_-27"
+              }
+            },
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_pike_-34"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b4_mask_double_lance_pull",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_knee_-39"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_knee_-46"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b4_mask_double_lance_load",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_open_-43"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_open_-34"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b4_mask_double_lance_chamber",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_short_-30"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_short_-21"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b4_mask_double_lance_second",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_pike_-18"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_pike_-15"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_pike_-10"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_pike_002"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_pike_012"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b4_mask_double_lance_settle",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_pike_003"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_pike_-10"
+              }
+            },
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_b4_mask_pike_-26"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b5_mask_overhead_reap_finish1",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 5,
+              "AnimSprite": {
+                "Key": "rien_b5_mask_finish_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b5_mask_overhead_reap_hook_low2",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 11,
+              "AnimSprite": {
+                "Key": "rien_b5_mask_hook_low_003"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b5_mask_overhead_reap_back3",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 11,
+              "AnimSprite": {
+                "Key": "rien_b5_mask_back_-03"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b5_mask_overhead_reap_step4",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_b5_mask_step_-01"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b5_mask_cross_reel_crouch1",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 10,
+              "AnimSprite": {
+                "Key": "rien_b5_mask_crouch_-01"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b5_mask_cross_reel_hook_up2",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b5_mask_hook_up_007"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b5_mask_cross_reel_catch3",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b5_mask_catch_009"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b5_mask_cross_reel_finish4",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b5_mask_finish_006"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b5_mask_cross_reel_hook_low5",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 7,
+              "AnimSprite": {
+                "Key": "rien_b5_mask_hook_low_003"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b5_mask_cross_reel_palms6",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 7,
+              "AnimSprite": {
+                "Key": "rien_b5_mask_palms_-01"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b5_mask_cross_reel_finish7",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b5_mask_finish_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b6_mask_crossing_cleave_grip0",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_grip_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b6_mask_crossing_cleave_load1",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 6,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_load_001"
+              }
+            },
+            {
+              "ShowCount": 7,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_load_002"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b6_mask_crossing_cleave_cast2",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_cast_005"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_cast_010"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_cast_025"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b6_mask_crossing_cleave_high3",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_high_-122"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_high_-226"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_high_-296"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_high_-322"
+              }
+            },
+            {
+              "ShowCount": 7,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_high_-325"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b6_mask_crossing_cleave_down4",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_down_-323"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_down_-316"
+              }
+            },
+            {
+              "ShowCount": 5,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_down_-314"
+              }
+            },
+            {
+              "ShowCount": 12,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_down_-315"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b6_mask_crossing_cleave_down_fade5",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_down_fade_-315"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b6_mask_masked_space_cut_finish0",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 14,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_finish_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b6_mask_masked_space_cut_finish1",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_finish_003"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_finish_044"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_finish_117"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b6_mask_masked_space_cut_hook_low2",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_hook_low_048"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b6_mask_masked_space_cut_vanish3",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_vanish_101"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_vanish_181"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_vanish_267"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_vanish_338"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b6_mask_masked_space_cut_rest4",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_rest_367"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_rest_375"
+              }
+            },
+            {
+              "ShowCount": 5,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_rest_381"
+              }
+            },
+            {
+              "ShowCount": 24,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_rest_381"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b6_mask_masked_space_cut_rest2",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_rest_199"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_rest_329"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_rest_463"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_rest_568"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_rest_623"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_rest_643"
+              }
+            },
+            {
+              "ShowCount": 30,
+              "AnimSprite": {
+                "Key": "rien_b6_mask_rest_650"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "r2_sc_raised_dash",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b6_open_pass_raised_-20"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b6_open_pass_raised_074"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "r2_sc_visible_rest",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b6_open_pass_rest_178"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b6_open_pass_rest_295"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b6_open_pass_rest_412"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b6_open_pass_rest_479"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b6_open_pass_rest_505"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b6_open_pass_rest_522"
+              }
+            },
+            {
+              "ShowCount": 5,
+              "AnimSprite": {
+                "Key": "rien_b6_open_pass_rest_529"
+              }
+            },
+            {
+              "ShowCount": 15,
+              "AnimSprite": {
+                "Key": "rien_b6_open_pass_rest_526"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b7_open_crossing_lance_0",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_dash_-430"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_dash_-396"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b7_open_crossing_lance_1",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_grip_227"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_grip_045"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_grip_-70"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_grip_-81"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_grip_-80"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_grip_-76"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_grip_-71"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b7_open_crossing_lance_2",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_pike_-32"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_pike_-28"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_pike_-27"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_pike_-28"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_pike_-29"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_pike_-30"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b7_open_crossing_lance_3",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_pike_-32"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_pike_-35"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_pike_-39"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_pike_-42"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_pike_-43"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_pike_-44"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b7_open_guard_sweep_0",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_b7_open_guard_000"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_guard_002"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b7_open_guard_sweep_1",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_cast_007"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_cast_009"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_cast_008"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_cast_007"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_cast_005"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_cast_003"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_cast_001"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b7_open_guard_sweep_2",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_cast_-01"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b7_open_cast_-02"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b7_open_cast_-03"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b7_open_guard_sweep_3",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b7_open_grip_-03"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b8_open_side_cut_0",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_knee_-387"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b8_open_side_cut_1",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_knee_000"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_knee_-04"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_knee_-09"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_knee_-15"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_knee_-18"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_knee_-21"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_knee_-24"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_knee_-26"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b8_open_side_cut_2",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_cut_036"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b8_open_cut_037"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_cut_036"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_cut_035"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_cut_034"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_cut_033"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b8_open_side_cut_3",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 9,
+              "AnimSprite": {
+                "Key": "rien_b8_open_cut_032"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b8_open_high_cast_drop_0",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_crouch_000"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_crouch_002"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_crouch_005"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b8_open_high_cast_drop_1",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_crouch_013"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_crouch_016"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_crouch_017"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b8_open_high_cast_drop_2",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_spread_00_023"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_spread_01_024"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_spread_02_024"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_spread_03_024"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_spread_04_024"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_spread_05_023"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_spread_06_023"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_spread_07_022"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b8_open_high_cast_drop_3",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_spread_08_022"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_spread_09_021"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_spread_10_021"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b8_open_high_cast_drop_4",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_fall_00_028"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_fall_01_029"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_fall_02_029"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_fall_03_029"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_fall_04_029"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_fall_05_029"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_fall_06_029"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b8_open_high_cast_drop_5",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_fall_07_029"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_fall_08_029"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_fall_09_029"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_fall_10_029"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_fall_11_029"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_fall_12_029"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b8_open_fall_029"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b9_mask_crossing_low_cut_0",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_open_-170"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b9_mask_crossing_low_cut_1",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_guard_-169"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_guard_-166"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_guard_-163"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_guard_-160"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b9_mask_crossing_low_cut_2",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_across_-157"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_across_-152"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b9_mask_crossing_low_cut_3",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_across_-117"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_across_-53"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_across_025"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b9_mask_crossing_low_cut_4",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_low_105"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_low_155"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_low_176"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_low_181"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_low_183"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_low_185"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b9_mask_crossing_low_cut_5",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_low_186"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_low_187"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_low_188"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_low_189"
+              }
+            },
+            {
+              "ShowCount": 9,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_low_190"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b9_mask_hammer_clash_0",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_spread_-79"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b9_mask_hammer_clash_1",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_spread_029"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b9_mask_hammer_clash_2",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_over_071"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_over_072"
+              }
+            },
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_over_073"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_over_072"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b9_mask_hammer_clash_3",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_run_-69"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_run_-65"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_run_-62"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_run_-59"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_run_-58"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_run_-57"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b9_mask_scythe_clash_0",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_raise_-125"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_raise_-48"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b9_mask_scythe_clash_1",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_raise_038"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b9_mask_scythe_clash_2",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_sweep_061"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b9_mask_scythe_clash_3",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_sweep_-76"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b9_mask_scythe_clash_4",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_run_-79"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_run_-78"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_run_-76"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_run_-74"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b9_mask_run_-73"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b10_open_crossing_awl_run0",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_run_-261"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_run_-259"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_run_-258"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_run_-257"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_run_-255"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_run_-253"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b10_open_crossing_awl_grip1",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_grip_-26"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_grip_-202"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_grip_-211"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b10_open_crossing_awl_grip2",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_grip_-209"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_grip_-205"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_grip_-199"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_grip_-186"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b10_open_crossing_awl_thrust3",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_thrust_-134"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_thrust_-133"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b10_open_thrust_-132"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_thrust_-133"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b10_open_crossing_awl_hold4",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_b10_open_hold_-134"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b10_mask_shared_clash_guard_guard0",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_mask_guard_-02"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_mask_guard_000"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_mask_guard_001"
+              }
+            },
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_b10_mask_guard_002"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b10_mask_shared_clash_guard_guard1",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_mask_guard_002"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b10_mask_guard_001"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b10_mask_shared_clash_guard_guard2",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_mask_guard_-04"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_mask_guard_-06"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_mask_guard_-04"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_mask_guard_-01"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b10_mask_shared_clash_guard_guard3",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_mask_guard_001"
+              }
+            },
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_b10_mask_guard_002"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b10_open_crescendo_stand0",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 36,
+              "AnimSprite": {
+                "Key": "rien_b10_open_stand_-88"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b10_open_crescendo_ghost1",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 5,
+              "AnimSprite": {
+                "Key": "rien_b10_open_ghost_-88"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_ghost_-87"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_ghost_-85"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b10_open_crescendo_run2",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_run_-78"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_run_-40"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_run_000"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_run_037"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_run_067"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_run_090"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_run_106"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_run_117"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_run_125"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_run_130"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_run_133"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b10_open_crescendo_run3",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b10_open_run_135"
+              }
+            },
+            {
+              "ShowCount": 5,
+              "AnimSprite": {
+                "Key": "rien_b10_open_run_136"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "shared_turn_ink_masked",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 6,
+              "AnimSprite": {
+                "Key": "rien_link_masked_spread_000"
+              }
+            },
+            {
+              "ShowCount": 5,
+              "AnimSprite": {
+                "Key": "rien_link_masked_tuck_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "shared_turn_ink_unmasked",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 6,
+              "AnimSprite": {
+                "Key": "rien_link_unmasked_spread_000"
+              }
+            },
+            {
+              "ShowCount": 5,
+              "AnimSprite": {
+                "Key": "rien_link_unmasked_tuck_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_axe_0_open",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_axe_open_000"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_axe_open_006"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_axe_open_013"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_axe_1_crouch",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_axe_crouch_019"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_axe_crouch_033"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_axe_crouch_046"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_axe_crouch_059"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_axe_crouch_073"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_axe_crouch_085"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_axe_crouch_097"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_axe_2_axe",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_axe_axe_-109"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_axe_axe_-112"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_axe_axe_-115"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b11_axe_axe_-114"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b11_axe_axe_-113"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_axe_axe_-112"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_axe_3_axe",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b11_axe_axe_-112"
+              }
+            },
+            {
+              "ShowCount": 5,
+              "AnimSprite": {
+                "Key": "rien_b11_axe_axe_-111"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_mask_0_step",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_mask_step_000"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_mask_step_005"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_mask_step_009"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_mask_1_crouch",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_mask_crouch_014"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_mask_crouch_016"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_mask_crouch_017"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_mask_crouch_018"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_mask_2_hook_low",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_mask_hook_low_020"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_mask_hook_low_021"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_mask_3_hook_up",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_mask_hook_up_022"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_mask_hook_up_023"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_mask_4_catch",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b11_mask_catch_023"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b11_mask_catch_022"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_mask_5_hook_low",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_b11_mask_hook_low_022"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b11_mask_hook_low_021"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_open_0_step",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_open_step_000"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_open_step_006"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_open_step_013"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_open_step_020"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_open_1_crouch",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_open_crouch_026"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_open_crouch_028"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_open_crouch_030"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_open_crouch_031"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_open_2_hook_low",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_open_hook_low_033"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_open_3_hook_up",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b11_open_hook_up_034"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_open_hook_up_035"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_open_hook_up_036"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_open_4_catch",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_b11_open_catch_036"
+              }
+            },
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_b11_open_catch_035"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_open_5_hook_low",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b11_open_hook_low_035"
+              }
+            },
+            {
+              "ShowCount": 5,
+              "AnimSprite": {
+                "Key": "rien_b11_open_hook_low_034"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b11_open_hook_low_033"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_again_0_open",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_again_open_000"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b11_again_open_-01"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_again_1_step",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_again_step_-02"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_again_step_-03"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_again_step_-04"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_again_2_finish",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_again_finish_-05"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_again_finish_-06"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_again_finish_-05"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_again_finish_-04"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_again_finish_-02"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_again_finish_-01"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_again_3_catch",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_again_catch_000"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_again_catch_001"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_again_4_hook_low",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_again_hook_low_003"
+              }
+            },
+            {
+              "ShowCount": 6,
+              "AnimSprite": {
+                "Key": "rien_b11_again_hook_low_004"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b11_again_hook_low_003"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_again_5_back",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b11_again_back_-03"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_sword_0_open",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_sword_open_000"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_sword_open_005"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_sword_open_011"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_sword_open_017"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_sword_open_022"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_sword_1_leg",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_sword_leg_059"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_sword_leg_096"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_sword_leg_175"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_sword_leg_223"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_sword_2_shoulder",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_sword_shoulder_-272"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_sword_shoulder_-281"
+              }
+            },
+            {
+              "ShowCount": 6,
+              "AnimSprite": {
+                "Key": "rien_b11_sword_shoulder_-290"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_sword_3_shoulder",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_sword_shoulder_-290"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_sword_4_lower",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_sword_lower_-292"
+              }
+            },
+            {
+              "ShowCount": 6,
+              "AnimSprite": {
+                "Key": "rien_b11_sword_lower_-294"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_sword_lower_-293"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_sword_5_lower",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 6,
+              "AnimSprite": {
+                "Key": "rien_b11_sword_lower_-293"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_foil_0_open",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_open_000"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_open_001"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_foil_1_leg",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_leg_002"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_leg_003"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_leg_004"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_leg_005"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_foil_2_cover",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_cover_010"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_cover_015"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_cover_020"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_foil_3_line",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_line_025"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_line_032"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_line_039"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_line_046"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_line_045"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_line_044"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_line_043"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_line_042"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_line_041"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_foil_4_line",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_line_041"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_line_040"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_line_039"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_line_038"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_line_031"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_foil_5_cover",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_cover_024"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_foil_6_foil",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_foil_041"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_foil_049"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_foil_056"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_foil_064"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_foil_072"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_foil_080"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_foil_088"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_foil_107"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_foil_7_foil",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_foil_126"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_foil_155"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_foil_185"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_foil_219"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_foil_253"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_foil_289"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_foil_326"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_foil_331"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_foil_336"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_foil_341"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b11_foil_8_foil",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_foil_346"
+              }
+            },
+            {
+              "ShowCount": 5,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_foil_347"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_foil_348"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b11_foil_foil_349"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_sword_0_step",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_sword_step_000"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_sword_step_003"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_sword_step_006"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_sword_step_010"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_sword_1_open",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_sword_open_013"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_sword_open_016"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_sword_open_018"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_sword_2_shoulder",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_sword_shoulder_021"
+              }
+            },
+            {
+              "ShowCount": 5,
+              "AnimSprite": {
+                "Key": "rien_b12_sword_shoulder_024"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_sword_3_knee",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_sword_knee_032"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_sword_knee_033"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_sword_knee_035"
+              }
+            },
+            {
+              "ShowCount": 12,
+              "AnimSprite": {
+                "Key": "rien_b12_sword_knee_036"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_sword_4_knee",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 17,
+              "AnimSprite": {
+                "Key": "rien_b12_sword_knee_036"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_take_0_start",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 5,
+              "AnimSprite": {
+                "Key": "rien_b12_take_start_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_take_1_raise",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 5,
+              "AnimSprite": {
+                "Key": "rien_b12_take_raise_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_take_2_cover",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 6,
+              "AnimSprite": {
+                "Key": "rien_b12_take_cover_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_take_3_loosen",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b12_take_loosen_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_take_4_bare_away",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b12_take_bare_away_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_take_5_land",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 4,
+              "AnimSprite": {
+                "Key": "rien_b12_take_land_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_take_6_rest",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 7,
+              "AnimSprite": {
+                "Key": "rien_b12_take_rest_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_take_7_end",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 5,
+              "AnimSprite": {
+                "Key": "rien_b12_take_end_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_hurt_mask_0_idle",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_mask_idle_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_hurt_mask_1_react",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_mask_react_-07"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_mask_react_-13"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_mask_react_-18"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_mask_react_-21"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_mask_react_-23"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_mask_react_-26"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_hurt_mask_2_react",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_mask_react_-25"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_mask_react_-24"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_mask_react_-21"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_mask_react_-18"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_hurt_mask_3_idle",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_mask_idle_-15"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_mask_idle_-12"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_mask_idle_-08"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_mask_idle_-04"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_mask_idle_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_hurt_open_0_idle",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_open_idle_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_hurt_open_1_react",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_open_react_-07"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_open_react_-13"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_open_react_-18"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_open_react_-21"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_open_react_-23"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_open_react_-26"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_hurt_open_2_react",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_open_react_-25"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_open_react_-24"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_open_react_-21"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_open_react_-18"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_hurt_open_3_idle",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_open_idle_-15"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_open_idle_-12"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_open_idle_-08"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_open_idle_-04"
+              }
+            },
+            {
+              "ShowCount": 2,
+              "AnimSprite": {
+                "Key": "rien_b12_hurt_open_idle_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_evade_mask_0_idle",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_mask_idle_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_evade_mask_1_react",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_mask_react_-07"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_mask_react_-14"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_mask_react_-21"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_mask_react_-29"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_mask_react_-36"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_mask_react_-37"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_mask_react_-38"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_evade_mask_2_react",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_mask_react_-39"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_mask_react_-38"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_mask_react_-37"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_mask_react_-36"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_mask_react_-35"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_mask_react_-29"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_evade_mask_3_idle",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_mask_idle_-24"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_mask_idle_-18"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_mask_idle_-13"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_mask_idle_-09"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_mask_idle_-05"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_mask_idle_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_evade_open_0_idle",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_open_idle_000"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_evade_open_1_react",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_open_react_-07"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_open_react_-14"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_open_react_-21"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_open_react_-29"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_open_react_-36"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_open_react_-37"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_open_react_-38"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_evade_open_2_react",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_open_react_-39"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_open_react_-38"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_open_react_-37"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_open_react_-36"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_open_react_-35"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_open_react_-29"
+              }
+            }
+          ]
+        },
+        {
+          "Key": "b12_evade_open_3_idle",
+          "IntervalTime": 0.03333333333333333,
+          "IsLoop": false,
+          "SpriteDatas": [
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_open_idle_-24"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_open_idle_-18"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_open_idle_-13"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_open_idle_-09"
+              }
+            },
+            {
+              "ShowCount": 1,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_open_idle_-05"
+              }
+            },
+            {
+              "ShowCount": 3,
+              "AnimSprite": {
+                "Key": "rien_b12_evade_open_idle_000"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

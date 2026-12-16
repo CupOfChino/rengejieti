@@ -1,0 +1,28 @@
+{
+  "cues": [
+    {
+      "file": "04 战斗音效/组 01/indexfather_1_1-1.ogg",
+      "at": 0.44,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    },
+    {
+      "file": "04 战斗音效/组 05/indexfather_5_1.ogg",
+      "at": 1,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    },
+    {
+      "file": "05 战斗短音/BR1/9SV-BAT17-BR1-2-04.ogg",
+      "at": 0.92,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    }
+  ]
+}

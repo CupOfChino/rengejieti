@@ -1,0 +1,235 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Threading;
+using System.Threading.Tasks;
+using Game;
+using Game.SkillData;
+using BattleSkillEvent;
+using GamePlayEvent;
+using MOD;
+using HarmonyLib;
+using BusCombat;
+using UnityEngine;
+using Rng=UnityEngine.Random;
+using B=BusCombat.BattleStatus;
+namespace RienPartner
+{
+    internal static partial class Rien
+    {
+        // 对抗失败与被闪避分开结算。若技艺反击替换了原生闪避骰，补一次真实闪避。
+        static async Task<bool> DodgeRoof(BattleRole defender){
+            var die=new DiceResultData{Role=defender,CheckType=EDiceValueType.ExtraAttr,
+                CheckId=(int)ERoleExtraAttribute.Dodge,OriginExtraAttr=ERoleExtraAttribute.Dodge,
+                CheckNameKey=ERoleExtraAttribute.Dodge.GetLocalizationKeyData(),
+                CheckValue=BattleHelper.GetDiceCheckValue(defender,extraType:ERoleExtraAttribute.Dodge,isCompareDice:true)};
+            await BattleHelper.UpdateDiceResultData(new List<DiceResultData>{die});
+            return Pass(die.Result);
+        }
+        [HarmonyPatch(typeof(BattleActiveBehaviorData),nameof(BattleActiveBehaviorData.ActionEffectProcess))]
+        static class BladeAttack {
+            [HarmonyPriority(Priority.First+1)]
+            static void Prefix(BattleActiveBehaviorData __instance,ref EDiceResult __0,List<BattleRole> __1){
+                var a=__instance;
+                if(__0 is not(EDiceResult.Fail or EDiceResult.GreatFail)||__1?.Count!=1||
+                   !HasBlade(a.Self)||!IsRoofBoss(__1[0])||!Threat(a))return;
+                var target=__1[0];
+                if(Counters.TryGetValue(a,out var window)&&window.Used.TryGetValue(target,out var used)&&used.Held)return;
+                var die=CounterDice.Dice(a)?.Find(d=>d?.Role==target);
+                if(die==null||die.IsNoRoll||die.CheckType==EDiceValueType.None)return;
+                if(die.OriginExtraAttr==ERoleExtraAttribute.Dodge&&Pass(die.Result))return;
+                __0=EDiceResult.Success;
+            }
+        }
+        // 阻止诱敌等外部清除。不要拦原生 Clear，行动结束、死亡、重开均需释放槽位。
+        [HarmonyPatch(typeof(BattleSkillData),nameof(BattleSkillData.CanBeCancelled),MethodType.Getter)]
+        static class KeepRoofAction {
+            static void Postfix(BattleSkillData __instance,ref bool __result){
+                if(__result&&IsRoofBoss(__instance.Role))__result=false;
+            }
+        }
+        [HarmonyPatch(typeof(BattleSkillBaseOption),nameof(BattleSkillBaseOption.GetTargets))]
+        static class KeepForcedRoofAction {
+            static void Postfix(BattleSkillBaseOption __instance,BattleActiveBehaviorData __0,ref List<BattleRole> __result){
+                // 原生邪眼术有二次群伤，恐惧注入术还会施加虚弱。仅过滤两种法术的实际结算目标。
+                bool blockedSpell=__0?.MagicData?.Id is 6 or 8&&__instance is BuffChangeOption or DirectDamageOption;
+                if((blockedSpell||__instance is ClearCurrentActionOption)&&__result!=null&&__result.Exists(IsRoofBoss))
+                    __result=__result.Where(y=>!IsRoofBoss(y)).ToList();
+            }
+        }
+        const int DamageDown=886356;
+        // 人类模板初始化时会把体质和意志都限制为 90。只替换这一个敌方模板的范围。
+        [HarmonyPatch(typeof(RoleData),"_LimitAttrRange")]
+        static class RoofLimits {
+            static bool Prefix(BaseAttribute __0,CharacterData __1){
+                if(__1?.CharacterId!=RoofBoss||__0==null)return true;
+                foreach(var entry in __0.AttrDict){
+                    var value=entry.Value;
+                    value.SetMinMax(value._baseValue,Math.Max(90,value._baseValue));
+                }
+                return false;
+            }
+        }
+        [HarmonyPatch(typeof(RoleData),nameof(RoleData.ChangeMaxValue))]
+        static class RoofCap {
+            static void Prefix(RoleData __instance,bool __0,string __1,ref EHeroAttribute __3,ref EExploreSkill __4){
+                if(!__0||!IsRoofBoss(__instance.Role)||!int.TryParse(__1,out int delta)||delta>=0)return;
+                __3=EHeroAttribute.None;__4=EExploreSkill.None;
+            }
+        }
+        // 直接改写变量的效果也不能穿过基础值。额外属性和检定区间不经过此入口。
+        [HarmonyPatch(typeof(RoleData),nameof(RoleData.GetSkillValue))]
+        static class RoofSkillFloor {
+            static void Postfix(RoleData __instance,EExploreSkill __0,ref int __result){
+                if(!IsRoofBoss(__instance.Role)||__0==EExploreSkill.None)return;
+                int floor=__instance.RoleSkills?.Find(p=>p.SkillType==__0)?.SkillValue?._baseValue??0;
+                __result=Math.Max(__result,floor);
+            }
+        }
+
+        static int RoofImpact(BattleRole y,int id,int n){
+            if(!IsRoofBoss(y)||n<=0)return n;
+            return Rules.Scale(n,Unmasked(y)?250:500);
+        }
+        static bool HasBlade(BattleRole y)=>Layers(y,Blade)>0;
+        [HarmonyPatch(typeof(BuffHelper),nameof(BuffHelper.HaveImmunizationBuff))]
+        static class BladeStun {
+            static void Postfix(BattleRole __0,int __1,ref bool __result){
+                // 只拦本次受伤附带的混乱，保留独立施加的混乱和其他状态。
+                if(__1==B.StunnedId&&__0!=null&&__0==HurtTarget.Value&&HasBlade(__0))__result=true;
+            }
+        }
+        [HarmonyPatch(typeof(BuffHelper),nameof(BuffHelper.AddBuff),new[]{typeof(BattleRole),typeof(BattleRole),typeof(BuffData),typeof(bool),typeof(object[])})]
+        static class RoofSources {
+            static void Prefix(BattleRole __0,BattleRole __1,BuffData __2){
+                if(__2==null||!IsRoofBoss(__0)||StateFor(__0)?.Roof is not {} r)return;
+                if(__0==__1)r.Own.Add(__2.Id);
+                else if(__0.GetBuff(__2.Id)==null)r.Own.Remove(__2.Id);
+            }
+        }
+        // 在掷出实际数值后只替换本次事件对应的字段。来源表和其他角色仍然能复用同一条配置。
+        static ChangeAttrData CopyChange(ChangeAttrData a)=>new ChangeAttrData{
+            RoleAttr=a.RoleAttr,RoleSkill=a.RoleSkill,RoleExAttr=a.RoleExAttr,
+            RoleSystemAttr=a.RoleSystemAttr,ExDiceData=a.ExDiceData,IsTrackSource=a.IsTrackSource};
+        internal static void GuardAttributes(RoleData role,ref ChangeAttrData change){
+            var attr=change.RoleAttr;var skill=change.RoleSkill;
+            if(attr.Type==EHeroAttribute.None&&skill.Type==EExploreSkill.None)return;
+            var copy=CopyChange(change);
+            if(attr.Type!=EHeroAttribute.None){
+                int n=attr.GetValue(role);
+                copy.RoleAttr=n<0?new RoleParamVariableData<EHeroAttribute>():
+                    new RoleParamVariableData<EHeroAttribute>{Type=attr.Type,Value=n.ToString()};
+            }
+            if(skill.Type!=EExploreSkill.None){
+                int n=skill.GetValue(role);
+                copy.RoleSkill=n<0?new RoleParamVariableData<EExploreSkill>():
+                    new RoleParamVariableData<EExploreSkill>{Type=skill.Type,Value=n.ToString()};
+            }
+            change=copy;
+        }
+        // 仅给这一次原生受击飘字还原锁血前的伤害。真实体力、伤害事件和吸血仍走截断后的值。
+        static readonly AsyncLocal<(HUDElement hud,int damage)> GuardNumber=new();
+        [HarmonyPatch(typeof(HUDElement),nameof(HUDElement.ShowHudNum))]
+        static class GuardDamageText {
+            static void Prefix(HUDElement __instance,ref int __0,bool __2){
+                if(!__2)return;
+                var number=GuardNumber.Value;
+                if(number.damage<=0||!ReferenceEquals(number.hud,__instance))return;
+                GuardNumber.Value=default;
+                __0=number.damage;
+            }
+        }
+        // SetDamage、破裂和直接扣除体力在这里汇合。按人记录本回合免疫，共用次数先扣再刷新图标。
+        [HarmonyPatch(typeof(RoleData),nameof(RoleData._ChangeAttr))]
+        static class RoofChanges {
+            static void Prefix(RoleData __instance,bool __0,ref ChangeAttrData __1,bool __4,BattleRole __6,out (State sync,BattleRole prior,(HUDElement hud,int damage) number) __state){
+                __state=(null,HurtTarget.Value,GuardNumber.Value);
+                if(__state.number.damage>0)GuardNumber.Value=default;
+                if(!__0||__1==null||!BattleHelper.IsInBattle||__instance.Role is not {} y)return;
+                if(IsRoofBoss(y))GuardAttributes(__instance,ref __1);
+                if(__1.RoleExAttr?.Type!=ERoleExtraAttribute.CurrentHp||!y.IsAlly)return;
+                var x=RoofActor();var s=StateFor(x);var r=s?.Roof;
+                bool protectedRole=r!=null&&(y==s.Mistaken||r.Shared.Contains(y));
+                bool reunion=AwakeReunion(y);
+                if(!Alive(y)||!protectedRole&&!reunion)return;
+                int amount=__1.RoleExAttr.GetValue(__instance);
+                if(protectedRole){
+                    // 刃在发放后持续到回合末。血缘单独检查非召唤队友，再由共享池承担致死伤害。
+                    var result=RoofRules.GuardHp(Hp(y),amount,r.Saved.Contains(y),
+                        y==s.Mistaken&&(HasBlade(y)||HasCompany(y)),r.Shared.Contains(y),r.Stock);
+                    if(__4&&amount<result.amount&&y.Model!=null&&y.Model.Hud!=null){
+                        // 触底首击仍会经过原生 ShowHudNum。已经在 1 点时，原生不会再生成数字。
+                        if(result.amount<0)GuardNumber.Value=(y.Model.Hud,-amount);
+                        else y.Model.Hud.ShowHudNum(-amount,y.Model.transform,true);
+                    }
+                    amount=result.amount;
+                    if(result.spend){
+                        r.Saved.Add(y);r.Stock--;__state.sync=s;
+                        if(__6==x||RoofDamager.Value==x)CountKill(s,y);
+                    }
+                    if(amount<0&&y==s.Mistaken)HurtTarget.Value=y;
+                }
+                if(reunion&&BattleHelper.FightContent is {} battle)
+                    amount=RewardOf(battle,y).Guard(Hp(y),amount,battle.Round);
+                var data=CopyChange(__1);
+                data.RoleExAttr=new RoleParamVariableData<ERoleExtraAttribute>{Type=ERoleExtraAttribute.CurrentHp,Value=amount.ToString()};
+                __1=data;
+            }
+            static void Postfix((State sync,BattleRole prior,(HUDElement hud,int damage) number) __state,ref Task __result){
+                if(__state.sync!=null)__result=SyncStock(__result,__state.sync);
+            }
+            static void Finalizer((State sync,BattleRole prior,(HUDElement hud,int damage) number) __state){
+                if(__state.number.damage>0||GuardNumber.Value.damage>0)GuardNumber.Value=__state.number;
+                if(HurtTarget.Value!=__state.prior)HurtTarget.Value=__state.prior;
+            }
+            static async Task SyncStock(Task prior,State s){
+                await prior;
+                var x=RoofActor();
+                if(s.Roof is not {} r||StateFor(x)!=s)return;
+                foreach(var y in r.Shared)await SetCrown(x,r,y);
+            }
+        }
+        static readonly AsyncLocal<BattleRole> RoofDamager=new(),HurtTarget=new();
+        [HarmonyPatch(typeof(BattleRole),nameof(BattleRole.SetDamage))]
+        static class RoofPayment {
+            static void Prefix(BattleRole __instance,uint __0,RoleHitData __3,out (BattleRole source,BattleRole victim) __state){
+                __state=(RoofDamager.Value,HurtTarget.Value);
+                RoofDamager.Value=__3?.Attacker;
+                HurtTarget.Value=__0>0?__instance:null;
+            }
+            static void Finalizer((BattleRole source,BattleRole victim) __state){
+                RoofDamager.Value=__state.source;HurtTarget.Value=__state.victim;
+            }
+        }
+        [HarmonyPatch(typeof(BattleRole),nameof(BattleRole.OnHit))]
+        static class RoofHit {
+            static void Prefix(BattleRole __instance,BattleRole __0,out int __state){
+                __state=Alive(__instance)&&(__instance==RoofActor()||IsRoofBoss(__0))?Hp(__instance):-1;
+            }
+            static void Postfix(BattleRole __instance,BattleRole __0,DamageAdditionalData __3,int __state,ref Task __result){
+                if(__state>=0)__result=After(__result,__0,__instance,__3,__state);
+                if(BattleHelper.FightContent is {} fight&&Alive(__0)&&__0.IsAlly!=__instance.IsAlly&&
+                   WearsOracle(__0)&&Attack(__3))__result=OracleContact(__result,__0,__instance,fight,fight.Round);
+            }
+            static async Task After(Task prior,BattleRole a,BattleRole y,DamageAdditionalData extra,int before){
+                await prior;
+                var x=RoofActor();var s=StateFor(x);
+                if(s?.Roof is not {} r||BattleHelper.GameOptionIsBreak)return;
+                if(a==x&&y.IsAlly){
+                    if(y.IsDeath||Hp(y)<=0)CountKill(s,y);
+                    if(!Enemy(x,s.Target)&&!s.Running)await Retarget(x,s,true);
+                }
+                if(y!=x||!Alive(a)||!HasBlade(a)||!Attack(extra))return;
+                var action=a.CurrentBehaviourData;
+                if(action==null)return;
+                r.Drain.TryGetValue(action,out int spent);
+                int amount=Math.Min(1000-spent,Math.Max(0,before-Hp(y)));
+                if(amount<=0)return;
+                r.Drain[action]=spent+amount;
+                int heal=(spent+amount+9)/10-(spent+9)/10;
+                if(heal>0)await Change(a,ERoleExtraAttribute.CurrentHp,heal);
+            }
+        }
+    }
+}

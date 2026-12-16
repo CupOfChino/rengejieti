@@ -11,6 +11,29 @@ public static class RuleChecks
             if (!value) throw new Exception("规则检查失败 " + checks);
             checks++;
         }
+        var view=new ViewWindow();
+        view.Wheel(16);view.Step(1,0,0);
+        Check(view.Scale==2&&view.X==0&&view.Y==0);
+        view.Step(.02f,.125f,-.25f);
+        Check(view.X==-.125f&&view.Y==.25f);
+        view.Step(.02f,4,-5);Check(view.X==-.5f&&view.Y==.5f);
+        view.Wheel(-25);view.Step(1,0,0);
+        Check(view.Scale==1&&view.X==0&&view.Y==0);
+        view.Wheel(4);view.Step(.02f,0,0);
+        Check(view.Scale>1&&view.Scale<1.5f);
+        view.Clear();Check(view.Scale==1&&view.Goal==1&&view.X==0&&view.Y==0);
+        Check(DamageStep.Calculate(10,3,500+500+100)==28);
+        Check(DamageStep.Calculate(8,0,25+25)==9);
+        Check(DamageStep.Calculate(10,-11,100)==0);
+        Check(DamageStep.Calculate(10,0,-1100)==0);
+        Check(DamageStep.Calculate(int.MaxValue,3,int.MaxValue)==int.MaxValue);
+        Check(DamageStep.Calculate(10,0,-25)==10);
+        Check(DamageStep.Calculate(0,0,200)==0);
+        foreach (int layers in new[]{0,1,4,5,9,10,11,12,13,40,100,int.MaxValue})
+        {
+            Check(Rupture.Loss(layers) == (int)Math.Ceiling(layers / (layers > 10 ? 3d : 4d)));
+            Check(Rupture.Consumption(layers) == (layers == 0 ? 0 : layers <= 10 ? 1 : 3));
+        }
         foreach (int percent in new[] {0,1,10,33,50,99,100})
         {
             var effect = new FollowThrough(percent);

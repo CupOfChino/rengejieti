@@ -1,0 +1,30 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 886347,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "rien.partner.roof.886347.title",
+        "SheetKey": "",
+        "InputText": "对抗",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "rien.partner.roof.886347.desc",
+        "SheetKey": "",
+        "InputText": "速度高于里恩的敌人每以1个攻击行动指向里恩，就能引走1个普通攻击槽。\n良秀优先拦截。若被<color=#FFDE2D>「女儿」</color>锁定，良秀本回合无法拦截其他攻击。\n其余角色按速度从高到低分配，[[buff:886153]]<color=#62B9FF>食指的指令对象</color>最后分配。",
+        "Characteristic": null
+      },
+      "BuffsLink": [
+        886153
+      ],
+      "Terms": [],
+      "CreateEvent": null,
+      "WakeEvent": null
+    }
+  }
+}

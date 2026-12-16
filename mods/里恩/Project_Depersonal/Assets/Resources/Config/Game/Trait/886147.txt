@@ -1,0 +1,28 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 886147,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "rien.partner.886147.title",
+        "SheetKey": "",
+        "InputText": "神谕终端-双蛇杖",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "rien.partner.886147.Localization_Des",
+        "SheetKey": "",
+        "InputText": "<color=#EBC556>[里恩专属]</color> 已装备神谕终端-双蛇杖。",
+        "Characteristic": null
+      },
+      "BuffsLink": [],
+      "Terms": [],
+      "CreateEvent": null,
+      "WakeEvent": null
+    }
+  }
+}

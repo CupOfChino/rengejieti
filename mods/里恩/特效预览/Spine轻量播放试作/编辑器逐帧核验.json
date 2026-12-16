@@ -1,0 +1,17 @@
+{
+  "frames": 133,
+  "changedPixels": 0,
+  "changedFrames": [],
+  "done": true,
+  "size": [
+    800,
+    480
+  ],
+  "minForeground": 11217,
+  "separateTracks": [
+    "import-furioso-floor-1",
+    "import-furioso-floor-2",
+    "import-furioso-front-1",
+    "import-furioso-front-2"
+  ]
+}

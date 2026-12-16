@@ -1,0 +1,512 @@
+[
+  {
+    "group": "里恩与指令",
+    "title": "业",
+    "name": "业",
+    "key": "KarmaOfIndexAlly",
+    "source": "KarmaOfIndexAlly/KarmaOfIndexAlly.png",
+    "file": "里恩与指令/业.png",
+    "size": "125×128",
+    "sha256": "05015b07bea55adc20907bc4fb15caf94c5d206d3fd009839671acb1aa5c3894"
+  },
+  {
+    "group": "里恩与指令",
+    "title": "业【福尔图娜】",
+    "name": "业【福尔图娜】",
+    "key": "KarmaOfIndexRien_2Phase",
+    "source": "KarmaOfIndexRien_2Phase/KarmaOfIndexRien_2Phase.png",
+    "file": "里恩与指令/业【福尔图娜】.png",
+    "size": "127×128",
+    "sha256": "93cfbd16a9191d8109e96e5527b82ad6d64fdd2176929db0b0112550633f6ba7"
+  },
+  {
+    "group": "里恩与指令",
+    "title": "代行【赫尔墨斯】",
+    "name": "代行【赫尔墨斯】",
+    "key": "StackRienSpecialSkill",
+    "source": "StackRienSpecialSkill/StackRienSpecialSkill.png",
+    "file": "里恩与指令/代行【赫尔墨斯】.png",
+    "size": "129×125",
+    "sha256": "8886f59e723a49e050b25a6855ad9555177ef2c0bd8279d98a9f97f2359ead84"
+  },
+  {
+    "group": "里恩与指令",
+    "title": "指令【终端】",
+    "name": "指令【终端】",
+    "key": "IndexPrescript_Base_2nd",
+    "source": "IndexPrescript_Base_2nd/IndexPrescript_Base_2nd_#4016.png",
+    "file": "里恩与指令/指令【终端】.png",
+    "size": "127×127",
+    "sha256": "2616bd6a50e2a351b4b7e1c4e5ad5726473bf40ddf87a60f577ccd25f0e1275d"
+  },
+  {
+    "group": "里恩与指令",
+    "title": "指令【终端】-警告",
+    "name": "指令【终端】-警告",
+    "key": "IndexPrescript_RienSecondPhase",
+    "source": "IndexPrescript_RienSecondPhase/IndexPrescript_RienSecondPhase_#235.png",
+    "file": "里恩与指令/指令【终端】-警告.png",
+    "size": "119×126",
+    "sha256": "839bae8052eefb1a89c6da68dcea8c4518569b3e1ef0240d2b7ca34f9bd03241"
+  },
+  {
+    "group": "里恩与指令",
+    "title": "指令加护",
+    "name": "指令加护",
+    "key": "BlessingOfIndexPrescriptAlly",
+    "source": "BlessingOfIndexPrescriptAlly/BlessingOfIndexPrescriptAlly.png",
+    "file": "里恩与指令/指令加护.png",
+    "size": "128×128",
+    "sha256": "ffbe16a01f78d56b4809146299af12e91b3b27bd6a3c73326018c1affa45f71f"
+  },
+  {
+    "group": "里恩与指令",
+    "title": "指令对象（敌方）",
+    "name": "指令对象（敌方）",
+    "key": "IndexPrescriptTargetToPersonality",
+    "source": "IndexPrescriptTargetToPersonality/IndexPrescriptTargetToPersonality.png",
+    "file": "里恩与指令/指令对象（敌方）.png",
+    "size": "128×128",
+    "sha256": "fbc7f2af9818433a5032a0fd109b6f96d51bfbaf41852465f1686e73e03c0e84"
+  },
+  {
+    "group": "里恩与指令",
+    "title": "指令成瘾",
+    "name": "指令成瘾",
+    "key": "BlackNightmare",
+    "source": "BlackNightmare/BlackNightmare.png",
+    "file": "里恩与指令/指令成瘾.png",
+    "size": "117×125",
+    "sha256": "5640a4e0a18959bee36d3d78b5166cf7a12b3b7243d08063dd6ce9d2878e61a2"
+  },
+  {
+    "group": "里恩与指令",
+    "title": "灼烧着的伤口",
+    "name": "灼烧着的伤口",
+    "key": "BurningWoundRien",
+    "source": "BurningWoundRien/BurningWoundRien_#106.png",
+    "file": "里恩与指令/灼烧着的伤口.png",
+    "size": "110×127",
+    "sha256": "f1071b81e5777c7123dad261c28aca23a4e12161c62807466aebc915ec8ccc9a"
+  },
+  {
+    "group": "里恩与指令",
+    "title": "解放",
+    "name": "解放",
+    "key": "UnlockBuff_1",
+    "source": "UnlockBuff_1/UnlockBuff_1.png",
+    "file": "里恩与指令/解放.png",
+    "size": "128×128",
+    "sha256": "64730cac9295fe08c81ecf24db0d007aca6e391267240ac3e7c6bbbca5218cf3"
+  },
+  {
+    "group": "里恩与指令",
+    "title": "解放-II",
+    "name": "解放-II",
+    "key": "UnlockBuff_2",
+    "source": "UnlockBuff_2/UnlockBuff_2.png",
+    "file": "里恩与指令/解放-II.png",
+    "size": "128×128",
+    "sha256": "23eb67d7ff000080d6012839a6326b6161b8898ded88bc178c1b386d0f69773d"
+  },
+  {
+    "group": "里恩与指令",
+    "title": "解放-III",
+    "name": "解放-III",
+    "key": "UnlockBuff_3",
+    "source": "UnlockBuff_3/UnlockBuff_3.png",
+    "file": "里恩与指令/解放-III.png",
+    "size": "128×128",
+    "sha256": "7b2688420dc48c042ba46a823bd7649cf6d74527cefad6a059a2970d7d94b77d"
+  },
+  {
+    "group": "里恩与指令",
+    "title": "里恩的假面",
+    "name": "里恩的假面",
+    "key": "BurningWoundRien_Mask",
+    "source": "BurningWoundRien_Mask/BurningWoundRien_Mask_#206.png",
+    "file": "里恩与指令/里恩的假面.png",
+    "size": "124×117",
+    "sha256": "f52f6b0c76733405d460248a87399d2055ab044c6e274bbd6998e2c62260d0c9"
+  },
+  {
+    "group": "九把武器",
+    "title": "01 手斧 · 1阶段",
+    "name": "用手斧将肋骨砍下时…",
+    "key": "RienWeapon01Hatchet",
+    "source": "RienWeapon01Hatchet/RienWeapon01Hatchet.png",
+    "file": "九把武器/01 手斧 · 1阶段.png",
+    "size": "125×128",
+    "sha256": "0d5430791ec827a348c9daaa749b8c2df724b4866c7282c1b3b926c02155a805"
+  },
+  {
+    "group": "九把武器",
+    "title": "01 手斧 · 2阶段",
+    "name": "用手斧将肋骨砍下时…（2阶段）",
+    "key": "RienWeapon01Hatchet2phase",
+    "source": "RienWeapon01Hatchet2phase/RienWeapon01Hatchet2phase.png",
+    "file": "九把武器/01 手斧 · 2阶段.png",
+    "size": "125×128",
+    "sha256": "01881539f43a1e88ccdc034da493f3979f45eac24d9366e7b2bf5928157e9a75"
+  },
+  {
+    "group": "九把武器",
+    "title": "02 锥子 · 1阶段",
+    "name": "用锥将肺贯穿时…",
+    "key": "RienWeapon02Stiletto",
+    "source": "RienWeapon02Stiletto/RienWeapon02Stiletto.png",
+    "file": "九把武器/02 锥子 · 1阶段.png",
+    "size": "128×128",
+    "sha256": "335317813c05c6dc30c99a88dae3d46816d3a18446d0b1880bee352ab3b0e83c"
+  },
+  {
+    "group": "九把武器",
+    "title": "02 锥子 · 2阶段",
+    "name": "用锥将肺贯穿时…（2阶段）",
+    "key": "RienWeapon02Stiletto2phase",
+    "source": "RienWeapon02Stiletto2phase/RienWeapon02Stiletto2phase_#65.png",
+    "file": "九把武器/02 锥子 · 2阶段.png",
+    "size": "128×127",
+    "sha256": "e2866f4039737af03f63eade51aefa07b4c91f5acc916780ad9086b38897c56a"
+  },
+  {
+    "group": "九把武器",
+    "title": "03 手半剑 · 1阶段",
+    "name": "用手半剑将肩膀击碎时…",
+    "key": "RienWeapon03Greatsword",
+    "source": "RienWeapon03Greatsword/RienWeapon03Greatsword.png",
+    "file": "九把武器/03 手半剑 · 1阶段.png",
+    "size": "128×128",
+    "sha256": "9dbecd73694ba7993003fbe3bc816e099430b65e52fc15e699b48469ea836e9a"
+  },
+  {
+    "group": "九把武器",
+    "title": "03 手半剑 · 2阶段",
+    "name": "用手半剑将肩膀击碎时…（2阶段）",
+    "key": "RienWeapon03Greatsword2phase",
+    "source": "RienWeapon03Greatsword2phase/RienWeapon03Greatsword2phase_#190.png",
+    "file": "九把武器/03 手半剑 · 2阶段.png",
+    "size": "128×128",
+    "sha256": "662f318c9c56feb0d517c5ae7dca4278b000450051f693b9c9b6db8bc94a5f01"
+  },
+  {
+    "group": "九把武器",
+    "title": "04 刺剑 · 1阶段",
+    "name": "应该用刺剑在身体上开超过十个洞时…",
+    "key": "RienWeapon04Rapier",
+    "source": "RienWeapon04Rapier/RienWeapon04Rapier.png",
+    "file": "九把武器/04 刺剑 · 1阶段.png",
+    "size": "128×128",
+    "sha256": "139f995867a131021cbaa82ddcfc00b3663026b26be1fbf17abaed6966f8f0c8"
+  },
+  {
+    "group": "九把武器",
+    "title": "04 刺剑 · 2阶段",
+    "name": "应该用刺剑在身体上开超过十个洞时…（2阶段）",
+    "key": "RienWeapon04Rapier2phase",
+    "source": "RienWeapon04Rapier2phase/RienWeapon04Rapier2phase.png",
+    "file": "九把武器/04 刺剑 · 2阶段.png",
+    "size": "128×128",
+    "sha256": "4a9484e9ed275dcc14fd1b11716cf4931aa34b6b5e3b1e0ff77d818ad821e889"
+  },
+  {
+    "group": "九把武器",
+    "title": "05 锤子 · 1阶段",
+    "name": "应该用锤子将后脑敲碎时…",
+    "key": "RienWeapon05Sledgehammer",
+    "source": "RienWeapon05Sledgehammer/RienWeapon05Sledgehammer.png",
+    "file": "九把武器/05 锤子 · 1阶段.png",
+    "size": "126×128",
+    "sha256": "736bbcb1d0577689e10e8c9eba944d2891c5e9c28c19804bc7cc4fb340e65fb1"
+  },
+  {
+    "group": "九把武器",
+    "title": "05 锤子 · 2阶段",
+    "name": "应该用锤子将后脑敲碎时…（2阶段）",
+    "key": "RienWeapon05Sledgehammer2phase",
+    "source": "RienWeapon05Sledgehammer2phase/RienWeapon05Sledgehammer2phase.png",
+    "file": "九把武器/05 锤子 · 2阶段.png",
+    "size": "126×128",
+    "sha256": "a1d0f7888ee87bb47be362135be6f5bfc77a0277b8b3d21095c32d3ad19dff13"
+  },
+  {
+    "group": "九把武器",
+    "title": "06 大剑 · 1阶段",
+    "name": "应该用大剑将躯干劈开时…",
+    "key": "RienWeapon06Ultragreatsword",
+    "source": "RienWeapon06Ultragreatsword/RienWeapon06Ultragreatsword_#142.png",
+    "file": "九把武器/06 大剑 · 1阶段.png",
+    "size": "128×128",
+    "sha256": "fabd5237b07243369b3bf99c775bdf83d68355b6d80215dc264d8fcf3ddd7c03"
+  },
+  {
+    "group": "九把武器",
+    "title": "06 大剑 · 2阶段",
+    "name": "应该用大剑将躯干劈开时…（2阶段）",
+    "key": "RienWeapon06Ultragreatsword2phase",
+    "source": "RienWeapon06Ultragreatsword2phase/RienWeapon06Ultragreatsword2phase_#87.png",
+    "file": "九把武器/06 大剑 · 2阶段.png",
+    "size": "128×128",
+    "sha256": "6562d86fc26c6a406fae0e2c5e106a3c26a89d006953046e041d18fc8102789e"
+  },
+  {
+    "group": "九把武器",
+    "title": "07 长枪 · 1阶段",
+    "name": "应该用长枪刺穿一个20英寸的洞时…",
+    "key": "RienWeapon07Lance",
+    "source": "RienWeapon07Lance/RienWeapon07Lance.png",
+    "file": "九把武器/07 长枪 · 1阶段.png",
+    "size": "128×128",
+    "sha256": "83a710f6451e43d778a39444df22ac8400f20bbae711a9a21d6cc512f2c89ef1"
+  },
+  {
+    "group": "九把武器",
+    "title": "07 长枪 · 2阶段",
+    "name": "应该用长枪刺穿一个20英寸的洞时…（2阶段）",
+    "key": "RienWeapon07Lance2phase",
+    "source": "RienWeapon07Lance2phase/RienWeapon07Lance2phase_#44.png",
+    "file": "九把武器/07 长枪 · 2阶段.png",
+    "size": "128×128",
+    "sha256": "32ff8aa9dfb68c5a8dab1e5bb5c896cd2fe0d5541073aed2a9fe3416ae2a2ca5"
+  },
+  {
+    "group": "九把武器",
+    "title": "08 鞭子 · 1阶段",
+    "name": "应该用鞭子抽落上万块肉时…",
+    "key": "RienWeapon08Chain",
+    "source": "RienWeapon08Chain/RienWeapon08Chain_#193.png",
+    "file": "九把武器/08 鞭子 · 1阶段.png",
+    "size": "128×128",
+    "sha256": "d64d59fa6bdf364e4ae4dc46bc95929c5de43f489ffc733e2fdd9024bf726e95"
+  },
+  {
+    "group": "九把武器",
+    "title": "08 鞭子 · 2阶段",
+    "name": "应该用鞭子抽落上万块肉时…（2阶段）",
+    "key": "RienWeapon08Chain2phase",
+    "source": "RienWeapon08Chain2phase/RienWeapon08Chain2phase.png",
+    "file": "九把武器/08 鞭子 · 2阶段.png",
+    "size": "128×128",
+    "sha256": "de19be2cec086d040ae28fa1c80f409753dceb7114a3d08b57fc15e6545fe571"
+  },
+  {
+    "group": "九把武器",
+    "title": "09 镰刀 · 1阶段",
+    "name": "应该用镰刀…像某人一般沿着空间斩裂时…",
+    "key": "RienWeapon09Scythe",
+    "source": "RienWeapon09Scythe/RienWeapon09Scythe_#119.png",
+    "file": "九把武器/09 镰刀 · 1阶段.png",
+    "size": "128×128",
+    "sha256": "c82631682445086fc9fccf310e4fe2ec9f9690786d96c433d2dddea821a1a2d5"
+  },
+  {
+    "group": "九把武器",
+    "title": "09 镰刀 · 2阶段",
+    "name": "应该用镰刀…像某人一般沿着空间斩裂时…（2阶段）",
+    "key": "RienWeapon09Scythe2phase",
+    "source": "RienWeapon09Scythe2phase/RienWeapon09Scythe2phase_#131.png",
+    "file": "九把武器/09 镰刀 · 2阶段.png",
+    "size": "128×128",
+    "sha256": "a3b24e4cb0d072bc430d118760912d671557399b7eb4f5714e9f452119637559"
+  },
+  {
+    "group": "通用状态",
+    "title": "伤害弱化",
+    "name": "伤害弱化",
+    "key": "AttackDmgDown",
+    "source": "AttackDmgDown/AttackDmgDown_#3009.png",
+    "file": "通用状态/伤害弱化.png",
+    "size": "94×128",
+    "sha256": "4979a8ee1088c20b014a626edea67de6d09d5aad50a767df0f0a79ed6b2e0705"
+  },
+  {
+    "group": "通用状态",
+    "title": "伤害强化",
+    "name": "伤害强化",
+    "key": "AttackDmgUp",
+    "source": "AttackDmgUp/AttackDmgUp_#3344.png",
+    "file": "通用状态/伤害强化.png",
+    "size": "94×127",
+    "sha256": "c43a3a89318b4befd61b5e0bae7f00ad615c9ab17784973ea01b9eda7f9e2533"
+  },
+  {
+    "group": "通用状态",
+    "title": "呼吸法",
+    "name": "呼吸法",
+    "key": "Breath",
+    "source": "Breath/Breath.png",
+    "file": "通用状态/呼吸法.png",
+    "size": "105×128",
+    "sha256": "2cdbb8ffdb3c14fa8724398d316d7e56d31618071745ec81c8dd10773d307430"
+  },
+  {
+    "group": "通用状态",
+    "title": "威力提升",
+    "name": "威力提升",
+    "key": "ResultEnhancement",
+    "source": "ResultEnhancement/ResultEnhancement_#3626.png",
+    "file": "通用状态/威力提升.png",
+    "size": "106×128",
+    "sha256": "e39b9eb39e857bb833aaeb28f8b7ae9b900b41be49fda4de2c6f63e77f64965b"
+  },
+  {
+    "group": "通用状态",
+    "title": "威力降低",
+    "name": "威力降低",
+    "key": "ResultReduction",
+    "source": "ResultReduction/ResultReduction_#3213.png",
+    "file": "通用状态/威力降低.png",
+    "size": "109×128",
+    "sha256": "4e328cb99500e8647e9b4551b4872f8851e459ed38b63d1bf34114016b3e9aa9"
+  },
+  {
+    "group": "通用状态",
+    "title": "守护",
+    "name": "守护",
+    "key": "Protection",
+    "source": "Protection/Protection_#2637.png",
+    "file": "通用状态/守护.png",
+    "size": "113×128",
+    "sha256": "9c004dd81b9ea350f7f6b832b9199c0066edf15a2ba23fa4b548413eaea49d50"
+  },
+  {
+    "group": "通用状态",
+    "title": "心（通用）",
+    "name": "心（通用）",
+    "key": "Sin_Default",
+    "source": "Sin_Default/Sin_Default_#4042.png",
+    "file": "通用状态/心（通用）.png",
+    "size": "107×128",
+    "sha256": "abe1e479e0a0e4b942ed0b9673693dc026d10910600738bfc4675c28654d1ca1"
+  },
+  {
+    "group": "通用状态",
+    "title": "拼点威力提升",
+    "name": "拼点威力提升",
+    "key": "ParryingResultUp",
+    "source": "ParryingResultUp/ParryingResultUp_#2625.png",
+    "file": "通用状态/拼点威力提升.png",
+    "size": "128×128",
+    "sha256": "c3ad163f0f412ba7f32f13993768be5ef0b38de71417f94cd6a57b3c7757c2cc"
+  },
+  {
+    "group": "通用状态",
+    "title": "易损",
+    "name": "易损",
+    "key": "Vulnerable",
+    "source": "Vulnerable/Vulnerable.png",
+    "file": "通用状态/易损.png",
+    "size": "113×128",
+    "sha256": "7a2e94ec9290635211945842e9f34d35c1b4083f008e23b2e1491912e50f1ebc"
+  },
+  {
+    "group": "通用状态",
+    "title": "束缚",
+    "name": "束缚",
+    "key": "Binding",
+    "source": "Binding/Binding_#3690.png",
+    "file": "通用状态/束缚.png",
+    "size": "104×128",
+    "sha256": "f726177fbd72e0bc897a696a9011580dea43a2f0b0b1f73466ac5ddf938b4898"
+  },
+  {
+    "group": "通用状态",
+    "title": "沉沦",
+    "name": "沉沦",
+    "key": "Sinking",
+    "source": "Sinking/Sinking.png",
+    "file": "通用状态/沉沦.png",
+    "size": "106×128",
+    "sha256": "24734e9dab71c6afc926d7723e87cd7f01f173a5d2d871c6f3cbbb8cf40d6dd4"
+  },
+  {
+    "group": "通用状态",
+    "title": "流血",
+    "name": "流血",
+    "key": "Laceration",
+    "source": "Laceration/Laceration.png",
+    "file": "通用状态/流血.png",
+    "size": "105×128",
+    "sha256": "428915f8ca8d782716c5bb43e4ef879b7177189fd0fc68d1218b380dee67d5c6"
+  },
+  {
+    "group": "通用状态",
+    "title": "破裂",
+    "name": "破裂",
+    "key": "Burst",
+    "source": "Burst/Burst.png",
+    "file": "通用状态/破裂.png",
+    "size": "107×128",
+    "sha256": "b78be494892d4f5370f4460b0c28399248ca23b913a4d9c2bf532a7a6d67ea0a"
+  },
+  {
+    "group": "通用状态",
+    "title": "震颤",
+    "name": "震颤",
+    "key": "Vibration",
+    "source": "Vibration/Vibration_#3175.png",
+    "file": "通用状态/震颤.png",
+    "size": "121×128",
+    "sha256": "1652492b842b50daf9a59816460b7847d0146c42d381de516f4640b9489c8495"
+  },
+  {
+    "group": "通用状态",
+    "title": "麻痹",
+    "name": "麻痹",
+    "key": "Paralysis",
+    "source": "Paralysis/Paralysis.png",
+    "file": "通用状态/麻痹.png",
+    "size": "98×128",
+    "sha256": "2c78b9883eec3d29690f120cc991d3e43de4d70c2dd84fda1c2e7571b7da1c97"
+  },
+  {
+    "group": "同场其他状态",
+    "title": "Gebura之刃",
+    "name": "Gebura之刃",
+    "key": "Gebura_Reinforcement",
+    "source": "Gebura_Reinforcement/Gebura_Reinforcement_#221.png",
+    "file": "同场其他状态/Gebura之刃.png",
+    "size": "114×128",
+    "sha256": "8d5dceb886e908e02bf6aeb883d6003566bc59705848d7b7c73a3555111a0041"
+  },
+  {
+    "group": "同场其他状态",
+    "title": "Malkuth的统治-不完全显现",
+    "name": "Malkuth的统治-不完全显现",
+    "key": "Malkuth_Imperfect",
+    "source": "Malkuth_Imperfect/Malkuth_Imperfect_#4002.png",
+    "file": "同场其他状态/Malkuth的统治-不完全显现.png",
+    "size": "128×128",
+    "sha256": "5b95f927c2e798d5fd6f444afc6640c14bbf137271153f84290cb8de8c712fa7"
+  },
+  {
+    "group": "同场其他状态",
+    "title": "广域乱射",
+    "name": "广域乱射",
+    "key": "WideAreaRampage",
+    "source": "WideAreaRampage/WideAreaRampage.png",
+    "file": "同场其他状态/广域乱射.png",
+    "size": "128×127",
+    "sha256": "1638f9a94de29a4cda27203bbe8ab45dc9667fa5645f7fadc6783a6873d5b8e2"
+  },
+  {
+    "group": "同场其他状态",
+    "title": "血缘【けつえん】",
+    "name": "血缘【けつえん】",
+    "key": "Ryoshu_RienBattle_1Phase",
+    "source": "Ryoshu_RienBattle_1Phase/Ryoshu_RienBattle_1Phase.png",
+    "file": "同场其他状态/血缘【けつえん】.png",
+    "size": "126×128",
+    "sha256": "940d853a226d7fc763550a813c3e6d5fefac0de4fb8bd72999e33afbebf5ce80"
+  },
+  {
+    "group": "同场其他状态",
+    "title": "连血缘【れんけつえん】",
+    "name": "连血缘【れんけつえん】",
+    "key": "Ryoshu_RienBattle_2Phase",
+    "source": "Ryoshu_RienBattle_2Phase/Ryoshu_RienBattle_2Phase_#59.png",
+    "file": "同场其他状态/连血缘【れんけつえん】.png",
+    "size": "128×128",
+    "sha256": "0f769badd32a7614143fdc8a39f09a4bbdf65ff0633929f0e80e5e252db25e5f"
+  }
+]

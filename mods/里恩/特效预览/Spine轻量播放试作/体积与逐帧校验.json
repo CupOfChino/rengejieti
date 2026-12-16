@@ -1,0 +1,17 @@
+{
+  "original": 72397953,
+  "reference": "4e26c8e7a41403bea26ef631fce635c618b9febc1bb86717145685ed03649a88",
+  "frames": 248,
+  "sourcePng": 25380366,
+  "unchangedPng": 28878335,
+  "correction": 10618228,
+  "peak": 162,
+  "changed": 9973330,
+  "abs": 18874094,
+  "exact": 248,
+  "rig": 1016848,
+  "package": 40534768,
+  "sameContainerReference": 54258701,
+  "runtime": 7901,
+  "packageSha256": "9de70092c47b4946eea427fcf129356c7cb5ffb800d7234accf8fa653617c49b"
+}

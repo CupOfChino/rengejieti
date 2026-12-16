@@ -1,0 +1,46 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 97264016,
+      "Name": {
+        "TarKey": "bus97264.Buff.97264016.Name",
+        "SheetKey": "",
+        "InputText": "沉沦",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "bus97264.Buff.97264016.Des",
+        "SheetKey": "",
+        "InputText": "<color=#EE827B>[受到攻击时]</color> 按受击前的层数结算，数值向上取整。\n1～10层时，理智损失为层数的1/4，消耗1层。\n超过10层时，理智损失为层数的1/3，消耗3层。\n<color=#EE827B>[无理智系统时]</color> 改为受到等量伤害。\n<color=#BFA4EB>[战斗结束时]</color> 移除。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "bus97264_sinking"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 2,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "FxPlayType": 0,
+      "PlayFxInBattle": true,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": [],
+      "LayerCount": {
+        "Value": "1"
+      },
+      "OverrideInitLayer": true,
+      "InitLayer": 1,
+      "MaxLayer": 0,
+      "IconPath": "UI/Textures/Icon/Buff/bus97264_sinking"
+    }
+  }
+}

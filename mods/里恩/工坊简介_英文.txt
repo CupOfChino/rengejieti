@@ -1,0 +1,14 @@
+[limbus] Rien - Companion Preview
+As usual, the companion comes first.
+
+I want to get Rien’s reception as close to the original as I can. I’ve seen a really faithful take on it in Slay the Spire 2, and now I want to have a go at it myself. No ETA yet. Work keeps me pretty busy, so I’ll be taking my time with this one.
+
+I haven’t done a proper balance pass. I mostly copied the numbers from Limbus Company and even buffed a few things along the way. So yes, you might see a single hammer swing deal a ridiculous 40 or 50 damage. Those numbers are still up in the air. I’ll give them a proper balance pass before the final release.
+
+And wow, does Rien have a lot of moves. The animations and effects nearly did me and the AI in. Even with all the practice we got working on Valencina, this took almost a week, and we still haven’t recreated everything. I wish I’d found a reference that matched every move for every weapon to its effects. No such luck. This’ll have to do for now. I’ll keep filling in the missing moves and smoothing out the awkward transitions as I go.
+
+If you run into bugs or have ideas for improving this preview, please leave a comment!
+
+I’ll be putting Valencina on the back burner for a while, apart from the odd balance tweak. As for Vergilius and the Cockroach Emperor, I’ll think about it. Maybe I’ll get to them if I have the time. Of course, it’d be great if somebody made those mods for the Workshop. Imagine how nice it’d be to just write a compatibility patch and plug them right in :)
+
+Have fun, everyone~

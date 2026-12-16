@@ -1,0 +1,46 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 886152,
+      "Name": {
+        "TarKey": "rien.partner.886152.Name",
+        "SheetKey": "",
+        "InputText": "灼烧着的伤口",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "rien.partner.886152.Des",
+        "SheetKey": "",
+        "InputText": "不可驱散。受到的所有伤害-40%。以自身为目标的行动获得1颗惩罚骰。\n<color=#55D8EF>[获得时]</color> 所有人类敌人进行一次理智检定，失败则陷入<color=#D196C7>恐慌</color>。\n<color=#55D8EF>[回合开始时]</color> 获得6层[[buff:97264006]]<color=#EABA6D>攻击等级提升</color>和6层[[buff:97264013]]<color=#EE827B>防御等级降低</color>。\n<color=#55D8EF>[回合开始时]</color> 获得1层[[buff:103]]<color=#E76160>流血</color>和1层[[buff:104]]<color=#F35D50>燃烧</color>。这两种状态每次各造成1点伤害，且不会致死。\n<color=#B48559><i>那把刀接近时，伤口便无法愈合，曾被刀气的热度烧焦的肉将再度被烤熟。</i></color>",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "rien_buff_886152"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 1,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": false,
+      "FxPlayType": 0,
+      "PlayFxInBattle": true,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": [],
+      "LayerCount": {
+        "Value": "1"
+      },
+      "OverrideInitLayer": true,
+      "InitLayer": 1,
+      "MaxLayer": 1,
+      "IconPath": "UI/Textures/Icon/Buff/rien_buff_886152"
+    }
+  }
+}

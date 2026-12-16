@@ -1,0 +1,28 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 886148,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "rien.partner.886148.title",
+        "SheetKey": "",
+        "InputText": "",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "rien.partner.886148.Localization_Des",
+        "SheetKey": "",
+        "InputText": "",
+        "Characteristic": null
+      },
+      "BuffsLink": [],
+      "Terms": [],
+      "CreateEvent": null,
+      "WakeEvent": null
+    }
+  }
+}

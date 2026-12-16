@@ -1,0 +1,51 @@
+{
+  "Data": {
+    "__type": "MOD.MythicalItemData,Assembly-CSharp",
+    "value": {
+      "Icon": "UI/Textures/Icon/MythologicalObj/rien_staff",
+      "IconReference": {
+        "ReferenceType": 1005,
+        "Key": "rien_staff"
+      },
+      "ProjectionIcon": "UI/Textures/Icon/MythologicalObj/rien_staff",
+      "ProjectionIconReference": {
+        "ReferenceType": 1005,
+        "Key": "rien_staff"
+      },
+      "Index": 886361,
+      "ItemId": -442395637,
+      "Localization_Name": {
+        "TarKey": "rien.partner.886361.MythName",
+        "SheetKey": "",
+        "InputText": "遗落的神谕",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "rien.partner.886111.MythDes",
+        "SheetKey": "",
+        "InputText": "<color=#B48559><i>由通过电波传达指令的都市之神赫尔墨斯所赐的最强的武器，同时也是诅咒。</i></color>",
+        "Characteristic": null
+      },
+      "Localization_Effct": {
+        "TarKey": "rien.partner.886361.MythEffect",
+        "SheetKey": "",
+        "InputText": "斗殴+10，最大体力+5。\n呼吸法与沉沦每层增伤2.5%、\n减伤5%，上限25%与50%。\n开战全敌沉沦、全友呼吸法各5层。\n命中各加1层，每回合各限3层。\n被闪避时不触发普通反击。\n装备在其他栏，里恩可作双手武器。",
+        "Characteristic": null
+      },
+      "TriggerEven": {
+        "TriggerTiming": 0,
+        "UIChange": 506,
+        "Opts": [
+          {
+            "__type": "MOD.MythicalItemEven.AddExtraOption,Assembly-CSharp",
+            "ItemList": [
+              -442395637
+            ],
+            "_baseKey": "886361"
+          }
+        ]
+      },
+      "DefaultUnLock": false
+    }
+  }
+}

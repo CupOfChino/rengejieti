@@ -1,0 +1,108 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace RienPartner
+{
+    // 屋顶规则只读回合快照。二阶段从换相当轮开始计 1。
+    internal static class RoofRules
+    {
+        internal const int Daughter=886134,Counter=886133,Replica=886130;
+        internal static bool RoomOnly(int id)=>id==Daughter||id is >=886321 and <=886333;
+        internal static int HermesCap(int round)=>round<=2?8:9;
+        internal static int Floor(int max)=>(int)(((long)max*55+50)/100);
+        internal static int Version(bool open,int hp,int max)=>!open?0:(long)hp*4<=max?2:1;
+        internal static int Slots(int opposition,bool special)=>special?1:opposition>3?opposition+1:3;
+        // 只在转阶段的普通槽分配完成后取一次值。强力技临时独槽不改这个数。
+        internal static int SecondSlots(int locked,int investigators)=>locked>0?locked:Math.Max(3,investigators);
+        internal static bool Fill(bool open,int round,int lastCast)=>
+            round>=(lastCast>0?lastCast+4:open?4:5);
+        internal static bool Addicted(int round)=>round>0&&round%2==0;
+        // 0 代表不足，4 代表女儿。三槽容不下完整表时保留末槽反击，多余槽重复第三张攻击。
+        static readonly int[][] Rows={new[]{2,2},new[]{3,1},new[]{3,2,1},new[]{3,3,2},new[]{3,3,1},new[]{3,3,3},new[]{4,3,3,3}};
+        internal static int Card(bool open,int round,bool addicted,int index,int slots){
+            if(slots>1&&index==slots-1)return 0;
+            var row=Rows[open&&addicted?6:(open?3:0)+(Math.Max(1,round)-1)%3];
+            if(index>=2&&row.Length==2)return 0;
+            return row[Math.Min(index,2)];
+        }
+        // 仅在开战和转阶段各选一次。优先非良秀，同槽时先选速度快的。
+        internal static int ExtraSlot(bool open,(bool lead,int speed,int slots)[] party)=>
+            Enumerable.Range(0,party.Length).OrderBy(i=>party[i].lead)
+                .ThenBy(i=>open?party[i].slots:0).ThenByDescending(i=>party[i].speed).DefaultIfEmpty(-1).First();
+        // 每个主动攻击槽只接受一次改向。标记者即使最快也排在所有非标记者之后。
+        internal static int[] Redirect(int count,int mark,int speed,IEnumerable<(int actor,int speed)> attacks,int lead=-1,bool locked=false){
+            var result=Enumerable.Repeat(mark,count).ToArray();
+            int i=0;
+            foreach(var attack in attacks.Where(p=>p.actor!=mark&&p.speed>speed&&(!locked||p.actor!=lead))
+                .OrderByDescending(p=>p.actor==lead).ThenByDescending(p=>p.speed).Take(count))
+                result[i++]=attack.actor;
+            return result;
+        }
+        // 召唤单位只参与指令选敌。是否单独入场只在开战时判定一次。
+        internal static bool Companion(bool self,bool summon,bool living)=>!self&&!summon&&living;
+        internal static bool Share(bool investigator,bool lead,bool solo)=>investigator&&(!lead||solo);
+        internal static bool IssueBlade(int round,bool company)=>round==1||company;
+        internal static bool OrderCandidate(bool lead,bool first,bool open,int hp)=>!lead&&(first||!open||hp>1);
+        internal sealed class Reward {
+            public bool Started,Spent;
+            int shieldRound=-1,hitRound=-1,poise,sinking;
+            internal int Guard(int hp,int amount,int round){
+                if(amount>=0||hp<1)return amount;
+                if(Spent)return shieldRound==round?0:amount;
+                if(amount> -hp)return amount;
+                Spent=true;shieldRound=round;
+                return 1-hp;
+            }
+            internal (bool sink,bool breathe) Hit(int round,bool liveTarget){
+                if(hitRound!=round){hitRound=round;sinking=poise=0;}
+                bool sink=liveTarget&&sinking<3,breathe=poise<3;
+                if(sink)sinking++;
+                if(breathe)poise++;
+                return (sink,breathe);
+            }
+        }
+        internal static (int amount,bool spend) GuardHp(int hp,int amount,bool saved,bool blood,bool eligible,int stock){
+            if(amount>=0)return (amount,false);
+            if(saved)return (0,false);
+            if(hp+amount>0)return (amount,false);
+            if(blood)return (Math.Min(0,1-hp),false);
+            return eligible&&stock>0?(Math.Min(0,1-hp),true):(amount,false);
+        }
+        internal static int Bonus(bool open,int layers,bool marked)=>
+            layers>=9?(open?500:300):marked?Math.Max(0,layers)*(open?50:25):0;
+        internal static int Guard(int blessing,int karma)=>Math.Max(0,Math.Min(9,blessing)-karma/20);
+        internal static int HealthStage(int hp,int max)=>(long)hp*100<=(long)max*75?3:
+            (long)hp*100<=(long)max*85?2:(long)hp*100<=(long)max*95?1:0;
+        internal static (int stage,int blessing,int debt) Unlock(int round,int stage,int blessing,int hp,int max){
+            int fromHp=HealthStage(hp,max);
+            int floor=round>=4?2:round>=1?1:0;
+            int next=Math.Max(Math.Max(stage,blessing/3),Math.Max(floor,fromHp));
+            // 同轮跨越血线和保底回合只补一次，正常靠指令加护晋级时差额为零。
+            int grant=next>stage?Math.Max(0,3*next-blessing):0;
+            return (next,blessing+grant,10*grant);
+        }
+        internal static int Inherit(int karma,int debt)=>Math.Min(200,karma+debt+10);
+        internal static bool Completed(bool open,int stage,bool markedHit,int hits,bool used,bool kill,bool markedKill)=>
+            open?markedKill:stage switch {0=>markedHit,1=>markedHit||hits>=4,2=>used,_=>kill};
+        internal static (int sanity,int blessing,int karma,int power) Settle(bool open,int stage,bool done,bool used,int blessing){
+            if(open)return done?(7,Math.Min(9,blessing+1),0,0):
+                (0,Math.Max(0,blessing-(used?3:1)),used?15:10,2);
+            if(done)return (5,Math.Max(blessing,Math.Min(Math.Min(9,(stage+1)*3),blessing+3)),0,0);
+            return (0,Math.Min(9,blessing+(stage==0?1:0)),blessing>=9?0:8,1);
+        }
+        internal static bool NewSkill(ref int bits,int skill){
+            if(skill>=886121&&skill<=886129)return Rules.TryDraw(ref bits,skill-886121);
+            if(skill==Daughter||skill==Counter)return Rules.TryDraw(ref bits,skill==Daughter?9:10);
+            return false;
+        }
+        internal static int[] Missing(int bits,Func<double> next){
+            var result=new int[2];
+            for(int i=0;i<result.Length;i++){
+                result[i]=Rules.CounterWeapon(bits,next());
+                bits|=1<<result[i];
+            }
+            return result;
+        }
+    }
+}

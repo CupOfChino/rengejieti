@@ -1,0 +1,46 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 886356,
+      "Name": {
+        "TarKey": "rien.partner.roof.886356.name",
+        "SheetKey": "",
+        "InputText": "伤害弱化",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "rien.partner.roof.886356.desc",
+        "SheetKey": "",
+        "InputText": "本回合每层造成的伤害-10%（最多-100%）。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "rien_roof_886356"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 2,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "FxPlayType": 0,
+      "PlayFxInBattle": true,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": [],
+      "LayerCount": {
+        "Value": "1"
+      },
+      "OverrideInitLayer": true,
+      "InitLayer": 1,
+      "MaxLayer": 10,
+      "IconPath": "UI/Textures/Icon/Buff/rien_roof_886356"
+    }
+  }
+}

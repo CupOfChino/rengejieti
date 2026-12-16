@@ -1,0 +1,1572 @@
+{
+  "lines": [
+    {
+      "id": "9SV-BAT17-22",
+      "file": "01 自动播报/Furioso 就绪/9SV-BAT17-22 Replica 初次.ogg",
+      "text": "是啊，这一天……终究还是来了。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 134711（像Furioso的技能-1阶段 强力技能）初次准备就绪时，台词",
+      "seconds": 5.44
+    },
+    {
+      "id": "9SV-BAT17-23",
+      "file": "01 自动播报/Furioso 就绪/9SV-BAT17-23 Replica 再次.ogg",
+      "text": "女儿。你知道的吧？预测，是没有意义的。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 134711（像Furioso的技能-1阶段 强力技能）非初次准备就绪时，台词",
+      "seconds": 6.6834
+    },
+    {
+      "id": "9SV-BAT17-31",
+      "file": "01 自动播报/Furioso 就绪/9SV-BAT17-31 Crescendo 初次.ogg",
+      "text": "无需踏上旅途，这里就是你该待的地狱不是吗。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 134811（像Furioso的技能-2阶段 强力技能）初次准备就绪时，台词",
+      "seconds": 4.0686
+    },
+    {
+      "id": "9SV-BAT17-32",
+      "file": "01 自动播报/Furioso 就绪/9SV-BAT17-32 Crescendo 再次.ogg",
+      "text": "这奈落就是你该待的地方。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 134811（像Furioso的技能-2阶段 强力技能）非初次准备就绪时，台词",
+      "seconds": 2.3863
+    },
+    {
+      "id": "9SV-BAT17-32-01",
+      "file": "01 自动播报/Furioso 就绪/9SV-BAT17-32-01 Crescendo 再次.ogg",
+      "text": "这奈落就是你该待的地方。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 134811（像Furioso的技能-2阶段 强力技能）非初次准备就绪时，台词",
+      "seconds": 2.7886
+    },
+    {
+      "id": "9SV-BAT17-35",
+      "file": "01 自动播报/Furioso 就绪/9SV-BAT17-35 Lacrimosa.ogg",
+      "text": "这是无法被斩断的，女儿。……你不能擅自斩断它。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 134812（像Furioso的技能-2阶段 非常强力的技能）准备就绪时，台词",
+      "seconds": 5.3851
+    },
+    {
+      "id": "9SV-BAT17-35-01",
+      "file": "01 自动播报/Furioso 就绪/9SV-BAT17-35-01 Lacrimosa.ogg",
+      "text": "这是无法被斩断的，女儿。……你不能擅自斩断它。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 134812（像Furioso的技能-2阶段 非常强力的技能）准备就绪时，台词",
+      "seconds": 5.5223
+    },
+    {
+      "id": "9SV-BAT17-10",
+      "file": "01 自动播报/代行报数/9SV-BAT17-10 一.ogg",
+      "text": "一。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 解放（层数为9时，下回合Furioso）0 -> 1时",
+      "seconds": 0.704
+    },
+    {
+      "id": "9SV-BAT17-11",
+      "file": "01 自动播报/代行报数/9SV-BAT17-11 二.ogg",
+      "text": "二。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 解放（层数为9时，下回合Furioso）1 -> 2时",
+      "seconds": 0.6034
+    },
+    {
+      "id": "9SV-BAT17-12",
+      "file": "01 自动播报/代行报数/9SV-BAT17-12 三(trois).ogg",
+      "text": "三(trois)。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 解放（层数为9时，下回合Furioso）2 -> 3时",
+      "seconds": 0.7131
+    },
+    {
+      "id": "9SV-BAT17-13",
+      "file": "01 自动播报/代行报数/9SV-BAT17-13 四.ogg",
+      "text": "四。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 解放（层数为9时，下回合Furioso）3 -> 4时",
+      "seconds": 0.6583
+    },
+    {
+      "id": "9SV-BAT17-14",
+      "file": "01 自动播报/代行报数/9SV-BAT17-14 五.ogg",
+      "text": "五。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 解放（层数为9时，下回合Furioso）4 -> 5时",
+      "seconds": 0.6949
+    },
+    {
+      "id": "9SV-BAT17-15",
+      "file": "01 自动播报/代行报数/9SV-BAT17-15 六(six).ogg",
+      "text": "六(six)。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 解放（层数为9时，下回合Furioso）5 -> 6时",
+      "seconds": 0.8503
+    },
+    {
+      "id": "9SV-BAT17-16",
+      "file": "01 自动播报/代行报数/9SV-BAT17-16 七。还剩二.ogg",
+      "text": "七。还剩二。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 解放（层数为9时，下回合Furioso）6 -> 7时",
+      "seconds": 1.7189
+    },
+    {
+      "id": "9SV-BAT17-17",
+      "file": "01 自动播报/代行报数/9SV-BAT17-17 八。还剩一.ogg",
+      "text": "八。还剩一。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 解放（层数为9时，下回合Furioso）7 -> 8时",
+      "seconds": 1.7737
+    },
+    {
+      "id": "9SV-BAT17-18",
+      "file": "01 自动播报/代行报数/9SV-BAT17-18 九(Neuf)。完成.ogg",
+      "text": "九(Neuf)。完成。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 解放（层数为9时，下回合Furioso）8 -> 9时",
+      "seconds": 1.7737
+    },
+    {
+      "id": "9SV-BAT17-03",
+      "file": "01 自动播报/解放/9SV-BAT17-03 无我梦中.ogg",
+      "text": "无我梦中。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 回合结束，获得解放-I 时",
+      "seconds": 1.5634
+    },
+    {
+      "id": "9SV-BAT17-04",
+      "file": "01 自动播报/解放/9SV-BAT17-04 阿鼻叫唤.ogg",
+      "text": "阿鼻叫唤。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 回合结束，获得解放-II 时",
+      "seconds": 1.3806
+    },
+    {
+      "id": "9SV-BAT17-05",
+      "file": "01 自动播报/解放/9SV-BAT17-05 支离灭裂.ogg",
+      "text": "支离灭裂。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 回合结束，获得解放-III 时",
+      "seconds": 1.3806
+    },
+    {
+      "id": "9SV-BAT17-33",
+      "file": "02 技能语音/Crescendo/9SV-BAT17-33 活在被定制的人生中的愚蠢之人.ogg",
+      "text": "活在被定制的人生中的愚蠢之人。那正是你。也是我啊。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 134811（像Furioso的技能-2阶段 强力技能）使用时，台词 1",
+      "seconds": 6.0069
+    },
+    {
+      "id": "9SV-BAT17-34",
+      "file": "02 技能语音/Crescendo/9SV-BAT17-34 事到如今你已经无法自由地活下.ogg",
+      "text": "事到如今你已经无法自由地活下去了。就算你逃跑，神的兵卒也会来追捕你。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 134811（像Furioso的技能-2阶段 强力技能）使用时，台词 2",
+      "seconds": 6.4549
+    },
+    {
+      "id": "9SV-BAT17-36",
+      "file": "02 技能语音/Lacrimosa/9SV-BAT17-36 女儿。别怨恨我。一码归一码.ogg",
+      "text": "女儿。别怨恨我。一码归一码。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 134812（像Furioso的技能-2阶段 非常强力的技能）使用时，台词 1",
+      "seconds": 5.4034
+    },
+    {
+      "id": "9SV-BAT17-36-01",
+      "file": "02 技能语音/Lacrimosa/9SV-BAT17-36-01 女儿。别怨恨我。一码归一码.ogg",
+      "text": "女儿。别怨恨我。一码归一码。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 134812（像Furioso的技能-2阶段 非常强力的技能）使用时，台词 1",
+      "seconds": 6.2903
+    },
+    {
+      "id": "9SV-BAT17-37",
+      "file": "02 技能语音/Lacrimosa/9SV-BAT17-37 只有揭开天空……把那些想带走.ogg",
+      "text": "只有揭开天空……把那些想带走我女儿的东西统统清除。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 134812（像Furioso的技能-2阶段 非常强力的技能）使用时，台词 2",
+      "seconds": 5.5497
+    },
+    {
+      "id": "9SV-BAT17-37-01",
+      "file": "02 技能语音/Lacrimosa/9SV-BAT17-37-01 只有揭开天空……把那些想带走.ogg",
+      "text": "只有揭开天空……把那些想带走我女儿的东西统统清除。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 134812（像Furioso的技能-2阶段 非常强力的技能）使用时，台词 2",
+      "seconds": 4.7086
+    },
+    {
+      "id": "9SV-BAT17-24",
+      "file": "02 技能语音/Replica/9SV-BAT17-24 你没有离开的理由，女儿。因为.ogg",
+      "text": "你没有离开的理由，女儿。因为你已经，忘记了一切，失去了一切。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 134711（像Furioso的技能-1阶段 强力技能）攻击时，台词 1",
+      "seconds": 5.3029
+    },
+    {
+      "id": "9SV-BAT17-24-01",
+      "file": "02 技能语音/Replica/9SV-BAT17-24-01 你没有离开的理由，女儿。因为.ogg",
+      "text": "你没有离开的理由，女儿。因为你已经，忘记了一切，失去了一切。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 134711（像Furioso的技能-1阶段 强力技能）攻击时，台词 1",
+      "seconds": 5.4034
+    },
+    {
+      "id": "9SV-BAT17-25",
+      "file": "02 技能语音/Replica/9SV-BAT17-25 出路只有一条。那就是让你来到.ogg",
+      "text": "出路只有一条。那就是让你来到这里的，回家的路。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 134711（像Furioso的技能-1阶段 强力技能）攻击时，台词 2",
+      "seconds": 6.5006
+    },
+    {
+      "id": "9SV-BAT17-19",
+      "file": "02 技能语音/一阶段/9SV-BAT17-19 134707 用长矛刺穿心脏，再倒吊起来.ogg",
+      "text": "用长矛刺穿心脏，再倒吊起来。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 134707 （有点强力的技能1）使用时",
+      "seconds": 2.6697
+    },
+    {
+      "id": "9SV-BAT17-20",
+      "file": "02 技能语音/一阶段/9SV-BAT17-20 134708 挥动钝器，在千钧重压之下被碾.ogg",
+      "text": "挥动钝器，在千钧重压之下被碾碎。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 134708 （有点强力的技能2）使用时",
+      "seconds": 2.8069
+    },
+    {
+      "id": "9SV-BAT17-21",
+      "file": "02 技能语音/一阶段/9SV-BAT17-21 134709 用剑猛烈啄刺，撕碎吞噬.ogg",
+      "text": "用剑猛烈啄刺，撕碎吞噬。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 134709 （有点强力的技能3）使用时",
+      "seconds": 2.1486
+    },
+    {
+      "id": "9SV-BAT17-28",
+      "file": "02 技能语音/二阶段/9SV-BAT17-28 134807 将冻结的血液，缓缓缠绕.ogg",
+      "text": "将冻结的血液，缓缓缠绕。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 134807 （有点强力的技能1）使用时",
+      "seconds": 2.2126
+    },
+    {
+      "id": "9SV-BAT17-29",
+      "file": "02 技能语音/二阶段/9SV-BAT17-29 134808 无声地鼓掌，无言地斩下.ogg",
+      "text": "无声地鼓掌，无言地斩下。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 134808 （有点强力的技能2）使用时",
+      "seconds": 2.944
+    },
+    {
+      "id": "9SV-BAT17-30",
+      "file": "02 技能语音/二阶段/9SV-BAT17-30 134809 以锋利之刃，如落叶的香气、瀑.ogg",
+      "text": "以锋利之刃，如落叶的香气、瀑布的轰鸣般哭泣吧。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 134809 （有点强力的技能3）使用时",
+      "seconds": 3.4926
+    },
+    {
+      "id": "9SV-BAT17-01",
+      "file": "03 剧情与反应/其他/9SV-BAT17-01 ……如果就这么放你走，你大概.ogg",
+      "text": "……如果就这么放你走，你大概永远也不会再回家吧。即使阻止你离开的脚步，我也依旧一无所剩。不过……总比被空虚的后悔绞入心脏更好吧？哈。很好，那我们开始吧。",
+      "source": "S950I1.assets.bank",
+      "description": "食指父辈 关卡开始时",
+      "seconds": 34.4229
+    },
+    {
+      "id": "9SV-BAT17-06-01",
+      "file": "03 剧情与反应/其他/9SV-BAT17-06-01.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 1.4903
+    },
+    {
+      "id": "9SV-BAT17-06",
+      "file": "03 剧情与反应/其他/9SV-BAT17-06.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 1.4171
+    },
+    {
+      "id": "9SV-BAT17-07",
+      "file": "03 剧情与反应/其他/9SV-BAT17-07 你的习惯我全都一清二楚.ogg",
+      "text": "你的习惯我全都一清二楚。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 与良秀拼点 初次拼点胜利时",
+      "seconds": 2.2309
+    },
+    {
+      "id": "9SV-BAT17-08",
+      "file": "03 剧情与反应/其他/9SV-BAT17-08 就连那副模样，也依然如此美丽.ogg",
+      "text": "就连那副模样，也依然如此美丽啊。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 与良秀拼点 初次使良秀陷入换乱时",
+      "seconds": 2.8983
+    },
+    {
+      "id": "9SV-BAT17-09",
+      "file": "03 剧情与反应/其他/9SV-BAT17-09 哈哈哈。挺厉害的嘛？.ogg",
+      "text": "哈哈哈。挺厉害的嘛？",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 与良秀拼点 初次拼点失败时",
+      "seconds": 3.1634
+    },
+    {
+      "id": "9SV-BAT17-38",
+      "file": "03 剧情与反应/其他/9SV-BAT17-38 那命运，并不是你的命运。所以.ogg",
+      "text": "那命运，并不是你的命运。所以从那里逃出来吧，良秀(Yoshihide)。",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "食指父辈 击倒良秀 玩家战败时",
+      "seconds": 9.1611
+    },
+    {
+      "id": "9SV-BAT17-26-1",
+      "file": "03 剧情与反应/摘面具/9SV-BAT17-26-1 这处伤口……没有治愈的必要.ogg",
+      "text": "这处伤口……没有治愈的必要。",
+      "source": "S950I2.assets.bank",
+      "description": "食指父辈 [2阶段过渡演出(脱下假面)]",
+      "seconds": 3.7669
+    },
+    {
+      "id": "9SV-BAT17-26-2",
+      "file": "03 剧情与反应/摘面具/9SV-BAT17-26-2 既然一旦你回到家，这伤口最终.ogg",
+      "text": "既然一旦你回到家，这伤口最终还是会再次变得灼热……",
+      "source": "S950I2.assets.bank",
+      "description": "食指父辈 [2阶段过渡演出(脱下假面)]",
+      "seconds": 4.8
+    },
+    {
+      "id": "9SV-BAT17-26-3",
+      "file": "03 剧情与反应/摘面具/9SV-BAT17-26-3 那么，倒不如习惯它.ogg",
+      "text": "那么，倒不如习惯它。",
+      "source": "S950I2.assets.bank",
+      "description": "食指父辈 [2阶段过渡演出(脱下假面)]",
+      "seconds": 2.2674
+    },
+    {
+      "id": "9SV-BAT17-26-4",
+      "file": "03 剧情与反应/摘面具/9SV-BAT17-26-4 …….ogg",
+      "text": "……",
+      "source": "S950I2.assets.bank",
+      "description": "摘面具过渡",
+      "seconds": 0.9691
+    },
+    {
+      "id": "9SV-BAT17-26-5",
+      "file": "03 剧情与反应/摘面具/9SV-BAT17-26-5 女儿啊，只要你留下就好。如此.ogg",
+      "text": "女儿啊，只要你留下就好。如此一来，蜘蛛巢就不会消失。",
+      "source": "S950I2.assets.bank",
+      "description": "食指父辈 [2阶段过渡演出(脱下假面)]",
+      "seconds": 6.9303
+    },
+    {
+      "id": "9SV-BAT17-26-6",
+      "file": "03 剧情与反应/摘面具/9SV-BAT17-26-6 所以……不要走.ogg",
+      "text": "所以……不要走。",
+      "source": "S950I2.assets.bank",
+      "description": "食指父辈 [2阶段过渡演出(脱下假面)]",
+      "seconds": 2.5509
+    },
+    {
+      "id": "indexfather_showsq_0",
+      "file": "04 战斗音效/演出 showsq/indexfather_showsq_0.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 3.0224
+    },
+    {
+      "id": "indexfather_showsq_1",
+      "file": "04 战斗音效/演出 showsq/indexfather_showsq_1.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.9104
+    },
+    {
+      "id": "indexfather_showsq_2",
+      "file": "04 战斗音效/演出 showsq/indexfather_showsq_2.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 0.907
+    },
+    {
+      "id": "indexfather_showsq_3",
+      "file": "04 战斗音效/演出 showsq/indexfather_showsq_3.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 3.3664
+    },
+    {
+      "id": "indexfather_showsq_4",
+      "file": "04 战斗音效/演出 showsq/indexfather_showsq_4.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 0.9576
+    },
+    {
+      "id": "indexfather_showsq_5",
+      "file": "04 战斗音效/演出 showsq/indexfather_showsq_5.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 3.1544
+    },
+    {
+      "id": "indexfather_showsq_6",
+      "file": "04 战斗音效/演出 showsq/indexfather_showsq_6.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.5256
+    },
+    {
+      "id": "indexfather_showsq_7",
+      "file": "04 战斗音效/演出 showsq/indexfather_showsq_7.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 0.895
+    },
+    {
+      "id": "indexfather_showsq_8",
+      "file": "04 战斗音效/演出 showsq/indexfather_showsq_8.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 0.8181
+    },
+    {
+      "id": "indexfather_showsq_9",
+      "file": "04 战斗音效/演出 showsq/indexfather_showsq_9.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.0434
+    },
+    {
+      "id": "indexfather_sq_1",
+      "file": "04 战斗音效/演出 sq/indexfather_sq_1.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.9404
+    },
+    {
+      "id": "indexfather_sq_2",
+      "file": "04 战斗音效/演出 sq/indexfather_sq_2.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.2617
+    },
+    {
+      "id": "indexfather_sq_3",
+      "file": "04 战斗音效/演出 sq/indexfather_sq_3.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.458
+    },
+    {
+      "id": "indexfather_sq_4",
+      "file": "04 战斗音效/演出 sq/indexfather_sq_4.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 2.0893
+    },
+    {
+      "id": "indexfather_sq_5",
+      "file": "04 战斗音效/演出 sq/indexfather_sq_5.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 2.0715
+    },
+    {
+      "id": "indexfather_sq_6-1",
+      "file": "04 战斗音效/演出 sq/indexfather_sq_6-1.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.7291
+    },
+    {
+      "id": "indexfather_sq_6-2",
+      "file": "04 战斗音效/演出 sq/indexfather_sq_6-2.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.9323
+    },
+    {
+      "id": "indexfather_sq_6",
+      "file": "04 战斗音效/演出 sq/indexfather_sq_6.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.725
+    },
+    {
+      "id": "indexfather_sq2_1",
+      "file": "04 战斗音效/演出 sq2/indexfather_sq2_1.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 7.4939
+    },
+    {
+      "id": "indexfather_sq2_2",
+      "file": "04 战斗音效/演出 sq2/indexfather_sq2_2.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.7727
+    },
+    {
+      "id": "indexfather_sq2_3",
+      "file": "04 战斗音效/演出 sq2/indexfather_sq2_3.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 3.1055
+    },
+    {
+      "id": "indexfather_sq2_4",
+      "file": "04 战斗音效/演出 sq2/indexfather_sq2_4.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 5.6339
+    },
+    {
+      "id": "indexfather_sq2_5",
+      "file": "04 战斗音效/演出 sq2/indexfather_sq2_5.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.259
+    },
+    {
+      "id": "indexfather_1_0",
+      "file": "04 战斗音效/组 01/indexfather_1_0.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.9309
+    },
+    {
+      "id": "indexfather_1_1-1",
+      "file": "04 战斗音效/组 01/indexfather_1_1-1.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.3042
+    },
+    {
+      "id": "indexfather_1_1-2",
+      "file": "04 战斗音效/组 01/indexfather_1_1-2.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 3.1336
+    },
+    {
+      "id": "indexfather_1_2",
+      "file": "04 战斗音效/组 01/indexfather_1_2.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 2.5565
+    },
+    {
+      "id": "indexfather_1_3",
+      "file": "04 战斗音效/组 01/indexfather_1_3.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 3.1336
+    },
+    {
+      "id": "indexfather_1_4-1",
+      "file": "04 战斗音效/组 01/indexfather_1_4-1.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 2.0716
+    },
+    {
+      "id": "indexfather_2_1",
+      "file": "04 战斗音效/组 02/indexfather_2_1.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 3.1336
+    },
+    {
+      "id": "indexfather_2_2-1-01",
+      "file": "04 战斗音效/组 02/indexfather_2_2-1-01.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.9156
+    },
+    {
+      "id": "indexfather_2_2-1-02",
+      "file": "04 战斗音效/组 02/indexfather_2_2-1-02.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 2.3171
+    },
+    {
+      "id": "indexfather_2_2-1",
+      "file": "04 战斗音效/组 02/indexfather_2_2-1.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.6169
+    },
+    {
+      "id": "indexfather_2_2-2",
+      "file": "04 战斗音效/组 02/indexfather_2_2-2.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 2.6606
+    },
+    {
+      "id": "indexfather_2_3",
+      "file": "04 战斗音效/组 02/indexfather_2_3.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 2.5565
+    },
+    {
+      "id": "indexfather_3_1",
+      "file": "04 战斗音效/组 03/indexfather_3_1.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.4167
+    },
+    {
+      "id": "indexfather_3_2",
+      "file": "04 战斗音效/组 03/indexfather_3_2.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.7098
+    },
+    {
+      "id": "indexfather_3_3-1",
+      "file": "04 战斗音效/组 03/indexfather_3_3-1.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.3344
+    },
+    {
+      "id": "indexfather_3_5",
+      "file": "04 战斗音效/组 03/indexfather_3_5.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.7058
+    },
+    {
+      "id": "indexfather_3_6-1",
+      "file": "04 战斗音效/组 03/indexfather_3_6-1.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.857
+    },
+    {
+      "id": "indexfather_3_6-2",
+      "file": "04 战斗音效/组 03/indexfather_3_6-2.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 2.7454
+    },
+    {
+      "id": "indexfather_4_1-1",
+      "file": "04 战斗音效/组 04/indexfather_4_1-1.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 2.599
+    },
+    {
+      "id": "indexfather_4_1-2",
+      "file": "04 战斗音效/组 04/indexfather_4_1-2.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 2.6195
+    },
+    {
+      "id": "indexfather_4_1",
+      "file": "04 战斗音效/组 04/indexfather_4_1.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 2.497
+    },
+    {
+      "id": "indexfather_4_3",
+      "file": "04 战斗音效/组 04/indexfather_4_3.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 3.335
+    },
+    {
+      "id": "indexfather_5_1",
+      "file": "04 战斗音效/组 05/indexfather_5_1.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 3.185
+    },
+    {
+      "id": "indexfather_5_3",
+      "file": "04 战斗音效/组 05/indexfather_5_3.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 3.0518
+    },
+    {
+      "id": "indexfather_6_1",
+      "file": "04 战斗音效/组 06/indexfather_6_1.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 2.4456
+    },
+    {
+      "id": "indexfather_6_3-1",
+      "file": "04 战斗音效/组 06/indexfather_6_3-1.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 2.0715
+    },
+    {
+      "id": "indexfather_6_3-2",
+      "file": "04 战斗音效/组 06/indexfather_6_3-2.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 3.4921
+    },
+    {
+      "id": "indexfather_7_1",
+      "file": "04 战斗音效/组 07/indexfather_7_1.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.9747
+    },
+    {
+      "id": "indexfather_7_2",
+      "file": "04 战斗音效/组 07/indexfather_7_2.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.7281
+    },
+    {
+      "id": "indexfather_7_3",
+      "file": "04 战斗音效/组 07/indexfather_7_3.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 2.4131
+    },
+    {
+      "id": "indexfather_8_1",
+      "file": "04 战斗音效/组 08/indexfather_8_1.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.6905
+    },
+    {
+      "id": "indexfather_8_2",
+      "file": "04 战斗音效/组 08/indexfather_8_2.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.9393
+    },
+    {
+      "id": "indexfather_8_3",
+      "file": "04 战斗音效/组 08/indexfather_8_3.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 2.781
+    },
+    {
+      "id": "indexfather_9_1",
+      "file": "04 战斗音效/组 09/indexfather_9_1.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.4167
+    },
+    {
+      "id": "indexfather_9_2",
+      "file": "04 战斗音效/组 09/indexfather_9_2.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.7098
+    },
+    {
+      "id": "indexfather_9_3-1",
+      "file": "04 战斗音效/组 09/indexfather_9_3-1.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.3344
+    },
+    {
+      "id": "indexfather_9_5",
+      "file": "04 战斗音效/组 09/indexfather_9_5.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.7057
+    },
+    {
+      "id": "indexfather_9_6-1",
+      "file": "04 战斗音效/组 09/indexfather_9_6-1.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.857
+    },
+    {
+      "id": "indexfather_9_6-2",
+      "file": "04 战斗音效/组 09/indexfather_9_6-2.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 2.387
+    },
+    {
+      "id": "indexfather_p_1",
+      "file": "04 战斗音效/被动 p/indexfather_p_1.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 3.1336
+    },
+    {
+      "id": "indexfather_p_2",
+      "file": "04 战斗音效/被动 p/indexfather_p_2.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 2.5565
+    },
+    {
+      "id": "indexfather_p_3",
+      "file": "04 战斗音效/被动 p/indexfather_p_3.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 2.7047
+    },
+    {
+      "id": "indexfather_p_4",
+      "file": "04 战斗音效/被动 p/indexfather_p_4.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 3.3072
+    },
+    {
+      "id": "indexfather_p_5",
+      "file": "04 战斗音效/被动 p/indexfather_p_5.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 3.1851
+    },
+    {
+      "id": "indexfather_p_6",
+      "file": "04 战斗音效/被动 p/indexfather_p_6.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 2.4086
+    },
+    {
+      "id": "indexfather_p_7",
+      "file": "04 战斗音效/被动 p/indexfather_p_7.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.9402
+    },
+    {
+      "id": "indexfather_p_8",
+      "file": "04 战斗音效/被动 p/indexfather_p_8.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.8851
+    },
+    {
+      "id": "indexfather_p_9",
+      "file": "04 战斗音效/被动 p/indexfather_p_9.ogg",
+      "text": "",
+      "source": "SFX_10.assets.bank",
+      "description": "",
+      "seconds": 1.3955
+    },
+    {
+      "id": "9SV-BAT17-BR1-1-01",
+      "file": "05 战斗短音/BR1/9SV-BAT17-BR1-1-01.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.3657
+    },
+    {
+      "id": "9SV-BAT17-BR1-1-02",
+      "file": "05 战斗短音/BR1/9SV-BAT17-BR1-1-02.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.576
+    },
+    {
+      "id": "9SV-BAT17-BR1-1-03",
+      "file": "05 战斗短音/BR1/9SV-BAT17-BR1-1-03.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.576
+    },
+    {
+      "id": "9SV-BAT17-BR1-1-04",
+      "file": "05 战斗短音/BR1/9SV-BAT17-BR1-1-04.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.5943
+    },
+    {
+      "id": "9SV-BAT17-BR1-1",
+      "file": "05 战斗短音/BR1/9SV-BAT17-BR1-1.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.6126
+    },
+    {
+      "id": "9SV-BAT17-BR1-2-01",
+      "file": "05 战斗短音/BR1/9SV-BAT17-BR1-2-01.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.4206
+    },
+    {
+      "id": "9SV-BAT17-BR1-2-02",
+      "file": "05 战斗短音/BR1/9SV-BAT17-BR1-2-02.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.4389
+    },
+    {
+      "id": "9SV-BAT17-BR1-2-03",
+      "file": "05 战斗短音/BR1/9SV-BAT17-BR1-2-03.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.5943
+    },
+    {
+      "id": "9SV-BAT17-BR1-2-04",
+      "file": "05 战斗短音/BR1/9SV-BAT17-BR1-2-04.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.4937
+    },
+    {
+      "id": "9SV-BAT17-BR1-2",
+      "file": "05 战斗短音/BR1/9SV-BAT17-BR1-2.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.576
+    },
+    {
+      "id": "9SV-BAT17-BR1-3-01",
+      "file": "05 战斗短音/BR1/9SV-BAT17-BR1-3-01.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.448
+    },
+    {
+      "id": "9SV-BAT17-BR1-3-02",
+      "file": "05 战斗短音/BR1/9SV-BAT17-BR1-3-02.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.5943
+    },
+    {
+      "id": "9SV-BAT17-BR1-3-03",
+      "file": "05 战斗短音/BR1/9SV-BAT17-BR1-3-03.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.5669
+    },
+    {
+      "id": "9SV-BAT17-BR1-3",
+      "file": "05 战斗短音/BR1/9SV-BAT17-BR1-3.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.448
+    },
+    {
+      "id": "9SV-BAT17-BR2-1-01",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-1-01.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.7406
+    },
+    {
+      "id": "9SV-BAT17-BR2-1-02",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-1-02.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.7131
+    },
+    {
+      "id": "9SV-BAT17-BR2-1-03",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-1-03.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.6583
+    },
+    {
+      "id": "9SV-BAT17-BR2-1-04",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-1-04.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.9143
+    },
+    {
+      "id": "9SV-BAT17-BR2-1-05",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-1-05.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.5029
+    },
+    {
+      "id": "9SV-BAT17-BR2-1",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-1.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.6309
+    },
+    {
+      "id": "9SV-BAT17-BR2-2-01",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-2-01.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.8046
+    },
+    {
+      "id": "9SV-BAT17-BR2-2-02",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-2-02.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.4937
+    },
+    {
+      "id": "9SV-BAT17-BR2-2-03",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-2-03.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.7497
+    },
+    {
+      "id": "9SV-BAT17-BR2-2-04",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-2-04.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.6583
+    },
+    {
+      "id": "9SV-BAT17-BR2-2-05",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-2-05.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.6034
+    },
+    {
+      "id": "9SV-BAT17-BR2-2",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-2.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.6766
+    },
+    {
+      "id": "9SV-BAT17-BR2-3-01",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-3-01.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.3017
+    },
+    {
+      "id": "9SV-BAT17-BR2-3-02",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-3-02.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.2103
+    },
+    {
+      "id": "9SV-BAT17-BR2-3-03",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-3-03.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.256
+    },
+    {
+      "id": "9SV-BAT17-BR2-3-04",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-3-04.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.3109
+    },
+    {
+      "id": "9SV-BAT17-BR2-3-05",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-3-05.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.5486
+    },
+    {
+      "id": "9SV-BAT17-BR2-3",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-3.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.2651
+    },
+    {
+      "id": "9SV-BAT17-BR2-4-01",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-4-01.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.4846
+    },
+    {
+      "id": "9SV-BAT17-BR2-4-02",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-4-02.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.5851
+    },
+    {
+      "id": "9SV-BAT17-BR2-4-03",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-4-03.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.5029
+    },
+    {
+      "id": "9SV-BAT17-BR2-4-04",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-4-04.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.384
+    },
+    {
+      "id": "9SV-BAT17-BR2-4",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-4.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.4023
+    },
+    {
+      "id": "9SV-BAT17-BR2-5-01",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-5-01.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.6217
+    },
+    {
+      "id": "9SV-BAT17-BR2-5-02",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-5-02.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.4571
+    },
+    {
+      "id": "9SV-BAT17-BR2-5-03",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-5-03.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.512
+    },
+    {
+      "id": "9SV-BAT17-BR2-5-04",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-5-04.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.5303
+    },
+    {
+      "id": "9SV-BAT17-BR2-5-05",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-5-05.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.7771
+    },
+    {
+      "id": "9SV-BAT17-BR2-5",
+      "file": "05 战斗短音/BR2/9SV-BAT17-BR2-5.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.6309
+    },
+    {
+      "id": "9SV-BAT17-BR3-1-01",
+      "file": "05 战斗短音/BR3/9SV-BAT17-BR3-1-01.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.6126
+    },
+    {
+      "id": "9SV-BAT17-BR3-1-02",
+      "file": "05 战斗短音/BR3/9SV-BAT17-BR3-1-02.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.7497
+    },
+    {
+      "id": "9SV-BAT17-BR3-1-03",
+      "file": "05 战斗短音/BR3/9SV-BAT17-BR3-1-03.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.4754
+    },
+    {
+      "id": "9SV-BAT17-BR3-1-04",
+      "file": "05 战斗短音/BR3/9SV-BAT17-BR3-1-04.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.3566
+    },
+    {
+      "id": "9SV-BAT17-BR3-1-05",
+      "file": "05 战斗短音/BR3/9SV-BAT17-BR3-1-05.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.6674
+    },
+    {
+      "id": "9SV-BAT17-BR3-1-06",
+      "file": "05 战斗短音/BR3/9SV-BAT17-BR3-1-06.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.3474
+    },
+    {
+      "id": "9SV-BAT17-BR3-1-07",
+      "file": "05 战斗短音/BR3/9SV-BAT17-BR3-1-07.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.4663
+    },
+    {
+      "id": "9SV-BAT17-BR3-1-08",
+      "file": "05 战斗短音/BR3/9SV-BAT17-BR3-1-08.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.9783
+    },
+    {
+      "id": "9SV-BAT17-BR3-1",
+      "file": "05 战斗短音/BR3/9SV-BAT17-BR3-1.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.4846
+    },
+    {
+      "id": "9SV-BAT17-BR3-2-01",
+      "file": "05 战斗短音/BR3/9SV-BAT17-BR3-2-01.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.5029
+    },
+    {
+      "id": "9SV-BAT17-BR3-2-02",
+      "file": "05 战斗短音/BR3/9SV-BAT17-BR3-2-02.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.8503
+    },
+    {
+      "id": "9SV-BAT17-BR3-2-03",
+      "file": "05 战斗短音/BR3/9SV-BAT17-BR3-2-03.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.512
+    },
+    {
+      "id": "9SV-BAT17-BR3-2-04",
+      "file": "05 战斗短音/BR3/9SV-BAT17-BR3-2-04.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.4114
+    },
+    {
+      "id": "9SV-BAT17-BR3-2-05",
+      "file": "05 战斗短音/BR3/9SV-BAT17-BR3-2-05.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.4389
+    },
+    {
+      "id": "9SV-BAT17-BR3-2-06",
+      "file": "05 战斗短音/BR3/9SV-BAT17-BR3-2-06.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.5029
+    },
+    {
+      "id": "9SV-BAT17-BR3-2-07",
+      "file": "05 战斗短音/BR3/9SV-BAT17-BR3-2-07.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.4023
+    },
+    {
+      "id": "9SV-BAT17-BR3-2-08",
+      "file": "05 战斗短音/BR3/9SV-BAT17-BR3-2-08.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.4297
+    },
+    {
+      "id": "9SV-BAT17-BR3-2",
+      "file": "05 战斗短音/BR3/9SV-BAT17-BR3-2.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.512
+    },
+    {
+      "id": "9SV-BAT17-BR4-1-01",
+      "file": "05 战斗短音/BR4/9SV-BAT17-BR4-1-01.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.7406
+    },
+    {
+      "id": "9SV-BAT17-BR4-1-02",
+      "file": "05 战斗短音/BR4/9SV-BAT17-BR4-1-02.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.5577
+    },
+    {
+      "id": "9SV-BAT17-BR4-1-03",
+      "file": "05 战斗短音/BR4/9SV-BAT17-BR4-1-03.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 1.0697
+    },
+    {
+      "id": "9SV-BAT17-BR4-1",
+      "file": "05 战斗短音/BR4/9SV-BAT17-BR4-1.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.7497
+    },
+    {
+      "id": "9SV-BAT17-BR4-2-01",
+      "file": "05 战斗短音/BR4/9SV-BAT17-BR4-2-01.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.5486
+    },
+    {
+      "id": "9SV-BAT17-BR4-2-02",
+      "file": "05 战斗短音/BR4/9SV-BAT17-BR4-2-02.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.4754
+    },
+    {
+      "id": "9SV-BAT17-BR4-2-03",
+      "file": "05 战斗短音/BR4/9SV-BAT17-BR4-2-03.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.5486
+    },
+    {
+      "id": "9SV-BAT17-BR4-2",
+      "file": "05 战斗短音/BR4/9SV-BAT17-BR4-2.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.6309
+    },
+    {
+      "id": "9SV-BAT17-BR5-1-01",
+      "file": "05 战斗短音/BR5/9SV-BAT17-BR5-1-01.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.4846
+    },
+    {
+      "id": "9SV-BAT17-BR5-1-02",
+      "file": "05 战斗短音/BR5/9SV-BAT17-BR5-1-02.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.4571
+    },
+    {
+      "id": "9SV-BAT17-BR5-1-03",
+      "file": "05 战斗短音/BR5/9SV-BAT17-BR5-1-03.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.4937
+    },
+    {
+      "id": "9SV-BAT17-BR5-1",
+      "file": "05 战斗短音/BR5/9SV-BAT17-BR5-1.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.6126
+    },
+    {
+      "id": "9SV-BAT17-BR5-2-01",
+      "file": "05 战斗短音/BR5/9SV-BAT17-BR5-2-01.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.5486
+    },
+    {
+      "id": "9SV-BAT17-BR5-2-02",
+      "file": "05 战斗短音/BR5/9SV-BAT17-BR5-2-02.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.5394
+    },
+    {
+      "id": "9SV-BAT17-BR5-2-03",
+      "file": "05 战斗短音/BR5/9SV-BAT17-BR5-2-03.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.5577
+    },
+    {
+      "id": "9SV-BAT17-BR5-2",
+      "file": "05 战斗短音/BR5/9SV-BAT17-BR5-2.ogg",
+      "text": "",
+      "source": "Voice_Default_S7_3.assets.bank",
+      "description": "",
+      "seconds": 0.3474
+    },
+    {
+      "id": "rien_order_clear",
+      "file": "04 战斗音效/指令/指令完成 CLEAR.ogg",
+      "text": "",
+      "source": "https://www.bilibili.com/video/BV1xLfsBxEK8/",
+      "description": "指令完成时的传呼机音效，仅使用原视频最后一次完整播放，4.830–6.290 秒。",
+      "seconds": 1.46
+    }
+  ]
+}

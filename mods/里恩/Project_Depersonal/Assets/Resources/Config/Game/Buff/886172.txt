@@ -1,0 +1,46 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 886172,
+      "Name": {
+        "TarKey": "rien.partner.886172.Name",
+        "SheetKey": "",
+        "InputText": "用锥将肺贯穿时…",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "rien.partner.886172.Des",
+        "SheetKey": "",
+        "InputText": "锥｜敏捷＋斗殴联合检定｜1d4\n<color=#A8E96D>[命中时]</color> 施加2层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B48559><i>「若是在需要横向挥斩的时候拿到这个，我就会冷汗直流。这跟我完全合不来。」</i></color>",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "rien_buff_886172"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 1,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "FxPlayType": 0,
+      "PlayFxInBattle": true,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": [],
+      "LayerCount": {
+        "Value": "1"
+      },
+      "OverrideInitLayer": true,
+      "InitLayer": 1,
+      "MaxLayer": 1,
+      "IconPath": "UI/Textures/Icon/Buff/rien_buff_886172"
+    }
+  }
+}

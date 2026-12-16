@@ -40,7 +40,14 @@ namespace BusCombat
         public const int TremorId = 97264001, ScorchTremorId = 97264002, TremorBurstId = 97264003;
         public const int AttackUpId = 97264004, ProtectionId = 97264005, AttackLevelId = 97264006;
         public const int HasteId = 97264007, BindId = 97264008, PowerDownId = 97264009, BreathId = 97264010;
-        public const int BurnId = 104, StunnedId = 101;
+        public const int AttackLevelDownId = 97264011, DefenceLevelId = 97264012, DefenceLevelDownId = 97264013, PowerUpId = 97264014;
+        public const int StrongId = 97264015, SinkingId = 97264016, VulnerableId = 97264017, ShinId = 97264018, KarmaId = 97264019;
+        public const int RuptureId = 97264020, ClashPowerUpId = 97264021, ClashPowerDownId = 97264022;
+        public const int WeakId = 97264023, EnduranceId = 97264024, DisarmId = 97264025;
+        public const int ChargeId = 97264026, SupportDefenseId = 97264027;
+        public const int LastId = SupportDefenseId;
+        // 流血、烧伤复用原生流血与燃烧，按原生叠层规则添加。
+        public const int BleedId = 103, BurnId = 104, StunnedId = 101;
 
         internal static bool CanHit(BattleRole role) => role?.Data != null && !role.IsDeath && !role.IsEscape && !role.IsRemoved;
         public static int Layers(BattleRole role, int id)
@@ -53,7 +60,14 @@ namespace BusCombat
         public static async Task Grant(BattleRole source, BattleRole target, int id, int count = 1,
             bool showChangeTip = true, object[] arguments = null)
         {
-            if (id < TremorId || id > BreathId) throw new ArgumentOutOfRangeException(nameof(id));
+            if (id is BleedId or BurnId)
+            {
+                if (BattleHelper.IsInBattle)
+                    for (int i = 0; i < count && CanHit(target); i++)
+                        await target.AddBuff(source, id, showChangeTip, arguments);
+                return;
+            }
+            if (id < TremorId || id > LastId) throw new ArgumentOutOfRangeException(nameof(id));
             if (count <= 0 || !CanHit(target) || !BattleHelper.IsInBattle) return;
             if (id == TremorBurstId)
             {

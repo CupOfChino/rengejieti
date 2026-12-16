@@ -8,7 +8,7 @@ namespace BusCombat
     internal static class BusRuleWrapping
     {
         private const char Open = '\u2063', Close = '\u2064';
-        private const string Slot = "<color=#FE02FD01>M</color>\u2060";
+        private const string Slot = "<color=#49EC8E01>M</color>\u2060";
         private const string Closing = "，。；：、！？）》】」％%,.;:!?)]";
         private const string Opening = "（《【「(";
         private static readonly Regex Tokens = new Regex(

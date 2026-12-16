@@ -1,0 +1,46 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 97264020,
+      "Name": {
+        "TarKey": "bus97264.Buff.97264020.Name",
+        "SheetKey": "",
+        "InputText": "破裂",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "bus97264.Buff.97264020.Des",
+        "SheetKey": "",
+        "InputText": "<color=#FFA15E>[被命中时]</color> 按命中前层数结算真实伤害，向上取整。\n1～10层时，受到层数1/4的真实伤害，消耗1层。\n超过10层时，受到层数1/3的真实伤害，消耗3层。\n<color=#BFA4EB>[战斗结束时]</color> 移除。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "bus97264_rupture"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 2,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "FxPlayType": 0,
+      "PlayFxInBattle": true,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": [],
+      "LayerCount": {
+        "Value": "1"
+      },
+      "OverrideInitLayer": true,
+      "InitLayer": 1,
+      "MaxLayer": 0,
+      "IconPath": "UI/Textures/Icon/Buff/bus97264_rupture"
+    }
+  }
+}

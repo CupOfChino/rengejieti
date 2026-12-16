@@ -9,6 +9,13 @@ using MOD;
 // 由角色插件在自己的攻击结算里调用。这个类不注册全局补丁，也不绑定任何现有角色。
 public static class AdvancedRules
 {
+    // 在 BusApi.Register 之前调用一次。仅指定角色的普通攻击额外 +1 点、+2.5%。
+    public static void AddDamageRule(BusProfile profile, int actorId)
+    {
+        profile.DamageBonus = step => step.IsOrdinaryAttack && step.Source.Data?.ConfigId == actorId
+            ? (1, 25) : default;
+    }
+
     // 一次来袭对每个目标只 new 一个 DodgeWindow，同一判定下的各段共用。
     // 直接伤害、范围攻击、追加伤害等入口都要在首次产生效果前走到这里。
     public static async Task ResolveContact(DodgeWindow window, BattleRole from, BattleRole to,

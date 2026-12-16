@@ -1,0 +1,38 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 886340,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "rien.partner.roof.886340.title",
+        "SheetKey": "",
+        "InputText": "指令之意",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "rien.partner.roof.886340.desc",
+        "SheetKey": "",
+        "InputText": "<color=#55D8EF>[回合开始时]</color> 按解放阶段获得一条指令。\n未解放　[[buff:886350]]<color=#79DFFF>指令【终端】I</color>\n[[buff:886163]]<color=#79DFFF>解放I</color>　[[buff:886351]]<color=#79DFFF>指令【终端】II</color>\n[[buff:886164]]<color=#79DFFF>解放II</color>　[[buff:886352]]<color=#79DFFF>指令【终端】III</color>\n[[buff:886165]]<color=#79DFFF>解放III</color>　[[buff:886353]]<color=#79DFFF>指令【终端】IV</color>\n<color=#55D8EF>[回合开始时]</color> 随机标记良秀以外的1名敌人为[[buff:886153]]<color=#62B9FF>食指的指令对象</color>。只剩良秀时改为指定良秀。\n优先攻击指令对象。目标失效时优先转向体力最低的其他敌人。\n<color=#EE827B>[对抗失败时]</color> 对指令对象仍能发起攻击，伤害-90%，可被闪避。\n每层[[buff:886154]]<color=#79DFFF>指令加护</color>使对指令对象的伤害+2.5%（至多+20%）。9层时改为对全体+30%。\n<color=#B48559><i>您希望我组建家庭吗。\n「我怎么会和你这样的丈夫，有如此命中注定的邂逅呢。」</i></color>",
+        "Characteristic": null
+      },
+      "BuffsLink": [
+        886350,
+        886163,
+        886351,
+        886164,
+        886352,
+        886165,
+        886353,
+        886153,
+        886154
+      ],
+      "Terms": [],
+      "CreateEvent": null,
+      "WakeEvent": null
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 886310,
+      "Name": {
+        "TarKey": "rien.partner.roof.886310.name",
+        "SheetKey": "",
+        "InputText": "血缘【けつえん】",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "rien.partner.roof.886310.desc",
+        "SheetKey": "",
+        "InputText": "有其他非召唤友方存活时，体力不会降至1点以下。\n无法撤退。\n<color=#79CAD7>[对抗时]</color> 成功区间+10。\n<color=#B48559><i>为掌控天杀星刀-阿赖耶识而制作的，良秀独一无二的刀鞘。于不灭的烈火之中所锻造的，阿赖耶的E.G.O。</i></color>",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "rien_roof_886310"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 1,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "FxPlayType": 0,
+      "PlayFxInBattle": true,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": [],
+      "LayerCount": {
+        "Value": "1"
+      },
+      "OverrideInitLayer": true,
+      "InitLayer": 1,
+      "MaxLayer": 1,
+      "IconPath": "UI/Textures/Icon/Buff/rien_roof_886310"
+    }
+  }
+}

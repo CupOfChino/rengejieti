@@ -1,0 +1,158 @@
+<!doctype html><meta charset="utf-8"><title>屋顶终局分层</title>
+<style>body{background:#272329;color:#dab992}canvas{width:290px;vertical-align:middle}button{margin:1em}</style>
+<p>点击名称可保存到 resource/屋顶/终局。构图和演出时间见 finale.cjs。</p>
+<script>
+let g,seed=90501;const pieces={},rand=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);
+function layer(key,w,h,fn){
+ const c=document.createElement('canvas');c.width=w;c.height=h;g=c.getContext('2d');
+ g.lineJoin='round';g.lineCap='round';g.save();fn();g.restore();
+ pieces[key]=c;const b=document.createElement('button');b.textContent=key;
+ b.onclick=()=>{const a=document.createElement('a');a.href=c.toDataURL();a.download=key+'.png';a.click()};
+ document.body.append(b,c)
+}
+function p(d,col,edge,w=1){let a=new Path2D(d);if(col){g.fillStyle=col;g.fill(a)}
+ if(edge){g.lineWidth=w;g.strokeStyle=edge;g.stroke(a)}}
+function l(d,c,w=1){p(d,null,c,w)}
+function gradient(x,y,u,v,...stops){let a=g.createLinearGradient(x,y,u,v);stops.forEach((c,i)=>a.addColorStop(i/(stops.length-1),c));return a}
+function glow(x,y,w,h,c){
+ g.save();g.translate(x,y);g.scale(w,h);let q=g.createRadialGradient(0,0,0,0,0,1);
+ q.addColorStop(0,c);q.addColorStop(1,c.slice(0,7)+'00');g.fillStyle=q;g.fillRect(-1,-1,2,2);g.restore()
+}
+function oval(x,y,w,h,c){g.beginPath();g.ellipse(x,y,w,h,0,0,Math.PI*2);g.fillStyle=c;g.fill()}
+function shine(c,b){g.shadowColor=c;g.shadowBlur=b}
+const ink='#100e16',bg='#27252f',shineCol='#fff5d5',scarlet='#a52c35';
+layer('shade',800,450,()=>{
+ g.translate(400,225);g.scale(400,240);let q=g.createRadialGradient(0,0,.25,0,0,1.23);
+ for(let [t,c] of [[0,'#09071400'],[.43,'#07061419'],[.77,'#03020884'],[1,'#000006f5']])q.addColorStop(t,c);
+ g.fillStyle=q;g.fillRect(-1,-1,2,2)
+});
+layer('standin',255,500,()=>{
+ p('M94 49L98 14 122 4 146 11 163 43 155 63 145 82 149 99 189 120 203 181 229 254 212 269 195 255 174 201 191 335 176 332 181 458 207 477 205 489 144 489 126 300 88 460 108 478 103 491 43 491 67 333 42 354 71 208 57 244 36 267 21 257 41 214 60 128 101 104 109 81Z',ink,'#9a6667',2);
+ p('M104 100L146 91 137 157Z','#dfd8c8');p('M123 104L134 107 135 147 119 120Z','#792631');
+ l('M96 110L86 133 106 139 90 144 130 199 152 150 145 142 168 123 153 107M129 207L130 256 72 276','#61525d',3);
+ p('M90 31L106 10 143 3 156 24 176 34 149 32 112 37 80 45Z','#251b26','#8e6e68',2)
+});
+for(let [k,col] of [['thread','#ff3036'],['beam','#fff8d2']])layer(k,1184,112,()=>{
+ const h=k==='blade'?9:k==='thread'?4:8;
+ glow(592,56,592,50,col+'77');glow(592,56,592,h*2,col+'d7');
+ shine(col,8);p('M1 61 L568 '+(56-h)+' 1183 51 595 '+(56+h)+' Z',k==='thread'?'#ffe7df':'#ffffff');
+
+});
+layer('ash',1080,720,()=>{
+ for(let i=0;i<206;i++){
+  g.save();g.translate(rand()*1080,rand()*720);g.rotate(rand()*3.14);
+  if(i%6===1)glow(0,0,9,8,'#ffa55387');
+  oval(0,0,rand()*3.3,.3+rand()*.65,i%2?'#ffd9a1cd':'#fff9eff1');g.restore()
+ }
+});
+layer('halo',1024,192,()=>{
+ glow(512,96,505,96,'#dfeffffa');shine('#d3edff',11);
+ for(let i=0;i<6;i++){g.beginPath();g.ellipse(512,96,469+i*5,57+i*4,0,0,Math.PI*2);g.strokeStyle=i%3?'#fffbedaa':'white';g.lineWidth=rand()*4;g.stroke()}
+});
+layer('mist',896,192,()=>{
+ for(let i=0;i<350;i++){let x=50+rand()*796;glow(x,116+rand()*49-58,15+rand()*67,8+rand()*65,'#e9f2ff23')}
+});
+layer('gale',1120,280,()=>{
+ shine('#d0e7ff',5);p('M1007 210 C362 319 -226 110 1013 47 C-111 132 431 273 1007 210Z','#fffdf4');
+ p('M67 110 C428 -12 1330 132 893 242 C1271 98 399 33 67 110Z','#fffdf5c5');
+ for(let i=0;i<23;i++){
+  let x=rand()*128-64,y=rand()*63-34;
+  g.save();g.translate(x,y);l('M989 209 C321 300 -151 106 1045 52',i%4?'#f4f9ff6e':'#fcfbff',rand()*3);g.restore()
+ }
+});
+layer('splinters',896,600,()=>{
+ for(let i=0;i<102;i++){
+  g.save();g.translate(448,340);g.scale(1,.71);g.rotate(rand()*Math.PI*2);
+  g.translate(120+rand()*264,0);g.rotate((rand()-.5)*.36);
+  g.scale(.3+rand()**3,rand()+.12);glow(0,0,33,10,'#c5ecff6d');
+  p('M-42 0L-5 -1 13 -4 21 1 7 3Z',i%4?'white':'#fdbb94');g.restore()
+ }
+});
+
+const hair=()=>gradient(207,101,265,465,'#080711','#312636','#130f1c','#241925');
+const cloth=()=>gradient(320,350,128,723,'#efe0c6','#b9a491','#7c625f');
+const red=()=>gradient(300,420,200,751,'#c5393a','#751426','#290f21');
+layer('shore',300,500,()=>{
+ p('M95 451 L106 321 195 323 202 447 194 456 183 456 158 369 142 368 118 462 Z','#714750');
+ p('M107 444L117 444 114 478 76 478 79 471 96 455 94 446ZM185 444L202 444 206 459 225 471 219 481 181 476Z',ink);
+ p('M104 183Q61 197 66 312L52 332L58 346L67 344L77 329L91 250L188 266L224 334L235 331L241 316L216 209L180 177Z',cloth(),ink,3);
+ p('M109 174L188 174Q166 268 224 373Q136 387 69 370Q112 241 109 174Z',red(),ink,3);
+ p('M100 190Q66 182 41 198Q67 170 75 123C89 12 219 49 224 136Q232 172 254 191L205 186L223 203L165 193L141 199L106 194L79 209Z',hair(),'#fff6d7',2);
+ l('M91 110 Q96 148 67 186 M209 119 Q200 163 226 181 M133 115Q128 165 108 181 M132 227L111 356M158 215L168 333','#886f72',2);
+ p('M101 171L64 148L67 173L41 212L92 195Q61 248 1 254Q61 258 96 201L132 221L120 190Z',scarlet);
+});
+function girl(smile){
+ // 黑发的冷色轮廓与红衣暖光分层。两张表情共用五官位置。
+ p('M163 578L170 778L221 778L243 593L278 602L298 776L346 778L360 579Z','#dfac91',ink,5);
+ p('M151 706L231 700L223 774L142 799L97 792L99 776L160 752ZM285 701L358 701L355 749L411 782L409 794L295 797Z',bg,ink,4);
+ p('M178 351Q107 362 108 431L115 455L97 578L83 607L89 638L104 637L125 614L165 485L183 541L338 537L342 478L388 607L392 629L408 636L422 606L406 578L397 452L405 424Q399 363 332 353Z','#e8b69c',ink,5);
+ p('M160 350L224 329L290 329L358 360Q410 374 417 440L349 465L332 426L176 449L155 474L94 436Q108 360 160 350Z',cloth(),ink,5);
+ p('M170 347L200 338L213 373L306 373L313 335L345 345L336 486Q355 555 391 667L290 687L263 681L241 692L113 676Q157 546 164 473Z',red(),ink,5);
+ p('M181 503L335 489L349 519L165 529Z','#2e1824',ink,3);
+ l('M194 534L164 655M314 527L345 643M130 667L235 682L254 669L287 677L375 660M180 369L183 483','#eb916f',3);
+ p('M186 424Q230 414 261 431L310 412L315 469L265 457L232 466L194 458Z','#f3d9b6','#4f2327',4);
+ p('M113 313Q54 295 46 327Q84 262 77 201Q59 75 170 32Q242 0 294 36Q442 51 426 195Q417 288 464 314L401 318L418 350Q345 329 323 350L115 357L76 340L107 325Z',hair(),'#be8e6b',4);
+ p('M149 144Q105 215 154 281Q203 339 254 341Q308 339 356 280L381 168Z',gradient(258,167,258,339,'#ad695c','#f5c49f','#ffe0b9'),ink,5);
+ for(let side of [-1,1]){
+  g.save();g.translate(254+side*62,244);g.scale(side,1);
+  if(smile)l('M-21 0Q3 -25 32 2Q18 -10 -21 0',ink,5);
+  else{
+   p('M-28 0Q2 -22 36 -11Q21 27 -15 15Z','#f6e4c1');
+   oval(0,0,16,18,'#431022');oval(0,4,11,12,'#b12f34');oval(0,-1,6,12,ink);
+   oval(-8,-4,4,4,shineCol);l('M-28 -1Q1 -23 30 -12L37 -16',ink,6)
+  }
+  l('M-21 -31Q-5 -38 26 -33',ink,3);
+  for(let i=0;i<4;i++)l('M'+(12+i*6)+' 22 l-4 6','#ba6554',2);
+  g.restore()
+ }
+ if(smile)p('M230 296Q254 303 280 294Q260 333 230 296Z','#ae5249','#5f2226',3);
+ else l('M242 304L265 303','#6b3c38',3);
+ p('M107 128L195 52L303 52L396 133Q396 287 409 309L383 283L390 333Q348 302 356 198L315 204L295 155L302 205L240 201L226 165L226 204L160 202L158 268Q139 232 126 221L127 317L106 286Z',hair());
+ p('M124 153L137 102L147 146L166 106L179 151L196 124L229 153L288 148L319 111L313 145L335 124L373 141Q296 105 124 153Z','#58405093');
+ l('M147 165L163 196L211 195M257 133L258 194L290 193M358 152L368 223M97 201L103 278M393 144L408 263','#5b4651',3);
+ l('M335 96L390 144M324 112L377 156','#db3333',8);
+ l('M339 94L385 134','#ffd5a3',2);
+}
+layer('child',512,800,()=>girl(false));
+layer('smile',512,800,()=>girl(true));
+layer('father',512,800,()=>{
+ const rim='#ab8d76',shadow='#100f18';
+ p('M86 800L115 558L80 695L19 672L76 330Q80 294 200 254L290 247Q430 291 433 315L465 500L493 673L436 691L380 531L424 800Z',gradient(106,357,456,751,'#332d38','#13111a','#28242c','#100e19'),rim,3);
+ p('M191 262L207 188L307 151L298 249L263 336Z',gradient(210,203,255,305,'#241923','#916452'),ink,5);
+ p('M187 240L252 296L308 228L324 269L267 468L174 277Z',cloth(),ink,4);
+ p('M232 307L251 286L271 309L261 335L285 450L266 493L228 401L242 331Z','#201722',ink,3);
+ l('M194 267L236 316L251 294L270 315L306 252M250 339L260 383','#73626a',3);
+ p('M190 236L140 271L121 318L172 328L142 345L275 553L354 321L328 301L365 287L310 228L266 450Z','#282530','#76646a',3);
+ p('M122 319L140 280L189 250L148 305L202 327L150 343L249 487L155 347L179 326ZM316 278L281 443L309 302L341 321L322 307L358 280Z','#675764');
+ l('M276 553L279 747L249 799M123 395L93 563L99 586L54 649M397 422L438 569L419 606L469 664M124 648L214 635M314 615L364 611','#625865',3);
+ for(let i=0;i<3;i++){oval(267,565+65*i,8,8,'#836d5c');oval(267,565+65*i,5,5,ink)}
+ for(let i=0;i<2;i++)l('M346 350Q396 '+(494+i*54)+' 419 353',i?rim:'#e7cda4',2);
+ oval(343,347,12,12,rim);oval(343,347,9,9,ink);
+ p('M16 670L86 688L78 716L5 703ZM437 689L497 675L502 704L441 723Z',cloth(),ink,5);
+ p('M7 703L69 717L84 761L69 753L52 738L55 775L33 799L13 787L0 736ZM444 719L494 707L512 758L475 799L451 785L462 744L435 770Z',cloth(),ink,4);
+ p('M165 115L196 81L310 96L316 161Q305 209 281 226L236 257L189 227L166 180L153 167Z',gradient(248,133,246,248,'#35212a','#ab7960','#ebbc94'),ink,5);
+ p('M283 140L319 151L305 202L265 236L296 192Z','#533336');
+ p('M164 136L208 127L226 161L266 130L304 124L297 169L255 171L227 183L212 166L181 167Z','#231620bf');
+ l('M180 149L213 151M251 151L284 146','#f8b68a',3);
+ l('M173 136L216 145M247 142L288 128M224 156L217 187L231 191M218 214L251 211',ink,3);
+ p('M161 166L136 148L142 122L118 127L144 89L121 93L170 54L163 32L206 40L242 13L284 23L289 13L325 47L343 38L351 74L371 78L344 97L340 151L317 177L319 196L300 206L304 143L284 85L271 132L266 88L212 183L223 129L183 161L191 113Z',hair(),ink,3);
+ l('M153 95L211 54L189 89L254 37L233 89L284 43M301 62L332 108L325 150M178 44L216 43','#514550',4);
+ l('M83 332Q86 308 132 289M353 269L416 302L428 329M39 567L29 637M159 105L203 64M306 43L330 65',shineCol,2);
+});
+</script>
+<script src="终局刃光.js"></script>
+<script src="../../巴士战斗框架/tools/cinema_lyrics.js"></script>
+<script src="../resource/屋顶/终局.js"></script>
+<p>顶部红字请先运行 finale.cjs，再选择本机汉化包的 ChineseFont.ttf 并保存 verse.png。</p>
+<input type="file" accept=".ttf,.otf" id="verseFont">
+<script>
+async function drawVerse(font){
+ const atlas=await CinemaLyrics.atlas(RienFinale.board.overlay,font);
+ layer('verse',atlas.width,atlas.height,()=>g.drawImage(atlas,0,0));
+ return atlas
+}
+document.getElementById('verseFont').onchange=async function(){
+ if(this.files.length)await drawVerse(await this.files[0].arrayBuffer())
+};
+window.exportAll=()=>Object.fromEntries(Object.entries(pieces).map(([key,c])=>[key,c.toDataURL().split(',')[1]]));
+</script>

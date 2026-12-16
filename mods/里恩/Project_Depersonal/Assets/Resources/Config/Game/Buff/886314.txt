@@ -1,0 +1,46 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 886314,
+      "Name": {
+        "TarKey": "rien.partner.roof.886314.name",
+        "SheetKey": "",
+        "InputText": "业【福尔图娜】",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "rien.partner.roof.886314.desc",
+        "SheetKey": "",
+        "InputText": "<color=#55D8EF>[回合开始时]</color> 每10层获得1层[[buff:97264013]]<color=#EE827B>防御等级降低</color>。\n每20层获得1层[[buff:97264017]]<color=#EE827B>易损</color>，每40层获得1层[[buff:97264022]]<color=#EE827B>拼点威力降低</color>。\n最大值为200。\n<color=#B48559><i>O Fortúna velut luna statu variabilis\n（哦，命运，像月亮般变化无常）</i></color>",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "rien_roof_886314"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 2,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "FxPlayType": 0,
+      "PlayFxInBattle": true,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": [],
+      "LayerCount": {
+        "Value": "1"
+      },
+      "OverrideInitLayer": true,
+      "InitLayer": 1,
+      "MaxLayer": 200,
+      "IconPath": "UI/Textures/Icon/Buff/rien_roof_886314"
+    }
+  }
+}

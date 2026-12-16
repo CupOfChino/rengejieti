@@ -133,16 +133,30 @@ namespace BusCombat
             }
         }
 
-        private static readonly int[] Temporary = { PowerDownId, AttackLevelId, BindId, AttackUpId, ProtectionId, HasteId };
+        private static readonly int[] Temporary = { SupportDefenseId, ClashPowerUpId, ClashPowerDownId, WeakId, EnduranceId, DisarmId,
+            StrongId, VulnerableId, ShinId, PowerUpId, DefenceLevelId, DefenceLevelDownId, AttackLevelDownId, PowerDownId, AttackLevelId, BindId, AttackUpId, ProtectionId, HasteId };
         [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.TriggerBuffs), new[] { typeof(EBuffTriggerType), typeof(object[]) })]
         private static class Tick
         {
             private static void Postfix(BattleRole __instance, EBuffTriggerType __0, ref Task __result)
             {
+                if (__0 == EBuffTriggerType.BeforeRoundStart && BattleHelper.IsInBattle && BattleStatus.Layers(__instance, KarmaId) >= 10)
+                {
+                    __result = Karma(__result, __instance);
+                    return;
+                }
                 if (__0 != EBuffTriggerType.BattleEnd && (__0 != EBuffTriggerType.RoundEnd || !BattleHelper.IsInBattle)) return;
                 if (__instance.Data?.BuffList?.Exists(b => b != null &&
-                    (b.Id is BreathId or TremorId or ScorchTremorId or StunnedId || Array.IndexOf(Temporary, b.Id) >= 0)) == true)
+                    (b.Id is ChargeId or RuptureId or KarmaId or SinkingId or BreathId or TremorId or ScorchTremorId or StunnedId || Array.IndexOf(Temporary, b.Id) >= 0)) == true)
                     __result = Expire(__result, __instance, __0 == EBuffTriggerType.BattleEnd);
+            }
+
+            private static async Task Karma(Task original, BattleRole role)
+            {
+                await original;
+                int count = BattleStatus.Layers(role, KarmaId);
+                await BattleStatus.Grant(role, role, DefenceLevelDownId, count / 10);
+                await BattleStatus.Grant(role, role, VulnerableId, count / 20);
             }
 
             private static async Task Expire(Task original, BattleRole role, bool end)
@@ -150,12 +164,17 @@ namespace BusCombat
                 await original;
                 if (end)
                 {
-                    foreach (int id in new[] { BreathId, TremorId, ScorchTremorId })
+                    foreach (int id in new[] { ChargeId, RuptureId, KarmaId, SinkingId, BreathId, TremorId, ScorchTremorId })
                         if (role.GetBuff(id) != null) await role.RemoveBuff(id, showChangeTip: false);
                     await Tremor.ClearBurstStun(role, endOfBattle: true);
                 }
                 else
                 {
+                    if (role.GetBuff(ChargeId) is { DisableBuff:false, CurLayer:>0 } charge)
+                    {
+                        if (charge.CurLayer == 1) await role.RemoveBuff(ChargeId, showChangeTip:false);
+                        else await charge.ChangeLayer(role, -1);
+                    }
                     await DecayBreath(role);
                     await Tremor.RoundEnd(role);
                 }

@@ -1,0 +1,326 @@
+<!DOCTYPE html><meta charset="utf-8"><title>全屏演出 · 纹章绘制</title>
+<style>body{background:#19191c;color:#deb380;font:15px "Microsoft YaHei"}canvas{width:350px;vertical-align:middle}button{color:inherit;background:#0d0d0e;padding:.6em;margin:1em;border:1px solid #654}</style>
+<p>在 768 × 480 的逻辑舞台上绘制各个独立部件。点名称可保存到框架的 resource/ui。分镜参数由 cinema_motion.js 控制。</p>
+<script>
+const pi=Math.PI,TAU=pi*2,assets={};let g,seed=851558;
+function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+function part(id,w,h,res,fn){
+ const c=document.createElement('canvas');c.width=w*res;c.height=h*res;
+ g=c.getContext('2d');g.scale(res,res);g.lineJoin='miter';g.lineCap='round';g.miterLimit=7;
+ g.save();fn();g.restore();assets[id]=c;
+ let b=document.createElement('button');b.textContent=id;
+ b.onclick=()=>{let a=document.createElement('a');a.download='cinema_'+id+'.png';a.href=c.toDataURL();a.click()};
+ document.body.append(b,c)
+}
+function path(d,col,w=1,fill=null){const p=typeof d==='string'?new Path2D(d):d;
+ if(fill){g.fillStyle=fill;g.fill(p)}if(w){g.strokeStyle=col;g.lineWidth=w;g.stroke(p)}}
+function line(x,y,x2,y2,c,w){g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+function ring(x,y,r,c,w,fill=null){let p=new Path2D();p.arc(x,y,r,0,TAU);path(p,c,w,fill)}
+function shadow(col,n){g.shadowBlur=n*g.getTransform().a;g.shadowColor=col}
+function soft(x,y,w,h,col){g.save();g.translate(x,y);g.scale(w,h);let grad=g.createRadialGradient(0,0,0,0,0,1);
+ // 透明端也保留色相，避免高亮背景上混出黑边。
+ grad.addColorStop(0,col);grad.addColorStop(1,col.startsWith('#')?col.slice(0,7)+'00':'#ffffff00');
+ g.fillStyle=grad;g.fillRect(-1,-1,2,2);g.restore()}
+function mirrored(fn){g.save();fn();g.scale(-1,1);fn();g.restore()}
+// 按用户本地 Gebura_Reinforcement 的对称结构拟合外轮廓，亮线、内圈、后光分别绘制。
+part('flower',256,256,3,()=>{
+ g.translate(128,128);soft(0,0,125,125,'#b41c1b77');
+ function sword(c,w){
+  mirrored(()=>{
+   path('M-49 -26 Q-54 -33 -54 -45 L-50 -43 L-51 -55 L-39 -50 L-40 -54 Q-33 -51 -30 -47',c,w);
+   path('M-43 -43 L-37 -26 L-29 -22 Z',c,w*.52,c);
+   path('M-63 16 Q-75 21 -78 27 L-73 27 L-82 36 L-69 39 L-73 42 Q-63 47 -52 44',c,w);
+   path('M-58 23 L-69 31 L-51 29 L-45 26 Z',c,w*.54,c);
+   path('M-16 70 Q-15 79 -9 89 L-6 86 L1 96',c,w);
+   path('M-10 67 C-29 81 -63 50 -49 32 C-84 29 -57 -54 -24 -25 Q-28 -35 -26 -43',c,w*1.52);
+   path('M-17 61 C-28 61 -21 48 -39 47 C-47 41 -39 28 -27 19 C-45 21 -58 14 -49 3 C-37 -7 -49 -11 -40 -18 Q-32 -23 -17 -13',c,w);
+  });
+  ring(0,-91,7.65,c,w);
+  path('M-3 -83 L-5 -69 L5 -69 L3 -83 M-4 -69 L-3 -51 M4 -69 L3 -51',c,w*.77);
+  path('M-25 -45 Q0 -56 25 -45 L19 -40 Q0 -48 -19 -40 Z',c,w);
+  path('M-11 -42 L-8 26 Q-7 45 0 73 Q7 45 8 26 L11 -42 M0 -44 L0 46',c,w*.84);
+ }
+ shadow('#ea1d20',12);sword('#b53537',3.1);shadow('#c93733',5);sword('#ffc0ae',2.4);shadow('#fff3d9',.6);sword('#fffdf3',1.93)
+});
+// 残缺钟面。使用独立的色差线条和放射裂纹，不能放大状态栏小图。
+part('shards',256,256,3,()=>{
+ g.translate(-253,-78);
+ const rim=[
+ 'M339 140 Q304 154 275 183 L292 204 L325 184 M296 200 L314 224 L327 217',
+ 'M355 144 L351 160 L325 160 L335 175 L314 199 L344 205 L343 224 L354 215',
+ 'M373 154 C329 158 324 214 359 218 M371 158 C332 163 337 206 357 213',
+ 'M409 113 L415 107 L415 131 L445 138 L431 155 L444 178 L419 179 L413 193',
+ 'M384 125 C431 128 442 181 400 185 M395 129 C423 136 429 174 402 182',
+ 'M434 115 Q469 140 487 167 L475 181 L445 153 M467 174 L448 195',
+ 'M340 229 L320 274 M355 233 L342 282 M378 231 L373 272 M393 227 L395 252',
+ 'M401 211 L397 226 L420 224 L411 213 M434 191 L444 240 M421 231 L428 256',
+ 'M303 293 L304 278 Q331 276 362 291 M294 307 L295 290 Q324 292 357 309',
+ 'M401 268 Q431 250 468 249 L470 259 M406 281 Q440 261 471 259 L473 273 M412 291 Q446 274 476 272 L477 287'
+ ];
+ soft(383,213,131,116,'#bb723136');
+ for(const [dx,c,w] of [[-1.2,'#ff42799a',1.33],[1.2,'#04edbc99',1.16],[0,'#fffad0',1.07]]){
+  g.save();g.translate(dx,0);shadow('#ffbc5e',dx?1:.7);
+  rim.forEach((d,i)=>path(d,c,[0,5].includes(i)?w*1.58:w));g.restore()
+ }
+ g.translate(384,205);
+ let grid=[];
+ for(let j=0;j<25;j++){
+   let a=TAU*(j+rand()*.6)/25;
+   let points=[[0,0]],length=38+rand()*101;
+   for(let r=9+rand()*6;r<length;r+=9+rand()*6){
+    let u=a+(rand()-.5)*.12;
+    points.push([Math.cos(u)*r,Math.sin(u)*r]);
+   }
+   grid.push(points);
+   for(let i=1;i<points.length;i++){
+    let [x,y]=points[i];line(...points[i-1],x,y,rand()>.38?'#fff8d6d0':'#fff4d58a',.23+rand()*.62);
+    if(rand()<.24)line(x,y,x+10*Math.cos(a+.44),y+10*Math.sin(a+.44),'#fffcdea6',.43)
+   }
+ }
+ for(let j=0;j<25;j++)for(let i=1;i<5;i++){
+   let a=grid[j][i],b=grid[(j+1)%25][i];if(!a||!b||rand()>.55)continue;
+   let x=(a[0]+b[0])/2+rand()*5,y=(a[1]+b[1])/2+rand()*4;
+   line(...a,x,y,'#fffae8ee',.72);line(...b,x,y,'#fffae8bb',.59)
+ }
+});
+// 两端断开的弧链。各节沿路径切线旋转，连环正、侧面交替。
+for(const warm of [true,false])part(warm?'gilt':'ruby',288,248,3,()=>{
+ g.translate(-237,-74);
+ const col=warm?'#ffefb9':'#fff1e8';
+ const lists=[
+ [[332,138],[313,128],[296,126],[278,133],[265,152],[264,189],[273,207],[297,229]],
+ [[476,117],[461,126],[448,142],[445,149]],
+ [[289,301],[308,281],[323,273]],
+ [[416,301],[441,275],[461,268],[480,263],[499,249],[498,214],[486,192]]
+ ];
+ if(warm){lists[0][0]=[338,132];lists[0][1]=[314,120];lists[0][2]=[294,119];lists[1]=[[478,95],[463,102],[449,118],[443,125]];lists[2]=[[303,281],[320,257],[338,250]];lists[3]=[[411,279],[435,247],[468,241],[492,226],[492,198],[483,177]]}
+ function links(c,w){
+  for(let j=0;j<lists.length;j++){
+   let pts=lists[j].map(p=>p.slice()),len=0,step=0,k=0;
+   for(let i=1;i<pts.length;i++){
+    const [x,y]=pts[i-1],dx=pts[i][0]-x,dy=pts[i][1]-y,r=Math.hypot(dx,dy);
+    while(step<len+r){
+     let f=(step-len)/r;
+     g.save();g.translate(x+dx*f,y+dy*f);g.rotate(Math.atan2(dy,dx));
+     if(k%2===0)line(-7,0,7,0,c,w*1.26);
+     else {let p=new Path2D();p.roundRect(-7,-4,14,8,1.6);path(p,c,w)}
+     g.restore();step+=8.9;k++;
+    }len+=r
+   }
+  }
+  path(warm?'M317 253 L324 260 L332 248 M482 178 L492 160':'M291 217 L302 225 M300 279 L308 269 M310 288 L321 283 M495 198 L499 201 L500 187',c,w);
+ }
+ shadow(warm?'#f3ae42':'#fa3b39',6);links(warm?'#b98d52':'#cd5455',2.35);shadow(col,.8);links(col,1.69)
+});
+for(const warm of [true,false])part(warm?'goldhand':'redhand',208,48,3,()=>{
+ g.translate(104,24);
+ const c=warm?'#fff3cf':'#ffeae9';
+ shadow(warm?'#ffce72':'#fff0ee',9);
+ path('M0 -2 L60 -3 L67 -6 L80 0 L67 6 L60 3 L0 2 Z',c,1,c);
+ line(6,0,67,0,c,2)
+});
+for(const warm of [true,false])part(warm?'goldpivot':'redpivot',48,48,3,()=>{
+ shadow(warm?'#ffd988':'#ffcacc',9);ring(24,24,6.6,warm?'#fff5c6':'#ffe2e4',5,'#3b2621c8')
+});
+part('wood',1024,144,1,()=>{
+ g.fillStyle='#100e15';g.fillRect(0,0,1024,144);
+ let lacquer=g.createLinearGradient(0,6,0,136);
+ for(const [p,c] of [[0,'#280311'],[.10,'#8b0a1e'],[.31,'#600718'],[.73,'#77041a'],[.93,'#400515'],[1,'#210311']])lacquer.addColorStop(p,c);
+ g.fillStyle=lacquer;g.fillRect(0,10,1024,124);
+ for(let i=0;i<390;i++){
+  let x=rand()*1200-150,y=rand()*117+14,d=rand()*340+25;
+  let t=rand()*15;
+  path('M'+x+' '+y+' q'+d*.35+' '+(rand()*t-t*.5)+' '+d+' '+(rand()*t-t*.5)+' q-'+d*.7+' 1 -'+d+' '+(rand()*6-3),null,0,rand()<.7?'#0b071842':'#ca112617');
+ }
+ for(let j=0;j<4;j++){
+  let x=j*244+49+rand()*100;
+  for(let i=0;i<20;i++){
+   g.save();g.translate(x,73);g.scale(1,.42);ring(0,0,3+i*3.3,'#1b07141d',.7+rand()*3);g.restore()
+  }
+  line(x,10,x-4,133,'#1703128a',5);line(x+3,10,x-3,133,'#8a182570',1);
+  for(let dy of [17,113])ring(x+9,dy,3,'#2d0b10',.75,'#160914')
+ }
+ for(let i=0;i<78;i++){
+  let x=rand()*1024,y=rand()>.5?130-rand()*25:13+rand()*28;
+  path('M'+x+' '+y+' l'+rand()*200+' '+(rand()*3)+' l-'+rand()*74+' '+(rand()*13-6)+' Z',null,0,'#0c0813b0')
+ }
+ // 黑漆开裂，越贴近边缘，划痕和起皮越密。
+ for(let side of [0,1]){
+  g.save();if(side){g.translate(1024,144);g.rotate(pi)}
+  for(let i=0;i<210;i++){
+   const x=rand()*1120-80,y=12+rand()**3*48,d=rand()**2*156+2;
+   line(x,y,x+d,y+(rand()-.58)*5,rand()>.26?'#12051882':'#ff554333',rand()*2+.45);
+   if(i%9===0)path('M'+x+' 10 l'+d+' 0 l-'+d*.64+' '+(rand()*19+3)+' l-3 -6 Z',null,0,'#100713bf');
+  }
+  g.restore()
+ }
+});
+part('strike',896,164,1,()=>{
+ // 板条运动时的朱红掠光、线状余光和被甩开的漆屑。
+ for(let side of [-1,1]){
+  g.save();g.translate(448,82);g.scale(1,side);
+  soft(0,24,447,55,'#ff151db3');soft(0,61,432,18,'#ff211983');
+  soft(56,58,379,2,'#ffb378b3');
+  for(let i=0;i<112;i++){
+   const x=rand()*834-417,y=55+rand()*24,w=Math.min(436-Math.abs(x),1+rand()**4*90);
+   soft(x,y,w,rand()*1.5+.25,i%4?'#ff372de8':'#ffbd6ee5')
+  }
+  g.restore()
+ }
+});
+part('sigil',244,244,3,()=>{
+ g.translate(122,122);
+ for(let i=0;i<7;i++){
+   g.rotate(TAU/7);
+   path('M-33 -87 L-81 -56 L-90 -7', '#8b061b',1);
+   for(let r of [11,16,19])ring(0,-91,r,'#970920',.9);
+   path('M-7 -93 L6 -86 L0 -100 Z','#730517',1);
+ }
+ ring(0,0,95,'#750414',1.3);ring(0,0,86,'#750414',1.1);
+ for(let i=0;i<91;i++){g.rotate(TAU/91);line(90,-1,90,2,'#841326',1.5);line(86,0,95,.7,'#97061e',.7)}
+});
+part('weave',200,200,3,()=>{
+ g.translate(100,100);
+ // 环上每条边越过一个顶点，末端按同一方向压过上一条边。
+ const p=k=>[85*Math.sin(k*TAU/7),-85*Math.cos(k*TAU/7)];
+ function segment(j,f,t){const a=p(j),b=p(j+2),at=s=>[a[0]+(b[0]-a[0])*s,a[1]+(b[1]-a[1])*s];
+   g.lineCap='butt';line(...at(f),...at(t),'#bf1023',14);line(...at(f),...at(t),'#090407',11.4)}
+ for(let i=0;i<7;i++)segment(i,.04,.96);
+ for(let i=0;i<7;i++){segment(i,.1,.48);g.save();g.rotate(i*TAU/7);
+   path('M-11.3 -81.2 L0 -95.2 L11.3 -81.2 M-7.4 -65.2 L0 -74.6 L7.4 -65.2','#bd0d23',1.45);g.restore()}
+});
+part('headline',484,88,3,()=>{
+ g.textBaseline='middle';g.textAlign='center';g.font='bold 52px Arial';
+ const title='Proelium Fatale',paint=g.createLinearGradient(0,24,0,64);
+ for(const [p,c] of [[0,'#e22318'],[.15,'#ba0506'],[.6,'#b80404'],[1,'#8f0206']])paint.addColorStop(p,c);
+ shadow('#c5080a',11);g.fillStyle='#730000';g.fillText(title,242,44,396);
+ shadow('#020004',3);g.strokeStyle='#100004';g.lineWidth=2;g.strokeText(title,242,44,396);
+ g.fillStyle=paint;g.fillText(title,242,44,396)
+});
+part('latin',260,32,3,()=>{
+ g.font='14px Impact, Arial';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#ffdf5c';shadow('#ed700093',4);g.fillText("LASCIATE OGNI SPERANZA, VOI CH'ENTRATE",130,16,209);
+});
+// 灰度光斑按透明度着色。射线、碎屑成组烘焙，播放时只变换整层。
+part('flare',96,96,1,()=>{
+ for(const [r,a] of [[48,.27],[34,.44],[20,.75],[11,1],[6,1]])soft(48,48,r,r,'rgba(255,255,255,'+a+')');
+ ring(48,48,4,'white',1,'white')
+});
+part('gleam',192,96,1,()=>{
+ g.translate(96,48);soft(0,0,54,39,'#ffffff66');soft(0,0,36,20,'#ffffff88');
+ soft(0,0,96,2.1,'white');soft(0,0,4,47,'#ffffffaa');
+ g.rotate(.68);soft(0,0,29,1.3,'#ffffffaa');soft(0,0,1.5,31,'#ffffffaa');soft(0,0,14,14,'white');
+ ring(0,0,3,'white',1,'white')
+});
+part('scatter',704,704,1,()=>{
+ g.translate(352,352);
+ for(let i=0;i<144;i++){
+   const a=rand()*TAU,r=129+rand()*189,s=.35+rand()**2*1.45;
+   g.save();g.rotate(a);g.translate(r,0);g.rotate((rand()-.5)*.38);
+   soft(0,0,s*6,s*4,'#ffffff95');
+   if(i%4===0)soft(-s*4,0,s*11,s*.7,'#ffffffcc');
+   path('M'+(-s*1.7)+' 0 L0 '+(-s*.6)+' L'+s+' .1 L0 '+s*.7+' Z',null,0,'#fffffffa');
+   g.restore()
+ }
+});
+part('nova',672,672,1,()=>{
+ g.translate(336,336);g.globalCompositeOperation='lighter';
+ for(let i=0;i<17;i++){
+  g.save();g.rotate((i+.36*rand())*TAU/17);
+  const pos=168+rand()*79,w=11+rand()*26;
+  soft(pos-47,0,132,w*1.5,'#ffffff39');soft(pos-20,0,89,w,'#ffffff92');
+  for(let j=0;j<32;j++){
+   g.save();g.rotate((rand()-.5)*.25);
+   soft(pos-37+rand()*30,0,57+rand()*58,.75+rand()*3,'#ffffff38');g.restore()
+  }
+  soft(pos,0,66,w*.34,'#ffffffdf');g.restore()
+ }
+});
+// 在绘制页生成多尺度噪声，纹理坐标沿光浪内侧向心拉伸。游戏不逐像素做噪声采样。
+const noiseGrid=Float32Array.from({length:65536},()=>rand()*2-1);
+function noise(x,y){
+ const i=Math.floor(x),j=Math.floor(y);
+ let f=x-i,k=y-j;f*=f*(3-2*f);k*=k*(3-2*k);
+ const p=(i&255)+((j&255)<<8);
+ const a=noiseGrid[p],b=noiseGrid[(p+1)&65535],c=noiseGrid[(p+256)&65535],d=noiseGrid[(p+257)&65535];
+ return (a+(b-a)*f)*(1-k)+(c+(d-c)*f)*k
+}
+const limit=x=>Math.max(0,Math.min(1,x)),bell=x=>Math.exp(-x*x);
+function radial(n,near,far,paint){
+ const buf=g.createImageData(n,n),rgba=buf.data;
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+  let dx=(x+.5)*2/n-1,dy=(y+.5)*2/n-1,r=Math.sqrt(dx*dx+dy*dy);
+  if(r<near||r>far)continue;
+  let [red,green,blue,alpha]=paint(r,dx/r,dy/r,Math.atan2(dy,dx));
+  const p=(y*n+x)*4;
+  rgba[p]=red;rgba[p+1]=green;rgba[p+2]=blue;rgba[p+3]=Math.round(255*limit(alpha));
+ }
+ g.putImageData(buf,0,0)
+}
+part('pressure',640,640,1,()=>{
+ // 扩散最前沿的暗带，内缘带一层细而不规则的反光。
+ radial(640,.42,1,(r,x,y)=>{
+  let ripple=noise(x*10,y*10),v=r-.81-ripple*.013-.004*noise(x*47,y*47);
+  let rim=bell((v+.024)/.008)*(.3+.18*ripple)+bell((v+.075)/.048)*.16;
+  let dim=bell(v/.034)*.58+bell((v+.093)/.112)*.24;
+  return [18+226*rim,5+189*rim,12+171*rim,dim+rim*.4]
+ })
+});
+for(const vapor of [false,true]){
+ const n=vapor?736:832;
+ part(vapor?'vapour':'sunwave',n,n,1,()=>{
+  radial(n,.13,1,(r,x,y,a)=>{
+   // 低频决定卷起的烟团，细频负责破口、白热边与沿径向的纤维。
+   const billow=noise(x*8+18,y*8+15),fold=noise(x*25,y*25),strand=noise(x*102,y*102);
+   let u=x*r*10+.54*fold,v=y*r*10+billow*.56;
+   let b=noise(u,v),c=noise(u*2.1+b,v*2.1-b),d=noise(u*5+c,v*5+b);
+   let turbulence=.56*b+.28*c+.16*d;
+   let front=.752+.058*billow+.043*Math.sin(17*a+fold)+.021*fold+.048*turbulence;
+   const offset=r-front,tail=limit(-offset*5);
+   const depth=offset+.023*turbulence+.007*strand+tail*(.026*strand+.041*fold);
+   const band=bell(depth/(depth>0?.092:.135));
+   const cloud=limit(1.7*band+1.14*turbulence-.37);
+   let rays=limit(.42+strand*.44+noise(x*191,y*191)*.27);
+   const light=vapor?limit(cloud*(.52+b*.76+d*.23)+.28*band):
+       limit(cloud*.93+band*.86+rays*.46*tail*bell(depth/.31));
+   const opacity=vapor?band*(.51+.95*light+.45*c):
+       (band*1.27+cloud*.61+bell(depth/.289)*(.14+tail*rays*.43))*(1+.14*d);
+   const opacityEdge=limit((1-r)*14)*limit((r-.29)*6);
+   return [242+light*65,179+light*92,83+light*179,opacity*opacityEdge]
+  })
+ })
+}
+part('emberwave',960,960,1,()=>{
+ radial(960,.47,1,(r,x,y,a)=>{
+  const q=noise(x*8,y*8),fine=noise(x*58,y*58);
+  const v=r-.931+.006*q+.002*fine+.0014*Math.sin(a*32);
+  const hot=bell(v/.0062),edge=bell(v/.017),aura=bell(v/.043);
+  const echo=bell((v+.029+.012*q)/.0023)*limit(.14+.63*noise(x*18,y*18));
+  const wake=bell((v+.045)/.095)*limit(.17+.19*noise(x*70,y*70)+.10*fine);
+  const flash=limit(.19+.37*fine+.46*q);
+  return [255,4+hot*(19+104*flash)+echo*88,8+hot*(21+79*flash)+echo*54,
+    (hot*1.25+edge*.37+aura*.22+echo+wake)*limit((1-r)*28)]
+ })
+});
+part('edgefog',768,96,1,()=>{
+ // 两侧烟带在画面之外接续。大块暖雾、折返的细丝使用不同的速度和染色。
+ const img=g.createImageData(768,96);
+ for(let x=0;x<768;x++)for(let y=0;y<55;y++){
+   const u=x/32,v=y/16,j=noise(u,v*.62);
+   const a=noise(u+.54*j,v*.43+8),b=noise(u*2.4+1.19*a,v+a);
+   const c=noise(u*6+1.4*b,v*2+b);
+   const l=limit(.51+.59*a+.25*b+.12*c);
+   const lip=bell((v-.52-.57*a-.32*b-.21*c)*5);
+   const alpha=limit((l+.26*lip)*(1.06-v*.43)+.25*bell(v*.97));
+   img.data.set([255,255,255,Math.round(255*alpha)],(y*768+x)*4)
+ }
+ g.putImageData(img,0,0)
+});
+part('veil',768,480,1,()=>{
+ let gradient=g.createLinearGradient(0,0,0,480);
+ for(let [p,c] of [[0,'#02041468'],[.27,'#03031508'],[.53,'#04031112'],[.78,'#000018bc'],[1,'#000008d9']])gradient.addColorStop(p,c);
+ g.fillStyle=gradient;g.fillRect(0,0,768,480);
+ let border=g.createRadialGradient(384,225,192,384,225,447);
+ border.addColorStop(0,'#00001000');border.addColorStop(1,'#01011085');g.fillStyle=border;g.fillRect(0,0,768,480)
+});
+window.exportAll=()=>Object.fromEntries(Object.entries(assets).map(([key,c])=>[key,c.toDataURL().split(',')[1]]));
+</script>

@@ -1,0 +1,1041 @@
+{
+  "ResourceReferenceConfigure": {
+    "__type": "ResourceReferenceConfigure,Assembly-CSharp",
+    "value": {
+      "ResourceMap": {
+        1001: [
+          {
+            "Key": "rien_partner_portrait",
+            "Path": "Resources/Texture/HeadIcon/rien_partner_portrait",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_prologue_father",
+            "Path": "Resources/Texture/HeadIcon/rien_prologue_father",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_prologue_daughter",
+            "Path": "Resources/Texture/HeadIcon/rien_prologue_daughter",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_prologue_manager",
+            "Path": "Resources/Texture/HeadIcon/rien_prologue_manager",
+            "Ext": ".png"
+          }
+        ],
+        1018: [
+          {
+            "Key": "rien_p_down",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_down",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_evade",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_evade",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_guard",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_guard",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_hit",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_hit",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_idle_0",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_idle_0",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_idle_1",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_idle_1",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_idle_10",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_idle_10",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_idle_11",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_idle_11",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_idle_12",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_idle_12",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_idle_13",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_idle_13",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_idle_14",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_idle_14",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_idle_15",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_idle_15",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_idle_16",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_idle_16",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_idle_17",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_idle_17",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_idle_18",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_idle_18",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_idle_19",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_idle_19",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_idle_2",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_idle_2",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_idle_20",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_idle_20",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_idle_21",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_idle_21",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_idle_22",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_idle_22",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_idle_23",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_idle_23",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_idle_3",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_idle_3",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_idle_4",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_idle_4",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_idle_5",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_idle_5",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_idle_6",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_idle_6",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_idle_7",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_idle_7",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_idle_8",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_idle_8",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_idle_9",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_idle_9",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_move_0",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_move_0",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_move_1",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_move_1",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_move_2",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_move_2",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_down",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_down",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_evade",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_evade",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_guard",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_guard",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_hit",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_hit",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_idle_0",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_idle_0",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_idle_1",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_idle_1",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_idle_10",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_idle_10",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_idle_11",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_idle_11",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_idle_12",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_idle_12",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_idle_13",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_idle_13",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_idle_14",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_idle_14",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_idle_15",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_idle_15",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_idle_16",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_idle_16",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_idle_17",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_idle_17",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_idle_18",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_idle_18",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_idle_19",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_idle_19",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_idle_2",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_idle_2",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_idle_20",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_idle_20",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_idle_21",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_idle_21",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_idle_22",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_idle_22",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_idle_23",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_idle_23",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_idle_3",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_idle_3",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_idle_4",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_idle_4",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_idle_5",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_idle_5",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_idle_6",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_idle_6",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_idle_7",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_idle_7",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_idle_8",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_idle_8",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_idle_9",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_idle_9",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_move_0",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_move_0",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_move_1",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_move_1",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_move_2",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_move_2",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_reach",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_reach",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_react_0",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_react_0",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_react_10",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_react_10",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_react_11",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_react_11",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_react_12",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_react_12",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_react_13",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_react_13",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_react_16",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_react_16",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_react_17",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_react_17",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_react_18",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_react_18",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_react_19",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_react_19",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_react_20",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_react_20",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_react_21",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_react_21",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_react_22",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_react_22",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_react_23",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_react_23",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_react_24",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_react_24",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_react_25",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_react_25",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_react_26",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_react_26",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_react_27",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_react_27",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_react_5",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_react_5",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_react_6",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_react_6",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_react_7",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_react_7",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_react_8",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_react_8",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_react_9",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_react_9",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_recoil",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_recoil",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_sidestep",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_sidestep",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_spread",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_spread",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_tilt",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_tilt",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_open_tuck",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_open_tuck",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_reach",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_reach",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_react_0",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_react_0",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_react_10",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_react_10",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_react_11",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_react_11",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_react_12",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_react_12",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_react_13",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_react_13",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_react_16",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_react_16",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_react_17",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_react_17",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_react_18",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_react_18",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_react_19",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_react_19",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_react_20",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_react_20",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_react_21",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_react_21",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_react_22",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_react_22",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_react_23",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_react_23",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_react_24",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_react_24",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_react_25",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_react_25",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_react_26",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_react_26",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_react_27",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_react_27",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_react_5",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_react_5",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_react_6",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_react_6",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_react_7",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_react_7",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_react_8",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_react_8",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_react_9",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_react_9",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_recoil",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_recoil",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_sidestep",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_sidestep",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_spread",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_spread",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_tilt",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_tilt",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_p_tuck",
+            "Path": "Resources/Texture/Charator/rien_partner_model/rien_p_tuck",
+            "Ext": ".png"
+          }
+        ],
+        1004: [
+          {
+            "Key": "rien_111",
+            "Path": "Resources/Texture/ItemIcon/rien_111",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_112",
+            "Path": "Resources/Texture/ItemIcon/rien_112",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_113",
+            "Path": "Resources/Texture/ItemIcon/rien_113",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_114",
+            "Path": "Resources/Texture/ItemIcon/rien_114",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_115",
+            "Path": "Resources/Texture/ItemIcon/rien_115",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_116",
+            "Path": "Resources/Texture/ItemIcon/rien_116",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_117",
+            "Path": "Resources/Texture/ItemIcon/rien_117",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_118",
+            "Path": "Resources/Texture/ItemIcon/rien_118",
+            "Ext": ".png"
+          }
+        ],
+        1005: [
+          {
+            "Key": "rien_staff",
+            "Path": "Resources/Texture/MythologicalObj/rien_staff",
+            "Ext": ".png"
+          }
+        ],
+        1006: [
+          {
+            "Key": "rien_phase2_121",
+            "Path": "Resources/Texture/SkillIcon/rien_phase2_121",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_phase2_122",
+            "Path": "Resources/Texture/SkillIcon/rien_phase2_122",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_phase2_123",
+            "Path": "Resources/Texture/SkillIcon/rien_phase2_123",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_phase2_124",
+            "Path": "Resources/Texture/SkillIcon/rien_phase2_124",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_phase2_125",
+            "Path": "Resources/Texture/SkillIcon/rien_phase2_125",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_phase2_126",
+            "Path": "Resources/Texture/SkillIcon/rien_phase2_126",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_phase2_127",
+            "Path": "Resources/Texture/SkillIcon/rien_phase2_127",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_phase2_128",
+            "Path": "Resources/Texture/SkillIcon/rien_phase2_128",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_phase2_129",
+            "Path": "Resources/Texture/SkillIcon/rien_phase2_129",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_skill_121",
+            "Path": "Resources/Texture/SkillIcon/rien_skill_121",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_skill_122",
+            "Path": "Resources/Texture/SkillIcon/rien_skill_122",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_skill_123",
+            "Path": "Resources/Texture/SkillIcon/rien_skill_123",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_skill_124",
+            "Path": "Resources/Texture/SkillIcon/rien_skill_124",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_skill_125",
+            "Path": "Resources/Texture/SkillIcon/rien_skill_125",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_skill_126",
+            "Path": "Resources/Texture/SkillIcon/rien_skill_126",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_skill_127",
+            "Path": "Resources/Texture/SkillIcon/rien_skill_127",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_skill_128",
+            "Path": "Resources/Texture/SkillIcon/rien_skill_128",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_skill_129",
+            "Path": "Resources/Texture/SkillIcon/rien_skill_129",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_skill_130",
+            "Path": "Resources/Texture/SkillIcon/rien_skill_130",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_skill_131",
+            "Path": "Resources/Texture/SkillIcon/rien_skill_131",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_skill_132",
+            "Path": "Resources/Texture/SkillIcon/rien_skill_132",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_skill_133",
+            "Path": "Resources/Texture/SkillIcon/rien_skill_133",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_skill_134",
+            "Path": "Resources/Texture/SkillIcon/rien_skill_134",
+            "Ext": ".png"
+          }
+        ],
+        1007: [
+          {
+            "Key": "rien_buff_886151",
+            "Path": "Resources/Texture/BuffIcon/rien_buff_886151",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_buff_886152",
+            "Path": "Resources/Texture/BuffIcon/rien_buff_886152",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_buff_886153",
+            "Path": "Resources/Texture/BuffIcon/rien_buff_886153",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_buff_886154",
+            "Path": "Resources/Texture/BuffIcon/rien_buff_886154",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_buff_886156",
+            "Path": "Resources/Texture/BuffIcon/rien_buff_886156",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_buff_886157",
+            "Path": "Resources/Texture/BuffIcon/rien_buff_886157",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_buff_886158",
+            "Path": "Resources/Texture/BuffIcon/rien_buff_886158",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_buff_886163",
+            "Path": "Resources/Texture/BuffIcon/rien_buff_886163",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_buff_886164",
+            "Path": "Resources/Texture/BuffIcon/rien_buff_886164",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_buff_886165",
+            "Path": "Resources/Texture/BuffIcon/rien_buff_886165",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_buff_886166",
+            "Path": "Resources/Texture/BuffIcon/rien_buff_886166",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_buff_886167",
+            "Path": "Resources/Texture/BuffIcon/rien_buff_886167",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_buff_886168",
+            "Path": "Resources/Texture/BuffIcon/rien_buff_886168",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_buff_886169",
+            "Path": "Resources/Texture/BuffIcon/rien_buff_886169",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_buff_886171",
+            "Path": "Resources/Texture/BuffIcon/rien_buff_886171",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_buff_886172",
+            "Path": "Resources/Texture/BuffIcon/rien_buff_886172",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_buff_886173",
+            "Path": "Resources/Texture/BuffIcon/rien_buff_886173",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_buff_886174",
+            "Path": "Resources/Texture/BuffIcon/rien_buff_886174",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_buff_886175",
+            "Path": "Resources/Texture/BuffIcon/rien_buff_886175",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_buff_886176",
+            "Path": "Resources/Texture/BuffIcon/rien_buff_886176",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_buff_886177",
+            "Path": "Resources/Texture/BuffIcon/rien_buff_886177",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_buff_886178",
+            "Path": "Resources/Texture/BuffIcon/rien_buff_886178",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_buff_886179",
+            "Path": "Resources/Texture/BuffIcon/rien_buff_886179",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_ryoshu",
+            "Path": "Resources/Texture/BuffIcon/rien_ryoshu",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_roof_886310",
+            "Path": "Resources/Texture/BuffIcon/rien_roof_886310",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_roof_886311",
+            "Path": "Resources/Texture/BuffIcon/rien_roof_886311",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_roof_886312",
+            "Path": "Resources/Texture/BuffIcon/rien_roof_886312",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_roof_886313",
+            "Path": "Resources/Texture/BuffIcon/rien_roof_886313",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_roof_886314",
+            "Path": "Resources/Texture/BuffIcon/rien_roof_886314",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_roof_886315",
+            "Path": "Resources/Texture/BuffIcon/rien_roof_886315",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_roof_886356",
+            "Path": "Resources/Texture/BuffIcon/rien_roof_886356",
+            "Ext": ".png"
+          }
+        ],
+        1: [
+          {
+            "Key": "rien_roof_call_new_index",
+            "Path": "Resources/Audio/BGM/rien_roof_call_new_index",
+            "Ext": ".ogg"
+          },
+          {
+            "Key": "rien_roof_saikai",
+            "Path": "Resources/Audio/BGM/rien_roof_saikai",
+            "Ext": ".mp3"
+          }
+        ],
+        1009: [
+          {
+            "Key": "rien_roof",
+            "Path": "Resources/Texture/SceneTexture/rien_roof",
+            "Ext": ".png"
+          }
+        ],
+        1013: [
+          {
+            "Key": "rien_roof",
+            "Path": "Resources/Texture/SceneTexture/rien_roof",
+            "Ext": ".png"
+          }
+        ],
+        1019: [
+          {
+            "Key": "rien_roof",
+            "Path": "Resources/Texture/SceneTexture/rien_roof",
+            "Ext": ".png"
+          }
+        ],
+        1021: [
+          {
+            "Key": "rien_roof",
+            "Path": "Resources/Texture/SceneTexture/rien_roof",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_roof_fall",
+            "Path": "Resources/Texture/SceneTexture/rien_roof_fall",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_roof_rise",
+            "Path": "Resources/Texture/SceneTexture/rien_roof_rise",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_roof_pole",
+            "Path": "Resources/Texture/SceneTexture/rien_roof_pole",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_roof_wall",
+            "Path": "Resources/Texture/SceneTexture/rien_roof_wall",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_roof_floor",
+            "Path": "Resources/Texture/SceneTexture/rien_roof_floor",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_roof_fog1",
+            "Path": "Resources/Texture/SceneTexture/rien_roof_fog1",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_roof_fog2",
+            "Path": "Resources/Texture/SceneTexture/rien_roof_fog2",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_roof_fog3",
+            "Path": "Resources/Texture/SceneTexture/rien_roof_fog3",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_roof_fog4",
+            "Path": "Resources/Texture/SceneTexture/rien_roof_fog4",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_roof_fog5",
+            "Path": "Resources/Texture/SceneTexture/rien_roof_fog5",
+            "Ext": ".png"
+          },
+          {
+            "Key": "rien_roof_fog6",
+            "Path": "Resources/Texture/SceneTexture/rien_roof_fog6",
+            "Ext": ".png"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 97264019,
+      "Name": {
+        "TarKey": "bus97264.Buff.97264019.Name",
+        "SheetKey": "",
+        "InputText": "业",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "bus97264.Buff.97264019.Des",
+        "SheetKey": "",
+        "InputText": "<color=#55D8EF>[回合开始时]</color> 每10层获得1层防御等级降低，每20层获得1层易损。最多100层，战斗结束时移除。\n<color=#B48559><i>接受指令，并将其执行。这将化为一种业，于循环往复中不断积累。</i></color>",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "bus97264_karma"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 2,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "FxPlayType": 0,
+      "PlayFxInBattle": true,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": [],
+      "LayerCount": {
+        "Value": "1"
+      },
+      "OverrideInitLayer": true,
+      "InitLayer": 1,
+      "MaxLayer": 100,
+      "IconPath": "UI/Textures/Icon/Buff/bus97264_karma"
+    }
+  }
+}

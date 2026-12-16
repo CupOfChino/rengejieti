@@ -1,0 +1,68 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 886363,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "rien.partner.886363.title",
+        "SheetKey": "",
+        "InputText": "SaiKai（再会）",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "rien.partner.886363.desc",
+        "SheetKey": "",
+        "InputText": "所有判定获得1颗奖励骰。\n<color=#EE827B>[受到致命伤害时]</color> 保留1点体力，本回合内免疫所有伤害。战斗结束时移除自身的重伤状态。每场战斗限1次。\n<color=#B48559><i>「再」并不是「再见」的「再」；「再」更不是「再见」的「再」</i></color>",
+        "Characteristic": null
+      },
+      "BuffsLink": [],
+      "Terms": [],
+      "CreateEvent": null,
+      "WakeEvent": {
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "Inherent": [
+          {
+            "__type": "MOD.TraitEvent.ChangeRoleValueDataOption,Assembly-CSharp",
+            "TargetType": 1,
+            "IsRemove": false,
+            "Datas": [
+              {
+                "IsTrackSource": true,
+                "ExDiceData": {
+                  "HeroAttribute": {
+                    "Type": 0,
+                    "ChangeAll": true,
+                    "IsTemp": false,
+                    "Value": 1
+                  },
+                  "ExploreSkill": {
+                    "Type": 0,
+                    "ChangeAll": true,
+                    "IsTemp": false,
+                    "Value": 1
+                  },
+                  "ExtraAttribute": {
+                    "Type": 0,
+                    "ChangeAll": true,
+                    "IsTemp": false,
+                    "Value": 1
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "Triggers": []
+      }
+    }
+  }
+}

@@ -70,10 +70,15 @@ namespace BusCombat
     internal sealed class BusInlineRules : MonoBehaviour, ILayoutElement
     {
         // Unity 的旧版 Text 没有 sprite 标签。透明 ASCII 字槽只在对应图标已加载后插入。
-        private const string Slot = "<color=#FE03FD01>M</color>\u2060";
-        private static readonly Color32 SlotColor = new Color32(254, 3, 253, 1);
+        private const string Slot = "<color=#49EC8E01>M</color>\u2060";
+        private static readonly Color32 SlotColor = new Color32(73, 236, 142, 1);
+        // 老版作者插件会把特定六位色的中文词再次当成图标。只在本组件渲染时明确写出不透明度。
+        // 已有八位色承载的可点击词条编码必须原样保留。
+        private static readonly Regex Rgb = new Regex(@"<color=#([0-9A-Fa-f]{6})>", RegexOptions.Compiled);
+        private static string Owned(string source) => Rgb.Replace(source, "<color=#${1}FF>");
+        private static string Plain(string source) => StyledWord.Replace(Owned(source), "");
         private static readonly Regex StyledWord = new Regex(
-            @"\[\[(?:buff:(?<id>[0-9]{1,10})|stage:(?<stage>I|II|III|IV|V))\]\]", RegexOptions.Compiled);
+            @"\[\[(?:buff:(?<id>[0-9]{1,10})|stage:(?<stage>I|II|III|IV|V|IX))\]\]", RegexOptions.Compiled);
         internal static void Attach(Text label)
         {
             if (label == null) return;
@@ -152,7 +157,7 @@ namespace BusCombat
                     return;
                 }
                 _source = text;
-                _withIcons = _rendered = StyledWord.Replace(text, "");
+                _withIcons = _rendered = Plain(text);
                 _label.text = _rendered;
                 _needsLayout = true;
                 _run.Clear();
@@ -222,11 +227,13 @@ namespace BusCombat
                     !isActiveAndEnabled || (_label.text != _source && _label.text != _rendered)) return;
 
                 _run.Clear();
-                _withIcons = StyledWord.Replace(text, match =>
+                _withIcons = StyledWord.Replace(Owned(text), match =>
                 {
                     if (match.Groups["stage"].Success)
                     {
-                        _run.Add(BusWarningArt.GetSprite("stage_" + match.Groups["stage"].Value));
+                        var coin = BusWarningArt.GetSprite("stage_" + match.Groups["stage"].Value);
+                        if (coin == null) return "【" + match.Groups["stage"].Value + "】";
+                        _run.Add(coin);
                         int size = Mathf.Max(1, Mathf.RoundToInt(_label.fontSize * 1.35f));
                         return "<size=" + size + ">" + Slot + "</size>";
                     }
@@ -255,7 +262,7 @@ namespace BusCombat
         {
             int index = 0;
             Vector2 pivot = _label.rectTransform.pivot;
-            if (_run.Count > 0 && _pixels > 0.001f &&
+            if (_run.Count > 0 && _size.x > 1 && _size.y > 1 && _pixels > 0.001f &&
                 _generator.Populate(_label.text, _label.GetGenerationSettings(_size)))
             {
                 IList<UIVertex> verts = _generator.verts;
@@ -278,11 +285,11 @@ namespace BusCombat
                     image.enabled = true;
                 }
             }
-            if (index != _run.Count)
+            if (index != _run.Count && _size.x > 1 && _size.y > 1)
             {
                 // 某些字体或旧渲染器不产生透明字槽的顶点。还原正文，避免空位。
                 _run.Clear();
-                _withIcons = _source;
+                _withIcons = Plain(_source);
                 RenderRules();
                 index = 0;
             }

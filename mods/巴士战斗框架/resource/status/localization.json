@@ -78,5 +78,145 @@
   "bus97264.Buff.97264010.Des": {
     "zh": "<color=#A8E96D>[命中时]</color> 各段独立判定暴击。每层提供⁣5%⁤暴击率，上限⁣100%⁤。\n<color=#B3F26E>[暴击时]</color> 本段伤害按⁣1.2倍⁤结算，消耗⁣1层⁤。\n若暴击判定时<color=#EBC556>呼吸法</color>超过⁣10层⁤，本段伤害改为⁣1.4倍⁤，额外消耗⁣1层⁤。\n<color=#55D8EF>[回合结束时]</color> 减少⁣1层⁤。",
     "en": "<color=#A8E96D>[On Hit]</color> Each hit rolls for a critical independently. Each stack adds 5% critical chance, up to 100%.\n<color=#B3F26E>[On Critical]</color> Deal 1.2 times damage for this hit and spend 1 stack.\nWith more than 10 <color=#EBC556>Poise</color> when you roll for the critical, deal 1.4 times damage and spend 1 additional stack.\n<color=#55D8EF>[Turn End]</color> Lose 1 stack."
+  },
+  "bus97264.Buff.97264011.Name": {
+    "zh": "攻击等级降低",
+    "en": "Offense Level Down"
+  },
+  "bus97264.Buff.97264011.Des": {
+    "zh": "每层造成的伤害-1%，每3层使斗殴判定成功区间-1。\n<color=#55D8EF>[回合结束时]</color> 移除全部层数。",
+    "en": "Deal 1% less damage per stack. Every 3 stacks reduce Brawl checks by 1.\n[Turn End] Remove all stacks."
+  },
+  "bus97264.Buff.97264012.Name": {
+    "zh": "防御等级提升",
+    "en": "Defense Level Up"
+  },
+  "bus97264.Buff.97264012.Des": {
+    "zh": "每层受到的伤害-1%，每3层使闪避判定成功区间+1。\n<color=#55D8EF>[回合结束时]</color> 移除全部层数。",
+    "en": "Take 1% less damage per stack. Every 3 stacks increase Dodge checks by 1.\n[Turn End] Remove all stacks."
+  },
+  "bus97264.Buff.97264013.Name": {
+    "zh": "防御等级降低",
+    "en": "Defense Level Down"
+  },
+  "bus97264.Buff.97264013.Des": {
+    "zh": "每层受到的伤害+1%，每3层使闪避判定成功区间-1。\n<color=#55D8EF>[回合结束时]</color> 移除全部层数。",
+    "en": "Take 1% more damage per stack. Every 3 stacks reduce Dodge checks by 1.\n[Turn End] Remove all stacks."
+  },
+  "bus97264.Buff.97264014.Name": {
+    "zh": "威力提升",
+    "en": "Power Up"
+  },
+  "bus97264.Buff.97264014.Des": {
+    "zh": "每层使造成的伤害+1、对抗判定成功区间+5。\n<color=#55D8EF>[回合结束时]</color> 移除全部层数。",
+    "en": "Each stack adds 1 damage and 5 to opposed checks.\n[Turn End] Remove all stacks."
+  },
+  "bus97264.Buff.97264015.Name": {
+    "zh": "强壮",
+    "en": "Strength"
+  },
+  "bus97264.Buff.97264015.Des": {
+    "zh": "每层斗殴、力量及对抗判定成功区间+5，DB+1。同一判定只加一次。\n<color=#55D8EF>[回合结束时]</color> 移除。",
+    "en": "Each stack adds 5 to Brawl, Strength or opposed checks and 1 to DB. Count once per check.\n<color=#55D8EF>[Turn End]</color> Remove this effect."
+  },
+  "bus97264.Buff.97264016.Name": {
+    "zh": "沉沦",
+    "en": "Sinking"
+  },
+  "bus97264.Buff.97264016.Des": {
+    "zh": "<color=#EE827B>[受到攻击时]</color> 按受击前的层数结算，数值向上取整。\n1～10层时，理智损失为层数的1/4，消耗1层。\n超过10层时，理智损失为层数的1/3，消耗3层。\n<color=#EE827B>[无理智系统时]</color> 改为受到等量伤害。\n<color=#BFA4EB>[战斗结束时]</color> 移除。",
+    "en": "<color=#EE827B>[On hit]</color> Use the stack count before the hit. Round up the loss.\n1–10 stacks: Lose SAN equal to 1/4 of the count. Consume 1 stack.\nOver 10 stacks: Lose SAN equal to 1/3 of the count. Consume 3 stacks.\n<color=#EE827B>[No SAN system]</color> Take that much damage instead.\n<color=#BFA4EB>[Battle end]</color> Remove this effect."
+  },
+  "bus97264.Buff.97264017.Name": {
+    "zh": "易损",
+    "en": "Fragile"
+  },
+  "bus97264.Buff.97264017.Des": {
+    "zh": "每层受到的伤害+10%。\n<color=#55D8EF>[回合结束时]</color> 移除。",
+    "en": "Take 10% more damage per stack.\n<color=#55D8EF>[Turn End]</color> Remove this effect."
+  },
+  "bus97264.Buff.97264018.Name": {
+    "zh": "望",
+    "en": "Shin"
+  },
+  "bus97264.Buff.97264018.Des": {
+    "zh": "每层使本次技能对抗获得1颗奖励骰、武器伤害骰+1。技能结束时移除。",
+    "en": "Each stack adds one bonus die to opposed checks and 1 to weapon damage for this skill."
+  },
+  "bus97264.Buff.97264019.Name": {
+    "zh": "业",
+    "en": "Karma"
+  },
+  "bus97264.Buff.97264019.Des": {
+    "zh": "<color=#55D8EF>[回合开始时]</color> 每10层获得1层防御等级降低，每20层获得1层易损。最多100层，战斗结束时移除。\n<color=#B48559><i>接受指令，并将其执行。这将化为一种业，于循环往复中不断积累。</i></color>",
+    "en": "[Turn Start] Gain 1 Defense Level Down per 10 stacks and 1 Fragile per 20 stacks. Up to 100 stacks. Expires at battle end."
+  },
+  "bus97264.Buff.97264020.Name": {
+    "zh": "破裂",
+    "en": "Rupture"
+  },
+  "bus97264.Buff.97264020.Des": {
+    "zh": "<color=#FFA15E>[被命中时]</color> 按命中前层数结算真实伤害，向上取整。\n1～10层时，受到层数1/4的真实伤害，消耗1层。\n超过10层时，受到层数1/3的真实伤害，消耗3层。\n<color=#BFA4EB>[战斗结束时]</color> 移除。",
+    "en": "[On Hit] Take true damage based on stacks before the hit, rounded up.\n1–10 stacks: take 1/4 of stacks and consume 1.\nOver 10 stacks: take 1/3 of stacks and consume 3.\nExpires at battle end."
+  },
+  "bus97264.Buff.97264021.Name": {
+    "zh": "拼点威力提升",
+    "en": "Clash Power Up"
+  },
+  "bus97264.Buff.97264021.Des": {
+    "zh": "每层使对抗判定成功区间+5。\n<color=#55D8EF>[回合结束时]</color> 移除全部层数。",
+    "en": "Each stack increases the success range of opposed checks by 5.\n[Turn End] Remove all stacks."
+  },
+  "bus97264.Buff.97264022.Name": {
+    "zh": "拼点威力降低",
+    "en": "Clash Power Down"
+  },
+  "bus97264.Buff.97264022.Des": {
+    "zh": "每层使对抗判定成功区间-5。\n<color=#55D8EF>[回合结束时]</color> 移除全部层数。",
+    "en": "Each stack reduces the success range of opposed checks by 5.\n[Turn End] Remove all stacks."
+  },
+  "bus97264.Buff.97264023.Name": {
+    "zh": "虚弱",
+    "en": "Feeble"
+  },
+  "bus97264.Buff.97264023.Des": {
+    "zh": "每层使斗殴、力量和对抗判定成功区间-5，单次判定只计算一次。使用伤害加值时，每层使DB-1。\n<color=#55D8EF>[回合结束时]</color> 移除全部层数。",
+    "en": "Each stack reduces the success range of Brawl, Strength and opposed checks by 5, once per check. Reduces DB by 1 per stack when used.\n[Turn End] Remove all stacks."
+  },
+  "bus97264.Buff.97264024.Name": {
+    "zh": "忍耐",
+    "en": "Endurance"
+  },
+  "bus97264.Buff.97264024.Des": {
+    "zh": "每层使闪避和技艺对抗判定成功区间+5，单次判定只计算一次。\n<color=#55D8EF>[回合结束时]</color> 移除全部层数。",
+    "en": "Each stack increases the success range of Dodge and opposed skill checks by 5, once per check.\n[Turn End] Remove all stacks."
+  },
+  "bus97264.Buff.97264025.Name": {
+    "zh": "破绽",
+    "en": "Disarm"
+  },
+  "bus97264.Buff.97264025.Des": {
+    "zh": "每层使闪避和技艺对抗判定成功区间-5，单次判定只计算一次。\n<color=#55D8EF>[回合结束时]</color> 移除全部层数。",
+    "en": "Each stack reduces the success range of Dodge and opposed skill checks by 5, once per check.\n[Turn End] Remove all stacks."
+  },
+  "bus97264.Buff.97264026.Name": {
+    "zh": "充能",
+    "en": "Charge"
+  },
+  "bus97264.Buff.97264026.Des": {
+    "zh": "记录充能层数。\n<color=#55D8EF>[回合结束时]</color> 消耗1层。\n<color=#BFA4EB>[战斗结束时]</color> 移除。",
+    "en": "Tracks Charge.\n[Turn End] Lose 1 stack.\nExpires at battle end."
+  },
+  "bus97264.Buff.97264027.Name": {
+    "zh": "援护防御",
+    "en": "Support Defense"
+  },
+  "bus97264.Buff.97264027.Des": {
+    "zh": "队友即将被单体攻击命中时，消耗1层代其承受该招，并使用绑定的援护技能。每招限一次。无法援护群攻、法术和标有不可援护的技能或行动。最多3层。\n<color=#55D8EF>[回合结束时]</color> 移除全部层数。",
+    "en": "Before an ally is hit by a single-target attack, spend 1 stack to intercept it and use the bound support skill. Once per action. Excludes area attacks, spells and unguardable actions. Up to 3 stacks.\n[Turn End] Remove all stacks."
+  },
+  "bus97264.buff.nextRound": {
+    "zh": "下回合开始时生效。",
+    "en": "Activates at the start of the next turn."
   }
 }

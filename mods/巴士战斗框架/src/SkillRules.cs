@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Game;
+using BattleSkillEvent;
 using Game.SkillData;
 using GamePlayEvent;
 using MOD;
@@ -11,6 +12,42 @@ namespace BusCombat
 {
     public static class SkillRules
     {
+        public static bool Holds(EDiceResult defence, EDiceResult attack) =>
+            defence.GetLevel() >= Math.Max(EDiceResult.Success.GetLevel(), attack.GetLevel());
+
+        // 卢西奥援护用斗殴对斗殴，反击用斗殴对闪避。两者同级成功时均由守方获胜。
+        public static async Task<(EDiceResult attack, EDiceResult defence)> RollOpposed(
+            BattleRole attacker, BattleRole defender, bool dodge = true)
+        {
+            if (!BattleHelper.IsInBattle || BattleHelper.GameOptionIsBreak || !BattleStatus.CanHit(attacker) ||
+                !BattleStatus.CanHit(defender) || attacker.IsAlly == defender.IsAlly) return (EDiceResult.None, EDiceResult.None);
+            DiceResultData Combat(BattleRole actor) => new DiceResultData {
+                Role = actor, CheckType = EDiceValueType.Skill, CheckId = (int)EExploreSkill.Combat,
+                OriginSkill = EExploreSkill.Combat, IsSkillCompareDice = true,
+                CheckNameKey = EExploreSkill.Combat.GetLocalizationKeyData(),
+                CheckValue = BattleHelper.GetDiceCheckValue(actor, EExploreSkill.Combat, isCompareDice:true)
+            };
+            var first = Combat(attacker);
+            var second = !dodge ? Combat(defender) : new DiceResultData {
+                Role = defender, CheckType = EDiceValueType.ExtraAttr, CheckId = (int)ERoleExtraAttribute.Dodge,
+                OriginExtraAttr = ERoleExtraAttribute.Dodge, IsSkillCompareDice = true,
+                CheckNameKey = ERoleExtraAttribute.Dodge.GetLocalizationKeyData(),
+                CheckValue = BattleHelper.GetDiceCheckValue(defender, extraType:ERoleExtraAttribute.Dodge, isCompareDice:true)
+            };
+            try
+            {
+                await BattleHelper.UpdateDiceResultData(new List<DiceResultData> { first, second });
+                if (attacker.Model != null && attacker.Model.Hud != null && PrefabSingleton<UIBattlePanel>.Instance != null)
+                    await PrefabSingleton<UIBattlePanel>.Instance.PlayCompareDiceAnim(first, second, selfCompare:true);
+                return (first.Result, second.Result);
+            }
+            finally
+            {
+                first.ClearDiceCount(); first.ClearDiceResultList();
+                second.ClearDiceCount(); second.ClearDiceResultList();
+            }
+        }
+
         // 只有作者确认这次结果来自该目标赢下的对抗，才可突破失败分支。
         public static bool CanFollowThrough(EDiceResult result, bool lostOpposedRoll,
             bool targetSelectable, bool dodged = false) =>

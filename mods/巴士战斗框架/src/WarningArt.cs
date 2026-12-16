@@ -20,7 +20,7 @@ namespace BusCombat
 
         internal static int Level(int skillId) => BusApi.SkillLevel(skillId);
 
-        internal static Sprite Badge(int level) => GetSprite(level == 2 ? "danger_2" : "danger_3");
+        internal static Sprite Badge(int level) => GetSprite("danger_" + level);
 
         internal static void SetTraitHeadingBadge(Text heading, int level)
         {
@@ -108,13 +108,13 @@ namespace BusCombat
                 _strip.rectTransform.pivot = new Vector2(0.5f, 1f);
             }
             _left.sprite = _right.sprite = BusWarningArt.Badge(level);
-            Texture texture = BusWarningArt.GetSprite(level == 2 ? "warning_2" : "warning_3").texture;
+            Texture texture = BusWarningArt.GetSprite(level <= 2 ? "warning_2" : "warning_3").texture;
             texture.wrapMode = TextureWrapMode.Repeat;
             _strip.texture = texture;
             Color tint = new Color(1f, 1f, 1f, masked ? 0.57f : 1f);
             _left.color = _right.color = _strip.color = tint;
             _left.enabled = _right.enabled = style != BusWarningStyle.TraitDetail;
-            _strip.enabled = enabled = true;
+            _strip.enabled = enabled = level > 1;
             Fit();
         }
 

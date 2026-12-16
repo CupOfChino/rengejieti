@@ -1,0 +1,20 @@
+{
+  "id": 886101,
+  "portrait": "rien_partner_portrait",
+  "model": "rien_partner_model",
+  "stats": {
+    "Strength": 70, "Dexterity": 75, "Intelligence": 60,
+    "WillPower": 70, "Constitution": 75, "Luck": 50
+  },
+  "skills": {
+    "101": 85, "102": 70, "201": 75, "203": 65,
+    "301": 65, "302": 70, "403": 40, "405": 55,
+    "501": 40, "502": 25, "601": 50, "603": 30
+  },
+  "text": {
+    "name": ["里恩", "Rien"],
+    "profession": ["神谕代行者", "Proxy of the Prescript"],
+    "description": ["蜘蛛巢 · 食指父辈", "House of Spiders · The Index Father"]
+  },
+  "tags": ["神谕代行者", "手指", "食指", "蜘蛛巢"]
+}

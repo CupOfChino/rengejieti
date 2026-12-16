@@ -1,0 +1,147 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BattleSkillTableData,Assembly-CSharp",
+      "Id": 886327,
+      "IsCover": true,
+      "Name": {
+        "TarKey": "rien.partner.886127.Name",
+        "SheetKey": "",
+        "InputText": "粉碎声音，踏平思维",
+        "Characteristic": null
+      },
+      "IsOverrideName": false,
+      "OverrideNames": [],
+      "Description": {
+        "TarKey": "rien.partner.roof.886327.description",
+        "SheetKey": "",
+        "InputText": "<color=#83DCFF>打击偏好｜4段</color>　同类武器的抽取权重+15%。\n出招时一次掷完各段对抗骰，仅展示首次对抗。\n每段以抽到的武器与目标的闪避独立对抗，胜利才投伤害骰。\n失败仍计入抽取次数，继续下一段。\n所选目标阵亡后结束本次攻击。\n<color=#79CAD7>[对抗时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，对抗成功区间+2（至多+20）。\n<color=#A8E96D>[对抗胜利]</color> 本次技能首次对抗胜利时，施加2层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#55D8EF>[使用时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#55D8EF>[使用时]</color> 每层[[buff:97264019]]<color=#CBB1DD>业</color>使抽到偏好武器的概率降低1%（至多降低50%）。\n<color=#55D8EF>[使用时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>合计不少于6层时，武器伤害骰+1。\n<color=#FFA15E>[攻击前]</color> 武器符合偏好时，伤害+25%。\n<color=#FFA15E>[攻击前]</color> 武器不符合偏好时，伤害-25%。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 下回合获得1层[[buff:97264014]]<color=#EABA6D>威力提升</color>。\n<color=#A8E96D>[命中时]</color> 下回合对目标施加1层[[buff:97264009]]<color=#EE827B>威力降低</color>。\n[[stage:III]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n[[stage:IV]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。",
+        "Characteristic": null
+      },
+      "EffectDesc": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "",
+        "Characteristic": null
+      },
+      "Comment": null,
+      "IsMonster": false,
+      "ShowPriority": 24,
+      "SkillType": 1,
+      "ActionType": 1,
+      "TriggerWeaponType": 0,
+      "IsMachiningSkill": true,
+      "IsUseItem": false,
+      "CannotBeCancelled": true,
+      "HideInSkillSelectList": true,
+      "CanShowInUnselectSkillList": true,
+      "BuffsLink": [
+        97264010,
+        97264016,
+        97264019,
+        97264014,
+        97264009
+      ],
+      "Terms": [],
+      "UseCustomIcon": true,
+      "BattleSkillIcon": "UI/Textures/Icon/Skill/rien_skill_127",
+      "BattleSkillIconReference": {
+        "ReferenceType": 1006,
+        "Key": "rien_skill_127"
+      },
+      "MonsterSkillIcon": null,
+      "MonsterSkillIconReference": {
+        "ReferenceType": 0,
+        "Key": null
+      },
+      "UseCustomSkillElementIcon": true,
+      "CustomSkillElementIconPath": "UI/Textures/Icon/Skill/rien_skill_127",
+      "CustomSkillElementIconReference": {
+        "ReferenceType": 1006,
+        "Key": "rien_skill_127"
+      },
+      "ShowCheck": [],
+      "AnyCheckReach": false,
+      "UseItemTargetType": false,
+      "TargetSelectDatas": [
+        {
+          "Checks": [],
+          "TargetType": 2,
+          "TargetId": 0,
+          "UseWeaponTargetType": false,
+          "RandomSelectTarget": false,
+          "CanChooseDeathRole": false
+        }
+      ],
+      "UseWeaponSelectCount": false,
+      "MaxSelectCount": 1,
+      "NeedDice": true,
+      "UseWeaponDiceConfig": false,
+      "DiceType": 1,
+      "DiceCheckType": 1,
+      "ResultCheckType": 1,
+      "UseWeaponAttackEffectType": false,
+      "UseCustomAttackEffectType": false,
+      "UseThrowItemEffectType": false,
+      "AttackEffectType": 0,
+      "IgnoreSelfDice": false,
+      "IgnoreTargetDice": false,
+      "DiceConfig": {
+        "SelfDiceData": {
+          "CheckType": 1,
+          "Attr": 0,
+          "ExtraAttr": 0,
+          "Skill": 101,
+          "UniteSkill": 0,
+          "TargetResult": 2,
+          "IsOverrideCheck": false,
+          "OverrideCheckValue": 0,
+          "OverrideCheckString": null,
+          "CheckValueRatio": 1,
+          "TargetType": 0
+        },
+        "TargetDiceData": {
+          "CheckType": 3,
+          "Attr": 0,
+          "ExtraAttr": 118,
+          "Skill": 0,
+          "UniteSkill": 0,
+          "TargetResult": 4,
+          "IsOverrideCheck": false,
+          "OverrideCheckValue": 0,
+          "OverrideCheckString": null,
+          "CheckValueRatio": 1,
+          "TargetType": 1
+        }
+      },
+      "SkillValue": 0,
+      "NeedDamage": false,
+      "DirectDamage": false,
+      "UseWeaponDamage": false,
+      "CustomDamage": {
+        "DamageType": 0,
+        "AttackType": 0,
+        "AddAttrs": [],
+        "Value": "1D2",
+        "DB_Bonus": 1,
+        "UseCommonEffect": false,
+        "EffectShow": {
+          "Duration": 0,
+          "EffectShows": []
+        }
+      },
+      "DamageValueType": 1,
+      "IsCritical": false,
+      "DamageRatio": 1,
+      "DisableOffhandWeapon": true,
+      "EffectList": [],
+      "BindingCharacter": false,
+      "BindingHero": false,
+      "BindingCharacterId": 0,
+      "BindingCharacters": false,
+      "BindingDataList": [],
+      "EditorSheetKey": null
+    }
+  }
+}

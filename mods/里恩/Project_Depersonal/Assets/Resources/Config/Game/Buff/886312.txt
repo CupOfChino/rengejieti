@@ -1,0 +1,46 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 886312,
+      "Name": {
+        "TarKey": "rien.partner.roof.886312.name",
+        "SheetKey": "",
+        "InputText": "Malkuth的统治-不完全显现",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "rien.partner.roof.886312.desc",
+        "SheetKey": "",
+        "InputText": "良秀以外的调查员<color=#EBC556>共用12层</color>。单人入场时，良秀也获得此效果。\n<color=#55D8EF>[持有时]</color> <color=#8CD6EB>最大体力+15</color>，不随层数变化。\n<color=#EE827B>[受到致命伤害时]</color> <color=#EE827B>消耗1层</color>，保留1点体力。\n本回合内<color=#8CD6EB>免疫后续伤害</color>。此次消耗视为一次击杀。\n<color=#55D8EF>[下回合开始时]</color> <color=#A8E96D>恢复全部体力</color>。\n<color=#B48559><i>虽不完整、但仍具统治王国之力的碎片\n巴士有12个人，倒下了有替补，咱们当然也可以:)</i></color>",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "rien_roof_886312"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 1,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "FxPlayType": 0,
+      "PlayFxInBattle": true,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": [],
+      "LayerCount": {
+        "Value": "1"
+      },
+      "OverrideInitLayer": true,
+      "InitLayer": 1,
+      "MaxLayer": 12,
+      "IconPath": "UI/Textures/Icon/Buff/rien_roof_886312"
+    }
+  }
+}

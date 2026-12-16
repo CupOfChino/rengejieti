@@ -36,7 +36,17 @@ $inputs = @(Get-ChildItem -LiteralPath "$root/src" -File -Filter '*.cs' | Sort-O
 foreach ($f in (Get-ChildItem -LiteralPath "$root/resource/ui","$root/resource/status" -File | Sort-Object Name)) {
     if ($f.Extension -in '.png','.json') { $inputs += "-resource:$($f.FullName),BusCombat.$($f.Name)" }
 }
-Build-BusAssembly 'BusCombat' $inputs
+$inputs += "-resource:$root/Project_Depersonal/Assets/Resources/Texture/BuffIcon/bus97264_sinking.png,BusCombat.bus97264_sinking.png"
+$inputs += "-resource:$root/Project_Depersonal/Assets/Resources/Texture/BuffIcon/bus97264_rupture.png,BusCombat.bus97264_rupture.png"
+$plateFrames=Join-Path $temp 'cinema_motion.json'
+try {
+    & node -e "const fs=require('fs'),data=require(process.argv[1]);fs.writeFileSync(process.argv[2],JSON.stringify(data))" "$root/resource/ui/cinema_motion.js" $plateFrames
+    if($LASTEXITCODE -ne 0){ throw '全屏演出时间表生成失败' }
+    $inputs += "-resource:$plateFrames,BusCombat.cinema_motion.json"
+    Build-BusAssembly 'BusCombat' $inputs
+} finally {
+    if(Test-Path -LiteralPath $plateFrames){Remove-Item -LiteralPath $plateFrames -Force}
+}
 if ($Tests) {
     $testSources = @(Get-ChildItem -LiteralPath "$root/tests","$root/examples" -File -Filter '*.cs' | ForEach-Object { $_.FullName })
     Build-BusAssembly 'BusTest1212' (@("-r:$temp/BusCombat.dll") + $testSources)

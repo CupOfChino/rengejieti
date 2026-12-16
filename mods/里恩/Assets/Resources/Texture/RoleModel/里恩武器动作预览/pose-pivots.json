@@ -1,0 +1,5227 @@
+{
+  "rien_mask_idle_000.png": {
+    "x": 82,
+    "y": 457,
+    "eye": {
+      "x": 82,
+      "y": 92
+    }
+  },
+  "rien_reach_000.png": {
+    "x": 116,
+    "y": 449,
+    "eye": {
+      "x": 116,
+      "y": 84
+    }
+  },
+  "rien_grip_000.png": {
+    "x": 116,
+    "y": 448,
+    "eye": {
+      "x": 116,
+      "y": 83
+    }
+  },
+  "rien_sword_raised_004.png": {
+    "x": 105,
+    "y": 484,
+    "eye": {
+      "x": 95,
+      "y": 119
+    }
+  },
+  "rien_sword_raised_011.png": {
+    "x": 122,
+    "y": 484,
+    "eye": {
+      "x": 95,
+      "y": 119
+    }
+  },
+  "rien_sword_down_030.png": {
+    "x": 724,
+    "y": 443,
+    "eye": {
+      "x": 651,
+      "y": 78
+    }
+  },
+  "rien_sword_down_047.png": {
+    "x": 765,
+    "y": 443,
+    "eye": {
+      "x": 651,
+      "y": 78
+    }
+  },
+  "rien_sword_down_054.png": {
+    "x": 782,
+    "y": 443,
+    "eye": {
+      "x": 651,
+      "y": 78
+    }
+  },
+  "rien_grip_025.png": {
+    "x": 177,
+    "y": 448,
+    "eye": {
+      "x": 116,
+      "y": 83
+    }
+  },
+  "rien_reach_009.png": {
+    "x": 138,
+    "y": 449,
+    "eye": {
+      "x": 116,
+      "y": 84
+    }
+  },
+  "rien_rapier_grip_004.png": {
+    "x": 176,
+    "y": 361,
+    "eye": {
+      "x": 166,
+      "y": 0
+    }
+  },
+  "rien_rapier_windup_013.png": {
+    "x": 408,
+    "y": 377,
+    "eye": {
+      "x": 376,
+      "y": 12
+    }
+  },
+  "rien_rapier_double_025.png": {
+    "x": 658,
+    "y": 452,
+    "eye": {
+      "x": 597,
+      "y": 87
+    }
+  },
+  "rien_rapier_double_038.png": {
+    "x": 689,
+    "y": 452,
+    "eye": {
+      "x": 597,
+      "y": 87
+    }
+  },
+  "rien_rapier_finish_032.png": {
+    "x": 669,
+    "y": 361,
+    "eye": {
+      "x": 591,
+      "y": 0
+    }
+  },
+  "rien_rapier_double_039.png": {
+    "x": 692,
+    "y": 452,
+    "eye": {
+      "x": 597,
+      "y": 87
+    }
+  },
+  "rien_rapier_double_031.png": {
+    "x": 672,
+    "y": 452,
+    "eye": {
+      "x": 597,
+      "y": 87
+    }
+  },
+  "rien_rapier_finish_043.png": {
+    "x": 695,
+    "y": 361,
+    "eye": {
+      "x": 591,
+      "y": 0
+    }
+  },
+  "rien_rapier_finish_039.png": {
+    "x": 686,
+    "y": 361,
+    "eye": {
+      "x": 591,
+      "y": 0
+    }
+  },
+  "rien_rapier_grip_025.png": {
+    "x": 227,
+    "y": 361,
+    "eye": {
+      "x": 166,
+      "y": 0
+    }
+  },
+  "rien_reach_010.png": {
+    "x": 140,
+    "y": 449,
+    "eye": {
+      "x": 116,
+      "y": 84
+    }
+  },
+  "rien_open_idle_000.png": {
+    "x": 72,
+    "y": 450,
+    "eye": {
+      "x": 72,
+      "y": 85
+    }
+  },
+  "rien_chain_up_007.png": {
+    "x": 187,
+    "y": 490,
+    "eye": {
+      "x": 170,
+      "y": 125
+    }
+  },
+  "rien_chain_up_016.png": {
+    "x": 209,
+    "y": 490,
+    "eye": {
+      "x": 170,
+      "y": 125
+    }
+  },
+  "rien_chain_out_020.png": {
+    "x": 1136,
+    "y": 411,
+    "eye": {
+      "x": 1088,
+      "y": 46
+    }
+  },
+  "rien_chain_out_025.png": {
+    "x": 1149,
+    "y": 411,
+    "eye": {
+      "x": 1088,
+      "y": 46
+    }
+  },
+  "rien_chain_back_021.png": {
+    "x": 261,
+    "y": 390,
+    "eye": {
+      "x": 210,
+      "y": 25
+    }
+  },
+  "rien_chain_back_017.png": {
+    "x": 251,
+    "y": 390,
+    "eye": {
+      "x": 210,
+      "y": 25
+    }
+  },
+  "rien_chain_back_015.png": {
+    "x": 246,
+    "y": 390,
+    "eye": {
+      "x": 210,
+      "y": 25
+    }
+  },
+  "rien_open_idle_010.png": {
+    "x": 96,
+    "y": 450,
+    "eye": {
+      "x": 72,
+      "y": 85
+    }
+  },
+  "rien_open_idle_004.png": {
+    "x": 82,
+    "y": 450,
+    "eye": {
+      "x": 72,
+      "y": 85
+    }
+  },
+  "rien_right_mask_idle_000.png": {
+    "x": 73,
+    "y": 452,
+    "eye": {
+      "x": 73,
+      "y": 87
+    }
+  },
+  "rien_hammer_windup_008.png": {
+    "x": 154,
+    "y": 382,
+    "eye": {
+      "x": 135,
+      "y": 17
+    }
+  },
+  "rien_hammer_windup_017.png": {
+    "x": 176,
+    "y": 382,
+    "eye": {
+      "x": 135,
+      "y": 17
+    }
+  },
+  "rien_hammer_low_031.png": {
+    "x": 246,
+    "y": 519,
+    "eye": {
+      "x": 171,
+      "y": 154
+    }
+  },
+  "rien_hammer_low_047.png": {
+    "x": 285,
+    "y": 519,
+    "eye": {
+      "x": 171,
+      "y": 154
+    }
+  },
+  "rien_hammer_low_040.png": {
+    "x": 268,
+    "y": 519,
+    "eye": {
+      "x": 171,
+      "y": 154
+    }
+  },
+  "rien_right_mask_idle_021.png": {
+    "x": 124,
+    "y": 452,
+    "eye": {
+      "x": 73,
+      "y": 87
+    }
+  },
+  "rien_lance_grip_003.png": {
+    "x": 126,
+    "y": 448,
+    "eye": {
+      "x": 119,
+      "y": 83
+    }
+  },
+  "rien_lance_raise_011.png": {
+    "x": 146,
+    "y": 460,
+    "eye": {
+      "x": 119,
+      "y": 95
+    }
+  },
+  "rien_lance_cross_015.png": {
+    "x": 646,
+    "y": 376,
+    "eye": {
+      "x": 610,
+      "y": 11
+    }
+  },
+  "rien_lance_cross_025.png": {
+    "x": 671,
+    "y": 376,
+    "eye": {
+      "x": 610,
+      "y": 11
+    }
+  },
+  "rien_lance_finish_035.png": {
+    "x": 939,
+    "y": 362,
+    "eye": {
+      "x": 854,
+      "y": 0
+    }
+  },
+  "rien_lance_grip_020.png": {
+    "x": 167,
+    "y": 448,
+    "eye": {
+      "x": 119,
+      "y": 83
+    }
+  },
+  "rien_open_idle_009.png": {
+    "x": 94,
+    "y": 450,
+    "eye": {
+      "x": 72,
+      "y": 85
+    }
+  },
+  "rien_scythe_raise_-02.png": {
+    "x": 482,
+    "y": 954,
+    "eye": {
+      "x": 487,
+      "y": 589
+    }
+  },
+  "rien_scythe_raise_-14.png": {
+    "x": 453,
+    "y": 954,
+    "eye": {
+      "x": 487,
+      "y": 589
+    }
+  },
+  "rien_scythe_raise_-40.png": {
+    "x": 390,
+    "y": 954,
+    "eye": {
+      "x": 487,
+      "y": 589
+    }
+  },
+  "rien_scythe_raise_-58.png": {
+    "x": 346,
+    "y": 954,
+    "eye": {
+      "x": 487,
+      "y": 589
+    }
+  },
+  "rien_scythe_finish_-88.png": {
+    "x": 439,
+    "y": 452,
+    "eye": {
+      "x": 652,
+      "y": 87
+    }
+  },
+  "rien_scythe_finish_-40.png": {
+    "x": 555,
+    "y": 452,
+    "eye": {
+      "x": 652,
+      "y": 87
+    }
+  },
+  "rien_open_idle_-24.png": {
+    "x": 14,
+    "y": 450,
+    "eye": {
+      "x": 72,
+      "y": 85
+    }
+  },
+  "rien_open_idle_-10.png": {
+    "x": 48,
+    "y": 450,
+    "eye": {
+      "x": 72,
+      "y": 85
+    }
+  },
+  "referenceIdle": "rien_mask_idle_000.png",
+  "rien_rapier_grip_000.png": {
+    "x": 166,
+    "y": 361,
+    "eye": {
+      "x": 166,
+      "y": 0
+    }
+  },
+  "rien_rapier_grip_003.png": {
+    "x": 173,
+    "y": 361,
+    "eye": {
+      "x": 166,
+      "y": 0
+    }
+  },
+  "rien_rapier_grip_007.png": {
+    "x": 183,
+    "y": 361,
+    "eye": {
+      "x": 166,
+      "y": 0
+    }
+  },
+  "rien_rapier_grip_011.png": {
+    "x": 193,
+    "y": 361,
+    "eye": {
+      "x": 166,
+      "y": 0
+    }
+  },
+  "rien_rapier_windup_015.png": {
+    "x": 412,
+    "y": 377,
+    "eye": {
+      "x": 376,
+      "y": 12
+    }
+  },
+  "rien_rapier_windup_019.png": {
+    "x": 422,
+    "y": 377,
+    "eye": {
+      "x": 376,
+      "y": 12
+    }
+  },
+  "rien_rapier_windup_024.png": {
+    "x": 434,
+    "y": 377,
+    "eye": {
+      "x": 376,
+      "y": 12
+    }
+  },
+  "rien_rapier_double_034.png": {
+    "x": 679,
+    "y": 452,
+    "eye": {
+      "x": 597,
+      "y": 87
+    }
+  },
+  "rien_rapier_double_044.png": {
+    "x": 704,
+    "y": 452,
+    "eye": {
+      "x": 597,
+      "y": 87
+    }
+  },
+  "rien_rapier_double_052.png": {
+    "x": 723,
+    "y": 452,
+    "eye": {
+      "x": 597,
+      "y": 87
+    }
+  },
+  "rien_rapier_double_047.png": {
+    "x": 711,
+    "y": 452,
+    "eye": {
+      "x": 597,
+      "y": 87
+    }
+  },
+  "rien_rapier_double_061.png": {
+    "x": 745,
+    "y": 452,
+    "eye": {
+      "x": 597,
+      "y": 87
+    }
+  },
+  "rien_rapier_double_056.png": {
+    "x": 733,
+    "y": 452,
+    "eye": {
+      "x": 597,
+      "y": 87
+    }
+  },
+  "rien_rapier_double_065.png": {
+    "x": 755,
+    "y": 452,
+    "eye": {
+      "x": 597,
+      "y": 87
+    }
+  },
+  "rien_rapier_finish_065.png": {
+    "x": 749,
+    "y": 361,
+    "eye": {
+      "x": 591,
+      "y": 0
+    }
+  },
+  "rien_rapier_finish_061.png": {
+    "x": 739,
+    "y": 361,
+    "eye": {
+      "x": 591,
+      "y": 0
+    }
+  },
+  "rien_rapier_finish_058.png": {
+    "x": 732,
+    "y": 361,
+    "eye": {
+      "x": 591,
+      "y": 0
+    }
+  },
+  "rien_hammer_windup_-03.png": {
+    "x": 128,
+    "y": 382,
+    "eye": {
+      "x": 135,
+      "y": 17
+    }
+  },
+  "rien_hammer_windup_000.png": {
+    "x": 135,
+    "y": 382,
+    "eye": {
+      "x": 135,
+      "y": 17
+    }
+  },
+  "rien_hammer_windup_005.png": {
+    "x": 147,
+    "y": 382,
+    "eye": {
+      "x": 135,
+      "y": 17
+    }
+  },
+  "rien_hammer_windup_009.png": {
+    "x": 157,
+    "y": 382,
+    "eye": {
+      "x": 135,
+      "y": 17
+    }
+  },
+  "rien_hammer_windup_013.png": {
+    "x": 167,
+    "y": 382,
+    "eye": {
+      "x": 135,
+      "y": 17
+    }
+  },
+  "rien_hammer_windup_016.png": {
+    "x": 174,
+    "y": 382,
+    "eye": {
+      "x": 135,
+      "y": 17
+    }
+  },
+  "rien_hammer_low_021.png": {
+    "x": 222,
+    "y": 519,
+    "eye": {
+      "x": 171,
+      "y": 154
+    }
+  },
+  "rien_hammer_low_033.png": {
+    "x": 251,
+    "y": 519,
+    "eye": {
+      "x": 171,
+      "y": 154
+    }
+  },
+  "rien_hammer_low_038.png": {
+    "x": 263,
+    "y": 519,
+    "eye": {
+      "x": 171,
+      "y": 154
+    }
+  },
+  "rien_hammer_low_035.png": {
+    "x": 256,
+    "y": 519,
+    "eye": {
+      "x": 171,
+      "y": 154
+    }
+  },
+  "rien_sword_raised_009.png": {
+    "x": 117,
+    "y": 484,
+    "eye": {
+      "x": 95,
+      "y": 119
+    }
+  },
+  "rien_sword_down_022.png": {
+    "x": 704,
+    "y": 443,
+    "eye": {
+      "x": 651,
+      "y": 78
+    }
+  },
+  "rien_lance_grip_012.png": {
+    "x": 148,
+    "y": 448,
+    "eye": {
+      "x": 119,
+      "y": 83
+    }
+  },
+  "rien_lance_bare_brace_021.png": {
+    "x": 208,
+    "y": 376,
+    "eye": {
+      "x": 157,
+      "y": 11
+    }
+  },
+  "rien_lance_bare_brace_031.png": {
+    "x": 232,
+    "y": 376,
+    "eye": {
+      "x": 157,
+      "y": 11
+    }
+  },
+  "rien_lance_bare_brace_048.png": {
+    "x": 273,
+    "y": 376,
+    "eye": {
+      "x": 157,
+      "y": 11
+    }
+  },
+  "rien_lance_cross_061.png": {
+    "x": 758,
+    "y": 376,
+    "eye": {
+      "x": 610,
+      "y": 11
+    }
+  },
+  "rien_lance_cross_073.png": {
+    "x": 787,
+    "y": 376,
+    "eye": {
+      "x": 610,
+      "y": 11
+    }
+  },
+  "rien_lance_cross_081.png": {
+    "x": 806,
+    "y": 376,
+    "eye": {
+      "x": 610,
+      "y": 11
+    }
+  },
+  "rien_lance_cross_085.png": {
+    "x": 816,
+    "y": 376,
+    "eye": {
+      "x": 610,
+      "y": 11
+    }
+  },
+  "rien_lance_cross_088.png": {
+    "x": 823,
+    "y": 376,
+    "eye": {
+      "x": 610,
+      "y": 11
+    }
+  },
+  "rien_lance_finish_090.png": {
+    "x": 1072,
+    "y": 362,
+    "eye": {
+      "x": 854,
+      "y": 0
+    }
+  },
+  "rien_wh_regrip_002.png": {
+    "x": 140,
+    "y": 382,
+    "eye": {
+      "x": 135,
+      "y": 17
+    }
+  },
+  "rien_wh_regrip_006.png": {
+    "x": 150,
+    "y": 382,
+    "eye": {
+      "x": 135,
+      "y": 17
+    }
+  },
+  "rien_chain_up_010.png": {
+    "x": 194,
+    "y": 490,
+    "eye": {
+      "x": 170,
+      "y": 125
+    }
+  },
+  "rien_chain_up_015.png": {
+    "x": 206,
+    "y": 490,
+    "eye": {
+      "x": 170,
+      "y": 125
+    }
+  },
+  "rien_chain_up_021.png": {
+    "x": 221,
+    "y": 490,
+    "eye": {
+      "x": 170,
+      "y": 125
+    }
+  },
+  "rien_chain_out_026.png": {
+    "x": 1151,
+    "y": 411,
+    "eye": {
+      "x": 1088,
+      "y": 46
+    }
+  },
+  "rien_chain_out_034.png": {
+    "x": 1170,
+    "y": 411,
+    "eye": {
+      "x": 1088,
+      "y": 46
+    }
+  },
+  "rien_chain_out_038.png": {
+    "x": 1180,
+    "y": 411,
+    "eye": {
+      "x": 1088,
+      "y": 46
+    }
+  },
+  "rien_chain_out_035.png": {
+    "x": 1173,
+    "y": 411,
+    "eye": {
+      "x": 1088,
+      "y": 46
+    }
+  },
+  "rien_chain_out_031.png": {
+    "x": 1163,
+    "y": 411,
+    "eye": {
+      "x": 1088,
+      "y": 46
+    }
+  },
+  "rien_chain_back_037.png": {
+    "x": 300,
+    "y": 390,
+    "eye": {
+      "x": 210,
+      "y": 25
+    }
+  },
+  "rien_chain_back_032.png": {
+    "x": 288,
+    "y": 390,
+    "eye": {
+      "x": 210,
+      "y": 25
+    }
+  },
+  "rien_chain_back_024.png": {
+    "x": 268,
+    "y": 390,
+    "eye": {
+      "x": 210,
+      "y": 25
+    }
+  },
+  "rien_chain_back_018.png": {
+    "x": 254,
+    "y": 390,
+    "eye": {
+      "x": 210,
+      "y": 25
+    }
+  },
+  "rien_chain_back_012.png": {
+    "x": 239,
+    "y": 390,
+    "eye": {
+      "x": 210,
+      "y": 25
+    }
+  },
+  "rien_open_idle_008.png": {
+    "x": 91,
+    "y": 450,
+    "eye": {
+      "x": 72,
+      "y": 85
+    }
+  },
+  "rien_scythe_bare_ready_-17.png": {
+    "x": 152,
+    "y": 434,
+    "eye": {
+      "x": 193,
+      "y": 69
+    }
+  },
+  "rien_scythe_raise_-28.png": {
+    "x": 419,
+    "y": 954,
+    "eye": {
+      "x": 487,
+      "y": 589
+    }
+  },
+  "rien_scythe_raise_-38.png": {
+    "x": 395,
+    "y": 954,
+    "eye": {
+      "x": 487,
+      "y": 589
+    }
+  },
+  "rien_scythe_raise_-42.png": {
+    "x": 385,
+    "y": 954,
+    "eye": {
+      "x": 487,
+      "y": 589
+    }
+  },
+  "rien_scythe_finish_-134.png": {
+    "x": 327,
+    "y": 452,
+    "eye": {
+      "x": 652,
+      "y": 87
+    }
+  },
+  "rien_scythe_finish_-122.png": {
+    "x": 356,
+    "y": 452,
+    "eye": {
+      "x": 652,
+      "y": 87
+    }
+  },
+  "rien_scythe_finish_-102.png": {
+    "x": 405,
+    "y": 452,
+    "eye": {
+      "x": 652,
+      "y": 87
+    }
+  },
+  "rien_scythe_finish_-98.png": {
+    "x": 414,
+    "y": 452,
+    "eye": {
+      "x": 652,
+      "y": 87
+    }
+  },
+  "rien_scythe_bare_ready_-76.png": {
+    "x": 9,
+    "y": 434,
+    "eye": {
+      "x": 193,
+      "y": 69
+    }
+  },
+  "rien_scythe_raise_-71.png": {
+    "x": 315,
+    "y": 954,
+    "eye": {
+      "x": 487,
+      "y": 589
+    }
+  },
+  "rien_scythe_raise_-63.png": {
+    "x": 334,
+    "y": 954,
+    "eye": {
+      "x": 487,
+      "y": 589
+    }
+  },
+  "rien_scythe_raise_-53.png": {
+    "x": 359,
+    "y": 954,
+    "eye": {
+      "x": 487,
+      "y": 589
+    }
+  },
+  "rien_scythe_lean_-20.png": {
+    "x": 751,
+    "y": 386,
+    "eye": {
+      "x": 799,
+      "y": 21
+    }
+  },
+  "rien_scythe_lean_074.png": {
+    "x": 978,
+    "y": 386,
+    "eye": {
+      "x": 799,
+      "y": 21
+    }
+  },
+  "rien_scythe_lean_178.png": {
+    "x": 1230,
+    "y": 386,
+    "eye": {
+      "x": 799,
+      "y": 21
+    }
+  },
+  "rien_scythe_lean_295.png": {
+    "x": 1514,
+    "y": 386,
+    "eye": {
+      "x": 799,
+      "y": 21
+    }
+  },
+  "rien_scythe_lean_412.png": {
+    "x": 1798,
+    "y": 386,
+    "eye": {
+      "x": 799,
+      "y": 21
+    }
+  },
+  "rien_scythe_lean_479.png": {
+    "x": 1960,
+    "y": 386,
+    "eye": {
+      "x": 799,
+      "y": 21
+    }
+  },
+  "rien_scythe_finish_505.png": {
+    "x": 1876,
+    "y": 452,
+    "eye": {
+      "x": 652,
+      "y": 87
+    }
+  },
+  "rien_scythe_finish_522.png": {
+    "x": 1917,
+    "y": 452,
+    "eye": {
+      "x": 652,
+      "y": 87
+    }
+  },
+  "rien_scythe_finish_529.png": {
+    "x": 1934,
+    "y": 452,
+    "eye": {
+      "x": 652,
+      "y": 87
+    }
+  },
+  "rien_scythe_finish_526.png": {
+    "x": 1927,
+    "y": 452,
+    "eye": {
+      "x": 652,
+      "y": 87
+    }
+  },
+  "rien_w3_open_axe_ready_000.png": {
+    "x": 157,
+    "y": 376,
+    "eye": {
+      "x": 157,
+      "y": 11
+    }
+  },
+  "rien_w3_open_axe_over_000.png": {
+    "x": 105,
+    "y": 559,
+    "eye": {
+      "x": 105,
+      "y": 194
+    }
+  },
+  "rien_w3_open_awl_lift_000.png": {
+    "x": 76,
+    "y": 417,
+    "eye": {
+      "x": 76,
+      "y": 52
+    }
+  },
+  "rien_w3_open_awl_open_001.png": {
+    "x": 159,
+    "y": 376,
+    "eye": {
+      "x": 157,
+      "y": 11
+    }
+  },
+  "rien_w3_open_awl_open_003.png": {
+    "x": 164,
+    "y": 376,
+    "eye": {
+      "x": 157,
+      "y": 11
+    }
+  },
+  "rien_w3_open_awl_thrust_006.png": {
+    "x": 579,
+    "y": 385,
+    "eye": {
+      "x": 564,
+      "y": 20
+    }
+  },
+  "rien_w3_open_awl_thrust_008.png": {
+    "x": 583,
+    "y": 385,
+    "eye": {
+      "x": 564,
+      "y": 20
+    }
+  },
+  "rien_w3_open_awl_thrust_007.png": {
+    "x": 581,
+    "y": 385,
+    "eye": {
+      "x": 564,
+      "y": 20
+    }
+  },
+  "rien_w3_open_awl_set_007.png": {
+    "x": 577,
+    "y": 385,
+    "eye": {
+      "x": 560,
+      "y": 20
+    }
+  },
+  "rien_w3_mask_sword_high_000.png": {
+    "x": 156,
+    "y": 425,
+    "eye": {
+      "x": 156,
+      "y": 60
+    }
+  },
+  "rien_w3_mask_sword_high_001.png": {
+    "x": 158,
+    "y": 425,
+    "eye": {
+      "x": 156,
+      "y": 60
+    }
+  },
+  "rien_w3_mask_sword_low_005.png": {
+    "x": 342,
+    "y": 322,
+    "eye": {
+      "x": 330,
+      "y": 0
+    }
+  },
+  "rien_w3_mask_sword_low_007.png": {
+    "x": 347,
+    "y": 322,
+    "eye": {
+      "x": 330,
+      "y": 0
+    }
+  },
+  "rien_w3_mask_sword_low_006.png": {
+    "x": 345,
+    "y": 322,
+    "eye": {
+      "x": 330,
+      "y": 0
+    }
+  },
+  "rien_b2_mask_run_-170.png": {
+    "x": 1,
+    "y": 317,
+    "eye": {
+      "x": 413,
+      "y": 0
+    }
+  },
+  "rien_b2_mask_run_-141.png": {
+    "x": 1,
+    "y": 317,
+    "eye": {
+      "x": 343,
+      "y": 0
+    }
+  },
+  "rien_b2_mask_run_-119.png": {
+    "x": 1,
+    "y": 317,
+    "eye": {
+      "x": 289,
+      "y": 0
+    }
+  },
+  "rien_b2_mask_run_-101.png": {
+    "x": 1,
+    "y": 317,
+    "eye": {
+      "x": 246,
+      "y": 0
+    }
+  },
+  "rien_b2_mask_run_-83.png": {
+    "x": 1,
+    "y": 317,
+    "eye": {
+      "x": 202,
+      "y": 0
+    }
+  },
+  "rien_b2_mask_run_-68.png": {
+    "x": 18,
+    "y": 317,
+    "eye": {
+      "x": 183,
+      "y": 0
+    }
+  },
+  "rien_b2_mask_run_-57.png": {
+    "x": 45,
+    "y": 317,
+    "eye": {
+      "x": 183,
+      "y": 0
+    }
+  },
+  "rien_b2_mask_shoulder_-47.png": {
+    "x": 1,
+    "y": 441,
+    "eye": {
+      "x": 115,
+      "y": 76
+    }
+  },
+  "rien_b2_mask_shoulder_087.png": {
+    "x": 298,
+    "y": 441,
+    "eye": {
+      "x": 87,
+      "y": 76
+    }
+  },
+  "rien_b2_mask_lower_205.png": {
+    "x": 922,
+    "y": 436,
+    "eye": {
+      "x": 425,
+      "y": 71
+    }
+  },
+  "rien_b2_open_grip_-04.png": {
+    "x": 97,
+    "y": 436,
+    "eye": {
+      "x": 107,
+      "y": 71
+    }
+  },
+  "rien_b2_open_grip_010.png": {
+    "x": 131,
+    "y": 436,
+    "eye": {
+      "x": 107,
+      "y": 71
+    }
+  },
+  "rien_b2_open_grip_033.png": {
+    "x": 187,
+    "y": 436,
+    "eye": {
+      "x": 107,
+      "y": 71
+    }
+  },
+  "rien_b2_open_leg_055.png": {
+    "x": 209,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b2_open_brace_069.png": {
+    "x": 371,
+    "y": 517,
+    "eye": {
+      "x": 204,
+      "y": 152
+    }
+  },
+  "rien_b2_open_point_079.png": {
+    "x": 473,
+    "y": 691,
+    "eye": {
+      "x": 282,
+      "y": 326
+    }
+  },
+  "rien_b2_open_point_081.png": {
+    "x": 478,
+    "y": 691,
+    "eye": {
+      "x": 282,
+      "y": 326
+    }
+  },
+  "rien_b2_open_double_081.png": {
+    "x": 525,
+    "y": 784,
+    "eye": {
+      "x": 329,
+      "y": 419
+    }
+  },
+  "rien_b2_open_finish_080.png": {
+    "x": 476,
+    "y": 691,
+    "eye": {
+      "x": 282,
+      "y": 326
+    }
+  },
+  "rien_b2_mask_grip_-02.png": {
+    "x": 102,
+    "y": 436,
+    "eye": {
+      "x": 107,
+      "y": 71
+    }
+  },
+  "rien_b2_mask_open_002.png": {
+    "x": 162,
+    "y": 380,
+    "eye": {
+      "x": 157,
+      "y": 15
+    }
+  },
+  "rien_b2_mask_open_007.png": {
+    "x": 174,
+    "y": 380,
+    "eye": {
+      "x": 157,
+      "y": 15
+    }
+  },
+  "rien_b2_mask_over_010.png": {
+    "x": 144,
+    "y": 705,
+    "eye": {
+      "x": 120,
+      "y": 340
+    }
+  },
+  "rien_b2_mask_over_009.png": {
+    "x": 142,
+    "y": 705,
+    "eye": {
+      "x": 120,
+      "y": 340
+    }
+  },
+  "rien_b2_mask_lower_213.png": {
+    "x": 941,
+    "y": 436,
+    "eye": {
+      "x": 425,
+      "y": 71
+    }
+  },
+  "rien_b2_mask_lower_223.png": {
+    "x": 966,
+    "y": 436,
+    "eye": {
+      "x": 425,
+      "y": 71
+    }
+  },
+  "rien_b2_mask_lower_234.png": {
+    "x": 992,
+    "y": 436,
+    "eye": {
+      "x": 425,
+      "y": 71
+    }
+  },
+  "rien_b2_mask_lower_244.png": {
+    "x": 1016,
+    "y": 436,
+    "eye": {
+      "x": 425,
+      "y": 71
+    }
+  },
+  "rien_b2_mask_lower_253.png": {
+    "x": 1038,
+    "y": 436,
+    "eye": {
+      "x": 425,
+      "y": 71
+    }
+  },
+  "rien_b2_mask_lower_260.png": {
+    "x": 1055,
+    "y": 436,
+    "eye": {
+      "x": 425,
+      "y": 71
+    }
+  },
+  "rien_b2_mask_lower_264.png": {
+    "x": 1065,
+    "y": 436,
+    "eye": {
+      "x": 425,
+      "y": 71
+    }
+  },
+  "rien_b2_mask_lower_-264.png": {
+    "x": 1,
+    "y": 436,
+    "eye": {
+      "x": 641,
+      "y": 71
+    }
+  },
+  "rien_b3_mask_low_sword_-15.png": {
+    "x": 615,
+    "y": 435,
+    "eye": {
+      "x": 651,
+      "y": 70
+    }
+  },
+  "rien_b3_mask_grip_-09.png": {
+    "x": 85,
+    "y": 436,
+    "eye": {
+      "x": 107,
+      "y": 71
+    }
+  },
+  "rien_b3_mask_load_007.png": {
+    "x": 87,
+    "y": 509,
+    "eye": {
+      "x": 70,
+      "y": 144
+    }
+  },
+  "rien_b3_mask_cast_009.png": {
+    "x": 158,
+    "y": 425,
+    "eye": {
+      "x": 136,
+      "y": 60
+    }
+  },
+  "rien_b3_mask_cast_fade_009.png": {
+    "x": 158,
+    "y": 425,
+    "eye": {
+      "x": 136,
+      "y": 60
+    }
+  },
+  "rien_b3_mask_rest_fade_009.png": {
+    "x": 104,
+    "y": 452,
+    "eye": {
+      "x": 82,
+      "y": 87
+    }
+  },
+  "rien_b3_open_crouch_-16.png": {
+    "x": 135,
+    "y": 324,
+    "eye": {
+      "x": 174,
+      "y": 0
+    }
+  },
+  "rien_b3_open_guard_008.png": {
+    "x": 209,
+    "y": 371,
+    "eye": {
+      "x": 190,
+      "y": 6
+    }
+  },
+  "rien_b3_open_lift_-06.png": {
+    "x": 111,
+    "y": 557,
+    "eye": {
+      "x": 126,
+      "y": 192
+    }
+  },
+  "rien_b3_open_extend_005.png": {
+    "x": 1092,
+    "y": 403,
+    "eye": {
+      "x": 1080,
+      "y": 38
+    }
+  },
+  "rien_b3_open_crown_-05.png": {
+    "x": 178,
+    "y": 512,
+    "eye": {
+      "x": 190,
+      "y": 147
+    }
+  },
+  "rien_b3_open_guard_003.png": {
+    "x": 197,
+    "y": 371,
+    "eye": {
+      "x": 190,
+      "y": 6
+    }
+  },
+  "rien_b3_open_extend_002.png": {
+    "x": 1085,
+    "y": 403,
+    "eye": {
+      "x": 1080,
+      "y": 38
+    }
+  },
+  "rien_b3_open_crown_-02.png": {
+    "x": 185,
+    "y": 512,
+    "eye": {
+      "x": 190,
+      "y": 147
+    }
+  },
+  "rien_b3_open_drop_006.png": {
+    "x": 1192,
+    "y": 442,
+    "eye": {
+      "x": 1177,
+      "y": 77
+    }
+  },
+  "rien_b3_mask_crouch_017.png": {
+    "x": 215,
+    "y": 324,
+    "eye": {
+      "x": 174,
+      "y": 0
+    }
+  },
+  "rien_b3_mask_crouch_008.png": {
+    "x": 193,
+    "y": 324,
+    "eye": {
+      "x": 174,
+      "y": 0
+    }
+  },
+  "rien_b3_mask_hook_up_-03.png": {
+    "x": 397,
+    "y": 739,
+    "eye": {
+      "x": 404,
+      "y": 374
+    }
+  },
+  "rien_b3_mask_hook_low_007.png": {
+    "x": 818,
+    "y": 401,
+    "eye": {
+      "x": 801,
+      "y": 36
+    }
+  },
+  "rien_b3_mask_hook_out_012.png": {
+    "x": 372,
+    "y": 428,
+    "eye": {
+      "x": 343,
+      "y": 63
+    }
+  },
+  "rien_b3_mask_step_-09.png": {
+    "x": 54,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b3_mask_finish_-08.png": {
+    "x": 475,
+    "y": 956,
+    "eye": {
+      "x": 494,
+      "y": 591
+    }
+  },
+  "rien_b3_mask_hook_out_-07.png": {
+    "x": 326,
+    "y": 428,
+    "eye": {
+      "x": 343,
+      "y": 63
+    }
+  },
+  "rien_b3_mask_hook_low_-12.png": {
+    "x": 772,
+    "y": 401,
+    "eye": {
+      "x": 801,
+      "y": 36
+    }
+  },
+  "rien_b4_mask_cover_005.png": {
+    "x": 129,
+    "y": 428,
+    "eye": {
+      "x": 117,
+      "y": 63
+    }
+  },
+  "rien_b4_mask_cover_004.png": {
+    "x": 127,
+    "y": 428,
+    "eye": {
+      "x": 117,
+      "y": 63
+    }
+  },
+  "rien_b4_mask_cover_002.png": {
+    "x": 122,
+    "y": 428,
+    "eye": {
+      "x": 117,
+      "y": 63
+    }
+  },
+  "rien_b4_mask_cover_003.png": {
+    "x": 124,
+    "y": 428,
+    "eye": {
+      "x": 117,
+      "y": 63
+    }
+  },
+  "rien_b4_mask_foil_-07.png": {
+    "x": 581,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_foil_-05.png": {
+    "x": 586,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_foil_-02.png": {
+    "x": 593,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_foil_-01.png": {
+    "x": 596,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_foil_005.png": {
+    "x": 610,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_foil_072.png": {
+    "x": 773,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_foil_191.png": {
+    "x": 1061,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_foil_288.png": {
+    "x": 1296,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_foil_330.png": {
+    "x": 1398,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_foil_351.png": {
+    "x": 1449,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_foil_362.png": {
+    "x": 1475,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_foil_368.png": {
+    "x": 1490,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_foil_370.png": {
+    "x": 1495,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_foil_369.png": {
+    "x": 1492,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_short_-25.png": {
+    "x": 533,
+    "y": 378,
+    "eye": {
+      "x": 594,
+      "y": 13
+    }
+  },
+  "rien_b4_mask_pike_001.png": {
+    "x": 857,
+    "y": 363,
+    "eye": {
+      "x": 855,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_pike_006.png": {
+    "x": 870,
+    "y": 363,
+    "eye": {
+      "x": 855,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_pike_010.png": {
+    "x": 879,
+    "y": 363,
+    "eye": {
+      "x": 855,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_pike_-13.png": {
+    "x": 823,
+    "y": 363,
+    "eye": {
+      "x": 855,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_pike_-27.png": {
+    "x": 790,
+    "y": 363,
+    "eye": {
+      "x": 855,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_pike_-34.png": {
+    "x": 773,
+    "y": 363,
+    "eye": {
+      "x": 855,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_knee_-39.png": {
+    "x": 1,
+    "y": 421,
+    "eye": {
+      "x": 96,
+      "y": 56
+    }
+  },
+  "rien_b4_mask_knee_-46.png": {
+    "x": 1,
+    "y": 421,
+    "eye": {
+      "x": 113,
+      "y": 56
+    }
+  },
+  "rien_b4_mask_open_-43.png": {
+    "x": 55,
+    "y": 380,
+    "eye": {
+      "x": 159,
+      "y": 15
+    }
+  },
+  "rien_b4_mask_open_-34.png": {
+    "x": 77,
+    "y": 380,
+    "eye": {
+      "x": 159,
+      "y": 15
+    }
+  },
+  "rien_b4_mask_short_-30.png": {
+    "x": 521,
+    "y": 378,
+    "eye": {
+      "x": 594,
+      "y": 13
+    }
+  },
+  "rien_b4_mask_short_-21.png": {
+    "x": 543,
+    "y": 378,
+    "eye": {
+      "x": 594,
+      "y": 13
+    }
+  },
+  "rien_b4_mask_pike_-18.png": {
+    "x": 811,
+    "y": 363,
+    "eye": {
+      "x": 855,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_pike_-15.png": {
+    "x": 819,
+    "y": 363,
+    "eye": {
+      "x": 855,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_pike_-10.png": {
+    "x": 831,
+    "y": 363,
+    "eye": {
+      "x": 855,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_pike_002.png": {
+    "x": 860,
+    "y": 363,
+    "eye": {
+      "x": 855,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_pike_012.png": {
+    "x": 884,
+    "y": 363,
+    "eye": {
+      "x": 855,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_pike_003.png": {
+    "x": 862,
+    "y": 363,
+    "eye": {
+      "x": 855,
+      "y": 0
+    }
+  },
+  "rien_b4_mask_pike_-26.png": {
+    "x": 792,
+    "y": 363,
+    "eye": {
+      "x": 855,
+      "y": 0
+    }
+  },
+  "rien_b5_mask_finish_000.png": {
+    "x": 494,
+    "y": 956,
+    "eye": {
+      "x": 494,
+      "y": 591
+    }
+  },
+  "rien_b5_mask_hook_low_003.png": {
+    "x": 808,
+    "y": 401,
+    "eye": {
+      "x": 801,
+      "y": 36
+    }
+  },
+  "rien_b5_mask_back_-03.png": {
+    "x": 361,
+    "y": 383,
+    "eye": {
+      "x": 368,
+      "y": 18
+    }
+  },
+  "rien_b5_mask_step_-01.png": {
+    "x": 74,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b5_mask_crouch_-01.png": {
+    "x": 172,
+    "y": 324,
+    "eye": {
+      "x": 174,
+      "y": 0
+    }
+  },
+  "rien_b5_mask_hook_up_007.png": {
+    "x": 421,
+    "y": 739,
+    "eye": {
+      "x": 404,
+      "y": 374
+    }
+  },
+  "rien_b5_mask_catch_009.png": {
+    "x": 363,
+    "y": 429,
+    "eye": {
+      "x": 341,
+      "y": 64
+    }
+  },
+  "rien_b5_mask_finish_006.png": {
+    "x": 509,
+    "y": 956,
+    "eye": {
+      "x": 494,
+      "y": 591
+    }
+  },
+  "rien_b5_mask_palms_-01.png": {
+    "x": 189,
+    "y": 436,
+    "eye": {
+      "x": 191,
+      "y": 71
+    }
+  },
+  "rien_b6_mask_grip_000.png": {
+    "x": 107,
+    "y": 436,
+    "eye": {
+      "x": 107,
+      "y": 71
+    }
+  },
+  "rien_b6_mask_load_001.png": {
+    "x": 72,
+    "y": 509,
+    "eye": {
+      "x": 70,
+      "y": 144
+    }
+  },
+  "rien_b6_mask_load_002.png": {
+    "x": 75,
+    "y": 509,
+    "eye": {
+      "x": 70,
+      "y": 144
+    }
+  },
+  "rien_b6_mask_cast_005.png": {
+    "x": 148,
+    "y": 425,
+    "eye": {
+      "x": 136,
+      "y": 60
+    }
+  },
+  "rien_b6_mask_cast_010.png": {
+    "x": 160,
+    "y": 425,
+    "eye": {
+      "x": 136,
+      "y": 60
+    }
+  },
+  "rien_b6_mask_cast_025.png": {
+    "x": 197,
+    "y": 425,
+    "eye": {
+      "x": 136,
+      "y": 60
+    }
+  },
+  "rien_b6_mask_high_-122.png": {
+    "x": 1,
+    "y": 473,
+    "eye": {
+      "x": 297,
+      "y": 108
+    }
+  },
+  "rien_b6_mask_high_-226.png": {
+    "x": 1,
+    "y": 473,
+    "eye": {
+      "x": 549,
+      "y": 108
+    }
+  },
+  "rien_b6_mask_high_-296.png": {
+    "x": 1,
+    "y": 473,
+    "eye": {
+      "x": 718,
+      "y": 108
+    }
+  },
+  "rien_b6_mask_high_-322.png": {
+    "x": 1,
+    "y": 473,
+    "eye": {
+      "x": 781,
+      "y": 108
+    }
+  },
+  "rien_b6_mask_high_-325.png": {
+    "x": 1,
+    "y": 473,
+    "eye": {
+      "x": 789,
+      "y": 108
+    }
+  },
+  "rien_b6_mask_down_-323.png": {
+    "x": 1,
+    "y": 367,
+    "eye": {
+      "x": 784,
+      "y": 2
+    }
+  },
+  "rien_b6_mask_down_-316.png": {
+    "x": 1,
+    "y": 367,
+    "eye": {
+      "x": 767,
+      "y": 2
+    }
+  },
+  "rien_b6_mask_down_-314.png": {
+    "x": 1,
+    "y": 367,
+    "eye": {
+      "x": 762,
+      "y": 2
+    }
+  },
+  "rien_b6_mask_down_-315.png": {
+    "x": 1,
+    "y": 367,
+    "eye": {
+      "x": 765,
+      "y": 2
+    }
+  },
+  "rien_b6_mask_down_fade_-315.png": {
+    "x": 1,
+    "y": 367,
+    "eye": {
+      "x": 765,
+      "y": 2
+    }
+  },
+  "rien_b6_mask_finish_000.png": {
+    "x": 494,
+    "y": 956,
+    "eye": {
+      "x": 494,
+      "y": 591
+    }
+  },
+  "rien_b6_mask_finish_003.png": {
+    "x": 501,
+    "y": 956,
+    "eye": {
+      "x": 494,
+      "y": 591
+    }
+  },
+  "rien_b6_mask_hook_low_048.png": {
+    "x": 917,
+    "y": 401,
+    "eye": {
+      "x": 801,
+      "y": 36
+    }
+  },
+  "rien_b6_mask_vanish_101.png": {
+    "x": 1046,
+    "y": 401,
+    "eye": {
+      "x": 801,
+      "y": 36
+    }
+  },
+  "rien_b6_mask_vanish_181.png": {
+    "x": 1240,
+    "y": 401,
+    "eye": {
+      "x": 801,
+      "y": 36
+    }
+  },
+  "rien_b6_mask_vanish_267.png": {
+    "x": 1448,
+    "y": 401,
+    "eye": {
+      "x": 801,
+      "y": 36
+    }
+  },
+  "rien_b6_mask_vanish_338.png": {
+    "x": 1620,
+    "y": 401,
+    "eye": {
+      "x": 801,
+      "y": 36
+    }
+  },
+  "rien_b6_mask_rest_367.png": {
+    "x": 1545,
+    "y": 449,
+    "eye": {
+      "x": 655,
+      "y": 84
+    }
+  },
+  "rien_b6_mask_rest_375.png": {
+    "x": 1564,
+    "y": 449,
+    "eye": {
+      "x": 655,
+      "y": 84
+    }
+  },
+  "rien_b6_mask_rest_381.png": {
+    "x": 1579,
+    "y": 449,
+    "eye": {
+      "x": 655,
+      "y": 84
+    }
+  },
+  "rien_b6_mask_finish_044.png": {
+    "x": 601,
+    "y": 956,
+    "eye": {
+      "x": 494,
+      "y": 591
+    }
+  },
+  "rien_b6_mask_finish_117.png": {
+    "x": 778,
+    "y": 956,
+    "eye": {
+      "x": 494,
+      "y": 591
+    }
+  },
+  "rien_b6_mask_rest_199.png": {
+    "x": 1137,
+    "y": 449,
+    "eye": {
+      "x": 655,
+      "y": 84
+    }
+  },
+  "rien_b6_mask_rest_329.png": {
+    "x": 1452,
+    "y": 449,
+    "eye": {
+      "x": 655,
+      "y": 84
+    }
+  },
+  "rien_b6_mask_rest_463.png": {
+    "x": 1777,
+    "y": 449,
+    "eye": {
+      "x": 655,
+      "y": 84
+    }
+  },
+  "rien_b6_mask_rest_568.png": {
+    "x": 2032,
+    "y": 449,
+    "eye": {
+      "x": 655,
+      "y": 84
+    }
+  },
+  "rien_b6_mask_rest_623.png": {
+    "x": 2165,
+    "y": 449,
+    "eye": {
+      "x": 655,
+      "y": 84
+    }
+  },
+  "rien_b6_mask_rest_643.png": {
+    "x": 2214,
+    "y": 449,
+    "eye": {
+      "x": 655,
+      "y": 84
+    }
+  },
+  "rien_b6_mask_rest_650.png": {
+    "x": 2231,
+    "y": 449,
+    "eye": {
+      "x": 655,
+      "y": 84
+    }
+  },
+  "rien_b6_open_pass_raised_-20.png": {
+    "x": 439,
+    "y": 954,
+    "eye": {
+      "x": 487,
+      "y": 589
+    }
+  },
+  "rien_b6_open_pass_raised_074.png": {
+    "x": 666,
+    "y": 954,
+    "eye": {
+      "x": 487,
+      "y": 589
+    }
+  },
+  "rien_b6_open_pass_rest_178.png": {
+    "x": 1083,
+    "y": 452,
+    "eye": {
+      "x": 652,
+      "y": 87
+    }
+  },
+  "rien_b6_open_pass_rest_295.png": {
+    "x": 1367,
+    "y": 452,
+    "eye": {
+      "x": 652,
+      "y": 87
+    }
+  },
+  "rien_b6_open_pass_rest_412.png": {
+    "x": 1651,
+    "y": 452,
+    "eye": {
+      "x": 652,
+      "y": 87
+    }
+  },
+  "rien_b6_open_pass_rest_479.png": {
+    "x": 1813,
+    "y": 452,
+    "eye": {
+      "x": 652,
+      "y": 87
+    }
+  },
+  "rien_b6_open_pass_rest_505.png": {
+    "x": 1876,
+    "y": 452,
+    "eye": {
+      "x": 652,
+      "y": 87
+    }
+  },
+  "rien_b6_open_pass_rest_522.png": {
+    "x": 1917,
+    "y": 452,
+    "eye": {
+      "x": 652,
+      "y": 87
+    }
+  },
+  "rien_b6_open_pass_rest_529.png": {
+    "x": 1934,
+    "y": 452,
+    "eye": {
+      "x": 652,
+      "y": 87
+    }
+  },
+  "rien_b6_open_pass_rest_526.png": {
+    "x": 1927,
+    "y": 452,
+    "eye": {
+      "x": 652,
+      "y": 87
+    }
+  },
+  "rien_b7_open_dash_-430.png": {
+    "x": 1,
+    "y": 317,
+    "eye": {
+      "x": 1043,
+      "y": 0
+    }
+  },
+  "rien_b7_open_dash_-396.png": {
+    "x": 1,
+    "y": 317,
+    "eye": {
+      "x": 961,
+      "y": 0
+    }
+  },
+  "rien_b7_open_grip_227.png": {
+    "x": 709,
+    "y": 380,
+    "eye": {
+      "x": 159,
+      "y": 15
+    }
+  },
+  "rien_b7_open_grip_045.png": {
+    "x": 268,
+    "y": 380,
+    "eye": {
+      "x": 159,
+      "y": 15
+    }
+  },
+  "rien_b7_open_grip_-70.png": {
+    "x": 1,
+    "y": 380,
+    "eye": {
+      "x": 171,
+      "y": 15
+    }
+  },
+  "rien_b7_open_grip_-81.png": {
+    "x": 1,
+    "y": 380,
+    "eye": {
+      "x": 197,
+      "y": 15
+    }
+  },
+  "rien_b7_open_grip_-80.png": {
+    "x": 1,
+    "y": 380,
+    "eye": {
+      "x": 195,
+      "y": 15
+    }
+  },
+  "rien_b7_open_grip_-76.png": {
+    "x": 1,
+    "y": 380,
+    "eye": {
+      "x": 185,
+      "y": 15
+    }
+  },
+  "rien_b7_open_grip_-71.png": {
+    "x": 1,
+    "y": 380,
+    "eye": {
+      "x": 173,
+      "y": 15
+    }
+  },
+  "rien_b7_open_pike_-32.png": {
+    "x": 776,
+    "y": 363,
+    "eye": {
+      "x": 854,
+      "y": 0
+    }
+  },
+  "rien_b7_open_pike_-28.png": {
+    "x": 786,
+    "y": 363,
+    "eye": {
+      "x": 854,
+      "y": 0
+    }
+  },
+  "rien_b7_open_pike_-27.png": {
+    "x": 789,
+    "y": 363,
+    "eye": {
+      "x": 854,
+      "y": 0
+    }
+  },
+  "rien_b7_open_pike_-29.png": {
+    "x": 784,
+    "y": 363,
+    "eye": {
+      "x": 854,
+      "y": 0
+    }
+  },
+  "rien_b7_open_pike_-30.png": {
+    "x": 781,
+    "y": 363,
+    "eye": {
+      "x": 854,
+      "y": 0
+    }
+  },
+  "rien_b7_open_pike_-35.png": {
+    "x": 769,
+    "y": 363,
+    "eye": {
+      "x": 854,
+      "y": 0
+    }
+  },
+  "rien_b7_open_pike_-39.png": {
+    "x": 759,
+    "y": 363,
+    "eye": {
+      "x": 854,
+      "y": 0
+    }
+  },
+  "rien_b7_open_pike_-42.png": {
+    "x": 752,
+    "y": 363,
+    "eye": {
+      "x": 854,
+      "y": 0
+    }
+  },
+  "rien_b7_open_pike_-43.png": {
+    "x": 750,
+    "y": 363,
+    "eye": {
+      "x": 854,
+      "y": 0
+    }
+  },
+  "rien_b7_open_pike_-44.png": {
+    "x": 747,
+    "y": 363,
+    "eye": {
+      "x": 854,
+      "y": 0
+    }
+  },
+  "rien_b7_open_guard_000.png": {
+    "x": 73,
+    "y": 508,
+    "eye": {
+      "x": 73,
+      "y": 143
+    }
+  },
+  "rien_b7_open_guard_002.png": {
+    "x": 78,
+    "y": 508,
+    "eye": {
+      "x": 73,
+      "y": 143
+    }
+  },
+  "rien_b7_open_cast_007.png": {
+    "x": 156,
+    "y": 424,
+    "eye": {
+      "x": 139,
+      "y": 59
+    }
+  },
+  "rien_b7_open_cast_009.png": {
+    "x": 161,
+    "y": 424,
+    "eye": {
+      "x": 139,
+      "y": 59
+    }
+  },
+  "rien_b7_open_cast_008.png": {
+    "x": 158,
+    "y": 424,
+    "eye": {
+      "x": 139,
+      "y": 59
+    }
+  },
+  "rien_b7_open_cast_005.png": {
+    "x": 151,
+    "y": 424,
+    "eye": {
+      "x": 139,
+      "y": 59
+    }
+  },
+  "rien_b7_open_cast_003.png": {
+    "x": 146,
+    "y": 424,
+    "eye": {
+      "x": 139,
+      "y": 59
+    }
+  },
+  "rien_b7_open_cast_001.png": {
+    "x": 141,
+    "y": 424,
+    "eye": {
+      "x": 139,
+      "y": 59
+    }
+  },
+  "rien_b7_open_cast_-01.png": {
+    "x": 137,
+    "y": 424,
+    "eye": {
+      "x": 139,
+      "y": 59
+    }
+  },
+  "rien_b7_open_cast_-02.png": {
+    "x": 134,
+    "y": 424,
+    "eye": {
+      "x": 139,
+      "y": 59
+    }
+  },
+  "rien_b7_open_cast_-03.png": {
+    "x": 132,
+    "y": 424,
+    "eye": {
+      "x": 139,
+      "y": 59
+    }
+  },
+  "rien_b7_open_grip_-03.png": {
+    "x": 152,
+    "y": 380,
+    "eye": {
+      "x": 159,
+      "y": 15
+    }
+  },
+  "rien_b8_open_knee_-387.png": {
+    "x": 1,
+    "y": 421,
+    "eye": {
+      "x": 939,
+      "y": 56
+    }
+  },
+  "rien_b8_open_knee_000.png": {
+    "x": 76,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b8_open_knee_-04.png": {
+    "x": 66,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b8_open_knee_-09.png": {
+    "x": 54,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b8_open_knee_-15.png": {
+    "x": 40,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b8_open_knee_-18.png": {
+    "x": 32,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b8_open_knee_-21.png": {
+    "x": 25,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b8_open_knee_-24.png": {
+    "x": 18,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b8_open_knee_-26.png": {
+    "x": 13,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b8_open_cut_036.png": {
+    "x": 364,
+    "y": 380,
+    "eye": {
+      "x": 277,
+      "y": 15
+    }
+  },
+  "rien_b8_open_cut_037.png": {
+    "x": 367,
+    "y": 380,
+    "eye": {
+      "x": 277,
+      "y": 15
+    }
+  },
+  "rien_b8_open_cut_035.png": {
+    "x": 362,
+    "y": 380,
+    "eye": {
+      "x": 277,
+      "y": 15
+    }
+  },
+  "rien_b8_open_cut_034.png": {
+    "x": 359,
+    "y": 380,
+    "eye": {
+      "x": 277,
+      "y": 15
+    }
+  },
+  "rien_b8_open_cut_033.png": {
+    "x": 357,
+    "y": 380,
+    "eye": {
+      "x": 277,
+      "y": 15
+    }
+  },
+  "rien_b8_open_cut_032.png": {
+    "x": 355,
+    "y": 380,
+    "eye": {
+      "x": 277,
+      "y": 15
+    }
+  },
+  "rien_b8_open_crouch_000.png": {
+    "x": 174,
+    "y": 324,
+    "eye": {
+      "x": 174,
+      "y": 0
+    }
+  },
+  "rien_b8_open_crouch_002.png": {
+    "x": 179,
+    "y": 324,
+    "eye": {
+      "x": 174,
+      "y": 0
+    }
+  },
+  "rien_b8_open_crouch_005.png": {
+    "x": 186,
+    "y": 324,
+    "eye": {
+      "x": 174,
+      "y": 0
+    }
+  },
+  "rien_b8_open_crouch_013.png": {
+    "x": 206,
+    "y": 324,
+    "eye": {
+      "x": 174,
+      "y": 0
+    }
+  },
+  "rien_b8_open_crouch_016.png": {
+    "x": 213,
+    "y": 324,
+    "eye": {
+      "x": 174,
+      "y": 0
+    }
+  },
+  "rien_b8_open_crouch_017.png": {
+    "x": 215,
+    "y": 324,
+    "eye": {
+      "x": 174,
+      "y": 0
+    }
+  },
+  "rien_b8_open_spread_00_023.png": {
+    "x": 225,
+    "y": 478,
+    "eye": {
+      "x": 169,
+      "y": 113
+    }
+  },
+  "rien_b8_open_spread_01_024.png": {
+    "x": 227,
+    "y": 478,
+    "eye": {
+      "x": 169,
+      "y": 113
+    }
+  },
+  "rien_b8_open_spread_02_024.png": {
+    "x": 227,
+    "y": 478,
+    "eye": {
+      "x": 169,
+      "y": 113
+    }
+  },
+  "rien_b8_open_spread_03_024.png": {
+    "x": 227,
+    "y": 478,
+    "eye": {
+      "x": 169,
+      "y": 113
+    }
+  },
+  "rien_b8_open_spread_04_024.png": {
+    "x": 227,
+    "y": 478,
+    "eye": {
+      "x": 169,
+      "y": 113
+    }
+  },
+  "rien_b8_open_spread_05_023.png": {
+    "x": 225,
+    "y": 478,
+    "eye": {
+      "x": 169,
+      "y": 113
+    }
+  },
+  "rien_b8_open_spread_06_023.png": {
+    "x": 225,
+    "y": 478,
+    "eye": {
+      "x": 169,
+      "y": 113
+    }
+  },
+  "rien_b8_open_spread_07_022.png": {
+    "x": 222,
+    "y": 478,
+    "eye": {
+      "x": 169,
+      "y": 113
+    }
+  },
+  "rien_b8_open_spread_08_022.png": {
+    "x": 222,
+    "y": 478,
+    "eye": {
+      "x": 169,
+      "y": 113
+    }
+  },
+  "rien_b8_open_spread_09_021.png": {
+    "x": 220,
+    "y": 478,
+    "eye": {
+      "x": 169,
+      "y": 113
+    }
+  },
+  "rien_b8_open_spread_10_021.png": {
+    "x": 220,
+    "y": 478,
+    "eye": {
+      "x": 169,
+      "y": 113
+    }
+  },
+  "rien_b8_open_fall_00_028.png": {
+    "x": 1148,
+    "y": 499,
+    "eye": {
+      "x": 1080,
+      "y": 134
+    }
+  },
+  "rien_b8_open_fall_01_029.png": {
+    "x": 1150,
+    "y": 499,
+    "eye": {
+      "x": 1080,
+      "y": 134
+    }
+  },
+  "rien_b8_open_fall_02_029.png": {
+    "x": 1150,
+    "y": 499,
+    "eye": {
+      "x": 1080,
+      "y": 134
+    }
+  },
+  "rien_b8_open_fall_03_029.png": {
+    "x": 1150,
+    "y": 499,
+    "eye": {
+      "x": 1080,
+      "y": 134
+    }
+  },
+  "rien_b8_open_fall_04_029.png": {
+    "x": 1150,
+    "y": 499,
+    "eye": {
+      "x": 1080,
+      "y": 134
+    }
+  },
+  "rien_b8_open_fall_05_029.png": {
+    "x": 1150,
+    "y": 499,
+    "eye": {
+      "x": 1080,
+      "y": 134
+    }
+  },
+  "rien_b8_open_fall_06_029.png": {
+    "x": 1150,
+    "y": 499,
+    "eye": {
+      "x": 1080,
+      "y": 134
+    }
+  },
+  "rien_b8_open_fall_07_029.png": {
+    "x": 1150,
+    "y": 499,
+    "eye": {
+      "x": 1080,
+      "y": 134
+    }
+  },
+  "rien_b8_open_fall_08_029.png": {
+    "x": 1150,
+    "y": 499,
+    "eye": {
+      "x": 1080,
+      "y": 134
+    }
+  },
+  "rien_b8_open_fall_09_029.png": {
+    "x": 1150,
+    "y": 499,
+    "eye": {
+      "x": 1080,
+      "y": 134
+    }
+  },
+  "rien_b8_open_fall_10_029.png": {
+    "x": 1150,
+    "y": 499,
+    "eye": {
+      "x": 1080,
+      "y": 134
+    }
+  },
+  "rien_b8_open_fall_11_029.png": {
+    "x": 1150,
+    "y": 499,
+    "eye": {
+      "x": 1080,
+      "y": 134
+    }
+  },
+  "rien_b8_open_fall_12_029.png": {
+    "x": 1150,
+    "y": 499,
+    "eye": {
+      "x": 1080,
+      "y": 134
+    }
+  },
+  "rien_b8_open_fall_029.png": {
+    "x": 1150,
+    "y": 403,
+    "eye": {
+      "x": 1080,
+      "y": 38
+    }
+  },
+  "rien_b9_mask_open_-170.png": {
+    "x": 1,
+    "y": 379,
+    "eye": {
+      "x": 413,
+      "y": 14
+    }
+  },
+  "rien_b9_mask_guard_-169.png": {
+    "x": 1,
+    "y": 462,
+    "eye": {
+      "x": 411,
+      "y": 97
+    }
+  },
+  "rien_b9_mask_guard_-166.png": {
+    "x": 1,
+    "y": 462,
+    "eye": {
+      "x": 403,
+      "y": 97
+    }
+  },
+  "rien_b9_mask_guard_-163.png": {
+    "x": 1,
+    "y": 462,
+    "eye": {
+      "x": 396,
+      "y": 97
+    }
+  },
+  "rien_b9_mask_guard_-160.png": {
+    "x": 1,
+    "y": 462,
+    "eye": {
+      "x": 389,
+      "y": 97
+    }
+  },
+  "rien_b9_mask_across_-157.png": {
+    "x": 1,
+    "y": 424,
+    "eye": {
+      "x": 382,
+      "y": 59
+    }
+  },
+  "rien_b9_mask_across_-152.png": {
+    "x": 1,
+    "y": 424,
+    "eye": {
+      "x": 369,
+      "y": 59
+    }
+  },
+  "rien_b9_mask_across_-117.png": {
+    "x": 1,
+    "y": 424,
+    "eye": {
+      "x": 285,
+      "y": 59
+    }
+  },
+  "rien_b9_mask_across_-53.png": {
+    "x": 10,
+    "y": 424,
+    "eye": {
+      "x": 138,
+      "y": 59
+    }
+  },
+  "rien_b9_mask_across_025.png": {
+    "x": 199,
+    "y": 424,
+    "eye": {
+      "x": 138,
+      "y": 59
+    }
+  },
+  "rien_b9_mask_low_105.png": {
+    "x": 599,
+    "y": 321,
+    "eye": {
+      "x": 344,
+      "y": 0
+    }
+  },
+  "rien_b9_mask_low_155.png": {
+    "x": 720,
+    "y": 321,
+    "eye": {
+      "x": 344,
+      "y": 0
+    }
+  },
+  "rien_b9_mask_low_176.png": {
+    "x": 771,
+    "y": 321,
+    "eye": {
+      "x": 344,
+      "y": 0
+    }
+  },
+  "rien_b9_mask_low_181.png": {
+    "x": 783,
+    "y": 321,
+    "eye": {
+      "x": 344,
+      "y": 0
+    }
+  },
+  "rien_b9_mask_low_183.png": {
+    "x": 788,
+    "y": 321,
+    "eye": {
+      "x": 344,
+      "y": 0
+    }
+  },
+  "rien_b9_mask_low_185.png": {
+    "x": 792,
+    "y": 321,
+    "eye": {
+      "x": 344,
+      "y": 0
+    }
+  },
+  "rien_b9_mask_low_186.png": {
+    "x": 795,
+    "y": 321,
+    "eye": {
+      "x": 344,
+      "y": 0
+    }
+  },
+  "rien_b9_mask_low_187.png": {
+    "x": 797,
+    "y": 321,
+    "eye": {
+      "x": 344,
+      "y": 0
+    }
+  },
+  "rien_b9_mask_low_188.png": {
+    "x": 800,
+    "y": 321,
+    "eye": {
+      "x": 344,
+      "y": 0
+    }
+  },
+  "rien_b9_mask_low_189.png": {
+    "x": 802,
+    "y": 321,
+    "eye": {
+      "x": 344,
+      "y": 0
+    }
+  },
+  "rien_b9_mask_low_190.png": {
+    "x": 805,
+    "y": 321,
+    "eye": {
+      "x": 344,
+      "y": 0
+    }
+  },
+  "rien_b9_mask_spread_-79.png": {
+    "x": 1,
+    "y": 380,
+    "eye": {
+      "x": 192,
+      "y": 15
+    }
+  },
+  "rien_b9_mask_spread_029.png": {
+    "x": 227,
+    "y": 380,
+    "eye": {
+      "x": 157,
+      "y": 15
+    }
+  },
+  "rien_b9_mask_over_071.png": {
+    "x": 292,
+    "y": 705,
+    "eye": {
+      "x": 120,
+      "y": 340
+    }
+  },
+  "rien_b9_mask_over_072.png": {
+    "x": 295,
+    "y": 705,
+    "eye": {
+      "x": 120,
+      "y": 340
+    }
+  },
+  "rien_b9_mask_over_073.png": {
+    "x": 297,
+    "y": 705,
+    "eye": {
+      "x": 120,
+      "y": 340
+    }
+  },
+  "rien_b9_mask_run_-69.png": {
+    "x": 16,
+    "y": 317,
+    "eye": {
+      "x": 183,
+      "y": 0
+    }
+  },
+  "rien_b9_mask_run_-65.png": {
+    "x": 25,
+    "y": 317,
+    "eye": {
+      "x": 183,
+      "y": 0
+    }
+  },
+  "rien_b9_mask_run_-62.png": {
+    "x": 33,
+    "y": 317,
+    "eye": {
+      "x": 183,
+      "y": 0
+    }
+  },
+  "rien_b9_mask_run_-59.png": {
+    "x": 40,
+    "y": 317,
+    "eye": {
+      "x": 183,
+      "y": 0
+    }
+  },
+  "rien_b9_mask_run_-58.png": {
+    "x": 42,
+    "y": 317,
+    "eye": {
+      "x": 183,
+      "y": 0
+    }
+  },
+  "rien_b9_mask_run_-57.png": {
+    "x": 45,
+    "y": 317,
+    "eye": {
+      "x": 183,
+      "y": 0
+    }
+  },
+  "rien_b9_mask_raise_-125.png": {
+    "x": 191,
+    "y": 956,
+    "eye": {
+      "x": 494,
+      "y": 591
+    }
+  },
+  "rien_b9_mask_raise_-48.png": {
+    "x": 378,
+    "y": 956,
+    "eye": {
+      "x": 494,
+      "y": 591
+    }
+  },
+  "rien_b9_mask_raise_038.png": {
+    "x": 586,
+    "y": 956,
+    "eye": {
+      "x": 494,
+      "y": 591
+    }
+  },
+  "rien_b9_mask_sweep_061.png": {
+    "x": 949,
+    "y": 401,
+    "eye": {
+      "x": 801,
+      "y": 36
+    }
+  },
+  "rien_b9_mask_sweep_-76.png": {
+    "x": 617,
+    "y": 401,
+    "eye": {
+      "x": 801,
+      "y": 36
+    }
+  },
+  "rien_b9_mask_run_-79.png": {
+    "x": 1,
+    "y": 317,
+    "eye": {
+      "x": 192,
+      "y": 0
+    }
+  },
+  "rien_b9_mask_run_-78.png": {
+    "x": 1,
+    "y": 317,
+    "eye": {
+      "x": 190,
+      "y": 0
+    }
+  },
+  "rien_b9_mask_run_-76.png": {
+    "x": 1,
+    "y": 317,
+    "eye": {
+      "x": 185,
+      "y": 0
+    }
+  },
+  "rien_b9_mask_run_-74.png": {
+    "x": 4,
+    "y": 317,
+    "eye": {
+      "x": 183,
+      "y": 0
+    }
+  },
+  "rien_b9_mask_run_-73.png": {
+    "x": 6,
+    "y": 317,
+    "eye": {
+      "x": 183,
+      "y": 0
+    }
+  },
+  "rien_b10_open_run_-261.png": {
+    "x": 1,
+    "y": 317,
+    "eye": {
+      "x": 634,
+      "y": 0
+    }
+  },
+  "rien_b10_open_run_-259.png": {
+    "x": 1,
+    "y": 317,
+    "eye": {
+      "x": 629,
+      "y": 0
+    }
+  },
+  "rien_b10_open_run_-258.png": {
+    "x": 1,
+    "y": 317,
+    "eye": {
+      "x": 626,
+      "y": 0
+    }
+  },
+  "rien_b10_open_run_-257.png": {
+    "x": 1,
+    "y": 317,
+    "eye": {
+      "x": 624,
+      "y": 0
+    }
+  },
+  "rien_b10_open_run_-255.png": {
+    "x": 1,
+    "y": 317,
+    "eye": {
+      "x": 619,
+      "y": 0
+    }
+  },
+  "rien_b10_open_run_-253.png": {
+    "x": 1,
+    "y": 317,
+    "eye": {
+      "x": 614,
+      "y": 0
+    }
+  },
+  "rien_b10_open_grip_-26.png": {
+    "x": 94,
+    "y": 376,
+    "eye": {
+      "x": 157,
+      "y": 11
+    }
+  },
+  "rien_b10_open_grip_-202.png": {
+    "x": 1,
+    "y": 376,
+    "eye": {
+      "x": 491,
+      "y": 11
+    }
+  },
+  "rien_b10_open_grip_-211.png": {
+    "x": 1,
+    "y": 376,
+    "eye": {
+      "x": 512,
+      "y": 11
+    }
+  },
+  "rien_b10_open_grip_-209.png": {
+    "x": 1,
+    "y": 376,
+    "eye": {
+      "x": 508,
+      "y": 11
+    }
+  },
+  "rien_b10_open_grip_-205.png": {
+    "x": 1,
+    "y": 376,
+    "eye": {
+      "x": 498,
+      "y": 11
+    }
+  },
+  "rien_b10_open_grip_-199.png": {
+    "x": 1,
+    "y": 376,
+    "eye": {
+      "x": 483,
+      "y": 11
+    }
+  },
+  "rien_b10_open_grip_-186.png": {
+    "x": 1,
+    "y": 376,
+    "eye": {
+      "x": 452,
+      "y": 11
+    }
+  },
+  "rien_b10_open_thrust_-134.png": {
+    "x": 239,
+    "y": 385,
+    "eye": {
+      "x": 564,
+      "y": 20
+    }
+  },
+  "rien_b10_open_thrust_-133.png": {
+    "x": 242,
+    "y": 385,
+    "eye": {
+      "x": 564,
+      "y": 20
+    }
+  },
+  "rien_b10_open_thrust_-132.png": {
+    "x": 244,
+    "y": 385,
+    "eye": {
+      "x": 564,
+      "y": 20
+    }
+  },
+  "rien_b10_open_hold_-134.png": {
+    "x": 235,
+    "y": 385,
+    "eye": {
+      "x": 560,
+      "y": 20
+    }
+  },
+  "rien_b10_mask_guard_-02.png": {
+    "x": 230,
+    "y": 477,
+    "eye": {
+      "x": 235,
+      "y": 112
+    }
+  },
+  "rien_b10_mask_guard_000.png": {
+    "x": 235,
+    "y": 477,
+    "eye": {
+      "x": 235,
+      "y": 112
+    }
+  },
+  "rien_b10_mask_guard_001.png": {
+    "x": 237,
+    "y": 477,
+    "eye": {
+      "x": 235,
+      "y": 112
+    }
+  },
+  "rien_b10_mask_guard_002.png": {
+    "x": 240,
+    "y": 477,
+    "eye": {
+      "x": 235,
+      "y": 112
+    }
+  },
+  "rien_b10_mask_guard_-04.png": {
+    "x": 225,
+    "y": 477,
+    "eye": {
+      "x": 235,
+      "y": 112
+    }
+  },
+  "rien_b10_mask_guard_-06.png": {
+    "x": 220,
+    "y": 477,
+    "eye": {
+      "x": 235,
+      "y": 112
+    }
+  },
+  "rien_b10_mask_guard_-01.png": {
+    "x": 233,
+    "y": 477,
+    "eye": {
+      "x": 235,
+      "y": 112
+    }
+  },
+  "rien_b10_open_stand_-88.png": {
+    "x": 1,
+    "y": 455,
+    "eye": {
+      "x": 214,
+      "y": 90
+    }
+  },
+  "rien_b10_open_ghost_-88.png": {
+    "x": 1,
+    "y": 317,
+    "eye": {
+      "x": 214,
+      "y": 0
+    }
+  },
+  "rien_b10_open_ghost_-87.png": {
+    "x": 1,
+    "y": 317,
+    "eye": {
+      "x": 212,
+      "y": 0
+    }
+  },
+  "rien_b10_open_ghost_-85.png": {
+    "x": 1,
+    "y": 317,
+    "eye": {
+      "x": 207,
+      "y": 0
+    }
+  },
+  "rien_b10_open_run_-78.png": {
+    "x": 1,
+    "y": 317,
+    "eye": {
+      "x": 190,
+      "y": 0
+    }
+  },
+  "rien_b10_open_run_-40.png": {
+    "x": 86,
+    "y": 317,
+    "eye": {
+      "x": 183,
+      "y": 0
+    }
+  },
+  "rien_b10_open_run_000.png": {
+    "x": 183,
+    "y": 317,
+    "eye": {
+      "x": 183,
+      "y": 0
+    }
+  },
+  "rien_b10_open_run_037.png": {
+    "x": 273,
+    "y": 317,
+    "eye": {
+      "x": 183,
+      "y": 0
+    }
+  },
+  "rien_b10_open_run_067.png": {
+    "x": 345,
+    "y": 317,
+    "eye": {
+      "x": 183,
+      "y": 0
+    }
+  },
+  "rien_b10_open_run_090.png": {
+    "x": 401,
+    "y": 317,
+    "eye": {
+      "x": 183,
+      "y": 0
+    }
+  },
+  "rien_b10_open_run_106.png": {
+    "x": 440,
+    "y": 317,
+    "eye": {
+      "x": 183,
+      "y": 0
+    }
+  },
+  "rien_b10_open_run_117.png": {
+    "x": 467,
+    "y": 317,
+    "eye": {
+      "x": 183,
+      "y": 0
+    }
+  },
+  "rien_b10_open_run_125.png": {
+    "x": 486,
+    "y": 317,
+    "eye": {
+      "x": 183,
+      "y": 0
+    }
+  },
+  "rien_b10_open_run_130.png": {
+    "x": 498,
+    "y": 317,
+    "eye": {
+      "x": 183,
+      "y": 0
+    }
+  },
+  "rien_b10_open_run_133.png": {
+    "x": 505,
+    "y": 317,
+    "eye": {
+      "x": 183,
+      "y": 0
+    }
+  },
+  "rien_b10_open_run_135.png": {
+    "x": 510,
+    "y": 317,
+    "eye": {
+      "x": 183,
+      "y": 0
+    }
+  },
+  "rien_b10_open_run_136.png": {
+    "x": 513,
+    "y": 317,
+    "eye": {
+      "x": 183,
+      "y": 0
+    }
+  },
+  "rien_link_masked_spread_000.png": {
+    "x": 157,
+    "y": 376,
+    "eye": {
+      "x": 157,
+      "y": 11
+    }
+  },
+  "rien_link_masked_tuck_000.png": {
+    "x": 76,
+    "y": 417,
+    "eye": {
+      "x": 76,
+      "y": 52
+    }
+  },
+  "rien_link_unmasked_spread_000.png": {
+    "x": 157,
+    "y": 376,
+    "eye": {
+      "x": 157,
+      "y": 11
+    }
+  },
+  "rien_link_unmasked_tuck_000.png": {
+    "x": 76,
+    "y": 417,
+    "eye": {
+      "x": 76,
+      "y": 52
+    }
+  },
+  "rien_b11_axe_open_000.png": {
+    "x": 159,
+    "y": 380,
+    "eye": {
+      "x": 159,
+      "y": 15
+    }
+  },
+  "rien_b11_axe_open_006.png": {
+    "x": 174,
+    "y": 380,
+    "eye": {
+      "x": 159,
+      "y": 15
+    }
+  },
+  "rien_b11_axe_open_013.png": {
+    "x": 191,
+    "y": 380,
+    "eye": {
+      "x": 159,
+      "y": 15
+    }
+  },
+  "rien_b11_axe_crouch_019.png": {
+    "x": 220,
+    "y": 324,
+    "eye": {
+      "x": 174,
+      "y": 0
+    }
+  },
+  "rien_b11_axe_crouch_033.png": {
+    "x": 254,
+    "y": 324,
+    "eye": {
+      "x": 174,
+      "y": 0
+    }
+  },
+  "rien_b11_axe_crouch_046.png": {
+    "x": 286,
+    "y": 324,
+    "eye": {
+      "x": 174,
+      "y": 0
+    }
+  },
+  "rien_b11_axe_crouch_059.png": {
+    "x": 317,
+    "y": 324,
+    "eye": {
+      "x": 174,
+      "y": 0
+    }
+  },
+  "rien_b11_axe_crouch_073.png": {
+    "x": 351,
+    "y": 324,
+    "eye": {
+      "x": 174,
+      "y": 0
+    }
+  },
+  "rien_b11_axe_crouch_085.png": {
+    "x": 380,
+    "y": 324,
+    "eye": {
+      "x": 174,
+      "y": 0
+    }
+  },
+  "rien_b11_axe_crouch_097.png": {
+    "x": 409,
+    "y": 324,
+    "eye": {
+      "x": 174,
+      "y": 0
+    }
+  },
+  "rien_b11_axe_axe_-109.png": {
+    "x": 1,
+    "y": 420,
+    "eye": {
+      "x": 265,
+      "y": 55
+    }
+  },
+  "rien_b11_axe_axe_-112.png": {
+    "x": 1,
+    "y": 420,
+    "eye": {
+      "x": 272,
+      "y": 55
+    }
+  },
+  "rien_b11_axe_axe_-115.png": {
+    "x": 1,
+    "y": 420,
+    "eye": {
+      "x": 280,
+      "y": 55
+    }
+  },
+  "rien_b11_axe_axe_-114.png": {
+    "x": 1,
+    "y": 420,
+    "eye": {
+      "x": 277,
+      "y": 55
+    }
+  },
+  "rien_b11_axe_axe_-113.png": {
+    "x": 1,
+    "y": 420,
+    "eye": {
+      "x": 275,
+      "y": 55
+    }
+  },
+  "rien_b11_axe_axe_-111.png": {
+    "x": 1,
+    "y": 420,
+    "eye": {
+      "x": 270,
+      "y": 55
+    }
+  },
+  "rien_b11_mask_step_000.png": {
+    "x": 76,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b11_mask_step_005.png": {
+    "x": 88,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b11_mask_step_009.png": {
+    "x": 98,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b11_mask_crouch_014.png": {
+    "x": 208,
+    "y": 324,
+    "eye": {
+      "x": 174,
+      "y": 0
+    }
+  },
+  "rien_b11_mask_crouch_016.png": {
+    "x": 213,
+    "y": 324,
+    "eye": {
+      "x": 174,
+      "y": 0
+    }
+  },
+  "rien_b11_mask_crouch_017.png": {
+    "x": 215,
+    "y": 324,
+    "eye": {
+      "x": 174,
+      "y": 0
+    }
+  },
+  "rien_b11_mask_crouch_018.png": {
+    "x": 218,
+    "y": 324,
+    "eye": {
+      "x": 174,
+      "y": 0
+    }
+  },
+  "rien_b11_mask_hook_low_020.png": {
+    "x": 849,
+    "y": 401,
+    "eye": {
+      "x": 801,
+      "y": 36
+    }
+  },
+  "rien_b11_mask_hook_low_021.png": {
+    "x": 852,
+    "y": 401,
+    "eye": {
+      "x": 801,
+      "y": 36
+    }
+  },
+  "rien_b11_mask_hook_up_022.png": {
+    "x": 457,
+    "y": 739,
+    "eye": {
+      "x": 404,
+      "y": 374
+    }
+  },
+  "rien_b11_mask_hook_up_023.png": {
+    "x": 460,
+    "y": 739,
+    "eye": {
+      "x": 404,
+      "y": 374
+    }
+  },
+  "rien_b11_mask_catch_023.png": {
+    "x": 397,
+    "y": 429,
+    "eye": {
+      "x": 341,
+      "y": 64
+    }
+  },
+  "rien_b11_mask_catch_022.png": {
+    "x": 394,
+    "y": 429,
+    "eye": {
+      "x": 341,
+      "y": 64
+    }
+  },
+  "rien_b11_mask_hook_low_022.png": {
+    "x": 854,
+    "y": 401,
+    "eye": {
+      "x": 801,
+      "y": 36
+    }
+  },
+  "rien_b11_open_step_000.png": {
+    "x": 76,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b11_open_step_006.png": {
+    "x": 91,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b11_open_step_013.png": {
+    "x": 108,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b11_open_step_020.png": {
+    "x": 124,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b11_open_crouch_026.png": {
+    "x": 237,
+    "y": 324,
+    "eye": {
+      "x": 174,
+      "y": 0
+    }
+  },
+  "rien_b11_open_crouch_028.png": {
+    "x": 242,
+    "y": 324,
+    "eye": {
+      "x": 174,
+      "y": 0
+    }
+  },
+  "rien_b11_open_crouch_030.png": {
+    "x": 247,
+    "y": 324,
+    "eye": {
+      "x": 174,
+      "y": 0
+    }
+  },
+  "rien_b11_open_crouch_031.png": {
+    "x": 249,
+    "y": 324,
+    "eye": {
+      "x": 174,
+      "y": 0
+    }
+  },
+  "rien_b11_open_hook_low_033.png": {
+    "x": 881,
+    "y": 401,
+    "eye": {
+      "x": 801,
+      "y": 36
+    }
+  },
+  "rien_b11_open_hook_up_034.png": {
+    "x": 486,
+    "y": 739,
+    "eye": {
+      "x": 404,
+      "y": 374
+    }
+  },
+  "rien_b11_open_hook_up_035.png": {
+    "x": 489,
+    "y": 739,
+    "eye": {
+      "x": 404,
+      "y": 374
+    }
+  },
+  "rien_b11_open_hook_up_036.png": {
+    "x": 491,
+    "y": 739,
+    "eye": {
+      "x": 404,
+      "y": 374
+    }
+  },
+  "rien_b11_open_catch_036.png": {
+    "x": 428,
+    "y": 429,
+    "eye": {
+      "x": 341,
+      "y": 64
+    }
+  },
+  "rien_b11_open_catch_035.png": {
+    "x": 426,
+    "y": 429,
+    "eye": {
+      "x": 341,
+      "y": 64
+    }
+  },
+  "rien_b11_open_hook_low_035.png": {
+    "x": 886,
+    "y": 401,
+    "eye": {
+      "x": 801,
+      "y": 36
+    }
+  },
+  "rien_b11_open_hook_low_034.png": {
+    "x": 883,
+    "y": 401,
+    "eye": {
+      "x": 801,
+      "y": 36
+    }
+  },
+  "rien_b11_again_open_000.png": {
+    "x": 159,
+    "y": 380,
+    "eye": {
+      "x": 159,
+      "y": 15
+    }
+  },
+  "rien_b11_again_open_-01.png": {
+    "x": 157,
+    "y": 380,
+    "eye": {
+      "x": 159,
+      "y": 15
+    }
+  },
+  "rien_b11_again_step_-02.png": {
+    "x": 71,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b11_again_step_-03.png": {
+    "x": 69,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b11_again_step_-04.png": {
+    "x": 66,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b11_again_finish_-05.png": {
+    "x": 482,
+    "y": 956,
+    "eye": {
+      "x": 494,
+      "y": 591
+    }
+  },
+  "rien_b11_again_finish_-06.png": {
+    "x": 479,
+    "y": 956,
+    "eye": {
+      "x": 494,
+      "y": 591
+    }
+  },
+  "rien_b11_again_finish_-04.png": {
+    "x": 484,
+    "y": 956,
+    "eye": {
+      "x": 494,
+      "y": 591
+    }
+  },
+  "rien_b11_again_finish_-02.png": {
+    "x": 489,
+    "y": 956,
+    "eye": {
+      "x": 494,
+      "y": 591
+    }
+  },
+  "rien_b11_again_finish_-01.png": {
+    "x": 492,
+    "y": 956,
+    "eye": {
+      "x": 494,
+      "y": 591
+    }
+  },
+  "rien_b11_again_catch_000.png": {
+    "x": 341,
+    "y": 429,
+    "eye": {
+      "x": 341,
+      "y": 64
+    }
+  },
+  "rien_b11_again_catch_001.png": {
+    "x": 343,
+    "y": 429,
+    "eye": {
+      "x": 341,
+      "y": 64
+    }
+  },
+  "rien_b11_again_hook_low_003.png": {
+    "x": 808,
+    "y": 401,
+    "eye": {
+      "x": 801,
+      "y": 36
+    }
+  },
+  "rien_b11_again_hook_low_004.png": {
+    "x": 811,
+    "y": 401,
+    "eye": {
+      "x": 801,
+      "y": 36
+    }
+  },
+  "rien_b11_again_back_-03.png": {
+    "x": 361,
+    "y": 383,
+    "eye": {
+      "x": 368,
+      "y": 18
+    }
+  },
+  "rien_b11_sword_open_000.png": {
+    "x": 159,
+    "y": 380,
+    "eye": {
+      "x": 159,
+      "y": 15
+    }
+  },
+  "rien_b11_sword_open_005.png": {
+    "x": 171,
+    "y": 380,
+    "eye": {
+      "x": 159,
+      "y": 15
+    }
+  },
+  "rien_b11_sword_open_011.png": {
+    "x": 186,
+    "y": 380,
+    "eye": {
+      "x": 159,
+      "y": 15
+    }
+  },
+  "rien_b11_sword_open_017.png": {
+    "x": 200,
+    "y": 380,
+    "eye": {
+      "x": 159,
+      "y": 15
+    }
+  },
+  "rien_b11_sword_open_022.png": {
+    "x": 212,
+    "y": 380,
+    "eye": {
+      "x": 159,
+      "y": 15
+    }
+  },
+  "rien_b11_sword_leg_059.png": {
+    "x": 219,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b11_sword_leg_096.png": {
+    "x": 309,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b11_sword_leg_175.png": {
+    "x": 500,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b11_sword_leg_223.png": {
+    "x": 617,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b11_sword_shoulder_-272.png": {
+    "x": 1,
+    "y": 441,
+    "eye": {
+      "x": 660,
+      "y": 76
+    }
+  },
+  "rien_b11_sword_shoulder_-281.png": {
+    "x": 1,
+    "y": 441,
+    "eye": {
+      "x": 682,
+      "y": 76
+    }
+  },
+  "rien_b11_sword_shoulder_-290.png": {
+    "x": 1,
+    "y": 441,
+    "eye": {
+      "x": 704,
+      "y": 76
+    }
+  },
+  "rien_b11_sword_lower_-292.png": {
+    "x": 1,
+    "y": 436,
+    "eye": {
+      "x": 709,
+      "y": 71
+    }
+  },
+  "rien_b11_sword_lower_-294.png": {
+    "x": 1,
+    "y": 436,
+    "eye": {
+      "x": 714,
+      "y": 71
+    }
+  },
+  "rien_b11_sword_lower_-293.png": {
+    "x": 1,
+    "y": 436,
+    "eye": {
+      "x": 711,
+      "y": 71
+    }
+  },
+  "rien_b11_foil_open_000.png": {
+    "x": 159,
+    "y": 380,
+    "eye": {
+      "x": 159,
+      "y": 15
+    }
+  },
+  "rien_b11_foil_open_001.png": {
+    "x": 161,
+    "y": 380,
+    "eye": {
+      "x": 159,
+      "y": 15
+    }
+  },
+  "rien_b11_foil_leg_002.png": {
+    "x": 81,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b11_foil_leg_003.png": {
+    "x": 83,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b11_foil_leg_004.png": {
+    "x": 86,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b11_foil_leg_005.png": {
+    "x": 88,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b11_foil_cover_010.png": {
+    "x": 141,
+    "y": 428,
+    "eye": {
+      "x": 117,
+      "y": 63
+    }
+  },
+  "rien_b11_foil_cover_015.png": {
+    "x": 153,
+    "y": 428,
+    "eye": {
+      "x": 117,
+      "y": 63
+    }
+  },
+  "rien_b11_foil_cover_020.png": {
+    "x": 165,
+    "y": 428,
+    "eye": {
+      "x": 117,
+      "y": 63
+    }
+  },
+  "rien_b11_foil_line_025.png": {
+    "x": 396,
+    "y": 377,
+    "eye": {
+      "x": 335,
+      "y": 12
+    }
+  },
+  "rien_b11_foil_line_032.png": {
+    "x": 413,
+    "y": 377,
+    "eye": {
+      "x": 335,
+      "y": 12
+    }
+  },
+  "rien_b11_foil_line_039.png": {
+    "x": 430,
+    "y": 377,
+    "eye": {
+      "x": 335,
+      "y": 12
+    }
+  },
+  "rien_b11_foil_line_046.png": {
+    "x": 447,
+    "y": 377,
+    "eye": {
+      "x": 335,
+      "y": 12
+    }
+  },
+  "rien_b11_foil_line_045.png": {
+    "x": 444,
+    "y": 377,
+    "eye": {
+      "x": 335,
+      "y": 12
+    }
+  },
+  "rien_b11_foil_line_044.png": {
+    "x": 442,
+    "y": 377,
+    "eye": {
+      "x": 335,
+      "y": 12
+    }
+  },
+  "rien_b11_foil_line_043.png": {
+    "x": 439,
+    "y": 377,
+    "eye": {
+      "x": 335,
+      "y": 12
+    }
+  },
+  "rien_b11_foil_line_042.png": {
+    "x": 437,
+    "y": 377,
+    "eye": {
+      "x": 335,
+      "y": 12
+    }
+  },
+  "rien_b11_foil_line_041.png": {
+    "x": 434,
+    "y": 377,
+    "eye": {
+      "x": 335,
+      "y": 12
+    }
+  },
+  "rien_b11_foil_line_040.png": {
+    "x": 432,
+    "y": 377,
+    "eye": {
+      "x": 335,
+      "y": 12
+    }
+  },
+  "rien_b11_foil_line_038.png": {
+    "x": 427,
+    "y": 377,
+    "eye": {
+      "x": 335,
+      "y": 12
+    }
+  },
+  "rien_b11_foil_line_031.png": {
+    "x": 410,
+    "y": 377,
+    "eye": {
+      "x": 335,
+      "y": 12
+    }
+  },
+  "rien_b11_foil_cover_024.png": {
+    "x": 175,
+    "y": 428,
+    "eye": {
+      "x": 117,
+      "y": 63
+    }
+  },
+  "rien_b11_foil_foil_041.png": {
+    "x": 697,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b11_foil_foil_049.png": {
+    "x": 717,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b11_foil_foil_056.png": {
+    "x": 734,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b11_foil_foil_064.png": {
+    "x": 753,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b11_foil_foil_072.png": {
+    "x": 773,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b11_foil_foil_080.png": {
+    "x": 792,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b11_foil_foil_088.png": {
+    "x": 811,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b11_foil_foil_107.png": {
+    "x": 857,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b11_foil_foil_126.png": {
+    "x": 903,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b11_foil_foil_155.png": {
+    "x": 974,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b11_foil_foil_185.png": {
+    "x": 1046,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b11_foil_foil_219.png": {
+    "x": 1129,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b11_foil_foil_253.png": {
+    "x": 1211,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b11_foil_foil_289.png": {
+    "x": 1299,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b11_foil_foil_326.png": {
+    "x": 1388,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b11_foil_foil_331.png": {
+    "x": 1400,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b11_foil_foil_336.png": {
+    "x": 1412,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b11_foil_foil_341.png": {
+    "x": 1425,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b11_foil_foil_346.png": {
+    "x": 1437,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b11_foil_foil_347.png": {
+    "x": 1439,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b11_foil_foil_348.png": {
+    "x": 1442,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b11_foil_foil_349.png": {
+    "x": 1444,
+    "y": 363,
+    "eye": {
+      "x": 598,
+      "y": 0
+    }
+  },
+  "rien_b12_sword_step_000.png": {
+    "x": 76,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b12_sword_step_003.png": {
+    "x": 83,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b12_sword_step_006.png": {
+    "x": 91,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b12_sword_step_010.png": {
+    "x": 100,
+    "y": 421,
+    "eye": {
+      "x": 76,
+      "y": 56
+    }
+  },
+  "rien_b12_sword_open_013.png": {
+    "x": 191,
+    "y": 380,
+    "eye": {
+      "x": 159,
+      "y": 15
+    }
+  },
+  "rien_b12_sword_open_016.png": {
+    "x": 198,
+    "y": 380,
+    "eye": {
+      "x": 159,
+      "y": 15
+    }
+  },
+  "rien_b12_sword_open_018.png": {
+    "x": 203,
+    "y": 380,
+    "eye": {
+      "x": 159,
+      "y": 15
+    }
+  },
+  "rien_b12_sword_shoulder_021.png": {
+    "x": 143,
+    "y": 483,
+    "eye": {
+      "x": 92,
+      "y": 118
+    }
+  },
+  "rien_b12_sword_shoulder_024.png": {
+    "x": 150,
+    "y": 483,
+    "eye": {
+      "x": 92,
+      "y": 118
+    }
+  },
+  "rien_b12_sword_knee_032.png": {
+    "x": 697,
+    "y": 324,
+    "eye": {
+      "x": 619,
+      "y": 0
+    }
+  },
+  "rien_b12_sword_knee_033.png": {
+    "x": 699,
+    "y": 324,
+    "eye": {
+      "x": 619,
+      "y": 0
+    }
+  },
+  "rien_b12_sword_knee_035.png": {
+    "x": 704,
+    "y": 324,
+    "eye": {
+      "x": 619,
+      "y": 0
+    }
+  },
+  "rien_b12_sword_knee_036.png": {
+    "x": 706,
+    "y": 324,
+    "eye": {
+      "x": 619,
+      "y": 0
+    }
+  },
+  "rien_b12_take_start_000.png": {
+    "x": 82,
+    "y": 457,
+    "eye": {
+      "x": 82,
+      "y": 92
+    }
+  },
+  "rien_b12_take_raise_000.png": {
+    "x": 63,
+    "y": 446,
+    "eye": {
+      "x": 63,
+      "y": 81
+    }
+  },
+  "rien_b12_take_cover_000.png": {
+    "x": 98,
+    "y": 446,
+    "eye": {
+      "x": 98,
+      "y": 81
+    }
+  },
+  "rien_b12_take_loosen_000.png": {
+    "x": 98,
+    "y": 446,
+    "eye": {
+      "x": 98,
+      "y": 81
+    }
+  },
+  "rien_b12_take_bare_away_000.png": {
+    "x": 98,
+    "y": 446,
+    "eye": {
+      "x": 98,
+      "y": 81
+    }
+  },
+  "rien_b12_take_land_000.png": {
+    "x": 98,
+    "y": 446,
+    "eye": {
+      "x": 98,
+      "y": 81
+    }
+  },
+  "rien_b12_take_rest_000.png": {
+    "x": 95,
+    "y": 446,
+    "eye": {
+      "x": 95,
+      "y": 81
+    }
+  },
+  "rien_b12_take_end_000.png": {
+    "x": 82,
+    "y": 457,
+    "eye": {
+      "x": 82,
+      "y": 92
+    }
+  },
+  "rien_b12_hurt_mask_idle_000.png": {
+    "x": 82,
+    "y": 457,
+    "eye": {
+      "x": 82,
+      "y": 92
+    }
+  },
+  "rien_b12_hurt_mask_react_-07.png": {
+    "x": 134,
+    "y": 452,
+    "eye": {
+      "x": 151,
+      "y": 87
+    }
+  },
+  "rien_b12_hurt_mask_react_-13.png": {
+    "x": 119,
+    "y": 452,
+    "eye": {
+      "x": 151,
+      "y": 87
+    }
+  },
+  "rien_b12_hurt_mask_react_-18.png": {
+    "x": 107,
+    "y": 452,
+    "eye": {
+      "x": 151,
+      "y": 87
+    }
+  },
+  "rien_b12_hurt_mask_react_-21.png": {
+    "x": 100,
+    "y": 452,
+    "eye": {
+      "x": 151,
+      "y": 87
+    }
+  },
+  "rien_b12_hurt_mask_react_-23.png": {
+    "x": 95,
+    "y": 452,
+    "eye": {
+      "x": 151,
+      "y": 87
+    }
+  },
+  "rien_b12_hurt_mask_react_-26.png": {
+    "x": 88,
+    "y": 452,
+    "eye": {
+      "x": 151,
+      "y": 87
+    }
+  },
+  "rien_b12_hurt_mask_react_-25.png": {
+    "x": 90,
+    "y": 452,
+    "eye": {
+      "x": 151,
+      "y": 87
+    }
+  },
+  "rien_b12_hurt_mask_react_-24.png": {
+    "x": 93,
+    "y": 452,
+    "eye": {
+      "x": 151,
+      "y": 87
+    }
+  },
+  "rien_b12_hurt_mask_idle_-15.png": {
+    "x": 46,
+    "y": 457,
+    "eye": {
+      "x": 82,
+      "y": 92
+    }
+  },
+  "rien_b12_hurt_mask_idle_-12.png": {
+    "x": 53,
+    "y": 457,
+    "eye": {
+      "x": 82,
+      "y": 92
+    }
+  },
+  "rien_b12_hurt_mask_idle_-08.png": {
+    "x": 63,
+    "y": 457,
+    "eye": {
+      "x": 82,
+      "y": 92
+    }
+  },
+  "rien_b12_hurt_mask_idle_-04.png": {
+    "x": 72,
+    "y": 457,
+    "eye": {
+      "x": 82,
+      "y": 92
+    }
+  },
+  "rien_b12_hurt_open_idle_000.png": {
+    "x": 82,
+    "y": 457,
+    "eye": {
+      "x": 82,
+      "y": 92
+    }
+  },
+  "rien_b12_hurt_open_react_-07.png": {
+    "x": 134,
+    "y": 452,
+    "eye": {
+      "x": 151,
+      "y": 87
+    }
+  },
+  "rien_b12_hurt_open_react_-13.png": {
+    "x": 119,
+    "y": 452,
+    "eye": {
+      "x": 151,
+      "y": 87
+    }
+  },
+  "rien_b12_hurt_open_react_-18.png": {
+    "x": 107,
+    "y": 452,
+    "eye": {
+      "x": 151,
+      "y": 87
+    }
+  },
+  "rien_b12_hurt_open_react_-21.png": {
+    "x": 100,
+    "y": 452,
+    "eye": {
+      "x": 151,
+      "y": 87
+    }
+  },
+  "rien_b12_hurt_open_react_-23.png": {
+    "x": 95,
+    "y": 452,
+    "eye": {
+      "x": 151,
+      "y": 87
+    }
+  },
+  "rien_b12_hurt_open_react_-26.png": {
+    "x": 88,
+    "y": 452,
+    "eye": {
+      "x": 151,
+      "y": 87
+    }
+  },
+  "rien_b12_hurt_open_react_-25.png": {
+    "x": 90,
+    "y": 452,
+    "eye": {
+      "x": 151,
+      "y": 87
+    }
+  },
+  "rien_b12_hurt_open_react_-24.png": {
+    "x": 93,
+    "y": 452,
+    "eye": {
+      "x": 151,
+      "y": 87
+    }
+  },
+  "rien_b12_hurt_open_idle_-15.png": {
+    "x": 46,
+    "y": 457,
+    "eye": {
+      "x": 82,
+      "y": 92
+    }
+  },
+  "rien_b12_hurt_open_idle_-12.png": {
+    "x": 53,
+    "y": 457,
+    "eye": {
+      "x": 82,
+      "y": 92
+    }
+  },
+  "rien_b12_hurt_open_idle_-08.png": {
+    "x": 63,
+    "y": 457,
+    "eye": {
+      "x": 82,
+      "y": 92
+    }
+  },
+  "rien_b12_hurt_open_idle_-04.png": {
+    "x": 72,
+    "y": 457,
+    "eye": {
+      "x": 82,
+      "y": 92
+    }
+  },
+  "rien_b12_evade_mask_idle_000.png": {
+    "x": 82,
+    "y": 457,
+    "eye": {
+      "x": 82,
+      "y": 92
+    }
+  },
+  "rien_b12_evade_mask_react_-07.png": {
+    "x": 52,
+    "y": 440,
+    "eye": {
+      "x": 69,
+      "y": 75
+    }
+  },
+  "rien_b12_evade_mask_react_-14.png": {
+    "x": 35,
+    "y": 440,
+    "eye": {
+      "x": 69,
+      "y": 75
+    }
+  },
+  "rien_b12_evade_mask_react_-21.png": {
+    "x": 18,
+    "y": 440,
+    "eye": {
+      "x": 69,
+      "y": 75
+    }
+  },
+  "rien_b12_evade_mask_react_-29.png": {
+    "x": 1,
+    "y": 440,
+    "eye": {
+      "x": 71,
+      "y": 75
+    }
+  },
+  "rien_b12_evade_mask_react_-36.png": {
+    "x": 1,
+    "y": 440,
+    "eye": {
+      "x": 88,
+      "y": 75
+    }
+  },
+  "rien_b12_evade_mask_react_-37.png": {
+    "x": 1,
+    "y": 440,
+    "eye": {
+      "x": 91,
+      "y": 75
+    }
+  },
+  "rien_b12_evade_mask_react_-38.png": {
+    "x": 1,
+    "y": 440,
+    "eye": {
+      "x": 93,
+      "y": 75
+    }
+  },
+  "rien_b12_evade_mask_react_-39.png": {
+    "x": 1,
+    "y": 440,
+    "eye": {
+      "x": 96,
+      "y": 75
+    }
+  },
+  "rien_b12_evade_mask_react_-35.png": {
+    "x": 1,
+    "y": 440,
+    "eye": {
+      "x": 86,
+      "y": 75
+    }
+  },
+  "rien_b12_evade_mask_idle_-24.png": {
+    "x": 24,
+    "y": 457,
+    "eye": {
+      "x": 82,
+      "y": 92
+    }
+  },
+  "rien_b12_evade_mask_idle_-18.png": {
+    "x": 38,
+    "y": 457,
+    "eye": {
+      "x": 82,
+      "y": 92
+    }
+  },
+  "rien_b12_evade_mask_idle_-13.png": {
+    "x": 50,
+    "y": 457,
+    "eye": {
+      "x": 82,
+      "y": 92
+    }
+  },
+  "rien_b12_evade_mask_idle_-09.png": {
+    "x": 60,
+    "y": 457,
+    "eye": {
+      "x": 82,
+      "y": 92
+    }
+  },
+  "rien_b12_evade_mask_idle_-05.png": {
+    "x": 70,
+    "y": 457,
+    "eye": {
+      "x": 82,
+      "y": 92
+    }
+  },
+  "rien_b12_evade_open_idle_000.png": {
+    "x": 82,
+    "y": 457,
+    "eye": {
+      "x": 82,
+      "y": 92
+    }
+  },
+  "rien_b12_evade_open_react_-07.png": {
+    "x": 52,
+    "y": 440,
+    "eye": {
+      "x": 69,
+      "y": 75
+    }
+  },
+  "rien_b12_evade_open_react_-14.png": {
+    "x": 35,
+    "y": 440,
+    "eye": {
+      "x": 69,
+      "y": 75
+    }
+  },
+  "rien_b12_evade_open_react_-21.png": {
+    "x": 18,
+    "y": 440,
+    "eye": {
+      "x": 69,
+      "y": 75
+    }
+  },
+  "rien_b12_evade_open_react_-29.png": {
+    "x": 1,
+    "y": 440,
+    "eye": {
+      "x": 71,
+      "y": 75
+    }
+  },
+  "rien_b12_evade_open_react_-36.png": {
+    "x": 1,
+    "y": 440,
+    "eye": {
+      "x": 88,
+      "y": 75
+    }
+  },
+  "rien_b12_evade_open_react_-37.png": {
+    "x": 1,
+    "y": 440,
+    "eye": {
+      "x": 91,
+      "y": 75
+    }
+  },
+  "rien_b12_evade_open_react_-38.png": {
+    "x": 1,
+    "y": 440,
+    "eye": {
+      "x": 93,
+      "y": 75
+    }
+  },
+  "rien_b12_evade_open_react_-39.png": {
+    "x": 1,
+    "y": 440,
+    "eye": {
+      "x": 96,
+      "y": 75
+    }
+  },
+  "rien_b12_evade_open_react_-35.png": {
+    "x": 1,
+    "y": 440,
+    "eye": {
+      "x": 86,
+      "y": 75
+    }
+  },
+  "rien_b12_evade_open_idle_-24.png": {
+    "x": 24,
+    "y": 457,
+    "eye": {
+      "x": 82,
+      "y": 92
+    }
+  },
+  "rien_b12_evade_open_idle_-18.png": {
+    "x": 38,
+    "y": 457,
+    "eye": {
+      "x": 82,
+      "y": 92
+    }
+  },
+  "rien_b12_evade_open_idle_-13.png": {
+    "x": 50,
+    "y": 457,
+    "eye": {
+      "x": 82,
+      "y": 92
+    }
+  },
+  "rien_b12_evade_open_idle_-09.png": {
+    "x": 60,
+    "y": 457,
+    "eye": {
+      "x": 82,
+      "y": 92
+    }
+  },
+  "rien_b12_evade_open_idle_-05.png": {
+    "x": 70,
+    "y": 457,
+    "eye": {
+      "x": 82,
+      "y": 92
+    }
+  }
+}

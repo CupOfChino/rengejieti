@@ -1,0 +1,28 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 886141,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "rien.partner.886141.title",
+        "SheetKey": "",
+        "InputText": "食指父辈/仿造的一生",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "rien.partner.886141.Localization_Des",
+        "SheetKey": "",
+        "InputText": "<color=#B48559><i>按着指令之言，我一直在等待那个时刻。\n女儿离开之后，我也一直、一直在继续等待。\n有一天，我收到了来自边狱公司的联络，后门也开启了。\n终端发出了声响，我明白，该是把女儿接回家的时候了。\n\n他总是觉得自己像是在模仿某个人，却不知道所模仿的究竟是谁，曾经一度产生怀疑并几乎违背指令。后来，他意识到了自己变得与谁相似，因而接受了指令之意，成为了完成态的虚假的父辈。</i></color>",
+        "Characteristic": null
+      },
+      "BuffsLink": [],
+      "Terms": [],
+      "CreateEvent": null,
+      "WakeEvent": null
+    }
+  }
+}

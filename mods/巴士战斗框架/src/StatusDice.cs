@@ -23,9 +23,46 @@ namespace BusCombat
         private static int Bonus(BattleRole role, EDiceValueType type, int id, bool clash)
         {
             int amount = (type is EDiceValueType.Skill or EDiceValueType.Unite) && id == (int)EExploreSkill.Combat
-                ? BattleStatus.Layers(role, BattleStatus.AttackLevelId) / 3 : 0;
-            if (clash) amount -= 5 * BattleStatus.Layers(role, BattleStatus.PowerDownId);
+                ? BattleStatus.Layers(role, BattleStatus.AttackLevelId) / 3 - BattleStatus.Layers(role, BattleStatus.AttackLevelDownId) / 3 : 0;
+            if (type == EDiceValueType.ExtraAttr && id == (int)ERoleExtraAttribute.Dodge)
+                amount += BattleStatus.Layers(role, BattleStatus.DefenceLevelId) / 3 - BattleStatus.Layers(role, BattleStatus.DefenceLevelDownId) / 3;
+            if (clash || (type == EDiceValueType.Attr && id == (int)EHeroAttribute.STR) ||
+                ((type is EDiceValueType.Skill or EDiceValueType.Unite) && id == (int)EExploreSkill.Combat))
+                amount += 5 * (BattleStatus.Layers(role, BattleStatus.StrongId) - BattleStatus.Layers(role, BattleStatus.WeakId));
+            // 一颗骰同时满足闪避和技艺对抗也只加一次。普通进攻对闪避不属于技艺对抗。
+            bool dodge = type == EDiceValueType.ExtraAttr && id == (int)ERoleExtraAttribute.Dodge;
+            bool skillClash = clash && (Current == null || Current.Exists(d => d?.Role == role && d.IsSkillCompareDice &&
+                !d.IsNoRoll && d.CheckType == type && d.CheckId == id));
+            if (dodge || skillClash)
+                amount += 5 * (BattleStatus.Layers(role, BattleStatus.EnduranceId) - BattleStatus.Layers(role, BattleStatus.DisarmId));
+            if (clash) amount += 5 * (BattleStatus.Layers(role, BattleStatus.ClashPowerUpId) - BattleStatus.Layers(role, BattleStatus.ClashPowerDownId));
+            if (clash) amount += 5 * (BattleStatus.Layers(role, BattleStatus.PowerUpId) - BattleStatus.Layers(role, BattleStatus.PowerDownId));
             return amount;
+        }
+
+        [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.GetDiceChangeDetailList))]
+        private static class Shin
+        {
+            static void Postfix(BattleRole __0, CheckDetailAdditionalData __4, List<CheckDetailData> __result)
+            {
+                int layers = BattleStatus.Layers(__0, BattleStatus.ShinId);
+                if (layers <= 0 || __4?.IsSkillCompareCheck != true || __result == null) return;
+                __result.Add(new CheckDetailData { SourceType = ESourceType.Buff, Id = BattleStatus.ShinId,
+                    BuffData = __0.GetBuff(BattleStatus.ShinId), ChangeValue = layers });
+            }
+        }
+
+        // 临时反击和援护技能有自己的行动，角色当前槽仍可能指向原来的待行动技艺。
+        private static readonly AsyncLocal<BattleActiveBehaviorData> Rolling = new();
+        [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.DiceShowAndTriggerEffectProcess))]
+        private static class ActiveRoll
+        {
+            private static void Prefix(BattleActiveBehaviorData __instance, out BattleActiveBehaviorData __state)
+            {
+                __state = Rolling.Value;
+                Rolling.Value = __instance;
+            }
+            private static void Finalizer(BattleActiveBehaviorData __state) => Rolling.Value = __state;
         }
 
         private static bool Opposed(DiceResultData dice, List<DiceResultData> rolls)
@@ -35,12 +72,13 @@ namespace BusCombat
                     other.CheckType != EDiceValueType.None);
             if (rolls.Count < 2) return false;
             var attack = rolls[0];
-            var action = attack?.Role?.CurrentBehaviourData;
+            var action = Rolling.Value;
+            if (action == null || !ReferenceEquals(action.RollDice, attack)) action = attack?.Role?.CurrentBehaviourData;
             if (attack == null || attack.IsNoRoll || action?.IsRunning != true ||
                 !ReferenceEquals(action.RollDice, attack) || !(action.IsAttackAction || action.BattleSkillData?.Config?.NeedDamage == true)) return false;
             return rolls.Exists(other => other?.Role != null && !other.IsSkillCompareDice && !other.IsNoRoll &&
                 other.CheckType == EDiceValueType.ExtraAttr && other.CheckId == (int)ERoleExtraAttribute.Dodge &&
-                other.Role.IsAlly != attack.Role.IsAlly && action.Targets.Contains(other.Role) &&
+                other.Role.IsAlly != attack.Role.IsAlly && action.Targets?.Contains(other.Role) == true &&
                 (ReferenceEquals(dice, attack) || ReferenceEquals(dice, other)));
         }
 

@@ -174,6 +174,7 @@ async function modRoots(paths) {
     if (await isDir(dir)) roots.set(path.resolve(dir), source);
   }
   if(paths.authorMod)await add('我的角色',paths.authorMod);
+  for (const dir of paths.assetMods??[]) await add('本地 · '+path.basename(dir),dir);
   if(paths.projectOnly)return roots;
   for (const root of paths.workshop) for (const entry of await list(root)) {
     if (!entry.isDirectory()) continue;
@@ -201,7 +202,9 @@ export async function getCatalog(paths, temp, onUpdate) {
   };
   const add = (kind, label, source, files, options = {}, identityOptions = options, identityFiles = files) => {
     if (!files.length || typeof label !== 'string') return;
-    const id = digest(JSON.stringify([kind,label,source,identityOptions,identityFiles]));
+    const stable = kind==='model' && source==='我的角色' && paths.modelIds?.[label];
+    const id = typeof stable==='string' && /^[0-9a-f]{20}$/.test(stable) ? stable :
+      digest(JSON.stringify([kind,label,source,identityOptions,identityFiles]));
     if (entries.has(id)) return;
     const frames = files.map(mediaUrl);
     const entry = {id,kind,label,source,frames,...options};
@@ -214,7 +217,7 @@ export async function getCatalog(paths, temp, onUpdate) {
     onUpdate({assets,notes:[...notes],loading},media);
   };
   for (const [root,source] of await modRoots(paths)) {
-    const resources = await isDir(path.join(root,'Project_Depersonal','Assets','Resources'))
+    const resources = !(paths.sourceAssets&&root===paths.authorMod) && await isDir(path.join(root,'Project_Depersonal','Assets','Resources'))
       ? path.join(root,'Project_Depersonal','Assets','Resources') : path.join(root,'Assets','Resources');
     const fxImages = await imagesIn(path.join(resources,'Texture','ExtraAnim'),3);
     const resolveFx = lookupImages([...fxImages,...await imagesIn(path.join(resources,'Texture','Effect'),3)]);

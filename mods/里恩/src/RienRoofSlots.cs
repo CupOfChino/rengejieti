@@ -1,0 +1,186 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Threading;
+using System.Threading.Tasks;
+using Game;
+using Game.SkillData;
+using GamePlayEvent;
+using MOD;
+using HarmonyLib;
+using BusCombat;
+using UnityEngine;
+using Rng=UnityEngine.Random;
+using B=BusCombat.BattleStatus;
+namespace RienPartner
+{
+    internal static partial class Rien
+    {
+        const string RoofSlotKey="rien.roof.slots";
+        static readonly Func<BattleRole,int> EditRoofSlot=BindSlotApi<Func<BattleRole,int>>("GetEditingIndex");
+        static readonly Func<BattleRole,int> BaseSlots=AccessTools.Method("DuoActionSlot.SlotManager:CalcTargetCount")?.CreateDelegate(typeof(Func<BattleRole,int>)) as Func<BattleRole,int>;
+        static void RegisterRoofSlots(bool add){
+            if(SlotApi==null)return;
+            var chosen=SlotApi.GetEvent("SlotChosen");
+            Action<BattleRole,int> refresh=OnSlotChosen;
+            if(add){
+                BindSlotApi<Action<string,Func<BattleRole,int>>>("RegisterSlotCountProvider")?.Invoke(RoofSlotKey,ExtraRoofSlots);
+                chosen?.AddEventHandler(null,refresh);
+            }else{
+                chosen?.RemoveEventHandler(null,refresh);
+                BindSlotApi<Action<string>>("UnregisterSlotCountProvider")?.Invoke(RoofSlotKey);
+            }
+        }
+        static void PrepareRoofSlots(State s){
+            var r=s.Roof;
+            // 加槽跟人，不随速度、减员或召唤转移。不要用可被攻击判定筛掉暂时不可选的调查员。
+            if(r.PhaseRound!=1)return;
+            var party=BattleHelper.FightContent.Allies.Where(y=>Investigator(y)&&Alive(y)&&Hp(y)>0).Distinct().ToArray();
+            // 转阶段时原生 CalcTargetCount 已包含开战那一槽和其他模组加成。
+            var members=party.Select(y=>(lead:y==s.Mistaken,speed:y.Data.Speed,
+                slots:r.Open?BaseSlots?.Invoke(y)??(1+RoofBonus(r,y)):1)).ToArray();
+            int picked=RoofRules.ExtraSlot(r.Open,members);
+            if(picked>=0){
+                if(r.Open)r.SecondExtra=party[picked];
+                else r.Extra=party[picked];
+            }
+            if(!r.Open)return;
+            int count=members.Sum(y=>y.slots)+(picked>=0?1:0);
+            r.SecondSlots=RoofRules.SecondSlots(r.SecondSlots,count);
+            Plugin.RoofLog($"转阶段调查员 {party.Length} 人合计 {count} 槽，里恩普通回合固定 {r.SecondSlots} 槽");
+        }
+        static int RoofBonus(RoofBattle r,BattleRole y)=>(y==r.Extra?1:0)+(y==r.SecondExtra?1:0);
+        static int ExtraRoofSlots(BattleRole y){
+            var x=RoofActor();
+            var r=StateFor(x)?.Roof;
+            if(r==null||r.Round==0||y==null)return 0;
+            if(y!=x)return RoofBonus(r,y);
+            if(r.Special)return 0;
+            if(r.Open)return Math.Max(3,r.SecondSlots)-1;
+            // 这里只读对方基础槽，提供者在对方分支只加该角色的额外槽，不递归计算总和。
+            int sum=Opposite(x).Sum(other=>BaseSlots?.Invoke(other)??(1+RoofBonus(r,other)));
+            return RoofRules.Slots(sum,false)-1;
+        }
+        static int RoofCard(BattleRole x,State s){
+            var r=s.Roof;
+            if(r.Special)return Replica+s.Version;
+            int n=Math.Max(1,SlotCount?.Invoke(x)??1);
+            int index=EditRoofSlot?.Invoke(x)??0;
+            int tier=RoofRules.Card(r.Open,r.PhaseRound,r.Addicted,index,n);
+            return tier==0?Counter:tier==4?Daughter:First+(tier-1)*3+Rng.Range(0,3);
+        }
+        static IEnumerable<BattleActiveBehaviorData> Commands(BattleRole role){
+            int count=SlotCount?.Invoke(role)??1;
+            for(int i=0;i<Math.Max(1,count);i++){
+                var a=SlotData?.Invoke(role,i)??(i==0?role.CurrentBehaviourData:null);
+                if(a!=null)yield return a;
+            }
+        }
+        [HarmonyPatch(typeof(UIBattlePanel),nameof(UIBattlePanel.AddTarget))]
+        static class PreviewRedirect {
+            static void Postfix()=>OnSlotChosen(null,0);
+        }
+        [HarmonyPatch(typeof(UIBattlePanel),nameof(UIBattlePanel.RemoveLastSelectTarget))]
+        static class UndoRedirect {
+            static void Postfix()=>OnSlotChosen(null,0);
+        }
+        static void OnSlotChosen(BattleRole actor,int index){
+            var x=RoofActor();
+            if(StateFor(x) is {Roof:not null} s)RedirectRoof(x,s);
+        }
+        static void RedirectRoof(BattleRole x,State s){
+            var r=s.Roof;
+            if(r==null||r.Special||r.Plans.Count==0)return;
+            var pool=Opposite(x).ToArray();
+            var focus=pool.Contains(s.Target)?s.Target:Replacement(x,s,false);
+            var plans=r.Plans.Where(a=>a?.BattleSkillData?.Id is >=First and <Replica).ToList();
+            bool locked=false;
+            foreach(var a in r.Plans.Where(a=>a.BattleSkillData?.Id==Daughter)){
+                a.Targets.Clear();
+                var victim=pool.Contains(s.Mistaken)?s.Mistaken:focus??pool.FirstOrDefault();
+                if(victim!=null)a.Targets.Add(victim);
+                locked|=victim!=null&&victim==s.Mistaken;
+            }
+            var pulls=new List<(int,int)>();
+            for(int j=0;j<pool.Length;j++){
+                var y=pool[j];
+                if(y.Data.Speed<=x.Data.Speed||y==focus)continue;
+                foreach(var a in Commands(y).Distinct())
+                    if((a.IsAttackAction||Threat(a))&&a.Targets?.Contains(x)==true)pulls.Add((j,y.Data.Speed));
+            }
+            int[] targets=RoofRules.Redirect(plans.Count,Array.IndexOf(pool,focus),x.Data.Speed,pulls,Array.IndexOf(pool,s.Mistaken),locked);
+            for(int i=0;i<plans.Count;i++){
+                var slot=plans[i];
+                if(slot.IsRunning||slot.ActionFinish)continue;
+                slot.Targets.Clear();
+                if(targets[i]>=0)slot.Targets.Add(pool[targets[i]]);
+            }
+        }
+        [HarmonyPatch(typeof(BattleActiveBehaviorData),nameof(BattleActiveBehaviorData.ConfirmNPCFinalTargets))]
+        static class RoofTarget {
+            static bool Prefix(BattleActiveBehaviorData __instance){
+                var a=__instance;var x=a.Self;
+                if(!IsRoofBoss(x)||StateFor(x) is not {Roof:not null} s||!s.Roof.Plans.Contains(a))return true;
+                if(s.Roof.Special){
+                    a.Targets.Clear();a.Targets.AddRange(Opposite(x));
+                }else if(a.BattleSkillData?.Id!=Counter){
+                    if(BattleHelper.FightContent?.CurrentPhase!=EFightPhase.ResultStage)RedirectRoof(x,s);
+                    if(!a.Targets.Any(y=>Enemy(x,y))){
+                        var focus=a.BattleSkillData?.Id==Daughter&&Enemy(x,s.Mistaken)?s.Mistaken:
+                            Enemy(x,s.Target)?s.Target:Replacement(x,s,false);
+                        a.Targets.Clear();if(focus!=null)a.Targets.Add(focus);
+                    }
+                }
+                return false;
+            }
+        }
+        static async Task RoofClashes(BattleRole x,State s){
+            var r=s.Roof;
+            if(r==null||r.StartClash==s.Round||BattleHelper.FightContent?.CurrentPhase!=EFightPhase.ResultStage)return;
+            r.StartClash=s.Round;
+            RedirectRoof(x,s);
+            if(!r.Special)return;
+            // 逐人算骰、逐次扣威力。仅把显示放到各自 HUD，同一段 1.8 秒内看完。
+            var results=new List<(DiceResultData attack,DiceResultData defence)>();
+            foreach(var y in Opposite(x).ToArray()){
+                if(StateFor(x)!=s||BattleHelper.GameOptionIsBreak)return;
+                if(!Enemy(x,y))continue;
+                if(await LostCombat(x,y,results))await Give(x,x,DamageDown,2);
+            }
+            if(StateFor(x)!=s||BattleHelper.GameOptionIsBreak)return;
+            var hud=PrefabSingleton<UIBattlePanel>.Instance;
+            await Task.WhenAll(results.Where(p=>p.defence.Role?.Model!=null&&p.defence.Role.Model.Hud!=null)
+                .Select(p=>hud.PlayCompareDiceAnim(p.attack,p.defence,selfCompare:false)));
+        }
+        static async Task<bool> LostCombat(BattleRole x,BattleRole y,
+            List<(DiceResultData attack,DiceResultData defence)> results=null){
+            var attack=CombatDie(x);var defence=CombatDie(y);
+            await BattleHelper.UpdateDiceResultData(new List<DiceResultData>{attack,defence});
+            if(results==null)await ShowClash(x,attack,defence);
+            else results.Add((attack,defence));
+            return !Pass(attack.Result)||Holds(defence.Result,attack.Result);
+        }
+        // 等整招、追击、行动结束事件都交还控制权。保留队首给原生/多槽流程移除。
+        // 其余角色不逐个运行空行动，也不模拟回合结束，统一进入原生 RoundEnd。
+        [HarmonyPatch(typeof(BattleRole),nameof(BattleRole.ActionEnd))]
+        static class FinishFurioso {
+            static void Postfix(BattleRole __instance,ref Task __result){
+                if(!IsRoofBoss(__instance)||StateFor(__instance) is not {Roof:{Special:true},Used:true} s)return;
+                var fight=BattleHelper.FightContent;
+                if(fight?.CurActionRole==__instance)__result=After(__result,fight,__instance,s,s.Round);
+            }
+            static async Task After(Task prior,BattleFightContent fight,BattleRole x,State s,int round){
+                await prior;
+                if(BattleHelper.FightContent!=fight||BattleHelper.GameOptionIsBreak||fight.IsFightOver||
+                    fight.IsRestartBattleBreak||fight.IsGiveUpBattleBreak||StateFor(x)!=s||s.Round!=round)return;
+                EndAllActions(fight,x);
+            }
+        }
+        static void EndAllActions(BattleFightContent fight,BattleRole x){
+            var queue=fight.SequenceList;
+            if(queue!=null&&queue.Count>1&&queue[0]==x&&fight.CurActionRole==x)
+                queue.RemoveRange(1,queue.Count-1);
+        }
+    }
+}

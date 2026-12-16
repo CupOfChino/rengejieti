@@ -1,0 +1,36 @@
+{
+  "cues": [
+    {
+      "file": "04 战斗音效/组 02/indexfather_2_2-1-01.ogg",
+      "at": 0,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    },
+    {
+      "file": "04 战斗音效/组 04/indexfather_4_1-1.ogg",
+      "at": 0.48,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    },
+    {
+      "file": "04 战斗音效/组 02/indexfather_2_2-1-01.ogg",
+      "at": 0.81,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    },
+    {
+      "file": "04 战斗音效/组 04/indexfather_4_1-2.ogg",
+      "at": 1.09,
+      "volume": 100,
+      "speed": 1,
+      "group": 0,
+      "subtitle": ""
+    }
+  ]
+}

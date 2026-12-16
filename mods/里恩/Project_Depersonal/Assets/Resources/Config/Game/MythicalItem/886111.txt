@@ -1,0 +1,51 @@
+{
+  "Data": {
+    "__type": "MOD.MythicalItemData,Assembly-CSharp",
+    "value": {
+      "Icon": "UI/Textures/Icon/MythologicalObj/rien_staff",
+      "IconReference": {
+        "ReferenceType": 1005,
+        "Key": "rien_staff"
+      },
+      "ProjectionIcon": "UI/Textures/Icon/MythologicalObj/rien_staff",
+      "ProjectionIconReference": {
+        "ReferenceType": 1005,
+        "Key": "rien_staff"
+      },
+      "Index": 886111,
+      "ItemId": 886111,
+      "Localization_Name": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "神谕终端-双蛇杖",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "rien.partner.886111.MythDes",
+        "SheetKey": "",
+        "InputText": "<color=#B48559><i>由通过电波传达指令的都市之神赫尔墨斯所赐的最强的武器，同时也是诅咒。</i></color>",
+        "Characteristic": null
+      },
+      "Localization_Effct": {
+        "TarKey": "rien.partner.886111.MythEffect",
+        "SheetKey": "",
+        "InputText": "斗殴+10，最大生命值+5。\n自身<color=#EBC556FF>呼吸法</color>与对方<color=#68ADFFFF>沉沦</color>每合计1层，\n增伤2.5%，至多25%。\n减伤5%，至多50%。\n被闪避时不触发普通反击。\n里恩不可卸下，他人装「其他」栏。",
+        "Characteristic": null
+      },
+      "TriggerEven": {
+        "TriggerTiming": 0,
+        "UIChange": 506,
+        "Opts": [
+          {
+            "__type": "MOD.MythicalItemEven.AddExtraOption,Assembly-CSharp",
+            "ItemList": [
+              886111
+            ],
+            "_baseKey": "886111"
+          }
+        ]
+      },
+      "DefaultUnLock": false
+    }
+  }
+}

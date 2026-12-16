@@ -1,0 +1,239 @@
+{
+  "Room": {
+    "__type": "BaseRoomConfig,Assembly-CSharp",
+    "value": {
+      "__type": "TextRoomConfig,Assembly-CSharp",
+      "ModuleKey": "RIENBOSS",
+      "RoomKey": "RIENROOF",
+      "Localization_RoomName": {
+        "TarKey": "rien.partner.roof.room",
+        "SheetKey": "",
+        "InputText": "蜘蛛巢 屋顶",
+        "Characteristic": null
+      },
+      "Auido": {
+        "DefaultAudio": {
+          "AudioRes": null,
+          "AudioReference": {
+            "ReferenceType": 1,
+            "Key": "rien_roof_call_new_index"
+          },
+          "Volume": 1,
+          "FadeTime": 1
+        },
+        "AudioTriggers": []
+      },
+      "Battlefield": {
+        "DefaultBattleScene": "RIENASHES",
+        "OverrideBattleScenes": []
+      },
+      "IsActiveTransferMap": false,
+      "NodeKeys": [],
+      "NpcKeys": [],
+      "DoorKeys": [],
+      "WayKeys": [],
+      "PerformaceStatusKeys": [],
+      "DefaultBattleScene": "RIENASHES",
+      "OverrideBattleScenes": [],
+      "ResTrigger": {
+        "DefaultRoomCover": {
+          "ReferenceType": 1013,
+          "Key": "rien_roof"
+        },
+        "CoverYOffest": 0,
+        "DefaultIcon": {
+          "ReferenceType": 0,
+          "Key": null
+        },
+        "DefaultNormalDesc": {
+          "TarKey": "rien.partner.roof.desc",
+          "SheetKey": "",
+          "InputText": "屋顶尽头，戴着白色面具的男人正等待你的回答。",
+          "Characteristic": null
+        },
+        "DefaultEffectDesc": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "TriggerDatas": []
+      }
+    }
+  },
+  "Art": {
+    "__type": "GameObject",
+    "value": {
+      "_ES3Ref": "8863011000000011",
+      "transformID": "8863011000000012",
+      "layer": 0,
+      "tag": "Untagged",
+      "name": "ArtRoot",
+      "hideFlags": 0,
+      "active": true,
+      "children": [],
+      "components": [
+        {
+          "__type": "Transform",
+          "_ES3Ref": "8863011000000012",
+          "goID": "8863011000000011",
+          "parent": {
+            "_ES3Ref": "8863011000000000"
+          },
+          "localPosition": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "localRotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "localScale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "siblingIndex": 1
+        }
+      ]
+    }
+  },
+  "Design": {
+    "__type": "GameObject",
+    "value": {
+      "_ES3Ref": "8863011000000001",
+      "transformID": "8863011000000002",
+      "layer": 0,
+      "tag": "Untagged",
+      "name": "DesignRoot",
+      "hideFlags": 0,
+      "active": true,
+      "children": [
+        {
+          "_ES3Ref": "8863011000000004",
+          "transformID": "8863011000000005",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "Common",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8863011000000005",
+              "goID": "8863011000000004",
+              "parent": {
+                "_ES3Ref": "8863011000000002"
+              },
+              "localPosition": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "siblingIndex": 0
+            }
+          ]
+        },
+        {
+          "_ES3Ref": "8863011000000007",
+          "transformID": "8863011000000008",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "Branch01",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8863011000000008",
+              "goID": "8863011000000007",
+              "parent": {
+                "_ES3Ref": "8863011000000002"
+              },
+              "localPosition": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "siblingIndex": 1
+            }
+          ]
+        }
+      ],
+      "components": [
+        {
+          "__type": "Transform",
+          "_ES3Ref": "8863011000000002",
+          "goID": "8863011000000001",
+          "parent": {
+            "_ES3Ref": "8863011000000000"
+          },
+          "localPosition": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "localRotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "localScale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "siblingIndex": 0
+        },
+        {
+          "__type": "MapRoomDesignRoot,Assembly-CSharp",
+          "_ES3Ref": "8863011000000010",
+          "goID": "8863011000000001",
+          "Common": {
+            "_ES3Ref": "8863011000000005"
+          },
+          "Branchs": [],
+          "BranchDatas": [
+            {
+              "Index": 0,
+              "CanLoopActive": false,
+              "IsJoinCheck": false,
+              "Checks": [],
+              "Node": {
+                "_ES3Ref": "8863011000000008"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

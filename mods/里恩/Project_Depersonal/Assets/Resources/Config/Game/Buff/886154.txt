@@ -1,0 +1,46 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 886154,
+      "Name": {
+        "TarKey": "rien.partner.886154.Name",
+        "SheetKey": "",
+        "InputText": "指令加护",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "rien.partner.886154.Des",
+        "SheetKey": "",
+        "InputText": "<color=#55D8EF>[回合开始时]</color> 每3层获得1层[[buff:97264006]]<color=#EABA6D>攻击等级提升</color>。\n<color=#BFA4EB>[战斗结束时]</color> 清空所有层数。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "rien_buff_886154"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 1,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "FxPlayType": 0,
+      "PlayFxInBattle": true,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": [],
+      "LayerCount": {
+        "Value": "1"
+      },
+      "OverrideInitLayer": true,
+      "InitLayer": 1,
+      "MaxLayer": 9,
+      "IconPath": "UI/Textures/Icon/Buff/rien_buff_886154"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 886173,
+      "Name": {
+        "TarKey": "rien.partner.886173.Name",
+        "SheetKey": "",
+        "InputText": "用手半剑将肩膀击碎时…",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "rien.partner.886173.Des",
+        "SheetKey": "",
+        "InputText": "手半剑｜斗殴检定｜1d6\n<color=#FFA15E>[攻击前]</color> 伤害+5%。\n<color=#A8E96D>[命中时]</color> 下回合获得3层[[buff:97264006]]<color=#EABA6D>攻击等级提升</color>。\n<color=#B48559><i>「这把剑虽然没什么问题，但也有因为太过于没什么问题而有所不足的时候。不过只要有基础，就完全可以使用它了。」</i></color>",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "rien_buff_886173"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 1,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "FxPlayType": 0,
+      "PlayFxInBattle": true,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": [],
+      "LayerCount": {
+        "Value": "1"
+      },
+      "OverrideInitLayer": true,
+      "InitLayer": 1,
+      "MaxLayer": 1,
+      "IconPath": "UI/Textures/Icon/Buff/rien_buff_886173"
+    }
+  }
+}

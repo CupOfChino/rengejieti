@@ -209,7 +209,7 @@ const server = http.createServer(async (request,response)=>{
     try{
       const id=previewSkill[1];
       if(author&&!skills.has(id)){response.writeHead(404).end();return;}
-      const project=author ? JSON.parse((await fs.readFile(path.join(valennaRoot,'resource','vfx',id+'.vfx.json'),'utf8')).replace(/^\uFEFF/,'')) :
+      const project=author ? JSON.parse((await fs.readFile(editor.previews.get(id)??path.join(valennaRoot,'resource','vfx',id+'.vfx.json'),'utf8')).replace(/^\uFEFF/,'')) :
         lucioSkill(id)?await readLucioProject(valennaRoot,id):
         await readSkillProject(path.join(valennaRoot,'temp','特效浏览器'),id);
       if(!project){response.writeHead(404).end();return;}

@@ -1,0 +1,46 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 886166,
+      "Name": {
+        "TarKey": "rien.partner.886166.Name",
+        "SheetKey": "",
+        "InputText": "指令【终端】I",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "rien.partner.886166.Des",
+        "SheetKey": "",
+        "InputText": "使用带有<color=#79DFFF>[指令的印记]</color>的技能。\n<color=#A8E96D>[指令完成时]</color> 获得[[buff:886163]]<color=#79DFFF>解放I</color>。\n期限为下一条指令到来之前。\n<color=#B48559><i>指令会以多种形式被传达，其传达的形式会被单向地选择并确定，类似于神谕。</i></color>",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "rien_buff_886166"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 1,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "FxPlayType": 0,
+      "PlayFxInBattle": true,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": [],
+      "LayerCount": {
+        "Value": "1"
+      },
+      "OverrideInitLayer": true,
+      "InitLayer": 1,
+      "MaxLayer": 1,
+      "IconPath": "UI/Textures/Icon/Buff/rien_buff_886166"
+    }
+  }
+}

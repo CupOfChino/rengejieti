@@ -1,0 +1,46 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 886177,
+      "Name": {
+        "TarKey": "rien.partner.886177.Name",
+        "SheetKey": "",
+        "InputText": "应该用长枪刺穿一个20英寸的洞时…",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "rien.partner.886177.Des",
+        "SheetKey": "",
+        "InputText": "长枪｜斗殴检定｜1d8\n<color=#FFA15E>[攻击前]</color> 伤害+10%。\n<color=#A8E96D>[命中时]</color> 移除目标2点<color=#AAC4D2>护甲</color>。\n<color=#B48559><i>「是中奖般的武器。这把长枪还有自我加速功能，可以从远处将墙和阻挡者全部贯穿，并将目标穿透。」</i></color>",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "rien_buff_886177"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 1,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "FxPlayType": 0,
+      "PlayFxInBattle": true,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": [],
+      "LayerCount": {
+        "Value": "1"
+      },
+      "OverrideInitLayer": true,
+      "InitLayer": 1,
+      "MaxLayer": 1,
+      "IconPath": "UI/Textures/Icon/Buff/rien_buff_886177"
+    }
+  }
+}

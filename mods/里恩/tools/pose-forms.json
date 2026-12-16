@@ -1,0 +1,2600 @@
+{
+ "rien_b11_axe_open_000.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "mask"
+ },
+ "rien_b11_axe_open_006.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "mask"
+ },
+ "rien_b11_axe_open_013.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "mask"
+ },
+ "rien_b11_axe_crouch_019.png": {
+  "mask": "右脸/持柄与衔接/skill3_20_#7890.png",
+  "open": "右脸/持柄与衔接/skill3_20_#6855.png",
+  "base": "mask"
+ },
+ "rien_b11_axe_crouch_033.png": {
+  "mask": "右脸/持柄与衔接/skill3_20_#7890.png",
+  "open": "右脸/持柄与衔接/skill3_20_#6855.png",
+  "base": "mask"
+ },
+ "rien_b11_axe_crouch_046.png": {
+  "mask": "右脸/持柄与衔接/skill3_20_#7890.png",
+  "open": "右脸/持柄与衔接/skill3_20_#6855.png",
+  "base": "mask"
+ },
+ "rien_b11_axe_crouch_059.png": {
+  "mask": "右脸/持柄与衔接/skill3_20_#7890.png",
+  "open": "右脸/持柄与衔接/skill3_20_#6855.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b11_axe_crouch_073.png": {
+  "mask": "右脸/持柄与衔接/skill3_20_#7890.png",
+  "open": "右脸/持柄与衔接/skill3_20_#6855.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b11_axe_crouch_085.png": {
+  "mask": "右脸/持柄与衔接/skill3_20_#7890.png",
+  "open": "右脸/持柄与衔接/skill3_20_#6855.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b11_axe_crouch_097.png": {
+  "mask": "右脸/持柄与衔接/skill3_20_#7890.png",
+  "open": "右脸/持柄与衔接/skill3_20_#6855.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b11_axe_axe_-109.png": {
+  "mask": "右脸/01 手斧/skill3_16_#4757.png",
+  "open": "右脸/01 手斧/skill3_16_#4857.png",
+  "base": "mask",
+  "pad": 99
+ },
+ "rien_b11_axe_axe_-112.png": {
+  "mask": "右脸/01 手斧/skill3_16_#4757.png",
+  "open": "右脸/01 手斧/skill3_16_#4857.png",
+  "base": "mask",
+  "pad": 106
+ },
+ "rien_b11_axe_axe_-115.png": {
+  "mask": "右脸/01 手斧/skill3_16_#4757.png",
+  "open": "右脸/01 手斧/skill3_16_#4857.png",
+  "base": "mask",
+  "pad": 114
+ },
+ "rien_b11_axe_axe_-114.png": {
+  "mask": "右脸/01 手斧/skill3_16_#4757.png",
+  "open": "右脸/01 手斧/skill3_16_#4857.png",
+  "base": "mask",
+  "pad": 111
+ },
+ "rien_b11_axe_axe_-113.png": {
+  "mask": "右脸/01 手斧/skill3_16_#4757.png",
+  "open": "右脸/01 手斧/skill3_16_#4857.png",
+  "base": "mask",
+  "pad": 109
+ },
+ "rien_b11_axe_axe_-111.png": {
+  "mask": "右脸/01 手斧/skill3_16_#4757.png",
+  "open": "右脸/01 手斧/skill3_16_#4857.png",
+  "base": "mask",
+  "pad": 104
+ },
+ "rien_w3_open_awl_lift_000.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_w3_open_awl_open_001.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open"
+ },
+ "rien_w3_open_awl_open_003.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open"
+ },
+ "rien_w3_open_awl_thrust_006.png": {
+  "mask": "左脸/02 锥/skill3_9_#8156.png",
+  "open": "左脸/02 锥/skill3_9.png",
+  "base": "open"
+ },
+ "rien_w3_open_awl_thrust_008.png": {
+  "mask": "左脸/02 锥/skill3_9_#8156.png",
+  "open": "左脸/02 锥/skill3_9.png",
+  "base": "open"
+ },
+ "rien_w3_open_awl_thrust_007.png": {
+  "mask": "左脸/02 锥/skill3_9_#8156.png",
+  "open": "左脸/02 锥/skill3_9.png",
+  "base": "open"
+ },
+ "rien_w3_open_awl_set_007.png": {
+  "mask": "左脸/02 锥/skill3_10_#8883.png",
+  "open": "左脸/02 锥/skill3_10.png",
+  "base": "open"
+ },
+ "rien_w3_mask_sword_high_000.png": {
+  "mask": "右脸/03 手半剑/skill3_17.png",
+  "open": "右脸/03 手半剑/skill3_17_#6166.png",
+  "base": "mask"
+ },
+ "rien_w3_mask_sword_high_001.png": {
+  "mask": "右脸/03 手半剑/skill3_17.png",
+  "open": "右脸/03 手半剑/skill3_17_#6166.png",
+  "base": "mask"
+ },
+ "rien_w3_mask_sword_low_005.png": {
+  "mask": "右脸/03 手半剑/skill3_18,19_#6933.png",
+  "open": "右脸/03 手半剑/skill3_18,19_#4690.png",
+  "base": "mask"
+ },
+ "rien_w3_mask_sword_low_007.png": {
+  "mask": "右脸/03 手半剑/skill3_18,19_#6933.png",
+  "open": "右脸/03 手半剑/skill3_18,19_#4690.png",
+  "base": "mask"
+ },
+ "rien_w3_mask_sword_low_006.png": {
+  "mask": "右脸/03 手半剑/skill3_18,19_#6933.png",
+  "open": "右脸/03 手半剑/skill3_18,19_#4690.png",
+  "base": "mask"
+ },
+ "rien_rapier_grip_000.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "mask"
+ },
+ "rien_rapier_grip_003.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "mask"
+ },
+ "rien_rapier_grip_007.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "mask"
+ },
+ "rien_rapier_grip_011.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "mask"
+ },
+ "rien_rapier_windup_015.png": {
+  "mask": "左脸/04 刺剑/skill3_4,8.png",
+  "open": "左脸/04 刺剑/skill3_4,8_#4205.png",
+  "base": "mask"
+ },
+ "rien_rapier_windup_019.png": {
+  "mask": "左脸/04 刺剑/skill3_4,8.png",
+  "open": "左脸/04 刺剑/skill3_4,8_#4205.png",
+  "base": "mask"
+ },
+ "rien_rapier_windup_024.png": {
+  "mask": "左脸/04 刺剑/skill3_4,8.png",
+  "open": "左脸/04 刺剑/skill3_4,8_#4205.png",
+  "base": "mask"
+ },
+ "rien_rapier_double_034.png": {
+  "mask": "左脸/04 刺剑/skill3_5,7.png",
+  "open": "左脸/04 刺剑/skill3_5,7_#3604.png",
+  "base": "mask"
+ },
+ "rien_rapier_double_044.png": {
+  "mask": "左脸/04 刺剑/skill3_5,7.png",
+  "open": "左脸/04 刺剑/skill3_5,7_#3604.png",
+  "base": "mask"
+ },
+ "rien_rapier_double_052.png": {
+  "mask": "左脸/04 刺剑/skill3_5,7.png",
+  "open": "左脸/04 刺剑/skill3_5,7_#3604.png",
+  "base": "mask"
+ },
+ "rien_rapier_double_047.png": {
+  "mask": "左脸/04 刺剑/skill3_5,7.png",
+  "open": "左脸/04 刺剑/skill3_5,7_#3604.png",
+  "base": "mask"
+ },
+ "rien_rapier_double_061.png": {
+  "mask": "左脸/04 刺剑/skill3_5,7.png",
+  "open": "左脸/04 刺剑/skill3_5,7_#3604.png",
+  "base": "mask"
+ },
+ "rien_rapier_double_056.png": {
+  "mask": "左脸/04 刺剑/skill3_5,7.png",
+  "open": "左脸/04 刺剑/skill3_5,7_#3604.png",
+  "base": "mask"
+ },
+ "rien_rapier_double_065.png": {
+  "mask": "左脸/04 刺剑/skill3_5,7.png",
+  "open": "左脸/04 刺剑/skill3_5,7_#3604.png",
+  "base": "mask"
+ },
+ "rien_rapier_finish_065.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "mask"
+ },
+ "rien_rapier_finish_061.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "mask"
+ },
+ "rien_rapier_finish_058.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "mask"
+ },
+ "rien_hammer_windup_-03.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "mask"
+ },
+ "rien_hammer_windup_000.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "mask"
+ },
+ "rien_hammer_windup_005.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "mask"
+ },
+ "rien_hammer_windup_009.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "mask"
+ },
+ "rien_hammer_windup_013.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "mask"
+ },
+ "rien_hammer_windup_016.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "mask"
+ },
+ "rien_hammer_low_021.png": {
+  "mask": "右脸/05 锤子/skill3_16_#7567.png",
+  "open": "右脸/05 锤子/skill3_16.png",
+  "base": "mask"
+ },
+ "rien_hammer_low_033.png": {
+  "mask": "右脸/05 锤子/skill3_16_#7567.png",
+  "open": "右脸/05 锤子/skill3_16.png",
+  "base": "mask"
+ },
+ "rien_hammer_low_040.png": {
+  "mask": "右脸/05 锤子/skill3_16_#7567.png",
+  "open": "右脸/05 锤子/skill3_16.png",
+  "base": "mask"
+ },
+ "rien_hammer_low_038.png": {
+  "mask": "右脸/05 锤子/skill3_16_#7567.png",
+  "open": "右脸/05 锤子/skill3_16.png",
+  "base": "mask"
+ },
+ "rien_hammer_low_035.png": {
+  "mask": "右脸/05 锤子/skill3_16_#7567.png",
+  "open": "右脸/05 锤子/skill3_16.png",
+  "base": "mask"
+ },
+ "rien_mask_idle_000.png": {
+  "mask": "左脸/基础动作/idle_#6771.png",
+  "open": "左脸/基础动作/idle_#4781.png",
+  "base": "mask"
+ },
+ "rien_reach_000.png": {
+  "mask": "左脸/持柄与衔接/skill1_4.png",
+  "open": "左脸/持柄与衔接/skill1_4_#6666.png",
+  "base": "mask"
+ },
+ "rien_grip_000.png": {
+  "mask": "左脸/持柄与衔接/skill1_6_#9222.png",
+  "open": "左脸/持柄与衔接/skill1_6.png",
+  "base": "mask"
+ },
+ "rien_sword_raised_004.png": {
+  "mask": "左脸/06 大剑/skill1_11~13_#3501.png",
+  "open": "左脸/06 大剑/skill1_11~13_#7189.png",
+  "base": "mask"
+ },
+ "rien_sword_raised_009.png": {
+  "mask": "左脸/06 大剑/skill1_11~13_#3501.png",
+  "open": "左脸/06 大剑/skill1_11~13_#7189.png",
+  "base": "mask"
+ },
+ "rien_sword_down_022.png": {
+  "mask": "左脸/06 大剑/skill1_14~15.png",
+  "open": "左脸/06 大剑/skill1_14~15_#7819.png",
+  "base": "mask"
+ },
+ "rien_lance_grip_012.png": {
+  "mask": "左脸/持柄与衔接/skill3_1_#9146.png",
+  "open": "左脸/持柄与衔接/skill3_1.png",
+  "base": "open"
+ },
+ "rien_lance_bare_brace_021.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open"
+ },
+ "rien_lance_bare_brace_031.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open"
+ },
+ "rien_lance_bare_brace_048.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open"
+ },
+ "rien_lance_cross_061.png": {
+  "mask": "左脸/07 长枪/skill3_4_#4355.png",
+  "open": "左脸/07 长枪/skill3_4.png",
+  "base": "open"
+ },
+ "rien_lance_cross_073.png": {
+  "mask": "左脸/07 长枪/skill3_4_#4355.png",
+  "open": "左脸/07 长枪/skill3_4.png",
+  "base": "open"
+ },
+ "rien_lance_cross_081.png": {
+  "mask": "左脸/07 长枪/skill3_4_#4355.png",
+  "open": "左脸/07 长枪/skill3_4.png",
+  "base": "open"
+ },
+ "rien_lance_cross_085.png": {
+  "mask": "左脸/07 长枪/skill3_4_#4355.png",
+  "open": "左脸/07 长枪/skill3_4.png",
+  "base": "open"
+ },
+ "rien_lance_cross_088.png": {
+  "mask": "左脸/07 长枪/skill3_4_#4355.png",
+  "open": "左脸/07 长枪/skill3_4.png",
+  "base": "open"
+ },
+ "rien_lance_finish_090.png": {
+  "mask": "左脸/07 长枪/skill3_3,5_#6636.png",
+  "open": "左脸/07 长枪/skill3_3,5.png",
+  "base": "open"
+ },
+ "rien_wh_regrip_002.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_wh_regrip_006.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_chain_up_010.png": {
+  "mask": "右脸/08 鞭子/skill3_26.png",
+  "open": "右脸/08 鞭子/skill3_26_#7213.png",
+  "base": "open"
+ },
+ "rien_chain_up_015.png": {
+  "mask": "右脸/08 鞭子/skill3_26.png",
+  "open": "右脸/08 鞭子/skill3_26_#7213.png",
+  "base": "open"
+ },
+ "rien_chain_up_021.png": {
+  "mask": "右脸/08 鞭子/skill3_26.png",
+  "open": "右脸/08 鞭子/skill3_26_#7213.png",
+  "base": "open"
+ },
+ "rien_chain_out_026.png": {
+  "mask": "右脸/08 鞭子/skill3_21,22_#6890.png",
+  "open": "右脸/08 鞭子/skill3_21,22.png",
+  "base": "open"
+ },
+ "rien_chain_out_034.png": {
+  "mask": "右脸/08 鞭子/skill3_21,22_#6890.png",
+  "open": "右脸/08 鞭子/skill3_21,22.png",
+  "base": "open"
+ },
+ "rien_chain_out_038.png": {
+  "mask": "右脸/08 鞭子/skill3_21,22_#6890.png",
+  "open": "右脸/08 鞭子/skill3_21,22.png",
+  "base": "open"
+ },
+ "rien_chain_out_035.png": {
+  "mask": "右脸/08 鞭子/skill3_21,22_#6890.png",
+  "open": "右脸/08 鞭子/skill3_21,22.png",
+  "base": "open"
+ },
+ "rien_chain_out_031.png": {
+  "mask": "右脸/08 鞭子/skill3_21,22_#6890.png",
+  "open": "右脸/08 鞭子/skill3_21,22.png",
+  "base": "open"
+ },
+ "rien_chain_back_037.png": {
+  "mask": "右脸/08 鞭子/skill3_25_#3716.png",
+  "open": "右脸/08 鞭子/skill3_25.png",
+  "base": "open"
+ },
+ "rien_chain_back_032.png": {
+  "mask": "右脸/08 鞭子/skill3_25_#3716.png",
+  "open": "右脸/08 鞭子/skill3_25.png",
+  "base": "open"
+ },
+ "rien_chain_back_024.png": {
+  "mask": "右脸/08 鞭子/skill3_25_#3716.png",
+  "open": "右脸/08 鞭子/skill3_25.png",
+  "base": "open"
+ },
+ "rien_chain_back_018.png": {
+  "mask": "右脸/08 鞭子/skill3_25_#3716.png",
+  "open": "右脸/08 鞭子/skill3_25.png",
+  "base": "open"
+ },
+ "rien_chain_back_012.png": {
+  "mask": "右脸/08 鞭子/skill3_25_#3716.png",
+  "open": "右脸/08 鞭子/skill3_25.png",
+  "base": "open"
+ },
+ "rien_open_idle_008.png": {
+  "mask": "右脸/基础动作/idle.png",
+  "open": "右脸/基础动作/idle_#5165.png",
+  "base": "open"
+ },
+ "rien_scythe_bare_ready_-76.png": {
+  "mask": "右脸/持柄与衔接/skill3_27_#4968.png",
+  "open": "右脸/持柄与衔接/skill3_27_#8608.png",
+  "base": "open"
+ },
+ "rien_scythe_raise_-71.png": {
+  "mask": "右脸/09 镰刀/skill3_28_#5707.png",
+  "open": "右脸/09 镰刀/skill3_28.png",
+  "base": "open"
+ },
+ "rien_scythe_raise_-63.png": {
+  "mask": "右脸/09 镰刀/skill3_28_#5707.png",
+  "open": "右脸/09 镰刀/skill3_28.png",
+  "base": "open"
+ },
+ "rien_scythe_raise_-53.png": {
+  "mask": "右脸/09 镰刀/skill3_28_#5707.png",
+  "open": "右脸/09 镰刀/skill3_28.png",
+  "base": "open"
+ },
+ "rien_b6_open_pass_raised_-20.png": {
+  "mask": "右脸/09 镰刀/skill3_28_#5707.png",
+  "open": "右脸/09 镰刀/skill3_28.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b6_open_pass_raised_074.png": {
+  "mask": "右脸/09 镰刀/skill3_28_#5707.png",
+  "open": "右脸/09 镰刀/skill3_28.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b6_open_pass_rest_178.png": {
+  "mask": "右脸/09 镰刀/skill3_29,30_#7458.png",
+  "open": "右脸/09 镰刀/skill3_29,30.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b6_open_pass_rest_295.png": {
+  "mask": "右脸/09 镰刀/skill3_29,30_#7458.png",
+  "open": "右脸/09 镰刀/skill3_29,30.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b6_open_pass_rest_412.png": {
+  "mask": "右脸/09 镰刀/skill3_29,30_#7458.png",
+  "open": "右脸/09 镰刀/skill3_29,30.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b6_open_pass_rest_479.png": {
+  "mask": "右脸/09 镰刀/skill3_29,30_#7458.png",
+  "open": "右脸/09 镰刀/skill3_29,30.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b6_open_pass_rest_505.png": {
+  "mask": "右脸/09 镰刀/skill3_29,30_#7458.png",
+  "open": "右脸/09 镰刀/skill3_29,30.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b6_open_pass_rest_522.png": {
+  "mask": "右脸/09 镰刀/skill3_29,30_#7458.png",
+  "open": "右脸/09 镰刀/skill3_29,30.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b6_open_pass_rest_529.png": {
+  "mask": "右脸/09 镰刀/skill3_29,30_#7458.png",
+  "open": "右脸/09 镰刀/skill3_29,30.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b6_open_pass_rest_526.png": {
+  "mask": "右脸/09 镰刀/skill3_29,30_#7458.png",
+  "open": "右脸/09 镰刀/skill3_29,30.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_link_masked_spread_000.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "mask"
+ },
+ "rien_link_masked_tuck_000.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "mask"
+ },
+ "rien_w3_open_axe_ready_000.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open"
+ },
+ "rien_w3_open_axe_over_000.png": {
+  "mask": "共用动作/01 手斧/skill3_14,15_#8803.png",
+  "open": "共用动作/01 手斧/skill3_14,15_#9290.png",
+  "base": "open"
+ },
+ "rien_b8_open_knee_-387.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open",
+  "pad": 863
+ },
+ "rien_b8_open_knee_000.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_b8_open_knee_-04.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_b8_open_knee_-09.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_b8_open_knee_-15.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_b8_open_knee_-18.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_b8_open_knee_-21.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_b8_open_knee_-24.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_b8_open_knee_-26.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_b8_open_cut_036.png": {
+  "mask": "右脸/03 手半剑/skill3_12,13_#9098.png",
+  "open": "右脸/03 手半剑/skill3_12,13.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b8_open_cut_037.png": {
+  "mask": "右脸/03 手半剑/skill3_12,13_#9098.png",
+  "open": "右脸/03 手半剑/skill3_12,13.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b8_open_cut_035.png": {
+  "mask": "右脸/03 手半剑/skill3_12,13_#9098.png",
+  "open": "右脸/03 手半剑/skill3_12,13.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b8_open_cut_034.png": {
+  "mask": "右脸/03 手半剑/skill3_12,13_#9098.png",
+  "open": "右脸/03 手半剑/skill3_12,13.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b8_open_cut_033.png": {
+  "mask": "右脸/03 手半剑/skill3_12,13_#9098.png",
+  "open": "右脸/03 手半剑/skill3_12,13.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b8_open_cut_032.png": {
+  "mask": "右脸/03 手半剑/skill3_12,13_#9098.png",
+  "open": "右脸/03 手半剑/skill3_12,13.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b2_open_grip_-04.png": {
+  "mask": "左脸/持柄与衔接/skill1_16.png",
+  "open": "左脸/持柄与衔接/skill1_16_#9456.png",
+  "base": "open"
+ },
+ "rien_b2_open_grip_010.png": {
+  "mask": "左脸/持柄与衔接/skill1_16.png",
+  "open": "左脸/持柄与衔接/skill1_16_#9456.png",
+  "base": "open"
+ },
+ "rien_b2_open_grip_033.png": {
+  "mask": "左脸/持柄与衔接/skill1_16.png",
+  "open": "左脸/持柄与衔接/skill1_16_#9456.png",
+  "base": "open"
+ },
+ "rien_b2_open_leg_055.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_b2_open_brace_069.png": {
+  "mask": "左脸/04 刺剑/skill2_10.png",
+  "open": "左脸/04 刺剑/skill2_10_#6386.png",
+  "base": "open"
+ },
+ "rien_b2_open_point_079.png": {
+  "mask": "左脸/04 刺剑/skill2_12_#4730.png",
+  "open": "左脸/04 刺剑/skill2_12.png",
+  "base": "open"
+ },
+ "rien_b2_open_point_081.png": {
+  "mask": "左脸/04 刺剑/skill2_12_#4730.png",
+  "open": "左脸/04 刺剑/skill2_12.png",
+  "base": "open"
+ },
+ "rien_b2_open_double_081.png": {
+  "mask": "左脸/04 刺剑/skill2_11,13.png",
+  "open": "左脸/04 刺剑/skill2_11,13_#3891.png",
+  "base": "open"
+ },
+ "rien_b2_open_finish_080.png": {
+  "mask": "左脸/04 刺剑/skill2_14_#4841.png",
+  "open": "左脸/04 刺剑/skill2_14.png",
+  "base": "open"
+ },
+ "rien_b12_sword_step_000.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_b12_sword_step_003.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_b12_sword_step_006.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_b12_sword_step_010.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_b12_sword_open_013.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open"
+ },
+ "rien_b12_sword_open_016.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open"
+ },
+ "rien_b12_sword_open_018.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open"
+ },
+ "rien_b12_sword_shoulder_021.png": {
+  "mask": "左脸/06 大剑/skill1_11~13_#3501.png",
+  "open": "左脸/06 大剑/skill1_11~13_#7189.png",
+  "base": "open"
+ },
+ "rien_b12_sword_shoulder_024.png": {
+  "mask": "左脸/06 大剑/skill1_11~13_#3501.png",
+  "open": "左脸/06 大剑/skill1_11~13_#7189.png",
+  "base": "open"
+ },
+ "rien_b12_sword_knee_032.png": {
+  "mask": "左脸/06 大剑/skill2_4,5.png",
+  "open": "左脸/06 大剑/skill2_4,5_#8734.png",
+  "base": "open"
+ },
+ "rien_b12_sword_knee_033.png": {
+  "mask": "左脸/06 大剑/skill2_4,5.png",
+  "open": "左脸/06 大剑/skill2_4,5_#8734.png",
+  "base": "open"
+ },
+ "rien_b12_sword_knee_035.png": {
+  "mask": "左脸/06 大剑/skill2_4,5.png",
+  "open": "左脸/06 大剑/skill2_4,5_#8734.png",
+  "base": "open"
+ },
+ "rien_b12_sword_knee_036.png": {
+  "mask": "左脸/06 大剑/skill2_4,5.png",
+  "open": "左脸/06 大剑/skill2_4,5_#8734.png",
+  "base": "open"
+ },
+ "rien_b3_mask_crouch_017.png": {
+  "mask": "右脸/持柄与衔接/skill3_20_#7890.png",
+  "open": "右脸/持柄与衔接/skill3_20_#6855.png",
+  "base": "mask"
+ },
+ "rien_b3_mask_crouch_008.png": {
+  "mask": "右脸/持柄与衔接/skill3_20_#7890.png",
+  "open": "右脸/持柄与衔接/skill3_20_#6855.png",
+  "base": "mask"
+ },
+ "rien_b3_mask_hook_up_-03.png": {
+  "mask": "右脸/09 镰刀/skill3_24_#7621.png",
+  "open": "右脸/09 镰刀/skill3_24_#4189.png",
+  "base": "mask"
+ },
+ "rien_b3_mask_hook_out_-07.png": {
+  "mask": "右脸/09 镰刀/skill3_25_#7734.png",
+  "open": "右脸/09 镰刀/skill3_25_#7686.png",
+  "base": "mask"
+ },
+ "rien_b3_mask_hook_low_-12.png": {
+  "mask": "右脸/09 镰刀/skill3_23_#9441.png",
+  "open": "右脸/09 镰刀/skill3_23_#6264.png",
+  "base": "mask"
+ },
+ "rien_b3_mask_step_-09.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "mask"
+ },
+ "rien_b3_mask_finish_-08.png": {
+  "mask": "右脸/09 镰刀/skill3_28_#5707.png",
+  "open": "右脸/09 镰刀/skill3_28.png",
+  "base": "mask"
+ },
+ "rien_b5_mask_finish_000.png": {
+  "mask": "右脸/09 镰刀/skill3_28_#5707.png",
+  "open": "右脸/09 镰刀/skill3_28.png",
+  "base": "mask"
+ },
+ "rien_b5_mask_hook_low_003.png": {
+  "mask": "右脸/09 镰刀/skill3_23_#9441.png",
+  "open": "右脸/09 镰刀/skill3_23_#6264.png",
+  "base": "mask"
+ },
+ "rien_b5_mask_back_-03.png": {
+  "mask": "右脸/09 镰刀/skill3_22_#6766.png",
+  "open": "右脸/09 镰刀/skill3_22.png",
+  "base": "mask"
+ },
+ "rien_b5_mask_step_-01.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "mask"
+ },
+ "rien_b5_mask_crouch_-01.png": {
+  "mask": "右脸/持柄与衔接/skill3_20_#7890.png",
+  "open": "右脸/持柄与衔接/skill3_20_#6855.png",
+  "base": "mask"
+ },
+ "rien_b5_mask_hook_up_007.png": {
+  "mask": "右脸/09 镰刀/skill3_24_#7621.png",
+  "open": "右脸/09 镰刀/skill3_24_#4189.png",
+  "base": "mask"
+ },
+ "rien_b5_mask_catch_009.png": {
+  "mask": "右脸/09 镰刀/skill3_26_#9020.png",
+  "open": "右脸/09 镰刀/skill3_26_#9788.png",
+  "base": "mask"
+ },
+ "rien_b5_mask_finish_006.png": {
+  "mask": "右脸/09 镰刀/skill3_28_#5707.png",
+  "open": "右脸/09 镰刀/skill3_28.png",
+  "base": "mask"
+ },
+ "rien_b5_mask_palms_-01.png": {
+  "mask": "右脸/持柄与衔接/skill3_27_#4968.png",
+  "open": "右脸/持柄与衔接/skill3_27_#8608.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_short_-25.png": {
+  "mask": "左脸/07 长枪/skill3_4_#4355.png",
+  "open": "左脸/07 长枪/skill3_4.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_pike_001.png": {
+  "mask": "左脸/07 长枪/skill3_3,5_#6636.png",
+  "open": "左脸/07 长枪/skill3_3,5.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_pike_006.png": {
+  "mask": "左脸/07 长枪/skill3_3,5_#6636.png",
+  "open": "左脸/07 长枪/skill3_3,5.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_pike_010.png": {
+  "mask": "左脸/07 长枪/skill3_3,5_#6636.png",
+  "open": "左脸/07 长枪/skill3_3,5.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_pike_-13.png": {
+  "mask": "左脸/07 长枪/skill3_3,5_#6636.png",
+  "open": "左脸/07 长枪/skill3_3,5.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_pike_-27.png": {
+  "mask": "左脸/07 长枪/skill3_3,5_#6636.png",
+  "open": "左脸/07 长枪/skill3_3,5.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_pike_-34.png": {
+  "mask": "左脸/07 长枪/skill3_3,5_#6636.png",
+  "open": "左脸/07 长枪/skill3_3,5.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_knee_-39.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "mask",
+  "pad": 20
+ },
+ "rien_b4_mask_knee_-46.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "mask",
+  "pad": 37
+ },
+ "rien_b4_mask_open_-43.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_open_-34.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_short_-30.png": {
+  "mask": "左脸/07 长枪/skill3_4_#4355.png",
+  "open": "左脸/07 长枪/skill3_4.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_short_-21.png": {
+  "mask": "左脸/07 长枪/skill3_4_#4355.png",
+  "open": "左脸/07 长枪/skill3_4.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_pike_-18.png": {
+  "mask": "左脸/07 长枪/skill3_3,5_#6636.png",
+  "open": "左脸/07 长枪/skill3_3,5.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_pike_-15.png": {
+  "mask": "左脸/07 长枪/skill3_3,5_#6636.png",
+  "open": "左脸/07 长枪/skill3_3,5.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_pike_-10.png": {
+  "mask": "左脸/07 长枪/skill3_3,5_#6636.png",
+  "open": "左脸/07 长枪/skill3_3,5.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_pike_002.png": {
+  "mask": "左脸/07 长枪/skill3_3,5_#6636.png",
+  "open": "左脸/07 长枪/skill3_3,5.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_pike_012.png": {
+  "mask": "左脸/07 长枪/skill3_3,5_#6636.png",
+  "open": "左脸/07 长枪/skill3_3,5.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_pike_003.png": {
+  "mask": "左脸/07 长枪/skill3_3,5_#6636.png",
+  "open": "左脸/07 长枪/skill3_3,5.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_pike_-26.png": {
+  "mask": "左脸/07 长枪/skill3_3,5_#6636.png",
+  "open": "左脸/07 长枪/skill3_3,5.png",
+  "base": "mask"
+ },
+ "rien_b11_again_open_000.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open"
+ },
+ "rien_b11_again_open_-01.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open"
+ },
+ "rien_b11_again_step_-02.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_b11_again_step_-03.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_b11_again_step_-04.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_b11_again_finish_-05.png": {
+  "mask": "右脸/09 镰刀/skill3_28_#5707.png",
+  "open": "右脸/09 镰刀/skill3_28.png",
+  "base": "open"
+ },
+ "rien_b11_again_finish_-06.png": {
+  "mask": "右脸/09 镰刀/skill3_28_#5707.png",
+  "open": "右脸/09 镰刀/skill3_28.png",
+  "base": "open"
+ },
+ "rien_b11_again_finish_-04.png": {
+  "mask": "右脸/09 镰刀/skill3_28_#5707.png",
+  "open": "右脸/09 镰刀/skill3_28.png",
+  "base": "open"
+ },
+ "rien_b11_again_finish_-02.png": {
+  "mask": "右脸/09 镰刀/skill3_28_#5707.png",
+  "open": "右脸/09 镰刀/skill3_28.png",
+  "base": "open"
+ },
+ "rien_b11_again_finish_-01.png": {
+  "mask": "右脸/09 镰刀/skill3_28_#5707.png",
+  "open": "右脸/09 镰刀/skill3_28.png",
+  "base": "open"
+ },
+ "rien_b11_again_catch_000.png": {
+  "mask": "右脸/09 镰刀/skill3_26_#9020.png",
+  "open": "右脸/09 镰刀/skill3_26_#9788.png",
+  "base": "open"
+ },
+ "rien_b11_again_catch_001.png": {
+  "mask": "右脸/09 镰刀/skill3_26_#9020.png",
+  "open": "右脸/09 镰刀/skill3_26_#9788.png",
+  "base": "open"
+ },
+ "rien_b11_again_hook_low_003.png": {
+  "mask": "右脸/09 镰刀/skill3_23_#9441.png",
+  "open": "右脸/09 镰刀/skill3_23_#6264.png",
+  "base": "open"
+ },
+ "rien_b11_again_hook_low_004.png": {
+  "mask": "右脸/09 镰刀/skill3_23_#9441.png",
+  "open": "右脸/09 镰刀/skill3_23_#6264.png",
+  "base": "open"
+ },
+ "rien_b2_mask_grip_-02.png": {
+  "mask": "左脸/持柄与衔接/skill1_16.png",
+  "open": "左脸/持柄与衔接/skill1_16_#9456.png",
+  "base": "mask"
+ },
+ "rien_b2_mask_open_002.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "mask"
+ },
+ "rien_b2_mask_open_007.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "mask"
+ },
+ "rien_b2_mask_over_010.png": {
+  "mask": "共用动作/05 锤子/skill3_14,15_#7676.png",
+  "open": "共用动作/05 锤子/skill3_14,15.png",
+  "base": "mask"
+ },
+ "rien_b2_mask_over_009.png": {
+  "mask": "共用动作/05 锤子/skill3_14,15_#7676.png",
+  "open": "共用动作/05 锤子/skill3_14,15.png",
+  "base": "mask"
+ },
+ "rien_b8_open_crouch_000.png": {
+  "mask": "右脸/持柄与衔接/skill3_20_#7890.png",
+  "open": "右脸/持柄与衔接/skill3_20_#6855.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b8_open_crouch_002.png": {
+  "mask": "右脸/持柄与衔接/skill3_20_#7890.png",
+  "open": "右脸/持柄与衔接/skill3_20_#6855.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b8_open_crouch_005.png": {
+  "mask": "右脸/持柄与衔接/skill3_20_#7890.png",
+  "open": "右脸/持柄与衔接/skill3_20_#6855.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b8_open_crouch_013.png": {
+  "mask": "右脸/持柄与衔接/skill3_20_#7890.png",
+  "open": "右脸/持柄与衔接/skill3_20_#6855.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b8_open_crouch_016.png": {
+  "mask": "右脸/持柄与衔接/skill3_20_#7890.png",
+  "open": "右脸/持柄与衔接/skill3_20_#6855.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b8_open_crouch_017.png": {
+  "mask": "右脸/持柄与衔接/skill3_20_#7890.png",
+  "open": "右脸/持柄与衔接/skill3_20_#6855.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b8_open_spread_00_023.png": {
+  "mask": "右脸/08 鞭子/skill3_20_#4610.png",
+  "open": "右脸/08 鞭子/skill3_20.png",
+  "base": "open",
+  "chain": "spread"
+ },
+ "rien_b8_open_spread_01_024.png": {
+  "mask": "右脸/08 鞭子/skill3_20_#4610.png",
+  "open": "右脸/08 鞭子/skill3_20.png",
+  "base": "open",
+  "chain": "spread"
+ },
+ "rien_b8_open_spread_02_024.png": {
+  "mask": "右脸/08 鞭子/skill3_20_#4610.png",
+  "open": "右脸/08 鞭子/skill3_20.png",
+  "base": "open",
+  "chain": "spread"
+ },
+ "rien_b8_open_spread_03_024.png": {
+  "mask": "右脸/08 鞭子/skill3_20_#4610.png",
+  "open": "右脸/08 鞭子/skill3_20.png",
+  "base": "open",
+  "chain": "spread"
+ },
+ "rien_b8_open_spread_04_024.png": {
+  "mask": "右脸/08 鞭子/skill3_20_#4610.png",
+  "open": "右脸/08 鞭子/skill3_20.png",
+  "base": "open",
+  "chain": "spread"
+ },
+ "rien_b8_open_spread_05_023.png": {
+  "mask": "右脸/08 鞭子/skill3_20_#4610.png",
+  "open": "右脸/08 鞭子/skill3_20.png",
+  "base": "open",
+  "chain": "spread"
+ },
+ "rien_b8_open_spread_06_023.png": {
+  "mask": "右脸/08 鞭子/skill3_20_#4610.png",
+  "open": "右脸/08 鞭子/skill3_20.png",
+  "base": "open",
+  "chain": "spread"
+ },
+ "rien_b8_open_spread_07_022.png": {
+  "mask": "右脸/08 鞭子/skill3_20_#4610.png",
+  "open": "右脸/08 鞭子/skill3_20.png",
+  "base": "open",
+  "chain": "spread"
+ },
+ "rien_b8_open_spread_08_022.png": {
+  "mask": "右脸/08 鞭子/skill3_20_#4610.png",
+  "open": "右脸/08 鞭子/skill3_20.png",
+  "base": "open",
+  "chain": "spread"
+ },
+ "rien_b8_open_spread_09_021.png": {
+  "mask": "右脸/08 鞭子/skill3_20_#4610.png",
+  "open": "右脸/08 鞭子/skill3_20.png",
+  "base": "open",
+  "chain": "spread"
+ },
+ "rien_b8_open_spread_10_021.png": {
+  "mask": "右脸/08 鞭子/skill3_20_#4610.png",
+  "open": "右脸/08 鞭子/skill3_20.png",
+  "base": "open",
+  "chain": "spread"
+ },
+ "rien_b8_open_fall_00_028.png": {
+  "mask": "右脸/08 鞭子/skill3_21,22_#6890.png",
+  "open": "右脸/08 鞭子/skill3_21,22.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b8_open_fall_01_029.png": {
+  "mask": "右脸/08 鞭子/skill3_21,22_#6890.png",
+  "open": "右脸/08 鞭子/skill3_21,22.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b8_open_fall_02_029.png": {
+  "mask": "右脸/08 鞭子/skill3_21,22_#6890.png",
+  "open": "右脸/08 鞭子/skill3_21,22.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b8_open_fall_03_029.png": {
+  "mask": "右脸/08 鞭子/skill3_21,22_#6890.png",
+  "open": "右脸/08 鞭子/skill3_21,22.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b8_open_fall_04_029.png": {
+  "mask": "右脸/08 鞭子/skill3_21,22_#6890.png",
+  "open": "右脸/08 鞭子/skill3_21,22.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b8_open_fall_05_029.png": {
+  "mask": "右脸/08 鞭子/skill3_21,22_#6890.png",
+  "open": "右脸/08 鞭子/skill3_21,22.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b8_open_fall_06_029.png": {
+  "mask": "右脸/08 鞭子/skill3_21,22_#6890.png",
+  "open": "右脸/08 鞭子/skill3_21,22.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b8_open_fall_07_029.png": {
+  "mask": "右脸/08 鞭子/skill3_21,22_#6890.png",
+  "open": "右脸/08 鞭子/skill3_21,22.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b8_open_fall_08_029.png": {
+  "mask": "右脸/08 鞭子/skill3_21,22_#6890.png",
+  "open": "右脸/08 鞭子/skill3_21,22.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b8_open_fall_09_029.png": {
+  "mask": "右脸/08 鞭子/skill3_21,22_#6890.png",
+  "open": "右脸/08 鞭子/skill3_21,22.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b8_open_fall_10_029.png": {
+  "mask": "右脸/08 鞭子/skill3_21,22_#6890.png",
+  "open": "右脸/08 鞭子/skill3_21,22.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b8_open_fall_11_029.png": {
+  "mask": "右脸/08 鞭子/skill3_21,22_#6890.png",
+  "open": "右脸/08 鞭子/skill3_21,22.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b8_open_fall_12_029.png": {
+  "mask": "右脸/08 鞭子/skill3_21,22_#6890.png",
+  "open": "右脸/08 鞭子/skill3_21,22.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b8_open_fall_029.png": {
+  "mask": "右脸/08 鞭子/skill3_21,22_#6890.png",
+  "open": "右脸/08 鞭子/skill3_21,22.png",
+  "base": "open",
+  "chain": "fall"
+ },
+ "rien_b4_mask_cover_005.png": {
+  "mask": "左脸/04 刺剑/skill3_2_#6882.png",
+  "open": "左脸/04 刺剑/skill3_2_#9783.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_cover_004.png": {
+  "mask": "左脸/04 刺剑/skill3_2_#6882.png",
+  "open": "左脸/04 刺剑/skill3_2_#9783.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_cover_002.png": {
+  "mask": "左脸/04 刺剑/skill3_2_#6882.png",
+  "open": "左脸/04 刺剑/skill3_2_#9783.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_cover_003.png": {
+  "mask": "左脸/04 刺剑/skill3_2_#6882.png",
+  "open": "左脸/04 刺剑/skill3_2_#9783.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_foil_-07.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_foil_-05.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_foil_-02.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_foil_-01.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_foil_005.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_foil_072.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_foil_191.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_foil_288.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_foil_330.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_foil_351.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_foil_362.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_foil_368.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_foil_370.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "mask"
+ },
+ "rien_b4_mask_foil_369.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "mask"
+ },
+ "rien_b7_open_guard_000.png": {
+  "mask": "左脸/06 大剑/skill2_2_#9181.png",
+  "open": "左脸/06 大剑/skill2_2_#9637.png",
+  "base": "open"
+ },
+ "rien_b7_open_guard_002.png": {
+  "mask": "左脸/06 大剑/skill2_2_#9181.png",
+  "open": "左脸/06 大剑/skill2_2_#9637.png",
+  "base": "open"
+ },
+ "rien_b7_open_cast_007.png": {
+  "mask": "左脸/06 大剑/skill2_3.png",
+  "open": "左脸/06 大剑/skill2_3_#5974.png",
+  "base": "open"
+ },
+ "rien_b7_open_cast_009.png": {
+  "mask": "左脸/06 大剑/skill2_3.png",
+  "open": "左脸/06 大剑/skill2_3_#5974.png",
+  "base": "open"
+ },
+ "rien_b7_open_cast_008.png": {
+  "mask": "左脸/06 大剑/skill2_3.png",
+  "open": "左脸/06 大剑/skill2_3_#5974.png",
+  "base": "open"
+ },
+ "rien_b7_open_cast_005.png": {
+  "mask": "左脸/06 大剑/skill2_3.png",
+  "open": "左脸/06 大剑/skill2_3_#5974.png",
+  "base": "open"
+ },
+ "rien_b7_open_cast_003.png": {
+  "mask": "左脸/06 大剑/skill2_3.png",
+  "open": "左脸/06 大剑/skill2_3_#5974.png",
+  "base": "open"
+ },
+ "rien_b7_open_cast_001.png": {
+  "mask": "左脸/06 大剑/skill2_3.png",
+  "open": "左脸/06 大剑/skill2_3_#5974.png",
+  "base": "open"
+ },
+ "rien_b7_open_cast_-01.png": {
+  "mask": "左脸/06 大剑/skill2_3.png",
+  "open": "左脸/06 大剑/skill2_3_#5974.png",
+  "base": "open"
+ },
+ "rien_b7_open_cast_-02.png": {
+  "mask": "左脸/06 大剑/skill2_3.png",
+  "open": "左脸/06 大剑/skill2_3_#5974.png",
+  "base": "open"
+ },
+ "rien_b7_open_cast_-03.png": {
+  "mask": "左脸/06 大剑/skill2_3.png",
+  "open": "左脸/06 大剑/skill2_3_#5974.png",
+  "base": "open"
+ },
+ "rien_b7_open_grip_-03.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open"
+ },
+ "rien_b9_mask_open_-170.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "mask",
+  "pad": 255
+ },
+ "rien_b9_mask_guard_-169.png": {
+  "mask": "左脸/03 手半剑/skill2_2.png",
+  "open": "左脸/03 手半剑/skill2_2_#7488.png",
+  "base": "mask",
+  "pad": 339
+ },
+ "rien_b9_mask_guard_-166.png": {
+  "mask": "左脸/03 手半剑/skill2_2.png",
+  "open": "左脸/03 手半剑/skill2_2_#7488.png",
+  "base": "mask",
+  "pad": 331
+ },
+ "rien_b9_mask_guard_-163.png": {
+  "mask": "左脸/03 手半剑/skill2_2.png",
+  "open": "左脸/03 手半剑/skill2_2_#7488.png",
+  "base": "mask",
+  "pad": 324
+ },
+ "rien_b9_mask_guard_-160.png": {
+  "mask": "左脸/03 手半剑/skill2_2.png",
+  "open": "左脸/03 手半剑/skill2_2_#7488.png",
+  "base": "mask",
+  "pad": 317
+ },
+ "rien_b9_mask_across_-157.png": {
+  "mask": "左脸/03 手半剑/skill2_3_#7855.png",
+  "open": "左脸/03 手半剑/skill2_3_#5407.png",
+  "base": "mask",
+  "pad": 244
+ },
+ "rien_b9_mask_across_-152.png": {
+  "mask": "左脸/03 手半剑/skill2_3_#7855.png",
+  "open": "左脸/03 手半剑/skill2_3_#5407.png",
+  "base": "mask",
+  "pad": 231
+ },
+ "rien_b9_mask_across_-117.png": {
+  "mask": "左脸/03 手半剑/skill2_3_#7855.png",
+  "open": "左脸/03 手半剑/skill2_3_#5407.png",
+  "base": "mask",
+  "pad": 147
+ },
+ "rien_b9_mask_across_-53.png": {
+  "mask": "左脸/03 手半剑/skill2_3_#7855.png",
+  "open": "左脸/03 手半剑/skill2_3_#5407.png",
+  "base": "mask"
+ },
+ "rien_b9_mask_across_025.png": {
+  "mask": "左脸/03 手半剑/skill2_3_#7855.png",
+  "open": "左脸/03 手半剑/skill2_3_#5407.png",
+  "base": "mask"
+ },
+ "rien_b9_mask_low_105.png": {
+  "mask": "左脸/03 手半剑/skill2_4,5_#8834.png",
+  "open": "左脸/03 手半剑/skill2_4,5_#4274.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b9_mask_low_155.png": {
+  "mask": "左脸/03 手半剑/skill2_4,5_#8834.png",
+  "open": "左脸/03 手半剑/skill2_4,5_#4274.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b9_mask_low_176.png": {
+  "mask": "左脸/03 手半剑/skill2_4,5_#8834.png",
+  "open": "左脸/03 手半剑/skill2_4,5_#4274.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b9_mask_low_181.png": {
+  "mask": "左脸/03 手半剑/skill2_4,5_#8834.png",
+  "open": "左脸/03 手半剑/skill2_4,5_#4274.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b9_mask_low_183.png": {
+  "mask": "左脸/03 手半剑/skill2_4,5_#8834.png",
+  "open": "左脸/03 手半剑/skill2_4,5_#4274.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b9_mask_low_185.png": {
+  "mask": "左脸/03 手半剑/skill2_4,5_#8834.png",
+  "open": "左脸/03 手半剑/skill2_4,5_#4274.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b9_mask_low_186.png": {
+  "mask": "左脸/03 手半剑/skill2_4,5_#8834.png",
+  "open": "左脸/03 手半剑/skill2_4,5_#4274.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b9_mask_low_187.png": {
+  "mask": "左脸/03 手半剑/skill2_4,5_#8834.png",
+  "open": "左脸/03 手半剑/skill2_4,5_#4274.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b9_mask_low_188.png": {
+  "mask": "左脸/03 手半剑/skill2_4,5_#8834.png",
+  "open": "左脸/03 手半剑/skill2_4,5_#4274.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b9_mask_low_189.png": {
+  "mask": "左脸/03 手半剑/skill2_4,5_#8834.png",
+  "open": "左脸/03 手半剑/skill2_4,5_#4274.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b9_mask_low_190.png": {
+  "mask": "左脸/03 手半剑/skill2_4,5_#8834.png",
+  "open": "左脸/03 手半剑/skill2_4,5_#4274.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b11_mask_step_000.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "mask"
+ },
+ "rien_b11_mask_step_005.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "mask"
+ },
+ "rien_b11_mask_step_009.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "mask"
+ },
+ "rien_b11_mask_crouch_014.png": {
+  "mask": "右脸/持柄与衔接/skill3_20_#7890.png",
+  "open": "右脸/持柄与衔接/skill3_20_#6855.png",
+  "base": "mask"
+ },
+ "rien_b11_mask_crouch_016.png": {
+  "mask": "右脸/持柄与衔接/skill3_20_#7890.png",
+  "open": "右脸/持柄与衔接/skill3_20_#6855.png",
+  "base": "mask"
+ },
+ "rien_b11_mask_crouch_017.png": {
+  "mask": "右脸/持柄与衔接/skill3_20_#7890.png",
+  "open": "右脸/持柄与衔接/skill3_20_#6855.png",
+  "base": "mask"
+ },
+ "rien_b11_mask_crouch_018.png": {
+  "mask": "右脸/持柄与衔接/skill3_20_#7890.png",
+  "open": "右脸/持柄与衔接/skill3_20_#6855.png",
+  "base": "mask"
+ },
+ "rien_b11_mask_hook_low_020.png": {
+  "mask": "右脸/09 镰刀/skill3_23_#9441.png",
+  "open": "右脸/09 镰刀/skill3_23_#6264.png",
+  "base": "mask"
+ },
+ "rien_b11_mask_hook_low_021.png": {
+  "mask": "右脸/09 镰刀/skill3_23_#9441.png",
+  "open": "右脸/09 镰刀/skill3_23_#6264.png",
+  "base": "mask"
+ },
+ "rien_b11_mask_hook_up_022.png": {
+  "mask": "右脸/09 镰刀/skill3_24_#7621.png",
+  "open": "右脸/09 镰刀/skill3_24_#4189.png",
+  "base": "mask"
+ },
+ "rien_b11_mask_hook_up_023.png": {
+  "mask": "右脸/09 镰刀/skill3_24_#7621.png",
+  "open": "右脸/09 镰刀/skill3_24_#4189.png",
+  "base": "mask"
+ },
+ "rien_b11_mask_catch_023.png": {
+  "mask": "右脸/09 镰刀/skill3_26_#9020.png",
+  "open": "右脸/09 镰刀/skill3_26_#9788.png",
+  "base": "mask"
+ },
+ "rien_b11_mask_catch_022.png": {
+  "mask": "右脸/09 镰刀/skill3_26_#9020.png",
+  "open": "右脸/09 镰刀/skill3_26_#9788.png",
+  "base": "mask"
+ },
+ "rien_b11_mask_hook_low_022.png": {
+  "mask": "右脸/09 镰刀/skill3_23_#9441.png",
+  "open": "右脸/09 镰刀/skill3_23_#6264.png",
+  "base": "mask"
+ },
+ "rien_b3_mask_low_sword_-15.png": {
+  "mask": "左脸/06 大剑/skill1_14~15.png",
+  "open": "左脸/06 大剑/skill1_14~15_#7819.png",
+  "base": "mask"
+ },
+ "rien_b3_mask_grip_-09.png": {
+  "mask": "左脸/持柄与衔接/skill1_16.png",
+  "open": "左脸/持柄与衔接/skill1_16_#9456.png",
+  "base": "mask"
+ },
+ "rien_b3_mask_load_007.png": {
+  "mask": "左脸/06 大剑/skill2_2_#9181.png",
+  "open": "左脸/06 大剑/skill2_2_#9637.png",
+  "base": "mask"
+ },
+ "rien_b3_mask_cast_009.png": {
+  "mask": "左脸/06 大剑/skill2_3.png",
+  "open": "左脸/06 大剑/skill2_3_#5974.png",
+  "base": "mask"
+ },
+ "rien_b3_mask_cast_fade_009.png": {
+  "mask": "左脸/06 大剑/skill2_3.png",
+  "open": "左脸/06 大剑/skill2_3_#5974.png",
+  "base": "mask",
+  "opacity": 0.47
+ },
+ "rien_b3_mask_rest_fade_009.png": {
+  "mask": "左脸/基础动作/idle_#6771.png",
+  "open": "左脸/基础动作/idle_#4781.png",
+  "base": "mask",
+  "opacity": 0.68
+ },
+ "rien_b3_open_crouch_-16.png": {
+  "mask": "右脸/持柄与衔接/skill3_20_#7890.png",
+  "open": "右脸/持柄与衔接/skill3_20_#6855.png",
+  "base": "open"
+ },
+ "rien_b3_open_crown_-02.png": {
+  "mask": "右脸/08 鞭子/skill3_26.png",
+  "open": "右脸/08 鞭子/skill3_26_#7213.png",
+  "base": "open"
+ },
+ "rien_b3_open_crown_-05.png": {
+  "mask": "右脸/08 鞭子/skill3_26.png",
+  "open": "右脸/08 鞭子/skill3_26_#7213.png",
+  "base": "open"
+ },
+ "rien_b3_open_drop_006.png": {
+  "mask": "右脸/08 鞭子/skill3_27.png",
+  "open": "右脸/08 鞭子/skill3_27_#4342.png",
+  "base": "open"
+ },
+ "rien_b3_open_extend_002.png": {
+  "mask": "右脸/08 鞭子/skill3_21,22_#6890.png",
+  "open": "右脸/08 鞭子/skill3_21,22.png",
+  "base": "open"
+ },
+ "rien_b3_open_extend_005.png": {
+  "mask": "右脸/08 鞭子/skill3_21,22_#6890.png",
+  "open": "右脸/08 鞭子/skill3_21,22.png",
+  "base": "open"
+ },
+ "rien_b3_open_guard_003.png": {
+  "mask": "右脸/08 鞭子/skill3_25_#3716.png",
+  "open": "右脸/08 鞭子/skill3_25.png",
+  "base": "open"
+ },
+ "rien_b3_open_guard_008.png": {
+  "mask": "右脸/08 鞭子/skill3_25_#3716.png",
+  "open": "右脸/08 鞭子/skill3_25.png",
+  "base": "open"
+ },
+ "rien_b3_open_lift_-06.png": {
+  "mask": "右脸/08 鞭子/skill3_23.png",
+  "open": "右脸/08 鞭子/skill3_23_#7778.png",
+  "base": "open"
+ },
+ "rien_b2_mask_lower_-264.png": {
+  "mask": "左脸/03 手半剑/skill1_14~15_#3661.png",
+  "open": "左脸/03 手半剑/skill1_14~15_#5685.png",
+  "base": "mask",
+  "pad": 216
+ },
+ "rien_b2_mask_lower_205.png": {
+  "mask": "左脸/03 手半剑/skill1_14~15_#3661.png",
+  "open": "左脸/03 手半剑/skill1_14~15_#5685.png",
+  "base": "mask"
+ },
+ "rien_b2_mask_lower_213.png": {
+  "mask": "左脸/03 手半剑/skill1_14~15_#3661.png",
+  "open": "左脸/03 手半剑/skill1_14~15_#5685.png",
+  "base": "mask"
+ },
+ "rien_b2_mask_lower_223.png": {
+  "mask": "左脸/03 手半剑/skill1_14~15_#3661.png",
+  "open": "左脸/03 手半剑/skill1_14~15_#5685.png",
+  "base": "mask"
+ },
+ "rien_b2_mask_lower_234.png": {
+  "mask": "左脸/03 手半剑/skill1_14~15_#3661.png",
+  "open": "左脸/03 手半剑/skill1_14~15_#5685.png",
+  "base": "mask"
+ },
+ "rien_b2_mask_lower_244.png": {
+  "mask": "左脸/03 手半剑/skill1_14~15_#3661.png",
+  "open": "左脸/03 手半剑/skill1_14~15_#5685.png",
+  "base": "mask"
+ },
+ "rien_b2_mask_lower_253.png": {
+  "mask": "左脸/03 手半剑/skill1_14~15_#3661.png",
+  "open": "左脸/03 手半剑/skill1_14~15_#5685.png",
+  "base": "mask"
+ },
+ "rien_b2_mask_lower_260.png": {
+  "mask": "左脸/03 手半剑/skill1_14~15_#3661.png",
+  "open": "左脸/03 手半剑/skill1_14~15_#5685.png",
+  "base": "mask"
+ },
+ "rien_b2_mask_lower_264.png": {
+  "mask": "左脸/03 手半剑/skill1_14~15_#3661.png",
+  "open": "左脸/03 手半剑/skill1_14~15_#5685.png",
+  "base": "mask"
+ },
+ "rien_b2_mask_run_-101.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "mask",
+  "pad": 63
+ },
+ "rien_b2_mask_run_-119.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "mask",
+  "pad": 106
+ },
+ "rien_b2_mask_run_-141.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "mask",
+  "pad": 160
+ },
+ "rien_b2_mask_run_-170.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "mask",
+  "pad": 230
+ },
+ "rien_b2_mask_run_-57.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "mask"
+ },
+ "rien_b2_mask_run_-68.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "mask"
+ },
+ "rien_b2_mask_run_-83.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "mask",
+  "pad": 19
+ },
+ "rien_b2_mask_shoulder_-47.png": {
+  "mask": "左脸/03 手半剑/skill1_11~13.png",
+  "open": "左脸/03 手半剑/skill1_11~13_#9463.png",
+  "base": "mask",
+  "pad": 28
+ },
+ "rien_b2_mask_shoulder_087.png": {
+  "mask": "左脸/03 手半剑/skill1_11~13.png",
+  "open": "左脸/03 手半剑/skill1_11~13_#9463.png",
+  "base": "mask"
+ },
+ "rien_b11_sword_leg_059.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b11_sword_leg_096.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b11_sword_leg_175.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b11_sword_leg_223.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b11_sword_lower_-292.png": {
+  "mask": "左脸/03 手半剑/skill1_14~15_#3661.png",
+  "open": "左脸/03 手半剑/skill1_14~15_#5685.png",
+  "base": "open",
+  "pad": 284
+ },
+ "rien_b11_sword_lower_-293.png": {
+  "mask": "左脸/03 手半剑/skill1_14~15_#3661.png",
+  "open": "左脸/03 手半剑/skill1_14~15_#5685.png",
+  "base": "open",
+  "pad": 286
+ },
+ "rien_b11_sword_lower_-294.png": {
+  "mask": "左脸/03 手半剑/skill1_14~15_#3661.png",
+  "open": "左脸/03 手半剑/skill1_14~15_#5685.png",
+  "base": "open",
+  "pad": 289
+ },
+ "rien_b11_sword_open_000.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open"
+ },
+ "rien_b11_sword_open_005.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open"
+ },
+ "rien_b11_sword_open_011.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open"
+ },
+ "rien_b11_sword_open_017.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open"
+ },
+ "rien_b11_sword_open_022.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open"
+ },
+ "rien_b11_sword_shoulder_-272.png": {
+  "mask": "左脸/03 手半剑/skill1_11~13.png",
+  "open": "左脸/03 手半剑/skill1_11~13_#9463.png",
+  "base": "open",
+  "pad": 573
+ },
+ "rien_b11_sword_shoulder_-281.png": {
+  "mask": "左脸/03 手半剑/skill1_11~13.png",
+  "open": "左脸/03 手半剑/skill1_11~13_#9463.png",
+  "base": "open",
+  "pad": 595
+ },
+ "rien_b11_sword_shoulder_-290.png": {
+  "mask": "左脸/03 手半剑/skill1_11~13.png",
+  "open": "左脸/03 手半剑/skill1_11~13_#9463.png",
+  "base": "open",
+  "pad": 617
+ },
+ "rien_b11_foil_cover_010.png": {
+  "mask": "左脸/04 刺剑/skill3_2_#6882.png",
+  "open": "左脸/04 刺剑/skill3_2_#9783.png",
+  "base": "open"
+ },
+ "rien_b11_foil_cover_015.png": {
+  "mask": "左脸/04 刺剑/skill3_2_#6882.png",
+  "open": "左脸/04 刺剑/skill3_2_#9783.png",
+  "base": "open"
+ },
+ "rien_b11_foil_cover_020.png": {
+  "mask": "左脸/04 刺剑/skill3_2_#6882.png",
+  "open": "左脸/04 刺剑/skill3_2_#9783.png",
+  "base": "open"
+ },
+ "rien_b11_foil_cover_024.png": {
+  "mask": "左脸/04 刺剑/skill3_2_#6882.png",
+  "open": "左脸/04 刺剑/skill3_2_#9783.png",
+  "base": "open"
+ },
+ "rien_b11_foil_foil_041.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "open"
+ },
+ "rien_b11_foil_foil_049.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "open"
+ },
+ "rien_b11_foil_foil_056.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "open"
+ },
+ "rien_b11_foil_foil_064.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "open"
+ },
+ "rien_b11_foil_foil_072.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b11_foil_foil_080.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b11_foil_foil_088.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b11_foil_foil_107.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b11_foil_foil_126.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b11_foil_foil_155.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b11_foil_foil_185.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b11_foil_foil_219.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b11_foil_foil_253.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b11_foil_foil_289.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b11_foil_foil_326.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b11_foil_foil_331.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b11_foil_foil_336.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b11_foil_foil_341.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b11_foil_foil_346.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b11_foil_foil_347.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b11_foil_foil_348.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b11_foil_foil_349.png": {
+  "mask": "左脸/04 刺剑/skill3_3,6_#5058.png",
+  "open": "左脸/04 刺剑/skill3_3,6.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b11_foil_leg_002.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_b11_foil_leg_003.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_b11_foil_leg_004.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_b11_foil_leg_005.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_b11_foil_line_025.png": {
+  "mask": "左脸/04 刺剑/skill3_4,8.png",
+  "open": "左脸/04 刺剑/skill3_4,8_#4205.png",
+  "base": "open"
+ },
+ "rien_b11_foil_line_031.png": {
+  "mask": "左脸/04 刺剑/skill3_4,8.png",
+  "open": "左脸/04 刺剑/skill3_4,8_#4205.png",
+  "base": "open"
+ },
+ "rien_b11_foil_line_032.png": {
+  "mask": "左脸/04 刺剑/skill3_4,8.png",
+  "open": "左脸/04 刺剑/skill3_4,8_#4205.png",
+  "base": "open"
+ },
+ "rien_b11_foil_line_038.png": {
+  "mask": "左脸/04 刺剑/skill3_4,8.png",
+  "open": "左脸/04 刺剑/skill3_4,8_#4205.png",
+  "base": "open"
+ },
+ "rien_b11_foil_line_039.png": {
+  "mask": "左脸/04 刺剑/skill3_4,8.png",
+  "open": "左脸/04 刺剑/skill3_4,8_#4205.png",
+  "base": "open"
+ },
+ "rien_b11_foil_line_040.png": {
+  "mask": "左脸/04 刺剑/skill3_4,8.png",
+  "open": "左脸/04 刺剑/skill3_4,8_#4205.png",
+  "base": "open"
+ },
+ "rien_b11_foil_line_041.png": {
+  "mask": "左脸/04 刺剑/skill3_4,8.png",
+  "open": "左脸/04 刺剑/skill3_4,8_#4205.png",
+  "base": "open"
+ },
+ "rien_b11_foil_line_042.png": {
+  "mask": "左脸/04 刺剑/skill3_4,8.png",
+  "open": "左脸/04 刺剑/skill3_4,8_#4205.png",
+  "base": "open"
+ },
+ "rien_b11_foil_line_043.png": {
+  "mask": "左脸/04 刺剑/skill3_4,8.png",
+  "open": "左脸/04 刺剑/skill3_4,8_#4205.png",
+  "base": "open"
+ },
+ "rien_b11_foil_line_044.png": {
+  "mask": "左脸/04 刺剑/skill3_4,8.png",
+  "open": "左脸/04 刺剑/skill3_4,8_#4205.png",
+  "base": "open"
+ },
+ "rien_b11_foil_line_045.png": {
+  "mask": "左脸/04 刺剑/skill3_4,8.png",
+  "open": "左脸/04 刺剑/skill3_4,8_#4205.png",
+  "base": "open"
+ },
+ "rien_b11_foil_line_046.png": {
+  "mask": "左脸/04 刺剑/skill3_4,8.png",
+  "open": "左脸/04 刺剑/skill3_4,8_#4205.png",
+  "base": "open"
+ },
+ "rien_b11_foil_open_000.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open"
+ },
+ "rien_b11_foil_open_001.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open"
+ },
+ "rien_b6_mask_cast_005.png": {
+  "mask": "左脸/06 大剑/skill2_3.png",
+  "open": "左脸/06 大剑/skill2_3_#5974.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b6_mask_cast_010.png": {
+  "mask": "左脸/06 大剑/skill2_3.png",
+  "open": "左脸/06 大剑/skill2_3_#5974.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b6_mask_cast_025.png": {
+  "mask": "左脸/06 大剑/skill2_3.png",
+  "open": "左脸/06 大剑/skill2_3_#5974.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b6_mask_down_-314.png": {
+  "mask": "右脸/06 大剑/skill3_18,19_#8494.png",
+  "open": "右脸/06 大剑/skill3_18,19.png",
+  "base": "mask",
+  "pad": 231
+ },
+ "rien_b6_mask_down_-315.png": {
+  "mask": "右脸/06 大剑/skill3_18,19_#8494.png",
+  "open": "右脸/06 大剑/skill3_18,19.png",
+  "base": "mask",
+  "pad": 234
+ },
+ "rien_b6_mask_down_-316.png": {
+  "mask": "右脸/06 大剑/skill3_18,19_#8494.png",
+  "open": "右脸/06 大剑/skill3_18,19.png",
+  "base": "mask",
+  "pad": 236
+ },
+ "rien_b6_mask_down_-323.png": {
+  "mask": "右脸/06 大剑/skill3_18,19_#8494.png",
+  "open": "右脸/06 大剑/skill3_18,19.png",
+  "base": "mask",
+  "pad": 253
+ },
+ "rien_b6_mask_down_fade_-315.png": {
+  "mask": "右脸/06 大剑/skill3_18,19_#8494.png",
+  "open": "右脸/06 大剑/skill3_18,19.png",
+  "base": "mask",
+  "pad": 234,
+  "opacity": 0.48
+ },
+ "rien_b6_mask_grip_000.png": {
+  "mask": "左脸/持柄与衔接/skill1_16.png",
+  "open": "左脸/持柄与衔接/skill1_16_#9456.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b6_mask_high_-122.png": {
+  "mask": "右脸/06 大剑/skill3_17_#5260.png",
+  "open": "右脸/06 大剑/skill3_17_#8417.png",
+  "base": "mask",
+  "pad": 142
+ },
+ "rien_b6_mask_high_-226.png": {
+  "mask": "右脸/06 大剑/skill3_17_#5260.png",
+  "open": "右脸/06 大剑/skill3_17_#8417.png",
+  "base": "mask",
+  "pad": 394
+ },
+ "rien_b6_mask_high_-296.png": {
+  "mask": "右脸/06 大剑/skill3_17_#5260.png",
+  "open": "右脸/06 大剑/skill3_17_#8417.png",
+  "base": "mask",
+  "pad": 563
+ },
+ "rien_b6_mask_high_-322.png": {
+  "mask": "右脸/06 大剑/skill3_17_#5260.png",
+  "open": "右脸/06 大剑/skill3_17_#8417.png",
+  "base": "mask",
+  "pad": 626
+ },
+ "rien_b6_mask_high_-325.png": {
+  "mask": "右脸/06 大剑/skill3_17_#5260.png",
+  "open": "右脸/06 大剑/skill3_17_#8417.png",
+  "base": "mask",
+  "pad": 634
+ },
+ "rien_b6_mask_load_001.png": {
+  "mask": "左脸/06 大剑/skill2_2_#9181.png",
+  "open": "左脸/06 大剑/skill2_2_#9637.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b6_mask_load_002.png": {
+  "mask": "左脸/06 大剑/skill2_2_#9181.png",
+  "open": "左脸/06 大剑/skill2_2_#9637.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b10_open_grip_-186.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open",
+  "pad": 295
+ },
+ "rien_b10_open_grip_-199.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open",
+  "pad": 326
+ },
+ "rien_b10_open_grip_-202.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open",
+  "pad": 334
+ },
+ "rien_b10_open_grip_-205.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open",
+  "pad": 341
+ },
+ "rien_b10_open_grip_-209.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open",
+  "pad": 351
+ },
+ "rien_b10_open_grip_-211.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open",
+  "pad": 355
+ },
+ "rien_b10_open_grip_-26.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open"
+ },
+ "rien_b10_open_hold_-134.png": {
+  "mask": "左脸/02 锥/skill3_10_#8883.png",
+  "open": "左脸/02 锥/skill3_10.png",
+  "base": "open"
+ },
+ "rien_b10_open_run_-253.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "open",
+  "pad": 431
+ },
+ "rien_b10_open_run_-255.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "open",
+  "pad": 436
+ },
+ "rien_b10_open_run_-257.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "open",
+  "pad": 441
+ },
+ "rien_b10_open_run_-258.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "open",
+  "pad": 443
+ },
+ "rien_b10_open_run_-259.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "open",
+  "pad": 446
+ },
+ "rien_b10_open_run_-261.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "open",
+  "pad": 451
+ },
+ "rien_b10_open_thrust_-132.png": {
+  "mask": "左脸/02 锥/skill3_9_#8156.png",
+  "open": "左脸/02 锥/skill3_9.png",
+  "base": "open"
+ },
+ "rien_b10_open_thrust_-133.png": {
+  "mask": "左脸/02 锥/skill3_9_#8156.png",
+  "open": "左脸/02 锥/skill3_9.png",
+  "base": "open"
+ },
+ "rien_b10_open_thrust_-134.png": {
+  "mask": "左脸/02 锥/skill3_9_#8156.png",
+  "open": "左脸/02 锥/skill3_9.png",
+  "base": "open"
+ },
+ "rien_b9_mask_over_071.png": {
+  "mask": "共用动作/05 锤子/skill3_14,15_#7676.png",
+  "open": "共用动作/05 锤子/skill3_14,15.png",
+  "base": "mask"
+ },
+ "rien_b9_mask_over_072.png": {
+  "mask": "共用动作/05 锤子/skill3_14,15_#7676.png",
+  "open": "共用动作/05 锤子/skill3_14,15.png",
+  "base": "mask"
+ },
+ "rien_b9_mask_over_073.png": {
+  "mask": "共用动作/05 锤子/skill3_14,15_#7676.png",
+  "open": "共用动作/05 锤子/skill3_14,15.png",
+  "base": "mask"
+ },
+ "rien_b9_mask_run_-57.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "mask"
+ },
+ "rien_b9_mask_run_-58.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "mask"
+ },
+ "rien_b9_mask_run_-59.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "mask"
+ },
+ "rien_b9_mask_run_-62.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "mask"
+ },
+ "rien_b9_mask_run_-65.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "mask"
+ },
+ "rien_b9_mask_run_-69.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "mask"
+ },
+ "rien_b9_mask_spread_-79.png": {
+  "mask": "左脸/持柄与衔接/skill1_18~20_#3905.png",
+  "open": "左脸/持柄与衔接/skill1_18~20.png",
+  "base": "mask",
+  "pad": 35
+ },
+ "rien_b9_mask_spread_029.png": {
+  "mask": "左脸/持柄与衔接/skill1_18~20_#3905.png",
+  "open": "左脸/持柄与衔接/skill1_18~20.png",
+  "base": "mask"
+ },
+ "rien_b7_open_dash_-396.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "open",
+  "pad": 778
+ },
+ "rien_b7_open_dash_-430.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "open",
+  "pad": 860
+ },
+ "rien_b7_open_grip_-70.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open",
+  "pad": 12
+ },
+ "rien_b7_open_grip_-71.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open",
+  "pad": 14
+ },
+ "rien_b7_open_grip_-76.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open",
+  "pad": 26
+ },
+ "rien_b7_open_grip_-80.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open",
+  "pad": 36
+ },
+ "rien_b7_open_grip_-81.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open",
+  "pad": 38
+ },
+ "rien_b7_open_grip_045.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open"
+ },
+ "rien_b7_open_grip_227.png": {
+  "mask": "左脸/持柄与衔接/skill2_6.png",
+  "open": "左脸/持柄与衔接/skill2_6_#6655.png",
+  "base": "open",
+  "pad": 0
+ },
+ "rien_b7_open_pike_-27.png": {
+  "mask": "左脸/07 长枪/skill3_3,5_#6636.png",
+  "open": "左脸/07 长枪/skill3_3,5.png",
+  "base": "open"
+ },
+ "rien_b7_open_pike_-28.png": {
+  "mask": "左脸/07 长枪/skill3_3,5_#6636.png",
+  "open": "左脸/07 长枪/skill3_3,5.png",
+  "base": "open"
+ },
+ "rien_b7_open_pike_-29.png": {
+  "mask": "左脸/07 长枪/skill3_3,5_#6636.png",
+  "open": "左脸/07 长枪/skill3_3,5.png",
+  "base": "open"
+ },
+ "rien_b7_open_pike_-30.png": {
+  "mask": "左脸/07 长枪/skill3_3,5_#6636.png",
+  "open": "左脸/07 长枪/skill3_3,5.png",
+  "base": "open"
+ },
+ "rien_b7_open_pike_-32.png": {
+  "mask": "左脸/07 长枪/skill3_3,5_#6636.png",
+  "open": "左脸/07 长枪/skill3_3,5.png",
+  "base": "open"
+ },
+ "rien_b7_open_pike_-35.png": {
+  "mask": "左脸/07 长枪/skill3_3,5_#6636.png",
+  "open": "左脸/07 长枪/skill3_3,5.png",
+  "base": "open"
+ },
+ "rien_b7_open_pike_-39.png": {
+  "mask": "左脸/07 长枪/skill3_3,5_#6636.png",
+  "open": "左脸/07 长枪/skill3_3,5.png",
+  "base": "open"
+ },
+ "rien_b7_open_pike_-42.png": {
+  "mask": "左脸/07 长枪/skill3_3,5_#6636.png",
+  "open": "左脸/07 长枪/skill3_3,5.png",
+  "base": "open"
+ },
+ "rien_b7_open_pike_-43.png": {
+  "mask": "左脸/07 长枪/skill3_3,5_#6636.png",
+  "open": "左脸/07 长枪/skill3_3,5.png",
+  "base": "open"
+ },
+ "rien_b7_open_pike_-44.png": {
+  "mask": "左脸/07 长枪/skill3_3,5_#6636.png",
+  "open": "左脸/07 长枪/skill3_3,5.png",
+  "base": "open"
+ },
+ "rien_b6_mask_finish_000.png": {
+  "mask": "右脸/09 镰刀/skill3_28_#5707.png",
+  "open": "右脸/09 镰刀/skill3_28.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b6_mask_finish_003.png": {
+  "mask": "右脸/09 镰刀/skill3_28_#5707.png",
+  "open": "右脸/09 镰刀/skill3_28.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b6_mask_finish_044.png": {
+  "mask": "右脸/09 镰刀/skill3_28_#5707.png",
+  "open": "右脸/09 镰刀/skill3_28.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b6_mask_finish_117.png": {
+  "mask": "右脸/09 镰刀/skill3_28_#5707.png",
+  "open": "右脸/09 镰刀/skill3_28.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b6_mask_rest_199.png": {
+  "mask": "右脸/09 镰刀/skill3_29,30_#7458.png",
+  "open": "右脸/09 镰刀/skill3_29,30.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b6_mask_rest_329.png": {
+  "mask": "右脸/09 镰刀/skill3_29,30_#7458.png",
+  "open": "右脸/09 镰刀/skill3_29,30.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b6_mask_rest_463.png": {
+  "mask": "右脸/09 镰刀/skill3_29,30_#7458.png",
+  "open": "右脸/09 镰刀/skill3_29,30.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b6_mask_rest_568.png": {
+  "mask": "右脸/09 镰刀/skill3_29,30_#7458.png",
+  "open": "右脸/09 镰刀/skill3_29,30.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b6_mask_rest_623.png": {
+  "mask": "右脸/09 镰刀/skill3_29,30_#7458.png",
+  "open": "右脸/09 镰刀/skill3_29,30.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b6_mask_rest_643.png": {
+  "mask": "右脸/09 镰刀/skill3_29,30_#7458.png",
+  "open": "右脸/09 镰刀/skill3_29,30.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b6_mask_rest_650.png": {
+  "mask": "右脸/09 镰刀/skill3_29,30_#7458.png",
+  "open": "右脸/09 镰刀/skill3_29,30.png",
+  "base": "mask",
+  "pad": 0
+ },
+ "rien_b9_mask_raise_-125.png": {
+  "mask": "右脸/09 镰刀/skill3_28_#5707.png",
+  "open": "右脸/09 镰刀/skill3_28.png",
+  "base": "mask"
+ },
+ "rien_b9_mask_raise_-48.png": {
+  "mask": "右脸/09 镰刀/skill3_28_#5707.png",
+  "open": "右脸/09 镰刀/skill3_28.png",
+  "base": "mask"
+ },
+ "rien_b9_mask_raise_038.png": {
+  "mask": "右脸/09 镰刀/skill3_28_#5707.png",
+  "open": "右脸/09 镰刀/skill3_28.png",
+  "base": "mask"
+ },
+ "rien_b9_mask_run_-73.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "mask"
+ },
+ "rien_b9_mask_run_-74.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "mask"
+ },
+ "rien_b9_mask_run_-76.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "mask",
+  "pad": 2
+ },
+ "rien_b9_mask_run_-78.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "mask",
+  "pad": 7
+ },
+ "rien_b9_mask_run_-79.png": {
+  "mask": "左脸/基础动作/move.png",
+  "open": "左脸/基础动作/move_#4196.png",
+  "base": "mask",
+  "pad": 9
+ },
+ "rien_b9_mask_sweep_-76.png": {
+  "mask": "右脸/09 镰刀/skill3_23_#9441.png",
+  "open": "右脸/09 镰刀/skill3_23_#6264.png",
+  "base": "mask"
+ },
+ "rien_b9_mask_sweep_061.png": {
+  "mask": "右脸/09 镰刀/skill3_23_#9441.png",
+  "open": "右脸/09 镰刀/skill3_23_#6264.png",
+  "base": "mask"
+ },
+ "rien_b11_open_catch_035.png": {
+  "mask": "右脸/09 镰刀/skill3_26_#9020.png",
+  "open": "右脸/09 镰刀/skill3_26_#9788.png",
+  "base": "open"
+ },
+ "rien_b11_open_catch_036.png": {
+  "mask": "右脸/09 镰刀/skill3_26_#9020.png",
+  "open": "右脸/09 镰刀/skill3_26_#9788.png",
+  "base": "open"
+ },
+ "rien_b11_open_crouch_026.png": {
+  "mask": "右脸/持柄与衔接/skill3_20_#7890.png",
+  "open": "右脸/持柄与衔接/skill3_20_#6855.png",
+  "base": "open"
+ },
+ "rien_b11_open_crouch_028.png": {
+  "mask": "右脸/持柄与衔接/skill3_20_#7890.png",
+  "open": "右脸/持柄与衔接/skill3_20_#6855.png",
+  "base": "open"
+ },
+ "rien_b11_open_crouch_030.png": {
+  "mask": "右脸/持柄与衔接/skill3_20_#7890.png",
+  "open": "右脸/持柄与衔接/skill3_20_#6855.png",
+  "base": "open"
+ },
+ "rien_b11_open_crouch_031.png": {
+  "mask": "右脸/持柄与衔接/skill3_20_#7890.png",
+  "open": "右脸/持柄与衔接/skill3_20_#6855.png",
+  "base": "open"
+ },
+ "rien_b11_open_hook_low_033.png": {
+  "mask": "右脸/09 镰刀/skill3_23_#9441.png",
+  "open": "右脸/09 镰刀/skill3_23_#6264.png",
+  "base": "open"
+ },
+ "rien_b11_open_hook_low_034.png": {
+  "mask": "右脸/09 镰刀/skill3_23_#9441.png",
+  "open": "右脸/09 镰刀/skill3_23_#6264.png",
+  "base": "open"
+ },
+ "rien_b11_open_hook_low_035.png": {
+  "mask": "右脸/09 镰刀/skill3_23_#9441.png",
+  "open": "右脸/09 镰刀/skill3_23_#6264.png",
+  "base": "open"
+ },
+ "rien_b11_open_hook_up_034.png": {
+  "mask": "右脸/09 镰刀/skill3_24_#7621.png",
+  "open": "右脸/09 镰刀/skill3_24_#4189.png",
+  "base": "open"
+ },
+ "rien_b11_open_hook_up_035.png": {
+  "mask": "右脸/09 镰刀/skill3_24_#7621.png",
+  "open": "右脸/09 镰刀/skill3_24_#4189.png",
+  "base": "open"
+ },
+ "rien_b11_open_hook_up_036.png": {
+  "mask": "右脸/09 镰刀/skill3_24_#7621.png",
+  "open": "右脸/09 镰刀/skill3_24_#4189.png",
+  "base": "open"
+ },
+ "rien_b11_open_step_000.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_b11_open_step_006.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_b11_open_step_013.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ },
+ "rien_b11_open_step_020.png": {
+  "mask": "右脸/持柄与衔接/skill3_11.png",
+  "open": "右脸/持柄与衔接/skill3_11_#5428.png",
+  "base": "open"
+ }
+}

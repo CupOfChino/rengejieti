@@ -61,7 +61,11 @@ namespace RienPartner
         }
 
         // 原版会在部分标签的字符间插空格。占位符和图标槽被拆开后将无法恢复。
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(TextAddSpace),"AddSpace", new[] { typeof(Text) })]
+#else
         [HarmonyPatch(typeof(TextAddSpace),"TryAddSpacesToText")]
+#endif
         static class KeepSlots
         {
             static bool Prefix(Text __0)

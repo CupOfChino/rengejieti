@@ -15,6 +15,7 @@ using HarmonyLib;
 using MOD;
 using Newtonsoft.Json;
 using UnityEngine;
+using UnityEngine.Rendering;
 using BusCombat;
 using B = BusCombat.BattleStatus;
 using Rng = UnityEngine.Random;
@@ -30,6 +31,9 @@ namespace RienPartner
                 // 普通分镜有两套独立的人物轨。准备段的墨焰由 ReadyFlame 提供。
                 public string[] mask {get;set;}
                 public string[] open {get;set;}
+                public int[][] maskOffset {get;set;}
+                public int[][] openOffset {get;set;}
+                public int[] Offset(bool unmasked,int frame)=>(unmasked?openOffset:maskOffset)[frame];
                 public string[] Poses(bool unmasked)=>unmasked?open:mask;
                 public int hit {get;set;}
                 public int count {get;set;}
@@ -58,12 +62,27 @@ namespace RienPartner
             // 12 使用导入的人物层，工程没有精灵轨。冲步脚点按第 124..132 帧的位移对齐。
             static readonly int[] ReplicaStep={0,-2,-7,-15,-26,-39,-55,-69,-82};
             static void Drop(UnityEngine.Object o){if(o!=null)UnityEngine.Object.Destroy(o);}
+            // 分镜脱离角色层级绘制，使用目标对外的排序值。原生阵位和目标本体不用改，前排仍可遮住后排。
+            static (int layer,int order) Depth(SpriteRenderer target){
+                var depth=(target.sortingLayerID,target.sortingOrder);
+                for(var node=target.transform;node!=null;node=node.parent){
+                    if(!node.TryGetComponent(out SortingGroup group)||!group.enabled)continue;
+                    depth=(group.sortingLayerID,group.sortingOrder);
+                    if(group.sortAtRoot)break;
+                }
+                return depth;
+            }
+            static void Sort(SpriteRenderer r,(int layer,int order) depth,int offset){
+                if(r==null)return;
+                int n=Mathf.Clamp(depth.order+offset,short.MinValue,short.MaxValue);
+                if(r.sortingLayerID!=depth.layer)r.sortingLayerID=depth.layer;
+                if(r.sortingOrder!=n)r.sortingOrder=n;
+            }
             static SpriteRenderer Layer(SpriteRenderer root,string name,int order){
                 var go=new GameObject("Rien."+name);
                 go.layer=root.gameObject.layer;
                 var r=go.AddComponent<SpriteRenderer>();
-                r.sortingLayerID=root.sortingLayerID;
-                r.sortingOrder=root.sortingOrder+order;
+                Sort(r,Depth(root),order);
                 return r;
             }
             static Sprite SpriteOf(Texture2D t,Vector2 pivot,float ppu=100f)=>
@@ -170,7 +189,7 @@ namespace RienPartner
                 }
                 // 突刺的底片后景装刃光和靶闪，前景装墨，盖过运行时的锋线与尖光（7、8）。
                 bool pierce=RienTiming.Pierce(index);
-                var movie=Layer(actor,"clip",pierce?9:3);
+                var movie=Layer(anchor,"clip",pierce?9:3);
                 // 分镜本身在镜头平面上，阵位的旋转和缩放只作用于原生模型。
                 movie.transform.rotation=rotation;
                 var tex=ShowTexture();
@@ -187,12 +206,12 @@ namespace RienPartner
                 Task impact=null;
                 try{
                     if(RienTiming.Slash(index)>=0){
-                        cut=Layer(actor,"diagonal",4);cut.sprite=CutArt();cut.enabled=false;
+                        cut=Layer(anchor,"diagonal",4);cut.sprite=CutArt();cut.enabled=false;
                     }
                     bool flip=launch?side<0:handoff||side==0?currentSide>0:RienMoves.Flip(RienMoves.Side(StartX(index,clip),1),side);
-                    if(StrikeLight.Supports(index))light=new StrikeLight(actor,index);
+                    if(StrikeLight.Supports(index))light=new StrikeLight(anchor,index);
                     if(space)rift=RienRift.Create();
-                    else if(crossing!=null)flash=new ContactFlash(actor,RienTiming.Pierce(index));
+                    else if(crossing!=null)flash=new ContactFlash(anchor,RienTiming.Pierce(index));
                     if(launch)fx.Launching=true;
                     movie.flipX=flip;
                     for(int j=0;j<rings;j++){
@@ -204,6 +223,8 @@ namespace RienPartner
                     bool split=!launch;
                     var pivot=new Vector2((launch?ReadyFlame.FootX(index==11):clip.x)/800f,1-clip.y/480f);
                     float ppu=288f/(480f*unit);
+                    const int resolution=4;
+                    var frameOrigin=clip.wide?new Vector2(336,160):new Vector2(pivot.x*480,(1-pivot.y)*288);
                     // 与编辑器的 body 锚点一致。目标胸口不动，人物和望继续沿用脚点与原比例。
                     float zoom=clip.zoom*(beats.Length==1&&RienTiming.SingleThrust(index,0)?1.16f:1);
                     var fxPivot=pivot+Vector2.up*(93f/480f*(1f-1f/zoom));
@@ -211,8 +232,8 @@ namespace RienPartner
                     if(split){
                         if(poses==null||poses.Length!=clip.count)throw new InvalidDataException("人物轨 "+index);
                         // 两层特效和人物使用同一翻转，人物脚点单独按世界坐标定位。
-                        rear=Layer(actor,pierce?"thrust-light":"ink-back",1);
-                        person=Layer(actor,"pose",2);
+                        rear=Layer(anchor,pierce?"thrust-light":"ink-back",pierce?1:-1);
+                        person=Layer(anchor,"pose",0);
                         // 所有分镜的人物沿用原生待机材质和染色。前后两层特效仍用各自材质。
                         person.sharedMaterial=actor.sharedMaterial;
                         person.color=actor.color;
@@ -224,7 +245,7 @@ namespace RienPartner
                     // 横扫的靶闪独立于墨迹和刃弧。与其余两层共用同一帧纹理。
                     bool sweep=RienTiming.Sweep(index);
                     if(sweep){
-                        spark=Layer(actor,"sweep-hit",4);
+                        spark=Layer(anchor,"sweep-hit",4);
                         spark.flipX=flip;
                         spark.transform.rotation=rotation;
                         spark.transform.position=aim;
@@ -296,14 +317,16 @@ namespace RienPartner
                                 point=destination;
                                 movie.flipX=person.flipX=rear.flipX=flip=side>0;
                             }
-                            string name=split?body.Poses(open)[poseFrame]:null;
+                            bool unmasked=index!=10&&open;
+                            string name=split?body.Poses(unmasked)[poseFrame]:null;
                             if(split&&name!=previousPose){
                                 using var source=Open("poses."+name);
                                 using var block=new BinaryReader(source);
-                                if(!ImageConversion.LoadImage(bodyTex,block.ReadBytes(checked((int)source.Length)),false)||
-                                    bodyTex.width!=(clip.wide?672:480)||bodyTex.height!=(clip.wide?336:288))throw new InvalidDataException(name);
-                                if(person.sprite==null)person.sprite=clip.wide?
-                                    SpriteOf(bodyTex,new Vector2(.5f,1-160f/336f),ppu):StageLayer(bodyTex,0,pivot,ppu);
+                                // 人物轨保留约 442 像素身高。裁掉透明边缘，贴图尺寸会随姿势变化。
+                                Drop(person.sprite);
+                                if(!ImageConversion.LoadImage(bodyTex,block.ReadBytes(checked((int)source.Length)),false))
+                                    throw new InvalidDataException(name);
+                                person.sprite=SpriteOf(bodyTex,new Vector2(.5f,.5f),ppu*resolution);
                                 previousPose=name;
                             }
                             actor.forceRenderingOff=true;
@@ -347,7 +370,16 @@ namespace RienPartner
                         if(person!=null){
                             person.flipX=flip;
                             person.transform.rotation=rotation;
-                            person.transform.position=clip.wide?fx.Eye:feet-right*(sourceX*horizontal);
+                            if(anchor!=null){
+                                var depth=Depth(anchor);
+                                Sort(person,depth,0);Sort(movie,depth,pierce?9:3);
+                                Sort(rear,depth,pierce?1:-1);Sort(spark,depth,4);Sort(cut,depth,4);
+                            }
+                            var trim=body.Offset(index!=10&&open,poseFrame);
+                            float dx=(trim[0]+bodyTex.width*.5f)/resolution-frameOrigin.x;
+                            float dy=frameOrigin.y-(trim[1]+bodyTex.height*.5f)/resolution;
+                            person.transform.position=(clip.wide?fx.Eye:feet-right*(sourceX*horizontal))
+                                +(right*(flip?-dx:dx)+up*dy)/ppu;
                         }
                         if(cut!=null)PaintCut(cut,index,local,facing,mark+up*(height*.52f),rotation,height);
                         var chest=aim+up*(height*.52f);

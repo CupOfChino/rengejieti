@@ -118,7 +118,7 @@ if ($LASTEXITCODE -ne 0) {throw '生成里恩战斗数据失败'}
 # 旧头像仍占原来的编辑器序号。新剧情头像追加在旧贴图之后，避免改变物品、技能和场景的资源 ID。
 $portraitFiles=@(Get-ChildItem -LiteralPath $head -File -Filter 'rien_prologue_*.png' | Sort-Object Name | ForEach-Object { 'HeadIcon/'+$_.Name })
 $textureOrder=@('Charator',"HeadIcon/$($profile.portrait).png",'ItemIcon','MythologicalObj','BuffIcon','SkillIcon','SceneTexture')+$portraitFiles
-& "$mods/跑团伙伴/tools/sync_editor_textures.ps1" -ProjectPath $project -TextureFolders $textureOrder
+& "$mods/跑团伙伴/tools/sync_editor_textures.ps1" -Managed $managed -ProjectPath $project -TextureFolders $textureOrder
 
 $dotnet=Join-Path (Split-Path -Parent $mods) 'tools-external/dotnet'
 $compiler=Join-Path $dotnet 'sdk/8.0.425/Roslyn/bincore/csc.dll'
@@ -130,6 +130,19 @@ foreach ($folder in $managed,$BepInEx) {
     $compilerArgs+=@(Get-ChildItem -LiteralPath $folder -File -Filter '*.dll' | Where-Object Name -ne '0Harmony20.dll' | ForEach-Object { "-r:$($_.FullName)" })
 }
 $compilerArgs+=@(Get-ChildItem -LiteralPath $hd -Filter '*.png' -File | Sort-Object Name | ForEach-Object { "-resource:$($_.FullName),Rien.HD.$($_.Name)" })
+# 存档按 UniqueKey 派生的编号读物品。仅索引这次打包的物品表，以便首次读档时按需载入。
+$itemKeys=[ordered]@{}
+foreach($file in Get-ChildItem -LiteralPath "$project/Assets/Resources/Config/Game/Item" -File -Filter '*.txt' | Sort-Object Name){
+    $text=[IO.File]::ReadAllText($file.FullName)
+    $item=($text -replace '(?m)^(\s*)(\d+)(?=\s*:)', '$1"$2"' | ConvertFrom-Json -AsHashtable -Depth 128).Data.value
+    if([string]$item.ItemId -cne $file.BaseName){throw "里恩物品表号不匹配 $($file.Name)"}
+    if(!$item.UniqueKey){continue}
+    if($itemKeys.Values -ccontains $item.UniqueKey){throw "里恩物品键重复 $($item.UniqueKey)"}
+    $itemKeys[$file.BaseName]=$item.UniqueKey
+}
+if(!$itemKeys.Count){throw '里恩物品索引为空'}
+[IO.File]::WriteAllText("$build/item-keys.json",(ConvertTo-Json -InputObject $itemKeys -Compress),[Text.UTF8Encoding]::new($false))
+$compilerArgs+="-resource:$build/item-keys.json,Rien.ItemKeys.json"
 $compilerArgs+="-resource:$root/resource/屋顶/战前/S950B.json,Rien.Roof.S950B.json"
 $compilerArgs+="-r:$mods/巴士战斗框架/plugins/BusCombat.dll"
 foreach($pose in Get-ChildItem -LiteralPath "$root/resource/sd/左脸/面具演出" -Filter '*.png' -File | Sort-Object Name){

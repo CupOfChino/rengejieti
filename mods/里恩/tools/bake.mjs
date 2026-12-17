@@ -15,14 +15,15 @@ const feet=await read(path.join(dir,'pose-pivots.json'));
 // 原版 1347 / 1348 同姿势对照。分镜的位移、命中和望锚点共用。
 const forms=await read(path.join(root,'tools/pose-forms.json'));
 await fs.mkdir(path.join(root,'temp'),{recursive:true});
+const posesOnly=process.argv.includes('--poses');
 const readyOnly=process.argv.includes('--ready');
-const parent=path.join(root,'temp',...(readyOnly?['Furioso就绪核对']:[]));
+const parent=path.join(root,'temp',...(posesOnly?['可直接删除']:[]),...(readyOnly?['Furioso就绪核对']:[]));
 await fs.mkdir(parent,{recursive:true});
 const out=await fs.mkdtemp(path.join(parent,'里恩分层-'));
 console.log('输出',out);
 const installed=path.join(root,'resource/战斗/演出');
 const previous=await read(path.join(installed,'sequence.json'));
-const rebuild=process.argv.includes('--full');
+const rebuild=process.argv.includes('--full')||posesOnly;
 const poses=path.join(out,'poses');
 await fs.mkdir(poses);
 const saved=new Set();
@@ -49,15 +50,30 @@ const wideIds=new Set([7,8,17,18,19,21,23,27,29,37,38,39]);
 if(wideOnly&&(readyOnly||selected||rebuild))throw Error('单独使用 --long-poses');
 if(selected?.some(i=>!pick[i])||selected&&readyOnly)throw Error('分镜编号错误');
 const js=(await fs.readFile(path.join(editor,'animation.mjs'),'utf8')).replace(/^export /gm,'');
-async function bake(data,frames,side,count,other,images,paired,primary,ready=false,attack=null,wide=false){
+async function bake(data,frames,side,count,other,images,paired,primary,ready=false,attack=null,wide=false,originalPose=primary){
  const cache=new Map(),drawing=document.createElement('canvas');
  // 同一张透明帧上下分别存后景和前景。人物按姿势单独导出，两套共用同一条特效时间轴。
  // 横扫的第三排是独立靶闪。主弧连同墨迹随人移动，靶闪仍钉在命中处。
  const separate=attack?.sweep;
  drawing.width=ready?360:480;drawing.height=separate?864:paired?drawing.width*1.2:288;
  const body=document.createElement('canvas'),people=[];
- body.width=wide?672:480;body.height=wide?336:288;
- const person=body.getContext('2d');
+ // 人物按接近待机原图的采样率绘制，特效仍走原画布。只保存可见矩形，保留裁剪前的脚点。
+ const resolution=4;
+ body.width=(wide?672:480)*resolution;body.height=(wide?336:288)*resolution;
+ const tile=document.createElement('canvas');
+ const trim=()=>{
+  const w=body.width,h=body.height,pixels=person.getImageData(0,0,w,h).data;
+  let x=w,y=h,r=-1,b=-1;
+  for(let j=0,k=3;j<h;j++)for(let i=0;i<w;i++,k+=4)if(pixels[k]){
+   if(i<x)x=i;if(i>r)r=i;if(j<y)y=j;b=j;
+  }
+  if(r<0)x=y=r=b=0;
+  x=Math.max(0,x-2);y=Math.max(0,y-2);
+  tile.width=Math.min(w,r+3)-x;tile.height=Math.min(h,b+3)-y;
+  tile.getContext('2d').drawImage(body,-x,-y);
+  return [tile.toDataURL().split(',')[1],x,y];
+ };
+ const person=body.getContext('2d',{willReadFrequently:true});
  const ctx=drawing.getContext('2d');
  const imported=new Map(data.imported.map(a=>[a.id,a]));
  const origin=(key)=>{
@@ -163,7 +179,7 @@ async function bake(data,frames,side,count,other,images,paired,primary,ready=fal
    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,g.canvas.width,h);g.scale(ready ? .45 : .6,ready ? .45 : .6);
   };
   if(primary)begin(ctx,drawing.height);
-  if(paired)begin(person,body.height);
+  if(paired){begin(person,body.height);person.scale(resolution,resolution);}
   // 这三层含有具体形态的人物。用本次出手的角色轨取影，不能烘进共用特效。
   const trailPose=async (sample,alpha,shift=0)=>{
    const ghost=frames[sample];
@@ -207,7 +223,7 @@ async function bake(data,frames,side,count,other,images,paired,primary,ready=fal
     if(f>=count&&!trail)continue;
     const t=(trail&&f>settle?settle+(f-settle)*(count-settle)/(count+extra-settle):f)/30;
     if(!pose(l,t,pos[l.side]))continue;
-    if(echo&&!primary){
+    if(echo&&!originalPose){
      for(const lag of [2,4]){
       const prev=frames[Math.max(14,f-lag)];
       if(!prev||Math.abs(prev.pivot.x-actor.pivot.x)*scale<23)continue;
@@ -253,7 +269,7 @@ async function bake(data,frames,side,count,other,images,paired,primary,ready=fal
    ctx.restore();
   }
   if(primary)show.push(drawing.toDataURL().split(',')[1]);
-  if(f<count&&paired&&!ready)people.push(body.toDataURL().split(',')[1]);
+  if(f<count&&paired&&!ready)people.push(trim());
   cache.clear();
  }
  // 只给循环用的透明墨焰做首尾过渡，人物不参与。预乘透明度混合，运行时仍只读一张纹理。
@@ -356,6 +372,7 @@ try{
  for(const [ix,key]of pick.entries()){
   const wide=wideIds.has(ix);
   if(wideOnly&&!wide){manifest.push(previous[ix]);continue;}
+  if(posesOnly&&(ix===11||ix===12)){manifest.push(previous[ix]);continue;}
   if(readyOnly&&ix!==11&&ix!==12)continue;
   if(selected&&!selected.includes(ix)){
    if(previous[ix]?.key!==key)throw Error('未生成 '+key);
@@ -446,7 +463,7 @@ try{
   // 换面只有一条从戴到摘的角色轨，另存前后景，避免人物换成特效材质。
   const reuse=transition&&!rebuild&&prev?.key===key&&prev.count===count&&prev.mask?.length===count&&prev.track?.length===count;
   if(reuse){
-   meta.mask=prev.mask;
+   meta.mask=prev.mask;meta.maskOffset=prev.maskOffset;
    meta.track=prev.track;
    for(const id of new Set(meta.mask)){
     if(!/^[0-9a-f]{20}\.png$/.test(id))throw Error('转场人物索引错误');
@@ -492,15 +509,17 @@ try{
     frames.push(frame);
   }
   // 换人不重复传输整条特效素材。
-  const project=primary?d:{actors:d.actors,layers:d.layers.filter(l=>l.asset==='import-rien-b4-cross_thrust-echo'),imported:d.imported.flatMap(a=>a.id==='import-rien-b4-cross_thrust-echo'?[a]:/-backcut-echo$|-crossing_cleave-ghost$/.test(a.id)?[{id:a.id}]:[])};
+  const project=primary&&!posesOnly?d:{actors:d.actors,layers:d.layers.filter(l=>l.asset==='import-rien-b4-cross_thrust-echo'),imported:d.imported.flatMap(a=>a.id==='import-rien-b4-cross_thrust-echo'?[a]:/-backcut-echo$|-crossing_cleave-ghost$/.test(a.id)?[{id:a.id}]:[])};
   // 原片帧号。突刺在运行时另有蓄力和穿越停顿，不能直接使用播放帧号。
   const bladeHits={1:[16],2:[15],3:[17,19,24],5:[33],6:[14],7:[11,19],15:[5,10,14],16:[17],17:[9,18],19:[11,15,18],20:[2,43],21:[15],23:[7,18],24:[19],27:[13,16],29:[7,35],32:[17,32],34:[14],36:[10],39:[10,22]};
   const attack=primary&&meta.hit>=0?{sweep:ix===0||ix===4,zoom:meta.zoom,inkFrames:meta.inkFrames,lastHit:a.contacts.at(-1)?.frame??meta.hit,bladeHits:bladeHits[ix]}:null;
   const output=await exportFrames([wideOnly?{actors:d.actors,layers:[],imported:[]}:project,
-    frames,side,count,other,images,paired||transition,primary&&!wideOnly,false,wideOnly?null:attack,wide]);
+    frames,side,count,other,images,paired||transition,primary&&!wideOnly&&!posesOnly,false,wideOnly||posesOnly?null:attack,wide,primary]);
   if(paired||transition){
     meta[variant]=[];
-    for(const image of output.people){
+    const offsets=meta[variant+'Offset']=[];
+    for(const [image,x,y] of output.people){
+     offsets.push([x,y]);
       const raw=Buffer.from(image,'base64');
       const id=createHash('sha256').update(raw).digest('hex').slice(0,20)+'.png';
       if(!saved.has(id)){await fs.writeFile(path.join(poses,id),raw,{flag:'wx'});saved.add(id);}
@@ -510,9 +529,10 @@ try{
   }
   if(!primary)continue;
   meta.track=output.track;
-  if(wideOnly){
+  if(wideOnly||posesOnly){
    if(prev.key!==key||meta.hit!==prev.hit||JSON.stringify(meta.track)!==JSON.stringify(prev.track))
     throw Error('原脚点或时序不一致 '+key);
+    if(posesOnly)console.log('人物',ix,key);
    continue;
   }
   if(readyOnly&&JSON.stringify(meta)!==JSON.stringify(prev))throw Error('准备动作的时间或轨迹有变，请全量重建 '+key);

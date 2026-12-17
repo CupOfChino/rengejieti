@@ -10,7 +10,7 @@ def table(folder,key,mod=root):
 def count(folder,expected):
  assert {int(p.stem) for p in (root/cfg/folder).glob('886*.txt')}==set(expected),folder
 for folder,keys in [('Item',range(886111,886120)),('Buff',[i for i in range(886151,886170) if i not in (886155,886159,886160,886161,886162)]+list(range(886171,886180))),('Trait',range(886141,886150)),('BattleSkill',range(886121,886134)),('MythicalItem',[886111])]:
- extra={'Item':[886361,886362],'MythicalItem':[886361],'Buff':[886180,*range(886310,886320),*range(886350,886354),886356],'Trait':[*range(886340,886350),886354,886355,886363],'BattleSkill':[886134,*range(886321,886334)]}
+ extra={'Item':[886361,886362],'MythicalItem':[886361],'Buff':[886180,*range(886310,886320),*range(886350,886354),886356,886357],'Trait':[*range(886340,886350),886354,886355,886363],'BattleSkill':[886134,*range(886321,886334)]}
  count(folder,[*keys,*extra.get(folder,[])])
 profile=read(root/'resource/伙伴.json')
 assert profile['text']['profession'][0]=='神谕代行者'
@@ -232,7 +232,18 @@ import hashlib
 for file in files:
  b=(directory/'poses'/file).read_bytes()
  assert file==hashlib.sha256(b).hexdigest()[:20]+'.png'
- assert b[16:24]==(672 if file in wide else 480).to_bytes(4,'big')+(336 if file in wide else 288).to_bytes(4,'big')
+ assert 0 < int.from_bytes(b[16:20],'big') <= 672*4 and 0 < int.from_bytes(b[20:24],'big') <= 336*4
+for a in sequence:
+ for form in poses:
+    if form not in a: continue
+    offsets=a[form+'Offset']
+    assert len(offsets)==len(a[form])
+    w,h=(672,336) if a.get('wide') else (480,288)
+    for file,(x,y) in zip(a[form],offsets):
+        with (directory/'poses'/file).open('rb') as f:
+            f.seek(16)
+            assert 0<=x<=w*4-int.from_bytes(f.read(4),'big')
+            assert 0<=y<=h*4-int.from_bytes(f.read(4),'big')
 audio=read(root/'resource/voice-subtitles.json')['lines']
 voices={c['id']:c for c in audio if c['file'].startswith('01 ')}
 for i in [3,4,5,*range(10,19),22,23,31,32,35]:
@@ -291,6 +302,6 @@ for key in sorted(tracks):
  for cue in sheet['cues']:
     assert (root/'resource/sound'/cue['file']).is_file(),(key,cue['file'])
 print(f"音频 {len(audio)} 个，自动播报 17 个触发编号，编辑器 {len(profile['skills'])} 条音轨入口。")
-print('数据核对通过，27 项公共状态，24 项原有里恩状态和 15 项屋顶专属状态，13 个独立技能图标，4 条期限，全部已收录风味，28 个武器动作，%d 份底片，%d 帧，%d 张独立人物。'%(len(sequence),frames,len(files)))
+print('数据核对通过，27 项公共状态，24 项原有里恩状态和 16 项屋顶专属状态，13 个独立技能图标，4 条期限，全部已收录风味，28 个武器动作，%d 份底片，%d 帧，%d 张独立人物。'%(len(sequence),frames,len(files)))
 from verify_roof import verify
 verify(root,cfg,read,table)

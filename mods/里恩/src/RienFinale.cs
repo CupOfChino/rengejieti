@@ -16,6 +16,7 @@ namespace RienPartner
         sealed class FinaleState
         {
             public BattleRole Lead;
+            public DuelBoard Board;
             public string Name;
             public Sprite Still;
             public bool Flip;
@@ -34,6 +35,14 @@ namespace RienPartner
         [HarmonyPatch(typeof(BattleFightContent),"CheckFightOver",new[]{typeof(bool),typeof(bool)})]
         static class RoofEnding
         {
+            static void Prefix(BattleFightContent __instance){
+                if(!__instance.IsFightOver&&Finales.TryGetValue(__instance,out var state)&&state.Lead?.IsDeath==true)
+#if DEP_CURRENT
+                    BattleFightContent.ServerSetBattleCurrentResult(__instance.Key,EFightResult.EnemeyWin);
+#else
+                    __instance.CurrentResult=EFightResult.EnemeyWin;
+#endif
+            }
             static void Postfix(BattleFightContent __instance,ref Task __result){
                 if(Finales.TryGetValue(__instance,out var state))
                     __result=WaitForEnding(__result,__instance,state);
@@ -51,7 +60,11 @@ namespace RienPartner
             }
         }
         static bool Current(BattleFightContent fight,FinaleState state)=>
+#if DEP_CURRENT
+            BattleHelper.FightContent==fight&&BattleHelper.Record?.ModuleInfo?.ModuleKey==RoofModule&&
+#else
             BattleHelper.FightContent==fight&&BattleHelper.Record?.ModuleKey==RoofModule&&
+#endif
             !BattleHelper.GameOptionIsBreak&&Finales.TryGetValue(fight,out var s)&&s==state;
 
         sealed class EndingTrack

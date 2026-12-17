@@ -18,10 +18,11 @@ namespace RienPartner
     internal static partial class Rien
     {
         const int Blood=886310,Linked=886311,Crown=886312,Blade=886313,Fortune=886314,Alert=886315,
-            BossMask=886316,BossWound=886317,BossAddiction=886318,BossHermes=886319,BossOrder=886350,Daughter=RoofRules.Daughter;
+            BossHeart=886357,BossMask=886316,BossWound=886317,BossAddiction=886318,BossHermes=886319,BossOrder=886350,Daughter=RoofRules.Daughter;
         internal sealed class RoofBattle {
             public int Issued,Round,PhaseRound,LastFurioso,SecondSlots,SkillBits,Weapons,Hits,Debt,Stock=12,LinkBonus,StartClash=-1;
             public bool Open,Special,Addicted,HitMark,Kill,KillMark;
+            public int FinalRound=-1;
             public BattleRole Extra,SecondExtra;
             public readonly HashSet<BattleRole> Shared=new(),Saved=new(),Enlarged=new();
             public readonly HashSet<int> Own=new();
@@ -30,18 +31,31 @@ namespace RienPartner
             public bool EscapeWasOff;
         }
         static int Effective(BattleRole x,int id)=>!IsRoofBoss(x)?id:id switch{
-            Concealed=>BossMask,Wound=>BossWound,Hermes=>BossHermes,Addiction=>BossAddiction,
+            Heart=>BossHeart,Concealed=>BossMask,Wound=>BossWound,Hermes=>BossHermes,Addiction=>BossAddiction,
             >=Order and <=Order+3=>BossOrder+id-Order,_=>id};
-        // 跟队调查员使用 BattleNpcRole 与 NpcRoleData，须按 IsHeroNpc 判定。
-        static bool Investigator(BattleRole x)=>x?.Data!=null&&x.IsAlly&&!x.IsSummonRole&&
-            x.Data is not PartnerRoleData&&x.Data.RoleType!=ERoleType.Partner&&x is not BattleNpcRole{IsPartner:true}&&
+        // 编队收益包括正式伙伴。召唤物仍可接到指令，但不参与加槽、Malkuth 和存活判定。
+        static bool RoofMember(BattleRole x)=>x?.Data!=null&&x.IsAlly&&
+#if DEP_CURRENT
+            !x.IsNPCSummonRole&&
+#endif
+            !x.IsSummonRole;
+        // 只有认定良秀位时排除伙伴。跟队调查员可能使用 BattleNpcRole 与 NpcRoleData。
+        static bool Investigator(BattleRole x)=>RoofMember(x)&&
+            x.Data is not PartnerRoleData&&x.Data.RoleType!=ERoleType.Partner&&x.Data.ConfigData is not PartnerData&&
+#if !DEP_CURRENT
+            x is not BattleNpcRole{IsPartner:true}&&
+#endif
             (x.IsHero||x is BattleNpcRole{IsHeroNpc:true}||x.Data.RoleType==ERoleType.Investigator||x.Data is HeroRoleData);
         static BattleRole RoofActor(){
             var f=BattleHelper.FightContent;
+#if DEP_CURRENT
+            return f==null||BattleHelper.Record?.ModuleInfo?.ModuleKey!=RoofModule?null:f.CurWaveEnemies?.FirstOrDefault(IsRoofBoss);
+#else
             return f==null||BattleHelper.Record?.ModuleKey!=RoofModule?null:f.CurWaveEnemies?.FirstOrDefault(IsRoofBoss);
+#endif
         }
         static bool HasCompany(BattleRole x)=>BattleHelper.FightContent?.Allies.Any(y=>
-            y!=null&&RoofRules.Companion(x==y,y.IsSummonRole,Alive(y)&&Hp(y)>0))==true;
+            RoofRules.Companion(x==y,!RoofMember(y),Alive(y)&&Hp(y)>0))==true;
         const string CrownHpKey="rien.roof.malkuth.hp";
         static void ReleaseCrown(RoofBattle r,BattleRole y){
             if(r.Enlarged.Remove(y))y?.Data?.Hp?.RemoveMax(CrownHpKey);
@@ -52,27 +66,36 @@ namespace RienPartner
             await Set(x,y,Crown,r.Stock);
             if(r.Stock>0)Aura.Track(y);
             if(r.Stock<=0||!r.Enlarged.Add(y))return;
-            int before=Hp(y);
+            int before=Hp(y),limit=MaxHp(y);
             await y.Data.ChangeMaxValue(true,"15",CrownHpKey,extraAttr:ERoleExtraAttribute.CurrentHp);
             int gain=Math.Min(before+15,MaxHp(y))-Hp(y);
             if(gain>0)await Change(y,ERoleExtraAttribute.CurrentHp,gain);
+            Plugin.RoofLog($"Malkuth {y.Data.ConfigId} 共用 {r.Stock} 层，生命上限 {limit}→{MaxHp(y)}");
         }
         static async Task OpenRules(BattleRole x,State s){
             var r=s.Roof=new RoofBattle();
             // 装备事件只加上限，战斗初始的 433 点还需补齐双蛇杖的 5 点。
             if(MaxHp(x)==433)await x.Data.ChangeMaxValue(true,"5","rien.roof.staff",extraAttr:ERoleExtraAttribute.CurrentHp);
             if(MaxHp(x)==438&&Hp(x)==433)await Change(x,ERoleExtraAttribute.CurrentHp,5);
+#if DEP_CURRENT
+            await ReleaseLock(x);await x.Data.AddHpBottomLimit(Math.Min(Hp(x),MaskFloor(x)),LockKey);
+#else
             ReleaseLock(x);x.Data.AddHpBottomLimit(Math.Min(Hp(x),MaskFloor(x)),LockKey);
+#endif
             foreach(var skill in x.Data.RoleSkills)
                 if(skill.SkillValue._isExitMinMax)skill.SkillValue.SetMin(skill.SkillValue._baseValue);
             r.Own.Add(BossMask);
             if(s.Mistaken!=null){
                 r.EscapeWasOff=s.Mistaken.OffActionTypes.Contains(EBattleActionType.Escape);
                 await Set(x,s.Mistaken,Blood,1);
+#if DEP_CURRENT
+                await s.Mistaken.AddOffAction(EBattleActionType.Escape);
+#else
                 s.Mistaken.AddOffAction(EBattleActionType.Escape);
+#endif
             }
             bool solo=s.Mistaken!=null&&!HasCompany(s.Mistaken);
-            foreach(var y in BattleHelper.FightContent.Allies.Where(y=>RoofRules.Share(Investigator(y),y==s.Mistaken,solo)).ToArray()){
+            foreach(var y in BattleHelper.FightContent.Allies.Where(y=>RoofRules.Share(RoofMember(y),y==s.Mistaken,solo)).ToArray()){
                 r.Shared.Add(y);
                 await SetCrown(x,r,y);
             }
@@ -82,7 +105,11 @@ namespace RienPartner
             foreach(var y in s.Roof.Shared){ReleaseCrown(s.Roof,y);await Clear(y,Crown);}
             if(s.Mistaken!=null){
                 foreach(int key in new[]{Blood,Linked,Blade,Seat})await Clear(s.Mistaken,key);
+#if DEP_CURRENT
+                if(!s.Roof.EscapeWasOff)await s.Mistaken.RemoveOffAction(EBattleActionType.Escape);
+#else
                 if(!s.Roof.EscapeWasOff)s.Mistaken.RemoveOffAction(EBattleActionType.Escape);
+#endif
             }
             s.Roof=null;
         }
@@ -91,7 +118,11 @@ namespace RienPartner
             // 先记账再清除旧状态。血线和回合保底欠下的业也在本次换相一起转入。
             int fortune=RoofRules.Inherit(Layers(x,Karma),r.Debt);
             r.Debt=0;
+#if DEP_CURRENT
+            s.LockAt=-1;s.PendingWound=false;await ReleaseLock(x);
+#else
             s.LockAt=-1;s.PendingWound=false;ReleaseLock(x);
+#endif
             r.Open=true;r.PhaseRound=r.LastFurioso=r.SecondSlots=0;s.Bits=r.SkillBits=r.Weapons=0;
             foreach(var buff in x.Data.BuffList.ToArray()){
                 if(buff==null||r.Own.Contains(buff.Id)||buff.Id==Karma)continue;
@@ -100,6 +131,11 @@ namespace RienPartner
             await Clear(x,Karma);await Clear(x,BossMask);await Clear(x,BossHermes);
             for(int j=0;j<4;j++)await Clear(x,Order+j);
             await Set(x,x,Fortune,fortune);
+#if DEP_CURRENT
+            await x.Data.AddHpBottomLimit(RoofRules.DuelHp,LockKey);
+#else
+            x.Data.AddHpBottomLimit(RoofRules.DuelHp,LockKey);
+#endif
             await Set(x,x,Alert,1);await Set(x,x,BossWound,1);
             await GainHeart(x);
             if(Alive(s.Mistaken)){
@@ -107,7 +143,11 @@ namespace RienPartner
                 await Set(x,s.Mistaken,Linked,1);
             }
             for(int j=0;j<4;j++){
+#if DEP_CURRENT
+                await x.Data.RemoveTrait(886340+j,false);
+#else
                 await x.Data.RemoveTrait(886340+j);
+#endif
                 await TraitHelper.AddTrait(x.Data,(j<2?886348:886352)+j,false,false,false,false);
             }
             UpdateVersion(x,s);
@@ -141,7 +181,7 @@ namespace RienPartner
             int bless=Layers(x,Blessing);
             await Give(x,x,B.AttackLevelId,s.Stage+bless/3);await Give(x,x,B.DefenceLevelId,s.Stage);
             if(Layers(x,Heart)>0){
-                var (atk,strong)=Rules.HeartLayers(Hp(x),MaxHp(x));
+                var (atk,strong)=Rules.HeartLayers(Hp(x),MaxHp(x),boss:true);
                 await Give(x,x,B.AttackUpId,atk);await Give(x,x,Strong,strong);
             }
             await Give(x,x,B.DefenceLevelDownId,5);
@@ -159,7 +199,11 @@ namespace RienPartner
             }
             var lead=s.Mistaken;
             if(Alive(lead)){
+#if DEP_CURRENT
+                await lead.AddOffAction(EBattleActionType.Escape);
+#else
                 lead.AddOffAction(EBattleActionType.Escape);
+#endif
                 if(r.Open){
                     r.LinkBonus=Math.Min(5,Layers(x,Wound));
                     await Give(x,lead,B.AttackLevelId,r.LinkBonus);await Give(x,lead,B.DefenceLevelId,r.LinkBonus);

@@ -80,6 +80,7 @@ namespace RienPartner
         [HarmonyPatch(typeof(UIBattlePanel),"_OnClickBattleSkillSelectElement")]
         static class ChooseFurioso {
             static bool Prefix(BattleSkillSelectElement __0,ref Task __result){
+                if(Board is {} duel&&__0?.SkillData!=duel.Menu[0]){__result=Task.CompletedTask;return false;}
                 if(!FuriosoReserved(BattleHelper.BattleHeroInfo,__0?.SkillData?.Id??0))return true;
                 __0.SetMasked(true);
                 __result=Task.CompletedTask;
@@ -90,6 +91,7 @@ namespace RienPartner
         static class RepeatFurioso {
             static bool Prefix(){
                 var x=BattleHelper.BattleHeroInfo;
+                if(Board!=null)return false;
                 int id=x?.LastSkillRecord?.BattleSkillData?.Id??0;
                 if(!FuriosoReserved(x,id))return true;
                 _=PrefabSingleton<UIMsgHintPanel>.Instance.ShowPopup("行动不可用提示",needClick:false);
@@ -98,6 +100,16 @@ namespace RienPartner
         }
         [HarmonyPatch(typeof(BattleSkillSelectElement),nameof(BattleSkillSelectElement.SetSkillElement))]
         static class Stamp {
+#if DEP_CURRENT
+            static void Postfix(BattleSkillSelectElement __instance,SkillInfoElementData __1,ref Task<bool> __result){
+                if(Skill(__1?.Skill?.Id??0))__result=After(__result,__instance,__1.Skill);
+            }
+            static async Task<bool> After(Task<bool> original,BattleSkillSelectElement element,BattleSkillData skill){
+                var ready=await original;
+                if(!ready||element==null||element.SkillData!=skill)return ready;
+                Seal.Tag(element.Image_CheckSkillIcon,element.ImageSwitch_Bg?.transform as RectTransform,skill.Role??BattleHelper.BattleHeroInfo,skill);
+                return ready;
+#else
             static void Postfix(BattleSkillSelectElement __instance,SkillInfoElementData __1,ref Task __result){
                 if(Skill(__1?.Skill?.Id??0))__result=After(__result,__instance,__1.Skill);
             }
@@ -105,9 +117,14 @@ namespace RienPartner
                 await original;
                 if(element==null||element.SkillData!=skill)return;
                 Seal.Tag(element.Image_CheckSkillIcon,element.ImageSwitch_Bg?.transform as RectTransform,skill.Role??BattleHelper.BattleHeroInfo,skill);
+#endif
             }
         }
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(BattleHelper),nameof(BattleHelper.GetDiceChangeDetailList),new[]{typeof(BattleRole),typeof(EDiceValueType),typeof(int),typeof(DiceVariableData),typeof(CheckDetailAdditionalData)})]
+#else
         [HarmonyPatch(typeof(BattleHelper),nameof(BattleHelper.GetDiceChangeDetailList))]
+#endif
         static class ExtraDice {
             static void Postfix(BattleRole __0,List<CheckDetailData> __result){
                 if(__0?.Data==null||__result==null)return;
@@ -222,7 +239,11 @@ namespace RienPartner
                     a.Target!=null&&StatusDice.Current?.Contains(action.RollDice)==true)__result+=20;
             }
         }
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(BattleHelper),nameof(BattleHelper.UpdateDiceResultData),new[]{typeof(List<DiceResultData>),typeof(System.Func<DiceResultData,bool>),typeof(bool),typeof(bool),typeof(bool)})]
+#else
         [HarmonyPatch(typeof(BattleHelper),nameof(BattleHelper.UpdateDiceResultData))]
+#endif
         static class CheckAttack {
             [HarmonyPriority(Priority.First)]
             static void Prefix(List<DiceResultData> __0){
@@ -285,7 +306,11 @@ namespace RienPartner
             }
         }
         [HarmonyPatch(typeof(BattleActiveBehaviorData),nameof(BattleActiveBehaviorData.TriggeOptionEffect),
+#if DEP_CURRENT
+            new[]{typeof(EBattleSkillTrigger),typeof(ParamTransmitionData),typeof(DiceResultData)})]
+#else
             new[]{typeof(EBattleSkillTrigger),typeof(ParamTransmitionData)})]
+#endif
         static class Execute {
             static void Postfix(BattleActiveBehaviorData __instance,EBattleSkillTrigger __0,ref Task __result){
                 if(__0==EBattleSkillTrigger.ActionStart&&Mine(__instance.Self)&&Skill(__instance.BattleSkillData?.Id??0)){
@@ -299,7 +324,7 @@ namespace RienPartner
             await previous;
             var x=action.Self;
             var s=StateFor(x,true);
-            if(s==null||!Alive(x)||BattleHelper.GameOptionIsBreak)return;
+            if(s==null||!Alive(x)||Stopped(x)||BattleHelper.GameOptionIsBreak)return;
             if(s.Round!=BattleHelper.FightContent.Round)await StartRound(x,s);
             if(!Enemy(x,s.Target))await Retarget(x,s,true);
             // 普通攻击使用原生行动已确认的目标。指令标记独立结算，只锁定 Furioso 首段。
@@ -309,7 +334,7 @@ namespace RienPartner
             if(skill.Id>=Replica&&skill.Id<=Last&&(!s.Ready||s.Running))return;
             var a=new Strike{State=s,Skill=skill,Actor=x,Marked=Tagged(x,s,skill),Addicted=IsAddicted(x)};
             if(a.Finale&&a.Id!=Replica+s.Version)
-                a.Skill=x.Data.BattleSkills.Find(k=>k.Id==Replica+s.Version)??skill;
+                a.Skill=s.Roof!=null?RoofSkill(x,Replica+s.Version):x.Data.BattleSkills.Find(k=>k.Id==Replica+s.Version)??skill;
             int id=a.Id;
             int pattern=a.Pattern=id==Daughter?First+6+Rng.Range(0,3):id;
             int count=a.Finale?9:2+Rules.Tier(pattern),karma=Layers(x,s.Roof?.Open==true?Fortune:Karma);
@@ -397,7 +422,7 @@ namespace RienPartner
                         async Task ShowSegment(bool land){
                             // 仅本段演出和命中附效换人，不改写指令对象。
                             y=a.Target;
-                            if(!Alive(x)||!Enemy(x,y)||BattleHelper.GameOptionIsBreak||StateFor(x)!=s)return;
+                            if(!CanPlay(a)||!Enemy(x,y))return;
                             if(land&&a.WeakOrder&&CounterDice.Dice(action)?.Exists(d=>d?.Role==y&&
                                 d.OriginExtraAttr==ERoleExtraAttribute.Dodge)!=true)land=!await DodgeRoof(y);
                             if(land&&a.Clashed&&!a.WeakOrder&&!a.WonClash&&Rules.Tier(a.Pattern)==2){
@@ -413,22 +438,22 @@ namespace RienPartner
                             int side=chain?current:RienMoves.Entry(current,previousTarget==y,crossed||Aura.Crosses(first));
                             if(i!=0&&!chain)await Aura.Show(x,y,9,0,side,null,motion,first);
                             if(i==0&&a.Finale)await Aura.Show(x,y,open?11:12,0,side,null,motion);
-                            if(!Enemy(x,y)||BattleHelper.GameOptionIsBreak||StateFor(x)!=s)return;
+                            if(!CanPlay(a)||!Enemy(x,y))return;
                             if(!started&&!a.DodgeCounter)track=Sound.Track(x,a.Id,true);
                             started=true;
                             // 同一把武器从上个落脚点接下一式，前导只给受击反馈。
                             foreach(int lead in leads){
-                                if(!Enemy(x,y)||BattleHelper.GameOptionIsBreak||StateFor(x)!=s)return;
+                                if(!CanPlay(a)||!Enemy(x,y))return;
                                 await Aura.Show(x,y,lead,a.Rings,side,land?Aura.RecoilOnly:null,motion,chain:chain);
                                 chain=true;
                             }
-                            if(!Enemy(x,y)||BattleHelper.GameOptionIsBreak||StateFor(x)!=s)return;
+                            if(!CanPlay(a)||!Enemy(x,y))return;
                             var pair=roll.Dice.FirstOrDefault();
                             var trace=$"{a.Id} 第{i+1}/{a.Weapons.Length}段 {Rules.CheckName(w)} 分镜{clip} → {y.Data.Name} "+
                                 $"攻{DieText(pair?.SelfData)} 守{DieText(pair?.TargetData)}";
                             if(!land)Plugin.RecordSegment(trace+" MISS");
                             await Aura.Show(x,y,clip,a.Rings,side,
-                                land?()=>Enemy(x,y)?Hit(a,i,y,trace):Task.CompletedTask:null,motion,chain:chain,missed:!land);
+                                land?()=>CanPlay(a)&&Enemy(x,y)?Hit(a,i,y,trace):Task.CompletedTask:null,motion,chain:chain,missed:!land);
                             previousTarget=y;
                             previousClip=clip;
                             crossed=Aura.Crosses(clip);
@@ -450,7 +475,7 @@ namespace RienPartner
                     Aura.FaceTarget(x,idleFocus);
                 if(a.Finale){
                     await Clear(x,Shin);
-                    if(started){
+                    if(started&&!Stopped(x)){
                         s.Ready=false;s.Speech.Consume();s.Bits=0;
                         if(s.Roof is {} roof){
                             s.Used=true;roof.LastFurioso=roof.PhaseRound;roof.Weapons=roof.SkillBits=0;
@@ -481,21 +506,26 @@ namespace RienPartner
                 Flat=a.Flat-(s.Roof is {Open:false}?Rng.Range(1,3):0),Percent=a.CounterTarget!=null?Rules.Power[w]:Rules.Bonus(a.Pattern,w,a.Marked,index==8&&s.Roof==null,a.Addicted)};
             var record=new DamageSourceRecord{Source=x,BattleSkill=a.Skill,SourceType=DamageSourceRecord.EDamageSourceType.BattleSkill};
             var log=new BattleSkillEffectLogData{LogType=EBattleLogType.BattleSkill,EffectType=EBattleLogEffectType.Damage};
+#if DEP_CURRENT
+            int n=await BattleHelper.CalculationDamage(damage,x,y,extra);
+#else
             int n=BattleHelper.CalculationDamage(damage,x,y,extra);
+#endif
             int computed=n;
             // 先按正常末刀计算全额伤害，再独立乘 20%，不和各项增伤相抵。
             if(a.WeakOrder)n=Rules.Scale(n,100);
             else if(a.WeakFinish)n=Rules.Scale(n,200);
-            if(a.Weakened)n=Rules.CounterDamage(n);
+            if(a.Weakened)n=Rules.CounterDamage(n,s.Roof!=null);
             if(s.Roof!=null){
                 s.Roof.Hits++;
                 if(y==s.Target&&Layers(y,Mark)>0)s.Roof.HitMark=true;
             }else s.Done|=s.Stage==1&&a.Marked&&y==s.Target;
             int hp=Hp(y);
             await y.OnHit(x,Math.Max(0,n),damage,extra,record,log);
+            if(Stopped(x))return;
             if(a.Id==Daughter){await Give(x,y,Sinking,1);await Breath(x,1);}
             bool crit=extra.IsCritical;
-            Plugin.RecordSegment(trace+$" 命中 基础{extra.BaseDamage} 合计增伤{extra.BonusUnits/10m}% 计算后{computed} 送入受击{n} 末刀保底{a.WeakFinish} 反击削弱{(a.Weakened?80:0)}% "+
+            Plugin.RecordSegment(trace+$" 命中 基础{extra.BaseDamage} 合计增伤{extra.BonusUnits/10m}% 计算后{computed} 送入受击{n} 末刀保底{a.WeakFinish} 反击削弱{(a.Weakened?(s.Roof!=null?95:80):0)}% "+
                 $"暴击{crit} HP {hp}→{(y.Data==null?"离场":Hp(y).ToString())}");
             Task Sink(int count)=>Give(x,y,Sinking,count+(a.Finale&&a.Addicted?2:0));
             switch(w){

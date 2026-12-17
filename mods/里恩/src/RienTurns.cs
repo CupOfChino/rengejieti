@@ -66,13 +66,14 @@ namespace RienPartner
             if(!Alive(y)||n<=0)return;
             if(id>=B.TremorId&&id<=B.LastId){
                 if(x==y&&IsRoofBoss(y)&&StateFor(y)?.Roof is {} roof)roof.Own.Add(id);
+                if(id==Sinking&&IsAddicted(x))++n;
                 await B.Grant(x,y,id,n);return;
             }
             if(id<886151){for(int i=0;i<n&&Alive(y);i++)await y.AddBuff(x,id);return;}
             int cap=id==Blessing||id==Hermes?9:id==Fortune?200:id==Wound&&IsRoofBoss(y)?5:int.MaxValue;
             await Set(x,y,id,Math.Min(cap,Layers(y,id)+n));
         }
-        static Task GainHeart(BattleRole x)=>Mine(x)&&Alive(x)&&x.GetBuff(Heart)==null
+        static Task GainHeart(BattleRole x)=>Mine(x)&&Alive(x)&&x.GetBuff(Effective(x,Heart))==null
             ?Set(x,x,Heart,1):Task.CompletedTask;
         static Task Breath(BattleRole x,int n)=>Give(x,x,B.BreathId,n+(Layers(x,Heart)>0?1:0));
         internal enum MaskRescue { Available,Pending,Spent }
@@ -214,7 +215,11 @@ namespace RienPartner
         // 锁血和混乱共用转阶段流程。同回合两者都触发时，在回合末摘面，取消下回合的重复处理。
         static async Task RevealWound(BattleRole x,State s){
             s.PendingWound=false;s.LockAt=-1;
+#if DEP_CURRENT
+            await ReleaseLock(x);
+#else
             ReleaseLock(x);
+#endif
             if(!Alive(x)||!Wears(x,Mask)||Unmasked(x))return;
             await Clear(x,Concealed);
             await Set(x,x,Wound,1);
@@ -243,21 +248,36 @@ namespace RienPartner
         static void CheckLock(BattleRole x){
             if(!Alive(x)||!Wears(x,Mask)||!BattleHelper.IsInBattle)return;
             var s=StateFor(x,true);if(s==null)return;
+            if(Stopped(x))return;
             int old=s.Version;
             UpdateVersion(x,s);
             if(old!=s.Version)AnnounceReady(x,s);
             if(Layers(x,Concealed)==0||s.PendingWound||Hp(x)>MaskFloor(x))return;
             s.LockAt=BattleHelper.FightContent.Round;s.PendingWound=true;
+#if DEP_CURRENT
+            // 同一轮的生命下限已由开战时的血线锁生效。避免异步撤销后重挂留下空档。
+            if(x.Data.HpBottomLimit?.SourceKey!=LockKey)_=x.Data.AddHpBottomLimit(Hp(x),LockKey);
+#else
             if(x.Data.HpBottomLimit?.SourceKey==LockKey)x.Data.RemoveHpBottomLimit();
             x.Data.AddHpBottomLimit(Hp(x),LockKey);
+#endif
         }
         static int MaskFloor(BattleRole x)=>IsRoofBoss(x)?RoofRules.Floor(MaxHp(x)):Rules.Threshold(MaxHp(x));
+#if DEP_CURRENT
+        static async Task ReleaseLock(BattleRole x){
+            if(x.Data.HpBottomLimit?.SourceKey==LockKey)await x.Data.RemoveHpBottomLimit(LockKey);
+#else
         static void ReleaseLock(BattleRole x){
             if(x.Data.HpBottomLimit?.SourceKey==LockKey)x.Data.RemoveHpBottomLimit();
+#endif
         }
         static async Task Panic(BattleRole x){
             var rolls=Opposite(x).Where(t=>t.Data.IsHuman).Select(t=>new DiceResultData{
+#if DEP_CURRENT
+                Key=t.Key,CheckType=EDiceValueType.ExtraAttr,CheckId=(int)ERoleExtraAttribute.CurrentSan,
+#else
                 Role=t,CheckType=EDiceValueType.ExtraAttr,CheckId=(int)ERoleExtraAttribute.CurrentSan,
+#endif
                 OriginExtraAttr=ERoleExtraAttribute.CurrentSan,CheckValue=San(t)}).ToList();
             if(rolls.Count==0)return;
             await BattleHelper.UpdateDiceResultData(rolls);
@@ -271,7 +291,11 @@ namespace RienPartner
                 await ClearRoof(s);
             }
             if(s!=null&&Mine(x)&&Alive(x)&&Cleared(x))await EndRound(x,s,true);
+#if DEP_CURRENT
+            await ReleaseLock(x);
+#else
             ReleaseLock(x);
+#endif
             if(!IsRoofBoss(x)&&Wears(x,Mask)&&Alive(x)&&Hp(x)*100>MaxHp(x)*60){
                 await Clear(x,Addiction);
                 await Clear(x,Wound);await Set(x,x,Concealed,1);
@@ -341,7 +365,11 @@ namespace RienPartner
                         else if(x.GetBuff(Addiction)!=null)await Clear(x,Addiction);
                         RefreshPose(x);
                     }
+#if DEP_CURRENT
+                    if(Wears(x,Mask)&&Layers(x,Wound)==0)await x.Data.AddHpBottomLimit(Math.Min(Hp(x),MaskFloor(x)),LockKey);
+#else
                     if(Wears(x,Mask)&&Layers(x,Wound)==0)x.Data.AddHpBottomLimit(Math.Min(Hp(x),MaskFloor(x)),LockKey);
+#endif
                     if(IsRoofBoss(x))await OpenRoof(x);
                 }
                 if(trigger==EBuffTriggerType.BeforeRoundStart&&(Mine(x)||Wears(x,Mask)||Wears(x,Terminal)))
@@ -351,9 +379,14 @@ namespace RienPartner
         [HarmonyPatch(typeof(BattleFightContent),nameof(BattleFightContent.UninstallOnRestart))]
         static class Restart{
             static void Prefix(BattleFightContent __instance){
+                if(Finales.TryGetValue(__instance,out var last))last.Board?.Restore();
                 if(Fights.TryGetValue(__instance,out var states))
                     foreach(var x in states.Keys){
+#if DEP_CURRENT
+                        _=ReleaseLock(x);
+#else
                         ReleaseLock(x);
+#endif
                         if(states[x].Roof is {} r)foreach(var y in r.Shared)ReleaseCrown(r,y);
                         if(states[x].Roof?.EscapeWasOff==false)states[x].Mistaken?.RemoveOffAction(EBattleActionType.Escape);
                     }

@@ -21,7 +21,15 @@ namespace RienPartner
     {
         const string RoofModule="RIENBOSS",RoofLobby="RIENROOF",RoofScene="RIENASHES";
         const int RoofBoss=886301,Seat=886180;
+#if DEP_CURRENT
+        static bool IsRoofBoss(BattleRole x)=>x?.Data?.ConfigId==RoofBoss&&!x.IsAlly&&BattleHelper.Record?.ModuleInfo?.ModuleKey==RoofModule;
+#else
         static bool IsRoofBoss(BattleRole x)=>x?.Data?.ConfigId==RoofBoss&&!x.IsAlly&&BattleHelper.Record?.ModuleKey==RoofModule;
+#endif
+#if DEP_CURRENT
+        static string SelectedRoofModule=>Singleton<HallWorld>.HasInstance
+            ? Singleton<HallWorld>.Instance.CurrentModuleKey : BattleHelper.CurModuleConfig?.ModuleKey;
+#endif
         sealed class Reception { public bool Busy; }
         static readonly ConditionalWeakTable<ModuleRecordData,Reception> Arrivals=new();
 
@@ -35,6 +43,9 @@ namespace RienPartner
                 bool rise=key.StartsWith("rien_roof_rise",StringComparison.Ordinal);
                 bool fall=key.StartsWith("rien_roof_fall",StringComparison.Ordinal);
                 SceneMotion.Register(key,new SceneMotion.Drift{
+#if DEP_CURRENT
+                    MatchSortOrder=Array.IndexOf(RoofLayers,key)-18,
+#endif
                     Distance=key=="rien_roof_floor"?-.018f:fall?.16f:.12f,Frequency=.05f,HorizontalOnly=true,
                     VerticalWrap=rise?.03f:fall?-.15f:0,Ash=key=="rien_roof",OverlayOffset=RoofLayers.Length+6});
             }
@@ -50,7 +61,11 @@ namespace RienPartner
         static ModuleRecordData openingOwner;
         static BusCinema.EmblemWarmup openingPlates;
         static void PrepareOpening(ModuleRecordData record){
+#if DEP_CURRENT
+            if(record?.ModuleInfo?.ModuleKey!=RoofModule||openingOwner==record)return;
+#else
             if(record?.ModuleKey!=RoofModule||openingOwner==record)return;
+#endif
             DropOpening();
             openingOwner=record;
             openingPlates=new BusCinema.EmblemWarmup(BusCinema.Emblem.Proelium);
@@ -86,12 +101,20 @@ namespace RienPartner
         const string Spoiler="警告：本场战斗涉及边狱巴士9-50剧透，如果您不希望被剧透且想获得奖励，请选择直接完成剧本。";
         const string Tactics="本场战斗重点是让高速队友主动代替指令目标承受里恩的伤害，阻碍他完成指令，叠加业报。";
         static LocalizationKeyData RoofText(string s)=>new LocalizationKeyData{InputText=s};
+#if DEP_CURRENT
+        static bool InLobby(ModuleRecordData record)=>record!=null&&record==BattleHelper.Record&&record.ModuleInfo?.ModuleKey==RoofModule&&!BattleHelper.IsInBattle;
+#else
         static bool InLobby(ModuleRecordData record)=>record!=null&&record==BattleHelper.Record&&record.ModuleKey==RoofModule&&!BattleHelper.IsInBattle;
+#endif
         [HarmonyPatch(typeof(MOD_Entity_BaseRoom),nameof(MOD_Entity_BaseRoom.TriggerEnterRoomEvent))]
         static class Arrival {
             static void Postfix(MOD_Entity_BaseRoom __instance,ref Task __result){
                 var record=BattleHelper.Record;
+#if DEP_CURRENT
+                if(record?.ModuleInfo?.ModuleKey==RoofModule&&__instance.Config?.RoomKey==RoofLobby)
+#else
                 if(record?.ModuleKey==RoofModule&&__instance.Config?.RoomKey==RoofLobby)
+#endif
                     __result=After(__result,record);
             }
             static async Task After(Task prior,ModuleRecordData record){
@@ -110,7 +133,11 @@ namespace RienPartner
                             new ChangeAttrData(ERoleExtraAttribute.Parts,"500")});
                         if(!InLobby(record))return;
                         flags[SuppliesKey]="1";
+#if DEP_CURRENT
+                        await MonoSingleton<SaveManager>.Instance.AutoSave();
+#else
                         await Singleton<SaveManager>.Instance.AutoSave(true);
+#endif
                     }
                     if(InLobby(record))await RoomOptions();
                 }finally{state.Busy=false;}
@@ -166,28 +193,51 @@ namespace RienPartner
                         if(InLobby(record)&&!BattleHelper.GameOptionIsBreak)await RoomOptions();
                         return;
                     }
+#if DEP_CURRENT
+                    var completed=await new EnterFightOption{CustomBattleCotent=true,MonsterCfgIds=new List<int>{RoofBoss},
+                        BattleTriggerKeys=new List<BattleTriggerKeyData>(),BattleSceneKey=RoofScene}.EnterAndCaptureCompletion(BattleHelper.MapHero);
+                    if(record!=BattleHelper.Record||BattleHelper.GameOptionIsBreak)return;
+                    if(completed?.Result==EFightResult.HeroWin&&!completed.TechnicalFailure)await CompleteRoof(record);
+#else
                     await new EnterFightOption{CustomBattleCotent=true,MonsterCfgIds=new List<int>{RoofBoss},
                         BattleTriggerKeys=new List<BattleTriggerKeyData>(),BattleSceneKey=RoofScene}.Run(BattleHelper.MapHero);
                     if(record!=BattleHelper.Record||BattleHelper.GameOptionIsBreak)return;
                     if(Singleton<GameWorld>.Instance.FightResult==EFightResult.HeroWin)await CompleteRoof(record);
+#endif
                     else await RoomOptions();
                 }finally{state.Busy=false;ReleaseCinema();}
             }
         }
         [HarmonyPatch(typeof(UIShopPanel),nameof(UIShopPanel.SetOpenCameraFollow))]
         static class RoofShopCamera {
+#if DEP_CURRENT
+            static bool Prefix(UIShopPanel __instance)=>BattleHelper.Record?.ModuleInfo?.ModuleKey!=RoofModule||
+#else
             static bool Prefix(UIShopPanel __instance)=>BattleHelper.Record?.ModuleKey!=RoofModule||
+#endif
+#if DEP_CURRENT
+                __instance.ShopKey!=Pharmacy||(BattleHelper.MapHero!=null&&BattleHelper.MapVirtualCam!=null);
+#else
                 __instance.NowShopData?.ShopKey!=Pharmacy||(BattleHelper.MapHero!=null&&BattleHelper.MapVirtualCam!=null);
+#endif
         }
         static async Task CompleteRoof(ModuleRecordData record){
+#if DEP_CURRENT
+            if(record!=BattleHelper.Record||record?.ModuleInfo?.ModuleKey!=RoofModule)return;
+#else
             if(record!=BattleHelper.Record||record?.ModuleKey!=RoofModule)return;
+#endif
             // 存档停在结算前时，可安全重入。大厅自身按神话编号去重。
             if(BattleHelper.SceneHeroInfo.GetTraitData(Reunion)==null)
                 await new AddTraitOption{Id=Reunion}.Run(BattleHelper.MapHero);
             if(record!=BattleHelper.Record)return;
             Singleton<HallWorld>.Instance.AddMythicalItem(LostOracle);
             Flags()[VictoryKey]="1";
+#if DEP_CURRENT
+            await MonoSingleton<SaveManager>.Instance.AutoSave();
+#else
             await Singleton<SaveManager>.Instance.AutoSave(true);
+#endif
             if(record==BattleHelper.Record)
                 await new ModuleClearOption{Localization_Name=RoofText("再会"),
                     Localization_Des=RoofText("解锁神话装备「遗落的神谕」。获得特质「SaiKai（再会）」。")}.Run(BattleHelper.MapHero);
@@ -196,13 +246,21 @@ namespace RienPartner
         [HarmonyPatch(typeof(UIRoleSelectPanel),nameof(UIRoleSelectPanel.FreshCards))]
         static class HideRoofPartner {
             static void Prefix(UIRoleSelectPanel __instance){
+#if DEP_CURRENT
+                if(SelectedRoofModule==RoofModule)__instance.SelectedRoleDatas?.RemoveAll(OwnPartner);
+#else
                 if(BattleHelper.CurModule?.Key==RoofModule)__instance.SelectedRoleDatas?.RemoveAll(OwnPartner);
+#endif
             }
         }
         [HarmonyPatch(typeof(HallWorld),nameof(HallWorld.ALLRole),MethodType.Getter)]
         static class RoofRoster {
             static void Postfix(ref List<RoleLibraryData> __result){
+#if DEP_CURRENT
+                if(__result==null||SelectedRoofModule!=RoofModule||
+#else
                 if(__result==null||BattleHelper.CurModule?.Key!=RoofModule||
+#endif
                     !PrefabSingleton<UIRoleSelectPanel>.HasInstance||!PrefabSingleton<UIRoleSelectPanel>.Instance.IsOpen)return;
                 // 只过滤临时视图，切换剧本后伙伴库保持不变。
                 __result=__result.Where(role=>!OwnPartner(role)).ToList();
@@ -218,7 +276,11 @@ namespace RienPartner
         [HarmonyPatch(typeof(HallWorld),nameof(HallWorld.RoleFinishModuleCheck),new[]{typeof(RoleLibraryData)})]
         static class ReturnToRoof {
             static void Postfix(RoleLibraryData __0,ref bool __result){
+#if DEP_CURRENT
+                if(__result&&SelectedRoofModule==RoofModule&&__0?.BaseData?.GetTraitData(Reunion)!=null)__result=false;
+#else
                 if(__result&&BattleHelper.CurModule?.Key==RoofModule&&__0?.BaseData?.GetTraitData(Reunion)!=null)__result=false;
+#endif
             }
         }
         // 原生手动重开不传 fullState。只在屋顶重开时打开原生增益页，不修改回满状态和次数限制。
@@ -226,14 +288,26 @@ namespace RienPartner
         [HarmonyPatch(typeof(BattleFightContent),nameof(BattleFightContent.Install))]
         static class NoteRetry {
             static void Prefix(BattleFightContent __instance,bool __1){
+#if DEP_CURRENT
+                retryRoof=__1&&BattleHelper.Record?.ModuleInfo?.ModuleKey==RoofModule?__instance:null;
+#else
                 retryRoof=__1&&BattleHelper.Record?.ModuleKey==RoofModule?__instance:null;
+#endif
+#if DEP_CURRENT
+                if(BattleHelper.Record?.ModuleInfo?.ModuleKey==RoofModule)PrepareOpening(BattleHelper.Record);
+#else
                 if(BattleHelper.Record?.ModuleKey==RoofModule)PrepareOpening(BattleHelper.Record);
+#endif
             }
         }
         [HarmonyPatch(typeof(UIBattlePanel),nameof(UIBattlePanel.Open),new[]{typeof(bool)})]
         static class ExplainRetry {
             static bool Prefix(UIBattlePanel __instance,ref Task __result){
+#if DEP_CURRENT
+                if(retryRoof==null||retryRoof!=BattleHelper.FightContent||BattleHelper.Record?.ModuleInfo?.ModuleKey!=RoofModule)return true;
+#else
                 if(retryRoof==null||retryRoof!=BattleHelper.FightContent||BattleHelper.Record?.ModuleKey!=RoofModule)return true;
+#endif
                 var fight=retryRoof;retryRoof=null;
                 __result=ExplainThenOpen(__instance,fight);
                 return false;
@@ -247,7 +321,11 @@ namespace RienPartner
                 Plugin.RoofLog("重开战术提示");
                 await PrefabSingleton<UIMsgConfirmPanel>.Instance.ShowOpt(RoofText(Tactics),
                     RoofText("确定"),RoofText(""),null,null,activeCancel:false);
+#if DEP_CURRENT
+                if(BattleHelper.FightContent==fight&&BattleHelper.Record?.ModuleInfo?.ModuleKey==RoofModule)
+#else
                 if(BattleHelper.FightContent==fight&&BattleHelper.Record?.ModuleKey==RoofModule)
+#endif
                     await panel.Open(true);
                 // Install 自己等待 IsInBattleEnhanceSelect 关闭，再执行 BattleStart 和开场演出。
             }
@@ -277,6 +355,19 @@ namespace RienPartner
                 ()=>BattleHelper.FightContent==fight&&BattleHelper.IsInBattle&&!BattleHelper.GameOptionIsBreak,true);
         }
 
+        // 只在新建的敌方技能上覆盖说明，不修改伙伴、角色原始牌池或调查员的卡。
+        static BattleSkillData RoofSkill(BattleRole x,int id){
+#if DEP_CURRENT
+            var skill=new BattleSkillData{RoleKey=x.Key,Id=id};
+            skill.Reload(x.Key);
+#else
+            var skill=new BattleSkillData{Role=x,Id=id};
+            skill.Reload(x);
+#endif
+            if(id!=Daughter)skill.CoverList.Add(id+200);
+            return skill;
+        }
+
         [HarmonyPatch(typeof(BattleBaseAI),nameof(BattleBaseAI.OnSelectAction))]
         static class RoofAI {
             static bool Prefix(BattleBaseAI __instance,ref Task __result){
@@ -285,26 +376,51 @@ namespace RienPartner
                 var pool=Opposite(x).ToArray();
                 if(pool.Length==0)return true;
                 if(s.Roof==null)return true;
-                int id=RoofCard(x,s);
-                var skill=new BattleSkillData{Role=x,Id=id};
-                skill.Reload(x);
-                if(id!=Daughter)skill.CoverList.Add(id+200);
+                var skill=RoofSkill(x,RoofCard(x,s));
                 if(skill.Config==null)return true;
                 __result=Choose(x,s,skill,pool);return false;
             }
-            static async Task Choose(BattleRole x,State s,BattleSkillData skill,BattleRole[] pool){
+            internal static async Task Choose(BattleRole x,State s,BattleSkillData skill,BattleRole[] pool){
                 var slot=x.CurrentBehaviourData;
+#if DEP_CURRENT
+                await EquipTemporary(slot,skill.SourceKey,skill);
+#else
                 await slot.EquipSkill(skill);
+#endif
                 slot.ActionType=skill.Id==Counter?EBattleActionType.Skill:EBattleActionType.Attack;
+#if DEP_CURRENT
+                await skill.UpdateValidTargetSelectData(x);
+#else
                 skill.UpdateValidTargetSelectData(x);
+#endif
                 bool all=skill.Id>=Replica&&skill.Id<=Last;
                 slot.TargetSelectType=skill.Id==Counter?skill.Config.TargetSelectDatas[0].TargetType:all?ETargetSelect.Enemy_All:ETargetSelect.Enemy_Single;
+#if DEP_CURRENT
+                slot.TargetsKey.Clear();
+#else
                 slot.Targets.Clear();
+#endif
                 if(!s.Roof.Plans.Contains(slot))s.Roof.Plans.Add(slot);
+#if DEP_CURRENT
+                if(all){foreach(var target in pool)slot.TargetsKey.Add((target).Key);}
+#else
                 if(all){foreach(var target in pool)slot.Targets.Add(target);}
+#endif
+#if DEP_CURRENT
+                else if(skill.Id==Counter)slot.TargetsKey.Add((x).Key);
+#else
                 else if(skill.Id==Counter)slot.Targets.Add(x);
+#endif
+#if DEP_CURRENT
+                else if(skill.Id==Daughter&&pool.Contains(s.Mistaken))slot.TargetsKey.Add((s.Mistaken).Key);
+#else
                 else if(skill.Id==Daughter&&pool.Contains(s.Mistaken))slot.Targets.Add(s.Mistaken);
+#endif
+#if DEP_CURRENT
+                else slot.TargetsKey.Add((pool.Contains(s.Target)?s.Target:pool[Rng.Range(0,pool.Length)]).Key);
+#else
                 else slot.Targets.Add(pool.Contains(s.Target)?s.Target:pool[Rng.Range(0,pool.Length)]);
+#endif
                 RedirectRoof(x,s);
             }
         }

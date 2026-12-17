@@ -14,9 +14,17 @@ namespace RienPartner
     internal static partial class Rien
     {
         // 原杖只留在里恩的固定投影。读旧档只过滤可选列表，不删除大厅藏品。
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(HallWorld),nameof(HallWorld.AllMythicalItem),MethodType.Getter)]
+        static class PlayerProjections {
+            static void Postfix(ref List<MOD_Dynamic_MythicalItem> __result){
+                if(__result!=null)__result=__result.FindAll(i=>i?.Index!=Staff);
+            }
+#else
         [HarmonyPatch(typeof(HallWorld),nameof(HallWorld.GetMythicalItemList))]
         static class PlayerProjections {
             static void Postfix(List<MOD_Dynamic_MythicalItem> __result)=>__result?.RemoveAll(i=>i?.Index==Staff);
+#endif
         }
         [HarmonyPatch(typeof(HallWorld),nameof(HallWorld.AddMythicalItem))]
         static class PrivateStaff {
@@ -35,9 +43,18 @@ namespace RienPartner
         static bool AwakeReunion(BattleRole x)=>x?.GetTraitData(Reunion)?.CurrentState==ETraitState.Wake;
 
         // 技能、基础属性、理智和闪避走 WakeEvent 的三组原生奖励骰。自定义判定单列于 CommonExDice。
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(BattleHelper),nameof(BattleHelper.GetDiceChangeDetailList),new[]{
+            typeof(RoleData),typeof(EDiceValueType),typeof(int),typeof(DiceVariableData),
+            typeof(CheckDetailAdditionalData),typeof(BattleRole)})]
+        static class ReunionCustomDice {
+            static void Postfix(RoleData roleData,EDiceValueType __1,BattleRole runtimeRole,List<CheckDetailData> __result){
+                BattleRole __0=runtimeRole??roleData?.Role;
+#else
         [HarmonyPatch(typeof(BattleHelper),nameof(BattleHelper.GetDiceChangeDetailList))]
         static class ReunionCustomDice {
             static void Postfix(BattleRole __0,EDiceValueType __1,List<CheckDetailData> __result){
+#endif
                 if(__1!=EDiceValueType.Custom||__result==null||!AwakeReunion(__0))return;
                 var trait=__0.GetTraitData(Reunion);
                 if(__result.Exists(q=>q?.TraitData==trait))return;

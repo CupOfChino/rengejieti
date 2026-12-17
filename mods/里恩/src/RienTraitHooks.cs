@@ -21,8 +21,27 @@ namespace RienPartner
         [HarmonyPatch(typeof(UICharacterTraitInfoPanel), nameof(UICharacterTraitInfoPanel.Open))]
         static class BeforeOpen
         {
+#if DEP_CURRENT
+            static void Prefix(RoleData __0) => Rien.RetireLegacyTraits(__0);
+#else
             static void Prefix(BattleRole __0) => Rien.RetireLegacyTraits(__0?.Data);
+#endif
         }
+
+#if DEP_CURRENT
+        // 正式版详情页用另一套行组件。悬停、键盘选中也会刷新右栏，只在按钮点击后固定阅读。
+        [HarmonyPatch(typeof(UICharacterBaseTraitElement), "OnButtonClick")]
+        static class PageClick
+        {
+            static void Postfix(UICharacterBaseTraitElement __instance)
+            {
+                var trait = __instance.Trait;
+                if (!Own(trait)) return;
+                var owner = __instance.GetComponentInParent<UICharacterTraitInfoPanel>();
+                if (owner != null && owner.IsOpen) RienTraitReader.Open(owner, trait);
+            }
+        }
+#endif
 
         [HarmonyPatch(typeof(UICharacterTraitInfoElement), nameof(UICharacterTraitInfoElement.FreshData))]
         static class Bind

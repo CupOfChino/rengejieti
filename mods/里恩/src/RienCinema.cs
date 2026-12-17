@@ -100,6 +100,9 @@ namespace RienPartner
                 var track=CameraTrack(opening);
                 var lead=state.Mistaken?.Data?.Name??"调查员";
                 var team=fight.Allies.Where(Alive).Take(3).ToArray();
+#if DEP_CURRENT
+                if(boss)Plugin.RoofLog($"镜头已接入屋顶图层 {RoofLayers.Count(k=>SceneMotion.Find(k)!=null)}/{RoofLayers.Length}，雾层 {Enumerable.Range(1,6).Count(i=>SceneMotion.Find("rien_roof_fog"+i)!=null)}/6");
+#endif
                 if(opening)reel.Opening=TakeOpening();
                 reel.Load=CinemaImage;
                 reel.Duration=boss?track.duration:track.ShortLength;
@@ -180,7 +183,9 @@ namespace RienPartner
             // 对峙后淡回原生战场。纹章透出实际站位，玩家版从始至终不引用屋顶。
             if(fade<.5f){
                 if(boss){
-                    c.Shade(1);RoofBackdrop(c,t,frame);
+                    // 整张屋顶还在异步回填时，露出当前战场，不能先用全黑遮掉场景。
+                    if(SceneMotion.Find("rien_roof")!=null)c.Shade(1);
+                    RoofBackdrop(c,t,frame);
                     if(opening&&t>=41.7f){
                         for(int i=0;i<allies.Length;i++){
                             var model=allies[i].Model;

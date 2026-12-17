@@ -75,7 +75,7 @@ namespace RienPartner
             return action.IsAttackAction||action.IsThrowItemSkill||action.BattleSkillData?.Config?.NeedDamage==true;
         }
         static bool CanRespond(BattleRole x,BattleRole attacker){
-            return Mine(x)&&Alive(x)&&Alive(attacker)&&attacker.IsAlly!=x.IsAlly&&!x.IsUnableAct&&!x.IsGrabbed&&
+            return Mine(x)&&!Stopped(x)&&Alive(x)&&Alive(attacker)&&attacker.IsAlly!=x.IsAlly&&!x.IsUnableAct&&!x.IsGrabbed&&
                 !x.HaveRoleTag(ERoleTag.BeCharmed)&&!BattleHelper.GameOptionIsBreak;
         }
         static bool Available(BattleRole x,BattleRole attacker,out State s){
@@ -86,7 +86,11 @@ namespace RienPartner
         }
         static DiceResultData CombatDie(BattleRole x){
             const EExploreSkill skill=EExploreSkill.Combat;
+#if DEP_CURRENT
+            return new DiceResultData{Key=x.Key,CheckType=EDiceValueType.Skill,CheckId=(int)skill,
+#else
             return new DiceResultData{Role=x,CheckType=EDiceValueType.Skill,CheckId=(int)skill,
+#endif
                 OriginSkill=skill,CheckNameKey=skill.GetLocalizationKeyData(),IsSkillCompareDice=true,
                 CheckValue=BattleHelper.GetDiceCheckValue(x,skill,isCompareDice:true)};
         }
@@ -113,6 +117,7 @@ namespace RienPartner
             [HarmonyPriority(Priority.First)]
             static bool Prefix(BattleRole __0,BattleRole __1,ref Task __result){
                 var x=__0;var attacker=__1;var action=Rolling.Value;
+                if(Stopped(x)){__result=Task.CompletedTask;return false;}
                 if(action==null||attacker==null||action.Self!=attacker)return true;
                 // 只拦当前这次闪避引出的原生回击。技艺反击和预知整招结束后的解兔有自己的入口。
                 if(Wears(attacker,Staff)&&CounterDice.Dice(action)?.Exists(d=>d?.Role==x&&!d.IsNoRoll&&
@@ -221,7 +226,11 @@ namespace RienPartner
                 }
             }
         }
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(BattleActiveBehaviorData),nameof(BattleActiveBehaviorData.Run),new[]{typeof(Action<BattleActiveBehaviorData>)})]
+#else
         [HarmonyPatch(typeof(BattleActiveBehaviorData),nameof(BattleActiveBehaviorData.Run))]
+#endif
         static class ReturnStrike {
             static void Prefix(BattleActiveBehaviorData __instance){
                 if(__instance.BattleSkillData?.Id==Counter&&!Actions.TryGetValue(__instance,out _)&&Mine(__instance.Self)&&StateFor(__instance.Self) is {} s)
@@ -241,8 +250,13 @@ namespace RienPartner
         // 原技艺是无骰的自身技能。反击单独配置斗殴对闪避，不依赖手牌或修改原技艺。
         // 只进入 Run 的攻击窗口和分段流程，不重放手牌、消耗行动槽或改变角色的原行动。
         static async Task CounterAttack(Strike a){
+#if DEP_CURRENT
+            var skill=new BattleSkillData{RoleKey=a.Actor.Key};
+            InstallTemporary(skill,a.Actor,new BattleSkillTableData{
+#else
             var skill=new BattleSkillData{Role=a.Actor};
             skill.Install(new BattleSkillTableData{
+#endif
                 Id=Counter,Name=a.Skill.Config.Name,ActionType=EBattleActionType.Attack,SkillType=ESkillType.Attack,
                 NeedDice=true,DiceType=EDiceType.Normal,DiceCheckType=EDiceCheckType.OneByOne,
                 DiceConfig=new DiceCheckConfigData{
@@ -255,17 +269,29 @@ namespace RienPartner
                 }
             });
             var action=new BattleActiveBehaviorData{
+#if DEP_CURRENT
+                Key=a.Actor.Key,ActionType=EBattleActionType.Attack,TemporarySkillData=skill,BattleSkillDataSourceKey=skill.SourceKey,
+                TargetSelectType=ETargetSelect.Enemy_Single,TargetsKey=new List<string>{a.CounterTarget.Key}
+#else
                 Self=a.Actor,ActionType=EBattleActionType.Attack,BattleSkillData=skill,
                 TargetSelectType=ETargetSelect.Enemy_Single,Targets=new List<BattleRole>{a.CounterTarget}
+#endif
             };
             Actions.Add(action,a);
             try{await action.Run();}
             finally{Actions.Remove(action);}
         }
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(BattleActiveBehaviorData),nameof(BattleActiveBehaviorData.Run),new[]{typeof(Action<BattleActiveBehaviorData>)})]
+#else
         [HarmonyPatch(typeof(BattleActiveBehaviorData),nameof(BattleActiveBehaviorData.Run))]
+#endif
         static class CounterAction {
             [HarmonyPriority(Priority.Last)]
             static bool Prefix(BattleActiveBehaviorData __instance,ref Task __result){
+                if(Stopped(__instance.Self)){
+                    __result=__instance.ClearOnActionEnd();return false;
+                }
                 if(!Actions.TryGetValue(__instance,out var a)||a.CounterTarget==null)return true;
                 __result=Run(__instance,a);
                 return false;
@@ -279,8 +305,8 @@ namespace RienPartner
         // 普通闪避反击仅一段。技艺反击在防守判定后直接逐段对抗闪避。
         static async Task Respond(BattleRole x,State s,BattleRole attacker,Reply reply=null){
             if(!CanRespond(x,attacker)||StateFor(x)!=s)return;
-            var skill=x.Data.BattleSkills.Find(k=>k.Id==Counter);
-            if(skill==null)return;
+            var skill=s.Roof==null?x.Data.BattleSkills.Find(k=>k.Id==Counter):RoofSkill(x,Counter);
+            if(skill?.Config==null)return;
             int missingAtStart=s.Roof?.Weapons??s.Bits;
             await x.TriggerBuffs(EBuffTriggerType.StrickBackStart);
             try{
@@ -289,7 +315,12 @@ namespace RienPartner
                 if(!CanRespond(x,attacker)||StateFor(x)!=s)return;
                 var log=reply==null?BattleHelper.FightContent?.LogRecorder:null;
                 log?.AddBattleSkillEffectLog(new BattleSkillEffectLogData{LogType=EBattleLogType.BattleSkill,
+#if DEP_CURRENT
+                    EffectType=EBattleLogEffectType.StrickBack},BattleLogEffectArguments.Roles(
+                    new BattleLogRoleReference{RoleKey=x.Key},new BattleLogRoleReference{RoleKey=attacker.Key}));
+#else
                     EffectType=EBattleLogEffectType.StrickBack},x,attacker);
+#endif
                 // 防守失败仍出招，伙伴三段、屋顶两段。
                 var strike=new Strike{State=s,Actor=x,Skill=skill,CounterTarget=attacker,
                     DodgeCounter=reply==null,Weakened=reply!=null&&!reply.Held,
@@ -298,7 +329,11 @@ namespace RienPartner
                         Enumerable.Range(0,3).Select(_=>Rules.CounterWeapon(missingAtStart,Rng.value)).ToArray()};
                 await CounterAttack(strike);
                 if(log!=null&&BattleHelper.IsInBattle&&BattleHelper.FightContent?.LogRecorder==log&&PrefabSingleton<UIBattlePanel>.HasInstance)
+#if DEP_CURRENT
+                    await PrefabSingleton<UIBattlePanel>.Instance.ShowBattleLog(log.CommitBattleSkillLog(true));
+#else
                     await PrefabSingleton<UIBattlePanel>.Instance.ShowBattleLog(log.GetBattleSkillLog(withEffect:true));
+#endif
             }finally{
                 s.CounterFocus=null;
                 if(StateFor(x)==s&&Alive(x)&&Alive(s.Target)&&!s.Running)Aura.FaceTarget(x,s.Target);

@@ -111,6 +111,7 @@ namespace RienPartner
             if(IsRoofBoss(a)){
                 bool open=Unmasked(a);
                 bonus+=RoofRules.Bonus(open,guard,mark)+(mark?100:0);
+                if(step.Extra?.IsCritical==true&&IsAddicted(a))bonus+=250;
                 if(heart)bonus+=10*Math.Min(30,Math.Max(0,(San(a)-San(b))/2));
                 bonus-=open?250:150; // 伤口按形态只扣一次，不随层数叠加。
                 bonus-=100*Layers(a,DamageDown);
@@ -140,10 +141,21 @@ namespace RienPartner
             return Reduce(step,DamageStep.Calculate(n,0,PersonalBonus(step).Permille));
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch]
+        static class DiceHook{
+            static MethodBase TargetMethod()=>AccessTools.Method(AccessTools.Method(typeof(BattleHelper),
+                nameof(BattleHelper.CalculationDamage)).GetCustomAttribute<AsyncStateMachineAttribute>().StateMachineType,"MoveNext");
+#else
         [HarmonyPatch(typeof(BattleHelper),nameof(BattleHelper.CalculationDamage))]
         static class DiceHook{
+#endif
             [HarmonyPriority(Priority.Last)]
+#if DEP_CURRENT
+            static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> source,MethodBase __originalMethod){
+#else
             static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> source){
+#endif
                 var c=source.ToList();
                 int roll=c.FindIndex(i=>i.operand is MethodInfo m&&m.Name==nameof(BattleHelper.GetDiceResult));
                 int raw=c.FindIndex(Math.Max(0,roll+1),i=>i.Calls(AccessTools.Method(typeof(Mathf),nameof(Mathf.Abs),new[]{typeof(int)})));
@@ -153,10 +165,17 @@ namespace RienPartner
                 for(int i=0;i<c.Count;i++){
                     yield return c[i];
                     if(i!=raw&&i!=hp+2)continue;
+#if DEP_CURRENT
+                    foreach(string field in new[]{"source","target","damageData","addData"}){
+                        yield return new CodeInstruction(OpCodes.Ldarg_0);
+                        yield return new CodeInstruction(OpCodes.Ldfld,AccessTools.Field(__originalMethod.DeclaringType,field));
+                    }
+#else
                     yield return new CodeInstruction(OpCodes.Ldarg_1);
                     yield return new CodeInstruction(OpCodes.Ldarg_2);
                     yield return new CodeInstruction(OpCodes.Ldarg_0);
                     yield return new CodeInstruction(OpCodes.Ldarg_3);
+#endif
                     yield return new CodeInstruction(OpCodes.Call,AccessTools.Method(typeof(Rien),i==raw?nameof(Raw):nameof(Lethal)));
                 }
             }
@@ -167,6 +186,7 @@ namespace RienPartner
                 var x=__instance.Role;
                 if(IsRoofBoss(x)){
                     if(Layers(x,Heart)>0)__result+=50;
+                    if(IsAddicted(x))__result+=25;
                     if(StateFor(x)?.Roof?.Special==true)__result+=250;
                     return;
                 }
@@ -233,7 +253,8 @@ namespace RienPartner
                     int slots=state.CountersSet?state.CounterSlots:CountCounters(x);
                     if(slots>0)__0=(uint)Rules.FinalCounterDamage((int)Math.Min(int.MaxValue,__0),slots);
                 }
-                if(state?.PendingWound==true)__0=0;
+                if(state?.Roof?.Open==true)__0=(uint)RoofRules.DuelDamage(Hp(x),(int)Math.Min(int.MaxValue,__0));
+                else if(state?.PendingWound==true)__0=0;
                 else if(Layers(x,Concealed)>0&&Hp(x)>MaskFloor(x))
                     __0=Math.Min(__0,(uint)(Hp(x)-MaskFloor(x)));
                 if(__3!=null)__3.Damage=(int)__0;

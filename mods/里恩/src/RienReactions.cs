@@ -24,7 +24,11 @@ namespace RienPartner
         }
 
         // 原生 PlayIdle、PlayDeath 和 PlayDefaultAnim 最终都由这一层选精灵序列。
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(PlaySpriteAnimation),nameof(PlaySpriteAnimation.Play),typeof(string),typeof(float),typeof(bool?),typeof(bool))]
+#else
         [HarmonyPatch(typeof(PlaySpriteAnimation),nameof(PlaySpriteAnimation.Play),typeof(string),typeof(float))]
+#endif
         static class PoseSelection
         {
             static void Prefix(PlaySpriteAnimation __instance,ref string __0)

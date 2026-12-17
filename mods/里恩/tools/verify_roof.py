@@ -145,16 +145,23 @@ def verify(root,cfg,read,table):
             assert line.startswith(f'[[buff:{i}]]<color=#DCA56A>') and line.count('[[buff:')==1
     assert '伤害-50%' not in table('Trait',886345)['Localization_Des']['InputText']
     quick=table('Trait',886346)['Localization_Des']['InputText']
-    assert all(word in quick for word in ('再给行动槽最少的调查员1槽','各发放一次','此后固定','邪眼术','恐惧注入术'))
+    assert all(word in quick for word in ('再给行动槽最少的队员1槽','调查员或伙伴','均不计召唤物','各发放一次','此后固定','邪眼术','恐惧注入术'))
     assert '造成伤害-15%' in table('Buff',886316)['Des']['InputText']
     assert '造成伤害-25%' in table('Buff',886317)['Des']['InputText']
     for n in (886342,886354):assert '法术伤害</color>额外减半' in table('Trait',n)['Localization_Des']['InputText']
     for n in (886343,886355):assert '重新计4回合' in table('Trait',n)['Localization_Des']['InputText']
     assert '命中其他目标不计入' in table('Buff',886350)['Des']['InputText']
     assert '[[buff:886314]]<color=#CBB1DD>' in table('Trait',886355)['Localization_Des']['InputText']
+    assert table('BattleSkill',886333)['Name']['InputText']=='不足之处填补1次'
+    assert table('BattleSkill',886133)['Name']['InputText']=='不足之处填补3次'
     counter=table('BattleSkill',886333)['Description']['InputText']
-    for flag in ('2段','-80%','-5%','-10%','[下令战斗时]','[[buff:97264005]]'):assert flag in counter
+    for flag in ('2段','-95%','首段必定','第二段从全部9种','-5%','-10%','[下令战斗时]','[[buff:97264005]]'):assert flag in counter
     assert '3段' not in counter and '3段' in table('BattleSkill',886133)['Description']['InputText']
+    assert '-80%' in table('BattleSkill',886133)['Description']['InputText'] and '-80%' not in counter
+    assert '仅在第一阶段视为击杀' in table('Buff',886312)['Des']['InputText'] and '不算击杀' in table('Buff',886315)['Des']['InputText']
+    assert '生命值上限的15%' in table('Buff',886357)['Des']['InputText'] and '生命值上限的10%' in table('Buff',886158)['Des']['InputText']
+    for n in (886343,886354):assert '[[buff:886357]]' in table('Trait',n)['Localization_Des']['InputText']
+    for n in range(886330,886333):assert '每失败1次，本回合获得3层[[buff:886356]]' in table('BattleSkill',n)['Description']['InputText']
     for n in (886133,886333):
         desc=table('BattleSkill',n)['Description']['InputText']
         assert desc.count('每个装备本技能的行动槽')==2 and '每槽-10%' in desc
@@ -170,9 +177,10 @@ def verify(root,cfg,read,table):
         assert '指令的印记' not in s and '未触发的本技能' not in s and '暴击命中时] 伤害+' not in s
         if key in range(886330,886333):assert f'闪避类对抗成功区间-{20+(key-886330)*10}' in s
     assert [i['Id'] for i in boss['AI']['CommonActions']]==list(range(886121,886130))
+    assert '取消自身剩余行动及反击' in table('Trait',886354)['Localization_Des']['InputText']
     mark=table('Buff',886180)
     assert not mark['Events'] and not mark['Arrts']
-    assert mark['Des']['InputText'].startswith('良秀使用了调查员的人格卡进行了投影......\n<color=#B48559><i>')
+    assert mark['Des']['InputText'].startswith('<color=#FF5353>良秀位死亡，接待失败</color>\n良秀使用了调查员的人格卡进行了投影......\n<color=#B48559><i>')
     assert '瓦尔普吉斯之夜发生时变为10年。说不定范围还会扩大到比这更大的区间。</i></color>' in mark['Des']['InputText']
     crown=table('Buff',886312)['Des']['InputText']
     assert all(w in crown for w in ('共用12层</color>','最大体力+15</color>','免疫后续伤害</color>','恢复全部体力</color>','咱们当然也可以:)'))

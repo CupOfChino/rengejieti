@@ -16,7 +16,7 @@
       "Localization_Des": {
         "TarKey": "rien.partner.roof.886345.desc",
         "SheetKey": "",
-        "InputText": "将第一位编入队伍的调查员认作良秀，不包括伙伴和召唤物。\n良秀持有[[buff:886310]]<color=#EE827B>血缘【けつえん】</color>，二阶段转为[[buff:886311]]<color=#F35D50>连血缘【れんけつえん】</color>。\n<color=#55D8EF>[回合开始时]</color> 首回合或有非召唤队友时获得[[buff:886313]]<color=#E76160>Gebura之刃</color>。\n其余调查员共用[[buff:886312]]<color=#EBC556>Malkuth的统治-不完全显现</color>。单人入场时良秀也获得该效果。召唤物可被指定为指令对象，无法维持血缘或刃。",
+        "InputText": "将第一位编入队伍的调查员认作良秀，不包括伙伴和召唤物。\n良秀持有[[buff:886310]]<color=#EE827B>血缘【けつえん】</color>，二阶段转为[[buff:886311]]<color=#F35D50>连血缘【れんけつえん】</color>。\n<color=#55D8EF>[回合开始时]</color> 首回合或有非召唤队友时获得[[buff:886313]]<color=#E76160>Gebura之刃</color>。\n其余调查员和伙伴共用[[buff:886312]]<color=#EBC556>Malkuth的统治-不完全显现</color>。单人入场时良秀也获得该效果。召唤物可被指定为指令对象，无法维持血缘或刃。",
         "Characteristic": null
       },
       "BuffsLink": [

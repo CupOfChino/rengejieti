@@ -13,7 +13,7 @@ using UnityEngine;
 namespace RienPartner
 {
     [BepInDependency("ttrpg.bus-combat", "0.3.0")]
-    [BepInPlugin("ttrpg.rien.partner", "里恩 · 伙伴", "0.5.6")]
+    [BepInPlugin("ttrpg.rien.partner", "里恩 · 伙伴", "0.5.9")]
     public sealed class Plugin : BaseUnityPlugin
     {
         internal const int Partner = 886101;
@@ -35,18 +35,36 @@ namespace RienPartner
             Logger.LogInfo("里恩伙伴 886101 已加载，高清帧数 " + Names.Count(k=>k.StartsWith("Rien.HD.")));
         }
 
-        private void OnGUI() { Rien.DrawPrologueSkip(); }
-        private void LateUpdate() { Rien.UpdatePrologue(); Rien.Listen(); Rien.WarmOpening(); Rien.Tick(); Rien.Sound.Tick(); }
+#if DEP_CURRENT
+        private void LateUpdate() { Rien.WarmOpening(); Rien.Tick(); Rien.Sound.Tick(); }
+#else
+        private void LateUpdate() { Rien.Listen(); Rien.WarmOpening(); Rien.Tick(); Rien.Sound.Tick(); }
+#endif
         private void OnDestroy() => Rien.Stop();
         internal static void RoofLog(string text) => instance?.Logger.LogInfo("[屋顶] "+text);
         internal static void RecordSegment(string text) => instance?.Logger.LogInfo("[武器段] "+text);
         internal static void Warn(string text) => instance?.Logger.LogWarning(text);
 
         // 只处理里恩本人的资源。低分辨率帧按原版 64 PPU 随数据包提供。
+#if DEP_CURRENT
+        // 正式版在共享任务完成时缓存 Sprite。两条解码路径都必须在入缓存前换掉低清帧。
+        [HarmonyPatch(typeof(ResourceLibraryData),nameof(ResourceLibraryData._LoadResByRTE),
+            new[]{typeof(ResourceData),typeof(int)})]
+        private static class LocalArt
+        {
+            private static void Postfix(ResourceData __0,int __1,ref Task<object> __result) =>
+                Art.Replace(__0,__1,ref __result);
+        }
+        [HarmonyPatch(typeof(ResourceLibraryData),"DownloadExternalResource",
+            new[]{typeof(ResourceData),typeof(int),typeof(string)})]
+#else
         [HarmonyPatch(typeof(ResourceLibraryData), nameof(ResourceLibraryData._LoadResByExtra))]
+#endif
         private static class Art
         {
-            private static void Postfix(ResourceData __0, int __1, ref Task<object> __result)
+            private static void Postfix(ResourceData __0,int __1,ref Task<object> __result) =>
+                Replace(__0,__1,ref __result);
+            internal static void Replace(ResourceData __0, int __1, ref Task<object> __result)
             {
                 if (__1 != (int)ETextureReferenceType.RoleModelAnim || __0 == null ||
                     __0.Key == null || !__0.Key.StartsWith("rien_p_", StringComparison.Ordinal)) return;

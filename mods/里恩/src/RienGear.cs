@@ -46,7 +46,9 @@ namespace RienPartner
         static bool Skill(int id)=>id>=First&&id<=Last||id==Daughter;
         static int Layers(BattleRole x,int id)=>B.Layers(x,Effective(x,id));
         static IDisposable registration;
+#if !DEP_CURRENT
         static GameEventManager events;
+#endif
         static readonly ConditionalWeakTable<RoleData, SemaphoreSlim> Gates=new();
         internal static void Register()
         {
@@ -78,21 +80,69 @@ namespace RienPartner
             p.Hands.Add(Plugin.Partner,deck);
             registration=BusApi.Register("ttrpg.rien.partner",p);
             BusApi.ActionIconChanged+=Seal.Selected;
+#if !DEP_CURRENT
             Listen();
+#endif
         }
+#if DEP_CURRENT
+        // 正式版不再广播 GamePlay.EnterModule。跟随单机角色自己的入本流程，等待原生初始化。
+        [HarmonyPatch(typeof(GameNetRoleTrigger),nameof(GameNetRoleTrigger.EnterModule))]
+        static class PartnerEntry {
+            static void Postfix(BattleRole __0,ref Task __result){
+                if(Mine(__0))__result=After(__result,__0);
+            }
+            static async Task After(Task prior,BattleRole role){
+                await prior;
+                await Prepare(role,true);
+            }
+        }
+
+        [HarmonyPatch(typeof(GameWorld),nameof(GameWorld.Install),new[]{typeof(BaseWorldCreateInfo)})]
+        static class RestorePartnerGear {
+            static void Postfix(ref Task __result)=>__result=After(__result);
+            static async Task After(Task prior){
+                await prior;
+                foreach(var role in BattleHelper.GetAllTeamRoleList(containsHero:true).Distinct()){
+                    if(!IsRienPartner(role?.Data))continue;
+                    try{await Prepare(role,true);}
+                    catch(Exception error){Plugin.Warn("里恩装备恢复失败 "+error);}
+                }
+            }
+        }
+#else
         internal static void Listen(){
             if(!Singleton<GameEventManager>.HasInstance || events==Singleton<GameEventManager>.Instance)return;
             if(events!=null)events.RemoveListener(EGameEvent_GamePlay.EnterModule,Enter);
             events=Singleton<GameEventManager>.Instance;
             events.AddListener(EGameEvent_GamePlay.EnterModule,Enter);
         }
+#endif
         internal static void Stop(){
             DropOpening();ReleaseCinema();RoofMotion(false);RegisterRoofSlots(false);
             BusApi.ActionIconChanged-=Seal.Selected;
             registration?.Dispose();registration=null;
+#if DEP_CURRENT
+            Aura.ClearAll();Sound.Shutdown();
+#else
             if(events!=null)events.RemoveListener(EGameEvent_GamePlay.EnterModule,Enter);
             events=null;Aura.ClearAll();Sound.Shutdown();
+#endif
         }
+#if DEP_CURRENT
+        // 单机剧本的持久文本现由 ModuleInfo.EventRecords 管理。只写里恩自有键。
+        sealed class ModuleFlags {
+            readonly ModuleInfoRecord record;
+            public ModuleFlags(ModuleInfoRecord record){this.record=record;}
+            public bool ContainsKey(string key)=>record.TryGetPlayerRoleContentStorage(key,out _);
+            public bool TryGetValue(string key,out string value)=>record.TryGetPlayerRoleContentStorage(key,out value);
+            public string this[string key]{set=>record.SetPlayerRoleContentStorage(key,value);}
+        }
+        static ModuleFlags Flags(){
+            if(BattleHelper.Record==null)return null;
+            var info=BattleHelper.ModuleInfo;
+            return info==null?null:new ModuleFlags(info);
+        }
+#else
         static async Task Enter(int id,params object[] args){
             foreach(var role in (args??Array.Empty<object>()).OfType<BattleRole>())if(Mine(role))await Prepare(role,true);
         }
@@ -102,6 +152,7 @@ namespace RienPartner
             record.MapSaveRecord??=new MapRecordData();
             return record.MapSaveRecord.ParamDict??=new Dictionary<string,string>();
         }
+#endif
         static string Key(BattleRole role,string name)=>"rien.886101/"+role.Data.RoleLibraryKey+"/"+name;
         // 两张旧表仅供反序列化，均无属性或事件。旧档的 Config 可能尚未绑定，
         // 原版 RemoveTrait 按 Config.Id 查找会漏掉它们。按存档 Id 移除所有副本。
@@ -109,7 +160,9 @@ namespace RienPartner
             if(!IsRienPartner(d)||d.Traits==null)return false;
             return d.Traits.RemoveAll(t=>{
                 if(t?.Id is not (886147 or 886148))return false;
+#if !DEP_CURRENT
                 if(Singleton<GameEventManager>.HasInstance)t.ClearAllListener();
+#endif
                 return true;
             })>0;
         }
@@ -126,13 +179,26 @@ namespace RienPartner
                 RetireLegacyTraits(d);
                 for(int id=Father;id<=Father+5;id++)if(!Has(x,id))await TraitHelper.AddTrait(d,id,false,false,false,false);
                 if(d.BattleSkills!=null&&!d.BattleSkills.Exists(k=>k.Id==Counter))
+#if DEP_CURRENT
+                    // 886133 是伙伴配置自带的技能。沿用 FreshBattleSkill 的空来源，避免大厅刷新时写入剧本记录。
+                    await d.AddBattleSkill(Counter,false,new List<string>());
+#else
                     await x.AddBattleSkill(Counter,false,"rien.counter");
+#endif
                 if(!Has(x,886149))await TraitHelper.AddTrait(d,886149,false,false,false,false);
                 d.RoleMythicalItemDatas??=new List<MythicalGradeData>();
                 var grade=d.RoleMythicalItemDatas.Find(o=>o?.Grade==EMythicalItemPriceGrade.First);
                 if(grade==null)d.RoleMythicalItemDatas.Add(grade=new MythicalGradeData{Grade=EMythicalItemPriceGrade.First});
                 if(grade.MythicalId<=0)grade.MythicalId=Staff;
+#if DEP_CURRENT
+                // 未登记的角色读到的是临时列表，不能据此发放道具或消耗发放标记。
+                if(!equip||string.IsNullOrEmpty(d.Key))return;
+                var inventory=CoreHelper.RoleItems;
+                if(inventory==null||!inventory.TryGetValue(d.Key,out var items)||
+                   items?.BagItems==null||items.Weapons==null||items.Equips==null)return;
+#else
                 if(!equip||d.BagItems==null||d.Weapons==null||d.Equips==null)return;
+#endif
                 await PreferOracle(d);
                 var flags=Flags();
                 for(int id=Staff;id<=Limit;id++){
@@ -153,13 +219,21 @@ namespace RienPartner
                     if(flags!=null)flags[key]="1";
                     if(id==Mask||id==Suit)await RestoreSlot(x,item,id);
                     if(id==Staff){
+#if DEP_CURRENT
+                        if(d.Weapons.Any(w=>w!=null&&w.Id!=0&&!IsStaff(w)))continue;
+#endif
                         if(Configure(item,x)&&!d.Weapons.Contains(item)){
                             // 旧档中已经穿戴的同一件物品要先撤销旧效果，避免重复加生命上限。
                             if(d.Equips.Contains(item))await item.UnEquipItem(x,true);
                             if(!d.Equips.Contains(item))await item.EquipWeapon(x,0,false);
                         }
                     }
-                    if(id==Mask&&!d.Equips.Contains(item))await item.EquipItem(x,false);
+                    if(id==Mask&&!d.Equips.Contains(item)){
+#if DEP_CURRENT
+                        if(item.EquipType!=EEquipType.None&&d.Equips.Any(other=>other!=null&&other.Id!=0&&other.EquipType==item.EquipType))continue;
+#endif
+                        await item.EquipItem(x,false);
+                    }
                 }
                 if(Wears(x,Mask)&&Layers(x,Wound)==0&&Layers(x,Concealed)==0)await Set(x,x,Concealed,1);
                 RefreshMask(x);
@@ -171,7 +245,11 @@ namespace RienPartner
             var d=role.Data;
             var template=Singleton<ResManager>.Instance.ItemFactory.Find(id);
             if(template?.Equip==null)return;
+#if DEP_CURRENT
+            item.TargetRoleKey=role.Key;
+#else
             item.SourceRole=role;
+#endif
             if(item.Config?.Equip?.EquipType!=template.Equip.EquipType || id==Mask&&!item.Config.IsCantDisboard)
                 item.Config=template;
             if(!d.Equips.Contains(item))return;
@@ -252,7 +330,11 @@ namespace RienPartner
         static bool Configure(MOD_Dynamic_Item item,BattleRole owner){
             if(!IsStaff(item)||owner?.Data==null)return false;
             bool weapon=Mine(owner);
+#if DEP_CURRENT
+            item.TargetRoleKey=owner.Key;
+#else
             item.SourceRole=owner;
+#endif
             var cfg=item.Config;
             bool reward=IsOracle(item);
             int baseId=reward?LostOracle:Staff;
@@ -284,8 +366,13 @@ namespace RienPartner
         }
         [HarmonyPatch(typeof(MOD_Dynamic_Item),nameof(MOD_Dynamic_Item.Reload))]
         static class StaffReload{
+#if DEP_CURRENT
+            static void Postfix(MOD_Dynamic_Item __instance){
+                if(IsStaff(__instance)&&Configure(__instance,__instance.SourceRole))__instance.DamageDice=new DiceValueData();
+#else
             static void Postfix(MOD_Dynamic_Item __instance,BattleRole __0){
                 if(IsStaff(__instance)&&Configure(__instance,__0))__instance.DamageDice=new DiceValueData();
+#endif
             }
         }
         [HarmonyPatch(typeof(RoleData),nameof(RoleData.FreshData))]
@@ -332,9 +419,22 @@ namespace RienPartner
         // 游戏对无伤害骰的武器仍创建一条带图标的空白攻击行。
         [HarmonyPatch(typeof(MOD_Dynamic_Item),nameof(MOD_Dynamic_Item.GetWeaponDescription))]
         static class StaffDescription{
+#if DEP_CURRENT
+            static void Postfix(MOD_Dynamic_Item __instance,ref Task<string> __result){
+                if(IsStaff(__instance)&&__instance.Config?.Weapon!=null)
+                    __result=After(__result,__instance);
+            }
+            static readonly AccessTools.FieldRef<MOD_Dynamic_Item,List<ItemDescriptionTipElement>> Tips=
+                AccessTools.FieldRefAccess<MOD_Dynamic_Item,List<ItemDescriptionTipElement>>("_itemDescTipElements");
+            static async Task<string> After(Task<string> prior,MOD_Dynamic_Item item){
+                var text=await prior;
+                Tips(item)?.RemoveAll(row=>row.Type==EItemDescriptionType.DescWithIcon&&row.IconIndex==0);
+                return text;
+#else
             static void Postfix(MOD_Dynamic_Item __instance,List<ItemDescriptionTipElement> ____itemDescTipElements){
                 if(IsStaff(__instance)&&__instance.Config?.Weapon!=null)
                     ____itemDescTipElements?.RemoveAll(row=>row.Type==EItemDescriptionType.DescWithIcon&&row.IconIndex==0);
+#endif
             }
         }
         // 两个入包重载都会在事件通知前写 SourceRole，先按收件人准备好实例形态。
@@ -362,7 +462,11 @@ namespace RienPartner
             if(!IsRienPartner(d)||role?.Data!=d||d.BagItems==null||d.Weapons==null||d.Weapons.Exists(IsOracle))return;
             var better=d.BagItems.Find(IsOracle);
             var old=d.Weapons.Find(IsStaff);
+#if DEP_CURRENT
+            if(better==null||d.Weapons.Any(item=>item!=null&&item.Id!=0&&!IsStaff(item))||
+#else
             if(better==null||d.Weapons.Any(item=>item!=null&&!IsStaff(item))||
+#endif
                !Configure(better,role)||!SwitchingOracle.Add(d))return;
             try{
                 if(old!=null)await old.UnEquipWeapon(role,true);
@@ -403,8 +507,19 @@ namespace RienPartner
             static async Task After(Task original,HallWorld hall){
                 await original;
                 var d=hall.HallData.PartnerData.LibraryPartners.Find(q=>q?.BaseData?.ConfigId==Plugin.Partner)?.BaseData;
+#if DEP_CURRENT
+                if(d==null)return;
+                d.ReloadConfigData();
+                if(d.ConfigData is not PartnerData)return;
+                if(d.Role==null){
+                    var role=new BattleRole();
+                    await role.Install(d,addListener:false,sendToServer:false);
+                    d.SetCacheRole(role);
+                }
+#else
                 if(d?.GetConfig() is not PartnerData template)return;
                 d.ConfigData=template;d.Role??=new BattleRole{Data=d};
+#endif
                 await Prepare(d.Role,false);
             }
         }
@@ -435,7 +550,11 @@ namespace RienPartner
             static async Task After(Task original,BattleRole x){
                 await original;
                 if(x?.Data==null||Wears(x,Mask))return;
+#if DEP_CURRENT
+                await Clear(x,Concealed);await Clear(x,Wound);await Clear(x,Addiction);await ReleaseLock(x);
+#else
                 await Clear(x,Concealed);await Clear(x,Wound);await Clear(x,Addiction);ReleaseLock(x);
+#endif
             }
         }
         [HarmonyPatch(typeof(UIItemManagementPanel),"_GetCanUseItemsInBattle")]

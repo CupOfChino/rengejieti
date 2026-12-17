@@ -1,6 +1,15 @@
 # 里恩模组协作文档
 
-## 里恩 Boss 战 · 0.5.6 本地测试，配套巴士战斗框架 0.3.2
+## 0.5.9 · 终局与正式版迁移
+
+- **正式版联调**　选目标等 UIBattlePanel.AddTargetAsync 或 RemoveLastSelectTarget 完成后再转火。编辑中的行动取当前角色指针，其他槽读快照。检查第一人对里恩选招后立即分流，撤销也应即时还原。
+- **战前原声**　LocalStoryVoice.cs 使用 OPENONLY 读取 S950B。每句在 Sound_ReadData 前先 Sound_SeekData 到该条起点，否则首句约 0.89 秒会读到满幅杂音。重建宿主，保留原有 1.5 倍软限幅。45/45 只验证可用性，仍需检查采样突变。
+- **回忆立绘与回场**　作者提供的良秀-小-default.webp 和 166px-里恩-default.webp 按原尺寸转为终局 child、smile 和 father。两张小良秀暂时共用同一表情，海滩背影单独绘制。回到屋顶四句始终保持 follow，字幕署名独立。运行 node tools/finale.cjs 后，正式版 Build-GameplaySources 从当前资源目录读取终局表与图片，旧插件只提供资源索引。
+
+- 里恩在二阶段 10 体力停手，下一轮单挑。看[机制与验收](里恩Boss战机制.md)、[对决](src/RienDuel.cs)和[新版临时技能](src/RienCurrent.cs)。按良秀位死亡判接待失败，独立于其他队员的存活情况。
+- 旧版离线核过 52 个原生接口、1,918 项规则和双人下令流程。新版用[统一检查](../../docs/人解正式版兼容核查-20261217.md)，角色与技能要按键写入，转火改 `TargetsKey`，临时技能配置只绑定单个实例。不要用旧版的通过记录代表新版实机。当前挂载未升级。
+
+## 里恩 Boss 战 · 0.5.8 本地测试，配套巴士战斗框架 0.3.2
 
 - Git 检出后用 `git lfs pull --include="mods/里恩/plugins/RienPartner.dll"` 取回成品，或在本机依次运行 [构建](tools/build_partner.ps1)、[检查](tools/verify_partner.ps1) 和 [原生验证](tools/verify_roof_native.ps1)。只有里恩成品 DLL 使用 LFS。提交前检查 `git lfs status`，推送后核对远端对象。编辑器需要 `特效预览` 下的分镜 JSON 和 Spine 源工程。导出的样片、对照图、参考录像和本机挂载路径留在本地。
 
@@ -9,8 +18,9 @@
 - [战前资料](resource/屋顶/战前)取自本地汉化包 `Lang/LLC_zh-CN/StoryData/S950B.json`。父女头像取工作区「主线战斗9-50」的 `70px-剧情头像-里恩.png`（白假面）和良秀，manager 用用户提供的但丁原图。战前内容、资源键、预览曲和验收入口见[接待与奖励](里恩Boss战机制.md#接待重开与奖励)。构建时在所有旧纹理之后分配这三张头像的编辑器编号。
 - 伙伴和屋顶共用 [时机与状态配色](tools/rien_markup.py)。屋顶表由 [roof_content](tools/roof_content.py) 生成，词条用方括号显式标注，典故留在斜体末段。9-50 的「女儿」是怠惰黄、危险等级 3，图标 134810 取自 `E:/lim/_save/素材库/_图标与UI/Sprite/SkillIcon/Ep9_3`，两处技能图标均用 `rien_skill_134`。
 - 镜头换帧以原画下半身为基准校正 [镜头.js](resource/屋顶/镜头.js) 中的锚点。开场和摘面具禁止整身偏移。独立攻击人物层与待机共用材质、颜色及心焰透明度，墨迹另行渲染。
-- 选人时仅过滤伙伴 886101。选中剧本和准备房间用 `Call_New_Index.ogg`。确认后先走[战前文字团对话](src/RienPrologue.cs)，共 52 条，右上角或 S 跳过。进入战斗才切 SAIKAI。开场 41.73 秒原有的 `sq_3` 是连续按键声，已移除。角色光效见 [RienRoofLights](src/RienRoofLights.cs)。
-- [三档 Furioso](src/RienFuriosoPage.cs) 在屋顶 Boss 角色详情「技能」页独立展示 886330 至 886332。保留基础技能切换，不加入 AI 常规池。原生怪物卡槽只在非人类详情启用。
+- 选人时仅过滤伙伴 886101。选中剧本和准备房间用 `Call_New_Index.ogg`。确认后先走[战前文字团对话](src/RienPrologue.cs)，共 52 条，逐条留在原生历史，使用原版加速跳过。进入战斗才切 SAIKAI。开场 41.73 秒原有的 `sq_3` 是连续按键声，已移除。角色光效见 [RienRoofLights](src/RienRoofLights.cs)。
+- [本机战前语音](src/LocalStoryVoice.cs)由原生 VoiceManager 播放。按 `S903V-(2051+id)` 查找，跳过但丁和旁白。仅识别同一 Steam 库的 S950B 及已核验的 x64 解码器。更新后先核对版本、哈希和 45 个音轨，再更新适配。不随包分发外部库和录音。
+- [三档 Furioso](src/RienFuriosoPage.cs) 在新版角色详情「特殊技能」页独立展示 886330 至 886332。新版在原生面板 AddRange 后填充，避开瓦伦希娜的 FindAll。旧版兼容入口仍保留。实战及反击名称统一由 RoofSkill 生成，勿改伙伴牌池。
 - 同行调查员由 `BattleNpcRole.IsHeroNpc` 标记，另排除 `IsPartner` 和召唤物。屋顶说明卡和「女儿」必须设 `IsCover`，否则原生会给所有人类。重开用 `ShowOpt` 重置确认状态。额外运行 `tools/verify_roof_native.ps1` 覆盖旧档技能、阵容、强制清槽和强技收尾。
 
 - 从[推进顺序与交接](里恩Boss战演出梳理.md#推进顺序与交接)接手。用[本地原型](里恩Boss战演出原型.html)或[三段静音短片](特效预览/屋顶-开场三段.mp4)核对[原片](里恩Boss战分镜对照.html)。[开场音效](resource/屋顶/开场音效.js)已接 Malkuth 两声、IRA 三声。[有声短片](特效预览/屋顶-纹章音效.mp4)含交还操作后的余音。Proelium Fatale 八个空位留给用户。运镜先看录像，再查本地原素材。机制参考 9-50 本地 Wiki。
@@ -63,7 +73,7 @@
 - 穿身期间 [RienRender](src/RienRender.cs) 与 [RienTiming](src/RienTiming.cs) 锁定出手侧，下一段才重选方向。26、30、33 的人物翻面由 [bake.mjs](tools/bake.mjs) 纠正，重建时核对脚点、命中帧和素材清单，40、41 禁止再对尾段镜像。保留原音轨。
 - 工坊条目为 3856165907。更新时读取 Uploader 的 FileId，中文、英文分别使用本目录的工坊简介文件，语言切换时标题和正文同时提交。封面和截图依次为工坊图片 1、2、3。前置关联由作者自行管理。
 - 离线构建依次运行 tools/build_partner.ps1、tools/verify_partner.ps1。工坊只带 Project_Depersonal、plugins/RienPartner.dll、resource 下 sound、skill-audio、voice-subtitles.json 和 Uploader。勿发布本机指向文件、源工程和 temp。
-- 2026-12-17 屋顶本机测试复用已启用的订阅目录，里恩 3856165907（0.5.6）与框架 3854908953（0.3.2）配套挂载。避免再用 3031614456 重复加载。`plugins/RienPartner.Local.rienpath` 指向本地资源。原版和校验清单在 `temp/屋顶本机挂载-20261217`，撤下测试前保留。还原前比对 `挂载清单.json` 的 before、after 和当前哈希，保留玩家或 Steam 后续改动。工坊更新后先核对启动日志。
+- 2026-12-17 屋顶本机测试复用已启用的订阅目录，里恩 3856165907（0.5.8）与框架 3854908953（0.3.2）配套挂载。避免再用 3031614456 重复加载。`plugins/RienPartner.Local.rienpath` 指向本地资源。原版和校验清单在 `temp/屋顶本机挂载-20261217`，撤下测试前保留。还原前比对 `挂载清单.json` 的 before、after 和当前哈希，保留玩家或 Steam 后续改动。工坊更新后先核对启动日志。
 - 2026-12-14 已撤下宿主 3031614456 中的 580 个测试文件，保留模型切换插件。正式订阅版约 194.33 MB，其中 40 份特效分镜约 132.80 MB，双态就绪帧约 25.08 MB，均嵌在 DLL。查体积时按内嵌资源名分类，14 份高速分镜经 tools/pack_film.py 转码，开发目录体积与成品不同。
 
 ## 旧档空白特质 · 0.4.25
@@ -144,6 +154,8 @@
 
 ## 双蛇杖的栏位 · 0.4.12
 
+- **中途读档（0.5.8）**　参照仓库 [AI 协作文档](../../docs/AI协作文档.md) 中瓦伦希娜 0.8.5 的排查。原版存的是 `UniqueKey` 派生编号，首次读档时只有数字文件名。假面和西装若缺配置会占掉两个饰品格。[构建脚本](tools/build_partner.ps1) 将本包键表放进 `Rien.ItemKeys.json`，[RienItemLookup](src/RienItemLookup.cs) 仅从当前工厂的 UGC 登记项按需补配置。保留已发布的键、实例和穿戴顺序，勿在读档时补发物品。
+- **回归**　用 [verify_roof_native](tools/verify_roof_native.ps1) 检查原生编号、两版杖和持有人切换。冷读须重建物品工厂，不先访问商店。队长装备两把原版武器、假面、西装、杖和另三件饰品，换用「遗落的神谕」复测，分别单人和带队员。离线 ES3 模拟中原版命中 0/11，修复后 11/11，四组各存读三次，核对背包、归属、实例键和八格显示。缺少物品记录的存档无法靠补配置恢复。
 - **按持有人切换**见 [RienGear](src/RienGear.cs)。同一件神谕终端的正式表号为 886111。里恩伙伴使用 886119 的双手锁定模板，其他角色使用 886111 的「其他」格（`EEquipType.None`），可正常卸下。保留实例的 Id 和 SourceKey，切换形态时复制配置。原生 Id 可能是 UniqueKey 哈希，加载表时先用 UGC 的 ItemId 找到模板。
 - **判定入口**原生背包直接读取 Config.ItemType。单件、批量入包、物品 Reload、角色 FreshData 和装备面板切人均需核对。物品和角色两层装配方法都要拦截错误栏位。旧档里其他人手持的杖转到普通格，四格已满则放回背包。
 - **伤害**见 [combat_data.py](tools/combat_data.py) 与 [RienActions.Hit](src/RienActions.cs)。双蛇杖本体不继承样板的 1D8，DB_Bonus 为 0。保留非空 Damage 对象供原生读取，九种抽取武器仍由各段生成伤害骰。表校验见 [verify_combat.py](tools/verify_combat.py)。
@@ -169,7 +181,8 @@
 - **素材索引**　[RienMoves.Source](src/RienMoves.cs) 的 40、41、42 分别为穿身斧、穿身锤、踏步平刺锥，使用 0、4、1 的素材。43 是盘镰后接的下劈，用 18 的高举与下压姿势。音轨按 AudioId 取。旧版轮换和拼点短版已停用。
 - **每击有反馈，每段只结算一次。** [RienTiming](src/RienTiming.cs) 的 Beats 以 0 为首帧，按本地分镜的靶闪亮度、出刃与二次回锋核对。动作索引里的 contacts 标的是初闪，可能缺少后续打点。[RienActions](src/RienActions.cs) 让 19 接 43，Furioso 尾段依次为 17、18、19、43、37 或 8。前导动作仅传 RecoilOnly，最后一刀的末次亮峰才传 Hit。未命中不推人。[RienContact](src/RienContact.cs) 管理斜光、每击震动、上挑和长柄推距，复位时检查原模型与位置。
 - **先看脚点曲线，再看帧率。** 穿身的水平位移按渲染时间连续取样，同姿势区间复用完整切图。已烘入残影的帧要单独保留。换手第 6 帧仍按原方案换位。用 [RienRender](src/RienRender.cs) 核对实战，以 [分镜索引](resource/战斗/演出/sequence.json) 和本地工程核对素材。长柄举落以 Pose 的姿势表为准，避免盘链前重复举鞭、盘镰后空手闪回。里恩受击与闪避直接切单张，死亡和昏迷保留旧序列。
-- **重烘长柄**运行 `node tools/bake.mjs --long-poses`，只生成两态人物层和索引。宽画布 672×336，眼部在 (336, 160)，不改变原 480×576 双层特效。先检查新图透明边界、脚点和打点，备份后按索引同步 poses 及 sequence.json。最后用 `tools/verify_partner.ps1 -Installed` 核对轮换、打点、穿身和本机文件。无窗口 Unity 模拟角色能检查回调和复位，观感仍需在完整战斗中确认。
+- **攻击清晰度与遮挡**见 [分镜导出](tools/bake.mjs) 和 [播放](src/RienRender.cs)。用 `node tools/bake.mjs --poses` 从本地动作原图重烘所有独立人物轨。按画布四倍采样并裁掉透明边，姿势、逐帧 maskOffset / openOffset 与 sequence.json 同步更换。用原始眼位或脚点减去裁边偏移再翻转。人物跟随目标最外层有效 SortingGroup 的层和顺序，前景特效独立抬高。
+- **重烘长柄**运行 `node tools/bake.mjs --long-poses`，只生成两态人物层和索引。宽画布基准 672×336，眼部在 (336, 160)，不改变原 480×576 双层特效。先检查新图透明边界、脚点和打点，备份后按索引同步 poses 及 sequence.json。最后用 `tools/verify_partner.ps1 -Installed` 核对轮换、打点、穿身和本机文件。无窗口 Unity 模拟角色能检查回调和复位，观感仍需在完整战斗中确认。
 
 ## 目标朝向、武器动作和回合效果 · 0.4.5
 
@@ -184,7 +197,7 @@
 - [就绪层](src/RienReady.cs) 保留原生呼吸，脚边墨焰放大 1.5 倍。摘面具 36 帧首尾交叠 9 帧，戴面具 124 帧交叠 15 帧，循环周期分别为 27 和 109 帧。选招已经蓄势，执行时直接从分镜 11 第 36 帧或 12 第 124 帧冲步，当前墨焰在原地淡出。帧号从零算。运行 `node tools/bake.mjs --ready` 后，两个 ready-*.frames 与 11.bin、12.bin 成套更新。
 - [播放](src/RienRender.cs) 以 30 帧工程为基准。攻击人物、脚点和望按 40 帧每秒推进，命中附近刀光按瓦伦希娜的 50 帧每秒推进，偏差限定两帧，命中帧必须显示。换手仍为两倍速。双态待机只上下起伏。
 - [分层烘焙](tools/bake.mjs) 用原片靶心定位。攻击前后景放大 1.5 倍，锥和锤子放大 2 倍。脚影、聚墨和握柄随人物保持原比例。36 组攻击各在人物轨后追加 8 帧纯墨，留在原地淡出 0.2 秒。不要把尾墨计入动作 count、音轨或命中。锥的长光带在角色身后，避免挡脸。旧版尺寸可对照[双态准备和攻击](特效预览/Furioso双态准备与攻击余墨.mp4)与[技能标记](特效预览/指令花-选招与行动槽局部测试.mp4)。
-- [不足之处填补3次](src/RienCounter.cs) 用 886133 技艺槽，图标见本地 Wiki「主线战斗9-50」60px-134710.png。动作槽去重和对抗参考瓦伦希娜模组的 LucioGuard、LucioAttack。防守斗殴胜免伤，败仍反击，伤害降低 80%，每段独立对闪避。按不同反击槽计数，在 [RienDamage.Direct](src/RienDamage.cs) 中按护甲和暴击等结算后的数值判定，低于 10 每槽减伤 5%，达到 10 时每槽改为 10%，下令时每槽获 1 层守护。减伤相加后统一取整，按锁定槽数计算，不随反击次数消耗。伙伴三段，屋顶 Boss 两段。三次从反击开始时的未抽取集合独立抽，允许重复，全齐后九选一。每个未触发槽在回合末直接获得 3 层代行、10 层业，无需伪造抽取记录。反击不占普通手牌名额。
+- 伙伴[不足之处填补3次](src/RienCounter.cs) 用 886133 技艺槽，图标见本地 Wiki「主线战斗9-50」60px-134710.png。动作槽去重和对抗参考瓦伦希娜模组的 LucioGuard、LucioAttack。防守斗殴胜免伤，败仍反击，伤害降低 80%，每段独立对闪避。按不同反击槽计数，在 [RienDamage.Direct](src/RienDamage.cs) 中按护甲和暴击等结算后的数值判定，低于 10 每槽减伤 5%，达到 10 时每槽改为 10%，下令时每槽获 1 层守护。减伤相加后统一取整，按锁定槽数计算，不随反击次数消耗。屋顶 Boss 使用「不足之处填补1次」，对抗失败伤害降低 95%，两段仅首段补缺，未触发不给计数。伙伴三次从反击开始时的未抽取集合独立抽，允许重复，全齐后九选一。每个未触发槽在回合末直接获得 3 层代行、10 层业，无需伪造抽取记录。反击不占普通手牌名额。
 - [指令成瘾](src/RienAura.cs) 在摘面具待机时按参考图的脸部轮廓显示。原图与导出的原生角色朝向相反，随 open_idle 的帧号同步呼吸。改脚点时对照 [待机生成](tools/partner_frames.ps1) 和 [参考图](resource/战斗/演出/addiction.png) 一起校准。[新版录屏](特效预览/指令成瘾-鬼脸停留1.5秒.mp4) 约 2.2 秒触发成瘾，5 秒叠加准备墨焰。FaceAlpha 在进入成瘾待机后淡入 0.25 秒，完整停留 1.5 秒，淡出 0.25 秒，原脸保持 0.5 秒后循环。切换呼吸帧和就绪墨焰不能重置计时。对照 [第 202 帧](特效预览/指令成瘾-额角核对.png) 看额角是否露白。
 
 ## 人物双态与共用特效 · 0.4.3

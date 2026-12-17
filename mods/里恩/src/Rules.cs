@@ -4,11 +4,11 @@ namespace RienPartner
     internal static class Rules
     {
         internal static bool IndexProfession(string name)=>name?.Trim() is "神谕代行者" or "代行者" or "苦行者" or "传令员";
-        internal static (int attack,int strong) HeartLayers(int hp,int max){
+        internal static (int attack,int strong) HeartLayers(int hp,int max,bool boss=false){
             max=Math.Max(1,max);
             long lost=Math.Max(0L,(long)max-hp);
-            // 每损失完整的 10% / 20% 才发一层，不预先取整生命阈值。
-            return ((int)Math.Min(5,lost*10/max),(int)Math.Min(4,lost*5/max));
+            // 按完整百分比计层，不能先把 438 的百分比取整。
+            return ((int)Math.Min(5,lost*100/(boss?15:10)/max),(int)Math.Min(4,lost*5/max));
         }
         // 斧、锤、鞭为打击。锥、刺剑、长枪为突刺。手半剑、大剑、镰刀为斩击。
         internal static readonly int[] Kind={0,1,2,1,0,2,1,0,2};
@@ -49,7 +49,7 @@ namespace RienPartner
             for(int i=0;i<9;i++)if((missing&(1<<i))!=0&&pick--==0)return i;
             throw new ArgumentOutOfRangeException(nameof(u));
         }
-        internal static int CounterDamage(int points)=>Scale(points,200);
+        internal static int CounterDamage(int points,bool boss=false)=>Scale(points,boss?50:200);
         // 按实际送到 SetDamage 的伤害统一判定 10 点门槛，再相加各槽减伤，最低降至零。
         internal static int CounterGuard(int damage,int slots)=>
             (int)Math.Max(0L,1000L-Math.Max(0,slots)*(damage>=10?100L:50L));

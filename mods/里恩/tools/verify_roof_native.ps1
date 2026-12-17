@@ -1,11 +1,11 @@
 ﻿# 用 PowerShell 7 在独立进程检查已编译插件与本机游戏的接口，不加载场景。
-param([switch]$CheckCallbacks)
+param([switch]$CheckCallbacks,[string]$Managed='E:/SteamLibrary/steamapps/common/Depersonalization/Depersonalization-Release_Data/Managed')
 $ErrorActionPreference='Stop'
 $mod=Split-Path -Parent $PSScriptRoot
 $b=Join-Path (Split-Path -Parent $mod) '巴士战斗框架'
 $ws='E:/SteamLibrary/steamapps/workshop/content/1477070'
-$managed='E:/SteamLibrary/steamapps/common/Depersonalization/Depersonalization-Release_Data/Managed'
-foreach($name in 'UnityEngine.CoreModule','UnityEngine.AudioModule','UnityEngine.UI','UnityEngine.UIModule','Assembly-CSharp-firstpass','Assembly-CSharp'){
+$managed=[IO.Path]::GetFullPath($Managed)
+foreach($name in 'UnityEngine.CoreModule','UnityEngine','UnityEngine.AudioModule','UnityEngine.UI','UnityEngine.UIModule','Assembly-CSharp-firstpass','Assembly-CSharp'){
 [void][Reflection.Assembly]::LoadFrom("$managed/$name.dll")
 }
 [void][Reflection.Assembly]::LoadFrom("$ws/2925170762/BepInEx/core/0Harmony.dll")
@@ -166,6 +166,66 @@ if($CheckCallbacks){
     $force.Invoke($null,$values)
     if(!$values[2].Contains($one) -or ($values[2].Contains($enemy) -eq ($module -eq 'RIENBOSS')) -or $targets.Count -ne 2){throw '诱敌混合目标错误'}
   }
+  # 对决只借原生选招列表。选卡、选中里恩均不能替代最后一次下令。
+  $record.ModuleKey='RIENBOSS'
+  $duelType=$lib.GetType('RienPartner.Rien+DuelBoard',$true)
+  $endType=$lib.GetType('RienPartner.Rien+FinaleState',$true)
+  $end=[Activator]::CreateInstance($endType,$true)
+  $end.Lead=$one
+  $one.Data.BattleSkills=[Collections.Generic.List[Game.SkillData.BattleSkillData]]::new()
+  $one.Data.BattleSkills.Add($skill)
+  $one.CurrentBehaviourData=New-RoofTestObject ([BattleActiveBehaviorData])
+  $a=$one.CurrentBehaviourData
+  $a.Self=$one
+  $a.ActionType=[EBattleActionType]::Attack
+  $a.Targets=[Collections.Generic.List[Game.BattleRole]]::new()
+  $duel=$duelType.GetConstructors($all)[0].Invoke([object[]]@($fight,$end,$enemy))
+  $end.Board=$duel
+  $table=$main.GetField('Finales',$all).GetValue($null)
+  $table.Add($fight,$end)
+  try{
+    $menu=$lib.GetType('RienPartner.Rien+DuelMenu',$true).GetMethod('Cards',$all)
+    $cards=$menu.Invoke($null,@($one.Data))
+    if($cards.Count -ne 1 -or $cards[0].Config.Name.InputText -ne '森罗炎象' -or $cards[0].Config.NeedDice -or
+       $cards[0].Config.MaxSelectCount -ne 1 -or $cards[0].Config.TargetSelectDatas[0].TargetType.ToString() -ne 'Enemy_Single'){throw '终局攻击菜单错误'}
+    $cards[0].UpdateValidTargetSelectData($one)
+    if(!$cards[0].CurValidTargetSelectData -or $cards[0].Config.ActionType -ne [EBattleActionType]::Attack){throw '终局卡目标不生效'}
+    $a.BattleSkillData=$cards[0]
+    if($duel.Confirmed()){throw '选中技能就触发'}
+    $a.Targets.Add($enemy)
+    if($duel.Confirmed()){throw '选中里恩就触发'}
+    $one.IsActionDecision=$true
+    if(!$duel.Confirmed()){throw '确认下令未触发'}
+    $a.Targets[0]=$guest
+    if($duel.Confirmed()){throw '错误目标触发终局'}
+    $a.Targets[0]=$enemy
+    $a.BattleSkillData=$skill
+    if($duel.Confirmed()){throw '其他技能触发终局'}
+    $slots=$lib.GetType('RienPartner.Rien+DuelSlots',$true).GetMethod('Postfix',$all)
+    foreach($actor in @($one,$enemy,$guest)){
+       $argsD=[object[]]@($actor,5)
+       $slots.Invoke($null,$argsD)
+       if($argsD[1] -ne $(if($actor -eq $guest){5}else{1})){throw '终局未收束为双方单槽'}
+    }
+    $drop=$main.GetMethod("DropRemaining",$all)
+    foreach($actor in @($one,$enemy,$guest)){$fight.SequenceList.Add($actor)}
+    $drop.Invoke($null,[object[]]@($fight.SequenceList,$enemy))
+    if($fight.SequenceList.Count -ne 2 -or $fight.SequenceList[0] -ne $one -or $fight.SequenceList[1] -ne $guest){throw '锁血取消了其他人的行动'}
+    $fight.SequenceList[0]=$enemy
+    $drop.Invoke($null,[object[]]@($fight.SequenceList,$enemy))
+    if($fight.SequenceList[0] -ne $enemy){throw '锁血移除了当前执行者'}
+    $fight.SequenceList.Clear()
+    $one.Data.LifeState=[ELifeState]::Death
+    $lib.GetType('RienPartner.Rien+RoofEnding',$true).GetMethod('Prefix',$all).Invoke($null,@($fight))
+    if($fight.CurrentResult -ne [Game.EFightResult]::EnemeyWin){throw '良秀位死亡未判负'}
+  }finally{
+    [void]$table.Remove($fight)
+    $one.Data.LifeState=[ELifeState]0
+    $one.IsActionDecision=$false
+    $fight.CurrentResult=[Game.EFightResult]::None
+  }
+  if($menu.Invoke($null,@($one.Data))[0] -ne $skill -or $one.Data.BattleSkills.Count -ne 1){throw '临时卡污染原有技能'}
+  '终局验证通过，双方单槽、菜单隔离、选中目标后下令、锁血取消排队、良秀死亡判负'
   $motion=$main.GetMethod('RoofMotion',$all)
   $drifts=$bus.GetType('BusCombat.SceneMotion',$true).GetField('definitions',$all).GetValue($null)
   $motion.Invoke($null,@($true))
@@ -198,7 +258,8 @@ if($CheckCallbacks){
   if($rows.Length -ne 52){throw '战前对白条数错误'}
   foreach($line in $rows){
     $element=$create.Invoke($null,@($line))
-    $plain=$element.KeyData.InputText
+    if($element.KeyData.TarKey -ne "rien.prologue.S950B.$($line.id)"){throw '历史分段编号缺失'}
+  $plain=$element.KeyData.InputText
     if(!$plain -or $plain -match '<.*?>' -or $plain.Replace('＜','<').Replace('＞','>') -cne $line.text){throw "对白正文错误 $($line.id)"}
     if($line.speaker -eq '旁白'){
       if(!$element.IsNarrator){throw '战前旁白误作对话'}
@@ -209,6 +270,47 @@ if($CheckCallbacks){
     }
   }
   '战前对白验证通过，原生 47 条角色对话和 5 条旁白，含两句时钟语'
+  [void][Reflection.Assembly]::LoadFrom("$managed/UnityEngine.dll")
+  $all=[Reflection.BindingFlags]'Public,NonPublic,Instance,Static'
+  $duelMenu=$lib.GetType('RienPartner.Rien+DuelMenu',$true)
+  $sources=@($duelMenu.GetMethod('TargetMethods',$all).Invoke($null,@())|ForEach-Object {$_})
+  if($sources.Count -ne 2){throw '原生攻击选单读取入口变动'}
+  foreach($target in $sources){
+    $body=[HarmonyLib.PatchProcessor]::GetOriginalInstructions($target)
+    $arguments=[object[]]::new(1)
+    $arguments[0]=$body
+    $changed=@($duelMenu.GetMethod('Transpiler',$all).Invoke($null,$arguments)|ForEach-Object {$_})
+    $calls=@($changed|Where-Object {$_.operand -is [Reflection.MethodInfo] -and $_.operand.Name -eq 'Cards'})
+    if(!$calls.Count -or ($changed|Where-Object {$_.operand -is [Reflection.FieldInfo] -and $_.operand.Name -eq 'BattleSkills'})){throw "原生菜单仍读取角色卡组 $target"}
+    "终局接口 $($target.DeclaringType.Name) 临时选单入口 $($calls.Count)"
+  }
+  $method=$lib.GetType('RienPartner.Rien+RoofSkillMoves',$true)
+  $target=$method.GetMethod('TargetMethod',$all).Invoke($null,@())
+  $body=[HarmonyLib.PatchProcessor]::GetOriginalInstructions($target)
+  $before=$body.Count
+  $changed=$method.GetMethod('Transpiler',$all).Invoke($null,[object[]]@($body,$target))
+  if($changed.Count -ne ($before+3)){throw '没有注入展示卡'}
+  $call=@($changed | Where-Object {$_.operand -is [Reflection.MethodInfo] -and $_.operand.Name -eq 'Fill'})
+  if($call.Count -ne 1){throw '展示卡设置方法数错误'}
+  "新版技能页 $before -> $($changed.Count)"
+  $native=$lib.GetType('RienPartner.LocalStoryVoice',$true)
+  $bank=$native.GetMethod('Open',$all).Invoke($null,@([IO.Path]::GetDirectoryName($managed)))
+  if(!$bank){'未安装配套语音，仅核对对白键'}else{try{
+   $dur=0;$cnt=0
+   foreach($row in $rows){
+     $key=$main.GetMethod('VoiceKey',$all).Invoke($null,@($row))
+     if(($row.speaker -in @('里恩','良秀')) -ne [bool]$key){throw '音轨角色错误'}
+     if($key -and $key -ne ('S903V-'+(2051+$row.id))){throw '音轨错位'}
+     $argsV=[object[]]@(('S903V-'+(2051+$row.id)),[int]0)
+     $samples=$native.GetMethod('Read',$all).Invoke($bank,$argsV)
+     if($row.speaker -in @('里恩','良秀')){
+       if($samples.Length -lt 2400 -or $argsV[1] -ne 48000){throw "音轨异常 $($row.id) $($argsV[1]) $($samples.Length)"}
+       $dur+=$samples.Length;$cnt++
+     }elseif($samples){throw '旁白错位'}
+   }
+   if($cnt -ne 45){throw '战前语音缺失'}
+   "$cnt 条语音，合计 $([Math]::Round($dur/48000,2)) 秒"
+  }finally{$bank.Dispose()}}
   # 走实际 StrickBackProcess 前缀，检查伙伴装备、通关装备、屋顶默认装备和非闪避入口。
   $dodgeHook=$lib.GetType('RienPartner.Rien+DodgeCounter',$true).GetMethod('Prefix',$all)
   $window=$main.GetField('Rolling',$all).GetValue($null)
@@ -237,7 +339,7 @@ if($CheckCallbacks){
     $fight.CurWaveEnemies.Add($head)
     $holder=$main.GetMethod('StateFor',$all).Invoke($null,@($head,$true))
     $holder.Mistaken=$one
-    $holder.Roof=New-RoofTestObject ($holder.GetType().GetField('Roof',$all).FieldType)
+    $holder.Roof=[Activator]::CreateInstance($holder.GetType().GetField('Roof',$all).FieldType,$true)
     $battle=$holder.Roof
     $battle.Round=1
     $battle.PhaseRound=1
@@ -327,6 +429,23 @@ if($CheckCallbacks){
   $values=[object[]]@($enemy,[uint32]80,$hit)
   $direct.Invoke($null,$values)
   if($values[1] -ne 10){throw "第二阶段法术减半异常 $($values[1])"}
+  $guardState.Roof=[Activator]::CreateInstance($guardState.GetType().GetField('Roof',$all).FieldType,$true)
+  $guardState.Roof.Open=$true
+  $enemy.Data.Hp.Add(-1)
+  $values=[object[]]@($enemy,[uint32]500,$hit)
+  $direct.Invoke($null,$values)
+  if($values[1] -ne 1){throw "11 体力受到溢出伤害未锁在 10"}
+  $enemy.Data.Hp.Add(-1)
+  $values=[object[]]@($enemy,[uint32]500,$hit)
+  $direct.Invoke($null,$values)
+  if($values[1] -ne 0){throw '已锁血仍受到伤害'}
+  $argsStop=[object[]]@($enemy,$one,$null)
+  if($dodgeHook.Invoke($null,$argsStop) -or !$argsStop[2].IsCompleted){throw '锁血后仍可反击'}
+  if($main.GetMethod('CanRespond',$all).Invoke($null,@($enemy,$one))){throw '锁血后仍可使用不足'}
+  if($guardState.Roof.FinalRound -ne $fight.Round){throw '未记住停止行动的回合'}
+  $enemy.Data.Hp.Add(2)
+  $guardState.Roof=$null
+  '终局实测通过，溢出伤害锁 10、后续伤害归零、闪避与不足停止反击'
   $enemy.Data.BuffList.Clear()
   '法术减半验证通过，普通伤害、爆炸、两阶段、反击门槛和取整'
   $values=[object[]]@($enemy,[uint32]20,$null)
@@ -374,6 +493,56 @@ if($CheckCallbacks){
   $lib.GetType('RienPartner.Rien+RetireRoomCards',$true).GetMethod('Prefix',$all).Invoke($null,@($one.Data))
   if(($one.Data.BattleSkills.Id -join ',') -ne '2,886121,886133,886334'){throw '旧卡回收影响其他卡'}
   '普通及强制取消隔离、混合目标原列表、旧存档技能清理通过'
+  # 仅用隔离的原生对象复现物品 Reload 后的持有人切换。两个模板不得共享可变的装备配置。
+  $store=New-RoofTestObject ([ResManager])
+  $store.Data=New-RoofTestObject ([ResourceConfigurationData])
+  $store.ItemFactory=New-RoofTestObject ([ItemResFactory])
+  $store.ItemFactory.UGC=[Collections.Generic.List[MOD.ItemData]]::new()
+  $previous=if([Singleton[ResManager]]::HasInstance){[Singleton[ResManager]]::Instance}
+  [Singleton[ResManager]]::Instance=$store
+  try{
+    $forms=@{}
+    foreach($table in 886111,886119,886361,886362){
+      $text=[IO.File]::ReadAllText("$mod/Project_Depersonal/Assets/Resources/Config/Game/Item/$table.txt")
+      $source=($text|ConvertFrom-Json).Data.value
+      $cfg=New-RoofTestObject ([MOD.ItemData])
+      $cfg.ItemId=$table
+      $cfg.UniqueKey=$source.UniqueKey
+      $cfg.ItemType=[int]$source.ItemType
+      $cfg.IsCantDisboard=$source.IsCantDisboard
+      if($cfg.ItemType -eq 'Weapon'){
+        $cfg.EquipmentConfigData=New-RoofTestObject ([MOD.WeaponConfigData])
+        $cfg.Weapon.DoubleWeapon=$source.EquipmentConfigData.DoubleWeapon
+      }else{
+        $cfg.EquipmentConfigData=New-RoofTestObject ([MOD.EquipConfigData])
+        $cfg.Equip.EquipType=[int]$source.EquipmentConfigData.EquipType
+      }
+      $forms[$table]=$cfg
+      $store.ItemFactory.UGC.Add($cfg)
+    }
+    $rien=New-RoofTestUnit
+    $rien.Data=New-RoofTestObject ([PartnerRoleData])
+    $rien.Data.ConfigId=886101
+    $hero=New-RoofTestUnit
+    $restore=$lib.GetType('RienPartner.Rien+StaffReload',$true).GetMethod('Postfix',$all)
+    foreach($table in 886111,886361){
+      $staff=New-RoofTestObject ([MOD_Dynamic_Item])
+      $staff.Config=$forms[$table]
+      $staff.Id=$staff.Config.GetUniqueId()
+      $staff.SourceKey='keep'
+      $staff.Charge=6
+      foreach($owner in $rien,$hero,$rien){
+        $restore.Invoke($null,@($staff,$owner))
+        if($staff.Config.ItemId -ne $table -or $staff.Id -ne $forms[$table].GetUniqueId() -or
+           $staff.Config.GetUniqueId() -ne $staff.Id -or $staff.SourceKey -ne 'keep' -or $staff.Charge -ne 6 -or
+           ![object]::ReferenceEquals($staff.SourceRole,$owner)){throw "杖的实例或持有人变化 $table"}
+        if($owner -eq $rien){
+          if(!$staff.Config.Weapon.DoubleWeapon -or !$staff.Config.IsCantDisboard){throw "伙伴武器形态错误 $table"}
+        }elseif($staff.Config.Equip.EquipType -ne 'None' -or $staff.Config.IsCantDisboard){throw "调查员普通格形态错误 $table"}
+      }
+    }
+    '读档后两版杖的六次持有人切换、物品编号及使用次数验证通过'
+  }finally{[Singleton[ResManager]]::Instance=$previous}
  }finally{[Singleton[GameWorld]]::Instance=$null}
  return
 }
@@ -464,16 +633,18 @@ if($hp.Value -ne 438 -or $hp.MaxValue -ne 438){throw "生命值错误 $($hp.Valu
 "原生生命 $($hp.Value) / $($hp.MaxValue)"
 $all=[Reflection.BindingFlags]'Public,NonPublic,Instance,Static'
 $hooks=@("RoofLimits","RoofCap","RoofSkillFloor","RoofSources","RoofChanges","GuardDamageText","DodgeCounter","Direct","RoofPayment","RoofHit","BladeStun","BladeAttack","RoofTarget","PreviewRedirect","UndoRedirect",
- "Arrival","PrologueHead","FightEntry","RoofShopCamera","ReturnToRoof","NoteRetry","ExplainRetry",
-    "HideRoofPartner","RoofRoster","RetireRoomCards","KeepRoofAction","KeepForcedRoofAction","FinishFurioso","FuriosoPage",
+ "Arrival","PrologueHead","StoryClip","StoryDialogRow","StoryNarratorRow","FightEntry","RoofShopCamera","ReturnToRoof","NoteRetry","ExplainRetry",
+    "HideRoofPartner","RoofRoster","RetireRoomCards","KeepRoofAction","KeepForcedRoofAction","FinishFurioso","DuelRound","DuelControl","DuelTarget","DuelButtons","DuelLuck","DuelPosition","DuelNoLuck","RoofEnding","FuriosoPage","RoofSkillTab","RoofSkillText",
  "PlayerProjections","PrivateStaff","StaffSelection","ReunionCustomDice","ReunionRecovery")
 $viewHooks=@('Choose','Order','Switch','Phase','Retry')
 foreach($key in $hooks+$viewHooks){
  $k=if($key -in $viewHooks){$bus.GetType("BusCombat.BattleInspection+$key",$true)}else{$lib.GetType("RienPartner.Rien+$key",$true)}
  $c=($k.GetCustomAttributesData()|Where-Object {$_.AttributeType.Name -eq 'HarmonyPatch'}).ConstructorArguments
- $getter=$key -in 'RoofRoster','KeepRoofAction'
+ $getter=$key -in 'RoofRoster','KeepRoofAction','DuelControl'
     $targetName=if($getter){'get_'+$c[1].Value}else{$c[1].Value}
     $methods=@($c[0].Value.GetMethods($all)|Where-Object Name -eq $targetName)
+    # 旁白类用 new 隐藏了父类同名方法。与 Harmony 的 DeclaredMethod 选择一致。
+    if($key -eq 'StoryNarratorRow'){$methods=@($methods|Where-Object {$_.DeclaringType -eq $c[0].Value})}
  if(!$getter -and $c.Count -gt 2){$sig=($c[2].Value|ForEach-Object {$_.Value.FullName}) -join '|';$methods=@($methods|Where-Object {($_.GetParameters().ParameterType.FullName -join '|') -eq $sig})}
  if($methods.Count -ne 1){throw "$key 挂钩目标不唯一 $($methods.Count)"}
  $params=$methods[0].GetParameters()
@@ -500,6 +671,31 @@ $itemId=[int]$projection.TriggerEven.Opts[0].ItemList[0]
 if($itemId -ne $obj.GetUniqueId() -or $projection.ItemId -ne $itemId){throw '投影和原生装备编号不一致'}
 if(![object]::ReferenceEquals($obj,$factory.Find($itemId))){throw '原生物品表未命中遗落的神谕'}
 "神话投影 $($projection.Index) → 原生编号 $itemId → 实物 $($obj.ItemId)"
+# 单测仅预热遗落的神谕会掩盖直接续读时的文件名问题。核对整包派生 Id 与发布过的稳定键。
+[void][Reflection.Assembly]::LoadFrom("$managed/Newtonsoft.Json.dll")
+[void][Reflection.Assembly]::LoadFrom("$managed/UnityEngine.dll")
+$lookup=$lib.GetType('RienPartner.RienItemLookup',$true)
+$hook=$lookup.GetCustomAttributesData()|Where-Object {$_.AttributeType.Name -eq 'HarmonyPatch'}
+$signature=$hook.ConstructorArguments
+if($signature[0].Value -ne [ItemResFactory] -or $signature[1].Value -ne 'Find' -or $signature[2].Value[0].Value -ne [int]){throw '读档补表目标不正确'}
+$keys=$lookup.GetField('Index',$all).GetValue($null)
+$known=@(886111..886119)+@(886361,886362)
+$count=0
+foreach($file in Get-ChildItem -LiteralPath "$gamePath/Item" -File -Filter '*.txt'){
+    $item=([IO.File]::ReadAllText($file.FullName) -replace '(?m)^(\s*)(\d+)(?=\s*:)', '$1"$2"'|ConvertFrom-Json -AsHashtable -Depth 128).Data.value
+    if($known -contains $item.ItemId -and $item.UniqueKey -cne "rien_$($item.ItemId)"){throw "既有物品键变更 $($file.Name)"}
+    if(!$item.UniqueKey){continue}
+    $entry=[Runtime.CompilerServices.RuntimeHelpers]::GetUninitializedObject([MOD.ItemData])
+    $entry.ItemId=$item.ItemId
+    $entry.UniqueKey=$item.UniqueKey
+    $saved=$entry.GetUniqueId()
+    if($saved -eq $entry.ItemId){continue}
+    $record=$keys[$saved]
+    if($record.Item1 -ne [int]$file.BaseName -or $record.Item2 -cne $entry.UniqueKey){throw "缺少存档编号 $saved 对应表 $($file.Name)"}
+    $count++
+}
+if($count -ne $keys.Count -or $count -lt $known.Count -or $keys.ContainsKey(1682905277)){throw '里恩物品索引漏表或混入不完善的预知眼'}
+"冷启动物品索引通过 $count 张，双蛇杖和遗落的神谕均含两种形态"
 $traitPath=Join-Path $mod 'Project_Depersonal/Assets/Resources/Config/Game/Trait/886363.txt'
 $traitData=([IO.File]::ReadAllText($traitPath)|ConvertFrom-Json -AsHashtable).Data.value
 $nativeOption=$traitData.WakeEvent.Inherent[0]
@@ -518,6 +714,6 @@ $health.RemoveMax('rien.roof.malkuth.hp')
 if($health.MaxValue -ne 20 -or $health.Value -gt 20){throw 'Malkuth 撤销'}
 '原生特质奖励骰字段、Malkuth 加 15 及撤销通过'
 if(Test-Path -LiteralPath $slotPlugin){
- & "$env:WINDIR/System32/WindowsPowerShell/v1.0/powershell.exe" -NoProfile -NonInteractive -File $PSCommandPath -CheckCallbacks
+ & "$env:WINDIR/System32/WindowsPowerShell/v1.0/powershell.exe" -NoProfile -NonInteractive -File $PSCommandPath -CheckCallbacks -Managed $managed
  if($LASTEXITCODE -ne 0){throw '伤害窗口或多槽接口验证未通过'}
 }

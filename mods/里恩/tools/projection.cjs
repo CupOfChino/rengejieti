@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path');
 const glass=require('../../巴士战斗框架/tools/cinema_glass.cjs');
 const round=x=>+x.toFixed(5);
 module.exports=function project(base,inserts,dir){
- const begin=10.46,ending=150.396;
+ const begin=10.46;
  const mirror=glass({time:begin,x:-90,y:420,radius:534});
  const intro=inserts[0].shot.layers,middle=inserts[1].shot.layers;
  const sizes={};
@@ -83,5 +83,10 @@ module.exports=function project(base,inserts,dir){
  const hold=base.filter(l=>l.art==='@hero')[1].keys;
  d.pose('follow',hold[0][0],hold.at(-1)[0],.718,.084);
  d.place();
- return {window:[begin,ending],png:mirror.png};
+ // 海滩与走廊结束后，回到斩落瞬间。和回忆前共用收刀姿势与脚点。
+ const back=stage(base,2),last=base.filter(l=>l.art==="@hero")[2].keys;
+ back.pose("follow",last[0][0],last.at(-1)[0],.718,.084);
+ back.place();
+ const ending=last.at(-1)[0]+inserts.reduce((n,c)=>n+c.shot.duration,0);
+ return {window:[begin,round(ending+.001)],png:mirror.png};
 }

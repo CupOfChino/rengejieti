@@ -41,7 +41,11 @@ namespace RienPartner
                 using var bytes=new MemoryStream();png.CopyTo(bytes);
                 // 原生屋顶正交半高 2.8。跟随屋顶坐标，特写由上层演出遮挡，退场后自然回到当前句。
                 roofLyrics=SceneLyrics.Play(track,bytes.ToArray(),"rien_roof",5.6f,Source,
+#if DEP_CURRENT
+                    ()=>BattleHelper.FightContent==fight&&BattleHelper.Record?.ModuleInfo?.ModuleKey==RoofModule&&
+#else
                     ()=>BattleHelper.FightContent==fight&&BattleHelper.Record?.ModuleKey==RoofModule&&
+#endif
                         !BattleHelper.GameOptionIsBreak&&!fight.IsFightOver);
                 roofLyrics.Accompaniment=arrangement;
                 if(!string.IsNullOrEmpty(Sound.ResourceRoot))

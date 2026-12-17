@@ -1,0 +1,46 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 886357,
+      "Name": {
+        "TarKey": "rien.partner.roof.886357.name",
+        "SheetKey": "",
+        "InputText": "心-里恩",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "rien.partner.roof.886357.desc",
+        "SheetKey": "",
+        "InputText": "速度+50。通过技能获得的[[buff:97264010]]<color=#EBC556>呼吸法</color>层数+1。\n<color=#55D8EF>[回合开始时]</color> 每损失生命值上限的15%，获得1层[[buff:97264004]]<color=#EABA6D>攻击强化</color>（至多5层）。每损失生命值上限的20%，获得1层[[buff:97264015]]<color=#EABA6D>强壮</color>（至多4层）。\n<color=#FFA15E>[攻击前]</color> 自身理智值每高于目标2点，造成的伤害+1%（至多+30%）。无理智值的目标按0点计算。\n<color=#BFA4EB>[战斗结束时]</color> 移除。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "rien_buff_886158"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 1,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "FxPlayType": 0,
+      "PlayFxInBattle": true,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": [],
+      "LayerCount": {
+        "Value": "1"
+      },
+      "OverrideInitLayer": true,
+      "InitLayer": 1,
+      "MaxLayer": 1,
+      "IconPath": "UI/Textures/Icon/Buff/rien_buff_886158"
+    }
+  }
+}

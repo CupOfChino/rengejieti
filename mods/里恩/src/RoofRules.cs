@@ -9,6 +9,11 @@ namespace RienPartner
     {
         internal const int Daughter=886134,Counter=886133,Replica=886130;
         internal static bool RoomOnly(int id)=>id==Daughter||id is >=886321 and <=886333;
+        internal const int DuelHp=10,Forest=886335;
+        // 最终锁只属于摘面具之后。直接改血未发事件时，在下一轮准备入口补检。
+        internal static bool DuelDue(bool open,int hp,int locked,int round)=>
+            open&&hp>0&&(locked>=0?round>locked:hp<=DuelHp);
+        internal static int DuelDamage(int hp,int damage)=>Math.Min(damage,Math.Max(0,hp-DuelHp));
         internal static int HermesCap(int round)=>round<=2?8:9;
         internal static int Floor(int max)=>(int)(((long)max*55+50)/100);
         internal static int Version(bool open,int hp,int max)=>!open?0:(long)hp*4<=max?2:1;
@@ -18,13 +23,13 @@ namespace RienPartner
         internal static bool Fill(bool open,int round,int lastCast)=>
             round>=(lastCast>0?lastCast+4:open?4:5);
         internal static bool Addicted(int round)=>round>0&&round%2==0;
-        // 0 代表不足，4 代表女儿。三槽容不下完整表时保留末槽反击，多余槽重复第三张攻击。
+        // 普通轮从第 4 槽开始反击。成瘾有足够槽时保留女儿和三次攻击。
         static readonly int[][] Rows={new[]{2,2},new[]{3,1},new[]{3,2,1},new[]{3,3,2},new[]{3,3,1},new[]{3,3,3},new[]{4,3,3,3}};
         internal static int Card(bool open,int round,bool addicted,int index,int slots){
-            if(slots>1&&index==slots-1)return 0;
-            var row=Rows[open&&addicted?6:(open?3:0)+(Math.Max(1,round)-1)%3];
-            if(index>=2&&row.Length==2)return 0;
-            return row[Math.Min(index,2)];
+            bool daughter=open&&addicted;
+            if(slots>1&&index==slots-1&&!(daughter&&slots==4))return 0;
+            var row=Rows[daughter?6:(open?3:0)+(Math.Max(1,round)-1)%3];
+            return index<row.Length?row[index]:0;
         }
         // 仅在开战和转阶段各选一次。优先非良秀，同槽时先选速度快的。
         internal static int ExtraSlot(bool open,(bool lead,int speed,int slots)[] party)=>
@@ -40,8 +45,8 @@ namespace RienPartner
             return result;
         }
         // 召唤单位只参与指令选敌。是否单独入场只在开战时判定一次。
-        internal static bool Companion(bool self,bool summon,bool living)=>!self&&!summon&&living;
-        internal static bool Share(bool investigator,bool lead,bool solo)=>investigator&&(!lead||solo);
+        internal static bool Companion(bool self,bool excluded,bool living)=>!self&&!excluded&&living;
+        internal static bool Share(bool member,bool lead,bool solo)=>member&&(!lead||solo);
         internal static bool IssueBlade(int round,bool company)=>round==1||company;
         internal static bool OrderCandidate(bool lead,bool first,bool open,int hp)=>!lead&&(first||!open||hp>1);
         internal sealed class Reward {
@@ -96,13 +101,9 @@ namespace RienPartner
             if(skill==Daughter||skill==Counter)return Rules.TryDraw(ref bits,skill==Daughter?9:10);
             return false;
         }
-        internal static int[] Missing(int bits,Func<double> next){
-            var result=new int[2];
-            for(int i=0;i<result.Length;i++){
-                result[i]=Rules.CounterWeapon(bits,next());
-                bits|=1<<result[i];
-            }
-            return result;
-        }
+        // 仅首段补缺，次段独立从九种中抽，可与首段重复。
+        internal static int[] Missing(int bits,Func<double> next)=>
+            new[]{Rules.CounterWeapon(bits,next()),Rules.CounterWeapon(0,next())};
+        internal const int ClashWeakness=3;
     }
 }

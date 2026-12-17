@@ -1,4 +1,9 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Reflection.Emit;
+using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Game;
@@ -12,6 +17,80 @@ namespace RienPartner
 {
     internal static partial class Rien
     {
+        static BattleSkillData[] PreviewFurioso(BattleRole role){
+            var cards=new BattleSkillData[3];
+            for(int i=0;i<cards.Length;i++){
+                var card=RoofSkill(role,Replica+i);
+                if(card.Config==null)return null;
+                cards[i]=card;
+            }
+            return cards;
+        }
+
+        // 新版人类面板默认隐藏特殊技能页。只为屋顶敌方开放，保留原生的翻页与说明。
+        [HarmonyPatch(typeof(UINewCharacterInfoPanel),nameof(UINewCharacterInfoPanel.InitSubPanels))]
+        static class RoofSkillTab {
+            static void Postfix(UINewCharacterInfoPanel __instance){
+                if(!IsRoofBoss(__instance.CurRole))return;
+                var tabs=__instance.subPanelDatas;
+                if(tabs.Exists(p=>p.SubPanelType==ENewCharacterInfoSubPanelType.SpecialSkill))return;
+                int skill=tabs.FindIndex(p=>p.SubPanelType==ENewCharacterInfoSubPanelType.Skill);
+                tabs.Insert(skill+1,new UINewCharacterInfoSubPanelData(ENewCharacterInfoSubPanelType.SpecialSkill,"特殊技能"));
+            }
+        }
+
+        [HarmonyPatch]
+        static class RoofSkillMoves {
+            static MethodBase TargetMethod(){
+                var open=typeof(UICharacterSpecailSkillInfoPanel).GetMethod(nameof(UICharacterSpecailSkillInfoPanel.Open));
+                return open.GetCustomAttribute<AsyncStateMachineAttribute>().StateMachineType
+                    .GetMethod("MoveNext",BindingFlags.Instance|BindingFlags.NonPublic);
+            }
+            // 瓦伦希娜会替换 FindAll。在面板 AddRange 后、原生统计卡数前只改它自己的临时列表。
+            static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions,MethodBase __originalMethod){
+                var body=instructions.ToList();
+                var add=typeof(List<BattleSkillData>).GetMethod(nameof(List<BattleSkillData>.AddRange));
+                int at=body.FindIndex(c=>c.opcode==OpCodes.Callvirt&&Equals(c.operand,add));
+                var panel=__originalMethod.DeclaringType.GetField("<>4__this",BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic);
+                if(at<0||panel==null){
+                    Plugin.Warn("未找到特殊技能页的加载入口");
+                    return body;
+                }
+                body.InsertRange(at+1,new[]{
+                    new CodeInstruction(OpCodes.Ldarg_0),new CodeInstruction(OpCodes.Ldfld,panel),
+                    new CodeInstruction(OpCodes.Call,typeof(RoofSkillMoves).GetMethod(nameof(Fill),BindingFlags.Static|BindingFlags.NonPublic))
+                });
+                return body;
+            }
+#if DEP_CURRENT
+            static readonly AccessTools.FieldRef<UICharacterSpecailSkillInfoPage,BattleRole> RuntimeRole=
+                AccessTools.FieldRefAccess<UICharacterSpecailSkillInfoPage,BattleRole>("_runtimeRole");
+            static void Fill(UICharacterSpecailSkillInfoPage panel){
+                BattleRole role=RuntimeRole(panel)??panel.CurRole?.Role;
+                if(!IsRoofBoss(role))return;
+                var cards=PreviewFurioso(role);
+#else
+            static void Fill(UICharacterSpecailSkillInfoPanel panel){
+                if(!IsRoofBoss(panel.CurRole))return;
+                var cards=PreviewFurioso(panel.CurRole);
+#endif
+                if(cards==null)return;
+                panel.battleSkillDatas.Clear();
+                panel.battleSkillDatas.AddRange(cards);
+            }
+        }
+
+        // 原生 Fresh 直接写 Text.text，跳过了框架在 SetLocalization 上的图标和段号处理。
+        [HarmonyPatch(typeof(UICharacterSpecailSkillInfoElement),nameof(UICharacterSpecailSkillInfoElement.Fresh))]
+        static class RoofSkillText {
+            [HarmonyPriority(Priority.Last)]
+            static void Postfix(UICharacterSpecailSkillInfoElement __instance,BattleSkillData __0){
+                if(__0==null||__0.Id<Replica||__0.Id>Last||!IsRoofBoss(__0.Role))return;
+                BusCombat.BusApi.Decorate(__instance.Text_Des);
+                BusCombat.BusApi.Decorate(__instance.Text_Des_Detail);
+            }
+        }
+
         // 人类详情的技能页只填调查技能。另建展示卡，不把强技写入 AI、可选技能或任何实战槽。
         [HarmonyPatch(typeof(UICharacterDetailPanel),"_UpdateCharacterSkillInfo")]
         static class FuriosoPage {
@@ -44,14 +123,8 @@ namespace RienPartner
                 if(old!=null){old.gameObject.SetActive(false);UnityEngine.Object.Destroy(old.gameObject);}
                 var role=__instance.CurRole;
                 if(!IsRoofBoss(role))return;
-                var cards=new BattleSkillData[3];
-                for(int i=0;i<cards.Length;i++){
-                    var card=new BattleSkillData{Role=role,Id=Replica+i};
-                    card.Reload(role);
-                    card.CoverList.Add(Replica+i+200);
-                    if(card.Config==null)return;
-                    cards[i]=card;
-                }
+                var cards=PreviewFurioso(role);
+                if(cards==null)return;
                 var root=Area(menu,Key,0,0,1,1);
                 root.gameObject.AddComponent<LayoutElement>().ignoreLayout=true;
                 try{Build(__instance,root,cards,Mathf.Clamp(StateFor(role)?.Version??0,0,2));}

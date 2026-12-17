@@ -45,11 +45,19 @@ namespace RienPartner
             }
             public async Task Complete(BattleActiveBehaviorData action,Strike a,Func<bool,Task> resolve){
                 if(Dice==null||release.Task.IsCompleted)return;
+#if DEP_CURRENT
+                var targets=action.TargetsKey;
+#else
                 var targets=action.Targets;
+#endif
                 var oldAttack=action.RollDice;
                 var oldDefenders=CounterDice.Dice(action);
                 try{
+#if DEP_CURRENT
+                    action.TargetsKey=new List<string>{Victim.Key};
+#else
                     action.Targets=new List<BattleRole>{Victim};
+#endif
                     action.RollDice=attack;
                     CounterDice.Dice(action)=defenders;
                     if(resolve!=null&&Victim.CurrentDefenceData!=null){
@@ -66,7 +74,11 @@ namespace RienPartner
                     release.SetResult(true);
                     await Native;
                 }finally{
+#if DEP_CURRENT
+                    action.TargetsKey=targets;
+#else
                     action.Targets=targets;
+#endif
                     if(resolve==null){
                         action.RollDice=oldAttack;
                         CounterDice.Dice(action)=oldDefenders;
@@ -78,7 +90,11 @@ namespace RienPartner
         }
 
         [HarmonyPatch(typeof(UIBattlePanel),nameof(UIBattlePanel.CreateDiceElement),
+#if DEP_CURRENT
+            new[]{typeof(List<BattleDiceData>),typeof(bool),typeof(DiceResultData)})]
+#else
             new[]{typeof(List<BattleDiceData>),typeof(bool)})]
+#endif
         static class CollectWeaponRoll
         {
             [HarmonyPriority(Priority.Last)]
@@ -94,20 +110,32 @@ namespace RienPartner
 
         static async Task<WeaponRoll> RollWeapon(BattleActiveBehaviorData action,Strike a,int index,BattleRole victim,bool hidden){
             var roll=new WeaponRoll(index,victim,hidden);
+#if DEP_CURRENT
+            var targets=action.TargetsKey;
+#else
             var targets=action.Targets;
+#endif
             a.Index=index;
             a.Target=victim;
             a.Clashed=false;
             a.Pending=roll;
             try{
+#if DEP_CURRENT
+                action.TargetsKey=new List<string>{victim.Key};
+#else
                 action.Targets=new List<BattleRole>{victim};
+#endif
                 roll.Native=action.DiceCheckProcess();
                 // 禁止并发改写同一行动。上一次已停在展示入口或原生已提前结束，才能投下一组。
                 await Task.WhenAny(roll.Ready.Task,roll.Native);
                 if(roll.Dice==null)await roll.Native;
                 return roll;
             }finally{
+#if DEP_CURRENT
+                action.TargetsKey=targets;
+#else
                 action.Targets=targets;
+#endif
                 a.Target=null;
                 a.Pending=null;
             }
@@ -117,7 +145,7 @@ namespace RienPartner
             var pool=a.Scope.Where(y=>Enemy(a.Actor,y)).ToArray();
             return pool.Length==0?null:pool[Rng.Range(0,pool.Length)];
         }
-        static bool CanPlay(Strike a)=>Alive(a.Actor)&&!a.Actor.IsUnableAct&&!BattleHelper.GameOptionIsBreak&&
+        static bool CanPlay(Strike a)=>Alive(a.Actor)&&!Stopped(a.Actor)&&!a.Actor.IsUnableAct&&!BattleHelper.GameOptionIsBreak&&
             BattleHelper.IsInBattle&&StateFor(a.Actor)==a.State;
 
         static async Task PrepareRolls(BattleActiveBehaviorData action,Strike a,List<WeaponRoll> rolls){
@@ -170,7 +198,11 @@ namespace RienPartner
                 var panel=PrefabSingleton<UIBattlePanel>.Instance;
                 foreach(var die in new[]{pair.SelfData,pair.TargetData}){
                     if(die?.Role==null)continue;
+#if DEP_CURRENT
+                    _=Singleton<GameEventManager>.Instance.TriggerServerEvent(ShareEvent.EGameEvent_GamePlay.SkillCheckOver,
+#else
                     _=Singleton<GameEventManager>.Instance.TriggerEvent(EGameEvent_GamePlay.SkillCheckOver,
+#endif
                         die.Role,(int)die.CheckType,die.CheckId,(int)die.Result);
                     if(die.CheckType==EDiceValueType.Skill)_=die.Role.TriggerEquipItemsEffect(ESkillTriggerType.UseSkill);
                 }

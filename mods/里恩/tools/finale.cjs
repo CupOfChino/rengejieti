@@ -14,6 +14,10 @@ function add(art,keys,linear=false,cover=false){
 }
 const stationary=(art,x,y,w,h,fade,r=0,cover=false)=>add(art,fade.map(([t,a])=>[t,x,y,w,h,r,a]),false,cover);
 const fill=(col,...fade)=>stationary(col,0,450,1620,920,fade,0,true);
+function portraitRatio(id){
+ const png=fs.readFileSync(path.join(dir,"终局",id+".png"));
+ return png.readUInt32BE(16)/png.readUInt32BE(20);
+}
 function feet(name,ratio,points){
  add(name,points.map(([t,x,y,h,a=1])=>[t,x,y-h/2,h*ratio,h,0,a]))
 }
@@ -202,10 +206,10 @@ feet('shore',.6,[[89.42,10,792,288,0],[90.37,5,754,276,1],[92.68,0,747,271,1]]);
 vignette(16,92.6);
 stationary('hall',0,450,1650,928,[[92,1],[132.35,1]],0,true);
 fill('#1e1520',[92,.28],[132.35,.08]);
-feet('child',.64,[[92,0,843,474],[93.31,0,821,479],[93.91,0,822,487,0]]);
-feet('father',.64,[[93.41,0,900,791,0],[94.11,0,904,801],[110,0,933,859],[119.4,0,942,875],[119.89,0,949,879,0]]);
-feet('child',.64,[[119.46,0,868,523,0],[120.01,0,855,528],[128.83,0,853,567],[129.0,0,852,568,0]]);
-feet('smile',.64,[[128.83,0,853,567,0],[129,0,852,568],[132.34,0,861,583]]);
+feet('child',portraitRatio('child'),[[92,0,843,474],[93.31,0,821,479],[93.91,0,822,487,0]]);
+feet('father',portraitRatio('father'),[[93.41,0,900,791,0],[94.11,0,904,801],[110,0,933,859],[119.4,0,942,875],[119.89,0,949,879,0]]);
+feet('child',portraitRatio('child'),[[119.46,0,868,523,0],[120.01,0,855,528],[128.83,0,853,567],[129.0,0,852,568,0]]);
+feet('smile',portraitRatio('smile'),[[128.83,0,853,567,0],[129,0,852,568],[132.34,0,861,583]]);
 dust(92,132,.26);vignette(92,132.36);
 fill('#000000',[91.67,0],[92,1],[92.86,0]);
 aftermath(132.32,duration,true);

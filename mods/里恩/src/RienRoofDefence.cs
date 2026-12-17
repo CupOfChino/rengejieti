@@ -20,7 +20,11 @@ namespace RienPartner
     {
         // 对抗失败与被闪避分开结算。若技艺反击替换了原生闪避骰，补一次真实闪避。
         static async Task<bool> DodgeRoof(BattleRole defender){
+#if DEP_CURRENT
+            var die=new DiceResultData{Key=defender.Key,CheckType=EDiceValueType.ExtraAttr,
+#else
             var die=new DiceResultData{Role=defender,CheckType=EDiceValueType.ExtraAttr,
+#endif
                 CheckId=(int)ERoleExtraAttribute.Dodge,OriginExtraAttr=ERoleExtraAttribute.Dodge,
                 CheckNameKey=ERoleExtraAttribute.Dodge.GetLocalizationKeyData(),
                 CheckValue=BattleHelper.GetDiceCheckValue(defender,extraType:ERoleExtraAttribute.Dodge,isCompareDice:true)};
@@ -95,92 +99,198 @@ namespace RienPartner
         static bool HasBlade(BattleRole y)=>Layers(y,Blade)>0;
         [HarmonyPatch(typeof(BuffHelper),nameof(BuffHelper.HaveImmunizationBuff))]
         static class BladeStun {
+#if DEP_CURRENT
+            static void Postfix(RoleData __0,int __1,ref bool __result){
+                // 只拦本次受伤附带的混乱，保留独立施加的混乱和其他状态。
+                if(__1==B.StunnedId&&__0!=null&&__0==HurtTarget.Value?.Data&&HasBlade(HurtTarget.Value))__result=true;
+#else
             static void Postfix(BattleRole __0,int __1,ref bool __result){
                 // 只拦本次受伤附带的混乱，保留独立施加的混乱和其他状态。
                 if(__1==B.StunnedId&&__0!=null&&__0==HurtTarget.Value&&HasBlade(__0))__result=true;
+#endif
             }
         }
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(BuffHelper),nameof(BuffHelper.AddBuff),new[]{typeof(BattleRole),typeof(BattleRole),typeof(int),typeof(bool),typeof(object[]),typeof(DyncBuffAttrData)})]
+        static class RoofSources {
+            static void Prefix(BattleRole __0,BattleRole __1,int __2){
+                if(!IsRoofBoss(__0)||StateFor(__0)?.Roof is not {} r)return;
+                if(__0==__1)r.Own.Add(__2);
+                else if(__0.GetBuff(__2)==null)r.Own.Remove(__2);
+#else
         [HarmonyPatch(typeof(BuffHelper),nameof(BuffHelper.AddBuff),new[]{typeof(BattleRole),typeof(BattleRole),typeof(BuffData),typeof(bool),typeof(object[])})]
         static class RoofSources {
             static void Prefix(BattleRole __0,BattleRole __1,BuffData __2){
                 if(__2==null||!IsRoofBoss(__0)||StateFor(__0)?.Roof is not {} r)return;
                 if(__0==__1)r.Own.Add(__2.Id);
                 else if(__0.GetBuff(__2.Id)==null)r.Own.Remove(__2.Id);
+#endif
             }
         }
         // 在掷出实际数值后只替换本次事件对应的字段。来源表和其他角色仍然能复用同一条配置。
         static ChangeAttrData CopyChange(ChangeAttrData a)=>new ChangeAttrData{
+#if DEP_CURRENT
+            RoleAttrs=a.RoleAttrs,RoleSkills=a.RoleSkills,RoleExAttrs=a.RoleExAttrs,
+            RoleSystemAttrs=a.RoleSystemAttrs,ExDiceDatas=a.ExDiceDatas,
+            AllowSameSourceStack=a.AllowSameSourceStack,RecordModuleSkillGrowth=a.RecordModuleSkillGrowth,
+            GrowthOperation=a.GrowthOperation,GrowthTraitId=a.GrowthTraitId,ChangeAttrQuickFlags=a.ChangeAttrQuickFlags,
+            EditorSkillCategory=a.EditorSkillCategory,EditorSkillChangeValue=a.EditorSkillChangeValue,HideHudNumbers=a.HideHudNumbers,
+#endif
             RoleAttr=a.RoleAttr,RoleSkill=a.RoleSkill,RoleExAttr=a.RoleExAttr,
             RoleSystemAttr=a.RoleSystemAttr,ExDiceData=a.ExDiceData,IsTrackSource=a.IsTrackSource};
         internal static void GuardAttributes(RoleData role,ref ChangeAttrData change){
+            if(role==null||change==null)return;
             var attr=change.RoleAttr;var skill=change.RoleSkill;
-            if(attr.Type==EHeroAttribute.None&&skill.Type==EExploreSkill.None)return;
+            bool hasAttr=attr!=null&&attr.Type!=EHeroAttribute.None;
+            bool hasSkill=skill!=null&&skill.Type!=EExploreSkill.None;
+            bool hasList=false;
+#if DEP_CURRENT
+            hasList=change.RoleAttrs?.Count>0||change.RoleSkills?.Count>0;
+#endif
+            if(!hasAttr&&!hasSkill&&!hasList)return;
             var copy=CopyChange(change);
-            if(attr.Type!=EHeroAttribute.None){
+#if DEP_CURRENT
+            // OnConfigReady 会将单项移入列表并置空。只修改本次掷出的值，不动其他属性及共享配置。
+            if(change.RoleAttrs?.Count>0){
+                copy.RoleAttrs=new();
+                foreach(var item in change.RoleAttrs){
+                    if(item==null||item.Type==EHeroAttribute.None)continue;
+                    int n=item.GetValue(role);
+                    if(n>=0)copy.RoleAttrs.Add(new(){Type=item.Type,Value=n.ToString()});
+                }
+            }
+            if(change.RoleSkills?.Count>0){
+                copy.RoleSkills=new();
+                foreach(var item in change.RoleSkills){
+                    if(item==null||item.Type==EExploreSkill.None)continue;
+                    int n=item.GetValue(role);
+                    if(n>=0)copy.RoleSkills.Add(new(){Type=item.Type,Value=n.ToString()});
+                }
+            }
+#endif
+            if(hasAttr){
                 int n=attr.GetValue(role);
                 copy.RoleAttr=n<0?new RoleParamVariableData<EHeroAttribute>():
                     new RoleParamVariableData<EHeroAttribute>{Type=attr.Type,Value=n.ToString()};
             }
-            if(skill.Type!=EExploreSkill.None){
+            if(hasSkill){
                 int n=skill.GetValue(role);
                 copy.RoleSkill=n<0?new RoleParamVariableData<EExploreSkill>():
                     new RoleParamVariableData<EExploreSkill>{Type=skill.Type,Value=n.ToString()};
             }
             change=copy;
         }
+        static RoleParamVariableData<ERoleExtraAttribute> HpChange(ChangeAttrData data){
+            if(data.RoleExAttr?.Type==ERoleExtraAttribute.CurrentHp)return data.RoleExAttr;
+#if DEP_CURRENT
+            return data.RoleExAttrs?.Find(v=>v?.Type==ERoleExtraAttribute.CurrentHp);
+#else
+            return null;
+#endif
+        }
+        static ChangeAttrData SetHpChange(ChangeAttrData src,RoleParamVariableData<ERoleExtraAttribute> hp,int amount){
+            var data=CopyChange(src);
+            var item=new RoleParamVariableData<ERoleExtraAttribute>{Type=ERoleExtraAttribute.CurrentHp,Value=amount.ToString()};
+#if DEP_CURRENT
+            if(!ReferenceEquals(hp,src.RoleExAttr)){
+                data.RoleExAttrs=new(src.RoleExAttrs);
+                data.RoleExAttrs[data.RoleExAttrs.IndexOf(hp)]=item;
+                return data;
+            }
+#endif
+            data.RoleExAttr=item;
+            return data;
+        }
         // 仅给这一次原生受击飘字还原锁血前的伤害。真实体力、伤害事件和吸血仍走截断后的值。
+#if !DEP_CURRENT
         static readonly AsyncLocal<(HUDElement hud,int damage)> GuardNumber=new();
         [HarmonyPatch(typeof(HUDElement),nameof(HUDElement.ShowHudNum))]
         static class GuardDamageText {
+            [HarmonyPriority(Priority.First)]
             static void Prefix(HUDElement __instance,ref int __0,bool __2){
-                if(!__2)return;
+                if(__2)Replace(__instance,ref __0);
+            }
+            internal static void Replace(HUDElement hud,ref int damage){
                 var number=GuardNumber.Value;
-                if(number.damage<=0||!ReferenceEquals(number.hud,__instance))return;
+                if(number.damage<=0||!ReferenceEquals(number.hud,hud))return;
                 GuardNumber.Value=default;
-                __0=number.damage;
+                damage=number.damage;
             }
         }
+#endif
         // SetDamage、破裂和直接扣除体力在这里汇合。按人记录本回合免疫，共用次数先扣再刷新图标。
         [HarmonyPatch(typeof(RoleData),nameof(RoleData._ChangeAttr))]
         static class RoofChanges {
+#if DEP_CURRENT
+            static void Prefix(RoleData __instance,bool __0,ref ChangeAttrData __1,bool __4,BattleRole __6,out (State sync,BattleRole prior,IDisposable number) __state){
+#else
             static void Prefix(RoleData __instance,bool __0,ref ChangeAttrData __1,bool __4,BattleRole __6,out (State sync,BattleRole prior,(HUDElement hud,int damage) number) __state){
+#endif
+#if DEP_CURRENT
+                __state=(null,HurtTarget.Value,null);
+#else
                 __state=(null,HurtTarget.Value,GuardNumber.Value);
                 if(__state.number.damage>0)GuardNumber.Value=default;
+#endif
                 if(!__0||__1==null||!BattleHelper.IsInBattle||__instance.Role is not {} y)return;
-                if(IsRoofBoss(y))GuardAttributes(__instance,ref __1);
-                if(__1.RoleExAttr?.Type!=ERoleExtraAttribute.CurrentHp||!y.IsAlly)return;
+                if(IsRoofBoss(y)){
+                    GuardAttributes(__instance,ref __1);
+                    if(HpChange(__1) is {} bossHp&&StateFor(y)?.Roof?.Open==true){
+                        // 直扣、持续伤害也经此处。外部状态若移除了原生下限，在实际改血前恢复。
+                        if(Stopped(y)){
+                            __1=SetHpChange(__1,bossHp,0);
+                        }else if(__instance.HpBottomLimit?.SourceKey!=LockKey)
+                            __instance.AddHpBottomLimit(RoofRules.DuelHp,LockKey);
+                    }
+                }
+                if(!y.IsAlly||HpChange(__1) is not {} hpChange)return;
                 var x=RoofActor();var s=StateFor(x);var r=s?.Roof;
                 bool protectedRole=r!=null&&(y==s.Mistaken||r.Shared.Contains(y));
                 bool reunion=AwakeReunion(y);
                 if(!Alive(y)||!protectedRole&&!reunion)return;
-                int amount=__1.RoleExAttr.GetValue(__instance);
+                int amount=hpChange.GetValue(__instance);
                 if(protectedRole){
                     // 刃在发放后持续到回合末。血缘单独检查非召唤队友，再由共享池承担致死伤害。
                     var result=RoofRules.GuardHp(Hp(y),amount,r.Saved.Contains(y),
                         y==s.Mistaken&&(HasBlade(y)||HasCompany(y)),r.Shared.Contains(y),r.Stock);
                     if(__4&&amount<result.amount&&y.Model!=null&&y.Model.Hud!=null){
                         // 触底首击仍会经过原生 ShowHudNum。已经在 1 点时，原生不会再生成数字。
+#if DEP_CURRENT
+                        if(result.amount<0)__state.number=DeferredDamageNumbers.ReplaceNext(y,-amount);
+#else
                         if(result.amount<0)GuardNumber.Value=(y.Model.Hud,-amount);
+#endif
                         else y.Model.Hud.ShowHudNum(-amount,y.Model.transform,true);
                     }
                     amount=result.amount;
                     if(result.spend){
                         r.Saved.Add(y);r.Stock--;__state.sync=s;
-                        if(__6==x||RoofDamager.Value==x)CountKill(s,y);
+                        // 只有第一阶段终端 IV 将消耗保命当成击杀。警告必须真正击杀指令对象。
+                        if(!r.Open&&(__6==x||RoofDamager.Value==x))CountKill(s,y);
                     }
                     if(amount<0&&y==s.Mistaken)HurtTarget.Value=y;
                 }
                 if(reunion&&BattleHelper.FightContent is {} battle)
                     amount=RewardOf(battle,y).Guard(Hp(y),amount,battle.Round);
-                var data=CopyChange(__1);
-                data.RoleExAttr=new RoleParamVariableData<ERoleExtraAttribute>{Type=ERoleExtraAttribute.CurrentHp,Value=amount.ToString()};
-                __1=data;
+                __1=SetHpChange(__1,hpChange,amount);
             }
+#if DEP_CURRENT
+            static void Postfix((State sync,BattleRole prior,IDisposable number) __state,ref Task __result){
+#else
             static void Postfix((State sync,BattleRole prior,(HUDElement hud,int damage) number) __state,ref Task __result){
+#endif
                 if(__state.sync!=null)__result=SyncStock(__result,__state.sync);
             }
+#if DEP_CURRENT
+            static void Finalizer((State sync,BattleRole prior,IDisposable number) __state){
+#else
             static void Finalizer((State sync,BattleRole prior,(HUDElement hud,int damage) number) __state){
+#endif
+#if DEP_CURRENT
+                __state.number?.Dispose();
+#else
                 if(__state.number.damage>0||GuardNumber.Value.damage>0)GuardNumber.Value=__state.number;
+#endif
                 if(HurtTarget.Value!=__state.prior)HurtTarget.Value=__state.prior;
             }
             static async Task SyncStock(Task prior,State s){

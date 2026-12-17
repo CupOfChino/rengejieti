@@ -12,6 +12,11 @@ namespace RienPartner
             }
             Check(Rules.CounterDamage(10)==2&&Rules.CounterDamage(25)==5&&Rules.CounterDamage(0)==0,"对抗失败仍反击且减伤80%");
             Check(RoofRules.HermesCap(1)==8&&RoofRules.HermesCap(2)==8&&RoofRules.HermesCap(3)==9,"代行封顶");
+            Check(RoofRules.DuelDamage(11,1)==1&&RoofRules.DuelDamage(11,999)==1,"恰好到 10 与溢出伤害");
+            Check(RoofRules.DuelDamage(10,999)==0&&RoofRules.DuelDamage(240,5)==5,"锁血不影响此前的伤害");
+            Check(!RoofRules.DuelDue(false,10,-1,1)&&!RoofRules.DuelDue(true,11,-1,7),"只在二阶段终局触发");
+            Check(!RoofRules.DuelDue(true,10,7,7)&&RoofRules.DuelDue(true,10,7,8),"锁血当轮停手，下轮对决");
+            Check(RoofRules.DuelDue(true,10,-1,8)&&!RoofRules.DuelDue(true,0,7,8),"未派发改血事件的边界");
             int granted=-1;
             for(int slots=0;slots<=12;slots++){
                 Check(Rules.CounterGuard(9,slots)==Math.Max(0,1000-50*slots),"9 点按每槽 5%");
@@ -37,8 +42,10 @@ namespace RienPartner
                 Check(string.Concat(Enumerable.Range(0,n).Select(i=>RoofRules.Card(open,round,special,i,n)))==expected,expected);
             }
             Plan(false,1,3,"220");Plan(false,2,3,"310");Plan(false,3,4,"3210");
-            Plan(false,4,4,"2200");Plan(false,6,6,"321110");
+            Plan(false,4,4,"2200");Plan(false,6,6,"321000");
             Plan(true,1,4,"3320");Plan(true,2,4,"3310");Plan(true,3,4,"3330");
+            Plan(true,1,6,"332000");Plan(true,2,6,"331000");Plan(true,3,7,"3330000");
+            Plan(true,2,4,"4333",true);Plan(true,2,7,"4333000",true);
             Plan(true,2,5,"43330",true);Plan(true,2,3,"430",true);
             void Pull(int mark,int slots,string expected,params (int actor,int speed)[] attacks){
                 var actual=RoofRules.Redirect(slots,mark,40,attacks);
@@ -76,7 +83,12 @@ namespace RienPartner
             Check(RoofRules.ExtraSlot(true,team)==1,"保留最快者已有槽，转阶段只选最少者");
             Check(RoofRules.ExtraSlot(true,team.Take(1).ToArray())==0,"单人可得两槽");
             Check(RoofRules.ExtraSlot(true,new[]{(true,160,1),(false,100,2)})==1,"优先非良秀");
-            Check(RoofRules.ExtraSlot(true,Array.Empty<(bool,int,int)>())==-1,"无在场调查员");
+            Check(RoofRules.ExtraSlot(true,Array.Empty<(bool,int,int)>())==-1,"无在场队员");
+            var roofParty=new[]{(true,50,1),(false,110,1),(false,55,1)};
+            Check(RoofRules.ExtraSlot(false,roofParty)==1,"开战给瓦伦希娜");
+            roofParty[1]=(false,110,2);
+            Check(RoofRules.ExtraSlot(true,roofParty)==2,"摘面具给卢西奥，避开同槽的良秀");
+            Check(RoofRules.SecondSlots(0,roofParty.Sum(p=>p.Item3)+1)==5,"三人编队对齐五槽");
             int locked=RoofRules.SecondSlots(0,5);
             Check(locked==5&&RoofRules.SecondSlots(locked,2)==5&&RoofRules.SecondSlots(locked,9)==5,"转阶段只对齐一次");
             Check(RoofRules.SecondSlots(0,2)==3&&RoofRules.SecondSlots(0,8)==8,"转阶段最少三槽，多槽时持平");
@@ -99,7 +111,8 @@ namespace RienPartner
             Check(RoofRules.Completed(false,2,false,0,true,false,false),"终端III出招");
             Check(RoofRules.Completed(false,3,false,0,false,true,false),"终端IV任意击杀");
             Check(!RoofRules.Completed(true,3,true,9,true,true,false),"警告非指定击杀");
-            Check(RoofRules.Completed(true,3,false,0,false,true,true),"警告保命视为击杀");
+            Check(!RoofRules.Completed(true,3,true,9,true,false,false),"警告消耗保命不算击杀");
+            Check(RoofRules.Completed(true,3,false,0,false,true,true),"警告真实击杀指令对象");
             Check(RoofRules.Bonus(false,8,true)==200&&RoofRules.Bonus(true,8,true)==400,"指令加成");
             Check(RoofRules.Bonus(false,9,false)==300&&RoofRules.Bonus(true,9,false)==500,"九层全体");
             Check(RoofRules.Guard(8,40)==6&&RoofRules.Guard(1,200)==0,"守护折减");
@@ -108,7 +121,7 @@ namespace RienPartner
             Check(!RoofRules.Companion(true,false,true)&&!RoofRules.Companion(false,true,true),"自己和召唤物不续血缘");
             Check(RoofRules.Companion(false,false,true)&&!RoofRules.Companion(false,false,false),"存活的非召唤队友");
             Check(RoofRules.Share(true,true,true)&&!RoofRules.Share(true,true,false),"仅单人良秀进入共享池");
-            Check(RoofRules.Share(true,false,false)&&!RoofRules.Share(false,false,true),"伙伴召唤物不分保命");
+            Check(RoofRules.Share(true,false,false)&&!RoofRules.Share(false,false,true),"伙伴共享保命，召唤物不参与");
             Check(RoofRules.IssueBlade(1,false)&&!RoofRules.IssueBlade(2,false)&&RoofRules.IssueBlade(2,true),"单人首轮有刃");
             Check(RoofRules.OrderCandidate(false,true,true,1)&&!RoofRules.OrderCandidate(true,true,true,1),"蜘蛛可作指令对象");
             var first=RoofRules.GuardHp(8,-40,false,RoofRules.IssueBlade(1,false),true,12);
@@ -139,14 +152,15 @@ namespace RienPartner
             }
             Check(!RoofRules.NewSkill(ref bits,886131),"强力技能不刷代行");
             for(int i=0;i<512;i++){
-                int seen=i;
                 var drawn=RoofRules.Missing(i,()=>.43);
                 Check(drawn.Length==2,"反击两段");
-                foreach(int w in drawn){
-                    Check(w>=0&&w<9&&(seen==511||(seen&(1<<w))==0),"反击优先集齐");
-                    seen|=1<<w;
-                }
+                Check(i==511||(i&(1<<drawn[0]))==0,"只有首段补缺");
+                Check(drawn[1]==3,"次段从九种中抽");
             }
+            Check(Rules.CounterDamage(100,true)==5&&Rules.CounterDamage(100)==20,"Boss反击败北独立倍率");
+            Check(Rules.HeartLayers(373,438,true)==(0,0)&&Rules.HeartLayers(372,438,true)==(1,0),"首个15%");
+            Check(Rules.HeartLayers(350,438,true)==(1,1)&&Rules.HeartLayers(350,438)==(2,1),"两种心");
+            Check(Rules.HeartLayers(1,438,true)==(5,4)&&RoofRules.ClashWeakness==3,"层数上限与强技弱化");
             return count;
         }
     }

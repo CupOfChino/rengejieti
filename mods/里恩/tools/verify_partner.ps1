@@ -1,4 +1,4 @@
-param([switch]$Installed)
+param([switch]$Installed,[string]$Managed='E:/SteamLibrary/steamapps/common/Depersonalization/Depersonalization-Release_Data/Managed')
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $folder = if ($Installed) { 'E:/SteamLibrary/steamapps/workshop/content/1477070/3031614456' } else { $root }
@@ -56,8 +56,8 @@ foreach($part in $shots.Values){
         if("Rien.Cinema.$key.png" -cnotin $embedded){throw "缺少屋顶姿势 $key"}
     }
 }
-[void][Reflection.Assembly]::LoadFrom('E:/SteamLibrary/steamapps/common/Depersonalization/Depersonalization-Release_Data/Managed/UnityEngine.CoreModule.dll')
-[void][Reflection.Assembly]::LoadFrom('E:/SteamLibrary/steamapps/common/Depersonalization/Depersonalization-Release_Data/Managed/UnityEngine.AudioModule.dll')
+[void][Reflection.Assembly]::LoadFrom("$Managed/UnityEngine.CoreModule.dll")
+[void][Reflection.Assembly]::LoadFrom("$Managed/UnityEngine.AudioModule.dll")
 $framework=[Reflection.Assembly]::LoadFrom((Resolve-Path (Join-Path $root '../巴士战斗框架/plugins/BusCombat.dll')).Path)
 $resources=$framework.GetManifestResourceNames()
 # 直接调用插件采样器，检查整曲、跳时、重播和开场第四句，避免只测网页。
@@ -467,14 +467,14 @@ foreach($beam in $board.layers|Where-Object art -eq 'beam'){
     if($beam.keys[-1][0] -gt 8 -and $beam.keys[0][0] -lt 9){throw '出鞘时出现穿过调查员的长光束'}
 }
 $glass=@($board.inserts[0].shot.layers|Where-Object art -eq 'mirror')
-if($glass.Count -ne 97 -or $final.projection[0] -ne 10.46 -or $final.projection[1] -ne 150.396){throw '碎镜和投影时段不符'}
+if($glass.Count -ne 97 -or $final.projection[0] -ne 10.46 -or $final.projection[1] -le $final.board.duration){throw '碎镜和投影时段不符'}
 foreach($piece in $glass){
     $tile=$piece.sheet.At(.13)
     if($tile.Length -ne 6 -or $tile[4]+$tile[2] -ge 1536 -or $tile[5]+$tile[3] -ge 1536){throw '碎镜图集越界'}
 }
 $posesInFilm=@('reverie','turn','look','pivot','brace','shift','poise','draw','dash','swing','follow')
 foreach($point in @(@(9.83,'@hero'),@(10.62,'reverie'),@(13.2,'reverie'),@(15.58,'look'),@(16.33,'brace'),
-    @(20.2,'brace'),@(25.13,'poise'),@(26.63,'draw'),@(26.73,'dash'),@(26.82,'swing'),@(26.9,'follow'),@(27.24,''),@(30.6,'follow'),@(151,'@hero'))){
+    @(20.2,'brace'),@(25.13,'poise'),@(26.63,'draw'),@(26.73,'dash'),@(26.82,'swing'),@(26.9,'follow'),@(27.24,''),@(30.6,'follow'),@(151,'follow'),@(157,'follow'),@(163,'follow'))){
     $local=[single]0
     $shot=$board.Locate($point[0],[ref]$local)
     $visible=@(foreach($layer in $shot.layers){
@@ -485,7 +485,7 @@ foreach($point in @(@(9.83,'@hero'),@(10.62,'reverie'),@(13.2,'reverie'),@(15.58
     })
     if(($visible -join ',') -ne $point[1]){throw "投影换姿不符 $point $visible"}
 }
-Write-Output '碎镜、立刀、蓄力、自动挥刀、红场无角色、黑白受击、白光后还原调查员及九股旋风通过。'
+Write-Output '碎镜、立刀、蓄力、自动挥刀、红场无角色、黑白受击、回忆后保持良秀收势及九股旋风通过。'
 foreach($layer in $allLayers){
     $lastSec=-1
     foreach($point in $layer.keys){

@@ -42,9 +42,15 @@ namespace BusCombat
             if (skill?.Config == null) throw new InvalidOperationException("援护者未持有绑定技能 " + SkillId);
             var target = counter ? Attacker : Guard;
             var action = new BattleActiveBehaviorData {
+#if DEP_CURRENT
+                Key = Guard.Key, ActionType = skill.Config.ActionType, TemporarySkillData = skill, BattleSkillDataSourceKey = skill.SourceKey,
+                TargetSelectType = counter ? ETargetSelect.Enemy_Single : ETargetSelect.Self,
+                TargetsKey = new List<string> { target.Key }
+#else
                 Self = Guard, ActionType = skill.Config.ActionType, BattleSkillData = skill,
                 TargetSelectType = counter ? ETargetSelect.Enemy_Single : ETargetSelect.Self,
                 Targets = new List<BattleRole> { target }
+#endif
             };
             SupportDefense.TagAction(action, SkillTag.Support);
             await action.Run();
@@ -160,7 +166,11 @@ namespace BusCombat
             // 先完成预知等补充闪避。它们接管后会以最终结果重新进入。
             [HarmonyPriority(Priority.First - 1)]
             static bool Prefix(BattleActiveBehaviorData __instance, EDiceResult __0, List<BattleRole> __1,
+#if DEP_CURRENT
+                bool __2, bool __3, UnityAction __4, bool __5, ParamTransmitionData __6, bool __7, bool __9, bool __runOriginal, ref Task __result)
+#else
                 bool __2, bool __3, UnityAction __4, bool __5, ParamTransmitionData __6, bool __7, bool __runOriginal, ref Task __result)
+#endif
             {
                 var action = __instance;
                 if (!__runOriginal || Replaying.Value == action || __3 || __1?.Count != 1 || !BattleHelper.IsInBattle ||
@@ -181,13 +191,21 @@ namespace BusCombat
                     context = new SupportContext(action, victim, guard, id);
                     Actions.GetOrCreateValue(action).Hit = context;
                 }
+#if DEP_CURRENT
+                __result = Route(fight, context, run, __0, __2, __4, __5, __6, __7, __9);
+#else
                 __result = Route(fight, context, run, __0, __2, __4, __5, __6, __7);
+#endif
                 return false;
             }
         }
 
         private static async Task Route(BattleFightContent fight, SupportContext hit, Func<SupportContext,Task> run,
+#if DEP_CURRENT
+            EDiceResult result, bool offhand, UnityAction callback, bool pursue, ParamTransmitionData data, bool ignore, bool noRoll)
+#else
             EDiceResult result, bool offhand, UnityAction callback, bool pursue, ParamTransmitionData data, bool ignore)
+#endif
         {
             bool Current() => BattleHelper.IsInBattle && BattleHelper.FightContent == fight && !fight.IsFightOver &&
                 !BattleHelper.GameOptionIsBreak;
@@ -211,22 +229,39 @@ namespace BusCombat
             if (!Current() || !BattleStatus.CanHit(hit.Guard) || !BattleStatus.CanHit(hit.Attacker))
             { callback?.Invoke(); return; }
             var action = hit.Action;
+#if DEP_CURRENT
+            var original = action.TargetsKey;
+            var redirect = new List<string> { hit.Guard.Key };
+#else
             var original = action.Targets;
+#endif
             var replacement = new List<BattleRole> { hit.Guard };
             var previous = Replaying.Value;
             try
             {
                 Replaying.Value = action;
+#if DEP_CURRENT
+                action.TargetsKey = redirect;
+#else
                 action.Targets = replacement;
+#endif
                 if (data?.ParamData is List<BattleRole> list && list.Contains(hit.Ally))
                     data = new ParamTransmitionData { SourceType = data.SourceType,
                         ParamData = list.ConvertAll(role => role == hit.Ally ? hit.Guard : role) };
                 await action.ActionEffectProcess(hit.Blocked ? EDiceResult.Fail : result,
+#if DEP_CURRENT
+                    replacement, offhand, false, callback, pursue, data, ignore, targetRoutes: null, isNoRoll: noRoll);
+#else
                     replacement, offhand, false, callback, pursue, data, ignore);
+#endif
             }
             finally
             {
+#if DEP_CURRENT
+                if (action.TargetsKey == redirect) action.TargetsKey = original;
+#else
                 if (action.Targets == replacement) action.Targets = original;
+#endif
                 Replaying.Value = previous;
             }
         }

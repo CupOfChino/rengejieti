@@ -797,6 +797,11 @@ namespace DuoActionSlot
                 {
                     SetRootActive(visual, true);
                 }
+#if BUS_GAMEPLAY
+                var actor = Role;
+                BusCombat.Gameplay.LocalBattle.DrawSlot?.Invoke(visual.BodyRect, actor,
+                    hasIcon && actor != null ? SlotManager.Peek(actor)?.GetData(index) : null);
+#endif
                 RefreshOrderVisual();
             }
             catch (Exception e)
@@ -844,6 +849,10 @@ namespace DuoActionSlot
                         show = true;
                     }
                     SetVisualActive(i, show);
+#if BUS_GAMEPLAY
+                    BusCombat.Gameplay.LocalBattle.DrawSlot?.Invoke(_visuals[i].BodyRect, Role,
+                        show ? state.GetData(i) : null);
+#endif
                 }
                 RefreshOrderVisual();
             }

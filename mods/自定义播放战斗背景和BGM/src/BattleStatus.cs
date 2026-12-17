@@ -57,6 +57,51 @@ namespace CustomBattleBg.Status
         public const int BurnId = 104, StunnedId = 101;
 
         internal static bool CanHit(BattleRole role) => role?.Data != null && !role.IsDeath && !role.IsEscape;
+#if DEP_CURRENT
+        internal static readonly DomainStates Rules = new();
+        internal sealed class DomainStates : BusCombat.StatusSet
+        {
+            public DomainStates() : base(BreathId, TremorId, ScorchTremorId, TremorBurstId,
+                DamageUpId, BindId, AttackLevelId, ProtectionId, HasteId, PowerDownId) { }
+
+            public override bool AttackSkill(int id) => StatusHooks.IsAttackSkill?.Invoke(id) == true;
+            public override bool Opposed(DiceResultData dice, List<DiceResultData> rolls, bool fallback) =>
+                StatusHooks.IsOpposed?.Invoke(dice, rolls) ?? fallback;
+            public override int BattleBonus(DiceResultData dice, List<DiceResultData> rolls, bool opposed) =>
+                StatusHooks.BattleBonus?.Invoke(dice, rolls, opposed) ?? 0;
+            public override int ExploreBonus(BattleRole role, CheckDiceData data) =>
+                StatusHooks.ExploreBonus?.Invoke(role, data) ?? 0;
+            public override BusCombat.StatusDamageBonus Bonus(DamageAdditionalData extra, BattleRole source, BattleRole target, DamageData data)
+            {
+                var bonus = StatusHooks.Bonus?.Invoke(extra, source, target, data) ?? default;
+                return new BusCombat.StatusDamageBonus { Flat = bonus.Flat, Outgoing = bonus.Outgoing,
+                    Incoming = bonus.Incoming, Half = bonus.Half, ExcludeAttackLevel = bonus.ExcludeAttackLevel };
+            }
+            public override int BeforeArmor(int damage, DamageAdditionalData extra) =>
+                StatusHooks.FinalDamage?.Invoke(damage, extra) ?? damage;
+            public override void RewardBurst(BattleRole source)
+            {
+                StatusHooks.RewardBurst(source);
+                StatusHooks.GearBurst(source);
+            }
+            public override DamageAdditionalData ScorchHit(BusCombat.IBurstFeedback feedback) =>
+                new BurstHitNumbers.Scorch { Feedback = feedback as CustomBattleBg.Status.Tremor.BurstFeedback };
+            public override int PreviewDamage(BattleRole target, int damage, DamageData data, DamageAdditionalData extra) =>
+                (int)(StatusHooks.PreviewDamage?.Invoke(target, (uint)damage, data, extra) ?? (uint)damage);
+            public override void Watch(BattleRole target) => TremorBurstDisplay.Watch(target);
+            public override void TrackStun(BattleRole target, BuffData stun) => TremorBurstDisplay.TrackStun(target, stun);
+            public override void Refresh(BattleFightContent fight) => TremorBurstDisplay.RefreshCombatants(fight);
+            public override BusCombat.IBurstFeedback Feedback(BattleRole source, BattleRole target) =>
+                new CustomBattleBg.Status.Tremor.BurstFeedback(source, new[] { target });
+        }
+
+        public static int Layers(BattleRole role, int id) => BusCombat.BattleStatus.Layers(role, id);
+
+        public static Task Grant(BattleRole source, BattleRole target, int id, int count = 1,
+            bool showChangeTip = true, object[] arguments = null) =>
+            BusCombat.BattleStatus.GrantLayers(source, target, id == LegacyBurnId ? BurnId : id,
+                count, showChangeTip, arguments);
+#else
         public static int Layers(BattleRole role, int id)
         {
             BuffData status = role?.Data?.BuffList == null ? null : role.GetBuff(id);
@@ -83,9 +128,13 @@ namespace CustomBattleBg.Status
             }
             await Tremor.AddLayers(source, target, id, count, showChangeTip, arguments);
         }
+#endif
 
         internal static void Install(Harmony harmony)
         {
+#if DEP_CURRENT
+            Rules.Register();
+#endif
             var patches = typeof(BattleStatus).Assembly.GetTypes()
                 .Where(t => t.Namespace == typeof(BattleStatus).Namespace && t.IsDefined(typeof(HarmonyPatch), false))
                 .OrderBy(t => t.FullName, StringComparer.Ordinal).ToArray();

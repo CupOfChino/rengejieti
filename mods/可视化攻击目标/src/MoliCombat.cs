@@ -159,13 +159,21 @@ namespace AttackTargetVisualizer
                 var hit = new RoleHitData(data, new DamageAdditionalData { SourceType = EDamageSourceType.Other },
                     final, 0, false) { Attacker = attacker, Target = target };
                 await target.SetDamage((uint)final, hitData: hit);
+#if DEP_CURRENT
+                await target.AddHitType(type);
+#else
                 target.AddHitType(type);
+#endif
             }
         }
     }
 
     [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.SetDamage),
+#if DEP_CURRENT
+        new Type[] { typeof(uint), typeof(bool), typeof(bool), typeof(RoleHitData), typeof(BattleSettlementContext) })]
+#else
         new Type[] { typeof(uint), typeof(bool), typeof(bool), typeof(RoleHitData) })]
+#endif
     internal static class Patch_Moli_RecordMeleeHit
     {
         private static void Prefix(BattleRole __instance, uint damage, RoleHitData hitData)
@@ -280,7 +288,7 @@ namespace AttackTargetVisualizer
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions,
             MethodBase original)
         {
-            MethodInfo getValue = AccessTools.Method(typeof(RoleParamVariableData<ERoleExtraAttribute>), "GetValue");
+            MethodInfo getValue = AccessTools.Method(typeof(RoleParamVariableData<ERoleExtraAttribute>), "GetValue", new[] { typeof(RoleData) });
             FieldInfo isAdd = AccessTools.Field(original.DeclaringType, "IsAdd");
             var code = new List<CodeInstruction>(instructions);
             int index = code.FindIndex(instruction => instruction.Calls(getValue));

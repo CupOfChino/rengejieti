@@ -6,6 +6,33 @@ using UnityEngine.UI;
 
 namespace BusCombat
 {
+#if DEP_CURRENT
+    public sealed partial class BusProfile
+    {
+        // 非警示技能的菜单边框和所有行动框可根据本场角色筛选。警示徽标始终按等级显示。
+        public System.Func<BattleRole, int, bool> SkillFrameVisible;
+        // 只提供显示规则，登记技能不参与框架的攻击类型判定。
+        public bool SkillFramesOnly;
+    }
+#endif
+
+    public static partial class BusApi
+    {
+        internal static bool ShowSkillFrame(BattleRole actor, int skillId)
+        {
+#if DEP_CURRENT
+            foreach (var registration in All.Values)
+            {
+                var profile = registration.Profile;
+                if (profile.SkillFrameVisible == null || !profile.Skills.ContainsKey(skillId)) continue;
+                try { return profile.SkillFrameVisible(actor, skillId); }
+                catch (System.Exception ex) { BusPlugin.LogError("技能边框筛选失败：" + ex); return false; }
+            }
+#endif
+            return true;
+        }
+    }
+
     internal sealed class BusSkillFrame : MaskableGraphic
     {
         private const string OverlayName = "BusSkillFrame";
@@ -33,12 +60,17 @@ namespace BusCombat
             if (element.ImageSwitch_Bg == null) return;
             int skillId = element.SkillData?.Id ?? 0;
             int level = BusWarningArt.Level(skillId);
-            if (!TryColor(skillId, out Color32 accent))
+            if (!TryColor(skillId, out Color32 accent) ||
+                (level == 0 && !BusApi.ShowSkillFrame(BattleHelper.BattleHeroInfo, skillId)))
             {
                 Hide(element.ImageSwitch_Bg.transform);
                 return;
             }
+#if DEP_CURRENT
+            bool selected = element.Image_Arrow != null && element.Image_Arrow.gameObject.activeSelf;
+#else
             bool selected = element.Image_ChooseFrame != null && element.Image_ChooseFrame.gameObject.activeSelf;
+#endif
             Show(element.ImageSwitch_Bg.transform, accent, level, selected, element.Masked);
         }
 
@@ -104,8 +136,61 @@ namespace BusCombat
         [HarmonyPatch(typeof(BattleSkillSelectElement), nameof(BattleSkillSelectElement.SetSkillElement))]
         private static class BindMenu
         {
+#if DEP_CURRENT
+            private sealed class Preview
+            {
+                internal CanvasGroup Group;
+                internal float Alpha;
+                internal bool Raycasts;
+            }
+            private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<BattleSkillSelectElement, Preview>
+                Binding = new();
+
+            private static void Postfix(BattleSkillSelectElement __instance, SkillInfoElementData __1,
+                ref System.Threading.Tasks.Task<bool> __result)
+            {
+                Preview preview = null;
+                if (!__result.IsCompleted && AttackHand.MayCollapse(__1))
+                {
+                    Restore(__instance);
+                    var group = __instance.GetComponent<CanvasGroup>() ?? __instance.gameObject.AddComponent<CanvasGroup>();
+                    preview = new Preview { Group = group, Alpha = group.alpha, Raycasts = group.blocksRaycasts };
+                    Binding.Add(__instance, preview);
+                    group.alpha = 0f;
+                    group.blocksRaycasts = false;
+                }
+                __result = Finish(__result, __instance, preview);
+            }
+            internal static void Restore(BattleSkillSelectElement element)
+            {
+                if (!Binding.TryGetValue(element, out var pending)) return;
+                Binding.Remove(element);
+                if (pending.Group == null) return;
+                pending.Group.alpha = pending.Alpha;
+                pending.Group.blocksRaycasts = pending.Raycasts;
+            }
+
+            private static async System.Threading.Tasks.Task<bool> Finish(
+                System.Threading.Tasks.Task<bool> binding, BattleSkillSelectElement element, Preview preview)
+            {
+                bool ready = false;
+                try
+                {
+                    ready = await binding;
+                    if (ready && element != null) SetMenuFrame(element);
+                    return ready;
+                }
+                finally
+                {
+                    // 正常路径等原生 SetMasked 决定显隐。加载失败或回收时不可留下透明按钮。
+                    if (!ready && preview != null && Binding.TryGetValue(element, out var current) && current == preview)
+                        Restore(element);
+                }
+            }
+#else
             // 原生异步方法先同步完成 Reset 和 SkillData 绑定，再等待添加按钮监听。
             private static void Postfix(BattleSkillSelectElement __instance) => SetMenuFrame(__instance);
+#endif
         }
 
         [HarmonyPatch(typeof(BattleSkillSelectElement), nameof(BattleSkillSelectElement.SetSelectState))]
@@ -117,13 +202,25 @@ namespace BusCombat
         [HarmonyPatch(typeof(BattleSkillSelectElement), nameof(BattleSkillSelectElement.SetMasked))]
         private static class RefreshMask
         {
-            private static void Postfix(BattleSkillSelectElement __instance) => SetMenuFrame(__instance);
+            private static void Postfix(BattleSkillSelectElement __instance)
+            {
+#if DEP_CURRENT
+                BindMenu.Restore(__instance);
+#endif
+                SetMenuFrame(__instance);
+            }
         }
 
         [HarmonyPatch(typeof(BattleSkillSelectElement), nameof(BattleSkillSelectElement.Reset))]
         private static class ResetMenu
         {
-            private static void Prefix(BattleSkillSelectElement __instance) => Hide(__instance.ImageSwitch_Bg?.transform);
+            private static void Prefix(BattleSkillSelectElement __instance)
+            {
+#if DEP_CURRENT
+                BindMenu.Restore(__instance);
+#endif
+                Hide(__instance.ImageSwitch_Bg?.transform);
+            }
         }
 
         [HarmonyPatch(typeof(UIBattlePanel), "_ClearBattleSkillSelectElement")]
@@ -137,26 +234,12 @@ namespace BusCombat
             }
         }
 
-        [HarmonyPatch(typeof(HUDElement), nameof(HUDElement.ShowSkillIcon))]
-        private static class BindActionIcon
-        {
-            private static void Postfix(HUDElement __instance, LocalizationKeyData __1, bool __3, bool __runOriginal)
-            {
-                if (__instance.Image_SkillIcon == null) return;
-                Transform parent = __instance.Image_SkillIcon.transform;
-                BattleRole actor = __instance.Model?.Role;
-                var skill = actor?.CurrentBehaviourData?.BattleSkillData;
-                // 切换行动种类也会显示一个通用图标；只装饰已绑定的实际技能。
-                SetActionFrame(parent, actor, __runOriginal && __3 && __1 != null &&
-                    ReferenceEquals(__1, skill?.NameKey) ? skill : null);
-            }
-        }
-
         internal static void SetActionFrame(Transform parent, BattleRole actor, Game.SkillData.BattleSkillData skill)
         {
             if (parent == null) return;
             BusApi.RefreshIcon(parent.GetComponent<Image>(), actor, skill);
-            if (skill?.IsItemSkill != false || !TryColor(skill.Id, out Color32 color))
+            if (skill?.IsItemSkill != false || !TryColor(skill.Id, out Color32 color) ||
+                !BusApi.ShowSkillFrame(actor, skill.Id))
             {
                 Hide(parent);
                 return;
@@ -164,16 +247,6 @@ namespace BusCombat
             var frame = parent.Find(OverlayName)?.GetComponent<BusSkillFrame>();
             if (frame != null && frame.gameObject.activeSelf && frame._accent == (Color)color) return;
             Show(parent, color, level: 0, selected: false, masked: false);
-        }
-
-        [HarmonyPatch(typeof(HUDElement), nameof(HUDElement.CloseSkillIcon))]
-        private static class ResetActionIcon
-        {
-            private static void Prefix(HUDElement __instance)
-            {
-                BusApi.RefreshIcon(__instance.Image_SkillIcon, __instance.Model?.Role, null);
-                Hide(__instance.Image_SkillIcon?.transform);
-            }
         }
 
         protected override void OnPopulateMesh(VertexHelper mesh)

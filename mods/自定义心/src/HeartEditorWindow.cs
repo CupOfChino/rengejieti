@@ -24,7 +24,9 @@ namespace XinEditor
         private static HeartEditorWindow _instance;
 
         private GameObject _canvasGo;
+#if !BUS_GAMEPLAY
         private bool _navWasOn;
+#endif
         private HeroRoleData _role;
         private HeartDefinition _def;
         private bool _isNew;
@@ -101,6 +103,11 @@ namespace XinEditor
 
         // 窗口开着时把 UGUI 的方向键导航也关掉：W/S/A/D 和方向键本来会被当成"上下左右"
         // 去切换选中的控件（幕间列表就是这么被按走的）。只关导航，鼠标和打字不受影响。
+#if BUS_GAMEPLAY
+        private void SuppressNavigation() => BusCombat.Gameplay.EditorNavigation.Hold(this);
+        private void RestoreNavigation() => BusCombat.Gameplay.EditorNavigation.Release(this);
+        private void OnDisable() => RestoreNavigation();
+#else
         private void SuppressNavigation()
         {
             try
@@ -140,6 +147,7 @@ namespace XinEditor
             }
             _navWasOn = false;
         }
+#endif
 
         private static string[] StatOptions()
         {

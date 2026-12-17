@@ -198,7 +198,9 @@ namespace AttackTargetVisualizer
         {
             PendingShufu.Clear();
             ConvertingShufu.Clear();
+#if !DEP_CURRENT
             InGuardedCalc = false;
+#endif
         }
 
         // =====================================================================
@@ -595,7 +597,6 @@ namespace AttackTargetVisualizer
             try
             {
                 await target.RemoveBuff(ShufuBuffId);
-                await target.Data.ChangeAttr(false, new ChangeAttrData(ERoleExtraAttribute.Speed, "0"), ShufuSpeedKey);
                 AttackTargetPlugin.LogInfo("荆棘：回合结束 → 移除「" + SecretTraits.NameOf(target) + "」的 " + layer + " 层【束缚】");
             }
             catch (Exception e) { AttackTargetPlugin.LogError("荆棘：移除束缚出错：" + e.Message); }
@@ -613,32 +614,24 @@ namespace AttackTargetVisualizer
         }
 
         /// <summary>按当前层数同步速度削减（先摘旧来源、再按层数加，幂等）。</summary>
-        internal static async void SyncShufuSpeed(BattleRole role)
+        internal static void SyncShufuSpeed(BattleRole role)
         {
             try
             {
-                if (role == null || role.Data == null) return;
-                int layer = ShufuLayer(role);
-                // 先摘掉自己这条来源 —— 一来保证幂等，二来摘完之后读到的速度才是"没被束缚削减过"的基准值。
-                await role.Data.ChangeAttr(false, new ChangeAttrData(ERoleExtraAttribute.Speed, "0"), ShufuSpeedKey);
-                if (layer > 0)
-                {
-                    int baseSpeed = role.Data.GetRoleExtraAttrValue(ERoleExtraAttribute.Speed);
-                    int maxCut = Math.Max(0, baseSpeed - MinSpeedAfterShufu);   // 最多扣到 10 点
-                    int cut = -ShufuSpeedPerLayer * layer;                     // 这一层数本该扣多少（正数）
-                    if (cut > maxCut)
-                    {
-                        cut = maxCut;   // 2026-09-27 用户口径：束缚不会把速度压到 10 以下
-                    }
-                    if (cut > 0)
-                    {
-                        await role.Data.ChangeAttr(true, new ChangeAttrData(ERoleExtraAttribute.Speed,
-                            (-cut).ToString()), ShufuSpeedKey);
-                    }
-                }
+                var speed = role?.Data?.ExtraSpeed;
+                if (speed == null) return;
+                // 原生 ChangeAttr 默认不跟踪来源。直接替换键值，避免重算时叠加到基础值。
+                speed.Remove(ShufuSpeedKey);
+                int layers = ShufuLayer(role);
+                if (layers <= 0) return;
+                int maxCut = Math.Max(0, role.Data.Speed - MinSpeedAfterShufu);
+                int cut = (int)Math.Min(maxCut, -(long)ShufuSpeedPerLayer * layers);
+                if (cut > 0) speed.Add(ShufuSpeedKey, -cut);
             }
             catch (Exception e) { AttackTargetPlugin.LogError("荆棘：同步束缚速度出错：" + e.Message); }
         }
+
+        internal static void RemoveShufuSpeed(BattleRole role) => role?.Data?.ExtraSpeed?.Remove(ShufuSpeedKey);
         // ---- 先发：战斗开始时定"资格"，每轮先标记、再打击（2026-09-27 用户口径）----
 
         /// <summary>
@@ -871,7 +864,11 @@ namespace AttackTargetVisualizer
                 // 伤害仍然走游戏自己的 CalculationDamage，但 Prefix 里的 TryBaseDamageWithDefense
                 // 会把"攻击者一侧的加成"全部摘掉，只留下武器基础伤害 + 目标那一侧的
                 // 护甲 / 减伤 / 易伤等结算（2026-09-27 用户口径）。
+#if DEP_CURRENT
+                int damage = await BattleHelper.CalculationDamage(damageData, source, target, addData);
+#else
                 int damage = BattleHelper.CalculationDamage(damageData, source, target, addData);
+#endif
                 SecretFx.Puncture(target, source);
                 await target.OnHit(source, damage, damageData, addData, record, null);
             }
@@ -885,10 +882,16 @@ namespace AttackTargetVisualizer
         // 7. 先发只掷武器基础伤害，目标侧的防御仍生效。
         // =====================================================================
 
+#if !DEP_CURRENT
         /// <summary>只算防御侧的内层原版计算时，暂停附加的私货规则。</summary>
         internal static bool InGuardedCalc;
+#endif
 
+#if DEP_CURRENT
+        internal static DamageAdditionalData CloneAdditional(DamageAdditionalData src)
+#else
         private static DamageAdditionalData CloneAdditional(DamageAdditionalData src)
+#endif
         {
             DamageAdditionalData data = new DamageAdditionalData();
             if (src == null)
@@ -915,7 +918,11 @@ namespace AttackTargetVisualizer
             return data;
         }
 
+#if DEP_CURRENT
+        internal static bool IsBaseDamageOnly(DamageAdditionalData data)
+#else
         private static bool IsBaseDamageOnly(DamageAdditionalData data)
+#endif
         {
             return data != null && data.IsWeaponDamage && data.SourceType == EDamageSourceType.Other
                 && IsJingJi(data.Weapon);
@@ -941,6 +948,7 @@ namespace AttackTargetVisualizer
             }
         }
 
+#if !DEP_CURRENT
         /// <summary>
         /// 【只算防御侧】先发：
         /// 伤害 = 掷一次武器基础伤害，然后只让"目标那一侧"的效果参与结算。
@@ -1016,6 +1024,7 @@ namespace AttackTargetVisualizer
                 return false;
             }
         }
+#endif
 
         internal static bool IsActiveStrike(RoleHitData hitData)
         {
@@ -1064,8 +1073,21 @@ namespace AttackTargetVisualizer
         }
     }
 
+    [HarmonyPatch(typeof(BuffData), nameof(BuffData.RemoveBuff))]
+    internal static class Patch_JingJi_RemoveShufu
+    {
+        private static void Prefix(BuffData __instance, BattleRole __0)
+        {
+            if (__instance.Id == JingJi.ShufuBuffId) JingJi.RemoveShufuSpeed(__0);
+        }
+    }
+
     [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.SetDamage),
+#if DEP_CURRENT
+        new Type[] { typeof(uint), typeof(bool), typeof(bool), typeof(RoleHitData), typeof(BattleSettlementContext) })]
+#else
         new Type[] { typeof(uint), typeof(bool), typeof(bool), typeof(RoleHitData) })]
+#endif
     internal static class Patch_JingJi_SetDamage
     {
         private static void Prefix(BattleRole __instance, RoleHitData hitData, out int __state)
@@ -1099,6 +1121,7 @@ namespace AttackTargetVisualizer
         }
     }
 
+#if !DEP_CURRENT
     /// <summary>只在原版 SetDamage 应用生命变化的调用点启用三段跳字。</summary>
     [HarmonyPatch]
     internal static class Patch_JingJi_DamageDisplay
@@ -1155,6 +1178,7 @@ namespace AttackTargetVisualizer
             }
         }
     }
+#endif
 
     [HarmonyPatch(typeof(HUDElement), nameof(HUDElement.ShowHudNum))]
     internal static class Patch_JingJi_SplitHudDamage

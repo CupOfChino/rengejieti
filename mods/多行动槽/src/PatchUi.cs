@@ -56,7 +56,16 @@ namespace DuoActionSlot
     [HarmonyPatch(typeof(UIBattlePanel), "_OnNextPhaseButtonClicked")]
     internal static class Patch_NextPhaseClicked
     {
+#if DEP_CURRENT
+        private static readonly Func<BattleRole, bool> CanEdit = AccessTools.MethodDelegate<Func<BattleRole, bool>>(
+            AccessTools.Method(typeof(BattleFightContent), "CanEditManualActionSelection"));
+
+        private static bool Prefix(UIBattlePanel __instance, int ____battleOperationHideCount,
+            bool ____ordinaryReadyRequestPending, bool ____isEditingTargets, bool ____selectItem,
+            EBattleActionType ____curActionType, ref Task __result)
+#else
         private static bool Prefix(UIBattlePanel __instance, ref Task __result)
+#endif
         {
             try
             {
@@ -77,10 +86,16 @@ namespace DuoActionSlot
                     return false;
                 }
                 // 特殊路径（使用道具 / 投掷）交给原版。
+#if DEP_CURRENT
+                if (__instance.IsUsingItem || ____selectItem || ____curActionType == EBattleActionType.Throw ||
+                    ____battleOperationHideCount > 0 || ____ordinaryReadyRequestPending || ____isEditingTargets ||
+                    !CanEdit(hero))
+#else
                 if (__instance.IsUsingItem ||
                     SlotReflect.GetBool(__instance, "_selectItem", false) ||
                     SlotReflect.GetBool(__instance, "_normalThrowItem", false) ||
                     SlotReflect.GetBool(__instance, "_weaponThrowItem", false))
+#endif
                 {
                     return true;
                 }
@@ -89,16 +104,9 @@ namespace DuoActionSlot
                 {
                     return true;
                 }
-                if (!SlotManager.HasNextPending(hero))
-                {
-                    // 最后一个槽：标记它已确认（否则「编辑行动」牌会一直挂着），然后交给原版收尾。
-                    SlotEntry last = state.GetSlot(state.EditingIndex);
-                    if (last != null)
-                    {
-                        SlotManager.SetChosen(hero, state.EditingIndex, !SlotManager.IsEmptyAction(last.Data));
-                    }
-                    return true;   // 最后一个待选槽：走原版收尾（完成选择 / 开始战斗）
-                }
+#if DEP_CURRENT
+                if (!CurrentSlots.IsLocal(content)) return true;
+#endif
                 if (!DuoActionSlotPlugin.AllowDuplicate && SlotManager.HasDuplicateAction(hero))
                 {
                     ShowHint("这个行动已经装在其它行动槽里了", "This action is already equipped in another action slot");
@@ -112,6 +120,17 @@ namespace DuoActionSlot
                     ShowHint("未选择行动目标", "No action target selected");
                     __result = Task.CompletedTask;
                     return false;
+                }
+                state.SyncFromGame(hero);
+                if (!SlotManager.HasNextPending(hero))
+                {
+                    // 最后一个槽：标记它已确认（否则「编辑行动」牌会一直挂着），然后交给原版收尾。
+                    SlotEntry last = state.GetSlot(state.EditingIndex);
+                    if (last != null)
+                    {
+                        SlotManager.SetChosen(hero, state.EditingIndex, !SlotManager.IsEmptyAction(last.Data));
+                    }
+                    return true;   // 最后一个待选槽：走原版收尾（完成选择 / 开始战斗）
                 }
                 int next;
                 if (!SlotManager.AdvanceEditing(hero, out next))
@@ -270,10 +289,18 @@ namespace DuoActionSlot
 
     // ---------------- 3) 行动槽牌子：多槽改走 SlotHudView ----------------
 
+#if DEP_CURRENT
+    [HarmonyPatch(typeof(HUDElement), "TryShowSkillIcon")]
+#else
     [HarmonyPatch(typeof(HUDElement), "ShowSkillIcon")]
+#endif
     internal static class Patch_HudShowSkillIcon
     {
+#if DEP_CURRENT
+        private static bool Prefix(HUDElement __instance, Sprite sprite, bool activeShow, ref bool __result)
+#else
         private static bool Prefix(HUDElement __instance, Sprite sprite, bool activeShow)
+#endif
         {
             try
             {
@@ -294,6 +321,9 @@ namespace DuoActionSlot
                 }
                 int index = state.Executing ? state.ExecIndex : state.EditingIndex;
                 view.SetSlotIcon(index, sprite, activeShow);
+#if DEP_CURRENT
+                __result = true;
+#endif
                 if (activeShow)
                 {
                     view.ShowGroup(true);

@@ -318,6 +318,10 @@ namespace CustomBattleBg
         {
             try
             {
+#if DEP_CURRENT
+                factory.Data.Invalidate();
+            }
+#else
                 FieldInfo f = typeof(BaseFactory<BuffTableData>).GetField("_cacheList",
                     BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
                 if (f == null)
@@ -330,6 +334,7 @@ namespace CustomBattleBg
                     list.Clear();
                 }
             }
+#endif
             catch (Exception e)
             {
                 CustomBattleBgPlugin.LogError("清状态表缓存失败：" + e.Message);

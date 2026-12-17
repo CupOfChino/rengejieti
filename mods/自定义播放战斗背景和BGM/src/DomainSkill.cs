@@ -65,7 +65,11 @@ namespace CustomBattleBg
         // 把数据写不出来的效果塞进技能配置，只做一次
         private static bool EnsureInjected()
         {
-            if (_injected)
+            if (_injected
+#if BUS_GAMEPLAY
+                && BusCombat.Gameplay.RuntimeConfigs.HasSkill(FindSkillConfig())
+#endif
+                )
             {
                 return true;
             }
@@ -80,6 +84,9 @@ namespace CustomBattleBg
                 {
                     return false;   // 数据还没加载好，下次战斗再试
                 }
+#if BUS_GAMEPLAY
+                cfg = BusCombat.Gameplay.RuntimeConfigs.Skill(cfg);
+#endif
                 if (cfg.EffectList == null)
                 {
                     _injectFailed = true;
@@ -143,7 +150,11 @@ namespace CustomBattleBg
                 {
                     return null;
                 }
+#if DEP_CURRENT
+                return Singleton<ResManager>.Instance.Data.CharacterBattleSkillData.Data.GetAll().Find(
+#else
                 return Singleton<ResManager>.Instance.CharacterBattleSkillData.Find(
+#endif
                     (BattleSkillTableData o) => o != null && o.Id == DomainConstants.SkillId);
             }
             catch (Exception)
@@ -156,7 +167,11 @@ namespace CustomBattleBg
         {
             try
             {
+#if DEP_CURRENT
+                await role.Data.AddBattleSkill(DomainConstants.SkillId, false, new List<string> { DomainConstants.SkillSourceKey });
+#else
                 await role.AddBattleSkill(DomainConstants.SkillId, false, DomainConstants.SkillSourceKey);
+#endif
             }
             catch (Exception e)
             {
@@ -168,7 +183,11 @@ namespace CustomBattleBg
         {
             try
             {
+#if DEP_CURRENT
+                await role.Data.RemoveBattleSkill(DomainConstants.SkillId, false, DomainConstants.SkillSourceKey);
+#else
                 await role.RemoveBattleSkill(DomainConstants.SkillId, false, DomainConstants.SkillSourceKey);
+#endif
             }
             catch (Exception)
             {

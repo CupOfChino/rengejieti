@@ -66,7 +66,11 @@ namespace BusCombat
                     {
                         previous = step.action;
                         if (options.Pose != null) { posed = true; options.Pose(a.Model, step); }
+#if DEP_CURRENT
+                        else if (!string.IsNullOrEmpty(step.action) && a.Model.HasAnimation(step.action))
+#else
                         else if (!string.IsNullOrEmpty(step.action) && a.Model.CheckSpriteAnimExist(step.action))
+#endif
                         {
                             posed = true;
                             a.Model.PlaySpriteAnim(step.action, options.Speed);
@@ -94,7 +98,11 @@ namespace BusCombat
                 {
                     body.flipX = originalFacing;
                     if (posed && BattleStatus.CanHit(actor) && !string.IsNullOrEmpty(options.RestAction) &&
+#if DEP_CURRENT
+                        a.Model.HasAnimation(options.RestAction)) a.Model.PlaySpriteAnim(options.RestAction, 1f);
+#else
                         a.Model.CheckSpriteAnimExist(options.RestAction)) a.Model.PlaySpriteAnim(options.RestAction, 1f);
+#endif
                 }
             }
         }

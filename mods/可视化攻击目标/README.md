@@ -79,3 +79,9 @@ powershell -File "tools\build.ps1"                              # 只编译
 powershell -File "tools\build.ps1" -InstallHost 3801085814      # 编完挂到某个已启用 mod 上做本地测试
 powershell -File "tools\build.ps1" -UninstallHost 3801085814    # 测完撤掉
 ```
+
+### 2026-12-17 正式版单机适配
+
+先用仓库根目录的 `tools/Test-CurrentMod.ps1` 编译 `DEP_CURRENT` 临时副本，再运行 `tools/Test-CurrentHooks.ps1 -Mod 可视化攻击目标` 核对声明式补丁。临时 DLL 仅供接口检查，发布时仍需原构建脚本中的嵌入资源。
+
+菜单和技能目标查 `src/ArrowLayer.cs` 及多行动槽的 `PatchArrowCompat.cs`。新版异步伤害改动查 `src/CurrentDamage.cs`，荆棘仅修改本次结算的附加伤害及百分比读取，跳字要对照 `SetDamageCore` 内实际扣血的 `GameNetRoleTrigger.Attr`。复查动态补丁时还要匹配闪避反击的两处调用、精神值读取及疯狂特质筛选。

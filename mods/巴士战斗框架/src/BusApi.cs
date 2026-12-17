@@ -12,7 +12,6 @@ using Game.SkillData;
 namespace BusCombat
 {
     [BepInPlugin(Id, "巴士战斗框架", Version)]
-    [BepInDependency("codex.depersonal.custombattlebg", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class BusPlugin : BaseUnityPlugin
     {
         public const string Id = "ttrpg.bus-combat";
@@ -25,6 +24,10 @@ namespace BusCombat
         private void OnDisable()=>BattleInspection.Reset();
         private void Start()
         {
+#if DEP_CURRENT
+            try { BusActionWarning.Connect(); }
+            catch (Exception ex) { LogError("多槽警示接口未接入 " + ex); }
+#endif
             try { LucioCompatibility.Connect(); }
             catch (Exception ex) { LogError("卢西奥可选兼容接口未接入 " + ex); }
         }
@@ -49,6 +52,39 @@ namespace BusCombat
             }
         }
     }
+
+    #if DEP_CURRENT
+    // 两场接待的多段命中会重复走同一条原生表现路径。只处理这两个房间，保留报错和警告。
+    internal static class ReceptionPresentation
+    {
+        private static bool InReception => BattleHelper.Record?.ModuleInfo?.ModuleKey is "VALENNABOSS" or "RIENBOSS";
+
+        [HarmonyPatch(typeof(GameplayPresentationSync), nameof(GameplayPresentationSync.PlayRolePathFx))]
+        private static class EmptyEquipmentImpact
+        {
+            private static void Prefix(ref string __1)
+            {
+                // 空装备特效在正式版会被补成目录前缀，不要逐段申请不存在的资源。
+                if (__1 == "Effect/" && InReception) __1 = string.Empty;
+            }
+        }
+
+        [HarmonyPatch(typeof(GameHelper), nameof(GameHelper.MyDebug))]
+        private static class CombatNumbers
+        {
+            private static bool Prefix(string __0, int __1)
+            {
+                if (__1 != 5 || __0 == null || !InReception) return true;
+                if (!(__0.Contains("伤害") || __0.Contains("骰") ||
+                      __0.StartsWith("最终检定值", StringComparison.Ordinal) ||
+                      (__0.StartsWith("-----", StringComparison.Ordinal) && __0.Contains("后血量")))) return true;
+                // 保留原文与颜色，只省略常规结算日志的异步调用栈。
+                Debug.LogFormat(LogType.Log, LogOption.NoStacktrace, null, "<color=#FF0000>{0}</color>", __0);
+                return false;
+            }
+        }
+    }
+    #endif
 
     // 配置在注册时复制。允许同一个数字分别用于技能和特质。
     public sealed partial class BusProfile
@@ -176,6 +212,10 @@ namespace BusCombat
             profile.DamageBonus = config.DamageBonus;
             profile.BeforeReduction = config.BeforeReduction;
             profile.StatusImpact = config.StatusImpact;
+#if DEP_CURRENT
+            profile.SkillFrameVisible = config.SkillFrameVisible;
+            profile.SkillFramesOnly = config.SkillFramesOnly;
+#endif
             CopyRules(config, profile);
             var handle = new Registration(owner, profile);
             All.Add(owner, handle);
@@ -189,7 +229,15 @@ namespace BusCombat
 
         public static int SkillLevel(int id) => Skills.TryGetValue(id, out int level) ? level : 0;
         public static int TraitLevel(int id) => Traits.TryGetValue(id, out int level) ? level : 0;
-        internal static bool AttackSkill(int id) => Skills.ContainsKey(id);
+        internal static bool AttackSkill(int id)
+        {
+            if (!Skills.ContainsKey(id)) return false;
+#if DEP_CURRENT
+            foreach (var handle in All.Values)
+                if (handle.Profile.SkillFramesOnly && handle.Profile.Skills.ContainsKey(id)) return false;
+#endif
+            return true;
+        }
         internal static bool ShowMeter(BattleRole actor) => actor?.Data != null && Meters.Contains(actor.Data.ConfigId);
         internal static Deck For(BattleRole actor)
         {

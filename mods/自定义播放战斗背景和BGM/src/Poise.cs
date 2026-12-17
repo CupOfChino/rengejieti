@@ -1,3 +1,12 @@
+#if DEP_CURRENT
+namespace CustomBattleBg.Status
+{
+    public static class Poise
+    {
+        public static bool HasRoll => BusCombat.Poise.HasRoll;
+    }
+}
+#else
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -103,3 +112,4 @@ namespace CustomBattleBg.Status
         }
     }
 }
+#endif

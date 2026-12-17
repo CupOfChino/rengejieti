@@ -157,7 +157,11 @@ namespace XinEditor
                 {
                     return;
                 }
+#if DEP_CURRENT
+                ResourceConfigurationData res = Singleton<ResManager>.Instance.Data;
+#else
                 ResManager res = Singleton<ResManager>.Instance;
+#endif
 
                 // 特质
                 TraitData trait = FindById(res.TraitFactory, HeartConstants.DefaultHeartTraitId, o => o.Id);
@@ -196,7 +200,11 @@ namespace XinEditor
                 }
 
                 // 技艺
+#if DEP_CURRENT
+                BattleSkillTableData skill = res.CharacterBattleSkillData.Data.GetAll().Find(
+#else
                 BattleSkillTableData skill = res.CharacterBattleSkillData.Find(
+#endif
                     (BattleSkillTableData o) => o != null && o.Id == HeartBattleSkill.SkillId);
                 if (skill != null)
                 {
@@ -257,7 +265,11 @@ namespace XinEditor
             }
         }
 
+#if DEP_CURRENT
+        private static void SetVacat(ResourceConfigurationData res, int id, string title, string des, string effect)
+#else
         private static void SetVacat(ResManager res, int id, string title, string des, string effect)
+#endif
         {
             try
             {
@@ -277,7 +289,7 @@ namespace XinEditor
         }
 
         /// <summary>按编号在工厂里找一条数据：先按 key 查缓存，查不到再遍历一遍。</summary>
-        private static T FindById<T>(BaseFactory<T> factory, int id, Func<T, int> getId) where T : BaseSheetData
+        private static T FindById<T>(BaseFactory<T> factory, int id, Func<T, int> getId) where T : BaseSheetData, new()
         {
             if (factory == null)
             {
@@ -296,7 +308,11 @@ namespace XinEditor
             }
             try
             {
+#if DEP_CURRENT
+                List<T> all = factory.Data.GetAll();
+#else
                 List<T> all = factory.All;
+#endif
                 for (int i = 0; i < all.Count; i++)
                 {
                     if (all[i] != null && getId(all[i]) == id)

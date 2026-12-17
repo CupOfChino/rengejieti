@@ -83,3 +83,9 @@
 ## 设计文档
 
 `docs\多行动槽-需求与设计.md`（需求口径、游戏机制调研、补丁点、风险与测试清单）。
+
+### 2026-12-17 正式版单机适配
+
+以本机 `HotfixBaseline/pc/Project.Scripts.Runtime.dll.bytes` 的实际调用顺序为准。仓库根目录的 `tools/Test-CurrentMod.ps1` 生成带 `DEP_CURRENT` 的临时检查产物，`tools/Test-CurrentHooks.ps1 -Mod 多行动槽` 核对声明式补丁。旧版入口仍在 `src/PatchFlow.cs`。
+
+正式版流程集中在 `src/CurrentFlow.cs`。AI 逐槽等待选招，玩家最后一槽交由原生确认，结算时复用 `ExecuteCurrentRoleAction`。额外槽保留单次行动结束通知，只按配置去重角色级被动。更新后回归请覆盖同名手牌、第二槽换目标、换波、重开、死亡及单槽队友。联机与原生特殊控制槽沿用游戏流程。

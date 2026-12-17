@@ -26,11 +26,21 @@ namespace DuoActionSlot
         private float _measuredWidth, _measuredCanvasHeight;
         private float _chromeHeight, _scrollDistance, _scrollStart;
 
+#if DEP_CURRENT
+        internal static async void Open(GameObject source, LocalizationKeyData description, Vector3 position,
+            LocalizationKeyData name)
+#else
         internal static void Open(GameObject source, LocalizationKeyData description, Vector3 position,
             LocalizationKeyData name)
+#endif
         {
             var panel = PrefabSingleton<UIDetailedTipPanel>.Instance;
+#if DEP_CURRENT
+            await panel.Open(description, position, name, ETipAlignmentType.Center, source);
+            if (panel == null || !panel.IsOpen || source == null) return;
+#else
             panel.Open(description, position, name);
+#endif
             var scroll = panel.GetComponent<SlotSkillTooltip>() ?? panel.gameObject.AddComponent<SlotSkillTooltip>();
             scroll.Begin(panel, source, position);
         }
@@ -109,7 +119,12 @@ namespace DuoActionSlot
             _background.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,
                 Mathf.Min(heightLimit, _chromeHeight + viewportHeight));
             _scrollDistance = Mathf.Max(0f, textHeight - viewportHeight);
+#if DEP_CURRENT
+            _panel.FreshOriginUIPos(_position, ETipAlignmentType.Center);
+            _ = _panel.CheckDisplayPosAndClampPosToSafeArea();
+#else
             _panel.FreshPos(_position, ETipAlignmentType.Center);
+#endif
         }
 
         private void MountViewport(float width)

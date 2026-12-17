@@ -22,14 +22,22 @@ namespace BusCombat
             if (!BattleHelper.IsInBattle || BattleHelper.GameOptionIsBreak || !BattleStatus.CanHit(attacker) ||
                 !BattleStatus.CanHit(defender) || attacker.IsAlly == defender.IsAlly) return (EDiceResult.None, EDiceResult.None);
             DiceResultData Combat(BattleRole actor) => new DiceResultData {
+#if DEP_CURRENT
+                Key = actor.Key, CheckType = EDiceValueType.Skill, CheckId = (int)EExploreSkill.Combat,
+#else
                 Role = actor, CheckType = EDiceValueType.Skill, CheckId = (int)EExploreSkill.Combat,
+#endif
                 OriginSkill = EExploreSkill.Combat, IsSkillCompareDice = true,
                 CheckNameKey = EExploreSkill.Combat.GetLocalizationKeyData(),
                 CheckValue = BattleHelper.GetDiceCheckValue(actor, EExploreSkill.Combat, isCompareDice:true)
             };
             var first = Combat(attacker);
             var second = !dodge ? Combat(defender) : new DiceResultData {
+#if DEP_CURRENT
+                Key = defender.Key, CheckType = EDiceValueType.ExtraAttr, CheckId = (int)ERoleExtraAttribute.Dodge,
+#else
                 Role = defender, CheckType = EDiceValueType.ExtraAttr, CheckId = (int)ERoleExtraAttribute.Dodge,
+#endif
                 OriginExtraAttr = ERoleExtraAttribute.Dodge, IsSkillCompareDice = true,
                 CheckNameKey = ERoleExtraAttribute.Dodge.GetLocalizationKeyData(),
                 CheckValue = BattleHelper.GetDiceCheckValue(defender, extraType:ERoleExtraAttribute.Dodge, isCompareDice:true)
@@ -65,8 +73,13 @@ namespace BusCombat
                 BattleHelper.GameOptionIsBreak) return false;
             var die = new DiceResultData
             {
+#if DEP_CURRENT
+                Key = defender.Key,
+                CheckType = EDiceValueType.ExtraAttr,
+#else
                 Role = defender,
                 CheckType = EDiceValueType.ExtraAttr,
+#endif
                 CheckId = (int)ERoleExtraAttribute.Dodge,
                 OriginExtraAttr = ERoleExtraAttribute.Dodge,
                 CheckNameKey = ERoleExtraAttribute.Dodge.GetLocalizationKeyData()

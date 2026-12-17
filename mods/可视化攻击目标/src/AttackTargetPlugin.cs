@@ -18,7 +18,10 @@ namespace AttackTargetVisualizer
     /// 箭头那部分不改游戏原有界面、不改数据、不碰存档，拔掉插件就等于没装；
     /// 私货那部分只对自己那几个编号（88xxxx）动手。
     /// </summary>
-    [BepInPlugin(Guid, "可视化攻击目标", "0.2.4")]
+#if DEP_CURRENT
+    [BepInDependency("ttrpg.bus-combat", "0.3.2")]
+#endif
+    [BepInPlugin(Guid, "可视化攻击目标", "0.2.5")]
     public class AttackTargetPlugin : BaseUnityPlugin
     {
         public const string Guid = "codex.depersonal.attacktargetvisualizer";

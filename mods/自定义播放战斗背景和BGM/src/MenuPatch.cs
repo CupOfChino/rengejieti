@@ -144,7 +144,11 @@ namespace CustomBattleBg
             try
             {
                 DomainProfile def = CustomBattleBgPlugin.Store.Find(role);
+#if DEP_CURRENT
+                await role.RemoveTrait(DomainConstants.TraitId, isUninstallRole: false);
+#else
                 await role.RemoveTrait(DomainConstants.TraitId);
+#endif
                 if (def != null)
                 {
                     // 移除特质时，配置引用的背景/BGM 文件也一起删掉
@@ -165,7 +169,11 @@ namespace CustomBattleBg
     [HarmonyPatch(typeof(UIInterludePanel), "_onClickVacationMode")]
     internal static class Patch_InterludeVacation
     {
+#if DEP_CURRENT
+        private static bool Prefix(InterludeVacationConfig vacatConfig, HeroRoleData tarRole, ref Task<bool> __result)
+#else
         private static bool Prefix(InterludeVacationConfig vacatConfig, HeroRoleData tarRole, ref Task __result)
+#endif
         {
             try
             {
@@ -178,6 +186,9 @@ namespace CustomBattleBg
                 {
                     return true;   // 不是我们的入口
                 }
+#if DEP_CURRENT
+                __result = Task.FromResult(false);
+#endif
                 if (!DomainApi.IsMenuEnabled(key))
                 {
                     return false;   // 入口已被外部模组关闭（正常也不会显示出来）
@@ -254,9 +265,22 @@ namespace CustomBattleBg
     [HarmonyPatch(typeof(UIInterludePanel), "UpdateVacationInfo")]
     internal static class Patch_UpdateVacationInfo
     {
+#if DEP_CURRENT
+        private static void Postfix(UIInterludePanel __instance, ref Task __result)
+        {
+            __result = FilterAfterRefresh(__instance, __result);
+        }
+
+        private static async Task FilterAfterRefresh(UIInterludePanel panel, Task refresh)
+        {
+            await refresh;
+            if (panel != null) DomainMenu.FilterDisabledEntries(panel);
+        }
+#else
         private static void Postfix(UIInterludePanel __instance)
         {
             DomainMenu.FilterDisabledEntries(__instance);
         }
+#endif
     }
 }

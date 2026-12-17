@@ -1,5 +1,22 @@
 # 人格解体 Mod 开发 · 协作文档
 
+## 正式版入口 · 2026-12-17
+
+- **大厅点幕间卡加载**　先查日常包 BusPlayer.log 中 InterludeControl.LoadAllInterludeData 前的文件路径。3813306323 根目录的两份工坊简介曾进入 manifest.MPT 及 CacheData/ResCfgCacheData.MPT，导致读说明时报 JSON 格式错误。发布时从上传根目录排除介绍用的 txt。本地修复只处理命中的简介和这两份可重建索引，先退出游戏并按哈希备份，保留存档及其他配置。
+- **战斗演出**　新版瓦伦希娜的受击回调在 ValennaAppearance.cs 的 PlayHitLocal。预知眼在 ValennaPrescience.cs 同时查闪避判定时和显示时的过热状态。检查屋顶首句、转火与回场见[里恩协作](../mods/里恩/AI协作文档.md)。批处理通过后仍要单独验证大厅、选招时箭头和实际画面。
+
+屋顶和瓦伦接待遇到「有牌却没出手」、伙伴没分到保命、攻击选项闪一下、警示消失或语音随发音人被关闭，先看[正式版战斗与界面回归](../tools/人解新版加载验证/IL2CPP/README.md#正式版战斗与界面回归)。普通攻击菜单保留原生折叠，默认按 Tab 展开。对照同局的武器、特质和「攻击菜单」日志，避免只凭双持推断角色应获得专属招式。
+
+本机继续用游戏目录下 `本地Mod测试/巴士单机本地版/启动巴士单机版.exe`，先登录 Steam。不要替换 Steam 根目录的加载器。增量更新、启动验证和回退见[单机验收与复跑](../tools/人解新版加载验证/IL2CPP/README.md)。正式版 #88 首波是静态方法，任何显示回调都不能替换原版建波任务。排查接待卡加载先搜 BusPlayer.log 中的「战斗安装异常」，再看出错的首个模组方法。卢西奥半血后卡在「角色摆位已失效」时，查增援角色的战斗归属，见[正式版战斗与界面回归](../tools/人解新版加载验证/IL2CPP/README.md#正式版战斗与界面回归)。
+
+进大厅时报 Invalid path，或准备移除验收副本，先看[大厅房间路径与共享缓存](../tools/人解新版加载验证/IL2CPP/README.md#大厅房间路径与共享缓存)。临时副本可能把绝对路径写进正式游戏和单机版共用的索引。
+
+工坊插件订阅见[订阅入口的边界](../tools/人解新版加载验证/IL2CPP/README.md#订阅入口的边界)。Windows 正式版仍随包分发旧引导文件。分别检查 Steam 清单、前置启动日志和游戏配置加载，单机测试入口运行成功不能证明纯订阅可用。
+
+幕间和大厅问题见[非战斗验收](../tools/人解新版加载验证/IL2CPP/README.md#大厅和幕间隔离验收)。心和领域可能在读档前记录 0 名调查员，核对配置须等角色库就绪。
+
+Steam build 27439983 已切换到 IL2CPP 和 HybridCLR。先看[单机验收与复跑](../tools/人解新版加载验证/IL2CPP/README.md)，再看[巴士入口](../mods/巴士战斗框架/IL2CPP/README.md)和[旧版对照](人解正式版兼容核查-20261217.md)。本机现为热更 #105，实际 PC 清单是 b103_pc。两处编号可能不同，按清单摘要和已提交的五个文件确认版本。优先查当前启动日志、已提交的 HotfixUpdate 和实际清单，旧 Managed、DumpedAssemblies 及工坊扫描器仅供对照。八个玩法模组由巴士在单机副本中加载，角色与剧本仍需原生数据工程。勿把带自动退出的检查包交给玩家，勿将游戏代码、个人路径清单或存档上传。
+
 > 只记重点和"去哪找"。细节看活样例，不要在这份文档里找实现。
 > 存放位置总览见 `..\README.md`，各 mod 的分工见 `模组清单.md`。
 
@@ -677,7 +694,7 @@ MOD_Dynamic_Item.IsNeedBoth  →  Config.Weapon.DoubleWeapon      （反编译 1
 | 读它的地方 | 管什么 |
 | --- | --- |
 | `RoleData.EquipWeapon` | 装双手武器：先卸光所有槽、只放 `Weapons[0]`；装单手武器：先卸掉身上所有双手武器 |
-| `RoleData.InstallConfigEquipAndWeapons` | 读档时按存档里的 `ItemWeaponList` 重新装一遍装备 |
+| `RoleData.InstallConfigEquipAndWeapons` | 初始化时按角色配置的 `ItemWeaponList` 等列表穿戴装备。剧本续读由 `RoleData.FreshData(true)` 恢复已保存的物品 |
 | `RoleData.CheckWeaponCanUnequip` | 主手"不可卸下的双手武器"会连带锁住副手槽 |
 | `UIChangeEquipPanel` / `UIItemManagementPanel` / `UICharacterDetailPanel` | 界面把 `Weapons[0]` 复制一份画到第二格 + 盖上遮罩（看起来"占两格"） |
 
@@ -687,7 +704,7 @@ MOD_Dynamic_Item.IsNeedBoth  →  Config.Weapon.DoubleWeapon      （反编译 1
 必须挂这个方法的 **Prefix**（Postfix 在 async 方法上只跑到第一次 await 就返回，见 12 章前面那条经验）。
 
 **物品的"归属角色"是 `MOD_Dynamic_Item.SourceRole`**（`[ES3NonSerializable]`，**不进存档**）：
-拿物品 `AddItem` 时写、读档 `Reload(role)` 时写。注意"读档按存档重装装备"那条路用的是
+拿物品 `AddItem` 时写、读档 `Reload(role)` 时写。按角色配置初始化装备时，背包找不到对应物品会用
 `ItemFactory.GetData()` **新建的实例**，SourceRole 可能还是空的 —— 想按"这件东西属于谁"来判定，
 要么补一个 `RoleData.EquipWeapon` 的 Prefix 把 `SourceRole` 填上，要么拿
 `BattleHelper.GetHeroTeamRoleList()` / `GetHeroBackupTeamRoleList()` 去各角色的
@@ -935,6 +952,8 @@ while (curFinishCount < totalCount) { await new WaitForEndOfFrame(); }
 ### 19.3 武器和百合花系列的右栏词条（2026-11-19）
 
 - 主面板正文保存在 `ItemEffectDes.InputText` 与 `EquipmentConfigData.OverrideDesc.InputText`。右栏由 `Terms` 关联通用术语，`GetAffixPair` 同时收集 `BuffsLink`，按显示名称去重。葬花的右栏剑痕只通过术语 880001 显示，Buff 880040 仍用于战斗状态。
+- 双剑、百合花系列与对应状态和术语的中英文显示在 `SecretRuleText.cs` 维护。触发时点染色，实际状态引用由 `SecretRuleIcons.cs` 按 Buff ID 读取原状态小图并按字形位置排布。
+- 葬花最低保留 1 点充能。原版背包用 `GetCharge` 禁止装备 0 充能的武器，行动结束也会卸下。补丁只拦 Item 880001 的 `ChargeCount` 读写，旧档第一次读到 0 时补回 1。追加段数仍按可用充能支付，发新武器仍为 7 点。
 - 私货当前使用术语 880001～880014。名称和正文都可用 Unity 的 `<color=#RRGGBB>…</color>`，流血用红色、剑痕用蓝色、花香用紫色。Buff 数据没有 `Terms` 字段，三项状态直接在 `Des` 里用彩色小标题整理。英文状态文案在 `src/SecretText.cs`，改装备数据时同步检查对应的 `tools/make_*.ps1`。
 
 - 2026-11-19 实测旧插件只补载 6 条硬编码术语，导致原来的剑痕标题和状态标题颜色不同而重复，四件百合花饰品也没有右栏。现在 `SecretRuntime.EnsureTerms` 在 `WorkshopHelper.EndLoadConfigData` 之后，从 DLL 所属模组的 `Game/TermData` 读取 880001～880014 中缺失的条目。新增后只清一次术语工厂缓存，文案从数据文件维护。
@@ -1096,9 +1115,10 @@ num += OffHandWeapon.ExtraContinuousAttackCount.Value + OffHandWeapon.ExtraConti
 
 **当前武器表现（2026-11-20）**
 
-- 葬花 880001 保留原版动作、声音和命中节点。武器的 `EffectShow` 以 `EffectName=ZangHuaSlash` 标记调用，`BattleBladeFx` 播淡绿斩击，随后拉出浅绿残影，白、淡蓝花瓣错时翻落。单体主刃宽以目标身高的 1.64 倍为基准，每攻击段各播一次。横扫按目标组跨度加留白、压扁，扫过整组目标。贴图载入失败时回退原版利刃受击效果。
+- 葬花 880001 从 `EffectName=ZangHuaSlash` 的原版命中节点播放。两道银白裂刃按出手方向伸展，间隔约 58 毫秒，随后收窄和消退。单体长刃约为目标身高的 2.15 倍，横扫按目标组跨度展开并压低斜角。原有薄荷绿斩击贴图用作两道裂刃的淡绿尾风，白色和淡蓝花瓣延后散落。主贴图载入失败时走原版利刃受击效果。
 - 荆棘 880006 的原版命中时机触发淡绿突刺，主刃宽以目标身高的 1.72 倍为基准。刃尖先展开，残影随后跟进，两对透明气浪在不同时间上下扩散。普通攻击三段动画相隔 0.1 秒、上下错开，先发和反击各播一段。刀刺音效仍用游戏音效。伤害在原版命中时点一次结算，三个数字同屏。
-- `SecretFx` 负责现有命中节点和原版兜底，`BattleBladeFx` 的瞬态粒子随战斗场景回收。剑气以同一张贴图的 16 个精灵裁片沿出手方向展开，再收淡。原版突刺 `FXSkillHit_Puncture` 的 64 像素帧按 100 PPU、子节点 2 倍缩放换算，完整帧宽约 1.28 Unity 单位。本模组以此为比例参照并放大瞬态剑气。原版 `FX_BladeHit` 的光晕、火花、轮廓分层可作动效参考，通用命中特效窗口为 0.5 秒。剑气贴图与花香、孤影的 PNG 一起嵌入 DLL。比例预览用原版成年调查员 `AdultYaNan_Idle_1_200` 的待机帧，原版角色贴图仅作本地预览。独立的 `LimbusSlashFx` 实验件仍停用。
+- `SecretFx` 负责命中节点和原版兜底，`BattleBladeFx` 的瞬态粒子随战斗场景回收。荆棘突刺和葬花尾风以同一张贴图的 16 个精灵裁片展开，银白裂刃从尖端伸长。原版突刺 `FXSkillHit_Puncture` 的 64 像素帧按 100 PPU、子节点 2 倍缩放换算，完整帧宽约 1.28 Unity 单位。本模组以此为比例参照。剑气贴图与花香、孤影的 PNG 一起嵌入 DLL。比例预览用原版成年调查员 `AdultYaNan_Idle_1_200` 的待机帧，角色贴图仅作本地预览。独立的 `LimbusSlashFx` 实验件仍停用。
+- `BladeScreenRift` 在帧尾取样一帧战斗画面，用短暂的屏幕网格让裂刃两侧反向错位。取样时先隐藏旧折射，画布不拦截点击。浏览器的葬花预览用网格帮助辨认折射范围，实机复测重点看连续命中、横扫与场景切换时的退场。[Unity 帧尾取样接口](https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/screencapture/capturescreenshotintorendertexture)
 
 **茉莉的循环状态粒子（2026-11-19）**
 
@@ -1110,7 +1130,7 @@ num += OffHandWeapon.ExtraContinuousAttackCount.Value + OffHandWeapon.ExtraConti
 
 **离线特效预览与调位（2026-11-20）**
 
-- `Buff/880049.txt` 的 `FxPlayType` 为 0，清空旧的肾上腺素 `FX_Buff_130`。花香特效由插件绘制。花瓣、粉雾以精灵中心为基准，默认横向范围为旧版的 62%，白风的轨道半径为旧版的 54%。葬花贴图上下翻转，沿出手方向从斜上到斜下展开。
+- `Buff/880049.txt` 的 `FxPlayType` 为 0，清空旧的肾上腺素 `FX_Buff_130`。花香特效由插件绘制。花瓣、粉雾以精灵中心为基准，默认横向范围为旧版的 62%，白风的轨道半径为旧版的 54%。
 - 执行 `mods/可视化攻击目标/tools/make_vfx_preview.ps1` 生成模组 `temp/特效预览器.html`。在浏览器打开即可用茉莉的待机帧预览六种特效。工坊模型贴图只写入本机临时页面。模板在 `tools/vfx_preview.html`。花瓣随机轨迹、原版模型挂点和横扫目标跨度在浏览器用固定样例模拟，可在游戏里复核。
 - 浏览器和插件共用 `assets/VfxPlacement.defaults.json` 的默认调位参数。X 正值右移，Y 正值上移，1.00 为一个头脚挂点高度，角度正值逆时针。花香和白风的角度调各粒子的姿态，攻击角度转动整组特效。网页导出的 `VfxPlacement.json` 可放入本机测试版 DLL 同级目录，插件启动时读取。发布工坊时发布默认参数，个人调位文件留在本机。
 - 攻击动作与攻击段触发继续由游戏处理。调整运行时轨迹或贴图时，对照 `MoliAmbientFx`、`BattleBladeFx` 与浏览器里的对应函数，再重新生成页面。
@@ -1118,6 +1138,7 @@ num += OffHandWeapon.ExtraContinuousAttackCount.Value + OffHandWeapon.ExtraConti
 **人物特效编辑器（2026-11-20）**
 
 - 仓库根目录 `tools/打开特效编辑器.cmd` 是入口。双击会启动本地页面，窗口随用随关。实现位于 `tools/vfx-editor/`，需要本机 Node.js。游戏安装目录和工坊库从 Steam 常用位置、`libraryfolders.vdf` 查找。非标准路径可通过 `DEPERSONAL_GAME`、`DEPERSONAL_WORKSHOP`、`DEPERSONAL_LOCAL` 指定。
+
 - **巴士战斗框架同步**。改动本地人物特效编辑器后，同步 [模组内完整版及配置说明](../mods/巴士战斗框架/完整版接入指南.md) 和 [离线预览](../mods/巴士战斗框架/特效编辑器.html)。仓库根运行 `node tools/vfx-editor/sync-bus.mjs --write` 和 `node tools/vfx-editor/sync-bus.mjs --check`。完整版专属改动如何核对、游戏端如何联测见 [框架协作约定](../mods/巴士战斗框架/AI协作文档.md)。
 - 左右角色可分别选择动作、延迟、镜像和前后站位。图层的「定位角色」决定头顶、身体与脚边挂点。动作时序和场景绘制统一由 `scene.mjs` 处理。原有单角色工程保持保存的模型 ID 与画面中央挂点。动作列表只显示能够从实有精灵帧还原的动作。
 - 「保存检查图」写入 `mods/可视化攻击目标/temp/特效编辑器缓存/检查记录/`。从 `latest.json` 找最新编号，取该目录里的 `current.png`、`timeline.png`、`manifest.json` 和可原样打开的 `project.vfx.json`。检查图使用编辑器本身的渲染代码。

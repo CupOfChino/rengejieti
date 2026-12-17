@@ -21,6 +21,9 @@ using UnityEngine;
 
 namespace DuoActionSlot
 {
+#if DEP_CURRENT
+    [BepInDependency("ttrpg.bus-combat", "0.3.2")]
+#endif
     [BepInPlugin(Guid, "多行动槽", "0.2.4")]
     public class DuoActionSlotPlugin : BaseUnityPlugin
     {

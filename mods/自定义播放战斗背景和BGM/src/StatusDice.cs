@@ -1,3 +1,19 @@
+#if DEP_CURRENT
+using System.Collections.Generic;
+using Game;
+using Game.SkillData;
+using GamePlayEvent;
+using MOD;
+
+namespace CustomBattleBg.Status
+{
+    public static class StatusDice
+    {
+        public static List<DiceResultData> Current => BusCombat.StatusDice.Current;
+        public static int Expand(int value, int layers) => BusCombat.StatusDice.Expand(value, layers);
+    }
+}
+#else
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -133,3 +149,4 @@ namespace CustomBattleBg.Status
 
     }
 }
+#endif

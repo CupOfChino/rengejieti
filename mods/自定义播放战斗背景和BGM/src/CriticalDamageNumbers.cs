@@ -1,3 +1,13 @@
+#if DEP_CURRENT
+namespace CustomBattleBg.Status
+{
+    // 背景模组只保留旧的缩放调用名。暴击染色、对象池还原与延迟提交均由巴士处理。
+    internal static class CriticalDamageNumbers
+    {
+        internal static float ScaleFor(int value) => BusCombat.DeferredDamageNumbers.ScaleFor(value);
+    }
+}
+#else
 using System;
 using System.Runtime.CompilerServices;
 using System.Threading;
@@ -95,3 +105,4 @@ namespace CustomBattleBg.Status
         }
     }
 }
+#endif

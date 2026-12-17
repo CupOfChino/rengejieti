@@ -671,7 +671,11 @@ namespace CustomBattleBg
 
     // 战斗中使用行动（BattleActiveBehaviorData.Run 的开头）：
     // 挂了"使用某行动就展开领域"的角色，在这里触发。
+#if DEP_CURRENT
+    [HarmonyLib.HarmonyPatch(typeof(BattleActiveBehaviorData), "Run", typeof(Action<BattleActiveBehaviorData>))]
+#else
     [HarmonyLib.HarmonyPatch(typeof(BattleActiveBehaviorData), "Run")]
+#endif
     internal static class Patch_BattleActiveBehaviorData_Run
     {
         private static void Prefix(BattleActiveBehaviorData __instance)

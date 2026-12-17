@@ -13,6 +13,40 @@ namespace BusCombat
 {
     internal static class BusRuleVisuals
     {
+#if DEP_CURRENT
+        // #88 的预览和选目标都先写 EffectDesc，再把 Description 当作棕色斜体附注。
+        // 巴士技能把整套带颜色和图标的规则放在 Description。只在没有前文时还原原始本地化键。
+        [HarmonyPatch(typeof(UIBattlePanel), "_ShowSelectSkillInfo")]
+        private static class SkillDescription
+        {
+            private const string Opening = "\n<i><color=#876034>";
+            private const string Closing = "</color></i>";
+
+            private static void Prefix(UIBattlePanel __instance, ref LocalizationKeyData __1, BattleSkillData __3)
+            {
+                string preview = __1?.InputText;
+                if (__3 == null || preview == null || !preview.StartsWith(Opening, StringComparison.Ordinal) ||
+                    !preview.EndsWith(Closing, StringComparison.Ordinal)) return;
+                var rules = __3.NormalDescKey;
+                if (rules == null || string.IsNullOrEmpty(rules.InputText) ||
+                    !string.IsNullOrEmpty(__3.EffectDesc?.InputText)) return;
+                bool inline = preview.Contains("[[buff:") || preview.Contains("[[stage:");
+                bool styled = preview.IndexOf("<color=#", Opening.Length, StringComparison.Ordinal) >= 0 &&
+                    (BusRuleWrapping.IsMarked(preview) || rules.TarKey?.StartsWith("valenna.", StringComparison.Ordinal) == true ||
+                     rules.TarKey?.StartsWith("rien.", StringComparison.Ordinal) == true);
+                if (!inline && !styled) return;
+
+                // 只替换面板这次收到的临时参数。保留原表、当前语言和描述参数。
+                __1 = rules;
+                Text label = __instance.Text_SelectSkillInfo;
+                if (label == null) return;
+                // 从带 [[buff:]] 的技能切到其他规则时，先释放旧图标排版，避免帧末还原旧富文本开关。
+                var previous = inline ? null : label.GetComponent<BusInlineRules>();
+                if (previous != null && previous.enabled) previous.Set(label, false, false);
+                label.supportRichText = true;
+            }
+        }
+#endif
         [HarmonyPatch(typeof(GameHelper), nameof(GameHelper.SetLocalization),
             new[] { typeof(Text), typeof(LocalizationKeyData), typeof(object[]) })]
         private static class LocalizedRule
@@ -22,25 +56,77 @@ namespace BusCombat
         }
 
         [HarmonyPatch(typeof(UIDetailedTipPanel), nameof(UIDetailedTipPanel.Open),
+#if DEP_CURRENT
+            new[] { typeof(LocalizationKeyData), typeof(Vector3), typeof(Vector3), typeof(LocalizationKeyData), typeof(ETipAlignmentType), typeof(bool), typeof(bool), typeof(System.Func<bool>) })]
+#else
             new[] { typeof(LocalizationKeyData), typeof(Vector3), typeof(Vector3), typeof(LocalizationKeyData), typeof(ETipAlignmentType) })]
+#endif
         private static class OffsetTooltip
-
         {
+#if DEP_CURRENT
+            [HarmonyPriority(Priority.Last)]
+            private static void Postfix(UIDetailedTipPanel __instance, LocalizationKeyData __0,
+                Task __result, List<Transform> ____itemDescElements) =>
+                ObserveTip(__instance, __0, __result, ____itemDescElements);
+#else
             private static void Postfix(UIDetailedTipPanel __instance) => BusApi.Decorate(__instance.Text_NameContent);
+#endif
         }
         [HarmonyPatch(typeof(UIDetailedTipPanel), nameof(UIDetailedTipPanel.Open),
+#if DEP_CURRENT
+            new[] { typeof(LocalizationKeyData), typeof(Vector3), typeof(LocalizationKeyData), typeof(ETipAlignmentType), typeof(GameObject) })]
+#else
             new[] { typeof(LocalizationKeyData), typeof(Vector3), typeof(LocalizationKeyData), typeof(ETipAlignmentType) })]
+#endif
         private static class Tooltip
-
         {
+#if DEP_CURRENT
+            [HarmonyPriority(Priority.Last)]
+            private static void Postfix(UIDetailedTipPanel __instance, LocalizationKeyData __0, Task __result) =>
+                ObserveTip(__instance, __0, __result, null);
+#else
             private static void Postfix(UIDetailedTipPanel __instance) => BusApi.Decorate(__instance.Text_NameContent);
+#endif
         }
+#if DEP_CURRENT
+        // #88 的 HUD 在异步 Open 末尾直接写入正文，背包另用动态行。旧请求不能覆盖新提示。
+        private static int tipVersion;
+        private static async void ObserveTip(UIDetailedTipPanel panel, LocalizationKeyData description,
+            Task binding, List<Transform> rows)
+        {
+            int version=++tipVersion;
+            if(binding==null)return;
+            try { await binding; } catch { return; }
+            if(version!=tipVersion || panel==null || !panel.IsOpen)return;
+            try
+            {
+                bool buff=description is LocalizationBuffKeyData;
+                if(rows==null)BusInlineRules.StyleTip(panel.Text_NameContent,buff);
+                else foreach(var row in rows)
+                    if(row!=null && row.gameObject.activeInHierarchy)BusInlineRules.StyleTip(row.GetComponent<Text>(),buff);
+            }
+            catch(Exception error){BusPlugin.LogError("状态说明排版失败 "+error);}
+        }
+#endif
         [HarmonyPatch(typeof(UISpecialityInfoElement), nameof(UISpecialityInfoElement.SetElement),
             new[] { typeof(MOD_Dynamic_Trait), typeof(bool), typeof(ScrollRect) })]
         private static class TraitScope
         {
 
+#if DEP_CURRENT
+            private static void Postfix(UISpecialityInfoElement __instance, MOD_Dynamic_Trait __0, ref Task __result) =>
+                __result = AfterBinding(__result, __instance, __0);
+
+            private static async Task AfterBinding(Task binding, UISpecialityInfoElement row, MOD_Dynamic_Trait trait)
+            {
+                await binding;
+                if (row != null && row.Data?.Id == trait?.Id) Apply(row, trait);
+            }
+
+            private static void Apply(UISpecialityInfoElement __instance, MOD_Dynamic_Trait __0)
+#else
             private static void Postfix(UISpecialityInfoElement __instance, MOD_Dynamic_Trait __0)
+#endif
             {
                 BusSkillFrame.SetTraitWarning(__instance.transform, __0?.Id ?? 0,
                     BusWarningStyle.TraitDetail, __instance.Text_Name);
@@ -66,11 +152,43 @@ namespace BusCombat
             BusSkillFrame.SetTraitWarning(row.ImageSwitch_UnSelect?.RectTrans, traitId, BusWarningStyle.TraitRow);
             BusSkillFrame.SetTraitWarning(row.ImageSwitch_Select?.RectTrans, traitId, BusWarningStyle.TraitRow);
         }
+
+#if DEP_CURRENT
+        // 正式版经历项重写了 Awake，仅绑定 Button_Select 和 HBox 中的名称。
+        // 基础特质仍使用 Trans_UnSelected 下的底图。
+        [HarmonyPatch(typeof(UICharacterBaseTraitElement), nameof(UICharacterBaseTraitElement.FreshData))]
+        private static class PageTraitRowWarning
+        {
+            private static void Postfix(UICharacterBaseTraitElement __instance, MOD_Dynamic_Trait __0) =>
+                SetPageTraitWarning(__instance, __0?.Config?.Id ?? 0);
+        }
+
+        [HarmonyPatch(typeof(UICharacterBaseTraitElement), nameof(UICharacterBaseTraitElement.Reset))]
+        private static class ClearPageTraitRowWarning
+        {
+            private static void Postfix(UICharacterBaseTraitElement __instance) => SetPageTraitWarning(__instance, 0);
+        }
+
+        private static void SetPageTraitWarning(UICharacterBaseTraitElement row, int traitId)
+        {
+            bool experience = row is UIExperienceTraitElement;
+            var background = experience
+                ? (row.Button_Select != null ? row.Button_Select.transform : row.transform) as RectTransform
+                : row.ImageSwitch_UnSelect?.RectTrans;
+            BusSkillFrame.SetTraitWarning(background, traitId, BusWarningStyle.TraitRow);
+            // 对象池也可能直接重绑普通特质，须解除上一行给两侧警示留出的宽度。
+            if (background != null && BusApi.TraitLevel(traitId) > 0)
+                BusTraitTitle.Fit(row.Text_UnSelectedName, background, experience);
+            else
+                BusTraitTitle.Restore(row.Text_UnSelectedName);
+        }
+#endif
     }
     internal sealed class BusInlineRules : MonoBehaviour, ILayoutElement
     {
         // Unity 的旧版 Text 没有 sprite 标签。透明 ASCII 字槽只在对应图标已加载后插入。
         private const string Slot = "<color=#49EC8E01>M</color>\u2060";
+        private static readonly BusRuleWrapping Wrapping = new BusRuleWrapping(Slot);
         private static readonly Color32 SlotColor = new Color32(73, 236, 142, 1);
         // 老版作者插件会把特定六位色的中文词再次当成图标。只在本组件渲染时明确写出不透明度。
         // 已有八位色承载的可点击词条编码必须原样保留。
@@ -79,6 +197,25 @@ namespace BusCombat
         private static string Plain(string source) => StyledWord.Replace(Owned(source), "");
         private static readonly Regex StyledWord = new Regex(
             @"\[\[(?:buff:(?<id>[0-9]{1,10})|stage:(?<stage>I|II|III|IV|V|IX))\]\]", RegexOptions.Compiled);
+#if DEP_CURRENT
+        internal static void StyleTip(Text label,bool buff)
+        {
+            if(label==null||string.IsNullOrEmpty(label.text))return;
+            var text=label.text;
+            // 专属排版先使用数量分组标记断行。未被专属排版接管的原生文本也不能留下这两个控制符。
+            if(BusRuleWrapping.IsMarked(text) && !StyledWord.IsMatch(text))
+                label.text=text=BusRuleWrapping.Unmark(text);
+            if(buff && (text.Contains("<color=") || text.Contains("<i>") || text.Contains("<b>")))
+            {
+                // 先撤掉上一条状态的行内图标，否则它会在帧末还原旧富文本开关。
+                var old=label.GetComponent<BusInlineRules>();
+                if(old!=null && old.enabled && text!=old._rendered && !StyledWord.IsMatch(text))
+                    old.Set(label,false,false);
+                label.supportRichText=true;
+            }
+            Attach(label);
+        }
+#endif
         internal static void Attach(Text label)
         {
             if (label == null) return;
@@ -183,7 +320,7 @@ namespace BusCombat
         private void RenderRules()
         {
             if (_withIcons == null) return;
-            string display = StatusText.IsEnglish ? BusRuleWrapping.MarkEnglish(_withIcons) : _withIcons;
+            string display = StatusText.IsEnglish ? Wrapping.MarkEnglish(_withIcons) : _withIcons;
             _naturalText = null;
             if (BusRuleWrapping.IsMarked(display))
             {
@@ -200,7 +337,7 @@ namespace BusCombat
                         settings.resizeTextForBestFit = false;
                     }
                     settings.verticalOverflow = VerticalWrapMode.Overflow;
-                    display = BusRuleWrapping.Wrap(display, probe =>
+                    display = Wrapping.Wrap(display, probe =>
                         _generator.Populate(probe, settings) ? _generator.lineCount : 0);
                 }
             }
@@ -218,10 +355,19 @@ namespace BusCombat
                 foreach (Match match in matches)
                 {
                     if (!TryBuff(match, out int id)) continue;
+                    // 加载期间会重入同一条状态说明，先登记任务，让所有标签共用它。
                     if (!Icons.TryGetValue(id, out Task<Sprite> load))
-                        Icons.Add(id, load = LoadIcon(id));
-                    try { if (await load == null) Icons.Remove(id); }
-                    catch (Exception error) { Icons.Remove(id); BusPlugin.LogError(error.Message); }
+                    {
+                        var ready = new TaskCompletionSource<Sprite>();
+                        Icons.Add(id, load = ready.Task);
+                        Sprite icon = null;
+                        try { icon = await LoadIcon(id); }
+                        catch (Exception error) { BusPlugin.LogError(error.Message); }
+                        if (icon == null) Icons.Remove(id);
+                        ready.TrySetResult(icon);
+                    }
+                    await load;
+                    if (this == null || revision != _revision) return;
                 }
                 if (this == null || _label == null || revision != _revision ||
                     !isActiveAndEnabled || (_label.text != _source && _label.text != _rendered)) return;

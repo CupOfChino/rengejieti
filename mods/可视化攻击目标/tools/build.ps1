@@ -73,6 +73,7 @@ $particleAssets = @(
   'jingji-target-lock.png'
   'jingji-mint-thrust.png'
   'zanghua-mint-slash.png'
+  'zanghua-silver-rift.png'
   'zanghua-pale-petal.png'
 )
 foreach ($name in $particleAssets) {

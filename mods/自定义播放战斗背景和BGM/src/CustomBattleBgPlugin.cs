@@ -16,6 +16,7 @@ using HarmonyLib;
 
 namespace CustomBattleBg
 {
+    [BepInDependency("ttrpg.bus-combat", "0.3.2")]
     [BepInPlugin(Guid, "自定义播放战斗背景和BGM", "0.3.1")]
     public class CustomBattleBgPlugin : BaseUnityPlugin
     {
@@ -88,8 +89,10 @@ namespace CustomBattleBg
                 PatchOne(harmony, typeof(Patch_BattleActiveBehaviorData_Run));
                 PatchOne(harmony, typeof(Patch_InputResponseData_Run));
                 PatchOne(harmony, typeof(Patch_KeyboardEventManager_MoveDir));
+#if !BUS_GAMEPLAY
                 PatchOne(harmony, typeof(Patch_InputModule_Move));
                 PatchOne(harmony, typeof(Patch_InputModule_Submit));
+#endif
                 Status.BattleStatus.Install(harmony);
                 LogInfo("钩子挂载结束");
             }
@@ -235,7 +238,11 @@ namespace CustomBattleBg
     // 编辑窗开着的时候，把游戏自己的快捷键整个屏蔽掉：
     // 不然在输入框里打字会触发游戏里的功能（Tab/I/P/E/Q 那些），名字根本没法取。
     // 只留 Esc，由窗口自己处理成"关闭"。
+#if DEP_CURRENT
+    [HarmonyPatch(typeof(InputSystemManager), "CheckCanHandle")]
+#else
     [HarmonyPatch(typeof(InputResponseData), "Run", new Type[0])]
+#endif
     internal static class Patch_InputResponseData_Run
     {
         private static bool Prefix()
@@ -245,7 +252,11 @@ namespace CustomBattleBg
     }
 
     // 顺带停掉 WASD 的移动方向检测，免得打字时角色乱走
+#if DEP_CURRENT
+    [HarmonyPatch(typeof(InputSystemManager), "_UpdateRoleMoveDir")]
+#else
     [HarmonyPatch(typeof(KeyboardEventManager), "_UpdateRoleMoveDir")]
+#endif
     internal static class Patch_KeyboardEventManager_MoveDir
     {
         private static bool Prefix()
@@ -254,6 +265,7 @@ namespace CustomBattleBg
         }
     }
 
+#if !BUS_GAMEPLAY
     // 光拦游戏自己的快捷键还不够：Unity 的 UGUI 输入模块会把 W/S/A/D、方向键当成
     // "上下左右"来切换选中的控件。窗口开着时把导航事件也挡掉（鼠标点击和文本输入不受影响）。
     [HarmonyPatch(typeof(UnityEngine.EventSystems.StandaloneInputModule), "SendMoveEventToSelectedObject")]
@@ -273,4 +285,5 @@ namespace CustomBattleBg
             return !DomainEditorWindow.IsOpen;
         }
     }
+#endif
 }

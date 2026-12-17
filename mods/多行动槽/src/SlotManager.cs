@@ -169,9 +169,10 @@ namespace DuoActionSlot
             }
         }
 
-        /// <summary>把槽里的行为数据换成全新的空对象（旧对象交给游戏自己卸技能，不等它）。</summary>
+        /// <summary>换成全新的空槽。正式版在上一幕异步卸载完成后再更换。</summary>
         private static void ResetSlotData(BattleRole role, SlotEntry entry)
         {
+#if !DEP_CURRENT
             try
             {
                 BattleActiveBehaviorData old = entry.Data;
@@ -184,9 +185,14 @@ namespace DuoActionSlot
             {
                 DuoActionSlotPlugin.LogError("清理槽数据失败：" + e.Message);
             }
+#endif
             BattleActiveBehaviorData fresh = new BattleActiveBehaviorData();
+#if DEP_CURRENT
+            fresh.Key = fresh.RollDice.Key = role.Key;
+#else
             fresh.Self = role;
             fresh.RollDice.Role = role;
+#endif
             entry.Data = fresh;
         }
 
@@ -232,8 +238,12 @@ namespace DuoActionSlot
                 else
                 {
                     entry.Data = new BattleActiveBehaviorData();
+#if DEP_CURRENT
+                    entry.Data.Key = entry.Data.RollDice.Key = role.Key;
+#else
                     entry.Data.Self = role;
                     entry.Data.RollDice.Role = role;
+#endif
                 }
                 state.Slots.Add(entry);
             }

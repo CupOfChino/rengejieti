@@ -20,10 +20,19 @@ namespace BusCombat
         public static List<DiceResultData> Current => CurrentDice.Value;
         public static int Expand(int value, int layers) => CheckRange.Expand(value, layers);
 
-        private static int Bonus(BattleRole role, EDiceValueType type, int id, bool clash)
+        private static int SharedBonus(BattleRole role, EDiceValueType type, int id, bool clash, StatusSet set)
         {
             int amount = (type is EDiceValueType.Skill or EDiceValueType.Unite) && id == (int)EExploreSkill.Combat
-                ? BattleStatus.Layers(role, BattleStatus.AttackLevelId) / 3 - BattleStatus.Layers(role, BattleStatus.AttackLevelDownId) / 3 : 0;
+                ? BattleStatus.Layers(role, set.AttackLevel) / 3 : 0;
+            if (clash) amount -= 5 * BattleStatus.Layers(role, set.PowerDown);
+            return amount;
+        }
+
+        private static int Bonus(BattleRole role, EDiceValueType type, int id, bool clash)
+        {
+            int amount = SharedBonus(role, type, id, clash, StatusSet.Standard);
+            if ((type is EDiceValueType.Skill or EDiceValueType.Unite) && id == (int)EExploreSkill.Combat)
+                amount -= BattleStatus.Layers(role, BattleStatus.AttackLevelDownId) / 3;
             if (type == EDiceValueType.ExtraAttr && id == (int)ERoleExtraAttribute.Dodge)
                 amount += BattleStatus.Layers(role, BattleStatus.DefenceLevelId) / 3 - BattleStatus.Layers(role, BattleStatus.DefenceLevelDownId) / 3;
             if (clash || (type == EDiceValueType.Attr && id == (int)EHeroAttribute.STR) ||
@@ -36,11 +45,15 @@ namespace BusCombat
             if (dodge || skillClash)
                 amount += 5 * (BattleStatus.Layers(role, BattleStatus.EnduranceId) - BattleStatus.Layers(role, BattleStatus.DisarmId));
             if (clash) amount += 5 * (BattleStatus.Layers(role, BattleStatus.ClashPowerUpId) - BattleStatus.Layers(role, BattleStatus.ClashPowerDownId));
-            if (clash) amount += 5 * (BattleStatus.Layers(role, BattleStatus.PowerUpId) - BattleStatus.Layers(role, BattleStatus.PowerDownId));
+            if (clash) amount += 5 * BattleStatus.Layers(role, BattleStatus.PowerUpId);
             return amount;
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.GetDiceChangeDetailList), new[]{typeof(BattleRole),typeof(EDiceValueType),typeof(int),typeof(DiceVariableData),typeof(CheckDetailAdditionalData)})]
+#else
         [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.GetDiceChangeDetailList))]
+#endif
         private static class Shin
         {
             static void Postfix(BattleRole __0, CheckDetailAdditionalData __4, List<CheckDetailData> __result)
@@ -106,7 +119,11 @@ namespace BusCombat
             new ConditionalWeakTable<DiceResultData, CheckRange>();
         private static readonly ConditionalWeakTable<CheckDiceData, CheckRange> ExploreRanges =
             new ConditionalWeakTable<CheckDiceData, CheckRange>();
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.UpdateDiceResultData), new[]{typeof(List<DiceResultData>),typeof(System.Func<DiceResultData,bool>),typeof(bool),typeof(bool),typeof(bool)})]
+#else
         [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.UpdateDiceResultData))]
+#endif
         private static class RollBattleRange
         {
             private static void Prefix(List<DiceResultData> __0, out List<DiceResultData> __state)
@@ -119,6 +136,13 @@ namespace BusCombat
                     if (dice?.Role == null || dice.IsNoRoll || dice.CheckType == EDiceValueType.None) continue;
                     bool clash = Opposed(dice, __0);
                     int bonus = Bonus(dice.Role, dice.CheckType, dice.CheckId, clash);
+                    for (int i = 1; i < StatusSet.All.Length; i++)
+                    {
+                        var set = StatusSet.All[i];
+                        bool opposed = set.Opposed(dice, __0, clash);
+                        bonus += SharedBonus(dice.Role, dice.CheckType, dice.CheckId, opposed, set)
+                            + set.BattleBonus(dice, __0, opposed);
+                    }
                     if (!BattleRanges.TryGetValue(dice, out CheckRange range))
                     {
                         if (bonus == 0) continue;
@@ -159,7 +183,13 @@ namespace BusCombat
             {
                 if (__0 == null || __0.RollType == EDiceValueType.None || (__0.UsShopConfig && __0.Source == null)) return;
                 BattleRole role = __0.Source ?? BattleHelper.SceneHeroInfo;
-                int layers = Bonus(role, __0.RollType, __0.RollId, __0.CheckDetailAddData?.IsSkillCompareCheck == true);
+                bool clash = __0.CheckDetailAddData?.IsSkillCompareCheck == true;
+                int layers = Bonus(role, __0.RollType, __0.RollId, clash);
+                for (int i = 1; i < StatusSet.All.Length; i++)
+                {
+                    var set = StatusSet.All[i];
+                    layers += SharedBonus(role, __0.RollType, __0.RollId, clash, set) + set.ExploreBonus(role, __0);
+                }
                 if (layers == 0) return;
                 var range = new CheckRange(__0.CheckValue);
                 __0.CheckValue = range.Apply(__0.CheckValue, layers);

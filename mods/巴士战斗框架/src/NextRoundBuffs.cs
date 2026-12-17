@@ -15,18 +15,7 @@ namespace BusCombat
 {
     public static class NextRoundBuffs
     {
-        // 已有自定义背景时共用它的排队、遮罩和过期处理，避免两套转写争用同一个 HUD。
-        private delegate bool Enqueue(BattleRole source, BattleRole target, int id, int count, bool tip, object[] args);
-        private static readonly Enqueue Shared = ResolveQueue();
-        private static Enqueue ResolveQueue()
-        {
-            if (!BepInEx.Bootstrap.Chainloader.PluginInfos.TryGetValue("codex.depersonal.custombattlebg", out var info)
-                || info.Instance == null) return null;
-            var type = info.Instance.GetType().Assembly.GetType("CustomBattleBg.Status.NextRoundBuffs");
-            var method = type?.GetMethod("Queue", BindingFlags.Static | BindingFlags.Public);
-            return method == null ? null : Delegate.CreateDelegate(typeof(Enqueue), method, false) as Enqueue;
-        }
-
+        // 各模组共用唯一队列。同一份待生效状态只排队、预览和结算一次。
         private sealed class Grant
         {
             internal int Round;
@@ -39,9 +28,26 @@ namespace BusCombat
 
         private sealed class Preview : BuffData
         {
+#if DEP_CURRENT
             internal string LayerText;
+            internal BuffTableData PreviewConfig;
+#else
+            internal string LayerText;
+#endif
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(BuffData), nameof(BuffData.Config), MethodType.Getter)]
+        private static class ReadPreview
+        {
+            static bool Prefix(BuffData __instance, ref BuffTableData __result)
+            {
+                if (__instance is not Preview preview || preview.PreviewConfig == null) return true;
+                __result = preview.PreviewConfig;
+                return false;
+            }
+        }
+#endif
         private static readonly ConditionalWeakTable<BattleFightContent, Dictionary<BattleRole, List<Grant>>> Pending =
             new ConditionalWeakTable<BattleFightContent, Dictionary<BattleRole, List<Grant>>>();
         private static readonly ConditionalWeakTable<HUDBuffElement, Image> Shades =
@@ -53,7 +59,6 @@ namespace BusCombat
         public static bool Queue(BattleRole source, BattleRole target, int buffId, int applications = 1,
             bool showChangeTip = true, object[] arguments = null)
         {
-            if (Shared != null) return Shared(source, target, buffId, applications, showChangeTip, arguments);
             BattleFightContent fight = BattleHelper.FightContent;
             if (!BattleHelper.IsInBattle || fight == null || fight.IsFightOver || applications <= 0 || !IsPresent(target))
                 return false;
@@ -110,7 +115,11 @@ namespace BusCombat
             BattleFightContent fight = BattleHelper.FightContent;
             if (trigger == EBuffTriggerType.BeforeRoundStart && FindGrants(fight, role) is List<Grant> grants)
                 await Activate(fight, role, grants);
+#if DEP_CURRENT
+            await GameNetRoleTrigger.Buff(role, trigger, arguments);
+#else
             await role.TriggerBuffs(trigger, arguments);
+#endif
         }
 
         private static List<BuffData> HudBuffs(RoleData data)
@@ -127,7 +136,11 @@ namespace BusCombat
                 visible.Add(new Preview
                 {
                     Id = config.Id,
+#if DEP_CURRENT
+                    PreviewConfig = new BuffTableData
+#else
                     Config = new BuffTableData
+#endif
                     {
                         Id = config.Id, Name = config.Name, IconPathReference = config.IconPathReference,
                         BuffEffectType = config.BuffEffectType, OverlayType = config.OverlayType,
@@ -179,18 +192,21 @@ namespace BusCombat
         [HarmonyPatch]
         private static class RoundStart
         {
-            private static bool Prepare() => Shared == null;
             private static MethodBase TargetMethod() => AsyncBody(typeof(BattleFightContent), nameof(BattleFightContent.EnterPhase));
 
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions) =>
+#if DEP_CURRENT
+            instructions.MethodReplacer(AccessTools.Method(typeof(GameNetRoleTrigger), nameof(GameNetRoleTrigger.Buff),
+                new[] {typeof(BattleRole), typeof(EBuffTriggerType), typeof(object[])}),
+#else
                 instructions.MethodReplacer(AccessTools.Method(typeof(BattleRole), nameof(BattleRole.TriggerBuffs)),
+#endif
                     AccessTools.Method(typeof(NextRoundBuffs), nameof(BeforeRoleRound)));
         }
 
         [HarmonyPatch]
         private static class ShowPending
         {
-            private static bool Prepare() => Shared == null;
             private static MethodBase TargetMethod() => AsyncBody(typeof(HUDElement), nameof(HUDElement.ShowRoleBuff));
 
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
@@ -213,7 +229,6 @@ namespace BusCombat
         [HarmonyPatch(typeof(UIBattlePanel), nameof(UIBattlePanel.UpdateRoleBuffShow))]
         private static class ShowWithEmptyBuffList
         {
-            private static bool Prepare() => Shared == null;
             private static bool Prefix(BattleRole __0)
             {
                 if ((__0?.Data?.BuffList?.Count ?? 0) != 0 ||
@@ -227,7 +242,6 @@ namespace BusCombat
         [HarmonyPatch(typeof(HUDBuffElement), nameof(HUDBuffElement.UpdateBuffLayerShow))]
         private static class ShadePending
         {
-            private static bool Prepare() => Shared == null;
             private static void Postfix(HUDBuffElement __instance)
             {
                 if (__instance.Buff is Preview preview)
@@ -247,7 +261,6 @@ namespace BusCombat
         [HarmonyPatch(typeof(HUDBuffElement), nameof(HUDBuffElement.Reset))]
         private static class ResetShade
         {
-            private static bool Prepare() => Shared == null;
             private static void Postfix(HUDBuffElement __instance) => ClearShade(__instance);
         }
 
@@ -259,7 +272,6 @@ namespace BusCombat
         [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.TriggerBuffs))]
         private static class ClearRole
         {
-            private static bool Prepare() => Shared == null;
             private static void Prefix(BattleRole __instance, EBuffTriggerType __0)
             {
                 if ((__0 == EBuffTriggerType.Death || __0 == EBuffTriggerType.BattleEnd) &&
@@ -271,7 +283,6 @@ namespace BusCombat
         [HarmonyPatch]
         private static class ClearFight
         {
-            private static bool Prepare() => Shared == null;
             private static IEnumerable<MethodBase> TargetMethods()
             {
                 yield return AccessTools.Method(typeof(BattleFightContent), nameof(BattleFightContent.UnInstall));

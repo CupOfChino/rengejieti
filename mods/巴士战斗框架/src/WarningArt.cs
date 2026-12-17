@@ -1,22 +1,27 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace BusCombat
 {
+    public static partial class BusApi
+    {
+        /// <summary>技能详情标题的警示图标。复用或清空时传入 0。</summary>
+        public static void SetSkillHeadingBadge(Text heading, int skillId)
+        {
+            if (heading != null) BusWarningArt.SetTraitHeadingBadge(heading, SkillLevel(skillId));
+        }
+
+        /// <summary>技能描述中使用的段数图。由框架持有，调用者无需释放。</summary>
+        public static Sprite GetStageIcon(string numeral) => BusWarningArt.GetSprite("stage_" + numeral);
+    }
+
     internal enum BusWarningStyle { Skill, TraitRow, TraitDetail }
 
     internal static class BusWarningArt
     {
-        private static readonly Dictionary<string, Sprite> Sprites = new Dictionary<string, Sprite>();
         private const string SlotBadge = "BusSlotDanger";
 
-        internal static Sprite GetSprite(string key)
-        {
-            if (!Sprites.TryGetValue(key, out var sprite) || sprite == null)
-                Sprites[key] = sprite = BurstArt.Get(key);
-            return sprite;
-        }
+        internal static Sprite GetSprite(string key) => BurstArt.Get(key);
 
         internal static int Level(int skillId) => BusApi.SkillLevel(skillId);
 
@@ -39,7 +44,7 @@ namespace BusCombat
             float edge = Mathf.Clamp(heading.fontSize * 0.8f, 10f, 18f);
             icon.rectTransform.sizeDelta = new Vector2(edge, edge);
             icon.rectTransform.anchoredPosition = new Vector2(-4f, 0f);
-            icon.enabled = true;
+            icon.enabled = icon.sprite != null;
         }
 
         internal static void SetSlot(RectTransform parent, int level)
@@ -58,6 +63,11 @@ namespace BusCombat
                 float edge = Mathf.Clamp(parent.rect.height * 0.57f, 16f, 34f);
                 Image image = badge.GetComponent<Image>();
                 Sprite sprite = Badge(level);
+                if (sprite == null || sprite.rect.width <= 0f)
+                {
+                    badge.gameObject.SetActive(false);
+                    return;
+                }
                 if (image.sprite != sprite) image.sprite = sprite;
                 Rect art = sprite.rect;
                 var size = new Vector2(edge, edge * art.height / art.width);
@@ -108,13 +118,13 @@ namespace BusCombat
                 _strip.rectTransform.pivot = new Vector2(0.5f, 1f);
             }
             _left.sprite = _right.sprite = BusWarningArt.Badge(level);
-            Texture texture = BusWarningArt.GetSprite(level <= 2 ? "warning_2" : "warning_3").texture;
-            texture.wrapMode = TextureWrapMode.Repeat;
+            Texture texture = BusWarningArt.GetSprite(level <= 2 ? "warning_2" : "warning_3")?.texture;
+            if (texture != null) texture.wrapMode = TextureWrapMode.Repeat;
             _strip.texture = texture;
             Color tint = new Color(1f, 1f, 1f, masked ? 0.57f : 1f);
             _left.color = _right.color = _strip.color = tint;
-            _left.enabled = _right.enabled = style != BusWarningStyle.TraitDetail;
-            _strip.enabled = enabled = level > 1;
+            _left.enabled = _right.enabled = _left.sprite != null && style != BusWarningStyle.TraitDetail;
+            _strip.enabled = enabled = level > 1 && texture != null;
             Fit();
         }
 
@@ -139,7 +149,7 @@ namespace BusCombat
                 Mathf.Clamp(_rect.rect.height * 0.15f, 3f, 7f);
             _strip.rectTransform.sizeDelta = new Vector2(-8f, height);
             _strip.rectTransform.anchoredPosition = Vector2.zero;
-            _tileWidth = height * _strip.texture.width / _strip.texture.height;
+            _tileWidth = _strip.texture != null ? height * _strip.texture.width / _strip.texture.height : 0f;
             Scroll();
         }
 

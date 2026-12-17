@@ -68,18 +68,34 @@ namespace BusCombat
                 return;
             }
             if (id < TremorId || id > LastId) throw new ArgumentOutOfRangeException(nameof(id));
+            await GrantLayers(source, target, id, count, showChangeTip, arguments);
+        }
+
+        // 兼容旧表号和模组自定义状态，保留首次安装与追加层数的原生判定。
+        public static async Task GrantLayers(BattleRole source, BattleRole target, int id, int count,
+            bool showChangeTip, object[] arguments)
+        {
+            var set = StatusSet.Find(id);
             if (count <= 0 || !CanHit(target) || !BattleHelper.IsInBattle) return;
-            if (id == TremorBurstId)
+            if (id == set?.Burst)
             {
-                await Tremor.BurstBatch(source, target, count);
+                await Tremor.BurstBatch(set, source, target, count);
                 return;
             }
-            if (id is TremorId or ScorchTremorId)
+            if (id == set?.Tremor || id == set?.Scorch)
             {
+#if DEP_CURRENT
+                BuffData fresh = await Singleton<ResManager>.Instance.BuffFactory.GetData(id);
+#else
                 BuffData fresh = Singleton<ResManager>.Instance.BuffFactory.GetData(id);
+#endif
                 if (fresh?.Config == null) return;
                 fresh.CurLayer = count;
+#if DEP_CURRENT
+                await Tremor.Apply(source, target, fresh, showChangeTip, arguments);
+#else
                 await target.AddBuff(source, fresh, showChangeTip, arguments);
+#endif
                 return;
             }
             await Tremor.AddLayers(source, target, id, count, showChangeTip, arguments);

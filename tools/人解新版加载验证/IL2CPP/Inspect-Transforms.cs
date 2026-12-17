@@ -1,0 +1,322 @@
+// .NET 8。只读已知的 #78、#88 或 #103 与本机业务产物。始终用 #78 的原始日志核对 22 对目标。
+// 不运行任何原游戏方法，不执行转换后的指令。默认只读，离线生成另外由 Build-Transforms.ps1 启用。
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Reflection.Emit;
+using System.Runtime.Loader;
+using System.Security.Cryptography;
+using System.Text;
+
+internal static partial class InspectTransforms
+{
+    const string Hp = "RoleData+<_ChangeAttr>d__282";
+    const string Hp103 = "RoleData+<_ChangeAttr>d__283";
+    const string Damage = "CoreHelper+<CalculationDamage>d__478";
+    const string Damage88 = "CoreHelper+<CalculationDamage>d__479";
+    const string Apply = "Game.BattleRole+<SetDamageCore>d__222";
+    const string Clash = "BattleActiveBehaviorData+<DiceShowAndTriggerEffectProcess>d__118";
+    const string Skills = "UICharacterSpecailSkillInfoPage+<Open>d__10";
+    const string Bus = "BusCombat", Vfx = "AttackTargetVisualizer", Val = "ValennaBattle";
+    const BindingFlags Flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
+
+    sealed record Check(string Module, string Class, string Target, string Method = "MoveNext")
+    {
+        internal string Callback => Module + "." + Class;
+        internal string Original => Target + "." + Method;
+        internal bool Matches(string line) =>
+            line.StartsWith("[巴士登记] ", StringComparison.Ordinal) &&
+            line.Contains(" " + Callback + ".Transpiler Transpiler -> " + Target + ".Void " + Method + "(", StringComparison.Ordinal) &&
+            line.EndsWith(" NotSupportedException 当前构建未接入 Transpiler " + Original, StringComparison.Ordinal);
+    }
+
+    static readonly Check[] Known =
+    {
+        new(Bus, "DeferredDamageNumbers+HealthNumberWait", Hp),
+        new(Bus, "NextRoundBuffs+RoundStart", "Game.BattleFightContent+<ServerEnterPhase>d__523"),
+        new(Bus, "NextRoundBuffs+ShowPending", "HUDElement+<ShowRoleBuff>d__128"),
+        new(Bus, "StatusDamage+DamageBeforeArmor", Damage),
+        new(Vfx, "Patch_JingJi_AttackerBonus", Damage),
+        new(Vfx, "HideDefaultSecretTraits", "UICharacterTraitInfoPage", "Open"),
+        new(Vfx, "Patch_Moli_ReduceSanLoss", Hp),
+        new(Vfx, "Patch_Moli_DodgeCounter", Clash),
+        new(Vfx, "Patch_JingJi_DamageDisplay", Apply),
+        new("TableCompanions", "PartnerRosterVisibility+PartnerSelectors", "UIRoleSelectPanel", "FreshCards"),
+        new("TableCompanions", "PartnerRosterVisibility+PartnerSelectors", "UIInterludePanel+<FreshLibRole>d__66"),
+        new(Val, "LucioAttack+BurstDamageNumber", Apply),
+        new(Val, "LucioGuard+CounterBeforeDodge", Clash),
+        new(Val, "LucioGuard+CounterBeforeDodge", "BattleActiveBehaviorData+<RunAfterTargetResolution>d__107"),
+        new(Val, "LucioGuard+DamageDice+RollAdjustment", Damage),
+        new(Val, "LucioManualDefence+BeforeTargetModifiers", Damage),
+        new(Val, "LucioManualDefence+ForwardCalculatedHit", "Game.BattleRole+<OnHitCore>d__220"),
+        new(Val, "ValennaBossSkillPool+ShowBossMoves", Skills),
+        new(Val, "ValennaHeart+NativeSkillGrant", "BattleSkillEvent.BuffChangeOption+<Run>d__25"),
+        new(Val, "ValennaReceptionWeapons+OffHandPenalty", Clash),
+        new("RienPartner", "Rien+DiceHook", Damage),
+        new("RienPartner", "Rien+RoofSkillMoves", Skills)
+    };
+
+    sealed class LocalInputs : AssemblyLoadContext
+    {
+        internal readonly int Version;
+        readonly Dictionary<string,string> paths = new(StringComparer.OrdinalIgnoreCase);
+        readonly string sdk = Path.GetDirectoryName(typeof(object).Assembly.Location);
+        readonly string managed;
+        public LocalInputs(string[] args) : base("LocalInputs")
+        {
+            managed = Path.GetFullPath(args[3]);
+            foreach (string name in new[]{ Bus, "DuoActionSlot", Vfx, "XinEditor", "TableCompanions", "CustomBattleBg", Val, "RienPartner" })
+                Add(name, Path.Combine(args[0], name + ".dll"));
+            Add("BusCombat.GameEvents", args[1]);
+            foreach (string name in new[]{ "Project.Scripts.Runtime", "Project.Data.Runtime", "Project.ES3.Generated", "Assembly-CSharp", "RTSLTypeModel" })
+                Add(name, Path.Combine(args[2], name + ".dll.bytes"));
+            string Hash(string name)
+            {
+                using var input = File.OpenRead(paths[name]);
+                return Convert.ToHexString(SHA256.HashData(input));
+            }
+            Version = Hash("Project.Scripts.Runtime") switch
+            {
+                "9471581C177CD8884687174E8FF984AA92DB53621F0B8C3566A37451197D183C" => 78,
+                "1C22A0468A179C699334C05E897F808634B050951F4956190888C8A7ABB26B0B" => 88,
+                "B08161D0344139669AD8D39BB761E65D691806A6991FF7F1BFCC91A63BB3D5DC" => 103,
+                _ => throw new InvalidDataException("不是核对过的 #78、#88 或 #103 原始代码，停止复核")
+            };
+            void Verify(string name, string hash78, string hash88, string hash103)
+            {
+                if (Hash(name) != (Version switch { 78 => hash78, 88 => hash88, 103 => hash103, _ => throw new InvalidDataException() }))
+                    throw new InvalidDataException($"#{Version} 引用不符，拒绝混用 {name}");
+            }
+            Verify("Assembly-CSharp", "2AE31DF884947F3CE8E26E7C5E724FEED6F9AD02D69609173209602DE5EA43DE",
+                "8AFC2F864D4E88C4291A1AD2488BF9ABBBEDBF5B455A3BC0EB88F65964F8A110",
+                "37EBB13E673B9360E7CB2820E5459F8407A0C4DEAAD020B7E09717E7A62BDE46");
+            Verify("Project.Data.Runtime", "ADDE1CFFCF970E4A58BCFEE95C40D44347114089F9E138335AD3EA1ABEDB12D2",
+                "EE2337D4552B156927A23C1C1D12CAC1EC0BB46D205036A17E1A8EED67A9DB68",
+                "D075AD1E3F9356084A6774427E9AD2621E3476860C7138680B73A9738E3045A8");
+            Verify("Project.ES3.Generated", "A47D32DC463137921FB78B14B10557026720EF4DF45415B9F40D9EF08FE29679",
+                "3B2496D3881C5299707959C901501887D8D68F48B5FA78B202AD330581221237",
+                "DB9636A2E81B360F169EDFB30908B346CDA1DD8BA5FA3F81B88D6C6C83A077C8");
+            if (Hash("RTSLTypeModel") != "649B835E5F6AA7993A0C0820E4B23E5D905D26BE854B664E2D958D1BDD9FE6F0")
+                throw new InvalidDataException($"#{Version} RTSLTypeModel 不符");
+        }
+        void Add(string name, string file)
+        {
+            file = Path.GetFullPath(file);
+            if (AssemblyName.GetAssemblyName(file).Name != name) throw new InvalidDataException(file);
+            paths.Add(name, file);
+        }
+        internal Assembly Read(string name) => LoadFromAssemblyName(new AssemblyName(name));
+        protected override IntPtr LoadUnmanagedDll(string name) => throw new DllNotFoundException("拒绝加载本机库 " + name);
+        protected override Assembly Load(AssemblyName request)
+        {
+            string name = request.Name;
+            if (string.IsNullOrWhiteSpace(name) || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
+                throw new FileNotFoundException("无效的程序集名称");
+            if (paths.TryGetValue(name, out string path)) return LoadFromAssemblyPath(path);
+            if (File.Exists(Path.Combine(sdk, name + ".dll")))
+            {
+                var framework = Default.LoadFromAssemblyName(new AssemblyName(name));
+                if (!string.Equals(Path.GetDirectoryName(framework.Location), sdk, StringComparison.OrdinalIgnoreCase))
+                    throw new FileLoadException("标准库路径不符 " + name);
+                return framework;
+            }
+            path = Path.Combine(managed, name + ".dll");
+            if (!File.Exists(path) || (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0)
+                throw new FileNotFoundException("缺少受限目录内的引用 " + name);
+            return LoadFromAssemblyPath(path);
+        }
+    }
+
+    static ILGenerator Scratch(MethodBase method)
+    {
+        // 仅提供 DeclareLocal，原有局部变量排在前面。没有委托或 Invoke。
+        var generator = new DynamicMethod("LocalSlots", typeof(void), Type.EmptyTypes).GetILGenerator();
+        foreach (var local in method.GetMethodBody().LocalVariables)
+            generator.DeclareLocal(local.LocalType, local.IsPinned);
+        return generator;
+    }
+
+    sealed partial class Reader
+    {
+        internal readonly Check[] Checks;
+        readonly LocalInputs context;
+        readonly Assembly game;
+        readonly MethodInfo read;
+        readonly Type instructions;
+        readonly FieldInfo opcode, operand, labels, blocks, clause, kind;
+
+        internal Reader(LocalInputs context)
+        {
+            this.context = context;
+            // 保留 #78 日志的原名。两个状态机按各版 AsyncStateMachineAttribute 核对。
+            Checks = Known.Select(c => c.Target switch
+            {
+                Damage when context.Version >= 88 => c with { Target = Damage88 },
+                Hp when context.Version == 103 => c with { Target = Hp103 },
+                _ => c
+            }).ToArray();
+            game = context.Read("Project.Scripts.Runtime");
+            var bridge = context.Read("BusCombat.GameEvents");
+            read = bridge.GetType("HarmonyLib.PatchProcessor", true).GetMethod("GetOriginalInstructions", Flags | BindingFlags.Static);
+            var item = bridge.GetType("HarmonyLib.CodeInstruction", true);
+            instructions = typeof(IEnumerable<>).MakeGenericType(item);
+            opcode = item.GetField("opcode");
+            operand = item.GetField("operand");
+            labels = item.GetField("labels");
+            blocks = item.GetField("blocks");
+            var boundary = bridge.GetType("HarmonyLib.ExceptionBoundary", true);
+            clause = boundary.GetField("Clause");
+            kind = boundary.GetField("Kind");
+        }
+
+        static string Describe(object value) => value switch
+        {
+            null => "",
+            string text => "str#" + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text)))[..16],
+            MemberInfo member => member.DeclaringType?.FullName + "::" + member + "#" + member.MetadataToken.ToString("x8"),
+            int[] targets => string.Join(",", targets),
+            byte[] signature => Convert.ToHexString(signature),
+            LocalVariableInfo slot => "local " + slot.LocalIndex + " " + slot.LocalType,
+            _ => Convert.ToString(value, CultureInfo.InvariantCulture)
+        };
+
+        string Snapshot(object item)
+        {
+            var op = (OpCode)opcode.GetValue(item);
+            object value = operand.GetValue(item);
+            if (value == null && op.OperandType != OperandType.InlineNone)
+                throw new InvalidDataException("操作数为空 " + op.Name);
+            string s = op.Name + " " + Describe(value);
+            foreach (int label in (IEnumerable)labels.GetValue(item)) s += " @" + label;
+            foreach (object edge in (IEnumerable)blocks.GetValue(item))
+            {
+                var part = (ExceptionHandlingClause)clause.GetValue(edge);
+                s += " " + kind.GetValue(edge) + ":" + part.TryOffset + ":" + part.HandlerOffset;
+            }
+            return s.TrimEnd();
+        }
+
+        MethodInfo Target(Check check)
+        {
+            var owner = game.GetType(check.Target, true);
+            Type[] signature = check.Method == "Open"
+                ? new[]{ game.GetType("RoleData", true), game.GetType("RoleLibraryData", true) }
+                : Type.EmptyTypes;
+            return owner.GetMethod(check.Method, Flags | BindingFlags.Instance, null, signature, null)
+                ?? throw new MissingMethodException(check.Original);
+        }
+
+        IEnumerable Transform(Check check, MethodInfo original, IEnumerable data)
+        {
+            var callback = context.Read(check.Module).GetType(check.Callback, true)
+                .GetMethod("Transpiler", Flags | BindingFlags.Static) ?? throw new MissingMethodException(check.Callback);
+            if (!instructions.IsAssignableFrom(callback.ReturnType))
+                throw new InvalidDataException("返回类型不是指令集合");
+            object Argument(ParameterInfo p)
+            {
+                if (p.ParameterType == instructions) return data;
+                if (p.ParameterType == typeof(MethodBase)) return original;
+                if (p.ParameterType == typeof(ILGenerator)) return Scratch(original);
+                throw new NotSupportedException("未知转换参数 " + p.ParameterType);
+            }
+            return (IEnumerable)callback.Invoke(null, callback.GetParameters().Select(Argument).ToArray());
+        }
+
+        internal (string[] Before, string[] After) Inspect(Check check)
+        {
+            var original = Target(check);
+            var data = (IEnumerable)read.Invoke(null, new object[]{ original });
+            // 有些转换原地替换指令，必须在调用和枚举前保存不可变快照。
+            var before = data.Cast<object>().Select(Snapshot).ToArray();
+            var result = Transform(check, original, data);
+            var after = result.Cast<object>().Select(Snapshot).ToArray();
+            return (before, after);
+        }
+    }
+
+    // 编辑距离按逐条插入、删除计。等长换调用也会留下差异。
+    static List<string> Diff(string[] a, string[] b)
+    {
+        int limit = Math.Min(a.Length + b.Length, 1024), mid = limit + 1;
+        int[] furthest = new int[mid * 2 + 1];
+        var trace = new List<int[]>();
+        for (int d = 0; d <= limit; d++)
+        {
+            trace.Add((int[])furthest.Clone());
+            for (int k = -d; k <= d; k += 2)
+            {
+                int p = mid + k;
+                int x = k == -d || (k != d && furthest[p - 1] < furthest[p + 1]) ? furthest[p + 1] : furthest[p - 1] + 1;
+                int y = x - k;
+                while (x < a.Length && y < b.Length && a[x] == b[y]) { x++; y++; }
+                furthest[p] = x;
+                if (x != a.Length || y != b.Length) continue;
+                var edits = new List<string>();
+                for (int t = d; t > 0; t--)
+                {
+                    var previous = trace[t];
+                    int delta = x - y;
+                    int j = mid + delta;
+                    bool inserted = delta == -t || (delta != t && previous[j - 1] < previous[j + 1]);
+                    int prevK = delta + (inserted ? 1 : -1);
+                    int px = previous[mid + prevK], py = px - prevK;
+                    if (inserted) edits.Add("+" + py + " " + b[py]);
+                    else edits.Add("-" + px + " " + a[px]);
+                    x = px;
+                    y = py;
+                }
+                edits.Reverse();
+                return edits;
+            }
+        }
+        throw new InvalidDataException("变化超过 1024 条，需单独复查");
+    }
+
+    static int Main(string[] args)
+    {
+        CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+        Console.OutputEncoding = new UTF8Encoding(false);
+        try
+        {
+#if CECIL_TRANSFORMS
+            if (args.Length is not (5 or 6)) throw new ArgumentException("业务目录 BusCombat.GameEvents.dll 已核对的代码目录 Managed Transforms-78.txt [新输出目录]");
+#else
+            if (args.Length != 5) throw new ArgumentException("业务目录 BusCombat.GameEvents.dll 已核对的代码目录 Managed Transforms-78.txt");
+#endif
+            var lines = File.ReadLines(args[4], Encoding.UTF8)
+                .Where(s => s.StartsWith("[巴士登记] ", StringComparison.Ordinal) &&
+                    s.Contains(" 当前构建未接入 Transpiler ", StringComparison.Ordinal)).ToArray();
+            if (lines.Length != Known.Length || Known.Any(item => lines.Count(item.Matches) != 1))
+                throw new InvalidDataException("日志与已核定的 22 对目标不符，未运行任何转换");
+            var reader = new Reader(new LocalInputs(args));
+#if CECIL_TRANSFORMS
+            if (args.Length == 6) return reader.Export(args);
+#endif
+            int changed = 0, unchanged = 0, errors = 0;
+            foreach (var check in reader.Checks)
+            {
+                try
+                {
+                    var result = reader.Inspect(check);
+                    var edits = Diff(result.Before, result.After);
+                    if (edits.Count == 0) unchanged++;
+                    else changed++;
+                    Console.WriteLine($"{(edits.Count == 0 ? "SAME" : "DIFF")}\t{check.Callback}\t{check.Original}\t{result.Before.Length}\t{result.After.Length}\t{edits.Count}");
+                    foreach (var edit in edits) Console.WriteLine("  " + edit);
+                }
+                catch (Exception ex)
+                {
+                    errors++;
+                    Console.WriteLine($"ERROR\t{check.Callback}\t{check.Original}\t{ex.GetBaseException()}");
+                }
+            }
+            Console.WriteLine($"TOTAL\t{Known.Length}\tchanged={changed}\tunchanged={unchanged}\terrors={errors}");
+            return errors > 0 ? 2 : unchanged > 0 ? 1 : 0;
+        }
+        catch (Exception ex) { Console.Error.WriteLine(ex); return 3; }
+    }
+}

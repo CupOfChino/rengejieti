@@ -47,9 +47,10 @@ namespace BusCombat
             }
             change.Outgoing = 10 * BattleStatus.Layers(target, BattleStatus.VulnerableId) + BattleStatus.Layers(target, BattleStatus.DefenceLevelDownId) -
                 BattleStatus.Layers(target, BattleStatus.DefenceLevelId) - BattleStatus.Layers(source, BattleStatus.AttackLevelDownId);
-            if (extra?.IsWeaponDamage == true && extra.MagicId == 0 &&
+            bool ordinaryWeapon = extra?.IsWeaponDamage == true && extra.MagicId == 0 &&
                 extra.SourceType is (EDamageSourceType.BattleSkill or EDamageSourceType.Pursuit or EDamageSourceType.StrickBack) &&
-                source != null && target.IsAlly != source.IsAlly && data.DamageType == EDamageType.Ordinary)
+                source != null && target.IsAlly != source.IsAlly && data.DamageType == EDamageType.Ordinary;
+            if (ordinaryWeapon)
                 change.Outgoing += BattleStatus.Layers(source, BattleStatus.AttackLevelId);
 
             merged = AttackUp(step);
@@ -74,12 +75,83 @@ namespace BusCombat
                 try { damage = Math.Max(0, profile.BeforeReduction(step, damage)); }
                 catch (Exception ex) { BusPlugin.LogError("减伤前处理 " + ex); }
             }
+            // 共享同一个护甲前入口，外部组仍保留其原乘区、向上取整和最终修正。
+            for (int i = 1; i < StatusSet.All.Length && damage > 0; i++)
+            {
+                var set = StatusSet.All[i];
+                try
+                {
+                    var bonus = set.Bonus(extra, source, target, data);
+                    bonus.Flat -= BattleStatus.Layers(source, set.PowerDown);
+                    if (!bonus.ExcludeAttackLevel && ordinaryWeapon)
+                        bonus.Outgoing += BattleStatus.Layers(source, set.AttackLevel);
+                    damage = set.BeforeArmor(CombineExternal(damage, bonus), extra);
+                }
+                catch (Exception ex) { BusPlugin.LogError("扩展状态伤害 " + ex); }
+            }
             return damage;
+        }
+
+        private static int CombineExternal(int damage, StatusDamageBonus change)
+        {
+            if (change.Flat == 0 && change.Outgoing == 0 && change.Incoming == 0 && !change.Half) return damage;
+            int divisor = change.Half ? 20000 : 10000;
+            long value = Math.Max(0L, damage + (long)change.Flat) * (100L + change.Outgoing) * Math.Max(0, 100 - change.Incoming);
+            return (int)Math.Min(int.MaxValue, (value + divisor - 1) / divisor);
         }
 
         private static int Combine(int damage, DamageBonus change) =>
             DamageStep.Calculate(damage, change.Flat, change.Outgoing * 10 + change.Permille);
 
+#if DEP_CURRENT
+        [HarmonyPatch]
+        private static class DamageBeforeArmor
+        {
+            static MethodBase TargetMethod() => AccessTools.Method(AccessTools.Method(typeof(BattleHelper),
+                nameof(BattleHelper.CalculationDamage)).GetCustomAttribute<System.Runtime.CompilerServices.AsyncStateMachineAttribute>().StateMachineType, "MoveNext");
+
+            static List<Modifier> Unmerged(List<Modifier> entries, Modifier merged)
+            {
+                if (merged == null || entries == null) return entries;
+                int index = entries.FindIndex(item => ReferenceEquals(item, merged));
+                if (index < 0) return entries;
+                var copy = new List<Modifier>(entries);
+                copy.RemoveAt(index);
+                return copy;
+            }
+
+            static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, ILGenerator generator, MethodBase __originalMethod)
+            {
+                var code = instructions.ToList();
+                int armor = code.FindIndex(i => i.operand is MethodInfo { Name: "CalculateReducDamage" });
+                int cause = code.FindIndex(i => i.operand is MethodInfo { Name: "GetDamageChangeElements" });
+                if (armor < 0 || cause <= armor) throw new InvalidOperationException("共享状态：护甲或增伤入口已变更");
+                var merged = generator.DeclareLocal(typeof(Modifier));
+                foreach (var ins in code)
+                {
+                    if (ins == code[armor])
+                    {
+                        // 此处栈顶是原生 addData，调用结束后还原。只过滤本次已经合并的攻击强化。
+                        yield return new CodeInstruction(OpCodes.Ldarg_0).MoveLabelsFrom(ins).MoveBlocksFrom(ins);
+                        foreach (var name in new[]{"source","target","damageData"})
+                        {
+                            if (name != "source") yield return new CodeInstruction(OpCodes.Ldarg_0);
+                            yield return new CodeInstruction(OpCodes.Ldfld, AccessTools.Field(__originalMethod.DeclaringType, name));
+                        }
+                        yield return new CodeInstruction(OpCodes.Ldloca, merged);
+                        yield return new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(StatusDamage), nameof(AdjustDamage)));
+                        yield return new CodeInstruction(OpCodes.Ldarg_0);
+                        yield return new CodeInstruction(OpCodes.Ldfld, AccessTools.Field(__originalMethod.DeclaringType, "addData"));
+                    }
+                    yield return ins;
+                    if (ins == code[cause])
+                    {
+                        yield return new CodeInstruction(OpCodes.Ldloc, merged);
+                        yield return new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(DamageBeforeArmor), nameof(Unmerged)));
+                    }
+                }
+            }
+#else
         [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.CalculationDamage))]
         private static class DamageBeforeArmor
         {
@@ -129,6 +201,7 @@ namespace BusCombat
                     yield return c[i];
                 }
             }
+#endif
         }
     }
 }

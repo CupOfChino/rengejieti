@@ -19,6 +19,9 @@
 //      再在外面包一层意志检定与精神值消耗（见第七节）。
 
 using System;
+#if DEP_CURRENT
+using ShareEvent;
+#endif
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
@@ -127,7 +130,11 @@ namespace AttackTargetVisualizer
                 {
                     return;
                 }
+#if DEP_CURRENT
+                Singleton<GameEventManager>.Instance.AddServerListener<EGameEvent_GamePlay>(OnGamePlayEvent);
+#else
                 Singleton<GameEventManager>.Instance.AddListener<EGameEvent_GamePlay>(OnGamePlayEvent);
+#endif
                 if (!_moduleListenerLogged)
                 {
                     _moduleListenerLogged = true;
@@ -946,7 +953,17 @@ namespace AttackTargetVisualizer
             try
             {
                 if (role == null || role.Data == null) return;
+#if DEP_CURRENT
+                // 建波和清场也会触发状态同步。未装载属性表的角色没有可移除的意志来源。
+                var attrs = role.Data.Attribute?.AttrDict;
+                if (attrs == null || !attrs.TryGetValue(EHeroAttribute.POW, out var will) || will == null) return;
+#endif
                 bool charmed = role.GetBuff(SecretIds.VanillaCharmBuff) != null;
+#if DEP_CURRENT
+                // 正式版每次 ChangeAttr 都会同步来源并刷新 UI。未受魅惑、也没有自己的残留时无需反复移除。
+                if (!charmed && will._sources != null &&
+                    !will._sources.Exists(s => s != null && s.Key == CharmDazeSourceKey)) return;
+#endif
                 await role.Data.ChangeAttr(false, new ChangeAttrData(EHeroAttribute.POW, "0"), CharmDazeSourceKey);
                 if (charmed)
                 {
@@ -1398,7 +1415,11 @@ namespace AttackTargetVisualizer
                     DamageData damage = new DamageData();
                     damage.DamageType = EDamageType.Magic;
                     damage.Value = dmg.ToString();
+#if DEP_CURRENT
+                    int final = await BattleHelper.CalculationDamage(damage, self, e, null);
+#else
                     int final = BattleHelper.CalculationDamage(damage, self, e, null);
+#endif
                     if (final <= 0) continue;
                     await e.Data.ChangeAttr(true, new ChangeAttrData(ERoleExtraAttribute.CurrentHp, (-final).ToString()), "", true, true);
                     hit++;
@@ -1487,7 +1508,11 @@ namespace AttackTargetVisualizer
                 bool anyAlive = false;
                 for (int i = 0; i < record.Targets.Count; i++)
                 {
+#if DEP_CURRENT
+                    CoreHelper.TryGetBattleRole(record.Targets[i], out BattleRole t);
+#else
                     BattleRole t = record.Targets[i];
+#endif
                     if (t != null && !t.IsDeath)
                     {
                         anyAlive = true;
@@ -1780,7 +1805,11 @@ namespace AttackTargetVisualizer
                 if (role == null || role.Data == null) return;
                 if (!HasTraitWake(role, SecretIds.MemoryTrait)) return;      // 只处理茉莉
                 if (role.Data.GetTraitData(SecretIds.AvoidCrazyTrait) == null) return;
+#if DEP_CURRENT
+                await TraitHelper.RemoveTrait(role, SecretIds.AvoidCrazyTrait, false);
+#else
                 await role.RemoveTrait(SecretIds.AvoidCrazyTrait);
+#endif
                 AttackTargetPlugin.LogInfo("茉莉：移除了「逃避」疯狂特质");
             }
             catch (Exception e) { AttackTargetPlugin.LogError("茉莉：移除逃避特质出错：" + e.Message); }
@@ -2602,7 +2631,11 @@ namespace AttackTargetVisualizer
                 }
                 if (owner != null)
                 {
+#if DEP_CURRENT
+                    item.TargetRoleKey = owner.Key;
+#else
                     item.SourceRole = owner;
+#endif
                 }
                 return owner;
             }
@@ -2690,7 +2723,11 @@ namespace AttackTargetVisualizer
             {
                 if (item != null && item.SourceRole == null && data != null)
                 {
+#if DEP_CURRENT
+                    item.TargetRoleKey = data.Role?.Key;
+#else
                     item.SourceRole = data.Role;
+#endif
                 }
             }
             catch (Exception)
@@ -2916,7 +2953,11 @@ namespace AttackTargetVisualizer
                     return true;
                 }
                 GameAchievementTableData achievement = Singleton<ResManager>.Instance.GameAchievementList
+#if DEP_CURRENT
+                    .GetConfig(GameConstants.WAKE_CRAZY_TRAIT_COUNT_10);
+#else
                     .Find((GameAchievementTableData o) => o.Id == GameConstants.WAKE_CRAZY_TRAIT_COUNT_10);
+#endif
                 if (achievement != null && MonoSingleton<SteamRuntimeManager>.HasInstance
                     && MonoSingleton<SteamRuntimeManager>.Instance.SteamManagerInitialized)
                 {
@@ -3029,7 +3070,12 @@ namespace AttackTargetVisualizer
     /// 注：2026-09-29 起原来的"百合花：魅惑时长 ×2"已注释停用（见 SecretTraits.OnBeforeBuffAdd）。
     /// 必须用 Prefix（AddBuff 是 async）。
     /// </summary>
+#if DEP_CURRENT
+    [HarmonyPatch(typeof(BuffData), "AddBuff", new[] { typeof(BattleRole), typeof(BattleRole), typeof(bool),
+        typeof(object[]), typeof(DyncBuffAttrData), typeof(bool), typeof(Action<BuffData, int>) })]
+#else
     [HarmonyPatch(typeof(BuffData), "AddBuff")]
+#endif
     internal static class Patch_BuffData_AddBuff
     {
         /// <summary>拦下时交出去的"已完成任务"—— AddBuff 返回 Task，跳过就得自己给，不然 await 会对着 null 崩。</summary>
@@ -3108,6 +3154,7 @@ namespace AttackTargetVisualizer
         }
     }
 
+#if !DEP_CURRENT
     /// <summary>百合花法术庇护与私货伤害增减。</summary>
     [HarmonyPatch(typeof(BattleHelper), "CalculationDamage")]
     internal static class Patch_CalculationDamage
@@ -3177,6 +3224,7 @@ namespace AttackTargetVisualizer
             }
         }
     }
+#endif
 
     /// <summary>记忆的双剑：近战命中给目标挂 1 层流血（往附加效果表里塞 Bleed）。</summary>
     [HarmonyPatch(typeof(BattleActiveBehaviorData), "_GetAttackAdditionalEffect",
@@ -3237,11 +3285,21 @@ namespace AttackTargetVisualizer
     [HarmonyPatch(typeof(TraitHelper), "CheckCrazyTraitWakeAchievements")]
     internal static class Patch_CheckCrazyTraitWakeAchievements
     {
+#if DEP_CURRENT
+        private static bool Prefix(RoleData role, ref Task __result)
+#else
         private static bool Prefix(RoleData role)
+#endif
         {
             try
             {
+#if DEP_CURRENT
+                if (SecretTraits.ReplaceCrazyAchievement(role)) return true;
+                __result = Task.CompletedTask;
+                return false;
+#else
                 return SecretTraits.ReplaceCrazyAchievement(role);
+#endif
             }
             catch (Exception e)
             {

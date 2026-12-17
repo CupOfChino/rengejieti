@@ -119,7 +119,11 @@ namespace DuoActionSlot
 
         private static void ApplyTraitText(ResManager res, int id, string name, string des, string wake, string sleepy)
         {
+#if DEP_CURRENT
+            TraitData trait = FindById(res.Data.TraitFactory, id, o => o.Id);
+#else
             TraitData trait = FindById(res.TraitFactory, id, o => o.Id);
+#endif
             if (trait == null)
             {
                 return;
@@ -138,7 +142,11 @@ namespace DuoActionSlot
 
         private static void ApplyVacatText(ResManager res, int id, string title, string desc, string effect)
         {
+#if DEP_CURRENT
+            InterludeVacationConfig config = FindById(res.Data.InterludeVacationFactory, id, o => o.VacatId);
+#else
             InterludeVacationConfig config = FindById(res.InterludeVacationFactory, id, o => o.VacatId);
+#endif
             if (config == null)
             {
                 return;
@@ -158,7 +166,7 @@ namespace DuoActionSlot
         }
 
         /// <summary>按编号在工厂里找一条数据：先按 key 查缓存，查不到再遍历一遍。</summary>
-        private static T FindById<T>(BaseFactory<T> factory, int id, Func<T, int> getId) where T : BaseSheetData
+        private static T FindById<T>(BaseFactory<T> factory, int id, Func<T, int> getId) where T : BaseSheetData, new()
         {
             if (factory == null)
             {
@@ -177,6 +185,10 @@ namespace DuoActionSlot
             }
             try
             {
+#if DEP_CURRENT
+                T loaded = factory.GetConfig(id);
+                return loaded != null && getId(loaded) == id ? loaded : null;
+#else
                 List<T> all = factory.All;
                 for (int i = 0; i < all.Count; i++)
                 {
@@ -185,6 +197,7 @@ namespace DuoActionSlot
                         return all[i];
                     }
                 }
+#endif
             }
             catch (Exception)
             {

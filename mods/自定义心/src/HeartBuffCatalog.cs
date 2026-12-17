@@ -311,7 +311,11 @@ namespace XinEditor
             List<BuffTableData> result = new List<BuffTableData>();
             HashSet<int> seen = new HashSet<int>();
 
+#if DEP_CURRENT
+            List<BuffTableData> loaded = new List<BuffTableData>(factory.Data.GetAll());
+#else
             List<BuffTableData> loaded = new List<BuffTableData>(factory.All);
+#endif
             for (int i = 0; i < loaded.Count; i++)
             {
                 AddUnique(result, seen, loaded[i]);

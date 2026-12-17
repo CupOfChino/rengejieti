@@ -34,17 +34,18 @@ namespace BusCombat
             if (!BattleHelper.IsInBattle || damage <= 0 || damageData == null || damageData.IsCritical) return null;
 
             BattleActiveBehaviorData action = source.CurrentBehaviourData;
-            bool attack = damageData.IsWeaponDamage || (record?.BattleSkill != null &&
-                BusApi.AttackSkill(record.BattleSkill.Id)) ||
-                (damageData.SourceType == EDamageSourceType.BattleSkill &&
-                 action?.IsRunning == true && action.IsAttackAction);
-            if (!attack) return null;
-
-            BuffData breath = source.GetBuff(BattleStatus.BreathId);
-            if (breath == null || breath.DisableBuff || breath.CurLayer <= 0 ||
-                UnityEngine.Random.Range(0, 100) >= Math.Min(breath.CurLayer, 20) * 5) return null;
-
-            return breath;
+            bool attack = damageData.IsWeaponDamage || (damageData.SourceType == EDamageSourceType.BattleSkill &&
+                action?.IsRunning == true && action.IsAttackAction);
+            // 多组呼吸法能各自掷骰，同一段只结算并消耗首个触发的状态。
+            foreach (var set in StatusSet.All)
+            {
+                BuffData breath = source.GetBuff(set.Breath);
+                if (breath == null || breath.DisableBuff || breath.CurLayer <= 0) continue;
+                if (!attack && (record?.BattleSkill == null || !(set == StatusSet.Standard
+                    ? BusApi.AttackSkill(record.BattleSkill.Id) : set.AttackSkill(record.BattleSkill.Id)))) continue;
+                if (UnityEngine.Random.Range(0, 100) < Math.Min(breath.CurLayer, 20) * 5) return breath;
+            }
+            return null;
         }
 
 
@@ -76,13 +77,17 @@ namespace BusCombat
             private static async Task Consume(Task original, Roll hit)
             {
                 await original;
-                if (hit.Applied && ReferenceEquals(hit.Source.GetBuff(BattleStatus.BreathId), hit.Breath))
+                if (hit.Applied && ReferenceEquals(hit.Source.GetBuff(hit.Breath.Id), hit.Breath))
                     await hit.Breath.ChangeLayer(hit.Source, hit.Enhanced ? -2 : -1);
             }
         }
 
         [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.SetDamage),
+#if DEP_CURRENT
+            new[] { typeof(uint), typeof(bool), typeof(bool), typeof(RoleHitData), typeof(BattleSettlementContext) })]
+#else
             new[] { typeof(uint), typeof(bool), typeof(bool), typeof(RoleHitData) })]
+#endif
         private static class Apply
         {
             private static void Prefix(BattleRole __instance, ref uint __0, RoleHitData __3, out CriticalDamageNumbers.Scope __state)

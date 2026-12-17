@@ -16,6 +16,21 @@ namespace BusCombat
         static bool Own(MOD_Dynamic_Trait data) =>
             data?.Config != null && BusApi.Reader(data.Config.Id) != null;
 
+#if DEP_CURRENT
+        // 正式版详情页用另一套行组件。悬停、键盘选中也会刷新右栏，只在按钮点击后固定阅读。
+        [HarmonyPatch(typeof(UICharacterBaseTraitElement), "OnButtonClick")]
+        static class PageClick
+        {
+            static void Postfix(UICharacterBaseTraitElement __instance)
+            {
+                var trait = __instance.Trait;
+                if (!Own(trait)) return;
+                var owner = __instance.GetComponentInParent<UICharacterTraitInfoPanel>();
+                if (owner != null && owner.IsOpen) BusTraitReader.Open(owner, trait);
+            }
+        }
+#endif
+
         [HarmonyPatch(typeof(UICharacterTraitInfoElement), nameof(UICharacterTraitInfoElement.FreshData))]
         static class Bind
         {
@@ -105,8 +120,13 @@ namespace BusCombat
         bool bestFit;
         float lastWidth;
         string lastText;
+#if DEP_CURRENT
+        HorizontalLayoutGroup nameBox;
+        RectOffset originalPadding;
+        TextAnchor? originalAlignment;
+#endif
 
-        internal static void Fit(Text text, RectTransform background)
+        internal static void Fit(Text text, RectTransform background, bool experience = false)
         {
             if (text == null) return;
             var fit = text.GetComponent<BusTraitTitle>() ?? text.gameObject.AddComponent<BusTraitTitle>();
@@ -115,6 +135,19 @@ namespace BusCombat
                 fit.size = text.fontSize;
                 fit.bestFit = text.resizeTextForBestFit;
                 fit.label = text;
+#if DEP_CURRENT
+                if (experience)
+                {
+                    // 经历列表左对齐，光缩字号仍会让第一个字和警示牌重叠。
+                    fit.nameBox = text.transform.parent?.GetComponent<HorizontalLayoutGroup>();
+                    if (fit.nameBox != null) fit.originalPadding = fit.nameBox.padding;
+                    else
+                    {
+                        fit.originalAlignment = text.alignment;
+                        text.alignment = TextAnchor.MiddleCenter;
+                    }
+                }
+#endif
             }
             fit.row = background;
             fit.lastText = null;
@@ -129,6 +162,13 @@ namespace BusCombat
             if (fit == null || fit.label == null) return;
             text.fontSize = fit.size;
             text.resizeTextForBestFit = fit.bestFit;
+#if DEP_CURRENT
+            if (fit.nameBox != null) fit.nameBox.padding = fit.originalPadding;
+            if (fit.originalAlignment.HasValue) text.alignment = fit.originalAlignment.Value;
+            fit.nameBox = null;
+            fit.originalPadding = null;
+            fit.originalAlignment = null;
+#endif
             fit.label = null;
             fit.enabled = false;
         }
@@ -138,7 +178,19 @@ namespace BusCombat
             if (label == null || label.font == null || string.IsNullOrEmpty(label.text)) return;
             float available = label.rectTransform.rect.width;
             if (row != null)
-                available = Mathf.Min(available, row.rect.width - 2 * (8 + 2 * Mathf.Clamp(row.rect.height * .32f, 8, 15)));
+            {
+                float inset = 8 + 2 * Mathf.Clamp(row.rect.height * .32f, 8, 15);
+                available = Mathf.Min(available, row.rect.width - 2 * inset);
+#if DEP_CURRENT
+                if (nameBox != null)
+                {
+                    int left = Mathf.Max(originalPadding.left, Mathf.CeilToInt(inset));
+                    int right = Mathf.Max(originalPadding.right, Mathf.CeilToInt(inset));
+                    if (nameBox.padding.left != left || nameBox.padding.right != right)
+                        nameBox.padding = new RectOffset(left, right, originalPadding.top, originalPadding.bottom);
+                }
+#endif
+            }
             else
                 available -= 2 * (6 + Mathf.Clamp(size * .8f, 10, 18));
             if (available <= 0 || (label.text == lastText && Mathf.Approximately(available, lastWidth))) return;

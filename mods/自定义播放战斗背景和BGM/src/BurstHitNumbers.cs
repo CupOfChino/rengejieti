@@ -21,6 +21,36 @@ namespace CustomBattleBg.Status
             internal Tremor.BurstFeedback Feedback;
         }
 
+#if DEP_CURRENT
+        // 震颤的提交点由 BurstFeedback 决定。框架负责采集、去重和本地回放。
+        internal sealed class Number
+        {
+            private readonly Action _show;
+            internal Number(Action show) => _show = show;
+            internal void Show() => _show();
+        }
+
+        [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.SetDamage))]
+        private static class BindDamage
+        {
+            [HarmonyPriority(Priority.First)]
+            private static void Prefix(BattleRole __instance, RoleHitData __3, out IDisposable __state)
+            {
+                var feedback = __3?.AddData switch
+                {
+                    IBurstHit hit => hit.Feedback,
+                    Scorch hit => hit.Feedback,
+                    _ => null
+                };
+                __state = feedback?.SynchronizeDamage == true
+                    ? BusCombat.DeferredDamageNumbers.CaptureHit(__instance, feedback.Expects,
+                        show => feedback.AddNumber(new Number(show)))
+                    : BusCombat.DeferredDamageNumbers.CaptureHit(__instance, null, null);
+            }
+
+            private static void Finalizer(IDisposable __state) => __state?.Dispose();
+        }
+#else
         internal sealed class Capture
         {
             internal BattleRole Target;
@@ -161,5 +191,6 @@ namespace CustomBattleBg.Status
                 return code;
             }
         }
+#endif
     }
 }

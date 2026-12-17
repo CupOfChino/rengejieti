@@ -146,10 +146,7 @@ namespace AttackTargetVisualizer
         /// <summary>把私货的数据文案换成英文（只在私货编号上动手）。</summary>
         internal static void ApplyDataOverlay()
         {
-            if (!IsEnglish)
-            {
-                return;
-            }
+            bool english = IsEnglish;
             try
             {
                 if (!Singleton<ResManager>.HasInstance)
@@ -157,6 +154,9 @@ namespace AttackTargetVisualizer
                     return;
                 }
                 ResManager res = Singleton<ResManager>.Instance;
+
+                SecretRuleText.Apply(res, english);
+                if (!english) return;
 
                 ApplyTraitText(res, SecretIds.LilyTrait, LilyTraitName, LilyTraitDes, LilyEffect, "Charm no longer lasts longer");
                 ApplyTraitText(res, SecretIds.WhiteHairTrait, WhiteHairTraitName, WhiteHairTraitDes, WhiteHairEffect, "Lose the opening and group charm effects");
@@ -179,7 +179,11 @@ namespace AttackTargetVisualizer
 
         private static void ApplyTraitText(ResManager res, int id, string name, string des, string wake, string sleepy)
         {
+#if DEP_CURRENT
+            TraitData trait = FindById(res.Data.TraitFactory, id, o => o.Id);
+#else
             TraitData trait = FindById(res.TraitFactory, id, o => o.Id);
+#endif
             if (trait == null)
             {
                 return;
@@ -198,7 +202,11 @@ namespace AttackTargetVisualizer
 
         private static void ApplyBuffText(ResManager res, int id, string name, string des)
         {
+#if DEP_CURRENT
+            BuffTableData buff = FindById(res.Data.BuffFactory, id, o => o.Id);
+#else
             BuffTableData buff = FindById(res.BuffFactory, id, o => o.Id);
+#endif
             if (buff == null)
             {
                 return;
@@ -217,7 +225,7 @@ namespace AttackTargetVisualizer
         }
 
         /// <summary>按编号在工厂里找一条数据：先按 key 查缓存，查不到再遍历一遍。</summary>
-        private static T FindById<T>(BaseFactory<T> factory, int id, Func<T, int> getId) where T : BaseSheetData
+        private static T FindById<T>(BaseFactory<T> factory, int id, Func<T, int> getId) where T : BaseSheetData, new()
         {
             if (factory == null)
             {
@@ -236,6 +244,10 @@ namespace AttackTargetVisualizer
             }
             try
             {
+#if DEP_CURRENT
+                T loaded = factory.GetConfig(id);
+                return loaded != null && getId(loaded) == id ? loaded : null;
+#else
                 List<T> all = factory.All;
                 for (int i = 0; i < all.Count; i++)
                 {
@@ -244,6 +256,7 @@ namespace AttackTargetVisualizer
                         return all[i];
                     }
                 }
+#endif
             }
             catch (Exception)
             {

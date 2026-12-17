@@ -39,6 +39,7 @@ namespace AttackTargetVisualizer
         internal const int MarkTierCount = 5;        // 护甲档位数量（护甲每 2 层 -1）
         internal const int BleedBuffId = 103;        // 本体【流血】
         internal const int InitCharge = 7;
+        internal const int MinCharge = 1;
 
         /// <summary>充能低于这个值时，每回合开始用 1 点精神值换 1 点充能（2026-09-22 用户要求）。</summary>
         internal const int LowChargeThreshold = 5;
@@ -244,10 +245,10 @@ namespace AttackTargetVisualizer
                 {
                     return;   // 手上没有葬花就不管
                 }
-                int charge = weapon.ChargeCount;
-                if (charge <= 0)
+                int available = weapon.ChargeCount - MinCharge;
+                if (available <= 0)
                 {
-                    return;   // 充能为 0 也能正常打，只是触发不了额外段数
+                    return;   // 保留的 1 点充能只用于维持装备。
                 }
 
                 // 目标值 = 角色的敏捷（走游戏自己的取值函数，吃 buff / 难度修正）
@@ -287,9 +288,9 @@ namespace AttackTargetVisualizer
                     cost = 0;
                 }
 
-                if (cost > 0 && charge >= cost)
+                if (cost > 0 && available >= cost)
                 {
-                    weapon.ChargeCount = charge - cost;
+                    weapon.ChargeCount -= cost;
                     ExtraSegmentPending[role] = true;
                     AttackTargetPlugin.LogInfo("葬花：「" + SecretTraits.NameOf(role) + "」敏捷检定 " + result +
                         "（目标 " + target + "，骰 " + roll + "）→ 消耗 " + cost + " 充能，本次攻击段数 +1（剩 " +
@@ -299,7 +300,7 @@ namespace AttackTargetVisualizer
                 {
                     AttackTargetPlugin.LogInfo("葬花：「" + SecretTraits.NameOf(role) + "」敏捷检定 " + result +
                         "（目标 " + target + "，骰 " + roll + "）→ 不触发额外段数" +
-                        (cost > 0 ? "（充能不足：" + charge + " < " + cost + "）" : ""));
+                        (cost > 0 ? "（可用充能不足：" + available + " < " + cost + "）" : ""));
                 }
 
                 PlayCheckAnim(role, target, roll);   // 异步补个骰子演出
@@ -315,7 +316,11 @@ namespace AttackTargetVisualizer
             try
             {
                 DiceResultData dice = new DiceResultData();
+#if DEP_CURRENT
+                dice.Key = role.Key;
+#else
                 dice.Role = role;
+#endif
                 dice.CheckType = EDiceValueType.Attr;
                 dice.CheckId = (int)EHeroAttribute.DEX;
                 dice.OriginAttr = EHeroAttribute.DEX;
@@ -925,13 +930,6 @@ namespace AttackTargetVisualizer
                     GiveWeapon(role);
                     return;
                 }
-                // 已经拿到了：只在新拿到（充能为 0 还是初始值）的时候补初始充能
-                if (weapon.ChargeCount <= 0 && !WeaponGiven.Contains(role))
-                {
-                    WeaponGiven.Add(role);
-                    weapon.ChargeCount = Math.Min(weapon.Config.ChargingCount, InitCharge);
-                    AttackTargetPlugin.LogInfo("葬花：把「" + SecretTraits.NameOf(role) + "」的葬花充能设成 " + weapon.ChargeCount);
-                }
             }
             catch (Exception e)
             {
@@ -955,6 +953,27 @@ namespace AttackTargetVisualizer
             {
                 AttackTargetPlugin.LogError("葬花：发武器出错：" + e.Message);
             }
+        }
+    }
+
+    // 原版把 0 充能的带充能武器视为不能装备，并会在回合结算时卸下。
+    [HarmonyPatch(typeof(MOD_Dynamic_Item), nameof(MOD_Dynamic_Item.ChargeCount), MethodType.Setter)]
+    internal static class Patch_ZangHua_ChargeFloor
+    {
+        private static void Prefix(MOD_Dynamic_Item __instance, ref int __0)
+        {
+            if (__instance.Id == ZangHua.WeaponItemId) __0 = Math.Max(ZangHua.MinCharge, __0);
+        }
+    }
+
+    // 存档直接反序列化 Charge 字段。第一次读取时一并修正旧档的 0 充能。
+    [HarmonyPatch(typeof(MOD_Dynamic_Item), nameof(MOD_Dynamic_Item.ChargeCount), MethodType.Getter)]
+    internal static class Patch_ZangHua_ReadCharge
+    {
+        private static void Postfix(MOD_Dynamic_Item __instance, ref int __result)
+        {
+            if (__result < ZangHua.MinCharge && __instance.Id == ZangHua.WeaponItemId)
+                __result = __instance.Charge = ZangHua.MinCharge;
         }
     }
 
@@ -984,7 +1003,11 @@ namespace AttackTargetVisualizer
     /// 同理：那一刻 `unit.IsDeath` 还是 false，所以要靠 `Patch_ZangHua_DeathClearMark` 记的标记放行。
     /// </summary>
     [HarmonyPatch(typeof(BuffHelper), "RemoveBuff",
+#if DEP_CURRENT
+        new Type[] { typeof(BattleRole), typeof(int), typeof(bool), typeof(string), typeof(bool) })]
+#else
         new Type[] { typeof(BattleRole), typeof(int), typeof(bool), typeof(BuffData) })]
+#endif
     internal static class Patch_ZangHua_MarkCantBeRemoved
     {
         /// <summary>跳过原方法时要交出去的"已完成任务"，千万别留 null。</summary>
@@ -1020,7 +1043,11 @@ namespace AttackTargetVisualizer
     /// 互斥（葬花武器 / 荆棘武器），互不影响。
     /// </summary>
     [HarmonyPatch(typeof(BattleRole), "SetDamage",
+#if DEP_CURRENT
+        new Type[] { typeof(uint), typeof(bool), typeof(bool), typeof(RoleHitData), typeof(BattleSettlementContext) })]
+#else
         new Type[] { typeof(uint), typeof(bool), typeof(bool), typeof(RoleHitData) })]
+#endif
     internal static class Patch_ZangHua_MarkOnHit
     {
         private static void Prefix(BattleRole __instance, RoleHitData hitData, out Task __state)

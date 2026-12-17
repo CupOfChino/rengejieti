@@ -2,7 +2,11 @@ using System;
 using System.Collections.Generic;
 using Unity.Cinemachine;
 using Game;
+#if BUS_GAME_EVENTS
+using BattleHelper = BusCombat.Gameplay.LocalBattle;
+#else
 using HarmonyLib;
+#endif
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -42,7 +46,10 @@ namespace BusCombat
         static int blockedFrame=-1;
         static bool Idle(BattleFightContent f){
             if(f==null||f.CurrentPhase!=EFightPhase.ActionStage||f.IsFightOver||
-               f.CurrentResult!=EFightResult.None||f.BattlePerformPause||BusCinema.Playing||
+               f.CurrentResult!=EFightResult.None||f.BattlePerformPause||
+#if !BUS_GAME_EVENTS
+               BusCinema.Playing||
+#endif
                !BattleHelper.IsInBattle||BattleHelper.GameOptionIsBreak||!PrefabSingleton<UIBattlePanel>.HasInstance)return false;
             var ui=PrefabSingleton<UIBattlePanel>.Instance;
             if(!ui.IsOpen||ui.ShowType!=UIBattlePanel.EShowType.ActionShow||ui.IsInNovelState||
@@ -118,7 +125,25 @@ namespace BusCombat
             shot=original+originalSize*(view.X*cam.aspect*t.right+view.Y*t.up);
             t.position=shot;cam.orthographicSize=shotSize;
             applied=true;
+            FollowActors();
         }
+        // 原生 HUD 可能早于 Cinemachine 的最终输出更新。用最终投影刷新同一个 HUD，
+        // 血条、状态与多槽牌子仍由原生父节点带动，保留编辑和结算阶段的显隐规则。
+        static void FollowActors(){
+#if BUS_GAME_EVENTS || DEP_CURRENT
+            if(battle==null||cam==null||battle!=BattleHelper.FightContent)return;
+            var allies=battle.Allies;
+            var enemies=battle.CurWaveEnemies;
+            if(allies!=null)foreach(var actor in allies)Follow(actor);
+            if(enemies!=null)foreach(var actor in enemies)Follow(actor);
+#endif
+        }
+#if BUS_GAME_EVENTS || DEP_CURRENT
+        static void Follow(BattleRole actor){
+            var hud=actor?.Model?.Hud;
+            if(hud!=null&&hud.gameObject.activeInHierarchy&&hud.Model==actor.Model)hud.FollowRolePos();
+        }
+#endif
         static void Restore(){
             if(!applied)return;
             applied=false;
@@ -129,8 +154,12 @@ namespace BusCombat
         internal static void Reset(){
             blockedFrame=Time.frameCount;
             if(hooked){CinemachineCore.CameraUpdatedEvent.RemoveListener(AfterBrain);hooked=false;}
-            Restore();view.Clear();dragging=false;cam=null;battle=null;
+            bool moved=applied;
+            Restore();
+            if(moved)FollowActors();
+            view.Clear();dragging=false;cam=null;battle=null;
         }
+#if !BUS_GAME_EVENTS
         [HarmonyPatch(typeof(UIBattlePanel),"_OnClickActionTypeButton")]
         static class Choose {static void Prefix()=>Reset();}
         [HarmonyPatch(typeof(UIBattlePanel),"_OnNextPhaseButtonClicked")]
@@ -145,5 +174,6 @@ namespace BusCombat
         static class Phase {static void Prefix()=>Reset();}
         [HarmonyPatch(typeof(BattleFightContent),nameof(BattleFightContent.UninstallOnRestart))]
         static class Retry {static void Prefix()=>Reset();}
+#endif
     }
 }

@@ -56,7 +56,11 @@ namespace DuoActionSlot
             string name = SafeName(role);
             try
             {
+#if DEP_CURRENT
+                await TraitHelper.RemoveTrait(role, SlotConstants.TraitId, false);
+#else
                 await role.RemoveTrait(SlotConstants.TraitId);
+#endif
                 DuoActionSlotPlugin.LogInfo("已移除「" + name + "」的【速战速决】");
                 Hint(name + SlotText.T(" 失去了【速战速决】特质。", SlotText.RemoveTraitOk));
             }
@@ -106,7 +110,11 @@ namespace DuoActionSlot
     [HarmonyPatch(typeof(UIInterludePanel), "_onClickVacationMode")]
     internal static class Patch_InterludeVacation
     {
+#if DEP_CURRENT
+        private static bool Prefix(InterludeVacationConfig vacatConfig, HeroRoleData tarRole, ref Task<bool> __result)
+#else
         private static bool Prefix(InterludeVacationConfig vacatConfig, HeroRoleData tarRole, ref Task __result)
+#endif
         {
             try
             {
@@ -121,7 +129,7 @@ namespace DuoActionSlot
                 }
                 if (tarRole == null)
                 {
-                    __result = Task.CompletedTask;
+                    __result = Task.FromResult(false);
                     return false;
                 }
                 bool has = SlotMenu.HasTrait(tarRole);
@@ -149,7 +157,7 @@ namespace DuoActionSlot
                         SlotMenu.RemoveTrait(tarRole);
                     }
                 }
-                __result = Task.CompletedTask;
+                __result = Task.FromResult(false);
                 return false;
             }
             catch (Exception e)

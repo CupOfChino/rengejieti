@@ -55,6 +55,9 @@ namespace XinEditor
                 if (IsOurs(existing))
                 {
                     EnsureEffectBuffs(def, false);
+#if BUS_GAMEPLAY
+                    if (!BusCombat.Gameplay.RuntimeConfigs.HasCleanup(existing)) AddEffectCleanup(existing, def);
+#endif
                     return def.BuffId;
                 }
                 // 编号被别人占了，换一个
@@ -168,6 +171,9 @@ namespace XinEditor
         {
             try
             {
+#if DEP_CURRENT
+                factory.Data.Invalidate();
+#else
                 FieldInfo f = typeof(BaseFactory<BuffTableData>).GetField("_cacheList",
                     BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
                 if (f == null)
@@ -179,6 +185,7 @@ namespace XinEditor
                 {
                     list.Clear();
                 }
+#endif
             }
             catch (Exception e)
             {
@@ -380,7 +387,11 @@ namespace XinEditor
                 BuffEventData ev = new BuffEventData();
                 ev.EBuffTrigger = EBuffTriggerType.Stable;
                 ev.Funcs.Add(cleanup);
+#if BUS_GAMEPLAY
+                BusCombat.Gameplay.RuntimeConfigs.AddCleanup(cfg, ev);
+#else
                 cfg.Events.Add(ev);
+#endif
                 XinEditorPlugin.LogInfo("心效果清理已挂：" + cleanup.Entries.Count + " 条（仅自己/友方）");
             }
             catch (Exception e)

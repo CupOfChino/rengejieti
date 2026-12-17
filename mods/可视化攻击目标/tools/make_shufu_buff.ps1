@@ -28,7 +28,7 @@ $buff = [ordered]@{
       IconPathReference  = [ordered]@{ ReferenceType = 1007; Key = 'icon_buff_shufu' }
       Id                 = 880050
       Name               = [ordered]@{ TarKey = ''; InputText = '束缚' }
-      Des                = [ordered]@{ TarKey = ''; InputText = "被缠住的地方又紧了一分，连抬手都慢半拍。`n每一层使自身速度-10（最低降到10点）。回合结束后（所有人行动完成时）移除。" }
+      Des                = [ordered]@{ TarKey = ''; InputText = "每层速度-10；不会令速度低于10。`n[回合结束时] 清除全部层数。" }
       Comment            = '私货武器「荆棘」的束缚状态：命中后下个行动轮开始挂上，回合结束移除。速度削减由插件按层数同步。'
       BuffType           = 1
       BuffEffectType     = 2      # 负面

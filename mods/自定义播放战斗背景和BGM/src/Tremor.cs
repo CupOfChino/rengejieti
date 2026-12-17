@@ -16,15 +16,20 @@ namespace CustomBattleBg.Status
 {
     public static class Tremor
     {
+#if !DEP_CURRENT
         private const int RetiredBurn = BattleStatus.LegacyBurnId;
         private const int EnhancedBurstLayers = 5;
         private const int MaxExtraBurstCost = 3;
 
         private static readonly AsyncLocal<BuffData> InternalGrant = new AsyncLocal<BuffData>();
         private static readonly AsyncLocal<BurstRun> CurrentBurst = new();
+#endif
 
         // 同一刀只提交一次音效。各目标保留每一次实际引爆的数值，最后一个目标结算时一起起字。
         public sealed class BurstFeedback
+#if DEP_CURRENT
+            : BusCombat.IBurstFeedback
+#endif
         {
             private readonly BattleFightContent _fight = BattleHelper.FightContent;
             private readonly BattleRole _source;
@@ -42,6 +47,11 @@ namespace CustomBattleBg.Status
                 _pending = new HashSet<BattleRole>(targets);
             }
 
+#if DEP_CURRENT
+            bool BusCombat.IBurstFeedback.Expects(BattleRole target) => Expects(target);
+            bool BusCombat.IBurstFeedback.DeferNumbers => SynchronizeDamage;
+            void BusCombat.IBurstFeedback.Add(BattleRole target, int increase, int? scorch) => Add(target, increase, scorch);
+#endif
             internal bool Expects(BattleRole target) => _pending.Contains(target);
 
             internal void AddNumber(BurstHitNumbers.Number number) => _numbers.Add(number);
@@ -70,6 +80,43 @@ namespace CustomBattleBg.Status
             }
         }
 
+#if DEP_CURRENT
+        // 既有角色显式实现的是旧接口，保持完整签名，内部只转接击杀归属。
+        private sealed class Contact : BusCombat.IBurstContact
+        {
+            private readonly IBurstContact _origin;
+            internal Contact(IBurstContact origin) => _origin = origin;
+            public BattleRole Actor => _origin.Actor;
+            public Task CreditKill(Task damage, BattleRole target) => _origin.CreditKill(damage, target);
+        }
+
+        public static Task BurstBatch(BattleRole source, BattleRole target, int attempts, IBurstContact contact = null,
+            BurstFeedback feedback = null, bool empowered = false) =>
+            BusCombat.Tremor.BurstBatch(BattleStatus.Rules, source, target, attempts,
+                contact == null ? null : new Contact(contact), feedback, empowered);
+
+        public static Task ConvertOnContact(BattleRole source, BattleRole target, bool deer) =>
+            target.AddBuff(source, BattleStatus.ScorchTremorId);
+
+        public static bool IsScorching(BattleRole role) =>
+            role.GetBuff(BattleStatus.ScorchTremorId) != null;
+
+        public static int CountLayers(BattleRole role) => BusCombat.Tremor.CountLayersFor(role, BattleStatus.Rules);
+
+        public static float StunProgress(BattleFightContent battle, BattleRole target) =>
+            BusCombat.Tremor.StunProgressFor(battle, target, BattleStatus.Rules);
+
+        // 旧表号仍可能存于技能配置，转给原生燃烧，后续由原版处理。
+        [HarmonyPatch(typeof(BuffHelper), nameof(BuffHelper.AddBuff),
+            new[] { typeof(BattleRole), typeof(BattleRole), typeof(int), typeof(bool), typeof(object[]), typeof(DyncBuffAttrData) })]
+        private static class RetiredBurn
+        {
+            private static void Prefix(ref int __2)
+            {
+                if (__2 == BattleStatus.LegacyBurnId) __2 = BattleStatus.BurnId;
+            }
+        }
+#else
         private sealed class BurstRun
         {
             internal BattleRole Source, Target;
@@ -289,7 +336,7 @@ namespace CustomBattleBg.Status
             return (int)Math.Min(damage, int.MaxValue);
         }
 
-        private static async Task Apply(BattleRole source, BattleRole target, BuffData incoming,
+        internal static async Task Apply(BattleRole source, BattleRole target, BuffData incoming,
             bool showChangeTip, object[] arguments)
         {
             int id = incoming.Id;
@@ -403,6 +450,7 @@ namespace CustomBattleBg.Status
                 TremorBurstDisplay.RefreshCombatants(fight);
             }
         }
+#endif
     }
 
     internal sealed class TremorBurstDisplay : MonoBehaviour

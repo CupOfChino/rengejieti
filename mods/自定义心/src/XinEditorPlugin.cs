@@ -18,6 +18,9 @@ using MOD;
 
 namespace XinEditor
 {
+#if DEP_CURRENT
+    [BepInDependency("ttrpg.bus-combat", "0.3.2")]
+#endif
     [BepInPlugin(Guid, "自定义心", "0.2.1")]
     public class XinEditorPlugin : BaseUnityPlugin
     {
@@ -85,8 +88,10 @@ namespace XinEditor
                 PatchOne(harmony, typeof(Patch_InterludeVacation));
                 PatchOne(harmony, typeof(Patch_InputResponseData_Run));
                 PatchOne(harmony, typeof(Patch_KeyboardEventManager_MoveDir));
+#if !BUS_GAMEPLAY
                 PatchOne(harmony, typeof(Patch_InputModule_Move));
                 PatchOne(harmony, typeof(Patch_InputModule_Submit));
+#endif
                 PatchOne(harmony, typeof(Patch_RoleModel_PlayHeartFx));
                 LogInfo("钩子挂载结束");
             }
@@ -164,7 +169,11 @@ namespace XinEditor
                     return false;
                 }
                 BuffResFactory factory = Singleton<ResManager>.Instance.BuffFactory;
+#if DEP_CURRENT
+                return factory != null && factory.Data.GetAll().Count > 0;
+#else
                 return factory != null && factory.All.Count > 0;
+#endif
             }
             catch (Exception)
             {
@@ -375,7 +384,11 @@ namespace XinEditor
     // 编辑窗开着的时候，把游戏自己的快捷键整个屏蔽掉：
     // 不然在输入框里打字会触发游戏里的功能（Tab/I/P/E/Q 那些），名字根本没法取。
     // 只留 Esc，由窗口自己处理成"关闭"。
+#if DEP_CURRENT
+    [HarmonyPatch(typeof(InputSystemManager), "CheckCanHandle")]
+#else
     [HarmonyPatch(typeof(InputResponseData), "Run", new Type[0])]
+#endif
     internal static class Patch_InputResponseData_Run
     {
         private static bool Prefix()
@@ -385,7 +398,11 @@ namespace XinEditor
     }
 
     // 顺带停掉 WASD 的移动方向检测，免得打字时角色乱走
+#if DEP_CURRENT
+    [HarmonyPatch(typeof(InputSystemManager), "_UpdateRoleMoveDir")]
+#else
     [HarmonyPatch(typeof(KeyboardEventManager), "_UpdateRoleMoveDir")]
+#endif
     internal static class Patch_KeyboardEventManager_MoveDir
     {
         private static bool Prefix()
@@ -394,6 +411,7 @@ namespace XinEditor
         }
     }
 
+#if !BUS_GAMEPLAY
     // 光拦游戏自己的快捷键还不够：Unity 的 UGUI 输入模块会把 W/S/A/D、方向键当成
     // "上下左右"来切换选中的控件——幕间列表被按走就是这么来的。
     // 窗口开着时把导航事件也挡掉（鼠标点击和文本输入不受影响）。
@@ -414,4 +432,5 @@ namespace XinEditor
             return !HeartEditorWindow.IsOpen;
         }
     }
+#endif
 }

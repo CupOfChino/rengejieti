@@ -42,6 +42,7 @@ namespace DuoActionSlot
         }
     }
 
+#if !DEP_CURRENT
     // ---------------- 1) 每幕开始重算槽数 ----------------
 
     [HarmonyPatch(typeof(BattleFightContent), "UpdateControlRoleOnRoundStart")]
@@ -555,6 +556,7 @@ namespace DuoActionSlot
         }
     }
 
+#endif
     // ---------------- 4) 离开 / 重开战斗：清理 ----------------
 
     [HarmonyPatch(typeof(GameWorld), "ExitBattle")]
@@ -597,6 +599,12 @@ namespace DuoActionSlot
             PatchOne(harmony, typeof(Patch_RoundStart));
             PatchOne(harmony, typeof(Patch_RoleEnterActionStage));
             PatchOne(harmony, typeof(Patch_OnCalculationResult));
+#if DEP_CURRENT
+            PatchOne(harmony, typeof(Patch_BeginResultSlots));
+            PatchOne(harmony, typeof(Patch_PrepareOtherSlots));
+            PatchOne(harmony, typeof(Patch_SlotRoleStart));
+            PatchOne(harmony, typeof(Patch_SlotRoleEnd));
+#endif
             PatchOne(harmony, typeof(Patch_ExitBattle));
             PatchOne(harmony, typeof(Patch_RestartBattle));
         }

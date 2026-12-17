@@ -239,11 +239,19 @@ namespace XinEditor
         {
             try
             {
+#if DEP_CURRENT
+                if (!MonoSingleton<InputSystemManager>.HasInstance)
+#else
                 if (!MonoSingleton<KeyboardEventManager>.HasInstance)
+#endif
                 {
                     return;
                 }
+#if DEP_CURRENT
+                MonoSingleton<InputSystemManager>.Instance.AddFiled(field);
+#else
                 MonoSingleton<KeyboardEventManager>.Instance.AddFiled(field);
+#endif
             }
             catch (Exception e)
             {

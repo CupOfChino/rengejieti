@@ -13,6 +13,9 @@ namespace BusCombat
             // 每秒滚动的图高。正值向上，负值向下。相邻两张图在关卡中预先排好。
             public float VerticalWrap;
             public int OverlayOffset;
+#if DEP_CURRENT
+            public int? MatchSortOrder;
+#endif
             public bool Ash,HorizontalOnly,HoldHorizontalDuringCinema;
         }
         static readonly Dictionary<string,Drift> definitions=new();
@@ -20,27 +23,62 @@ namespace BusCombat
         public static void Register(string node,Drift drift)=>definitions[node]=drift;
         public static void Unregister(string node)=>definitions.Remove(node);
         public static int OverlayOrder(SpriteRenderer layer){
-            definitions.TryGetValue(layer.gameObject.name,out var drift);
+            var motion=layer.GetComponent<SceneMotion>();
+            definitions.TryGetValue(motion==null?layer.gameObject.name:motion.key,out var drift);
             return layer.sortingOrder+(drift.OverlayOffset>0?drift.OverlayOffset:8);
         }
         public static SpriteRenderer Find(string node){
+            var layer=ActiveLayer(node);
+#if DEP_CURRENT
+            // 房间也可能已经从缓存恢复，未再次发起加载。只在缺少已登记图层时补扫，不能每帧逐层搜场景。
+            if(layer==null&&definitions.ContainsKey(node)&&Time.frameCount>=nextScan){
+                nextScan=Time.frameCount+60;
+                foreach(var component in UnityEngine.Object.FindObjectsByType(typeof(CustomSpriteRenderEditor),FindObjectsSortMode.None))
+                    if(component is CustomSpriteRenderEditor editor)Attach(editor);
+                layer=ActiveLayer(node);
+            }
+#endif
+            return layer;
+        }
+#if DEP_CURRENT
+        static int nextScan;
+#endif
+        static SpriteRenderer ActiveLayer(string node){
             for(int i=active.Count-1;i>=0;i--){
                 var m=active[i];
                 if(m!=null&&m.key==node&&m.isActiveAndEnabled&&m.body!=null&&m.body.sprite!=null)return m.body;
             }
             return null;
         }
+#if DEP_CURRENT
+        // LoadSceneInit 从现有渲染器反填编辑器配置。实际战斗在 UpdateSyncSprite 请求贴图。
+        [HarmonyPatch(typeof(CustomSpriteRenderEditor),"UpdateSyncSprite",new[]{typeof(bool)})]
+#else
         [HarmonyPatch(typeof(CustomSpriteRenderEditor),"Start")]
+#endif
         static class Initializer {
-            static void Postfix(CustomSpriteRenderEditor __instance){
-                var obj=__instance.gameObject;
-                if(!definitions.TryGetValue(obj.name,out var drift)||obj.GetComponent<SceneMotion>()!=null)return;
-                var sr=obj.GetComponent<SpriteRenderer>();
-                if(sr==null)return;
-                var motion=obj.AddComponent<SceneMotion>();
-                motion.key=obj.name;motion.drift=drift;motion.body=sr;
-                motion.origin=obj.transform.localPosition;active.Add(motion);
+            static void Postfix(CustomSpriteRenderEditor __instance)=>Attach(__instance);
+        }
+        static void Attach(CustomSpriteRenderEditor editor){
+            if(editor==null||definitions.Count==0)return;
+            var obj=editor.gameObject;
+            string node=obj.name;
+#if DEP_CURRENT
+            if(!definitions.ContainsKey(node)){
+                var texture=editor.Config?.SpriteTexture?.Key;
+                if(string.IsNullOrEmpty(texture)||!definitions.ContainsKey(texture))return;
+                node=texture;
+                // 上下接片共享贴图，物体被重命名时用配置中的层序区分。
+                if(definitions.TryGetValue(texture+"_next",out var second)&&
+                    second.MatchSortOrder==editor.Config.SortOrder)node=texture+"_next";
             }
+#endif
+            if(!definitions.TryGetValue(node,out var drift)||obj.GetComponent<SceneMotion>()!=null)return;
+            var sr=obj.GetComponent<SpriteRenderer>();
+            if(sr==null)return;
+            var motion=obj.AddComponent<SceneMotion>();
+            motion.key=node;motion.drift=drift;motion.body=sr;
+            motion.origin=obj.transform.localPosition;active.Add(motion);
         }
         Drift drift;
         string key;

@@ -36,7 +36,11 @@ namespace AttackTargetVisualizer
                     if (skill != null && skill.Id == SkillId)
                     {
                         factory.UGC.Add(skill);
+#if DEP_CURRENT
+                        factory.Data.Invalidate();
+#else
                         factory.ClearCachData();
+#endif
                     }
                 }
             }
@@ -44,6 +48,9 @@ namespace AttackTargetVisualizer
             {
                 return;
             }
+#if BUS_GAMEPLAY
+            skill = BusCombat.Gameplay.RuntimeConfigs.Skill(skill);
+#endif
             BattleSkillEffectData equip = skill.EffectList.Single(effect => effect.Trigger == EBattleSkillTrigger.EquipSkill);
             if (equip.EffectOption.Any(option => option is WhiteHairPose))
             {
@@ -62,7 +69,11 @@ namespace AttackTargetVisualizer
                 return;
             }
             SecretRuntime.ConfigureWhiteHairAction();
+#if DEP_CURRENT
+            await self.Data.AddBattleSkill(SkillId, false, new List<string> { SourceKey });
+#else
             await self.AddBattleSkill(SkillId, false, SourceKey);
+#endif
             await ApplyToEnemies(self, showCharmEffect: false);
         }
 

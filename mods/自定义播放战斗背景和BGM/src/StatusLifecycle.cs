@@ -1,3 +1,4 @@
+#if !DEP_CURRENT
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -165,3 +166,4 @@ namespace CustomBattleBg.Status
 
     }
 }
+#endif

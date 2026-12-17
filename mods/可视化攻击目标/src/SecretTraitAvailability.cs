@@ -13,6 +13,27 @@ namespace AttackTargetVisualizer
     {
         private static IEnumerable<MethodBase> TargetMethods()
         {
+#if BUS_GAMEPLAY
+            // #103 的两处 CheckCrazyTraitState 编译编号一起从 337 变为 338。
+            // 构建时核过条件，运行时没有 GetILAsByteArray。两处必须选同一组。
+            // WakeCrazyTrait 的另一个同型谓词只判断 CurrentState，不能一并排除。
+            const BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic;
+            var index = typeof(RoleData).GetNestedType("<>c", flags)?.GetMethod("<CheckCrazyTraitState>b__338_0",
+                flags | BindingFlags.Static | BindingFlags.Instance, null, new[] { typeof(MOD_Dynamic_Trait) }, null) != null ? "338" : "337";
+            yield return Predicate(typeof(RoleData), "<>c__DisplayClass" + index + "_0", "<CheckCrazyTraitState>b__2", typeof(TraitData));
+            yield return Predicate(typeof(RoleData), "<>c", "<CheckCrazyTraitState>b__" + index + "_0", typeof(MOD_Dynamic_Trait));
+            yield return Predicate(typeof(TraitHelper), "<>c", "<WakeCrazyTrait>b__28_0", typeof(MOD_Dynamic_Trait));
+        }
+
+        private static MethodInfo Predicate(Type owner, string closure, string name, Type argument)
+        {
+            const BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic;
+            var method = owner.GetNestedType(closure, flags)?.GetMethod(name,
+                flags | BindingFlags.Static | BindingFlags.Instance, null, new[] { argument }, null);
+            if (method?.ReturnType != typeof(bool)) throw new MissingMethodException(owner.FullName, name);
+            return method;
+        }
+#else
             var type = AccessTools.Field(typeof(TraitData), nameof(TraitData.Type));
             var isCrazy = AccessTools.PropertyGetter(typeof(MOD_Dynamic_Trait), nameof(MOD_Dynamic_Trait.IsCrazyTrait));
             yield return FindPredicate(typeof(RoleData), nameof(RoleData.CheckCrazyTraitState), typeof(TraitData), type);
@@ -30,6 +51,7 @@ namespace AttackTargetVisualizer
                     method.GetParameters()[0].ParameterType == argument &&
                     PatchProcessor.GetOriginalInstructions(method).Any(instruction => Equals(instruction.operand, selectionMember)));
         }
+#endif
 
         private static void Postfix(object __0, ref bool __result)
         {

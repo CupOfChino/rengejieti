@@ -75,7 +75,11 @@ namespace XinEditor
         // 把数据写不出来的检查/效果塞进技能配置，只做一次
         private static bool EnsureInjected()
         {
-            if (_injected)
+            if (_injected
+#if BUS_GAMEPLAY
+                && BusCombat.Gameplay.RuntimeConfigs.HasSkill(FindSkillConfig())
+#endif
+                )
             {
                 return true;
             }
@@ -91,6 +95,9 @@ namespace XinEditor
                     return false;   // 数据还没加载好，下次战斗再试
                 }
 
+#if BUS_GAMEPLAY
+                cfg = BusCombat.Gameplay.RuntimeConfigs.Skill(cfg);
+#endif
                 if (cfg.ShowCheck == null)
                 {
                     cfg.ShowCheck = new List<BattleSkillBaseCheck>();
@@ -167,7 +174,11 @@ namespace XinEditor
                 {
                     return null;
                 }
+#if DEP_CURRENT
+                return Singleton<ResManager>.Instance.Data.CharacterBattleSkillData.Data.GetAll().Find(
+#else
                 return Singleton<ResManager>.Instance.CharacterBattleSkillData.Find(
+#endif
                     (BattleSkillTableData o) => o != null && o.Id == SkillId);
             }
             catch (Exception)
@@ -180,7 +191,11 @@ namespace XinEditor
         {
             try
             {
+#if DEP_CURRENT
+                await role.Data.AddBattleSkill(SkillId, false, new List<string> { SourceKey });
+#else
                 await role.AddBattleSkill(SkillId, false, SourceKey);
+#endif
             }
             catch (Exception e)
             {
@@ -192,7 +207,11 @@ namespace XinEditor
         {
             try
             {
+#if DEP_CURRENT
+                await role.Data.RemoveBattleSkill(SkillId, false, SourceKey);
+#else
                 await role.RemoveBattleSkill(SkillId, false, SourceKey);
+#endif
             }
             catch (Exception)
             {

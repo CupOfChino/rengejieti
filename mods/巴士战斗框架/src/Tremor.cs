@@ -23,7 +23,7 @@ namespace BusCombat
         private static readonly AsyncLocal<BurstRun> CurrentBurst = new();
 
         // 同一刀只提交一次音效。各目标保留每一次实际引爆的数值，最后一个目标结算时一起起字。
-        public sealed class BurstFeedback
+        public sealed class BurstFeedback : IBurstFeedback
         {
             private readonly BattleFightContent _fight = BattleHelper.FightContent;
             private readonly BattleRole _source;
@@ -38,6 +38,9 @@ namespace BusCombat
                 _pending = new HashSet<BattleRole>(targets);
             }
 
+            bool IBurstFeedback.Expects(BattleRole target) => Expects(target);
+            bool IBurstFeedback.DeferNumbers => false;
+            void IBurstFeedback.Add(BattleRole target, int increase, int? scorch) => Add(target, increase, scorch);
             internal bool Expects(BattleRole target) => _pending.Contains(target);
 
 
@@ -68,13 +71,17 @@ namespace BusCombat
         {
             internal BattleRole Source, Target;
             internal IBurstContact Contact;
-            internal BurstFeedback Feedback;
+            internal StatusSet Set;
+            internal IBurstFeedback Feedback;
             internal bool LastAttempt;
             internal bool Empowered;
             internal bool Matches(BattleRole source, BattleRole target) => Source == source && Target == target;
         }
-        private static readonly ConditionalWeakTable<BattleFightContent, StunMeters> Meters =
-            new ConditionalWeakTable<BattleFightContent, StunMeters>();
+        private static readonly ConditionalWeakTable<StatusSet, ConditionalWeakTable<BattleFightContent, StunMeters>>
+            MeterSets = new();
+        private static ConditionalWeakTable<BattleFightContent, StunMeters> MetersFor(StatusSet set) =>
+            MeterSets.GetOrCreateValue(set);
+        private static ConditionalWeakTable<BattleFightContent, StunMeters> Meters => MetersFor(StatusSet.Standard);
 
         private sealed class StunMeters
         {
@@ -90,25 +97,33 @@ namespace BusCombat
             internal bool StunPending;
         }
 
-        public static async Task BurstBatch(BattleRole source, BattleRole target, int attempts, IBurstContact contact = null,
-            BurstFeedback feedback = null, bool empowered = false)
+        public static Task BurstBatch(BattleRole source, BattleRole target, int attempts, IBurstContact contact = null,
+            BurstFeedback feedback = null, bool empowered = false) =>
+            BurstBatch(StatusSet.Standard, source, target, attempts, contact, feedback, empowered);
+
+        public static async Task BurstBatch(StatusSet set, BattleRole source, BattleRole target, int attempts,
+            IBurstContact contact = null, IBurstFeedback feedback = null, bool empowered = false)
         {
             if (target == null) return;
             if (attempts <= 0 || !Active(target)) { feedback?.FinishTarget(target); return; }
-            if (feedback?.Expects(target) != true) feedback = new BurstFeedback(source, new[] { target });
+            if (feedback?.Expects(target) != true) feedback = set.Feedback(source, target);
             var previous = CurrentBurst.Value;
             var run = new BurstRun
             {
-                Source = source, Target = target, Contact = contact, Feedback = feedback, Empowered = empowered
+                Set = set, Source = source, Target = target, Contact = contact, Feedback = feedback, Empowered = empowered
             };
             CurrentBurst.Value = run;
             try
             {
                 for (int i = 0; i < attempts && BattleStatus.CanHit(target); i++)
                 {
-                    if (!Active(target) || CountLayers(target) == 0 || target.HaveImmunizationBuff(BattleStatus.TremorBurstId)) break;
+#if DEP_CURRENT
+                    if (!Active(target) || CountLayersFor(target, set) == 0 || target.Data.HaveImmunizationBuff(set.Burst)) break;
+#else
+                    if (!Active(target) || CountLayersFor(target, set) == 0 || target.HaveImmunizationBuff(set.Burst)) break;
+#endif
                     run.LastAttempt = i + 1 == attempts;
-                    await target.AddBuff(source, BattleStatus.TremorBurstId);
+                    await target.AddBuff(source, set.Burst);
                 }
             }
             finally
@@ -124,7 +139,11 @@ namespace BusCombat
 
         public static Task ConvertToScorch(BattleRole source, BattleRole target) =>
             Active(target) && BattleStatus.Layers(target, BattleStatus.TremorId) > 0
+#if DEP_CURRENT
+                ? ApplyById(source, target, BattleStatus.ScorchTremorId, true, null, true)
+#else
                 ? Apply(source, target, Singleton<ResManager>.Instance.BuffFactory.GetData(BattleStatus.ScorchTremorId), true, null, true)
+#endif
                 : Task.CompletedTask;
 
         public static bool IsStaggered(BattleRole target) => BattleStatus.Layers(target, BattleStatus.StunnedId) > 0;
@@ -155,7 +174,11 @@ namespace BusCombat
         public static async Task<bool> StaggerNow(BattleRole source, BattleRole target)
         {
             if (!Active(target) || target.GetBuff(BattleStatus.StunnedId) != null ||
+#if DEP_CURRENT
+                target.Data.HaveImmunizationBuff(BattleStatus.StunnedId)) return false;
+#else
                 target.HaveImmunizationBuff(BattleStatus.StunnedId)) return false;
+#endif
             await AddStagger(source, target, Threshold(target));
             return IsStaggered(target);
         }
@@ -163,26 +186,27 @@ namespace BusCombat
         public static bool IsScorching(BattleRole role) =>
             BattleStatus.Layers(role, BattleStatus.ScorchTremorId) > 0;
 
-        public static int CountLayers(BattleRole role)
+        public static int CountLayers(BattleRole role) => CountLayersFor(role, StatusSet.Standard);
+
+        public static int CountLayersFor(BattleRole role, StatusSet set)
         {
             if (role?.Data?.BuffList == null) return 0;
-            BuffData count = role.GetBuff(BattleStatus.ScorchTremorId) ??
-                role.GetBuff(BattleStatus.TremorId);
+            BuffData count = role.GetBuff(set.Scorch) ?? role.GetBuff(set.Tremor);
             return count == null || count.DisableBuff ? 0 : Math.Max(0, count.CurLayer);
         }
 
-        internal static async Task RoundEnd(BattleRole role)
+        internal static async Task RoundEnd(BattleRole role, StatusSet set)
         {
-            BuffData tremor = role.GetBuff(BattleStatus.ScorchTremorId) ?? role.GetBuff(BattleStatus.TremorId);
+            BuffData tremor = role.GetBuff(set.Scorch) ?? role.GetBuff(set.Tremor);
             if (tremor != null && tremor.CurLayer > 0)
                 await tremor.ChangeLayer(role, -1);
-            await ClearBurstStun(role, endOfBattle: false);
+            await ClearBurstStun(role, false, set);
         }
 
-        internal static async Task ClearBurstStun(BattleRole role, bool endOfBattle)
+        internal static async Task ClearBurstStun(BattleRole role, bool endOfBattle, StatusSet set)
         {
             BattleFightContent battle = BattleHelper.FightContent;
-            if (battle == null || !Meters.TryGetValue(battle, out StunMeters fight) ||
+            if (battle == null || !MetersFor(set).TryGetValue(battle, out StunMeters fight) ||
                 !fight.Stuns.TryGetValue(role, out var stun) || (!endOfBattle && battle.Round < stun.Round))
                 return;
 
@@ -191,9 +215,12 @@ namespace BusCombat
                 await role.RemoveBuff(BattleStatus.StunnedId, showChangeTip: false);
         }
 
-        public static float StunProgress(BattleFightContent battle, BattleRole target)
+        public static float StunProgress(BattleFightContent battle, BattleRole target) =>
+            StunProgressFor(battle, target, StatusSet.Standard);
+
+        public static float StunProgressFor(BattleFightContent battle, BattleRole target, StatusSet set)
         {
-            if (battle == null || target == null || !Meters.TryGetValue(battle, out StunMeters fight)) return 0f;
+            if (battle == null || target == null || !MetersFor(set).TryGetValue(battle, out StunMeters fight)) return 0f;
             if (fight.Stuns.TryGetValue(target, out var stun) &&
                 ReferenceEquals(target.GetBuff(BattleStatus.StunnedId), stun.Status)) return 1f;
             if (!fight.Values.TryGetValue(target, out StunMeter meter)) return 0f;
@@ -203,10 +230,10 @@ namespace BusCombat
         }
 
         private static int Accumulate(StunMeters fight, BattleRole target, int gain, int willpower,
-            bool holdThreshold, out bool full)
+            bool holdThreshold, out bool full, StatusSet set = null)
         {
             full = false;
-            gain = BusProfile.Impact(target, BattleStatus.TremorId, gain);
+            if (set == null || set == StatusSet.Standard) gain = BusProfile.Impact(target, BattleStatus.TremorId, gain);
             if (gain <= 0 || target.IsDeath || target.GetBuff(BattleStatus.StunnedId) != null) return 0;
             if (!fight.Values.TryGetValue(target, out StunMeter meter))
             {
@@ -225,30 +252,41 @@ namespace BusCombat
         }
 
         private static async Task ApplyStun(StunMeters fight, BattleRole source, BattleRole target,
-            BattleFightContent battle)
+            BattleFightContent battle, StatusSet set = null)
         {
             try
             {
                 if (target.IsDeath || target.GetBuff(BattleStatus.StunnedId) != null) return;
+#if DEP_CURRENT
+                BuffData stun = await Singleton<ResManager>.Instance.BuffFactory.GetData(BattleStatus.StunnedId);
+#else
                 BuffData stun = Singleton<ResManager>.Instance.BuffFactory.GetData(BattleStatus.StunnedId);
+#endif
                 if (stun?.Config == null) return;
+#if DEP_CURRENT
+                await target.AddBuff(source, BattleStatus.StunnedId);
+                stun = target.GetBuff(BattleStatus.StunnedId);
+                if (stun != null)
+#else
                 await target.AddBuff(source, stun);
                 if (ReferenceEquals(target.GetBuff(BattleStatus.StunnedId), stun))
+#endif
                 {
                     fight.Stuns[target] = (stun, battle.Round + 1);
-                    TremorBurstDisplay.TrackStun(target, stun);
+                    (set ?? StatusSet.Standard).TrackStun(target, stun);
                 }
             }
             finally { fight.Values.Remove(target); }
         }
 
-        private static async Task Burst(BattleRole source, BattleRole target, StunMeters fight)
+        private static async Task Burst(BattleRole source, BattleRole target, StunMeters fight, StatusSet set)
         {
-            BuffData scorch = target.GetBuff(BattleStatus.ScorchTremorId);
-            BuffData tremor = scorch ?? target.GetBuff(BattleStatus.TremorId);
+            BuffData scorch = target.GetBuff(set.Scorch);
+            BuffData tremor = scorch ?? target.GetBuff(set.Tremor);
             if (tremor == null || tremor.CurLayer <= 0 || tremor.DisableBuff || target.IsDeath) return;
 
             var run = CurrentBurst.Value;
+            if (run?.Set != set) run = null;
             var contact = run?.Matches(source, target) == true ? run.Contact : null;
             bool immediate = contact != null && contact.Actor == source;
             bool empowered = run?.Empowered == true && run.Matches(source, target);
@@ -258,12 +296,13 @@ namespace BusCombat
             BuffData burn = scorch == null ? null : target.GetBuff(BattleStatus.BurnId);
             int burning = Math.Max(0, burn?.CurLayer ?? 0);
             BattleFightContent battle = BattleHelper.FightContent;
-            int threshold = Threshold(target);
+            int threshold = set == StatusSet.Standard ? Threshold(target) :
+                Math.Max(0, target.Data.GetAttributeValue(EHeroAttribute.POW));
             int gain = BurstStaggerGain(layers, threshold, enhanced);
             if (empowered) gain = (int)Math.Min(int.MaxValue, gain * 2L);
-            int increase = Accumulate(fight, target, gain, threshold, holdThreshold: false, out bool full);
-            if (full) await ApplyStun(fight, source, target, battle);
-            StatusHooks.RewardBurst(source);
+            int increase = Accumulate(fight, target, gain, threshold, false, out bool full, set);
+            if (full) await ApplyStun(fight, source, target, battle, set);
+            set.RewardBurst(source);
 
             await tremor.ChangeLayer(target, -1 - extraCost);
             if (burning > 0 && ReferenceEquals(target.GetBuff(BattleStatus.BurnId), burn))
@@ -271,7 +310,7 @@ namespace BusCombat
 
             if (scorch == null || target.IsDeath)
             {
-                PresentBurst(source, target, increase, scorch == null ? null : 0);
+                PresentBurst(set, source, target, increase, scorch == null ? null : 0);
                 return;
             }
 
@@ -279,16 +318,19 @@ namespace BusCombat
             if (empowered) damage = (int)Math.Min(int.MaxValue, damage * 2L);
             if (damage <= 0)
             {
-                PresentBurst(source, target, increase, 0);
+                PresentBurst(set, source, target, increase, 0);
                 return;
             }
             var fire = new DamageData { DamageType = EDamageType.Explosion, Value = damage.ToString() };
-            var additional = new DamageAdditionalData
-            {
-                SourceType = EDamageSourceType.Buff, EnableChangeDamageValue = true
-            };
+            var additional = set.ScorchHit(run?.Matches(source, target) == true ? run.Feedback : null);
+            additional.SourceType = EDamageSourceType.Buff;
+            additional.EnableChangeDamageValue = true;
+#if DEP_CURRENT
+            int result = Math.Max(0, await BattleHelper.CalculationDamage(fire, source, target, additional));
+#else
             int result = Math.Max(0, BattleHelper.CalculationDamage(fire, source, target, additional));
-            PresentBurst(source, target, increase, result);
+#endif
+            PresentBurst(set, source, target, increase, set.PreviewDamage(target, result, fire, additional));
             var hit = new RoleHitData(fire, additional, result, 0, false) { Attacker = source, Target = target };
             Task applied = target.SetDamage((uint)result, hitData: hit);
             if (result > 0 && immediate)
@@ -296,17 +338,18 @@ namespace BusCombat
             else await applied;
         }
 
-        private static void PresentBurst(BattleRole source, BattleRole target, int increase, int? scorchDamage)
+        private static void PresentBurst(StatusSet set, BattleRole source, BattleRole target, int increase, int? scorchDamage)
         {
             var run = CurrentBurst.Value;
-            if (run != null && run.Matches(source, target))
+            if (run?.Set == set && run.Matches(source, target))
             {
                 run.Feedback.Add(target, increase, scorchDamage);
-                if (run.LastAttempt) run.Feedback.FinishTarget(target);
+                if (run.LastAttempt && !run.Feedback.DeferNumbers) run.Feedback.FinishTarget(target);
                 return;
             }
-            BurstArt.Play(source, 1);
-            TremorBurstDisplay.Show(target, increase, scorchDamage, Time.unscaledTime)?.RefreshNumbers();
+            var feedback = set.Feedback(source, target);
+            feedback.Add(target, increase, scorchDamage);
+            feedback.FinishTarget(target);
         }
 
         private static int BurstExtraCost(int layers) =>
@@ -327,43 +370,61 @@ namespace BusCombat
             return (int)Math.Min(damage, int.MaxValue);
         }
 
+#if DEP_CURRENT
+        internal static async Task Apply(BattleRole source, BattleRole target, BuffData incoming,
+#else
         private static async Task Apply(BattleRole source, BattleRole target, BuffData incoming,
+#endif
             bool showChangeTip, object[] arguments, bool convert = false)
         {
             if (incoming == null) return;
             int id = incoming.Id;
-            int layers = convert ? 0 : id == BattleStatus.ScorchTremorId
+            var set = StatusSet.Find(id);
+            if (set == null) return;
+            int layers = convert ? 0 : id == set.Scorch
                 ? Math.Max(0, incoming.CurLayer) : Math.Max(1, incoming.CurLayer);
+#if DEP_CURRENT
+            if (!Active(target) || target.Data.HaveImmunizationBuff(id)) return;
+#else
             if (!Active(target) || target.HaveImmunizationBuff(id)) return;
-            StunMeters fight = Meters.GetValue(BattleHelper.FightContent, _ => new StunMeters());
-            if (id == BattleStatus.TremorBurstId)
+#endif
+            StunMeters fight = MetersFor(set).GetValue(BattleHelper.FightContent, _ => new StunMeters());
+            if (id == set.Burst)
             {
-                await Burst(source, target, fight);
+                await Burst(source, target, fight, set);
                 return;
             }
 
-            if (id == BattleStatus.TremorId && target.GetBuff(BattleStatus.ScorchTremorId) != null)
-                id = BattleStatus.ScorchTremorId;
-            if (id == BattleStatus.ScorchTremorId && !target.HaveImmunizationBuff(id))
+            if (id == set.Tremor && target.GetBuff(set.Scorch) != null)
+                id = set.Scorch;
+#if DEP_CURRENT
+            if (id == set.Scorch && !target.Data.HaveImmunizationBuff(id))
+#else
+            if (id == set.Scorch && !target.HaveImmunizationBuff(id))
+#endif
             {
-                BuffData normal = target.GetBuff(BattleStatus.TremorId);
+                BuffData normal = target.GetBuff(set.Tremor);
                 if (normal != null)
                 {
                     layers = (int)Math.Min(int.MaxValue, (long)layers + normal.CurLayer);
-                    await target.RemoveBuff(BattleStatus.TremorId, showChangeTip: false);
+                    await target.RemoveBuff(set.Tremor, showChangeTip: false);
                 }
             }
             if (layers > 0)
             {
                 await AddLayers(source, target, id, layers, showChangeTip, arguments);
-                if (CountLayers(target) > 0) TremorBurstDisplay.Watch(target);
+                if (CountLayersFor(target, set) > 0) set.Watch(target);
             }
         }
 
         internal static async Task AddLayers(BattleRole source, BattleRole target, int id, int count,
             bool showChangeTip, object[] arguments)
         {
+#if DEP_CURRENT
+            if (target.Data.HaveImmunizationBuff(id) || target.IsDeath) return;
+#else
             if (target.HaveImmunizationBuff(id) || target.IsDeath) return;
+#endif
             BuffData existing = target.GetBuff(id);
             if (existing != null)
             {
@@ -371,7 +432,11 @@ namespace BusCombat
                 return;
             }
 
+#if DEP_CURRENT
+            BuffData buff = await Singleton<ResManager>.Instance.BuffFactory.GetData(id);
+#else
             BuffData buff = Singleton<ResManager>.Instance.BuffFactory.GetData(id);
+#endif
             if (buff?.Config == null) return;
             buff.CurLayer = buff.MaxLayer > 0 ? Math.Min(count, buff.MaxLayer) : count;
             BuffData previous = InternalGrant.Value;
@@ -379,12 +444,46 @@ namespace BusCombat
             try
             {
                 InternalGrant.Value = buff;
+#if DEP_CURRENT
+                installation = target.AddBuff(source, id, showChangeTip, arguments);
+#else
                 installation = target.AddBuff(source, buff, showChangeTip, arguments);
+#endif
             }
             finally { InternalGrant.Value = previous; }
+#if DEP_CURRENT
             await installation;
+            var added = target.GetBuff(id);
+            if (added != null && added.CurLayer < buff.CurLayer)
+                await added.ChangeLayer(target, buff.CurLayer - added.CurLayer);
+#else
+            await installation;
+#endif
         }
 
+#if DEP_CURRENT
+        private static async Task ApplyById(BattleRole source, BattleRole target, int id, bool show, object[] args, bool convert = false)
+        {
+            var incoming = await Singleton<ResManager>.Instance.BuffFactory.GetData(id);
+            if (incoming?.Config != null) await Apply(source, target, incoming, show, args, convert);
+        }
+
+        [HarmonyPatch(typeof(BuffHelper), nameof(BuffHelper.AddBuff),
+            new[] { typeof(BattleRole), typeof(BattleRole), typeof(int), typeof(bool), typeof(object[]), typeof(DyncBuffAttrData) })]
+        private static class RouteTremor
+        {
+            private static bool Prefix(BattleRole __0, BattleRole __1, int __2, bool __3, object[] __4,
+                ref Task __result)
+            {
+                if (__0?.Data == null || __2 == InternalGrant.Value?.Id) return true;
+                int id = __2;
+                if (!StatusSet.IsTremor(id)) return true;
+                if (StatusSet.Find(id) != StatusSet.Standard &&
+                    (!BattleHelper.IsInBattle || BattleHelper.FightContent == null)) return true;
+                __result = ApplyById(__1, __0, id, __3, __4);
+                return false;
+            }
+#else
         [HarmonyPatch(typeof(BuffHelper), nameof(BuffHelper.AddBuff),
             new[] { typeof(BattleRole), typeof(BattleRole), typeof(BuffData), typeof(bool), typeof(object[]) })]
         private static class RouteTremor
@@ -394,11 +493,11 @@ namespace BusCombat
             {
                 if (__0?.Data == null || __2 == null || ReferenceEquals(__2, InternalGrant.Value)) return true;
                 int id = __2.Id;
-                if (id != BattleStatus.TremorId && id != BattleStatus.ScorchTremorId &&
-                    id != BattleStatus.TremorBurstId) return true;
+                if (!StatusSet.IsTremor(id)) return true;
                 __result = Apply(__1, __0, __2, __3, __4);
                 return false;
             }
+#endif
         }
 
         [HarmonyPatch(typeof(BattleFightContent), nameof(BattleFightContent.Run))]
@@ -407,12 +506,16 @@ namespace BusCombat
             private static void Prefix(BattleFightContent __instance, out bool __state)
             {
                 __state = !__instance.IsRunning;
-                if (__state) Meters.Remove(__instance);
+                if (__state) foreach (var set in StatusSet.All) MetersFor(set).Remove(__instance);
             }
 
             private static void Postfix(BattleFightContent __instance, bool __state)
             {
-                if (__state) TremorBurstDisplay.RefreshCombatants(__instance);
+#if DEP_CURRENT
+                if (__state) RefreshBattleMeters.Schedule(__instance, Task.CompletedTask);
+#else
+                if (__state) foreach (var set in StatusSet.All) set.Refresh(__instance);
+#endif
             }
         }
 
@@ -421,18 +524,47 @@ namespace BusCombat
         {
             private static IEnumerable<System.Reflection.MethodBase> TargetMethods()
             {
+#if DEP_CURRENT
+                yield return AccessTools.Method(typeof(BattleFightContent), nameof(BattleFightContent.ServerUpdateCurrentWaveEnemies));
+#else
                 yield return AccessTools.Method(typeof(BattleFightContent), nameof(BattleFightContent.UpdateCurrentWaveEnemies));
+#endif
                 yield return AccessTools.Method(typeof(BattleFightContent), nameof(BattleFightContent.TriggerEnemyAddedInBattle));
             }
 
+#if DEP_CURRENT
+            // 正式版在 InstallCoreAsync 内先建立波次，Run 和角色模型都可能稍后才就绪。
+            // HUD 是旁路观察者，不能用显示任务替换原版安装任务，也不能吞掉原任务的异常。
+            private static void Postfix(BattleFightContent __instance, Task __result) =>
+                Schedule(__instance, __result);
+
+            internal static async void Schedule(BattleFightContent fight, Task original)
+            {
+                if (original == null) return;
+                try { await original; }
+                catch { return; } // 调用方仍然等待同一个原版任务。
+                try
+                {
+                    // ServerUpdateCurrentWaveEnemies 是静态方法。首次安装没有场景，后续换波才有活动战斗。
+                    if (fight == null && CoreHelper.World != null && BattleHelper.IsInBattle)
+                        fight = BattleHelper.FightContent;
+                    if (fight == null || !fight.IsRunning) return; // Run 的后置回调会再次请求。
+                    await Task.Yield();
+                    if (fight.IsRunning && ReferenceEquals(fight, BattleHelper.FightContent))
+                        foreach (var set in StatusSet.All) set.Refresh(fight);
+                }
+                catch (Exception e) { BusPlugin.LogError("震颤条显示刷新失败 " + e); }
+            }
+#else
             private static void Postfix(BattleFightContent __instance, ref Task __result) =>
                 __result = RefreshAfter(__result, __instance);
 
             private static async Task RefreshAfter(Task original, BattleFightContent fight)
             {
                 await original;
-                TremorBurstDisplay.RefreshCombatants(fight);
+                foreach (var set in StatusSet.All) set.Refresh(fight);
             }
+#endif
         }
     }
 
@@ -485,13 +617,19 @@ namespace BusCombat
 
         internal static void RefreshCombatants(BattleFightContent fight)
         {
-            if (!BattleHelper.IsInBattle || !fight.IsRunning || !ReferenceEquals(fight, BattleHelper.FightContent)) return;
-
-            BattleRole alliedActor = fight.Allies.Find(ShowsGauge);
-            BattleRole enemyActor = fight.CurWaveEnemies.Find(ShowsGauge);
-            foreach (BattleRole enemy in fight.CurWaveEnemies)
+            if (fight == null || !fight.IsRunning || !ReferenceEquals(fight, BattleHelper.FightContent)) return;
+#if DEP_CURRENT
+            var roster = fight.BattleRecord?.DynamicData;
+            if (roster?.Allies == null || roster.CurWaveEnemies == null) return;
+#endif
+            var allies = fight.Allies;
+            var enemies = fight.CurWaveEnemies;
+            if (allies == null || enemies == null) return;
+            BattleRole alliedActor = allies.Find(ShowsGauge);
+            BattleRole enemyActor = enemies.Find(enemy => ShowsGauge(enemy));
+            foreach (BattleRole enemy in enemies)
                 WatchCombatant(fight, enemy, alliedActor);
-            foreach (BattleRole ally in fight.Allies)
+            foreach (BattleRole ally in allies)
                 WatchCombatant(fight, ally, enemyActor);
         }
 

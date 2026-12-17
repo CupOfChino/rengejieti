@@ -20,6 +20,9 @@ namespace AttackTargetVisualizer
     {
         private static float _timer;
         private static bool _slowStarted;
+#if BUS_GAMEPLAY
+        internal static bool ConfigReady;
+#endif
         private static string _configRoot;
         private static string _termDirectory;
 
@@ -39,6 +42,9 @@ namespace AttackTargetVisualizer
             PatchOne(harmony, typeof(Patch_UpdateRollDiceTmpDiceCount));   // 百合花：魅惑行动的奖惩骰
             PatchOne(harmony, typeof(Patch_GetSkillEffectCount));          // 灰暗孤影 / 葬花：近战攻击整套再来一遍
             PatchOne(harmony, typeof(Patch_CalculationDamage));            // 百合花与记忆的双剑：伤害增减和法术免伤
+#if DEP_CURRENT
+            PatchOne(harmony, typeof(Patch_JingJi_AttackerBonus));
+#endif
             PatchOne(harmony, typeof(Patch_BattleRole_SetLiftState));      // 灰暗孤影：每局 1 次免死；葬花：击杀回充能
             PatchOne(harmony, typeof(Patch_GetAttackAdditionalEffect));    // 记忆的双剑：近战命中上流血
             PatchOne(harmony, typeof(Patch_DiceShowAndTriggerEffectProcess)); // 记忆的双剑：副手免惩罚骰
@@ -55,10 +61,14 @@ namespace AttackTargetVisualizer
             PatchOne(harmony, typeof(Patch_ZangHua_MarkCantBeRemoved));       // 葬花：剑痕不可被驱散
             PatchOne(harmony, typeof(Patch_ZangHua_MarkOnHit));               // 葬花：每一段命中各叠 1 层剑痕
             PatchOne(harmony, typeof(Patch_ZangHua_SlashEffect));             // 葬花：按攻击动作选择单体斩击或横扫
+            PatchOne(harmony, typeof(Patch_ZangHua_ChargeFloor));
+            PatchOne(harmony, typeof(Patch_ZangHua_ReadCharge));
+            foreach (Type patch in SecretRuleIcons.Patches) PatchOne(harmony, patch);
             PatchOne(harmony, typeof(Patch_LilyWreath_BlockDamage));          // 百合花环：流血/燃烧的效果不生效
             PatchOne(harmony, typeof(Patch_LilyWreath_BlockPercent));         // 百合花环：中毒的削属性不生效
             PatchOne(harmony, typeof(Patch_LilyWreath_BlockFracture));        // 百合花环：骨折不生效
             PatchOne(harmony, typeof(Patch_JingJi_SetDamage));              // 荆棘：命中特效与叠层
+            PatchOne(harmony, typeof(Patch_JingJi_RemoveShufu));
             PatchOne(harmony, typeof(Patch_JingJi_SplitHudDamage));         // 荆棘：同一帧显示三个伤害数字
             PatchOne(harmony, typeof(Patch_Moli_RecordMeleeHit));
             PatchOne(harmony, typeof(Patch_Moli_FlowerScent));
@@ -88,6 +98,10 @@ namespace AttackTargetVisualizer
         /// <summary>每帧调用（AttackTargetPlugin.Update 里）。</summary>
         internal static void Tick()
         {
+#if BUS_GAMEPLAY
+            // 资源加载可能持续数十秒，启动后的三秒计时不能代替工坊配置加载完成。
+            if (!ConfigReady) return;
+#endif
             // 每帧：处理排队的回击（记忆的双剑）、放行段间缓冲
             SecretTraits.Tick();
             MoliAmbientFx.Tick();
@@ -129,7 +143,11 @@ namespace AttackTargetVisualizer
             {
                 return;
             }
+#if DEP_CURRENT
+            TermFactory factory = Singleton<ResManager>.Instance.Data.TermFactory;
+#else
             TermFactory factory = Singleton<ResManager>.Instance.TermResFactory;
+#endif
             if (factory == null)
             {
                 return;
@@ -159,7 +177,11 @@ namespace AttackTargetVisualizer
             }
             if (added > 0)
             {
+#if DEP_CURRENT
+                factory.Data.Invalidate();
+#else
                 factory.ClearCachData();
+#endif
             }
             AttackTargetPlugin.LogInfo("私货术语：已就绪 " + (total - missing) + " / " + total + " 条，本次补载 " + added + " 条");
         }
@@ -170,10 +192,14 @@ namespace AttackTargetVisualizer
     {
         private static void Postfix()
         {
+#if BUS_GAMEPLAY
+            SecretRuntime.ConfigReady = true;
+#endif
             try
             {
                 SecretRuntime.EnsureTerms();
                 SecretRuntime.ConfigureWhiteHairAction();
+                SecretText.ApplyDataOverlay();
             }
             catch (Exception e)
             {

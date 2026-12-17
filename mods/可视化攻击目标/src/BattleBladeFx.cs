@@ -13,7 +13,9 @@ namespace AttackTargetVisualizer
         private static BladeStrip _thrust;
         private static Sprite _gust;
         private static BladeStrip _slash;
+        private static BladeStrip _slashWake;
         private static Sprite _petal;
+        private static BladeScreenRift _screenRift;
         private static bool _thrustLoaded;
         private static bool _slashLoaded;
 
@@ -48,7 +50,8 @@ namespace AttackTargetVisualizer
             if (!_slashLoaded)
             {
                 _slashLoaded = true;
-                _slash = BladeStrip.Load("zanghua-mint-slash.png");
+                _slash = BladeStrip.Load("zanghua-silver-rift.png");
+                _slashWake = BladeStrip.Load("zanghua-mint-slash.png");
                 _petal = MoliAmbientFx.LoadSprite("zanghua-pale-petal.png", FilterMode.Point);
             }
             if (_slash == null) return false;
@@ -65,11 +68,13 @@ namespace AttackTargetVisualizer
                 if (!sweep)
                 {
                     var burst = new BladeBurst(fight, camera, anchor, anchor.Center,
-                        Direction(source, anchor.Center, camera), _slash, _petal, false, false, anchor.Height * 1.64f);
+                        Direction(source, anchor.Center, camera), _slash, _petal, false, false, anchor.Height * 2.15f,
+                        _slashWake);
                     Active.Add(burst);
                     continue;
                 }
                 float x = Vector3.Dot(anchor.Center, camera.transform.right);
+                if (IsInFront(anchor.Body, first.Body)) first.Body = anchor.Body;
                 left = Mathf.Min(left, x);
                 right = Mathf.Max(right, x);
                 sum += anchor.Center;
@@ -82,10 +87,26 @@ namespace AttackTargetVisualizer
                 center += axis * ((left + right) * 0.5f - Vector3.Dot(center, axis));
                 float width = Mathf.Min(right - left + first.Height * 2.35f, first.Height * 5.8f);
                 var burst = new BladeBurst(fight, camera, first, center, Direction(source, center, camera),
-                    _slash, _petal, false, true, width);
+                    _slash, _petal, false, true, width, _slashWake);
                 Active.Add(burst);
             }
+            try
+            {
+                if (_screenRift == null) _screenRift = BladeScreenRift.Create();
+                _screenRift.Capture();
+            }
+            catch (Exception error)
+            {
+                AttackTargetPlugin.LogError("葬花裂口折射创建失败：" + error.Message);
+            }
             return true;
+        }
+
+        private static bool IsInFront(SpriteRenderer candidate, SpriteRenderer current)
+        {
+            int layer = SortingLayer.GetLayerValueFromID(candidate.sortingLayerID);
+            int currentLayer = SortingLayer.GetLayerValueFromID(current.sortingLayerID);
+            return layer > currentLayer || (layer == currentLayer && candidate.sortingOrder > current.sortingOrder);
         }
 
         private static float Direction(BattleRole source, Vector3 target, Camera camera)
@@ -123,6 +144,7 @@ namespace AttackTargetVisualizer
             if (Active.Count == 0) return;
             BattleFightContent fight = BattleHelper.IsInBattle ? BattleHelper.FightContent : null;
             float step = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+            if (_screenRift != null) _screenRift.BeginFrame();
             for (int i = Active.Count - 1; i >= 0; i--)
             {
                 BladeBurst burst = Active[i];
@@ -130,17 +152,29 @@ namespace AttackTargetVisualizer
                 burst.Dispose();
                 Active.RemoveAt(i);
             }
+            if (_screenRift != null)
+            {
+                if (Active.Count == 0)
+                {
+                    _screenRift.Dispose();
+                    _screenRift = null;
+                }
+                else _screenRift.EndFrame();
+            }
         }
 
         internal static void Shutdown()
         {
             foreach (BladeBurst burst in Active) burst.Dispose();
             Active.Clear();
+            if (_screenRift != null) _screenRift.Dispose();
+            _screenRift = null;
             _thrust?.Dispose();
             _slash?.Dispose();
+            _slashWake?.Dispose();
             MoliAmbientFx.DestroySprite(_gust);
             MoliAmbientFx.DestroySprite(_petal);
-            _thrust = _slash = null;
+            _thrust = _slash = _slashWake = null;
             _gust = _petal = null;
             _thrustLoaded = _slashLoaded = false;
         }
@@ -207,9 +241,13 @@ namespace AttackTargetVisualizer
             private static readonly Color MintEcho = new Color(0.62f, 1f, 0.79f);
             internal readonly BattleFightContent Fight;
             private readonly Transform _root;
+            private readonly Camera _camera;
             private readonly SpriteRenderer _blade;
             private readonly SpriteRenderer _echo;
+            private readonly SpriteRenderer _crossBlade;
+            private readonly SpriteRenderer _crossEcho;
             private readonly BladeStrip _strip;
+            private readonly BladeStrip _wake;
             private readonly SpriteRenderer[] _bits;
             private readonly float _height;
             private readonly float _width;
@@ -219,17 +257,20 @@ namespace AttackTargetVisualizer
             private float _age;
 
             internal BladeBurst(BattleFightContent fight, Camera camera, BladeAnchor anchor, Vector3 center,
-                float direction, BladeStrip blade, Sprite particles, bool pierce, bool wide, float width)
+                float direction, BladeStrip blade, Sprite particles, bool pierce, bool wide, float width,
+                BladeStrip wake = null)
             {
                 Fight = fight;
+                _camera = camera;
                 _height = anchor.Height;
                 _width = width;
                 _direction = direction;
                 _pierce = pierce;
                 _wide = wide;
                 _strip = blade;
+                _wake = wake ?? blade;
 
-                _root = new GameObject(pierce ? "JingJiMintThrust" : "ZangHuaMintSlash").transform;
+                _root = new GameObject(pierce ? "JingJiMintThrust" : "ZangHuaCrossSlash").transform;
                 Transform scene = fight.Room?.RoomEntity?.SceneTipRoot;
                 if (scene != null) _root.SetParent(scene, true);
                 VfxPlacement layout = VfxPlacement.Current;
@@ -238,11 +279,18 @@ namespace AttackTargetVisualizer
                 _root.SetPositionAndRotation(center + offset,
                     camera.transform.rotation * Quaternion.Euler(0f, 0f, placement.angle));
 
-                Sprite initial = blade.GetFrame(0f, out _);
+                Sprite initial = blade.GetFrame(pierce ? 0f : 1f, out _);
                 _blade = NewRenderer("Blade", initial, anchor.Body, 3);
-                _echo = NewRenderer("BladeEcho", initial, anchor.Body, 2);
+                _echo = NewRenderer("BladeEcho", _wake.GetFrame(0f, out _), anchor.Body, 2);
                 _blade.flipX = _echo.flipX = _direction < 0f;
-                _blade.flipY = _echo.flipY = !pierce;
+                _echo.flipY = !pierce;
+                if (!pierce)
+                {
+                    _crossBlade = NewRenderer("CrossBlade", initial, anchor.Body, 4);
+                    _crossEcho = NewRenderer("CrossWake", _echo.sprite, anchor.Body, 2);
+                    _crossBlade.flipX = _crossEcho.flipX = _direction < 0f;
+                    _crossBlade.flipY = true;
+                }
                 int count = particles == null ? 0 : pierce ? 4 : wide ? 12 : 8;
                 _bits = new SpriteRenderer[count];
                 for (int i = 0; i < count; i++)
@@ -308,17 +356,10 @@ namespace AttackTargetVisualizer
 
             private void RenderSlash(float t)
             {
-                float reveal = Ease(t / 0.40f);
-                float echo = Ease((t - 0.13f) / 0.36f);
-                float growth = Mathf.Lerp(0.90f, 1.13f, Ease(t));
-                float x = _direction * _height * Mathf.Lerp(-0.17f, 0.29f, Ease(t));
-                float height = (_wide ? _height * 0.85f : _width * 0.91f) * growth;
-                float angle = _direction * Mathf.Lerp(-12f, 13f, Ease(t));
-                DrawBlade(_blade, reveal, x, 0f, _width * growth, height, angle, Color.white,
-                    Ease(t / 0.12f) * (1f - Ease((t - 0.43f) / 0.31f)));
-                DrawBlade(_echo, echo, x - _direction * _height * 0.13f, -_height * 0.10f,
-                    _width * growth * 1.04f, height * 0.74f, angle - _direction * 9f, MintEcho,
-                    echo * (1f - Ease((t - 0.55f) / 0.39f)) * 0.43f);
+                // 两道切口留在同一世界坐标。横扫按跨度压低斜角，仍让两端夹住目标组。
+                float angle = _wide ? Mathf.Atan2(_height * 1.38f, _width) * Mathf.Rad2Deg : 36f;
+                RenderRiftArm(_blade, _echo, t, angle, _width, 1f);
+                RenderRiftArm(_crossBlade, _crossEcho, t - 0.088f, -angle * 1.13f, _width * 0.94f, -1f);
 
                 for (int i = 0; i < _bits.Length; i++)
                 {
@@ -336,8 +377,31 @@ namespace AttackTargetVisualizer
                 }
             }
 
+            private void RenderRiftArm(SpriteRenderer edge, SpriteRenderer wake, float t, float angle, float width, float side)
+            {
+                float reveal = Ease(t / 0.21f);
+                float close = Ease((t - 0.36f) / 0.40f);
+                angle *= _direction;
+                // 亮刃从起点伸长，前端保留贴图里的尖头。
+                float offset = (reveal - 1f) * _direction * width * 0.5f;
+                float radians = angle * Mathf.Deg2Rad;
+                Place(edge, offset * Mathf.Cos(radians), offset * Mathf.Sin(radians),
+                    width * reveal, _height * Mathf.Lerp(1.40f, 0.43f, close),
+                    angle, Color.white, Ease(t / 0.067f) * (1f - Ease((t - 0.47f) / 0.28f)));
+                float shear = Ease((t - 0.04f) / 0.14f) * (1f - Ease((t - 0.29f) / 0.29f));
+                if (_screenRift != null)
+                    _screenRift.AddArm(_camera, _root, angle, offset, width * reveal, _height, shear);
+
+                float echo = Ease((t - 0.13f) / 0.31f);
+                float drift = Ease((t - 0.16f) / 0.52f);
+                DrawBlade(wake, echo, _direction * _height * drift * 0.07f, side * _height * (0.08f + 0.16f * drift),
+                    width * (0.94f + drift * 0.10f), _height * (0.42f + drift * 0.17f),
+                    angle - side * _direction * 7f, MintEcho,
+                    echo * (1f - Ease((t - 0.42f) / 0.47f)) * 0.43f, _wake);
+            }
+
             private void DrawBlade(SpriteRenderer renderer, float progress, float x, float y,
-                float width, float height, float angle, Color tint, float alpha)
+                float width, float height, float angle, Color tint, float alpha, BladeStrip strip = null)
             {
                 if (progress <= 0f || alpha <= 0f)
                 {
@@ -345,7 +409,7 @@ namespace AttackTargetVisualizer
                     return;
                 }
 
-                renderer.sprite = _strip.GetFrame(progress, out float inset);
+                renderer.sprite = (strip ?? _strip).GetFrame(progress, out float inset);
                 float offset = inset * width * _direction;
                 float radians = angle * Mathf.Deg2Rad;
                 Place(renderer, x + offset * Mathf.Cos(radians), y + offset * Mathf.Sin(radians),

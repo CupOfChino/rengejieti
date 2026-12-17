@@ -101,7 +101,11 @@ namespace XinEditor
                 HeartDefinition def = XinEditorPlugin.Store.Find(role);
 
                 // 先摘特质：游戏会把身上那颗心一起摘掉，自定义心的摘除由 UnActive 钩子负责
+#if DEP_CURRENT
+                await role.RemoveTrait(HeartConstants.DefaultHeartTraitId, isUninstallRole: false);
+#else
                 await role.RemoveTrait(HeartConstants.DefaultHeartTraitId);
+#endif
 
                 // 再把自定义心本身删干净：身上的状态、状态表里的定义、文件里的记录
                 if (def != null)
@@ -136,7 +140,11 @@ namespace XinEditor
     [HarmonyPatch(typeof(UIInterludePanel), "_onClickVacationMode")]
     internal static class Patch_InterludeVacation
     {
+#if DEP_CURRENT
+        private static bool Prefix(InterludeVacationConfig vacatConfig, HeroRoleData tarRole, ref Task<bool> __result)
+#else
         private static bool Prefix(InterludeVacationConfig vacatConfig, HeroRoleData tarRole, ref Task __result)
+#endif
         {
             try
             {
@@ -144,6 +152,11 @@ namespace XinEditor
                 {
                     return true;
                 }
+#if DEP_CURRENT
+                if (vacatConfig.VacatId != HeartMenu.AddHeartVacatId && vacatConfig.VacatId != HeartMenu.EditHeartVacatId && vacatConfig.VacatId != HeartMenu.RemoveHeartVacatId)
+                    return true;
+                __result = Task.FromResult(false);
+#endif
                 if (vacatConfig.VacatId == HeartMenu.AddHeartVacatId)
                 {
                     if (tarRole == null)

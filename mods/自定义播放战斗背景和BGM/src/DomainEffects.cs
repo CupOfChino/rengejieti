@@ -243,7 +243,11 @@ namespace CustomBattleBg
                 BuffData data = null;
                 try
                 {
+#if DEP_CURRENT
+                    data = await Singleton<ResManager>.Instance.BuffFactory.GetData(buffId);
+#else
                     data = Singleton<ResManager>.Instance.BuffFactory.GetData(buffId);
+#endif
                 }
                 catch (Exception)
                 {

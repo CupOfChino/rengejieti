@@ -37,6 +37,18 @@ namespace ValennaBattle
 
         // 配了 UniqueKey 的物品在存档中的实例 Id 与表里的 ItemId 不同。
         internal static bool IsItem(MOD_Dynamic_Item item, int id) => item?.Config?.ItemId == id || item?.Id == id;
+#if DEP_CURRENT
+        // 大厅伙伴档不持有剧本背包。没有记录时三个装备属性会各自返回临时的空列表。
+        internal static bool HasInventory(RoleData data)
+        {
+            if (string.IsNullOrEmpty(data?.Key)) return false;
+            var inventory = CoreHelper.RoleItems;
+            return inventory != null && inventory.TryGetValue(data.Key, out var items) &&
+                   items?.BagItems != null && items.Weapons != null && items.Equips != null;
+        }
+
+        internal static bool EmptySlot(MOD_Dynamic_Item item) => item == null || item.Id == 0;
+#endif
 
         private static MOD_Dynamic_Item FindItem(BattleRole role, int id) =>
             role.GetCurrentAllItem().Find(item => IsItem(item, id));
@@ -77,8 +89,13 @@ namespace ValennaBattle
             {
                 var data = role.Data;
                 bool changed = await RepairExistingTraits(data);
-                bool missingGear = InitialWeapons.Any(id => FindItem(role, id)?.IsLockedOnNpc != true) ||
-                    FindItem(role, StrikeProfiles.HatId) == null;
+#if DEP_CURRENT
+                bool inventory = HasInventory(data);
+#else
+                const bool inventory = true;
+#endif
+                bool missingGear = inventory && (InitialWeapons.Any(id => FindItem(role, id)?.IsLockedOnNpc != true) ||
+                                   FindItem(role, StrikeProfiles.HatId) == null);
                 if (!Has(role, StrikeProfiles.HuntTraitId))
                 {
                     // 旧伙伴的基础面板已经计入这些数值，先还原特质加减值。
@@ -115,16 +132,27 @@ namespace ValennaBattle
                 }
                 if (RepairOrphanedDrinkers(data))
                 {
+#if DEP_CURRENT
+                    await data.UpdateValueOnAttrChanged(EHeroAttribute.CON, showChangeTip: false, isDynamic: false);
+#else
                     await data.UpdateValueOnAttrChanged(EHeroAttribute.CON, showChangeTip: false);
+#endif
+#if DEP_CURRENT
+                    await data.UpdateValueOnAttrChanged(EHeroAttribute.STR, showChangeTip: false, isDynamic: false);
+#else
                     await data.UpdateValueOnAttrChanged(EHeroAttribute.STR, showChangeTip: false);
+#endif
                 }
                 await RefreshPartnerProfile(data);
                 await ApplyPartnerStatBonus(data);
-                bool equip = equipStartingGear || missingGear;
-                foreach (int weapon in InitialWeapons) await GiveStartingWeapon(role, weapon, equip);
-                await GiveStartingHat(role, equip);
-                RepairOrphanedHats(data);
-                if (missingGear || changed) await Restock(role);
+                if (inventory)
+                {
+                    bool equip = equipStartingGear || missingGear;
+                    foreach (int weapon in InitialWeapons) await GiveStartingWeapon(role, weapon, equip);
+                    await GiveStartingHat(role, equip);
+                    RepairOrphanedHats(data);
+                    if (missingGear || changed) await Restock(role);
+                }
                 if (!Has(role, StrikeProfiles.HuntTraitId))
                 {
                     await role.AddTrait(StrikeProfiles.HuntTraitId, showChangeInfo: false, isInitTrait: true);
@@ -137,7 +165,7 @@ namespace ValennaBattle
                     changed = true;
                 }
                 ValennaHeart.RefreshSpeed(data, role.GetTraitData(StrikeProfiles.HeartTraitId));
-                if (changed || missingGear || equipStartingGear)
+                if (inventory && (changed || missingGear || equipStartingGear))
                 {
                     int traits = data.Traits.Count(trait => trait != null && IsInitialTrait(trait.Id));
                     int armed = InitialWeapons.Count(id => data.Weapons.Exists(weapon => IsItem(weapon, id)));
@@ -160,7 +188,11 @@ namespace ValennaBattle
             ValennaText.Key("PartnerData.885101.CharacterName", PartnerName);
 
         private static bool IsPartnerNameOwner(RoleData data) => ValennaHeart.IsPreset(data) ||
+#if DEP_CURRENT
+            data is PartnerRoleData partner && partner.ConfigId == ValennaPlugin.PartnerId;
+#else
             data is PartnerRoleData partner && partner.PartnerId == ValennaPlugin.PartnerId;
+#endif
 
         private static bool IsOldPartnerName(string value) =>
             value == OldPartnerName || value == OldPartnerNameKey || value == PartnerName || value == PreviousNameKey;
@@ -199,7 +231,11 @@ namespace ValennaBattle
             int nextBase = template - previousOffset;
             if (con._baseValue >= nextBase) return;
             con.Assign(nextBase);
+#if DEP_CURRENT
+            await data.UpdateValueOnAttrChanged(EHeroAttribute.CON, showChangeTip: false, isDynamic: false);
+#else
             await data.UpdateValueOnAttrChanged(EHeroAttribute.CON, showChangeTip: false);
+#endif
         }
 
         private static async Task ApplyPartnerStatBonus(RoleData data)
@@ -290,7 +326,11 @@ namespace ValennaBattle
                 int first = data.Traits.FindIndex(trait => trait?.Id == id);
                 if (first < 0) continue;
                 MOD_Dynamic_Trait keeper = data.Traits[first];
+#if DEP_CURRENT
+                if (keeper.Config == null) await keeper.Reload(data.Key);
+#else
                 if (keeper.Config == null) await keeper.Reload(data);
+#endif
                 for (int index = data.Traits.Count - 1; index > first; index--)
                 {
                     MOD_Dynamic_Trait duplicate = data.Traits[index];
@@ -298,6 +338,14 @@ namespace ValennaBattle
                     if (!ReferenceEquals(duplicate, keeper))
                     {
                         // 同源副本共用一条属性记录，独立来源则用游戏原有撤销流程。
+#if DEP_CURRENT
+                        if (duplicate.SourceKey != keeper.SourceKey && !string.IsNullOrEmpty(duplicate.SourceKey))
+                        {
+                            duplicate.TargetRoleKey = data.Key;
+                            if (BattleHelper.IsInHall) duplicate.HallRoleData = data;
+                            await duplicate.OnRemoveTrait(isUninstallRole: false);
+                        }
+#else
                         if (duplicate.SourceKey == keeper.SourceKey || string.IsNullOrEmpty(duplicate.SourceKey))
                             duplicate.ClearAllListener();
                         else
@@ -306,6 +354,7 @@ namespace ValennaBattle
                             duplicate.Config = keeper.Config;
                             await duplicate.OnRemoveTrait();
                         }
+#endif
                     }
                     data.Traits.RemoveAt(index);
                     if (id != StrikeProfiles.HeartTraitId) changed = true;
@@ -331,7 +380,11 @@ namespace ValennaBattle
                 return;
             }
             if (!equip || data.Weapons.Any(weapon => weapon?.IsNeedBoth == true)) return;
+#if DEP_CURRENT
+            int slot = data.Weapons.FindIndex(EmptySlot);
+#else
             int slot = data.Weapons.FindIndex(weapon => weapon == null);
+#endif
             if (slot < 0) slot = data.Weapons.Count;
             if (slot >= 2) return;
             await item.EquipWeapon(role, slot, false);
@@ -359,6 +412,7 @@ namespace ValennaBattle
         private static bool IsHat(MOD_Dynamic_Item item) =>
             IsItem(item, StrikeProfiles.HatId) || IsItem(item, ValennaBossEncounter.Hat);
 
+#if !DEP_CURRENT
         private static async Task RefreshEquippedBonuses(RoleData data, MOD_Dynamic_Item item)
         {
             var config = item?.Config?.EquipmentConfigData;
@@ -375,6 +429,41 @@ namespace ValennaBattle
             var equip = config.InfoDatas.Find(trigger => trigger.TriggerType == EUseTriggerType.Equipe);
             var maxHp = equip?.BaseOptions.OfType<Item_AddAttrMaxValueOption>().FirstOrDefault(option =>
                 !option.IsRemove && option.ExtraAttr == ERoleExtraAttribute.CurrentHp);
+#else
+        internal static async Task RefreshEquippedBonuses(RoleData data, MOD_Dynamic_Item item)
+        {
+            var config = item?.Config?.EquipmentConfigData;
+            if (config == null || data?.Role == null || string.IsNullOrEmpty(item.SourceKey)) return;
+
+            // #88 的 OnConfigReady 把有效单项转入列表并清空原字段。按来源核对后，每条配置只补一次。
+            bool Missing(EHeroAttribute attr = EHeroAttribute.None, EExploreSkill skill = EExploreSkill.None,
+                ERoleExtraAttribute extra = ERoleExtraAttribute.None)
+            {
+                if (attr == EHeroAttribute.None && skill == EExploreSkill.None && extra == ERoleExtraAttribute.None)
+                    return false;
+                var value = data.GetVariableData(attr, skill, extra);
+                return value != null && value._sources?.Exists(entry => entry?.Key == item.SourceKey) != true;
+            }
+            if (config.Arrts != null)
+            {
+                foreach (var bonus in config.Arrts)
+                {
+                    if (bonus == null) continue;
+                    bool missing = Missing(bonus.RoleAttr?.Type ?? EHeroAttribute.None,
+                        bonus.RoleSkill?.Type ?? EExploreSkill.None, bonus.RoleExAttr?.Type ?? ERoleExtraAttribute.None);
+                    missing |= bonus.RoleAttrs?.Exists(a => a != null && Missing(attr: a.Type)) == true ||
+                               bonus.RoleSkills?.Exists(s => s != null && Missing(skill: s.Type)) == true ||
+                               bonus.RoleExAttrs?.Exists(e => e != null && Missing(extra: e.Type)) == true;
+                    if (missing)
+                        await data.ChangeAttr(true, bonus, item.SourceKey, playAnim: false, showChangeTip: false);
+                }
+            }
+            if (!IsHat(item) || data.Hp == null ||
+                data.Hp._maxSources?.Exists(entry => entry?.Key == item.SourceKey) == true) return;
+            var equip = config.InfoDatas?.Find(trigger => trigger?.TriggerType == EUseTriggerType.Equipe);
+            var maxHp = equip?.BaseOptions?.OfType<Item_AddAttrMaxValueOption>().FirstOrDefault(option =>
+                !option.IsRemove && option.ExtraAttr == ERoleExtraAttribute.CurrentHp);
+#endif
             if (maxHp != null) await maxHp.Run(item, data.Role, data.Role);
         }
 
@@ -389,6 +478,9 @@ namespace ValennaBattle
             private static async Task AfterReload(Task original, RoleData data)
             {
                 await original;
+#if DEP_CURRENT
+                if (!HasInventory(data)) return;
+#endif
                 foreach (var item in data.Weapons.Where(item => IsGunblade(item) || IsCutlass(item)).ToArray())
                     await RefreshEquippedBonuses(data, item);
                 foreach (var item in data.Equips.Where(IsHat).ToArray())
@@ -407,9 +499,16 @@ namespace ValennaBattle
                 await original;
                 var data = hall.HallData.PartnerData.LibraryPartners
                     .Find(entry => entry?.BaseData?.ConfigId == ValennaPlugin.PartnerId)?.BaseData;
+#if DEP_CURRENT
+                if (data == null) return;
+                data.ReloadConfigData();
+                if (data.ConfigData is not PartnerData) return;
+                ValennaRuntime.BindLibraryRole(data);
+#else
                 if (data?.GetConfig() is not PartnerData config) return;
                 data.ConfigData = config;
                 if (data.Role == null) data.Role = new BattleRole { Data = data };
+#endif
                 try { await UpgradePartner(data.Role, equipStartingGear: true); }
                 catch (Exception error) { ValennaPlugin.Instance.Report(error); }
             }
@@ -417,6 +516,9 @@ namespace ValennaBattle
 
         internal static async Task EnterModule(BattleRole role)
         {
+#if DEP_CURRENT
+            if (!HasInventory(role?.Data)) return;
+#endif
             await UpgradePartner(role, equipStartingGear: true);
             bool isPurger = Has(role, ValennaBossEncounter.VictoryTraitId);
             bool hasFamilySupplies = Has(role, StrikeProfiles.DisgraceTraitId);

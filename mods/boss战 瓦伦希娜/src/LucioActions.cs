@@ -83,11 +83,24 @@ namespace ValennaBattle
             {
                 await original;
                 if (action.BattleSkillData?.Id == Deer && PrimaryTargets.TryGetValue(action, out BattleRole primary))
+#if DEP_CURRENT
+            {
+                var targets = action.Targets;
+                Prioritize(targets, primary);
+                ValennaRuntime.ReplaceTargets(action, targets);
+            }
+#else
                     Prioritize(action.Targets, primary);
+#endif
             }
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.Run),
+            new[] { typeof(System.Action<BattleActiveBehaviorData>) })]
+#else
         [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.Run))]
+#endif
         private static class DeerExecution
         {
             private static void Prefix(BattleActiveBehaviorData __instance) => RefreshDeerTargets(__instance);
@@ -110,41 +123,72 @@ namespace ValennaBattle
             {
                 PrimaryTargets.Add(action, primary);
                 action.TargetSelectType = ETargetSelect.Enemy_All;
+#if DEP_CURRENT
+                Prioritize(candidates, primary);
+                ValennaRuntime.ReplaceTargets(action, candidates);
+#else
                 action.Targets.Clear();
                 action.Targets.AddRange(candidates);
                 Prioritize(action.Targets, primary);
+#endif
             }
             else if (action.TargetSelectType == ETargetSelect.Enemy_All)
             {
                 // 原来的满层目标失效且全场没有替补时，回到本次点选可用的单体目标。
                 BattleRole fallback = action.Targets.Find(candidates.Contains);
                 action.TargetSelectType = ETargetSelect.Enemy_Single;
+#if DEP_CURRENT
+                action.TargetsKey.Clear();
+                if (fallback != null) action.TargetsKey.Add(fallback.Key);
+#else
                 action.Targets.Clear();
                 if (fallback != null) action.Targets.Add(fallback);
+#endif
             }
         }
 
         internal static async Task FollowUp(BattleRole actor, BattleRole target, System.Action confirm)
         {
             if (!CanTarget(actor, target, Palermo)) return;
+#if DEP_CURRENT
+            var skill = new BattleSkillData { Id = Palermo, RoleKey = actor.Key };
+            skill.Reload(actor.Key);
+#else
             var skill = new BattleSkillData { Id = Palermo, Role = actor };
             skill.Reload(actor);
+#endif
             if (skill.Config == null) return;
 
             BattleActiveBehaviorData previous = actor.CurrentBehaviourData;
             var follow = new BattleActiveBehaviorData
             {
+#if DEP_CURRENT
+                Key = actor.Key, ActionType = EBattleActionType.Attack, TargetSelectType = ETargetSelect.Enemy_Single
+#else
                 Self = actor, ActionType = EBattleActionType.Attack, TargetSelectType = ETargetSelect.Enemy_Single
+#endif
             };
+#if DEP_CURRENT
+            follow.RollDice.Key = actor.Key;
+#else
             follow.RollDice.Role = actor;
+#endif
             BattleRole oldPursuer = Pursuing.Value;
             actor.CurrentBehaviourData = follow;
             Pursuing.Value = actor;
             try
             {
+#if DEP_CURRENT
+                await ValennaRuntime.Equip(follow, skill);
+#else
                 await follow.EquipSkill(skill);
+#endif
                 if (!BattleHelper.IsInBattle || !CanTarget(actor, target, Palermo)) return;
+#if DEP_CURRENT
+                follow.TargetsKey.Add(target.Key);
+#else
                 follow.Targets.Add(target);
+#endif
                 confirm();
                 await follow.Run();
             }

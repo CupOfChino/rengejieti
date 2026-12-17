@@ -40,6 +40,9 @@ namespace ValennaBattle
                 migrated = true;
             }
             if (slot.MythicalId != ManualId || data.Equips == null || data.BagItems == null) return;
+#if DEP_CURRENT
+            if (!ValennaKit.HasInventory(data)) return;
+#endif
             var manual = await ValennaKit.KeepOneEquipment(role, ManualId);
             if (manual == null)
             {
@@ -67,12 +70,19 @@ namespace ValennaBattle
         {
             var record = BattleHelper.Record;
             if (record == null || !LucioShows.IsPartner(role) || role.IsDeath || !LucioKit.Has(role, LucioKit.DiscipleTrait)) return;
+#if DEP_CURRENT
+            if (!ValennaKit.HasInventory(role.Data)) return;
+#endif
             var gate = IssueGates.GetValue(record, _ => new SemaphoreSlim(1));
             await gate.WaitAsync();
             try
             {
+#if DEP_CURRENT
+                var issued = new ValennaRuntime.Flags(record);
+#else
                 record.MapSaveRecord ??= new MapRecordData();
                 var issued = record.MapSaveRecord.ParamDict ??= new Dictionary<string, string>();
+#endif
                 string key = "valenna.lucio.textbook.885314/" + role.Data.RoleLibraryKey;
                 if (issued.ContainsKey(key)) return;
                 var textbook = await ValennaKit.KeepOneEquipment(role, TextbookId);
@@ -97,7 +107,12 @@ namespace ValennaBattle
             EquippedManual(winner) == null ? Task.CompletedTask :
                 winner.Data.ChangeAttr(true, new ChangeAttrData(ERoleExtraAttribute.CurrentSan, "1"));
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.GetDiceChangeDetailList),
+            new[] { typeof(Game.BattleRole), typeof(EDiceValueType), typeof(int), typeof(DiceVariableData), typeof(MOD.CheckDetailAdditionalData) })]
+#else
         [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.GetDiceChangeDetailList))]
+#endif
         private static class OpposedDice
         {
             private static void Postfix(BattleRole __0, EDiceValueType __1, int __2,

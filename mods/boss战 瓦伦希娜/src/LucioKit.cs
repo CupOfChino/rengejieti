@@ -56,7 +56,11 @@ namespace ValennaBattle
                     data.Attribute.AttrDict.TryGetValue(EHeroAttribute.POW, out var will) && will._baseValue == 50)
                 {
                     will.Assign(60);
+#if DEP_CURRENT
+                    await data.UpdateValueOnAttrChanged(EHeroAttribute.POW, showChangeTip: false, isDynamic: false);
+#else
                     await data.UpdateValueOnAttrChanged(EHeroAttribute.POW, showChangeTip: false);
+#endif
                 }
                 for (int id = DiscipleTrait; id <= ManualTrait; id++)
                 {
@@ -68,42 +72,61 @@ namespace ValennaBattle
             finally { gate.Release(); }
         }
 
-        internal static async Task EnterModule(BattleRole role)
+        internal static async Task EnterModule(BattleRole role, bool entering = true)
         {
+#if DEP_CURRENT
+            if (!ValennaKit.HasInventory(role?.Data)) return;
+#endif
             await RefreshTraits(role);
             if (!Has(role, DiscipleTrait) || role.IsDeath) return;
             var gate = GearGates.GetValue(role.Data, _ => new SemaphoreSlim(1));
             await gate.WaitAsync();
             try
             {
-                await EquipWeapon(role, SwordId, 0);
-                await EquipWeapon(role, CutlassId, 1);
-                await EquipAccessory(role, BadgeId);
-                await EquipAccessory(role, TieId);
-                await LucioBooks.EnterModule(role);
+                await EquipWeapon(role, SwordId, 0, entering);
+                await EquipWeapon(role, CutlassId, 1, entering);
+                await EquipAccessory(role, BadgeId, entering);
+                await EquipAccessory(role, TieId, entering);
+                if (entering) await LucioBooks.EnterModule(role);
+                else await LucioBooks.IssueTextbook(role, entering: false);
                 if (LucioShows.IsPartner(role)) await PartnerAttackHand.GiveDie(role);
             }
             finally { gate.Release(); }
         }
 
-        private static async Task<MOD_Dynamic_Item> FindOrGive(BattleRole role, int id)
+        private static async Task<MOD_Dynamic_Item> FindOrGive(BattleRole role, int id, bool entering)
         {
             var item = role.GetCurrentAllItem().Find(candidate => ValennaKit.IsItem(candidate, id));
-            if (item != null) return item;
+            // 读档不替玩家重新穿上主动卸下的物品。
+            if (item != null) return !entering && role.Data.BagItems.Contains(item) ? null : item;
             await role.Data.AddItem(id, showAddItemTip: false, triggerAutoEquip: false);
             return role.Data.BagItems.Find(candidate => ValennaKit.IsItem(candidate, id));
         }
 
-        private static async Task EquipWeapon(BattleRole role, int id, int preferredSlot)
+        private static async Task EquipWeapon(BattleRole role, int id, int preferredSlot, bool entering)
         {
-            var item = await FindOrGive(role, id);
-            if (item == null || role.Data.Weapons.Contains(item)) return;
+            var item = await FindOrGive(role, id, entering);
+            if (item == null) return;
             List<MOD_Dynamic_Item> weapons = role.Data.Weapons;
+            if (weapons.Contains(item))
+            {
+#if DEP_CURRENT
+                await ValennaKit.RefreshEquippedBonuses(role.Data, item);
+#endif
+                return;
+            }
+#if DEP_CURRENT
+            // 新版空手可能是 Id 为零的占位物。只补空位，不替换玩家自己的武器。
+            if (weapons.Any(weapon => weapon?.IsNeedBoth == true)) return;
+            int slot = weapons.FindIndex(ValennaKit.EmptySlot);
+            if (slot < 0) slot = weapons.Count;
+#else
             // 两把专属武器都要有位置。若两把已经换手，只替换其中的非套装武器。
             int slot = weapons.FindIndex(weapon => weapon == null);
             if (slot < 0) slot = weapons.Count < 2 ? weapons.Count : preferredSlot;
             if (slot < weapons.Count && IsKitWeapon(weapons[slot]))
                 slot = weapons.FindIndex(weapon => !IsKitWeapon(weapon));
+#endif
             if (slot >= 0 && slot < 2)
                 await item.EquipWeapon(role, slot, false);
         }
@@ -111,11 +134,21 @@ namespace ValennaBattle
         private static bool IsKitWeapon(MOD_Dynamic_Item item) =>
             ValennaKit.IsItem(item, SwordId) || ValennaKit.IsItem(item, CutlassId);
 
-        private static async Task EquipAccessory(BattleRole role, int id)
+        private static async Task EquipAccessory(BattleRole role, int id, bool entering)
         {
-            var item = await FindOrGive(role, id);
-            if (item == null || role.Data.Equips.Contains(item)) return;
+            var item = await FindOrGive(role, id, entering);
+            if (item == null) return;
+            if (role.Data.Equips.Contains(item))
+            {
+#if DEP_CURRENT
+                await ValennaKit.RefreshEquippedBonuses(role.Data, item);
+#endif
+                return;
+            }
             var ordinary = role.Data.Equips.Where(gear => gear?.Config?.Equip != null && gear.EquipType == EEquipType.None).ToList();
+#if DEP_CURRENT
+            if (ordinary.Count >= 4) return;
+#else
             if (ordinary.Count >= 4)
             {
                 var other = ordinary.FirstOrDefault(gear => !gear.Config.IsCantDisboard &&
@@ -123,6 +156,7 @@ namespace ValennaBattle
                 if (other == null) return;
                 await other.UnEquipItem(role);
             }
+#endif
             await item.EquipItem(role, false);
         }
 
@@ -137,9 +171,16 @@ namespace ValennaBattle
                 await original;
                 var data = hall.HallData.PartnerData.LibraryPartners
                     .Find(entry => entry?.BaseData?.ConfigId == LucioShows.PartnerId)?.BaseData;
+#if DEP_CURRENT
+                if (data == null) return;
+                data.ReloadConfigData();
+                if (data.ConfigData is not PartnerData) return;
+                ValennaRuntime.BindLibraryRole(data);
+#else
                 if (data?.GetConfig() is not PartnerData config) return;
                 data.ConfigData = config;
                 if (data.Role == null) data.Role = new BattleRole { Data = data };
+#endif
                 await RefreshTraits(data.Role, inLibrary: true);
             }
         }

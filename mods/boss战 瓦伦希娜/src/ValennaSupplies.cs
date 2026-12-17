@@ -35,11 +35,23 @@ namespace ValennaBattle
             }
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch]
+#else
         [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.CalculationDamage))]
+#endif
         private static class OutgoingDamage
         {
+#if DEP_CURRENT
+            private static System.Reflection.MethodBase TargetMethod() => ValennaRuntime.DamageStep();
+
+            private static void Prefix(BattleRole ___source, out DamageChangePercentData __state)
+            {
+                BattleRole __1 = ___source;
+#else
             private static void Prefix(BattleRole __1, out DamageChangePercentData __state)
             {
+#endif
                 __state = null;
                 var damage = __1?.Data?.CauseDamageChangePercentData;
                 if (damage == null || damage.Records.Exists(record => record.SourceKey == DamagePenaltyKey)) return;
@@ -114,7 +126,12 @@ namespace ValennaBattle
             }
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.GetDiceChangeDetailList),
+            new[] { typeof(Game.BattleRole), typeof(EDiceValueType), typeof(int), typeof(DiceVariableData), typeof(MOD.CheckDetailAdditionalData) })]
+#else
         [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.GetDiceChangeDetailList))]
+#endif
         private static class DrunkPenalty
         {
             private static void Postfix(BattleRole __0, EDiceValueType __1, int __2, List<CheckDetailData> __result)

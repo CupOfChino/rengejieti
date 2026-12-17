@@ -15,6 +15,9 @@ namespace ValennaBattle
 {
     [BepInDependency("codex.depersonal.xineditor", BepInDependency.DependencyFlags.HardDependency)]
     [BepInDependency("codex.depersonal.custombattlebg", "0.3.0")]
+#if DEP_CURRENT
+    [BepInDependency("ttrpg.bus-combat", "0.3.2")]
+#endif
     [BepInPlugin("ttrpg.valenna-battle", "boss战 瓦伦希娜", "0.8.5")]
     [BepInDependency("codex.depersonal.duoactionslot", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("codex.depersonal.attacktargetvisualizer", BepInDependency.DependencyFlags.SoftDependency)]
@@ -26,6 +29,10 @@ namespace ValennaBattle
         private const string SkillSource = "valenna_palermo";
 
         internal static ValennaPlugin Instance { get; private set; }
+
+#if DEP_CURRENT
+        private IDisposable _warningRegistration;
+#endif
 
         private void Awake()
         {
@@ -46,6 +53,11 @@ namespace ValennaBattle
             StatusHooks.IsOpposed = ValennaPrescience.IsOpposed;
             StatusHooks.Bonus = LucioBattle.Bonuses;
             StatusHooks.FinalDamage = LucioBattle.CounterDamage;
+#if DEP_CURRENT
+            var profile = new BusCombat.BusProfile();
+            ValennaActionWarning.Configure(profile);
+            _warningRegistration = BusCombat.BusApi.Register("ttrpg.valenna-battle", profile);
+#endif
             ValennaBossBattle.RegisterSlots();
             ValennaBattleScene.Register(Info.Location);
             if (Singleton<LocalizationHandler>.HasInstance && Singleton<LocalizationHandler>.Instance.Data?.LocalizationMaps.Count > 0)
@@ -56,6 +68,7 @@ namespace ValennaBattle
         private void Update()
         {
             ValennaEyeEquipment.ListenForModuleEntry();
+            StrikeAudio.CheckBattle();
             ValennaEventAudio.Update();
             ValennaReceptionMusic.Update();
         }
@@ -69,6 +82,10 @@ namespace ValennaBattle
 
         private void OnDestroy()
         {
+#if DEP_CURRENT
+            _warningRegistration?.Dispose();
+            _warningRegistration = null;
+#endif
             StatusHooks.BurstRewarded -= ValennaKit.RewardBurst;
             StatusHooks.GearTriggered -= LucioBattle.TremorBurst;
             StatusHooks.HasBurstGear = null;
@@ -87,6 +104,7 @@ namespace ValennaBattle
             ValennaEyeEquipment.StopListening();
             ValennaBossBattle.UnregisterSlots();
             ValennaEventAudio.Clear();
+            StrikeAudio.ClearBank();
             StrikeArt.Clear();
         }
 
@@ -129,8 +147,14 @@ namespace ValennaBattle
             }
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(TraitHelper), nameof(TraitHelper.AddTrait),
+            new[] { typeof(RoleData), typeof(int), typeof(bool), typeof(bool), typeof(bool), typeof(bool),
+                typeof(bool), typeof(bool), typeof(bool) })]
+#else
         [HarmonyPatch(typeof(TraitHelper), nameof(TraitHelper.AddTrait),
             new[] { typeof(RoleData), typeof(int), typeof(bool), typeof(bool), typeof(bool), typeof(bool) })]
+#endif
         private static class GrantPalermo
         {
             private static bool Prefix(RoleData __0, int __1, ref Task __result)
@@ -159,8 +183,13 @@ namespace ValennaBattle
             foreach (int id in StrikeSequence.Clips.Keys)
             {
                 BattleSkillData skill = role.Data.BattleSkills.Find(entry => entry?.Id == id);
+#if DEP_CURRENT
+                if (skill == null) await role.Data.AddBattleSkill(id, false, new System.Collections.Generic.List<string> { SkillSource });
+                else if (skill.Config == null) skill.Reload(role.Key);
+#else
                 if (skill == null) await role.AddBattleSkill(id, false, SkillSource);
                 else if (skill.Config == null) skill.Reload(role);
+#endif
             }
         }
 
@@ -230,14 +259,22 @@ namespace ValennaBattle
                 var heart = factory.GetConfig(CustomHeartId);
                 if (heart?.UseFxPrefab?.UseFrameEffect != true ||
                     string.IsNullOrEmpty(heart.UseFxPrefab.EffectName)) return;
+#if DEP_CURRENT
+                var preview = await factory.GetData(HeartPreviewId);
+#else
                 var preview = factory.GetData(HeartPreviewId);
+#endif
                 if (preview?.Config == null) return;
                 if (role.GetBuff(CustomHeartId) != null)
                     await role.RemoveBuff(CustomHeartId, showChangeTip: false);
                 preview.Config.FxPlayType = heart.FxPlayType;
                 preview.Config.UseFxPrefab = heart.UseFxPrefab;
                 preview.Config.IconPathReference = heart.IconPathReference;
+#if DEP_CURRENT
+                await role.AddBuff(role, HeartPreviewId, showChangeTip: false);
+#else
                 await role.AddBuff(role, preview, showChangeTip: false);
+#endif
             }
 
             private static async Task InitializeBattleRole(Task original, BattleRole role)
@@ -289,11 +326,31 @@ namespace ValennaBattle
                 StrikeSequence.StopForRestart(__instance);
                 PrescienceDisplay.StopForRestart(__instance);
                 ValennaEventAudio.Clear();
+                StrikeAudio.ClearBank();
             }
         }
 
+#if DEP_CURRENT
+        // #88 对空 EffectOption 不再派发检定成功。仅补回本模组由脚本结算的成功回调，
+        // 保留原版已经选好的触发类型、失败判定和其他技能的行为。
+        [HarmonyPatch(typeof(BattleActiveBehaviorData), "GetSuccessEffectTrigger")]
+        private static class ScriptedSuccess
+        {
+            private static void Postfix(BattleActiveBehaviorData __instance, ref EBattleSkillTrigger __result)
+            {
+                if (__result != default || __instance.BattleSkillData is not BattleSkillData skill) return;
+                if (skill.Id is ValennaKit.ReloadId or ValennaKit.PrescienceSkillId ||
+                    StrikeSequence.Clips.ContainsKey(skill.Id) && HasPalermo(__instance.Self))
+                    __result = EBattleSkillTrigger.DiceSuccess;
+            }
+        }
+
+        // 结算与掷骰直接调用此方法，只有行动开始、结束等仍经过 TriggeOptionEffect。
+        [HarmonyPatch(typeof(BattleActiveBehaviorData), "TriggerHandOptionEffect")]
+#else
         [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.TriggeOptionEffect),
             new[] { typeof(EBattleSkillTrigger), typeof(ParamTransmitionData) })]
+#endif
         private static class StrikePlayback
         {
             private sealed class ActionStrike
@@ -308,8 +365,18 @@ namespace ValennaBattle
             [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.ActionEffectProcess))]
             private static class PreserveResult
             {
+#if DEP_CURRENT
+                [HarmonyPriority(Priority.First)]
+                private static void Prefix(BattleActiveBehaviorData __instance, ref EDiceResult __0)
+#else
                 private static void Prefix(BattleActiveBehaviorData __instance, EDiceResult __0)
+#endif
                 {
+#if DEP_CURRENT
+                    // 有些单方结算直接带入本人的掷骰结果，未经过两参数的 _GetCheckResult。
+                    if (ValennaHunt.IsExecution(__instance) && __0 is EDiceResult.Fail or EDiceResult.GreatFail)
+                        __0 = EDiceResult.Success;
+#endif
                     if (Prepared.TryGetValue(__instance, out ActionStrike strike) && strike.Resolution != null)
                         strike.Resolution.Result = __0;
                 }

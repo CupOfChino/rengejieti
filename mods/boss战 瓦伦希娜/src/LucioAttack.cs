@@ -104,8 +104,14 @@ namespace ValennaBattle
             }
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.TriggeOptionEffect),
+            new[] { typeof(EBattleSkillTrigger), typeof(ParamTransmitionData),
+                typeof(DiceResultData) })]
+#else
         [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.TriggeOptionEffect),
             new[] { typeof(EBattleSkillTrigger), typeof(ParamTransmitionData) })]
+#endif
         private static class FinishAction
         {
             private static void Postfix(BattleActiveBehaviorData __instance, EBattleSkillTrigger __0, ref Task __result)
@@ -144,8 +150,13 @@ namespace ValennaBattle
         internal static LucioAttack Counter(BattleRole actor, BattleRole target, bool weakened, EDiceResult result)
         {
             var skill = actor.Data.BattleSkills?.Find(entry => entry?.Id == LucioGuard.CounterSkill)
+#if DEP_CURRENT
+                ?? new BattleSkillData { RoleKey = actor.Key, Id = LucioGuard.CounterSkill };
+            if (skill.Config == null) skill.Reload(actor.Key);
+#else
                 ?? new BattleSkillData { Role = actor, Id = LucioGuard.CounterSkill };
             if (skill.Config == null) skill.Reload(actor);
+#endif
             var attack = new LucioAttack(actor, skill, new[] { target }) { _halfCounter = weakened };
             if (result.GetLevel() >= EDiceResult.Success.GetLevel()) attack._results[target] = result;
             return attack;
@@ -190,7 +201,11 @@ namespace ValennaBattle
             {
                 LogType = EBattleLogType.BattleSkill, EffectType = EBattleLogEffectType.Damage
             };
+#if DEP_CURRENT
+            int points = await BattleHelper.CalculationDamage(damage, Actor, target, additional);
+#else
             int points = BattleHelper.CalculationDamage(damage, Actor, target, additional);
+#endif
             await target.OnHit(Actor, Mathf.Max(0, points), damage, additional, source, log);
         }
 
@@ -227,12 +242,17 @@ namespace ValennaBattle
             {
                 if (effects.Tremor > 0)
                 {
+#if DEP_CURRENT
+                    await CustomBattleBg.Status.BattleStatus.Grant(Actor, target, StrikeProfiles.TremorId,
+                        ValennaHeart.SkillLayers(Actor, effects.Tremor, isTremor: true), true, null);
+#else
                     BuffData buff = Singleton<ResManager>.Instance.BuffFactory.GetData(StrikeProfiles.TremorId);
                     if (buff?.Config != null)
                     {
                         buff.CurLayer = ValennaHeart.SkillLayers(Actor, effects.Tremor, isTremor: true);
                         await target.AddBuff(Actor, buff);
                     }
+#endif
                 }
                 if (effects.Burn > 0)
                     await BattleStatus.Grant(Actor, target, StrikeProfiles.BurnId,
@@ -260,7 +280,11 @@ namespace ValennaBattle
         {
             private static MethodBase TargetMethod()
             {
+#if DEP_CURRENT
+                var entry = AccessTools.Method(typeof(BattleRole), "SetDamageCore");
+#else
                 var entry = AccessTools.Method(typeof(BattleRole), nameof(BattleRole.SetDamage));
+#endif
                 return AccessTools.Method(entry.GetCustomAttribute<AsyncStateMachineAttribute>().StateMachineType,
                     nameof(IAsyncStateMachine.MoveNext));
             }
@@ -268,9 +292,16 @@ namespace ValennaBattle
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, MethodBase original)
             {
                 var code = instructions.ToList();
+#if DEP_CURRENT
+                var change = AccessTools.Method(typeof(GameNetRoleTrigger), nameof(GameNetRoleTrigger.Attr), new[] {
+                    typeof(BattleRole), typeof(bool), typeof(ChangeAttrData), typeof(string), typeof(bool),
+                    typeof(bool), typeof(BattleRole), typeof(bool)
+                });
+#else
                 var change = AccessTools.Method(typeof(RoleData), nameof(RoleData.ChangeAttr), new[] {
                     typeof(bool), typeof(ChangeAttrData), typeof(string), typeof(bool), typeof(bool), typeof(BattleRole)
                 });
+#endif
                 var role = AccessTools.Field(original.DeclaringType, "<>4__this");
                 var hit = AccessTools.Field(original.DeclaringType, "hitData");
                 if (role?.FieldType != typeof(BattleRole) || hit?.FieldType != typeof(RoleHitData) ||

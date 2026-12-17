@@ -120,7 +120,7 @@ foreach ($definition in @(
 Add-Table 'Buff/885204' 'BaseSheetData' ([ordered]@{
     __type = 'MOD.BuffTableData,Assembly-CSharp'; Id = 885204
     Name = Text-Data '鲜血护盾'
-    Des = Text-Data ("护甲+1。`n[瓦伦希娜登场时] 单人获得300层。完整接待中，双人每人250层，三人每人200层。`n直接接待中，双人每人200层，三人每人150层。`n层数大于0时，扣除相应层数代替扣除生命值，受到的伤害-50%。`n[回合开始时] 恢复5层。`n[命中时] 下回合对目标施加1层束缚。")
+    Des = Text-Data ("护甲+1。`n[瓦伦希娜登场时] 单人获得300层。完整接待中，双人每人250层，三人每人200层。`n直接接待中，双人每人200层，三人每人150层。`n层数大于0时，扣除相应层数代替扣除生命值。`n[回合开始时] 恢复5层。`n[命中时] 下回合对目标施加1层束缚。")
     IconPathReference = (Read-Table 'Buff/103').IconPathReference
     BuffType = 4; BuffEffectType = 1; OverlayType = 1; IsShowUI = $true; IsDeathClear = $true
     InitLayer = 300; OverrideInitLayer = $true; LayerCount = [ordered]@{ Value = '1' }; MaxLayer = 300; Duration = 0

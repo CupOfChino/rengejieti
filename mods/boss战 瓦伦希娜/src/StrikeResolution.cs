@@ -161,7 +161,11 @@ namespace ValennaBattle
                 EffectType = EBattleLogEffectType.Damage
             };
             if (_skill.Id != StrikeProfiles.ExecutionId) await LucioGuard.PrepareHit(_actor, _target);
+#if DEP_CURRENT
+            int points = await BattleHelper.CalculationDamage(damage, _actor, _target, additional);
+#else
             int points = BattleHelper.CalculationDamage(damage, _actor, _target, additional);
+#endif
             await _target.OnHit(_actor, Mathf.Max(points, 0), damage, additional, source, log);
             HitResolved = true;
             if (!StrikeSequence.CanHit(_target)) return;
@@ -186,12 +190,17 @@ namespace ValennaBattle
                 await Add(_target, StrikeProfiles.BurnId, LucioBattle.SkillStatusLayers(_actor, StrikeProfiles.BurnId, burn));
             if (tremor > 0)
             {
+#if DEP_CURRENT
+                await CustomBattleBg.Status.BattleStatus.Grant(_actor, _target, StrikeProfiles.TremorId,
+                    ValennaHeart.SkillLayers(_actor, tremor, isTremor: true), true, null);
+#else
                 BuffData status = Singleton<ResManager>.Instance.BuffFactory.GetData(StrikeProfiles.TremorId);
                 if (status?.Config != null)
                 {
                     status.CurLayer = ValennaHeart.SkillLayers(_actor, tremor, isTremor: true);
                     await _target.AddBuff(_actor, status);
                 }
+#endif
             }
             if ((_skill.Id, segment) is (885125, 1) or (885126, 2) or (885128, 2) or (885129, 3) &&
                 Tremor.CountLayers(_target) > 0)

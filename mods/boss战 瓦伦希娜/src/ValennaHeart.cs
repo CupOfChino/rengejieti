@@ -34,10 +34,19 @@ namespace ValennaBattle
         private static class FixedHeartMenu
         {
             [HarmonyPriority(Priority.First), HarmonyBefore("codex.depersonal.xineditor")]
+#if DEP_CURRENT
+            private static bool Prefix(InterludeVacationConfig vacatConfig, HeroRoleData tarRole, ref Task<bool> __result)
+#else
             private static bool Prefix(InterludeVacationConfig vacatConfig, HeroRoleData tarRole, ref Task __result)
+#endif
             {
+#if DEP_CURRENT
+                if (vacatConfig?.VacatId is not (880901 or 880902 or 880903) || !IsPreset(tarRole)) return true;
+                __result = Task.FromResult(false);
+#else
                 if (vacatConfig?.VacatId is not (880901 or 880902 or 880903) || !IsPreset(tarRole)) return true;
                 __result = Task.CompletedTask;
+#endif
                 ExplainPreset();
                 return false;
             }

@@ -1,3 +1,19 @@
+#if DEP_CURRENT
+using System;
+using BusCombat;
+
+namespace ValennaBattle
+{
+    internal static class ValennaRuleWrapping
+    {
+        private static readonly BusRuleWrapping Wrapping = new BusRuleWrapping(ValennaInlineRules.Slot);
+        internal static bool IsMarked(string text) => BusRuleWrapping.IsMarked(text);
+        internal static string Unmark(string text) => BusRuleWrapping.Unmark(text);
+        internal static string MarkEnglish(string text) => Wrapping.MarkEnglish(text);
+        internal static string Wrap(string text, Func<string, int> lines) => Wrapping.Wrap(text, lines);
+    }
+}
+#else
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -97,3 +113,4 @@ namespace ValennaBattle
         }
     }
 }
+#endif

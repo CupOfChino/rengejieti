@@ -117,10 +117,10 @@
 | Boss 面板 | 以可控伙伴的面板为基准，最大生命 +80、意志 +100、护甲 +1。 |
 | Boss 预知眼 | 按当前在场的敌方人数计算。三人及以上闪避消耗 1 层、受到攻击伤害消耗 2 层；两人分别消耗 3 层；一人分别消耗 5 层。预知眼通常恢复 +10，过热期间沿用专属恢复流程。 |
 | Boss 弹药 | 每回合开始补充 5 发加速弹。 |
-| 调查员鲜血护盾 | 按入战时调查员人数分配。单人 300 层，双人每人 200 层，三人每人 150 层。回合开始恢复 5 层，上限 300。图标沿用原版「流血」。盾有剩余时，受到伤害的倍率在原版公式里减 50%，然后结算护甲。每层抵消 1 点结算伤害，超出盾量的部分扣生命。护甲 +1，攻击命中后下回合给目标施加 1 层束缚。护甲和束缚持续至战斗结束。 |
+| 调查员鲜血护盾 | 瓦伦希娜登场时按我方非召唤成员人数分配。单人 300 层。完整接待双人每人 250 层，三人每人 200 层。直接接待双人每人 200 层，三人每人 150 层。回合开始恢复 5 层，上限 300。图标沿用原版「流血」。原生减伤和护甲结算后，每层抵消 1 点伤害，超出盾量的部分扣生命。跳字显示扣盾前的结算伤害。护甲 +1，攻击命中后下回合给目标施加 1 层束缚。护甲和束缚持续至战斗结束。 |
 | 调查员主动闪避 | 使用原版战斗技能 10，按原版主手装备条件显示。 |
 
-入场录音 `9SV-BAT8-15` 已收录在 [voice-subtitles.json](../mods/boss战%20瓦伦希娜/resource/voice-subtitles.json)，对应 `resource/sound/技能音频/2阶段中 拇指子辈 无法战斗并独自战斗时.ogg`，开头是「别碍事，滚一边去！卢西奥……」。战场沿用 [ValennaBattleScene.cs](../mods/boss战%20瓦伦希娜/src/ValennaBattleScene.cs)。束缚使用茉莉 `880050` 的图标，减速和清理逻辑参考「可视化攻击目标」的 `JingJi.cs`。延迟施加复用 [ValennaNextRoundBuffs.cs](../mods/boss战%20瓦伦希娜/src/ValennaNextRoundBuffs.cs)。`BattleHelper.CalculationDamage` 读取护盾的原生受伤倍率，`BattleRole.SetDamage` 处理扣盾、跳字和接待继续的负面状态减伤。
+入场录音 `9SV-BAT8-15` 已收录在 [voice-subtitles.json](../mods/boss战%20瓦伦希娜/resource/voice-subtitles.json)，对应 `resource/sound/技能音频/2阶段中 拇指子辈 无法战斗并独自战斗时.ogg`，开头是「别碍事，滚一边去！卢西奥……」。战场沿用 [ValennaBattleScene.cs](../mods/boss战%20瓦伦希娜/src/ValennaBattleScene.cs)。束缚使用茉莉 `880050` 的图标，减速和清理逻辑参考「可视化攻击目标」的 `JingJi.cs`。延迟施加复用 [ValennaNextRoundBuffs.cs](../mods/boss战%20瓦伦希娜/src/ValennaNextRoundBuffs.cs)。`ValennaBossBattle.ReceptionDamage` 在 `BattleRole.SetDamage` 处理扣盾、跳字和接待继续的负面状态减伤。
 
 ### 「boss战——速战速决」
 

@@ -1,3 +1,4 @@
+#if !DEP_CURRENT
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -165,3 +166,4 @@ namespace ValennaBattle
         }
     }
 }
+#endif

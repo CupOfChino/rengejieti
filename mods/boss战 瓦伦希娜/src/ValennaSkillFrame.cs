@@ -1,3 +1,4 @@
+#if !DEP_CURRENT
 using System.Collections.Generic;
 using Game;
 using HarmonyLib;
@@ -46,7 +47,11 @@ namespace ValennaBattle
                 Hide(element.ImageSwitch_Bg.transform);
                 return;
             }
+#if DEP_CURRENT
+            bool selected = element.Image_Arrow != null && element.Image_Arrow.gameObject.activeSelf;
+#else
             bool selected = element.Image_ChooseFrame != null && element.Image_ChooseFrame.gameObject.activeSelf;
+#endif
             Show(element.ImageSwitch_Bg.transform, accent, level, selected, element.Masked);
         }
 
@@ -118,8 +123,21 @@ namespace ValennaBattle
         [HarmonyPatch(typeof(BattleSkillSelectElement), nameof(BattleSkillSelectElement.SetSkillElement))]
         private static class BindMenu
         {
+#if DEP_CURRENT
+            private static void Postfix(BattleSkillSelectElement __instance, ref System.Threading.Tasks.Task<bool> __result) =>
+                __result = AfterBinding(__result, __instance);
+
+            private static async System.Threading.Tasks.Task<bool> AfterBinding(System.Threading.Tasks.Task<bool> result,
+                BattleSkillSelectElement button)
+            {
+                bool bound = await result;
+                if (bound && button != null) SetMenuFrame(button);
+                return bound;
+            }
+#else
             // 原生异步方法先同步完成 Reset 和 SkillData 绑定，再等待添加按钮监听。
             private static void Postfix(BattleSkillSelectElement __instance) => SetMenuFrame(__instance);
+#endif
         }
 
         [HarmonyPatch(typeof(BattleSkillSelectElement), nameof(BattleSkillSelectElement.SetSelectState))]
@@ -240,3 +258,4 @@ namespace ValennaBattle
         }
     }
 }
+#endif

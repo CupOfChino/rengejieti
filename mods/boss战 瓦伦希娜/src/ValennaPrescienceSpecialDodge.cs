@@ -157,8 +157,14 @@ namespace ValennaBattle
             return IsThrowAction(action) || action.IsAttackAction || action.BattleSkillData?.Config?.NeedDamage == true;
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(DamageData), nameof(DamageData.Play),
+            new[] { typeof(BattleRole), typeof(List<BattleRole>), typeof(EventModifier), typeof(bool), typeof(bool),
+                typeof(Game.SkillData.BattleSkillData), typeof(IReadOnlyList<BattleRole>), typeof(EventModifier), typeof(EventModifier), typeof(EventModifier), typeof(IReadOnlyList<BattleRole>) })]
+#else
         [HarmonyPatch(typeof(DamageData), nameof(DamageData.Play),
             new[] { typeof(BattleRole), typeof(List<BattleRole>), typeof(EventModifier), typeof(bool), typeof(bool) })]
+#endif
         private static class PreserveDodgeCallback
         {
             private static void Prefix(BattleRole __0, List<BattleRole> __1, ref EventModifier __2)
@@ -216,7 +222,11 @@ namespace ValennaBattle
 
             var dice = new DiceResultData
             {
+#if DEP_CURRENT
+                Key = defender.Key,
+#else
                 Role = defender,
+#endif
                 CheckType = EDiceValueType.ExtraAttr,
                 CheckId = (int)ERoleExtraAttribute.Dodge,
                 OriginExtraAttr = ERoleExtraAttribute.Dodge,
@@ -264,7 +274,11 @@ namespace ValennaBattle
                 return;
             }
 
+#if DEP_CURRENT
+            var batch = dice.ConvertAll(roll => new BattleDiceData(isEnemyDice: true, targetData: roll));
+#else
             var batch = dice.ConvertAll(roll => new BattleDiceData(isEnemy: true, target: roll));
+#endif
             await panel.CreateDiceElement(batch);
             foreach (DiceResultData roll in dice) panel.RemoveDiceElement(null, roll.Role);
         }
@@ -345,9 +359,15 @@ namespace ValennaBattle
             private static BattleActiveBehaviorData _resume;
 
             [HarmonyPriority(Priority.First)]
+#if DEP_CURRENT
+            private static bool Prefix(BattleActiveBehaviorData __instance, EDiceResult __0, List<BattleRole> __1,
+                bool __2, bool __3, UnityAction __4, bool __5, ParamTransmitionData __6, bool __7,
+                List<BattleAttackTargetRoute> __8, bool __9, List<DiceResultData> ____targetDices, ref Task __result)
+#else
             private static bool Prefix(BattleActiveBehaviorData __instance, EDiceResult __0, List<BattleRole> __1,
                 bool __2, bool __3, UnityAction __4, bool __5, ParamTransmitionData __6, bool __7,
                 List<DiceResultData> ____targetDices, ref Task __result)
+#endif
             {
                 if (ReferenceEquals(_resume, __instance))
                 {
@@ -378,13 +398,21 @@ namespace ValennaBattle
                 }
 
                 if (candidates.Count == 0 && SpecialEffects.Value?.Action != __instance) return true;
+#if DEP_CURRENT
+                __result = ResolveAction(watch, __0, __1, candidates, __2, __3, __4, __5, __6, __7, __8, __9);
+#else
                 __result = ResolveAction(watch, __0, __1, candidates, __2, __3, __4, __5, __6, __7);
+#endif
                 return false;
             }
 
             private static async Task ResolveAction(IncomingAttack watch, EDiceResult result, List<BattleRole> targets,
                 List<BattleRole> candidates, bool offhand, bool aoe, UnityAction callback, bool pursue,
+#if DEP_CURRENT
+                ParamTransmitionData data, bool ignorePursue, List<BattleAttackTargetRoute> routes, bool noRoll)
+#else
                 ParamTransmitionData data, bool ignorePursue)
+#endif
             {
                 BattleActiveBehaviorData action = watch.Action;
                 var effects = new SpecialDodgeEffects { Action = action };
@@ -409,7 +437,11 @@ namespace ValennaBattle
                 SpecialEffects.Value = effects.Evaded.Count > 0 ? effects : null;
                 _resume = action;
                 // 保留原版结算列表，发射扣弹、投掷消耗和施法者效果仍走原入口。
+#if DEP_CURRENT
+                try { resolution = action.ActionEffectProcess(result, targets, offhand, aoe, callback, pursue, data, ignorePursue, routes, noRoll); }
+#else
                 try { resolution = action.ActionEffectProcess(result, targets, offhand, aoe, callback, pursue, data, ignorePursue); }
+#endif
                 finally
                 {
                     _resume = null;
@@ -495,9 +527,15 @@ namespace ValennaBattle
             private static BattleRole _resume;
 
             [HarmonyPriority(Priority.First)]
+#if DEP_CURRENT
+            private static bool Prefix(BattleRole __instance, BattleRole __0, int __1, DamageData __2,
+                DamageAdditionalData __3, DamageSourceRecord __4, BattleSkillEffectLogData __5, UnityAction __6,
+                BattleSettlementContext __7, int __8, bool __9, ref Task __result)
+#else
             private static bool Prefix(BattleRole __instance, BattleRole __0, int __1, DamageData __2,
                 DamageAdditionalData __3, DamageSourceRecord __4, BattleSkillEffectLogData __5, UnityAction __6,
                 ref Task __result)
+#endif
             {
                 if (ReferenceEquals(_resume, __instance))
                 {
@@ -522,13 +560,22 @@ namespace ValennaBattle
                     scripted?.BreakChain(__instance);
                     return true;
                 }
+#if DEP_CURRENT
+                __result = ResolveContact(__instance, __0, __1, __2, __3, __4, __5, __6, scripted, __7, __8, __9);
+#else
                 __result = ResolveContact(__instance, __0, __1, __2, __3, __4, __5, __6, scripted);
+#endif
                 return false;
             }
 
             private static async Task ResolveContact(BattleRole defender, BattleRole attacker, int damage,
                 DamageData damageData, DamageAdditionalData additional, DamageSourceRecord source,
+#if DEP_CURRENT
+                BattleSkillEffectLogData log, UnityAction callback, ScriptedHit scripted,
+                BattleSettlementContext context, int skillId, bool monsterSkill)
+#else
                 BattleSkillEffectLogData log, UnityAction callback, ScriptedHit scripted)
+#endif
             {
                 BattleFightContent fight = BattleHelper.FightContent;
                 ScriptedHit previous = ScriptedDamage.Value;
@@ -552,7 +599,11 @@ namespace ValennaBattle
                     scripted?.BreakChain(defender);
                     Task resolution;
                     _resume = defender;
+#if DEP_CURRENT
+                    try { resolution = defender.OnHit(attacker, damage, damageData, additional, source, log, callback, context, skillId, monsterSkill); }
+#else
                     try { resolution = defender.OnHit(attacker, damage, damageData, additional, source, log, callback); }
+#endif
                     finally { _resume = null; }
                     await resolution;
                 }

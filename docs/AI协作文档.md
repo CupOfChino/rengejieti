@@ -235,7 +235,7 @@ Steamworks.NET 控制台上传器：先修正 `Uploader`（合法 JSON、FileId 
 - Harmony 扫描补丁类时会识别 `Prepare`、`Cleanup` 等方法名。异步辅助方法使用描述用途的名称，例如 `PrepareReception`，以免在 `PatchAll` 阶段被当作生命周期方法调用。
 - 文字房里的商店要配置可读取的 `RoleImgReference`。参见工坊 `3252047536` 的文字房 `AGEERJIUDIAN` 与「欧吉的黑点」商店。展示图为空时，原生开店会试图设置探索摄像机跟随，在文字房触发空引用并停在黑幕。拇指大厅用同一张原图登记剧本封面、文字场景图和商店展示图。
 - 瓦伦希娜新增或复制的装备、状态和特质说明统一沿用中英文规则染色及状态图标。先生成全部原始规则，再执行 `Format-ValennaRules` 和双语生成。复制已经带数量排版标记的旧文本后再拼规则会漏掉新段的染色。检查触发标签的颜色、状态关键词、`BuffsLink` 和 `ValennaRuleVisuals.cs` 的图标映射，并覆盖物品面板和使用说明。
-- `ValennaBossBattle.StartBoss` 在 Boss 入场时按当前己方阵容统一发放鲜血护盾和安瓿。随队角色可使用普通 `NpcRoleData`，按角色类型白名单会漏发。用原版 `IsSummonRole` 排除召唤单位，例子是纳克亚之珠 `Item/10215` 经 `Buff/341` 召出的蜘蛛。召唤单位不计入开场护盾层数。护盾用原版 `CalculationDamage` 的受伤倍率在护甲前结算，`BattleRole.SetDamage` 按结算值扣盾和跳字。束缚说明图标从副本备用状态 `885205` 取图，该图沿用茉莉的束缚资源。查主动闪避是否可见时，先看原生战斗技能 10 的主手装备 `ShowCheck`。
+- `ValennaBossBattle.StartBoss` 在 Boss 入场时按当前己方阵容统一发放鲜血护盾和安瓿。随队角色可使用普通 `NpcRoleData`，按角色类型白名单会漏发。用原版 `IsSummonRole` 排除召唤单位，例子是纳克亚之珠 `Item/10215` 经 `Buff/341` 召出的蜘蛛。召唤单位不计入开场护盾层数。鲜血护盾 885204 保留护甲 +1，取消额外的百分比减伤。`BattleRole.SetDamage` 在原生减伤和护甲结算后逐点扣盾。正式版 `OnHitCore` 传入 `playAnim=false, showChangeTip=true`，跳字只看第三个参数。全挡时手动显示一次，穿盾用 `DeferredDamageNumbers.ReplaceNext` 把溢出扣血数字替换为总伤害。检查 10 伤害打在 6 层盾上应只跳 10，扣 4 HP。束缚说明图标从副本备用状态 `885205` 取图，该图沿用茉莉的束缚资源。查主动闪避是否可见时，先看原生战斗技能 10 的主手装备 `ShowCheck`。
 - 接待的安瓿 `885207` 全队共用 3 层。优先从游戏状态表加载，工坊表未登记时再从该模组的配置文件补载。安瓿图标的资源键为 `valenna_ampule_icon`，中性状态由 `ValennaNextRoundBuffs.HudBuffs` 置于战斗状态栏首位。排查漏发或用量时查插件日志的「接待鲜血护盾」与「接待安瓿」。原版 `SetLiftState` 即将因生命值归零写入重伤或死亡时，先扣共享层数，再恢复满血和开战护盾层数。重开及战斗结束时随护盾清除。Boss 预知眼受击统一扣 5 层，辅助闪避按在场敌人数分别扣 5、3、1 层。
 - Boss 角色表 `Charator/885201` 已计入额外 100 点意志。原版 `RoleData._LimitAttrRange` 将人类意志上限设为 90，并截断已写入的基础值。`ValennaBossBattle.RaiseBossWillpowerLimit` 在角色初始化时只给这个角色的意志上限加 100，并在新范围内重新写入角色表数值。
 - 共享束缚是「可视化攻击目标」的 `880050`。`JingJi.SyncShufuSpeed` 按来源键替换本状态的速度扣减，原生 `BuffData.RemoveBuff` 清除该键。原生 `ChangeAttr` 默认忽略来源键，使用它时若不启用来源跟踪，连续叠层及回合刷新会累加扣减并残留到下一轮。
@@ -1266,6 +1266,7 @@ num += OffHandWeapon.ExtraContinuousAttackCount.Value + OffHandWeapon.ExtraConti
 - 伙伴资料与装备风味用桌面 `111]/卡14-瓦伦娜.md`。战斗数值以玩家确认的游戏版为准。解象和处置使用时各给 3 层呼吸法。预知眼与技艺的闪避回理智分别计数，技艺每战最多两次。七招效果在 `StrikeResolution.cs`，装备与补弹在 `ValennaEquipmentRules.cs`，分段时序仍由 `StrikeProfiles.cs` 控制。原生联合技能配置只能填两个探索技能，解鹿和解象在构造主动骰时取斗殴技能值与 DEX 属性值，依原生联合公式相加并按主技能上下限截取。
 - 构建入口为模组 `tools/build_presentation.ps1`、`build_data.ps1`、`build.ps1` 和 `test_install.ps1`。铳剑、切斩刀由原武器图等比缩小，独立头像和四件装备图标的源文件在 `resource/装备与头像`。「狩猎目标」状态图和战场双剑分别由图标资源与 `ValennaHunt.cs` 管理。
 - 接待 Boss 的「狩猎目标」由 `ValennaHunt.cs` 随战斗保存，自定义背景的 `NextRoundBuffs.cs` 把标记合入战斗 HUD。不要放进原版角色 Buff 列表或走 `AddBuff`，否则工坊技能可拦截、净化或反弹。伙伴施放仍走普通状态 885139，伙伴和 Boss 瓦伦希娜都从可标记对象中排除。校验应覆盖处置对有效猎物的保底命中、无有效猎物时按钮置灰，以及重开后重新选标。
+- 师徒技能音效在 `PartnerAttackHand` 发牌和 `ValennaBossBattle` 排招后，由 `StrikeAudio.PrepareSkill` 逐帧预备固定音轨。解码与调速结果按路径、文件修改时间和速度在单场内复用，缓存上限按 PCM 估算为 32 MiB。随机组只在出招时抽取。战斗结束、重开和插件退出均释放缓存。诊断接待卡顿先区分普通伤害日志与异常栈，屋顶与师徒两场共用框架 `BusApi.cs` 的 `ReceptionPresentation` 处理空特效和普通结算日志。
 - 本地音效编辑器可在同一秒叠放多条音效并分别调音量。「演示音效」标题下的「保存技能音效」同步 `resource/skill-audio/<技能ID>.json`，`StrikeAudio.cs` 在下次使用技能时读取。同一套分镜时间用于编辑器和游戏。维护技能 ID 或音频路径时同时核对编辑器、运行时与安装脚本。[编辑器音效操作](../tools/vfx-editor/Agent自查指南.md#配置演示音效)
 
 - 瓦伦希娜「解鹿」885126 的两句台词在 `resource/skill-audio/885126.json` 合为一条，和旧短语气词在组 1 随机二选一。完整句按 1.2 倍速随拔剑起声，首个 `StrikeSequence.Animate` 自动推进第 0 帧。保持回位时长固定，让 `FinishAudioTail` 接管尾音和字幕。检查正常结束与末击击倒两条路径，卢西奥「解鹿」885304 单独处理。

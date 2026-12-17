@@ -636,7 +636,11 @@ namespace ValennaBattle
         {
             foreach (string key in keys)
             {
+#if DEP_CURRENT
+                if (model.SpriteAnim?.CheckExitAnim(key) != true) continue;
+#else
                 if (!model.CheckSpriteAnimExist(key)) continue;
+#endif
                 SpriteRenderer body = model.SpriteRender;
                 body.flipX = Vector3.Dot(body.transform.TransformVector(Vector3.right), direction) > 0f;
                 float duration = model.PlaySpriteAnim(key, StrikeProfiles.PlaybackRate);

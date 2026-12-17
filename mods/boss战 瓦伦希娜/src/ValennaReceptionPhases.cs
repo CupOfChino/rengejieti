@@ -130,7 +130,11 @@ namespace ValennaBattle
                 _ = WarmReinforcement(fight, state);
                 await LucioShows.BindSkills(role);
                 int max = role.Data.Hp.MaxValue;
+#if DEP_CURRENT
+                await role.Data.AddHpBottomLimit((max + 1) / 2, HalfHealthKey);
+#else
                 role.Data.AddHpBottomLimit((max + 1) / 2, HalfHealthKey);
+#endif
                 int loss = max - (int)(max * 4L / 5);
                 await role.Data.ChangeAttr(true, new ChangeAttrData(ERoleExtraAttribute.CurrentHp, (-loss).ToString()),
                     playAnim: false, showChangeTip: false);
@@ -151,7 +155,11 @@ namespace ValennaBattle
             try
             {
                 await new UnityEngine.WaitForEndOfFrame();
+#if DEP_CURRENT
+                var resources = Singleton<ResManager>.Instance.Data;
+#else
                 var resources = Singleton<ResManager>.Instance;
+#endif
                 var npc = resources.CharaFactory.Find(ValennaBossEncounter.BossId);
                 var model = npc == null ? null : resources.RoleModelFactory.Find(npc.RoleModeName);
                 if (model == null) return;
@@ -176,21 +184,37 @@ namespace ValennaBattle
         {
             private static void Postfix(RoleData __instance, ChangeAttrData __1, ref Task __result)
             {
-                if (__1?.RoleExAttr?.Type == ERoleExtraAttribute.CurrentHp && __instance.ConfigId == ValennaBossEncounter.LucioBossId &&
-                    __instance.HpBottomLimit?.SourceKey == HalfHealthKey)
-                    __result = Observe(__result, __instance);
+                if (__instance.ConfigId != ValennaBossEncounter.LucioBossId || __1 == null) return;
+                // 正式版构造单条扣血时也写入 RoleExAttrs，单数字段可能保持默认值。
+                bool hpChanged = __1.RoleExAttr?.Type == ERoleExtraAttribute.CurrentHp;
+#if DEP_CURRENT
+                hpChanged |= __1.RoleExAttrs?.Exists(item => item?.Type == ERoleExtraAttribute.CurrentHp) == true;
+#endif
+                if (hpChanged) __result = Observe(__result, __instance);
             }
             private static async Task Observe(Task original, RoleData data)
             {
                 await original;
                 var state = FindEncounter();
                 if (state?.Lucio?.Data == data && !state.Joined && state.PendingRound < 0 &&
-                    data.HpBottomLimit?.SourceKey == HalfHealthKey && data.Hp.Value <= data.HpBottomLimit.BottomValue)
+                    ReachedHalfHealth(data))
                 {
                     state.PendingRound = BattleHelper.FightContent.Round;
                     ValennaPlugin.Instance.Report("苦战：卢西奥达到半血，瓦伦希娜将在下一回合登场。");
                 }
             }
+        }
+
+        private static bool ReachedHalfHealth(RoleData data)
+        {
+            var limit = data?.HpBottomLimit;
+            if (limit == null) return false;
+#if DEP_CURRENT
+            // 正式版允许多个锁血来源并存。这里只认本次接待设置的半血值。
+            if (limit.SourceValues != null && limit.SourceValues.TryGetValue(HalfHealthKey, out int own))
+                return own > 0 && data.GetRoleExtraAttrValue(ERoleExtraAttribute.CurrentHp) <= own;
+#endif
+            return limit.SourceKey == HalfHealthKey && data.Hp.Value <= limit.BottomValue;
         }
 
         [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.OnHit))]
@@ -223,7 +247,15 @@ namespace ValennaBattle
                         ValennaEventAudio.PlayTransition(true, () => state.Boss);
                     return true;
                 }
+#if DEP_CURRENT
+                // 批量结算可能到帧末才写回体力。在进入新回合、发槽排招前再核对一次。
+                if (state.PendingRound < 0 && state.Started && __instance.Round > 1 && ReachedHalfHealth(state.Lucio?.Data))
+                    state.PendingRound = __instance.Round - 1;
+#endif
                 if (state.PendingRound < 0 || __instance.Round <= state.PendingRound) return true;
+#if DEP_CURRENT
+                if (!CoreHelper.IsServerOrSingle || !IsCurrent(__instance, state)) return true;
+#endif
                 if (state.Joining) { __result = state.JoinTask; return false; }
                 state.Joining = true;
                 ValennaEventAudio.PlayTransition(false, () => state.Boss);
@@ -231,33 +263,132 @@ namespace ValennaBattle
                 return false;
             }
 
+            private static bool IsCurrent(BattleFightContent fight, Encounter state) =>
+                !fight.IsFightOver && !fight.IsRestartBattleBreak && !fight.IsGiveUpBattleBreak &&
+                ReferenceEquals(BattleHelper.FightContent, fight) &&
+                Encounters.TryGetValue(fight, out var current) && ReferenceEquals(current, state);
+
+#if DEP_CURRENT
+            // AddRoleToCurrentWaveEnemies 只登记敌方列表。SetRole 会按角色的 BattleRecordKey 查房间。
+            // 这个原生方法仅登记战斗归属及同步字段，不会把父辈加入召唤物列表。
+            private static readonly System.Reflection.MethodInfo AttachRole = AccessTools.Method(
+                typeof(BattleFightContent), "TryAttachSummonRoleToBattleOnAuthority",
+                new[] { typeof(BattleRole), typeof(string) });
+
+            private static void BindToBattle(BattleFightContent fight, BattleNpcRole boss)
+            {
+                if (string.IsNullOrEmpty(fight.Key) || fight.Room == null ||
+                    !ReferenceEquals(CoreHelper.GetFightContent(fight.Key), fight) ||
+                    !CoreHelper.NpcRoleInfos.TryGetValue(boss.Key, out var registered) || !ReferenceEquals(registered, boss))
+                    throw new InvalidOperationException("当前战斗或增援角色未登记。");
+                if (boss.BattleRecordKey != fight.Key &&
+                    AttachRole?.Invoke(fight, new object[] { boss, "ValennaReception" }) is not true)
+                    throw new InvalidOperationException("无法为拇指父辈登记战斗归属。");
+                if (!ReferenceEquals(CoreHelper.GetFightContentRoom(boss.Key), fight.Room))
+                    throw new InvalidOperationException("拇指父辈的战斗房间与接待不一致。");
+            }
+
+            private static async Task<BattleNpcRole> PlaceReinforcement(BattleFightContent fight, Encounter state)
+            {
+                var boss = state.ArrivingBoss;
+                if (boss == null)
+                {
+                    await fight.Room.AddBattleNpc(ValennaBossEncounter.BossId, npc => boss = npc);
+                    if (!IsCurrent(fight, state)) return null;
+                    state.ArrivingBoss = boss ?? throw new InvalidOperationException("未创建拇指父辈。");
+                }
+                BindToBattle(fight, boss);
+                if (boss.Model == null || boss.Model.MapModel == null)
+                    throw new InvalidOperationException("拇指父辈的摆位模型尚未就绪。");
+                int first = BattleFightContent.MAX_ONE_SIDE_ROLE_COUNT;
+                if (!fight.CurWaveEnemies.Contains(boss))
+                {
+                    int pos = Enumerable.Range(first, first).First(p => !fight.CurWaveEnemies.Any(r => r.PositionInBattle == p));
+                    await boss.Model.MapModel.SetActive(active: false);
+                    if (!IsCurrent(fight, state)) return null;
+                    await fight.AddRoleToCurrentWaveEnemies(boss, pos, isTempRole: true);
+                }
+                else
+                {
+                    // 上次若在写入波次之后、摆位完成之前取消，复用同一名增援。
+                    if (fight.Room.RoomEntity is MOD_Entity_BattleRoom arena)
+                        await arena.SetRole(boss.Model, false, boss.PositionInBattle - first, fight.CurWaveEnemies.Count);
+                    else if (fight.Room.RoomEntity is MOD_Entity_ExploreRoom room)
+                        await room.SetRole(boss, false, boss.PositionInBattle - first, fight.CurWaveEnemies.Count);
+                    if (!IsCurrent(fight, state)) return null;
+                    await fight.UpdateEnemiesPos();
+                    if (!IsCurrent(fight, state)) return null;
+                    await fight.TriggerEnemyAddedInBattle(boss);
+                }
+                return IsCurrent(fight, state) ? boss : null;
+            }
+#endif
+
             private static async Task JoinAndPrepare(BattleFightContent fight, Encounter state)
             {
+                try
+                {
+                    await Join(fight, state);
+                }
+                catch (Exception error)
+                {
+                    if (!IsCurrent(fight, state)) return;
+                    // 不让同一轮再次拦截，也不让已取消的 JoinTask 阻塞后续每一轮。
+                    state.PendingRound = fight.Round;
+                    ValennaPlugin.Instance.Warn($"苦战：第 {fight.Round} 回合增援异常，已加入={state.Joined}，恢复回合准备。{error}");
+                }
+                finally { state.Joining = false; }
+                if (IsCurrent(fight, state)) await fight.EnterPhase(EFightPhase.PreprepareStage);
+            }
+
+            private static async Task Join(BattleFightContent fight, Encounter state)
+            {
+#if DEP_CURRENT
+                var boss = await PlaceReinforcement(fight, state);
+                if (boss == null) return;
+#else
                 int pos = Enumerable.Range(BattleFightContent.MAX_ONE_SIDE_ROLE_COUNT, BattleFightContent.MAX_ONE_SIDE_ROLE_COUNT)
                     .First(p => !fight.CurWaveEnemies.Any(r => r.PositionInBattle == p));
                 BattleNpcRole boss = null;
                 await BattleHelper.WorldContent.CurrentActiveRoom.AddBattleNpc(ValennaBossEncounter.BossId, npc => boss = npc);
                 if (boss == null) throw new InvalidOperationException("拇指父辈角色表未能创建战斗角色。");
                 // 原生增援将新建 NPC 记入 TmpEnemies，以便重开或离场时回收地图模型。
-                await boss.Model.MapModel.SetActive(active: false);
+                if (boss.Model?.MapModel != null) await boss.Model.MapModel.SetActive(active: false);
                 await fight.AddRoleToCurrentWaveEnemies(boss, pos, isTempRole: true);
+#endif
                 if (!fight.CurWaveEnemies.Contains(boss)) throw new InvalidOperationException("拇指父辈未能加入当前战场。");
+#if DEP_CURRENT
+                state.ArrivingBoss = null;
+#endif
                 state.Boss = boss;
                 state.Joined = true;
                 CaptureFatherSlots(fight, state, atEntry: true);
                 ValennaReceptionMusic.Join(fight);
+#if DEP_CURRENT
+                await state.Lucio.Data.RemoveHpBottomLimit(HalfHealthKey);
+                if (!IsCurrent(fight, state)) return;
+#else
                 state.Lucio.Data.RemoveHpBottomLimit();
+#endif
                 // 原生增援只把新角色移到多人阵型。原有卢西奥也要从单人锚点移到同一套阵型。
                 int index = state.Lucio.PositionInBattle - BattleFightContent.MAX_ONE_SIDE_ROLE_COUNT;
                 if (fight.Room.RoomEntity is MOD_Entity_BattleRoom arena)
+#if DEP_CURRENT
+                    await arena.SetRole(state.Lucio.Model, false, index, fight.CurWaveEnemies.Count);
+#else
                     await arena.SetRole(state.Lucio, false, index, fight.CurWaveEnemies.Count);
+#endif
                 else if (fight.Room.RoomEntity is MOD_Entity_ExploreRoom room)
                     await room.SetRole(state.Lucio, false, index, fight.CurWaveEnemies.Count);
+                if (!IsCurrent(fight, state)) return;
                 await boss.TriggerBuffs(EBuffTriggerType.BeforeBattleStart);
+                if (!IsCurrent(fight, state)) return;
                 await boss.TriggerBuffs(EBuffTriggerType.BattleStart);
+                if (!IsCurrent(fight, state)) return;
                 await boss.OnBattleFirstRound();
+                if (!IsCurrent(fight, state)) return;
                 await LucioGuard.GrantLayers(state.Lucio, LucioGuard.ProtectionBuff, 2);
-                await fight.EnterPhase(EFightPhase.PreprepareStage);
+                ValennaPlugin.Instance.Report($"苦战：第 {fight.Round} 回合瓦伦希娜已加入接待，卢西奥半血锁解除。");
             }
         }
 

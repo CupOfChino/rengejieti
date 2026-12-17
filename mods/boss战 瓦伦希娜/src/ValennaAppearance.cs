@@ -63,34 +63,63 @@ namespace ValennaBattle
             return body.transform.TransformPoint(position);
         }
 
-        [HarmonyPatch(typeof(ResourceLibraryData), nameof(ResourceLibraryData._LoadResByExtra))]
-        private static class SpriteImport
+#if DEP_CURRENT
+        // 正式版 GetRes 直接走 LoadExternalResourceAsync，在它返回前已经共享并缓存精灵。
+        // 在下载或本地 RTE 解码完成时校准一次，避免缓存里保留已销毁的原生 64 PPU 帧。
+        [HarmonyPatch(typeof(ResourceLibraryData), nameof(ResourceLibraryData._LoadResByRTE),
+            new[] { typeof(ResourceData), typeof(int) })]
+        private static class LocalSpriteImport
         {
-            private static void Postfix(ResourceData __0, int __1, ref Task<object> __result)
-            {
-                if (__0 == null || string.IsNullOrEmpty(__0.Key)) return;
-                if (__1 == (int)ETextureReferenceType.RoleModelAnim && Poses.TryGetValue(__0.Key, out ValennaPose pose))
-                    __result = ApplyLayout(__result, pose);
-            }
-
-            private static async Task<object> ApplyLayout(Task<object> load, ValennaPose pose)
-            {
-                object result = await load;
-                if (!(result is Sprite sprite) || sprite == null) return result;
-
-                Rect rect = sprite.rect;
-                var pivot = new Vector2(pose.FootX / rect.width, 1f - pose.FootY / rect.height);
-                Sprite laidOut = Sprite.Create(sprite.texture, rect, pivot, PosePixelsPerUnit, 0, SpriteMeshType.FullRect);
-                if (laidOut == null) return result;
-                laidOut.name = pose.Key;
-                laidOut.texture.filterMode = FilterMode.Bilinear;
-                Object.Destroy(sprite);
-                return laidOut;
-            }
+            private static void Postfix(ResourceData __0, int __1, ref Task<object> __result) =>
+                ImportPose(__0, __1, ref __result);
         }
 
+        [HarmonyPatch(typeof(ResourceLibraryData), "DownloadExternalResource",
+            new[] { typeof(ResourceData), typeof(int), typeof(string) })]
+#else
+        [HarmonyPatch(typeof(ResourceLibraryData), nameof(ResourceLibraryData._LoadResByExtra))]
+#endif
+        private static class SpriteImport
+        {
+            private static void Postfix(ResourceData __0, int __1, ref Task<object> __result) =>
+                ImportPose(__0, __1, ref __result);
+        }
+
+        private static void ImportPose(ResourceData data, int contentType, ref Task<object> load)
+        {
+            if (contentType != (int)ETextureReferenceType.RoleModelAnim || string.IsNullOrEmpty(data?.Key) || load == null)
+                return;
+            Vector2 foot;
+            if (Poses.TryGetValue(data.Key, out ValennaPose pose))
+                foot = new Vector2(pose.FootX, pose.FootY);
+            else if (!LucioShows.TryGetPoseFoot(data.Key, out foot))
+                return;
+            load = ApplyLayout(load, data.Key, foot);
+        }
+
+        private static async Task<object> ApplyLayout(Task<object> load, string key, Vector2 foot)
+        {
+            object result = await load;
+            if (!(result is Sprite sprite) || sprite == null) return result;
+
+            Rect rect = sprite.rect;
+            var pivot = new Vector2(foot.x / rect.width, 1f - foot.y / rect.height);
+            Sprite laidOut = Sprite.Create(sprite.texture, rect, pivot, PosePixelsPerUnit, 0, SpriteMeshType.FullRect);
+            if (laidOut == null) return result;
+            laidOut.name = key;
+            laidOut.texture.filterMode = FilterMode.Bilinear;
+            Object.Destroy(sprite);
+            return laidOut;
+        }
+
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(PlaySpriteAnimation), nameof(PlaySpriteAnimation.Play),
+            new[] { typeof(string), typeof(float),
+                typeof(bool?), typeof(bool) })]
+#else
         [HarmonyPatch(typeof(PlaySpriteAnimation), nameof(PlaySpriteAnimation.Play),
             new[] { typeof(string), typeof(float) })]
+#endif
         private static class KeepPoseInterval
         {
             private static void Prefix(PlaySpriteAnimation __instance, string __0, out float __state)
@@ -145,7 +174,12 @@ namespace ValennaBattle
             data != null && (data.Custom_RoleModelName == ModelKey ||
                 (body.sprite != null && Poses.ContainsKey(body.sprite.name)));
 
+#if DEP_CURRENT
+        // 原生同步和回放均在本机播放 Hit，发起 PlayHit 的入口可能被跳过。
+        [HarmonyPatch(typeof(RoleModel), "PlayHitLocal")]
+#else
         [HarmonyPatch(typeof(RoleModel), nameof(RoleModel.PlayHit))]
+#endif
         private static class HitReaction
         {
             private const string HitPose = "gethit";
@@ -185,14 +219,27 @@ namespace ValennaBattle
             }
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(MOD_Entity_BattleRoom), nameof(MOD_Entity_BattleRoom.SetRole),
+            new[] { typeof(RoleModel), typeof(bool), typeof(int), typeof(int), typeof(bool) })]
+#else
         [HarmonyPatch(typeof(MOD_Entity_BattleRoom), nameof(MOD_Entity_BattleRoom.SetRole),
             new[] { typeof(BattleRole), typeof(bool), typeof(int), typeof(int) })]
+#endif
         private static class PlaceAlly
         {
+#if DEP_CURRENT
+            private static void Postfix(RoleModel __0, bool __1, ref Task __result)
+#else
             private static void Postfix(BattleRole __0, bool __1, ref Task __result)
+#endif
             {
                 if (__1 && __0 != null)
+#if DEP_CURRENT
+                    __result = FaceAfterPlacement(__result, __0.Role);
+#else
                     __result = FaceAfterPlacement(__result, __0);
+#endif
             }
 
             private static async Task FaceAfterPlacement(Task original, BattleRole role)

@@ -12,7 +12,6 @@ using HarmonyLib;
 using MOD;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
-using Object = UnityEngine.Object;
 
 namespace ValennaBattle
 {
@@ -24,7 +23,6 @@ namespace ValennaBattle
         internal const string ModelKey = "lucio_partner_model";
         internal const string ReadyBreathPrefix = PosePrefix + "ready_breath_";
         private const string ReadyIdle = "lucio_duel_ready";
-        private const float PixelsPerUnit = 550f;
         private const float FramesPerSecond = 30f;
         internal const float PlaybackSpeed = 1.25f;
         internal const float PlaybackFramesPerSecond = FramesPerSecond * PlaybackSpeed;
@@ -45,7 +43,11 @@ namespace ValennaBattle
         }
 
         internal static bool IsPartner(BattleRole role) => role?.Data is RoleData data &&
+#if DEP_CURRENT
+            (data is PartnerRoleData partner && partner.ConfigId == PartnerId ||
+#else
             (data is PartnerRoleData partner && partner.PartnerId == PartnerId ||
+#endif
              data.ConfigId == PartnerId && data.ConfigData is PartnerData);
 
         internal static bool IsFighter(BattleRole role) => IsPartner(role) || ValennaBossEncounter.IsLucio(role);
@@ -69,7 +71,11 @@ namespace ValennaBattle
                 RoleModel model = role.Model;
                 string animation = model.SpriteAnim?.CurrentPlayAnimKey;
                 if (animation != "idle" && animation != "battle_idle" && animation != ReadyIdle) continue;
+#if DEP_CURRENT
+                if (model.SpriteAnim?.CheckExitAnim(ReadyIdle) != true) continue;
+#else
                 if (!model.CheckSpriteAnimExist(ReadyIdle)) continue;
+#endif
 
                 BattleRole target = LucioActions.ReadyTarget(fight, role);
                 if (target?.Model == null || !PartnerAttackHand.HasDeer(fight, role))
@@ -135,8 +141,13 @@ namespace ValennaBattle
             {
                 var library = role.Data.BattleSkills;
                 var skill = library.Find(entry => entry?.Id == id);
+#if DEP_CURRENT
+                if (skill == null) await role.Data.AddBattleSkill(id, false, new System.Collections.Generic.List<string> { "lucio_companion_skills" });
+                else if (skill.Config == null) skill.Reload(role.Key);
+#else
                 if (skill == null) await role.AddBattleSkill(id, false, "lucio_companion_skills");
                 else if (skill.Config == null) skill.Reload(role);
+#endif
                 if (library.Exists(entry => entry?.Id == id && entry.Config != null)) available++;
             }
             ValennaPlugin.Instance.Report($"卢西奥伙伴技能已就绪 {available}/6");
@@ -149,32 +160,17 @@ namespace ValennaBattle
             return JObject.Parse(reader.ReadToEnd());
         }
 
-        [HarmonyPatch(typeof(ResourceLibraryData), nameof(ResourceLibraryData._LoadResByExtra))]
-        private static class PoseImport
+        internal static bool TryGetPoseFoot(string key, out Vector2 foot)
         {
-            private static void Postfix(ResourceData __0, int __1, ref Task<object> __result)
-            {
-                if (__1 != (int)ETextureReferenceType.RoleModelAnim ||
-                    __0?.Key?.StartsWith(PosePrefix, StringComparison.Ordinal) != true) return;
-                string pose = __0.Key.StartsWith(ReadyBreathPrefix, StringComparison.Ordinal) ? "skill3_3" :
-                    __0.Key.StartsWith(IdleBreathPrefix, StringComparison.Ordinal) ? "idle" :
-                    __0.Key.Substring(PosePrefix.Length);
-                var pivot = Definition.Value["poses"][pose];
-                if (pivot != null) __result = ApplyPivot(__result, __0.Key, (float)pivot[0], (float)pivot[1]);
-            }
-
-            private static async Task<object> ApplyPivot(Task<object> original, string key, float x, float y)
-            {
-                object value = await original;
-                if (!(value is Sprite sprite) || sprite == null) return value;
-                Rect rect = sprite.rect;
-                var pivot = new Vector2(x / rect.width, 1f - y / rect.height);
-                var result = Sprite.Create(sprite.texture, rect, pivot, PixelsPerUnit, 0, SpriteMeshType.FullRect);
-                result.name = key;
-                result.texture.filterMode = FilterMode.Bilinear;
-                Object.Destroy(sprite);
-                return result;
-            }
+            foot = default;
+            if (!key.StartsWith(PosePrefix, StringComparison.Ordinal)) return false;
+            string pose = key.StartsWith(ReadyBreathPrefix, StringComparison.Ordinal) ? "skill3_3" :
+                key.StartsWith(IdleBreathPrefix, StringComparison.Ordinal) ? "idle" :
+                key.Substring(PosePrefix.Length);
+            var pivot = Definition.Value["poses"][pose];
+            if (pivot == null) return false;
+            foot = new Vector2((float)pivot[0], (float)pivot[1]);
+            return true;
         }
 
         internal static async Task PlayCounter(BattleRole actor, BattleRole target, bool weakened)

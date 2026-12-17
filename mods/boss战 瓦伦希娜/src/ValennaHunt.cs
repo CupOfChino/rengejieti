@@ -40,16 +40,46 @@ namespace ValennaBattle
         internal static bool IsExecution(BattleActiveBehaviorData action) =>
             action?.BattleSkillData?.Id == StrikeProfiles.ExecutionId;
 
+#if DEP_CURRENT
+        // 即使不生成对抗骰，正式版命中前仍有独立的强制闪避分支。
+        [HarmonyPatch(typeof(BattleActiveBehaviorData), "ResolveForcedDodgesBeforeAttackEffect")]
+        private static class ExecutionCannotBeDodged
+        {
+            private static bool Prefix(BattleActiveBehaviorData __instance,
+                ref Task<List<BeforeAttackEffectOnTargetContext>> __result)
+            {
+                if (!IsExecution(__instance)) return true;
+                __result = Task.FromResult(new List<BeforeAttackEffectOnTargetContext>());
+                return false;
+            }
+        }
+#endif
+
         // 原版在此把目标换为拦截者或抓取者。处置始终锁定仍在场的猎物。
+#if DEP_CURRENT
+        // RunCore 直接等待 ResolveFinalTargets 返回实际行动，绕过了公开的 UpdateFinalTargets。
+        [HarmonyPatch(typeof(BattleActiveBehaviorData), "ResolveFinalTargets")]
+#else
         [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.UpdateFinalTargets))]
+#endif
         private static class ExecutionFinalTarget
         {
+#if DEP_CURRENT
+            private static bool Prefix(BattleActiveBehaviorData __instance, ref Task<BattleActiveBehaviorData> __result)
+#else
             private static bool Prefix(BattleActiveBehaviorData __instance)
+#endif
             {
                 if (!IsExecution(__instance)) return true;
                 var prey = TargetFor(__instance.Self);
+#if DEP_CURRENT
+                __instance.TargetsKey.Clear();
+                if (prey != null) __instance.TargetsKey.Add(prey.Key);
+                __result = Task.FromResult(__instance);
+#else
                 __instance.Targets.Clear();
                 if (prey != null) __instance.Targets.Add(prey);
+#endif
                 return false;
             }
         }
@@ -76,10 +106,18 @@ namespace ValennaBattle
         [HarmonyPatch(typeof(BuffHelper), nameof(BuffHelper.HaveImmunizationBuff))]
         private static class HuntImmunity
         {
+#if DEP_CURRENT
+            private static bool Prefix(RoleData __0, int __1, ref bool __result)
+#else
             private static bool Prefix(BattleRole __0, int __1, ref bool __result)
+#endif
             {
                 if ((__1 != StrikeProfiles.HuntingPreyId && __1 != StrikeProfiles.BossHuntingPreyId) ||
+#if DEP_CURRENT
+                    !IsHuntImmune(__0?.Role)) return true;
+#else
                     !IsHuntImmune(__0)) return true;
+#endif
                 __result = true;
                 return false;
             }
@@ -203,7 +241,11 @@ namespace ValennaBattle
                 if (!StrikeSequence.CanHit(enemy) || !enemy.Data.IsHuman) continue;
                 checks.Add(new DiceResultData
                 {
+#if DEP_CURRENT
+                    Key = enemy.Key, CheckType = EDiceValueType.Attr, CheckId = (int)EHeroAttribute.POW,
+#else
                     Role = enemy, CheckType = EDiceValueType.Attr, CheckId = (int)EHeroAttribute.POW,
+#endif
                     OriginAttr = EHeroAttribute.POW, CheckValue = enemy.Data.GetAttributeValue(EHeroAttribute.POW)
                 });
             }
@@ -227,7 +269,11 @@ namespace ValennaBattle
             else candidates.AddRange(fight.Allies);
             candidates.RemoveAll(role => role.IsAlly == owner.IsAlly || !LucioBattle.IsPresent(role) ||
                 IsHuntImmune(role) || !role.CheckCanBeSelectedAsTarget(owner) ||
+#if DEP_CURRENT
+                (!hunt.IsBoss && role.Data.HaveImmunizationBuff(StrikeProfiles.HuntingPreyId)));
+#else
                 (!hunt.IsBoss && role.HaveImmunizationBuff(StrikeProfiles.HuntingPreyId)));
+#endif
             if (candidates.Count == 0) return;
 
             BattleRole target = preferred != null && candidates.Contains(preferred)
@@ -238,7 +284,11 @@ namespace ValennaBattle
             if (hunt.IsBoss)
             {
                 // 目标归战斗管理。状态栏直接读取标记，免疫或状态变更事件都接触不到它。
+#if DEP_CURRENT
+                hunt.BossMark = await Singleton<ResManager>.Instance.BuffFactory.GetData(StrikeProfiles.BossHuntingPreyId);
+#else
                 hunt.BossMark = Singleton<ResManager>.Instance.BuffFactory.GetData(StrikeProfiles.BossHuntingPreyId);
+#endif
                 if (previous != null && previous != target) ValennaNextRoundBuffs.RefreshHud(previous);
                 ValennaNextRoundBuffs.RefreshHud(target);
             }

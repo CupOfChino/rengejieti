@@ -15,7 +15,12 @@ namespace ValennaBattle
     {
         private const string EyeMarkup = "<color=#8CD6EB>预知眼</color>";
         private const string EnglishEyeMarkup = "<color=#8CD6EB>Eye of Precognition</color>";
+#if DEP_CURRENT
+        private static readonly System.Threading.AsyncLocal<List<int>> BuffScope = new();
+        private static List<int> _shownBuffs { get => BuffScope.Value; set => BuffScope.Value = value; }
+#else
         private static List<int> _shownBuffs;
+#endif
 
         private static bool IsOurs(int id) =>
             id is (>= 885101 and <= 885160) or (>= 885202 and <= 885229) or (>= 885301 and <= 885337);
@@ -41,7 +46,9 @@ namespace ValennaBattle
             ValennaRuleLine line = label.GetComponentInChildren<ValennaRuleLine>(true);
             if (line == null)
             {
-                var child = new GameObject("ValennaRuleLine", typeof(RectTransform), typeof(ValennaRuleLine));
+                var child = new GameObject("ValennaRuleLine", typeof(RectTransform), typeof(CanvasRenderer),
+                    typeof(LayoutElement), typeof(ValennaRuleLine));
+                child.GetComponent<LayoutElement>().ignoreLayout = true;
                 child.transform.SetParent(label.transform, false);
                 line = child.GetComponent<ValennaRuleLine>();
                 line.Bind(label, strike);
@@ -49,10 +56,11 @@ namespace ValennaBattle
             line.enabled = true;
         }
 
-        private static void StyleIntro(Text label, BattleRole role)
+        private static void StyleIntro(Text label, BattleRole role, int? displayId = null)
         {
             if (label == null) return;
-            if ((ValennaPlugin.IsValennaPartner(role) || ValennaBossEncounter.IsBoss(role)) &&
+            if ((displayId == ValennaPlugin.PartnerId || ValennaBossEncounter.IsValencinaId(displayId) ||
+                 ValennaPlugin.IsValennaPartner(role) || ValennaBossEncounter.IsBoss(role)) &&
                 ValennaRuleLine.HasIntroMarks(label.text))
             {
                 EnsureRuleLine(label, strike: true);
@@ -83,8 +91,15 @@ namespace ValennaBattle
                 __result = AfterIntro(__result, () =>
                 {
                     var role = __instance.CurRole;
+#if DEP_CURRENT
+                    // 探索和人物库可只传 RoleData。和 InitTitleView 读取标题的来源一致。
+                    var displayId = __instance.DisplayData?.ConfigId;
+                    StyleIntro(__instance.Text_Role_Des_withicon, role, displayId);
+                    StyleIntro(__instance.Text_Role_Des_withouticon, role, displayId);
+#else
                     StyleIntro(__instance.Text_Role_Des_withicon, role);
                     StyleIntro(__instance.Text_Role_Des_withouticon, role);
+#endif
 
                     // 原版敌人详情在初始化结束前用种族名覆盖职业栏。
                     if (__instance.EShowType == ENewCharacterInfoPanelShowType.Enemy &&
@@ -142,6 +157,18 @@ namespace ValennaBattle
         }
 
         // 原版状态悬浮框直接写 Text.text，绕过 SetLocalization。
+#if DEP_CURRENT
+        // 两个重载共用一个面板。等待原生回填写入真正的正文，再排版当前仍在显示的那一条。
+        private static int tooltipVersion;
+        private static async Task AfterTooltip(Task binding, UIDetailedTipPanel panel, Action render)
+        {
+            int version = ++tooltipVersion;
+            await binding;
+            if (version != tooltipVersion || panel == null || !panel.IsOpen) return;
+            try { render(); }
+            catch (Exception error) { ValennaPlugin.Instance.Report(error); }
+        }
+#else
         [HarmonyPatch(typeof(UIDetailedTipPanel), nameof(UIDetailedTipPanel.Open),
             new[] { typeof(LocalizationKeyData), typeof(Vector3), typeof(Vector3), typeof(LocalizationKeyData), typeof(ETipAlignmentType) })]
         private static class OffsetTooltip
@@ -153,28 +180,59 @@ namespace ValennaBattle
                 ValennaBuffTooltip.Start(__instance, __0, __1 + __2, __4, offsetPosition: true);
             }
         }
+#endif
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(UIDetailedTipPanel), nameof(UIDetailedTipPanel.Open),
+            new[] { typeof(LocalizationKeyData), typeof(Vector3), typeof(LocalizationKeyData), typeof(ETipAlignmentType),
+                typeof(GameObject) })]
+#else
         [HarmonyPatch(typeof(UIDetailedTipPanel), nameof(UIDetailedTipPanel.Open),
             new[] { typeof(LocalizationKeyData), typeof(Vector3), typeof(LocalizationKeyData), typeof(ETipAlignmentType) })]
+#endif
         private static class Tooltip
         {
+#if DEP_CURRENT
+            private static void Postfix(UIDetailedTipPanel __instance, LocalizationKeyData __0, Vector3 __1,
+                ETipAlignmentType __3, ref Task __result) =>
+                __result = AfterTooltip(__result, __instance, () => Apply(__instance, __0, __1, __3));
+
+            private static void Apply(UIDetailedTipPanel __instance, LocalizationKeyData __0, Vector3 __1,
+                ETipAlignmentType __3)
+#else
             private static void Postfix(UIDetailedTipPanel __instance, LocalizationKeyData __0, Vector3 __1,
                 ETipAlignmentType __3)
+#endif
             {
                 StyleTooltipText(__instance.Text_NameContent);
                 ValennaBuffTooltip.Start(__instance, __0, __1, __3, offsetPosition: false);
             }
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(UIDetailedTipPanel), nameof(UIDetailedTipPanel.Open),
+            new[] { typeof(LocalizationKeyData), typeof(Vector3), typeof(Vector3), typeof(LocalizationKeyData), typeof(ETipAlignmentType), typeof(bool), typeof(bool),
+                typeof(System.Func<bool>) })]
+#else
         [HarmonyPatch(typeof(UIDetailedTipPanel), nameof(UIDetailedTipPanel.Open),
             new[] { typeof(LocalizationKeyData), typeof(Vector3), typeof(Vector3), typeof(LocalizationKeyData), typeof(ETipAlignmentType), typeof(bool), typeof(bool) })]
+#endif
         private static class ItemTooltip
         {
+#if DEP_CURRENT
+            private static void Postfix(UIDetailedTipPanel __instance, List<Transform> ____itemDescElements, ref Task __result) =>
+                __result = AfterTooltip(__result, __instance, () => StyleItemElements(____itemDescElements));
+#else
             private static void Postfix(List<Transform> ____itemDescElements) => StyleItemElements(____itemDescElements);
+#endif
         }
 
         // 少数原版控件在帧末按字符插空格，会把数字、单位甚至颜色标签拆开。
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(TextAddSpace), "AddSpace")]
+#else
         [HarmonyPatch(typeof(TextAddSpace), "TryAddSpacesToText")]
+#endif
         private static class KeepRuleSpacing
         {
             private static bool Prefix(Text __0) => __0 == null ||
@@ -190,7 +248,14 @@ namespace ValennaBattle
         [HarmonyPatch(typeof(UIDetailedTipPanel), nameof(UIDetailedTipPanel.SetItemDescription))]
         private static class MainItemDescription
         {
+#if DEP_CURRENT
+            private static void Postfix(MOD_Dynamic_Item __0, List<Transform> ____itemDescElements, ref Task __result) =>
+                __result = ValennaRuntime.After(__result, () => Apply(__0, ____itemDescElements));
+
+            private static void Apply(MOD_Dynamic_Item __0, List<Transform> ____itemDescElements)
+#else
             private static void Postfix(MOD_Dynamic_Item __0, List<Transform> ____itemDescElements)
+#endif
             {
                 StyleItemElements(____itemDescElements, __0?.Config != null && IsOurs(__0.Config.ItemId));
             }
@@ -252,11 +317,23 @@ namespace ValennaBattle
                     __instance.GetComponent<ValennaTraitDescriptionLayout>()?.Restore();
             }
 
+#if DEP_CURRENT
+            private static void Postfix(UISpecialityInfoElement __instance, MOD_Dynamic_Trait __0, ref Task __result) =>
+                __result = ValennaRuntime.After(__result, () =>
+                {
+                    if (__instance != null && __instance.Data?.Id == __0?.Id) Apply(__instance, __0);
+                });
+
+            private static void Apply(UISpecialityInfoElement __instance, MOD_Dynamic_Trait __0)
+#else
             private static void Postfix(UISpecialityInfoElement __instance, MOD_Dynamic_Trait __0)
+#endif
             {
                 bool active = __0?.Config != null && IsOurs(__0.Id);
+#if !DEP_CURRENT
                 ValennaSkillFrame.SetTraitWarning(__instance.transform, active ? __0.Id : 0,
                     ValennaWarningStyle.TraitDetail, __instance.Text_Name);
+#endif
                 var layout = __instance.GetComponent<ValennaTraitDescriptionLayout>();
                 if (layout == null)
                 {
@@ -272,6 +349,7 @@ namespace ValennaBattle
             private static void Finalizer(List<int> __state) => _shownBuffs = __state;
         }
 
+#if !DEP_CURRENT
         [HarmonyPatch(typeof(UICharacterTraitInfoElement), nameof(UICharacterTraitInfoElement.FreshData))]
         private static class TraitRowWarning
         {
@@ -290,8 +368,13 @@ namespace ValennaBattle
             ValennaSkillFrame.SetTraitWarning(row.ImageSwitch_UnSelect?.RectTrans, traitId, ValennaWarningStyle.TraitRow);
             ValennaSkillFrame.SetTraitWarning(row.ImageSwitch_Select?.RectTrans, traitId, ValennaWarningStyle.TraitRow);
         }
+#endif
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(UIDetailedTipPanel), "SetItemDescription")]
+#else
         [HarmonyPatch(typeof(UIDetailedTipPanel), "_ShowAffixInfo")]
+#endif
         private static class ItemScope
         {
             private static void Prefix(MOD_Dynamic_Item __0, out List<int> __state)
@@ -451,7 +534,7 @@ namespace ValennaBattle
     internal sealed class ValennaInlineRules : MonoBehaviour, ILayoutElement
     {
         // Unity 的旧版 Text 没有 sprite 标签。透明 ASCII 字槽只在对应图标已加载后插入。
-        private const string Slot = "<color=#FE02FD01>M</color>\u2060";
+        internal const string Slot = "<color=#FE02FD01>M</color>\u2060";
         private static readonly Color32 SlotColor = new Color32(254, 2, 253, 1);
         private static readonly Regex StyledWord = new Regex(
             "(?m:^(?:<b><color=#EBCB91>)?【(?<stage>I|II|III|IV|V)】(?:</color></b>)?)(?= )|" +
@@ -563,6 +646,10 @@ namespace ValennaBattle
             _label.verticalOverflow = styled ? VerticalWrapMode.Overflow : _wrap;
             _label.supportRichText = styled || _richText;
             enabled = styled || quantities;
+#if DEP_CURRENT
+            // 先在本次绑定中消化 U+2063 / U+2064，避免字体在首次绘制时将其画成虚线方框。
+            if (quantities && isActiveAndEnabled) LateUpdate();
+#endif
         }
 
         private void LateUpdate()
@@ -645,7 +732,13 @@ namespace ValennaBattle
                 {
                     if (match.Groups["stage"].Success)
                     {
+#if DEP_CURRENT
+                        var coin = BusCombat.BusApi.GetStageIcon(match.Groups["stage"].Value);
+                        if (coin == null) return "【" + match.Groups["stage"].Value + "】";
+                        _run.Add(coin);
+#else
                         _run.Add(ValennaWarningArt.GetSprite("stage_" + match.Groups["stage"].Value));
+#endif
                         int size = Mathf.Max(1, Mathf.RoundToInt(_label.fontSize * 1.35f));
                         return "<size=" + size + ">" + Slot + "</size>";
                     }
@@ -686,7 +779,11 @@ namespace ValennaBattle
                     Vector2 max = Vector2.Max(a.position, c.position) / _pixels;
                     if (max.x - min.x < 1f || max.y - min.y < 1f) continue;
                     Image image = GetImage(index);
+#if DEP_CURRENT
+                    bool stage = _run[index].name.StartsWith("stage_", StringComparison.Ordinal);
+#else
                     bool stage = _run[index].name.StartsWith("valenna_stage_", StringComparison.Ordinal);
+#endif
                     float edge = Mathf.Min(max.x - min.x, _label.fontSize * (stage ? 1.25f : 0.9f));
                     // 同一份正文会在滚动视口和普通悬浮框间切换。字形坐标相对于当前正文轴心。
                     image.rectTransform.anchorMin = image.rectTransform.anchorMax = pivot;
@@ -731,7 +828,11 @@ namespace ValennaBattle
         {
             ++_revision;
             if (_label != null && _source != null && _label.text == _rendered && _rendered != _source)
+#if DEP_CURRENT
+                _label.text = ValennaRuleWrapping.Unmark(_source);
+#else
                 _label.text = _source;
+#endif
             _source = _withIcons = _rendered = _naturalText = null;
             _run.Clear();
             HideFrom(0);
@@ -788,7 +889,7 @@ namespace ValennaBattle
         private static readonly Color32 EyeColor = new Color32(140, 214, 235, 255);
         private static readonly Color32 IntroColor = new Color32(255, 64, 64, 255);
         private static readonly Regex RedIntroWords = new Regex(
-            "<color=#FF4040>([^<]+)</color>", RegexOptions.IgnoreCase);
+            "<color=#FF4040(?:FF)?>([^<]+)</color>", RegexOptions.IgnoreCase);
         private Text _label;
         private readonly TextGenerator _generator = new TextGenerator();
         private bool _strike;

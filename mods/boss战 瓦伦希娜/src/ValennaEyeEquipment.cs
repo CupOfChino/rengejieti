@@ -6,6 +6,9 @@ using Game;
 using GamePlayEvent;
 using HarmonyLib;
 using MOD;
+#if DEP_CURRENT
+using ShareEvent;
+#endif
 
 namespace ValennaBattle
 {
@@ -41,19 +44,42 @@ namespace ValennaBattle
             if (ReferenceEquals(manager, _events)) return;
             StopListening();
             _events = manager;
+#if DEP_CURRENT
+            _events.AddClientListener(EGameEvent_GamePlay.FinishModule, OnFinishModule);
+#else
             _events.AddListener(EGameEvent_GamePlay.EnterModule, OnEnterModule);
             _events.AddListener(EGameEvent_GamePlay.FinishModule, OnFinishModule);
+#endif
         }
 
         internal static void StopListening()
         {
             if (_events != null)
             {
+#if DEP_CURRENT
+                _events.RemoveClientListener(EGameEvent_GamePlay.FinishModule, OnFinishModule);
+#else
                 _events.RemoveListener(EGameEvent_GamePlay.EnterModule, OnEnterModule);
                 _events.RemoveListener(EGameEvent_GamePlay.FinishModule, OnFinishModule);
+#endif
             }
             _events = null;
         }
+
+#if DEP_CURRENT
+        // 正式版的入本流程按角色派发，角色物品记录由原版在此之前建立。
+        [HarmonyPatch(typeof(GameNetRoleTrigger), nameof(GameNetRoleTrigger.EnterModule))]
+        private static class PartnerEntry
+        {
+            private static void Postfix(BattleRole __0, ref Task __result) => __result = After(__result, __0);
+
+            private static async Task After(Task original, BattleRole role)
+            {
+                await original;
+                if (ValennaKit.HasInventory(role?.Data)) await OnEnterModule(0, role);
+            }
+        }
+#endif
 
         private static async Task OnEnterModule(int eventId, params object[] arguments)
         {
@@ -72,7 +98,12 @@ namespace ValennaBattle
             }
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(GameWorld), nameof(GameWorld.Install),
+            new[] { typeof(BaseWorldCreateInfo) })]
+#else
         [HarmonyPatch(typeof(GameWorld), nameof(GameWorld.Install), new[] { typeof(GameWorldCreateInfo) })]
+#endif
         private static class RestoreLoadedPartners
         {
             private static void Postfix(ref Task __result) => __result = RestoreAfterWorldLoad(__result);
@@ -82,11 +113,19 @@ namespace ValennaBattle
                 await original;
                 foreach (BattleRole role in BattleHelper.GetAllTeamRoleList(containsHero: true))
                 {
+#if DEP_CURRENT
+                    if (!ValennaKit.HasInventory(role?.Data)) continue;
+#endif
                     if (LucioShows.IsPartner(role))
                     {
+#if DEP_CURRENT
+                        try { await LucioKit.EnterModule(role, entering: false); }
+                        catch (Exception error) { ValennaPlugin.Instance.Report(error); }
+#else
                         await LucioKit.RefreshTraits(role);
                         await LucioBooks.IssueTextbook(role, entering: false);
                         if (LucioKit.Has(role, LucioKit.DiscipleTrait)) await PartnerAttackHand.GiveDie(role);
+#endif
                         continue;
                     }
                     if (!ValennaPlugin.IsValennaPartner(role)) continue;
@@ -124,9 +163,22 @@ namespace ValennaBattle
                     return;
 
                 if (data.RoleMythicalItemDatas?.Exists(entry => entry?.MythicalId == StrikeProfiles.EyeItemId) != true)
+#if DEP_CURRENT
+                {
+                    data.ReloadConfigData();
+                    if (data.ConfigData is not PartnerData config) return;
+                    partner.ResetMythicalItem(isAdd: false, data: config);
+                }
+#else
                     partner.ResetMythicalItem(isAdd: false);
+#endif
 
+#if DEP_CURRENT
+                ValennaRuntime.BindLibraryRole(data);
+                if (!ValennaKit.HasInventory(data)) return;
+#else
                 if (data.Role == null) data.Role = new BattleRole { Data = data };
+#endif
                 MOD_Dynamic_Item eye = await ValennaKit.KeepOneEquipment(data.Role, StrikeProfiles.EyeItemId);
                 if (eye == null)
                 {
@@ -140,6 +192,9 @@ namespace ValennaBattle
         internal static async Task EnsureEquipped(BattleRole role)
         {
             RoleData data = role?.Data;
+#if DEP_CURRENT
+            if (!ValennaKit.HasInventory(data)) return;
+#endif
             if (!IsOwner(data) || role.IsDeath || data.Equips == null || data.BagItems == null ||
                 !Provisioning.Add(data)) return;
 
@@ -189,7 +244,11 @@ namespace ValennaBattle
             private static bool Prefix(int __0) => __0 != StrikeProfiles.EyeItemId;
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(HallWorld), nameof(HallWorld.AllMythicalItem), MethodType.Getter)]
+#else
         [HarmonyPatch(typeof(HallWorld), nameof(HallWorld.GetMythicalItemList))]
+#endif
         private static class KeepOutOfGlobalCatalogue
         {
             private static void Postfix(List<MOD_Dynamic_MythicalItem> __result)
@@ -241,11 +300,19 @@ namespace ValennaBattle
             }
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(RoleData), nameof(RoleData.AddItem), new[]
+        {
+            typeof(MOD_Dynamic_Item), typeof(string), typeof(bool), typeof(bool), typeof(bool),
+            typeof(bool), typeof(bool), typeof(bool), typeof(bool),
+                typeof(bool), typeof(bool) })]
+#else
         [HarmonyPatch(typeof(RoleData), nameof(RoleData.AddItem), new[]
         {
             typeof(MOD_Dynamic_Item), typeof(string), typeof(bool), typeof(bool), typeof(bool),
             typeof(bool), typeof(bool), typeof(bool), typeof(bool)
         })]
+#endif
         private static class BlockForeignItemGrant
         {
             private static bool Prefix(RoleData __instance, MOD_Dynamic_Item __0, ref Task __result)
@@ -256,11 +323,19 @@ namespace ValennaBattle
             }
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(RoleData), nameof(RoleData.AddItem), new[]
+        {
+            typeof(List<MOD_Dynamic_Item>), typeof(string), typeof(bool), typeof(bool), typeof(bool),
+            typeof(bool), typeof(bool), typeof(bool),
+                typeof(bool) })]
+#else
         [HarmonyPatch(typeof(RoleData), nameof(RoleData.AddItem), new[]
         {
             typeof(List<MOD_Dynamic_Item>), typeof(string), typeof(bool), typeof(bool), typeof(bool),
             typeof(bool), typeof(bool), typeof(bool)
         })]
+#endif
         private static class BlockForeignBatchGrant
         {
             private static bool Prefix(RoleData __instance, ref List<MOD_Dynamic_Item> __0, ref Task __result)
@@ -325,8 +400,14 @@ namespace ValennaBattle
             }
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(MOD_Dynamic_Item), nameof(MOD_Dynamic_Item.DisassembleOrDestroy),
+            new[] { typeof(BattleRole),
+                typeof(bool) })]
+#else
         [HarmonyPatch(typeof(MOD_Dynamic_Item), nameof(MOD_Dynamic_Item.DisassembleOrDestroy),
             new[] { typeof(BattleRole) })]
+#endif
         private static class ProtectFromDisassembly
         {
             private static bool Prefix(MOD_Dynamic_Item __instance, ref Task __result)

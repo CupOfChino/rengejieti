@@ -66,6 +66,89 @@ namespace ValennaBattle
 
         private static readonly System.Random VariationRandom = new System.Random();
         private readonly List<Cue> _cues = new List<Cue>();
+        // 只缓存本场已解码的音频。时间点、台词抽取、字幕和播放句柄始终属于本次动作。
+        private sealed class SoundBank
+        {
+            internal readonly BattleFightContent Fight = BattleHelper.FightContent;
+            internal readonly HashSet<int> Scheduled = new();
+            internal readonly Queue<int> Pending = new();
+            internal bool Preparing;
+            private readonly Dictionary<(string, long, float), AudioClip> _ready = new();
+            private long _bytes;
+
+            internal bool Active() => ReferenceEquals(Current, this) && StrikeSequence.CanContinueBattle(Fight);
+
+            internal AudioClip Find((string, long, float) key) =>
+                _ready.TryGetValue(key, out var clip) ? clip : null;
+
+            internal bool Store((string, long, float) key, AudioClip clip)
+            {
+                long bytes = (long)clip.samples * clip.channels * sizeof(float);
+                if (!Active() || bytes <= 0 || _bytes + bytes > 32L * 1024 * 1024 || _ready.ContainsKey(key))
+                    return false;
+                _ready.Add(key, clip);
+                _bytes += bytes;
+                return true;
+            }
+
+            internal void Clear()
+            {
+                Pending.Clear();
+                foreach (var clip in _ready.Values)
+                    if (clip != null) UnityEngine.Object.Destroy(clip);
+                _ready.Clear();
+            }
+
+            internal async Task Prepare()
+            {
+                Preparing = true;
+                try
+                {
+                    while (Pending.Count > 0)
+                    {
+                        await new WaitForEndOfFrame();
+                        if (!Active()) break;
+                        using var audio = new StrikeAudio();
+                        await audio.Load(Pending.Dequeue(), Active, null, warm: true);
+                    }
+                }
+                catch (Exception error)
+                {
+                    ValennaPlugin.Instance.Warn($"预备音效失败，出招时重试。{error.Message}");
+                }
+                finally { Preparing = false; }
+            }
+        }
+
+        private static SoundBank Current;
+        internal static void ClearBank()
+        {
+            var bank = Current;
+            Current = null;
+            bank?.Clear();
+        }
+
+        internal static void CheckBattle()
+        {
+            if (Current != null && !Current.Active()) ClearBank();
+        }
+
+        private static SoundBank GetBank()
+        {
+            CheckBattle();
+            return Current ??= new SoundBank();
+        }
+
+        internal static void PrepareSkill(int id)
+        {
+            if (!StrikeSequence.CanContinueBattle(BattleHelper.FightContent)) return;
+            var bank = GetBank();
+            if (!bank.Scheduled.Add(id)) return;
+            bank.Pending.Enqueue(id);
+            if (!bank.Preparing) _ = bank.Prepare();
+        }
+
+        // 缓存已满、同时读到同一音轨等情况仍由本次动作持有并释放。
         private readonly HashSet<AudioClip> _clips = new HashSet<AudioClip>();
         private readonly List<(AudioManager Manager, uint Handle)> _playing = new List<(AudioManager, uint)>();
         private readonly List<IDisposable> _captions = new List<IDisposable>();
@@ -76,7 +159,7 @@ namespace ValennaBattle
         private bool _disposed;
         private double _tailEndsAt;
 
-        internal async Task Load(int skillId, Func<bool> canAnimate, BattleRole speaker)
+        internal async Task Load(int skillId, Func<bool> canAnimate, BattleRole speaker, bool warm = false)
         {
             _speaker = speaker;
             _skillId = skillId;
@@ -91,19 +174,23 @@ namespace ValennaBattle
                 if (config?.cues == null) return;
 
                 string soundRoot = Path.Combine(resource, "sound");
-                var subtitles = ReadSubtitleDefaults(resource);
+                var bank = GetBank();
+                var subtitles = warm ? null : ReadSubtitleDefaults(resource);
                 var candidates = new List<Cue>();
                 foreach (Cue cue in config.cues.Take(64))
                 {
                     if (cue == null || !(cue.at >= 0f && cue.at <= 60f) ||
                         !(cue.volume > 0f && cue.volume <= 100f)) continue;
+                    if (warm && cue.group > 0 && cue.group <= 32) continue;
                     string file = GetSoundPath(soundRoot, cue.file);
                     if (file == null) continue;
                     string relative = cue.file.Replace('\\', '/');
-                    cue.Kind = Classify(relative, subtitles.TryGetValue(relative, out var line));
-                    cue.LucioVoice = cue.Kind != AudioKind.Effect && ValennaEventAudio.IsLucioRecording(relative);
-                    if (line != null)
-                        cue.subtitle = line.ForLanguage(cue.subtitle);
+                    if (!warm)
+                    {
+                        cue.Kind = Classify(relative, subtitles.TryGetValue(relative, out var line));
+                        cue.LucioVoice = cue.Kind != AudioKind.Effect && ValennaEventAudio.IsLucioRecording(relative);
+                        if (line != null) cue.subtitle = line.ForLanguage(cue.subtitle);
+                    }
                     cue.file = file;
                     if (!(cue.speed >= 0.5f && cue.speed <= 2f)) cue.speed = 1f;
                     if (cue.group < 0 || cue.group > 32) cue.group = 0;
@@ -118,6 +205,17 @@ namespace ValennaBattle
                 _cancel.CancelAfter(TimeSpan.FromSeconds(loadTimeout));
                 var sources = new Dictionary<string, Task<AudioClip>>(StringComparer.OrdinalIgnoreCase);
                 var variants = new Dictionary<(string, float), Task<AudioClip>>();
+                if (warm)
+                {
+                    // 排招和发牌时串行预备固定音轨，不占用战斗随机数，也不让选招等待。
+                    foreach (var cue in candidates)
+                    {
+                        if (!canAnimate() || Time.realtimeSinceStartup >= deadline) break;
+                        await Resolve(cue);
+                        await new WaitForEndOfFrame();
+                    }
+                    return;
+                }
                 var loading = new List<Task>();
                 foreach (var group in candidates.GroupBy(cue => cue.group))
                 {
@@ -137,9 +235,14 @@ namespace ValennaBattle
                 async Task Resolve(Cue cue)
                 {
                     if (_disposed || !canAnimate()) return;
+                    long stamp = File.GetLastWriteTimeUtc(cue.file).Ticks;
+                    cue.Clip = bank.Find((cue.file, stamp, cue.speed));
+                    if (cue.Clip != null) return;
                     if (!sources.TryGetValue(cue.file, out Task<AudioClip> source))
                     {
-                        source = LoadClip(cue.file, deadline, canAnimate);
+                        var original = bank.Find((cue.file, stamp, 1f));
+                        source = original != null ? Task.FromResult(original) :
+                            LoadClip(bank, cue.file, stamp, deadline, canAnimate);
                         sources.Add(cue.file, source);
                     }
                     if (cue.speed == 1f)
@@ -150,7 +253,7 @@ namespace ValennaBattle
                     var key = (cue.file, cue.speed);
                     if (!variants.TryGetValue(key, out Task<AudioClip> variant))
                     {
-                        variant = ChangeTempo(source, cue.speed, canAnimate);
+                        variant = ChangeTempo(bank, cue.file, stamp, source, cue.speed, canAnimate);
                         variants.Add(key, variant);
                     }
                     cue.Clip = await variant;
@@ -227,13 +330,13 @@ namespace ValennaBattle
             catch (UnauthorizedAccessException) { return null; }
         }
 
-        private async Task<AudioClip> LoadClip(string filename, float deadline, Func<bool> canAnimate)
+        private async Task<AudioClip> LoadClip(SoundBank bank, string filename, long stamp, float deadline, Func<bool> canAnimate)
         {
             AudioClip clip = await ReadClip(filename, deadline, () => !_disposed && canAnimate());
             if (clip != null)
             {
                 if (_disposed) { UnityEngine.Object.Destroy(clip); return null; }
-                _clips.Add(clip);
+                if (!bank.Store((filename, stamp, 1f), clip)) _clips.Add(clip);
             }
             return clip;
         }
@@ -268,7 +371,8 @@ namespace ValennaBattle
             }
         }
 
-        private async Task<AudioClip> ChangeTempo(Task<AudioClip> source, float speed, Func<bool> canAnimate)
+        private async Task<AudioClip> ChangeTempo(SoundBank bank, string filename, long stamp,
+            Task<AudioClip> source, float speed, Func<bool> canAnimate)
         {
             AudioClip adjusted = null;
             try
@@ -285,7 +389,7 @@ namespace ValennaBattle
                 if (_disposed || !canAnimate()) return null;
                 adjusted = AudioClip.Create(clip.name, changed.Length / channels, channels, frequency, false);
                 if (adjusted == null || !adjusted.SetData(changed, 0)) throw new IOException("无法生成调速后的音频");
-                _clips.Add(adjusted);
+                if (!bank.Store((filename, stamp, speed), adjusted)) _clips.Add(adjusted);
                 return adjusted;
             }
             catch (OperationCanceledException) { return null; }
@@ -316,7 +420,7 @@ namespace ValennaBattle
                     };
                     if (handle == 0) continue;
                     _playing.Add((manager, handle));
-                    // 给最后一个混音缓冲留出时间，再销毁解码后的 Clip。
+                    // 给最后一个混音缓冲留出时间，再释放本次动作的播放句柄。
                     double endsAt = AudioSettings.dspTime + clip.length;
                     _tailEndsAt = Math.Max(_tailEndsAt, endsAt + 0.05);
                     if (!string.IsNullOrEmpty(cue.subtitle))

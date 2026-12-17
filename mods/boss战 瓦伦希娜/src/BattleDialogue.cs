@@ -76,7 +76,12 @@ namespace ValennaBattle
             }
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(BuffData), nameof(BuffData.AddBuff),
+            new[] { typeof(Game.BattleRole), typeof(Game.BattleRole), typeof(bool), typeof(object[]), typeof(DyncBuffAttrData), typeof(bool), typeof(System.Action<BuffData, int>) })]
+#else
         [HarmonyPatch(typeof(BuffData), nameof(BuffData.AddBuff))]
+#endif
         private static class HeartGained
         {
             private static void Postfix(BuffData __instance, BattleRole __0)
@@ -117,8 +122,14 @@ namespace ValennaBattle
         // 发动死亡判定的是原生生命值变更。保留当次扣血来源，直接致死且无来源时按后备目标处理。
         private static readonly AsyncLocal<(BattleRole Victim, BattleRole Source)> LifeChange = new();
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(RoleData), nameof(RoleData.ChangeAttr), new[] { typeof(bool), typeof(List<ChangeAttrData>),
+            typeof(string), typeof(bool), typeof(bool), typeof(BattleRole),
+                typeof(bool), typeof(Game.BattleSettlementContext), typeof(System.Action<ChangeInfoData>) })]
+#else
         [HarmonyPatch(typeof(RoleData), nameof(RoleData.ChangeAttr), new[] { typeof(bool), typeof(List<ChangeAttrData>),
             typeof(string), typeof(bool), typeof(bool), typeof(BattleRole) })]
+#endif
         private static class LifeChangeSource
         {
             private static void Prefix(RoleData __instance, List<ChangeAttrData> __1, BattleRole __5,

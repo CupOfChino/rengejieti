@@ -18,7 +18,12 @@ namespace ValennaBattle
                 await ammo.ChangeLayer(role, StrikeProfiles.MaxAccelBullets - ammo.CurLayer);
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(BuffData), nameof(BuffData.ChangeLayer),
+            new[] { typeof(Game.BattleRole), typeof(int), typeof(bool), typeof(bool), typeof(Game.BattleSettlementContext), typeof(System.Action<BuffData, int>) })]
+#else
         [HarmonyPatch(typeof(BuffData), nameof(BuffData.ChangeLayer))]
+#endif
         private static class KeepEmptyMagazine
         {
             private static bool Prefix(BuffData __instance, BattleRole __0, int __1, ref Task __result)

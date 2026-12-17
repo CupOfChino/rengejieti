@@ -113,7 +113,12 @@ namespace ValennaBattle
             }
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.GetFinalCheckDetailBaseValue),
+            new[] { typeof(Game.BattleRole), typeof(EDiceValueType), typeof(int), typeof(VariableData<int>), typeof(int), typeof(float) })]
+#else
         [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.GetFinalCheckDetailBaseValue))]
+#endif
         private static class SkillDetailBonus
         {
             private static void Postfix(BattleRole __0, EDiceValueType __1, int __2, VariableData<int> __3,

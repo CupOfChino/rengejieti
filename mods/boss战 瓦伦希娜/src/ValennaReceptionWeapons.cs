@@ -36,7 +36,11 @@ namespace ValennaBattle
             if (!BattleHelper.IsInBattle || !StrikeSequence.CanHit(source) || !StrikeSequence.CanHit(target)) return;
             var shot = new DiceResultData
             {
+#if DEP_CURRENT
+                Key = source.Key, CheckType = EDiceValueType.Skill, CheckId = (int)EExploreSkill.LongRange,
+#else
                 Role = source, CheckType = EDiceValueType.Skill, CheckId = (int)EExploreSkill.LongRange,
+#endif
                 OriginSkill = EExploreSkill.LongRange,
                 CheckValue = BattleHelper.GetDiceCheckValue(source, EExploreSkill.LongRange)
             };
@@ -51,7 +55,11 @@ namespace ValennaBattle
 
             var data = new DamageData { Value = "1D6", DamageType = EDamageType.Ordinary, DB_Bonus = 0 };
             var extra = new DamageAdditionalData { SourceType = EDamageSourceType.Other, EnableChangeDamageValue = true };
+#if DEP_CURRENT
+            int harm = await BattleHelper.CalculationDamage(data, source, target, extra);
+#else
             int harm = BattleHelper.CalculationDamage(data, source, target, extra);
+#endif
             var hit = new RoleHitData(data, extra, harm, 0, false) { Attacker = source, Target = target };
             await target.SetDamage((uint)Math.Max(0, harm), hitData: hit);
             if (StrikeSequence.CanHit(target)) await Tremor.BurstBatch(source, target, 1);
@@ -84,8 +92,16 @@ namespace ValennaBattle
                 var action = AccessTools.Field(__originalMethod.DeclaringType, "<>4__this");
                 var dice = AccessTools.Field(typeof(DiceResultData), nameof(DiceResultData.TmpPunishDice));
                 var penalty = AccessTools.Method(typeof(OffHandPenalty), nameof(GetPenalty));
+#if DEP_CURRENT
+                // IL 在 add 和 stfld 之间插入了同步标记。以读骰、常量和加法为锚点。
+                int read = body.FindIndex(0, body.Count - 2, instruction => instruction.LoadsField(dice));
+                int index = read + 3;
+                if (read < 0 || body[index - 1].opcode != OpCodes.Add || body[index - 2].opcode != OpCodes.Ldc_I4_1 ||
+                    !body.Skip(index).Take(8).Any(i => i.StoresField(dice)))
+#else
                 int index = body.FindIndex(0, body.Count - 2, instruction => instruction.StoresField(dice));
                 if (index < 2 || body[index - 1].opcode != OpCodes.Add || body[index - 2].opcode != OpCodes.Ldc_I4_1)
+#endif
                 {
                     ValennaPlugin.Instance.Warn("副本武器找不到副手惩罚骰入口。");
                     return body;

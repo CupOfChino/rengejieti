@@ -1,3 +1,48 @@
+#if DEP_CURRENT
+using BusCombat;
+using UnityEngine;
+
+namespace ValennaBattle
+{
+    // 瓦伦希娜与卢西奥只登记配色和警示等级，菜单、特质、原生与额外行动槽由框架统一刷新。
+    internal static class ValennaActionWarning
+    {
+        internal static void Configure(BusProfile profile)
+        {
+            profile.SkillFramesOnly = true;
+            profile.SkillFrameVisible = (actor, id) => LucioShows.IsSkill(id) || ValennaPlugin.HasPalermo(actor);
+
+            var blue = new Color32(80, 176, 250, 255);
+            var yellow = new Color32(246, 216, 85, 255);
+            var orange = new Color32(255, 151, 58, 255);
+            var red = new Color32(249, 49, 64, 255);
+
+            void Skills(Color32 color, int level, params int[] ids)
+            {
+                foreach (int id in ids)
+                {
+                    profile.Skills.Add(id, level);
+                    profile.SkillColors.Add(id, color);
+                }
+            }
+
+            Skills(blue, 0, 885121, 885306);
+            Skills(blue, 2, 885126, 885305);
+            Skills(yellow, 0, 885124, 885127);
+            Skills(yellow, 2, 885303);
+            Skills(orange, 0, StrikeProfiles.RabbitId, 885301, 885302);
+            Skills(orange, 2, 885128);
+            Skills(red, 3, StrikeProfiles.ExecutionId, ValennaKit.PrescienceSkillId, 885304);
+
+            profile.Traits.Add(StrikeProfiles.PrescienceTraitId, 2);
+            profile.Traits.Add(LucioKit.DuelTrait, 2);
+            foreach (int id in new[] { StrikeProfiles.AcceleratedFutureTraitId, StrikeProfiles.HuntTraitId,
+                LucioKit.SwordsmanshipTrait, LucioKit.HuntTrait, 885222, 885223 })
+                profile.Traits.Add(id, 3);
+        }
+    }
+}
+#else
 using System;
 using System.Reflection;
 using Game;
@@ -94,3 +139,4 @@ namespace ValennaBattle
         }
     }
 }
+#endif

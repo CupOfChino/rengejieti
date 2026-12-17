@@ -303,7 +303,12 @@ namespace ValennaBattle
             }
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.Run),
+            new[] { typeof(System.Action<BattleActiveBehaviorData>) })]
+#else
         [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.Run))]
+#endif
         private static class AttackWindow
         {
             private static void Prefix(BattleActiveBehaviorData __instance, out IncomingAttack __state)
@@ -370,8 +375,13 @@ namespace ValennaBattle
                             item?.Id == StrikeProfiles.RabbitId && item.Config != null);
                         if (skill == null)
                         {
+#if DEP_CURRENT
+                            var definition = await Singleton<ResManager>.Instance.Data.CharacterBattleSkillData.GetConfigByAsync(
+                                StrikeProfiles.RabbitId);
+#else
                             var definition = Singleton<ResManager>.Instance.CharacterBattleSkillData.Find(
                                 item => item.Id == StrikeProfiles.RabbitId);
+#endif
                             if (definition == null) continue;
                             skill = new BattleSkillData();
                             skill.Install(definition);
@@ -458,7 +468,7 @@ namespace ValennaBattle
                     state.RollReward = state.Bonus;
                     DodgeRolls.Remove(dice);
                     DodgeRolls.Add(dice, state);
-                    if (valennaEye || state.RollEyeReady)
+                    if (!state.RollOverheated && (valennaEye || state.RollEyeReady))
                     {
                         PrescienceDisplay display = PrescienceDisplay.Show(defender, action.Self, eyeOnly: !valennaEye);
                         state.Mark = display == null ? default : new MarkLifetime(display);
@@ -467,7 +477,12 @@ namespace ValennaBattle
             }
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.UpdateDiceResultData),
+            new[] { typeof(System.Collections.Generic.List<DiceResultData>), typeof(System.Func<DiceResultData, bool>), typeof(bool), typeof(bool), typeof(bool) })]
+#else
         [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.UpdateDiceResultData))]
+#endif
         private static class ReadOpposedDice
         {
             private static void Postfix(List<DiceResultData> __0, ref Task __result)
@@ -594,8 +609,14 @@ namespace ValennaBattle
         }
 
         // 只接管被延后展示的独立攻闪对。原版群攻和立即播放的单段维持原流程。
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(UIBattlePanel), nameof(UIBattlePanel.CreateDiceElement),
+            new[] { typeof(List<BattleDiceData>), typeof(bool),
+                typeof(DiceResultData) })]
+#else
         [HarmonyPatch(typeof(UIBattlePanel), nameof(UIBattlePanel.CreateDiceElement),
             new[] { typeof(List<BattleDiceData>), typeof(bool) })]
+#endif
         private static class SaveDeferredDodge
         {
             private static void Postfix(List<BattleDiceData> __0, bool __runOriginal, Task __result)
@@ -723,7 +744,7 @@ namespace ValennaBattle
                     !IsDodge(__instance.RollDice)) return;
 
                 bool valennaEye = ValennaEyeEquipment.IsWorn(role);
-                if (!valennaEye && (!ValennaEyeEquipment.UsesImperfectEye(role) || IsOverheated(role))) return;
+                if (IsOverheated(role) || (!valennaEye && !ValennaEyeEquipment.UsesImperfectEye(role))) return;
 
                 PrescienceDisplay display = PrescienceDisplay.Show(role, BattleHelper.FightContent?.CurActionRole,
                     eyeOnly: !valennaEye);
@@ -817,8 +838,14 @@ namespace ValennaBattle
             ValennaPlugin.Instance.Report($"预知眼受击 {before}→{Math.Max(0, eye.CurLayer)} 层");
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.SetDamage),
+            new[] { typeof(uint), typeof(bool), typeof(bool), typeof(RoleHitData),
+                typeof(Game.BattleSettlementContext) })]
+#else
         [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.SetDamage),
             new[] { typeof(uint), typeof(bool), typeof(bool), typeof(RoleHitData) })]
+#endif
         private static class CheckContact
         {
             [HarmonyPriority(Priority.High)]
@@ -872,8 +899,14 @@ namespace ValennaBattle
 
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.SetDamage),
+            new[] { typeof(uint), typeof(bool), typeof(bool), typeof(RoleHitData),
+                typeof(Game.BattleSettlementContext) })]
+#else
         [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.SetDamage),
             new[] { typeof(uint), typeof(bool), typeof(bool), typeof(RoleHitData) })]
+#endif
         private static class AfterCritical
         {
             [HarmonyPriority(Priority.Low)]
@@ -962,7 +995,12 @@ namespace ValennaBattle
             }
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.GetDiceChangeDetailList),
+            new[] { typeof(Game.BattleRole), typeof(EDiceValueType), typeof(int), typeof(DiceVariableData), typeof(MOD.CheckDetailAdditionalData) })]
+#else
         [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.GetDiceChangeDetailList))]
+#endif
         private static class SkillPreviewDice
         {
             private static void Postfix(BattleRole __0, EDiceValueType __1, int __2,
@@ -1040,7 +1078,21 @@ namespace ValennaBattle
         [HarmonyPatch(typeof(DiceResultData), nameof(DiceResultData.GetExDice))]
         private static class BattleExtraDice
         {
+#if DEP_CURRENT
+            private static void Postfix(DiceResultData __instance, ref Task<int> __result) =>
+                __result = FinishExtraDice(__instance, __result);
+
+            private static async Task<int> FinishExtraDice(DiceResultData dice, Task<int> original)
+            {
+                int value = await original;
+                ApplyExtraDice(dice, ref value);
+                return value;
+            }
+
+            private static void ApplyExtraDice(DiceResultData __instance, ref int __result)
+#else
             private static void Postfix(DiceResultData __instance, ref int __result)
+#endif
             {
                 BattleRole role = __instance.Role;
                 if (role?.Data == null || __instance.IsNoRoll) return;
@@ -1103,6 +1155,7 @@ namespace ValennaBattle
         internal static PrescienceDisplay Show(BattleRole role, BattleRole attacker, float minimumPoseTime = 0f,
             bool eyeOnly = false)
         {
+            if (role == null || ValennaPrescience.IsOverheated(role)) return null;
             RoleModel model = role.Model;
             BattleFightContent fight = BattleHelper.FightContent;
             if (!StrikeSequence.CanContinueBattle(fight) || !StrikeSequence.HasSprite(model)) return null;
@@ -1143,7 +1196,8 @@ namespace ValennaBattle
         private void LateUpdate()
         {
             if (!StrikeSequence.CanContinueBattle(_fight) ||
-                !StrikeSequence.CanHit(_role) || _role.Model != _model || _body == null)
+                !StrikeSequence.CanHit(_role) || _role.Model != _model || _body == null ||
+                ValennaPrescience.IsOverheated(_role))
             {
                 Close();
                 return;
@@ -1182,7 +1236,11 @@ namespace ValennaBattle
                 return;
             }
             _effects.SamplePose(_body, Echo, leaveEcho: false);
+#if DEP_CURRENT
+            _dodge = _model.SpriteAnim?.CheckExitAnim(DodgeAnimation) == true;
+#else
             _dodge = _model.CheckSpriteAnimExist(DodgeAnimation);
+#endif
             if (_dodge) _model.PlaySpriteAnim(DodgeAnimation, 1f);
         }
 

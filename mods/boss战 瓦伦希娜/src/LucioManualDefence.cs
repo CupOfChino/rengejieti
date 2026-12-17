@@ -59,9 +59,54 @@ namespace ValennaBattle
             return true;
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch]
+#else
         [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.CalculationDamage))]
+#endif
         private static class BeforeTargetModifiers
         {
+#if DEP_CURRENT
+            private static MethodBase TargetMethod() => ValennaRuntime.DamageStep();
+
+            private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> original, MethodBase __originalMethod)
+            {
+                var code = new List<CodeInstruction>(original);
+                var state = __originalMethod.DeclaringType;
+                var target = AccessTools.Field(state, "target");
+                var damage = AccessTools.Field(state, "damageData");
+                var extra = AccessTools.Field(state, "addData");
+                var preview = AccessTools.Field(state, "previewOnly");
+                var adjust = AccessTools.Method(typeof(BeforeTargetModifiers), nameof(Adjust));
+                int targetBonus = code.FindIndex(i => i.Calls(AccessTools.Method(typeof(RoleData), nameof(RoleData.GetAdditionalGetDamageValue))));
+                int maxHp = code.FindIndex(i => i.Calls(AccessTools.Method(typeof(RoleData), nameof(RoleData.GetRoleExtraAttrMaxValue))));
+                // 正式版合计伤害在状态机字段中。只处理加受击修正之前的值和独立的致命一击分支。
+                if (target == null || damage == null || extra == null || preview == null ||
+                    targetBonus < 0 || targetBonus + 5 >= code.Count || !code[targetBonus + 1].IsStloc() ||
+                    code[targetBonus + 4].opcode != OpCodes.Ldfld || !code[targetBonus + 5].IsLdloc() ||
+                    maxHp < 0 || maxHp + 2 >= code.Count || !code[maxHp + 1].LoadsConstant(1) ||
+                    code[maxHp + 2].opcode != OpCodes.Add)
+                    throw new InvalidOperationException("巴勒莫教材：无法定位正式版受击修正入口");
+                for (int i = 0; i < code.Count; i++)
+                {
+                    yield return code[i];
+                    if (i != targetBonus + 4 && i != maxHp + 2) continue;
+                    foreach (var field in new[] { target, damage, extra, preview })
+                    {
+                        yield return new CodeInstruction(OpCodes.Ldarg_0);
+                        yield return new CodeInstruction(OpCodes.Ldfld, field);
+                    }
+                    yield return new CodeInstruction(OpCodes.Call, adjust);
+                }
+            }
+
+            private static int Adjust(int points, BattleRole target, DamageData damage, DamageAdditionalData extra, bool preview)
+            {
+                if (!preview) return BeforeDefences(points, target, damage, extra);
+                // 预览不能登记实际命中，否则下一次直接伤害会被当作已经减免。
+                return LucioGuard.AfterManual((int)ReduceIncoming((uint)Math.Max(0, points), target, out _));
+            }
+#else
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> original)
             {
                 var code = new List<CodeInstruction>(original);
@@ -83,6 +128,7 @@ namespace ValennaBattle
                     yield return new CodeInstruction(OpCodes.Call, adjust);
                 }
             }
+#endif
         }
 
         [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.OnHit))]
@@ -98,11 +144,19 @@ namespace ValennaBattle
         }
 
         // OnHit 已按实际承伤者处理。只跳过它向 SetDamage 转交的那一击，嵌套效果仍独立结算。
+#if DEP_CURRENT
+        private static Task ForwardHit(BattleRole target, uint damage, bool playAnim, bool showTip, RoleHitData hit, BattleSettlementContext context)
+#else
         private static Task ForwardHit(BattleRole target, uint damage, bool playAnim, bool showTip, RoleHitData hit)
+#endif
         {
             var previous = _forwardedHit;
             _forwardedHit = hit;
+#if DEP_CURRENT
+            try { return target.SetDamage(damage, playAnim, showTip, hit, context); }
+#else
             try { return target.SetDamage(damage, playAnim, showTip, hit); }
+#endif
             finally { _forwardedHit = previous; }
         }
 
@@ -110,7 +164,11 @@ namespace ValennaBattle
         private static class ForwardCalculatedHit
         {
             private static MethodBase TargetMethod() => AccessTools.Method(
+#if DEP_CURRENT
+                AccessTools.Method(typeof(BattleRole), "OnHitCore")
+#else
                 AccessTools.Method(typeof(BattleRole), nameof(BattleRole.OnHit))
+#endif
                     .GetCustomAttribute<AsyncStateMachineAttribute>().StateMachineType, nameof(IAsyncStateMachine.MoveNext));
 
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> code) =>

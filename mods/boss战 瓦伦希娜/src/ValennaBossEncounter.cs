@@ -16,7 +16,7 @@ namespace ValennaBattle
     {
         internal const string ModuleKey = "VALENNABOSS";
         internal const int LucioBossId = 885220;
-        internal static bool IsLucio(BattleRole role) => role?.Data?.ConfigId == LucioBossId && !role.IsAlly && BattleHelper.Record?.ModuleKey == ModuleKey;
+        internal static bool IsLucio(BattleRole role) => role?.Data?.ConfigId == LucioBossId && !role.IsAlly && ValennaRuntime.ModuleKey(BattleHelper.Record) == ModuleKey;
 
         internal const int BossId = 885201;
         internal const int ClassicBossId = 885227;
@@ -46,7 +46,7 @@ namespace ValennaBattle
             new ConditionalWeakTable<ModuleRecordData, Reception>();
 
         internal static bool IsBoss(BattleRole role) =>
-            BattleHelper.Record?.ModuleKey == ModuleKey && IsValencinaId(role?.Data?.ConfigId) && !role.IsAlly;
+            ValennaRuntime.ModuleKey(BattleHelper.Record) == ModuleKey && IsValencinaId(role?.Data?.ConfigId) && !role.IsAlly;
 
         private static LocalizationKeyData Text(string zh, string en) =>
             new LocalizationKeyData { InputText = ValennaText.IsEnglish ? en : zh };
@@ -62,7 +62,7 @@ namespace ValennaBattle
         {
             private static void Prefix(UIRoleSelectPanel __instance)
             {
-                if (BattleHelper.CurModule?.Key == ModuleKey)
+                if (ValennaRuntime.CurrentModuleKey == ModuleKey)
                     __instance.SelectedRoleDatas.RemoveAll(IsBanned);
             }
 
@@ -74,7 +74,7 @@ namespace ValennaBattle
             private static void Postfix(List<RoleLibraryData> __result)
             {
                 if (PrefabSingleton<UIRoleSelectPanel>.HasInstance && PrefabSingleton<UIRoleSelectPanel>.Instance.IsOpen &&
-                    BattleHelper.CurModule?.Key == ModuleKey)
+                    ValennaRuntime.CurrentModuleKey == ModuleKey)
                     __result.RemoveAll(IsBanned);
             }
         }
@@ -84,7 +84,7 @@ namespace ValennaBattle
         {
             private static void Postfix(RoleLibraryData __0, ref bool __result)
             {
-                if (__result && BattleHelper.CurModule?.Key == ModuleKey &&
+                if (__result && ValennaRuntime.CurrentModuleKey == ModuleKey &&
                     __0?.BaseData?.GetTraitData(VictoryTraitId) != null)
                     __result = false;
             }
@@ -96,7 +96,7 @@ namespace ValennaBattle
             private static void Postfix(MOD_Entity_BaseRoom __instance, ref Task __result)
             {
                 var record = BattleHelper.Record;
-                if (record?.ModuleKey == ModuleKey && __instance.Config?.RoomKey == ArenaKey)
+                if (ValennaRuntime.ModuleKey(record) == ModuleKey && __instance.Config?.RoomKey == ArenaKey)
                     __result = PrepareReception(__result, record);
             }
 
@@ -109,7 +109,11 @@ namespace ValennaBattle
                 state.Busy = true;
                 try
                 {
+#if DEP_CURRENT
+                    var flags = new ValennaRuntime.Flags(record);
+#else
                     var flags = record.MapSaveRecord.ParamDict;
+#endif
                     if (flags.TryGetValue(VictoryKey, out string victory))
                     {
                         await EndReception(RouteFromVictory(victory));
@@ -123,7 +127,11 @@ namespace ValennaBattle
                             new ChangeAttrData(ERoleExtraAttribute.Gold, "5000")
                         });
                         flags.Add(PreparationKey, "1");
+#if DEP_CURRENT
+                        await MonoSingleton<SaveManager>.Instance.AutoSave();
+#else
                         await Singleton<SaveManager>.Instance.AutoSave(true);
+#endif
                     }
                     await ShowOptions();
                 }
@@ -139,9 +147,13 @@ namespace ValennaBattle
             private static void Postfix(MOD_Entity_Hero __0, EOperationType __1, OperationViewData __result)
             {
                 var record = BattleHelper.Record;
-                if (__1 != EOperationType.Node || record?.ModuleKey != ModuleKey ||
+                if (__1 != EOperationType.Node || ValennaRuntime.ModuleKey(record) != ModuleKey ||
                     __0?.Room?.RoomEntity?.Config?.RoomKey != ArenaKey || BattleHelper.IsInBattle) return;
+#if DEP_CURRENT
+                var flags = new ValennaRuntime.Flags(record);
+#else
                 var flags = record.MapSaveRecord.ParamDict;
+#endif
                 if (!flags.ContainsKey(PreparationKey) || flags.ContainsKey(VictoryKey)) return;
 
                 var state = Receptions.GetOrCreateValue(record);
@@ -210,8 +222,12 @@ namespace ValennaBattle
         private static class ShopWithoutMapCamera
         {
             private static bool Prefix(UIShopPanel __instance) =>
-                BattleHelper.Record?.ModuleKey != ModuleKey ||
+                ValennaRuntime.ModuleKey(BattleHelper.Record) != ModuleKey ||
+#if DEP_CURRENT
+                __instance.ShopKey is not (WeaponShop or MedicineShop) ||
+#else
                 __instance.NowShopData?.ShopKey is not (WeaponShop or MedicineShop) ||
+#endif
                 (BattleHelper.MapHero != null && BattleHelper.MapVirtualCam != null);
         }
 
@@ -260,11 +276,19 @@ namespace ValennaBattle
                     return;
                 }
                 PrefabSingleton<UIAvgPanel>.Instance.ClearOptionBtns();
+#if DEP_CURRENT
+                var completion = await fight.EnterAndCaptureCompletion(BattleHelper.MapHero);
+                if (!ReferenceEquals(BattleHelper.Record, record)) return;
+                if (!BattleHelper.GameOptionIsBreak && completion?.Result == EFightResult.HeroWin && !completion.TechnicalFailure)
+                {
+                    record.ModuleInfo.SetPlayerRoleContentStorage(VictoryKey, route == Route.Full ? "full" : "classic");
+#else
                 await fight.Run(BattleHelper.MapHero);
                 if (!ReferenceEquals(BattleHelper.Record, record)) return;
                 if (!BattleHelper.GameOptionIsBreak && Singleton<GameWorld>.Instance.FightResult == EFightResult.HeroWin)
                 {
                     record.MapSaveRecord.ParamDict[VictoryKey] = route == Route.Full ? "full" : "classic";
+#endif
                     await EndReception(route);
                 }
                 else await ShowOptions();
@@ -284,7 +308,11 @@ namespace ValennaBattle
         {
             if (BattleHelper.SceneHeroInfo.GetTraitData(VictoryTraitId) == null)
                 await new AddTraitOption { Id = VictoryTraitId }.Run(BattleHelper.MapHero);
+#if DEP_CURRENT
+            await MonoSingleton<SaveManager>.Instance.AutoSave();
+#else
             await Singleton<SaveManager>.Instance.AutoSave(true);
+#endif
             await Ending(route).Run(BattleHelper.MapHero);
         }
     }

@@ -58,7 +58,11 @@ namespace ValennaBattle
             await ammo.ChangeLayer(role, -count);
             var shot = new DiceResultData
             {
+#if DEP_CURRENT
+                Key = role.Key, CheckType = EDiceValueType.Skill, CheckId = (int)EExploreSkill.LongRange,
+#else
                 Role = role, CheckType = EDiceValueType.Skill, CheckId = (int)EExploreSkill.LongRange,
+#endif
                 OriginSkill = EExploreSkill.LongRange,
                 CheckValue = BattleHelper.GetDiceCheckValue(role, EExploreSkill.LongRange)
             };
@@ -153,12 +157,26 @@ namespace ValennaBattle
         [HarmonyPatch(typeof(BattleHelper), nameof(BattleHelper.CalculationDamage))]
         private static class NativeBladeDamage
         {
+#if DEP_CURRENT
+            private static void Postfix(BattleRole __1, BattleRole __2, DamageAdditionalData __3, ref Task<int> __result)
+#else
             private static void Postfix(BattleRole __1, BattleRole __2, DamageAdditionalData __3, ref int __result)
+#endif
             {
                 if (!BattleHelper.IsInBattle || __1 == null || __2 == null || __3 is StrikeResolution.SegmentHit ||
                     __3?.IsWeaponDamage != true || !IsCutlass(__3.Weapon) ||
                     StrikeSequence.Clips.ContainsKey(__1.CurrentBehaviourData?.BattleSkillData?.Id ?? 0)) return;
+#if DEP_CURRENT
+                __result = ApplyCutlass(__result, __2);
+            }
+
+            private static async Task<int> ApplyCutlass(Task<int> result, BattleRole target)
+            {
+                int value = await result;
+                return BoostCutlass(target, value);
+#else
                 __result = BoostCutlass(__2, __result);
+#endif
             }
         }
 
@@ -182,8 +200,13 @@ namespace ValennaBattle
             private static async Task AddTechnique(BattleRole role, int id)
             {
                 var skill = role.Data.BattleSkills.Find(item => item?.Id == id);
+#if DEP_CURRENT
+                if (skill == null) await role.Data.AddBattleSkill(id, false, new System.Collections.Generic.List<string> { "valenna_techniques" });
+                else if (skill.Config == null) skill.Reload(role.Key);
+#else
                 if (skill == null) await role.AddBattleSkill(id, false, "valenna_techniques");
                 else if (skill.Config == null) skill.Reload(role);
+#endif
             }
 
         }
@@ -194,8 +217,12 @@ namespace ValennaBattle
             private static void Prefix(BattleFightContent __instance) => EquipmentFights.Remove(__instance);
         }
 
+#if DEP_CURRENT
+        [HarmonyPatch(typeof(BattleActiveBehaviorData), "TriggerHandOptionEffect")]
+#else
         [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.TriggeOptionEffect),
             new[] { typeof(EBattleSkillTrigger), typeof(ParamTransmitionData) })]
+#endif
         private static class ReloadSkill
         {
             private static void Postfix(BattleActiveBehaviorData __instance, EBattleSkillTrigger __0, ref Task __result)

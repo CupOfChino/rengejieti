@@ -24,6 +24,10 @@ namespace ValennaBattle
                 {
                     int savedId = GameHelper.UniqueKeyToInt(entry.Value);
                     if (savedId != 0) index.Add(savedId, (entry.Key, entry.Value));
+#if DEP_CURRENT
+                    if (int.TryParse(entry.Key, out int table) && table != savedId)
+                        index.Add(table, (entry.Key, entry.Value));
+#endif
                 }
             }
             catch (Exception error)
@@ -34,6 +38,40 @@ namespace ValennaBattle
             return index;
         }
 
+#if DEP_CURRENT
+        // Find(int) 收到的是存档的派生 ID，但工厂缓存用 UniqueKey 原文索引，磁盘文件按表号索引。
+        // 先取正式版缓存，冷启动时让原版按表号加载。校验三者一致后直接返回同一配置。
+        private static ItemData Resolve(ItemResFactory factory, int id)
+        {
+            if (!Index.TryGetValue(id, out var entry) || factory?.Data == null) return null;
+            if (!int.TryParse(entry.File, out int table)) return null;
+            var config = factory.GetCache(entry.Key);
+            if (config == null && table != id) config = factory.Find(table);
+            return config != null && config.ItemId == table && config.UniqueKey == entry.Key &&
+                   (table == id || config.GetUniqueId() == id) ? config : null;
+        }
+
+        private static bool Prefix(ItemResFactory __instance, int __0, ref ItemData __result)
+        {
+            var item = Resolve(__instance, __0);
+            if (item == null) return true;
+            __result = item;
+            return false;
+        }
+
+        [HarmonyPatch(typeof(ItemResFactory), nameof(ItemResFactory.FindAsync), new[] { typeof(int) })]
+        private static class AsyncLookup
+        {
+            private static bool Prefix(ItemResFactory __instance, int __0,
+                ref System.Threading.Tasks.Task<ItemData> __result)
+            {
+                var item = Resolve(__instance, __0);
+                if (item == null) return true;
+                __result = System.Threading.Tasks.Task.FromResult(item);
+                return false;
+            }
+        }
+#else
         // 仅补当前工厂中缺失的配置。原版继续查找，保留加载优先级和所有物品实例状态。
         private static void Prefix(ItemResFactory __instance, int __0)
         {
@@ -52,5 +90,6 @@ namespace ValennaBattle
                 return;
             }
         }
+#endif
     }
 }

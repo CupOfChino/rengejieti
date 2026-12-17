@@ -86,8 +86,13 @@ namespace ValennaBattle
             _body.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, bodyHeight);
             _background.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, _headerHeight + height);
             _distance = bodyHeight - height;
+#if DEP_CURRENT
+            _panel.FreshOriginUIPos(_origin, _alignment);
+            _ = _panel.CheckDisplayPosAndClampPosToSafeArea();
+#else
             if (_offsetPosition) _panel.FreshOriginPos(_origin, _alignment);
             else _panel.FreshPos(_origin, _alignment);
+#endif
         }
 
         private void Mount(float width)

@@ -1134,6 +1134,32 @@ num += OffHandWeapon.ExtraContinuousAttackCount.Value + OffHandWeapon.ExtraConti
 - 「保存副本」输出 `.prefab-vfx.json`，记录原版预制体引用和调参值，可在联动页打开。游戏编辑器可独立导入的 `.rtprefab` 还需要验证序列化与材质资源引用。
 - 本机实测读取了利刃命中、魅惑和肾上腺素。对利刃的 `HCFX_Hit_08` 层调参时，Unity 回读初始大小 8 → 16，爆发粒子数 2 → 4。浏览器成功回放游戏相机帧，保存副本后可以重新读取同一组改动。
 
+**跑团伙伴首批（2026-11-21）**
+
+- 独立工程为 `mods/跑团伙伴`。角色外观优先卡中的参考图，角色数值和风味文本以 `111]` 目录当前卡面为准。首批多洛莉丝取自《卡4和5》，可可取自《卡1和10》。范围、资产分类与导入步骤见模组 README。
+- `tools/build_partners.ps1` 生成 884101–884102 伙伴、884111–884112 装备、884121–884122 法术及 884131 冷却。伙伴的 `DefaultUnLock` 走游戏原版库，装备授予法术用 `Item_AddMagicOption`。原版法术 `UseLimit=1` 表示战斗，`CostRound=2` 表示花一轮吟唱后释放。
+- `tools/prepare_art.ps1` 整理模型和首批图标。原版角色帧资源类型 1018 以 64 PPU、底边居中载入。首批画布 64×80，人物约 55 像素高，待机只做脚底固定的呼吸循环。原版成年亚南与本机茉莉站姿仅作尺度参照。
+- 装备警告放 `EquipmentConfigData.OverrideDesc`。法术警告放 `EffectDesc`，斜体风味放 `MagicDesc`。`Magic.SpritePathReference` 以类型 1008 指向 `Texture/MagicCard` 下的 102×113 卡绘。`tools/prepare_spell_art.ps1` 输出两张卡面和火球、驱散各自的起手与主体帧。后续伙伴特质随角色配置走，旧公共特质包已归档。
+- 编辑器保存从项目素材树重建 `InternalConfigure.txt`。人物动画帧须放 `Texture/Charator/<模型>/<动作>`（1018），施法帧须放 `Texture/Effect/<特效>/<动作>`（1023）。`Texture/Chara` 属于立绘类（1011），不能代替人物动画资源。只有 PNG 而缺 `.rtmeta` 的帧不会进入项目素材树。
+- `tools/sync_resource_map.ps1` 调用 `sync_editor_textures.ps1`，用本机 Battlehub 序列化定义与编辑器的 ID 分配器补 `.rtmeta`、`.rtview`，再合并映射。已有导入记录保留。当前两张卡绘已补导，52 张帧的元数据已由游戏自带 `RTSLTypeModel` 解码验证。Easy Save 表的 `__type` 放在 `value` 之前，嵌套的多态对象也先写类型标记。实机招募与施放待验证。
+- 后续技能、装备和术式适配见 `mods/跑团伙伴/角色卡适配.md`。旧伙伴库保存实际 `RoleSkills`，仅更新 `PartnerData` 无法补全已有记录。`src/PartnerRuntime.cs` 在伙伴库刷新和副本载入时按八个伙伴 ID 补缺，保留已有技能和成长。测试宿主 2919360679 的安装文件与哈希记录在模组 `temp` 下的「幕间测试挂载」清单。
+- 本机 `ES3JSONReader` 把弯双引号当作字符串边界，也不会解码 JSON 的 Unicode 转义。风味文本使用直角引号「」。`build_partners.ps1` 写表时会转换标点，`-Es3TextOnly` 可原位修复已生成的表。用游戏程序集的 `Read_string` 已复现截断并验证修过的文本。
+
+- 性格与信念同样经伙伴的 `Specialist.Ids` 挂载。原版 `Game/PartnerData/1.txt` 指向 `Trait/112.txt`（谨慎，Type 2），信念为 Type 3。角色匹配与受击节奏在 `tools/partner_personality.psd1`。`RoleModel.PlayHit` 默认调用 Animator 的 Hit。伙伴的帧动画由 `src/PartnerHitReaction.cs` 接在该入口，结束时检查角色当前动作再恢复待机或祈祷。
+- 莉莉和小棠暂时隐藏，由 `src/PartnerRosterVisibility.cs` 过滤 `UIPartnerPanel.Fresh`、`UIRoleSelectPanel.FreshCards` 与 `UIInterludePanel.FreshLibRole` 三处显示。原版 `FreshLibPartner` 会移除缺少配置的库记录，因此暂留角色要继续保留 `PartnerData` 表和解锁状态。
+- 伙伴卡和小型角色卡都通过 `RoleData.ProfessionName` 读取职业。原版优先取 `Career.Name`，所以 `PartnerRuntime.cs` 的 `PartnerProfessionName` 在读取时按伙伴 ID 返回跑团卡职业，旧档也走同一个入口。名称和对外身份约定见模组适配文档，职业加值与成长仍由 `PartnerData.Career` 决定。
+- `BuffHelper.AddBuff` 有 BuffData 和编号两个重载。小棠安抚的补丁要明确指向 BuffData 重载。插件启动逐个安装挂钩，遇到错误时通过日志定位具体补丁。
+- 莉莉和小棠均为庄园女仆，小棠负责女红。二期数据见 `tools/partner_second_wave.ps1`，二期美术用 `prepare_partner_expansion_art.ps1 -SecondWaveOnly` 打包，使用和首批相同的精灵画布与动作键。
+- 艾玛和恋恋取自《卡8和9》。两人的模型体型参考茉莉（工坊 3253405563）和多洛莉丝，肩、腿和躯干按少女体型调整，艾玛／恋恋站姿可见身高约 56／55 像素。长白发、侧辫、雏菊贝雷帽和杏色围裙是恋恋这套造型的辨识点。`tools/prepare_partner_detective_art.ps1 -ModelsOnly` 单独输出两人的模型帧，`-FloristOnly` 输出恋恋的模型、头像、帽子和两张行动卡。设备动作由 `tools/partner_detective_pair.ps1` 写入法术表，以原生 `ItemChargingCheck` 检查道具充能。扣除与入本补满见 `src/DetectivePartners.cs`，预知眼只在原生战斗实际掷闪避骰时消耗。
+- 可可的驱散和圣壁采用原生 `CostRound=2`。游戏先调用 `PlayMagicAnimAndAudio` 再增加 `TotalRound`。准备姿势在 `TotalRound + 1 < CostRound` 时进入，释放前收起，由 `src/CocoPrayer.cs` 随当前行动和战斗状态清理。受击等动作可覆盖祈祷，聚魔跟随实际祈祷帧显示。素材由 `tools/prepare_coco_prayer_art.ps1` 输出。待机和祈祷共用 `tools/prepare_partner_idle_art.ps1` 的呼吸与裙摆逻辑，各自的手、靴子和法杖像素通过坐标固定。
+- `CompanionSpellVfx.cs` 在杖尖坐标附近播放圣光起手，在 `DiceSuccess` 时向实际目标的阵列中心投出扇形白闪。圣壁和蓝盾从 `CardRules.Shields` 查壁垒剩余量，池按对应状态对象记录。群体图形读取实际角色脚点的纵横跨度。造雾按角色的外层排序组把雾放在人物前后。纹理由 `CompanionSpellArt.cs` 生成。
+- 特效编辑器 `tools/vfx-editor` 取第一张待机帧的不透明像素范围，将可见高度和脚底对齐到标尺。同一角色共享一个等比缩放，角色 PNG 的透明留白和帧间动作偏移继续保留在源素材。
+- 编辑器从 `RoleModel` 读取待机的 `IntervalTime × ShowCount`，匹配时保留旧素材 ID，避免已保存项目丢失角色。人物预览用独立时钟，短特效循环回到起点时待机继续。空项目时间尺覆盖选中人物完整的一轮待机。
+- 生命树的待机在工坊 3253405563 的 `plugins/XluaMod/main.lua` 定义为 22 张、每张 0.1 秒。可可和多洛莉丝沿用这一采样间隔，按原呼吸周期生成 32 帧。新增像素帧存放在角色的 `drape` 目录，原 `idle` 目录继续用于已保存的编辑器素材 ID。两人共用 `partner_standing_idle.ps1` 的帧序列，`build_partners.ps1 -StandingIdleOnly` 更新三个待机片段。
+- 茉莉的四个专属特质保留疯狂外框与程序加点方式。`mods/可视化攻击目标/src/SecretTraitAvailability.cs` 排除原版 `RoleData.CheckCrazyTraitState` 自动补齐和 `TraitHelper.WakeCrazyTrait` 随机苏醒。旧档中未标为初始取得的休眠副本在角色特质面板隐藏，原始记录保留。
+- 洁黛蒂和夜柳取自第 1、7 张角色卡。茉莉使用本机现有的生命树模型。两位新伙伴的素材入口为 `tools/prepare_doctor_and_yeliu_art.ps1`，窄范围配置生成用 `build_partners.ps1 -DoctorAndYeliuOnly`。护身符走原版免死表，充能跟装备存档。镇痛从掷骰明细里去掉重伤骨折来源；瞄准和战场评估的奖励由实际行动掷骰消耗。角色剧情前提以及和原卡的行动差异见模组适配文档。
+- 夜柳的头部偏扁来自导出时横向放大过多。修改图集导出宽度后，先运行 `prepare_doctor_and_yeliu_art.ps1 -YeliuModelOnly`，再用 `prepare_partner_hit_art.ps1 -PaintedOnly -Character table_yeliu` 复用新头部生成受击和收势。
+- 行走和跑步参考本机原版 `StreamingAssets/Game/RoleModel/Model_Custom_004.txt` 到 `Model_Custom_007.txt`，以及工坊 3253405563 的 `plugins/XluaMod/main.lua`。原版这四个模型和生命树的 `walk`、`run` 都是 0.1 秒一拍、8 拍一轮。将伙伴的行走配成 4 张图各占两拍，奔跑用 `prepare_partner_run_art.ps1` 出 8 帧各占一拍。用 `build_partners.ps1 -MovementOnly` 更新 `RoleModel` 和资源注册。重新导出站姿或走路帧后，也要重出对应角色的跑步帧。
 
 ### 拇指大厅的两条接待路线
 

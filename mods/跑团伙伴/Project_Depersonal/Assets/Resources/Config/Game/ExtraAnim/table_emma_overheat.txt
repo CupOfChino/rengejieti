@@ -1,0 +1,203 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "CustomSpriteConfigData,Assembly-CSharp",
+      "EffectName": "table_emma_overheat",
+      "AnimationList": [
+        {
+          "AnimName": "idle",
+          "IsLoop": false,
+          "ExtraAnims": [
+            {
+              "AnimSprite": {
+                "ReferenceType": 1023,
+                "Key": "table_emma_overheat_0"
+              },
+              "IsInternal": false,
+              "ResLoadPath": null,
+              "UseAtals": false,
+              "SpriteName": null,
+              "ShowCount": 1
+            },
+            {
+              "AnimSprite": {
+                "ReferenceType": 1023,
+                "Key": "table_emma_overheat_1"
+              },
+              "IsInternal": false,
+              "ResLoadPath": null,
+              "UseAtals": false,
+              "SpriteName": null,
+              "ShowCount": 1
+            },
+            {
+              "AnimSprite": {
+                "ReferenceType": 1023,
+                "Key": "table_emma_overheat_2"
+              },
+              "IsInternal": false,
+              "ResLoadPath": null,
+              "UseAtals": false,
+              "SpriteName": null,
+              "ShowCount": 1
+            },
+            {
+              "AnimSprite": {
+                "ReferenceType": 1023,
+                "Key": "table_emma_overheat_3"
+              },
+              "IsInternal": false,
+              "ResLoadPath": null,
+              "UseAtals": false,
+              "SpriteName": null,
+              "ShowCount": 1
+            },
+            {
+              "AnimSprite": {
+                "ReferenceType": 1023,
+                "Key": "table_emma_overheat_4"
+              },
+              "IsInternal": false,
+              "ResLoadPath": null,
+              "UseAtals": false,
+              "SpriteName": null,
+              "ShowCount": 1
+            },
+            {
+              "AnimSprite": {
+                "ReferenceType": 1023,
+                "Key": "table_emma_overheat_5"
+              },
+              "IsInternal": false,
+              "ResLoadPath": null,
+              "UseAtals": false,
+              "SpriteName": null,
+              "ShowCount": 1
+            },
+            {
+              "AnimSprite": {
+                "ReferenceType": 1023,
+                "Key": "table_emma_overheat_6"
+              },
+              "IsInternal": false,
+              "ResLoadPath": null,
+              "UseAtals": false,
+              "SpriteName": null,
+              "ShowCount": 1
+            },
+            {
+              "AnimSprite": {
+                "ReferenceType": 1023,
+                "Key": "table_emma_overheat_7"
+              },
+              "IsInternal": false,
+              "ResLoadPath": null,
+              "UseAtals": false,
+              "SpriteName": null,
+              "ShowCount": 1
+            },
+            {
+              "AnimSprite": {
+                "ReferenceType": 1023,
+                "Key": "table_emma_overheat_8"
+              },
+              "IsInternal": false,
+              "ResLoadPath": null,
+              "UseAtals": false,
+              "SpriteName": null,
+              "ShowCount": 1
+            },
+            {
+              "AnimSprite": {
+                "ReferenceType": 1023,
+                "Key": "table_emma_overheat_9"
+              },
+              "IsInternal": false,
+              "ResLoadPath": null,
+              "UseAtals": false,
+              "SpriteName": null,
+              "ShowCount": 1
+            },
+            {
+              "AnimSprite": {
+                "ReferenceType": 1023,
+                "Key": "table_emma_overheat_10"
+              },
+              "IsInternal": false,
+              "ResLoadPath": null,
+              "UseAtals": false,
+              "SpriteName": null,
+              "ShowCount": 1
+            },
+            {
+              "AnimSprite": {
+                "ReferenceType": 1023,
+                "Key": "table_emma_overheat_11"
+              },
+              "IsInternal": false,
+              "ResLoadPath": null,
+              "UseAtals": false,
+              "SpriteName": null,
+              "ShowCount": 1
+            },
+            {
+              "AnimSprite": {
+                "ReferenceType": 1023,
+                "Key": "table_emma_overheat_12"
+              },
+              "IsInternal": false,
+              "ResLoadPath": null,
+              "UseAtals": false,
+              "SpriteName": null,
+              "ShowCount": 1
+            },
+            {
+              "AnimSprite": {
+                "ReferenceType": 1023,
+                "Key": "table_emma_overheat_13"
+              },
+              "IsInternal": false,
+              "ResLoadPath": null,
+              "UseAtals": false,
+              "SpriteName": null,
+              "ShowCount": 1
+            },
+            {
+              "AnimSprite": {
+                "ReferenceType": 1023,
+                "Key": "table_emma_overheat_14"
+              },
+              "IsInternal": false,
+              "ResLoadPath": null,
+              "UseAtals": false,
+              "SpriteName": null,
+              "ShowCount": 1
+            },
+            {
+              "AnimSprite": {
+                "ReferenceType": 1023,
+                "Key": "table_emma_overheat_15"
+              },
+              "IsInternal": false,
+              "ResLoadPath": null,
+              "UseAtals": false,
+              "SpriteName": null,
+              "ShowCount": 1
+            }
+          ]
+        }
+      ],
+      "AnimSpeed": 0.045,
+      "AnimSize": {
+        "x": 0.9,
+        "y": 0.9
+      },
+      "SortName": "Chara",
+      "SortOrder": 50,
+      "DefaultPlayAnim": "idle",
+      "UseLightEffect": false,
+      "EditorSheetKey": null
+    }
+  }
+}

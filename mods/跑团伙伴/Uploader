@@ -1,0 +1,19 @@
+{
+  "Uploader": {
+    "__type": "UGCUploaderData,Assembly-CSharp",
+    "value": {
+      "FileId": 0,
+      "Title": "跑团伙伴 · 多洛莉丝与可可",
+      "PreviewPath": "",
+      "Description": "两张原创跑团角色卡的伙伴改编。首批包含多洛莉丝、可可和各自的代表术式。",
+      "ContentPath": "",
+      "Visibility": 0,
+      "Tags": [
+        "Chinese"
+      ],
+      "KeyValueTags": {},
+      "MetaData": null,
+      "ChangeNote": "首个本地测试工程"
+    }
+  }
+}

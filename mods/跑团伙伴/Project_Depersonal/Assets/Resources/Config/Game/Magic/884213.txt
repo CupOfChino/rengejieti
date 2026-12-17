@@ -1,0 +1,208 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.MagicData,Assembly-CSharp",
+      "Id": 884213,
+      "Name": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "评估战场",
+        "Characteristic": null
+      },
+      "MagicDesc": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "<size=22><color=#BC925F><i>枪声一响，她先记住的是出口。</i></color></size>",
+        "Characteristic": null
+      },
+      "EffectDesc": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "智力检定成功后，下一名主动检定的队友获得 1 颗奖励骰。\r\n\r\n<color=#FF7568><b>【警告】</b></color> <color=#FFC68C>本场战斗只可评估一次。</color>",
+        "Characteristic": null
+      },
+      "SpritePath": null,
+      "SpritePathReference": {
+        "ReferenceType": 1008,
+        "Key": "table_jedaiti_assess_card"
+      },
+      "Type": 3,
+      "CannotBeCancelled": false,
+      "MagicGetType": 1,
+      "ShowCheckList": [
+        {
+          "__type": "BattleSkillEvent.BuffCheck,Assembly-CSharp",
+          "Id": 884223,
+          "IsExit": false,
+          "IsTarget": false
+        }
+      ],
+      "AnyCheckReach": false,
+      "DisableOverlay": false,
+      "UseLimit": 1,
+      "TargetSelectDatas": [
+        {
+          "Checks": [],
+          "TargetType": 1,
+          "TargetId": 0,
+          "UseWeaponTargetType": false,
+          "RandomSelectTarget": false,
+          "CanChooseDeathRole": false
+        }
+      ],
+      "CheckList": [
+        {
+          "__type": "BattleSkillEvent.BuffCheck,Assembly-CSharp",
+          "Id": 884223,
+          "IsExit": false,
+          "IsTarget": false
+        }
+      ],
+      "AnyLimitCheckReach": false,
+      "Costs": [],
+      "CostRound": 1,
+      "NeedDice": true,
+      "DiceType": 1,
+      "DiceCheckType": 2,
+      "ResultCheckType": 2,
+      "DiceConfig": {
+        "SelfDiceData": {
+          "CheckType": 2,
+          "Attr": 3,
+          "ExtraAttr": 0,
+          "Skill": 0,
+          "UniteSkill": 0,
+          "TargetResult": 2,
+          "IsOverrideCheck": false,
+          "OverrideCheckValue": 0,
+          "OverrideCheckString": null,
+          "CheckValueRatio": 1,
+          "TargetType": 0
+        },
+        "TargetDiceData": null
+      },
+      "SkillValue": 0,
+      "NeedDamage": false,
+      "CustomDamage": null,
+      "DamageValueType": 0,
+      "IsCritical": false,
+      "DamageRatio": 1,
+      "MagicEffectList": [
+        {
+          "Trigger": 5,
+          "EffectChecks": [],
+          "EffectOption": [
+            {
+              "__type": "BattleSkillEvent.PlayEffectShowOption,Assembly-CSharp",
+              "UseCommonEffect": false,
+              "TargetType": 0,
+              "EffectShow": {
+                "Duration": 1.08,
+                "EffectShows": [
+                  {
+                    "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+                    "IsSelf": false,
+                    "UseFrameEffect": true,
+                    "FxPath": null,
+                    "FxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "EffectName": "table_jedaiti_assess",
+                    "EffectAnimName": "idle",
+                    "Duration": 0.8,
+                    "PlayCenterPoint": false,
+                    "UseSameFx": true,
+                    "PointUseFrameEffect": false,
+                    "PlayCenterPointFxPath": null,
+                    "PointFxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "PointEffectName": null,
+                    "PointEffectAnimName": null,
+                    "PointType": 2,
+                    "IsGroupCenter": false,
+                    "DelayTime": 0
+                  },
+                  {
+                    "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+                    "IsSelf": false,
+                    "UseFrameEffect": true,
+                    "FxPath": null,
+                    "FxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "EffectName": "table_jedaiti_assess_accent",
+                    "EffectAnimName": "idle",
+                    "Duration": 0.8,
+                    "PlayCenterPoint": false,
+                    "UseSameFx": true,
+                    "PointUseFrameEffect": false,
+                    "PlayCenterPointFxPath": null,
+                    "PointFxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "PointEffectName": null,
+                    "PointEffectAnimName": null,
+                    "PointType": 2,
+                    "IsGroupCenter": false,
+                    "DelayTime": 0.16
+                  }
+                ]
+              },
+              "IsUnBlock": true
+            }
+          ],
+          "AnyCheckReach": false
+        }
+      ],
+      "EffectShow": {
+        "Duration": 0.5,
+        "EffectShows": [
+          {
+            "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+            "IsSelf": true,
+            "UseFrameEffect": true,
+            "FxPath": null,
+            "FxPathReference": {
+              "ReferenceType": 10001,
+              "Key": ""
+            },
+            "EffectName": "table_jedaiti_assess_charge",
+            "EffectAnimName": "idle",
+            "Duration": 0.5,
+            "PlayCenterPoint": false,
+            "UseSameFx": true,
+            "PointUseFrameEffect": false,
+            "PlayCenterPointFxPath": null,
+            "PointFxPathReference": {
+              "ReferenceType": 10001,
+              "Key": ""
+            },
+            "PointEffectName": null,
+            "PointEffectAnimName": null,
+            "PointType": 2,
+            "IsGroupCenter": false,
+            "DelayTime": 0
+          },
+          {
+            "__type": "MOD.PlayRoleAnimationData,Assembly-CSharp",
+            "IsSelf": true,
+            "SpriteAnimName": "cast",
+            "SpriteAnimFirst": true,
+            "BackToDefault": true,
+            "DelayTime": 0
+          }
+        ]
+      },
+      "BindingCharacter": false,
+      "BindingHero": false,
+      "BindingCharacterId": 0,
+      "EditorSheetKey": null
+    }
+  }
+}

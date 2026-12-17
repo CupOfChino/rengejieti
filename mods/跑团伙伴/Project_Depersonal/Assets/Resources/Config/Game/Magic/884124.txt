@@ -1,0 +1,321 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.MagicData,Assembly-CSharp",
+      "Id": 884124,
+      "Name": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "造雾术",
+        "Characteristic": null
+      },
+      "MagicDesc": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "<size=22><color=#BC925F><i>雾中的脚步声似乎近在咫尺。</i></color></size>",
+        "Characteristic": null
+      },
+      "EffectDesc": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "消耗 6 魔法值和 1D3 理智，进行神秘学检定。成功后浓雾覆盖战场 4 轮，所有单位隐匿、闪避各获 1 颗奖励骰，射击获 1 颗惩罚骰。",
+        "Characteristic": null
+      },
+      "SpritePath": null,
+      "SpritePathReference": {
+        "ReferenceType": 1008,
+        "Key": "table_fog_card"
+      },
+      "Type": 3,
+      "CannotBeCancelled": false,
+      "MagicGetType": 1,
+      "ShowCheckList": [],
+      "AnyCheckReach": false,
+      "DisableOverlay": false,
+      "UseLimit": 1,
+      "TargetSelectDatas": [
+        {
+          "Checks": [],
+          "TargetType": 1,
+          "TargetId": 0,
+          "UseWeaponTargetType": false,
+          "RandomSelectTarget": false,
+          "CanChooseDeathRole": false
+        }
+      ],
+      "CheckList": [],
+      "AnyLimitCheckReach": false,
+      "Costs": [
+        {
+          "Attribute": 0,
+          "DataType": 2,
+          "ItemFilter": null,
+          "CostType": 1,
+          "ExtraAttr": 103,
+          "Skill": 0,
+          "Count": "6"
+        },
+        {
+          "Attribute": 0,
+          "DataType": 2,
+          "ItemFilter": null,
+          "CostType": 1,
+          "ExtraAttr": 102,
+          "Skill": 0,
+          "Count": "1D3"
+        }
+      ],
+      "CostRound": 1,
+      "NeedDice": true,
+      "DiceType": 1,
+      "DiceCheckType": 2,
+      "ResultCheckType": 2,
+      "DiceConfig": {
+        "SelfDiceData": {
+          "CheckType": 1,
+          "Attr": 0,
+          "ExtraAttr": 0,
+          "Skill": 502,
+          "UniteSkill": 0,
+          "TargetResult": 2,
+          "IsOverrideCheck": false,
+          "OverrideCheckValue": 0,
+          "OverrideCheckString": null,
+          "CheckValueRatio": 1,
+          "TargetType": 0
+        },
+        "TargetDiceData": null
+      },
+      "SkillValue": 0,
+      "NeedDamage": false,
+      "CustomDamage": null,
+      "DamageValueType": 0,
+      "IsCritical": false,
+      "DamageRatio": 1,
+      "MagicEffectList": [
+        {
+          "Trigger": 5,
+          "EffectChecks": [],
+          "EffectOption": [
+            {
+              "__type": "BattleSkillEvent.PlayEffectShowOption,Assembly-CSharp",
+              "IsUnBlock": true,
+              "UseCommonEffect": false,
+              "EffectShow": {
+                "Duration": 0.92,
+                "EffectShows": [
+                  {
+                    "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+                    "IsSelf": false,
+                    "UseFrameEffect": true,
+                    "FxPath": null,
+                    "FxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "EffectName": "table_fog",
+                    "EffectAnimName": "idle",
+                    "Duration": 0.78,
+                    "PlayCenterPoint": false,
+                    "UseSameFx": true,
+                    "PointUseFrameEffect": false,
+                    "PlayCenterPointFxPath": null,
+                    "PointFxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "PointEffectName": null,
+                    "PointEffectAnimName": null,
+                    "PointType": 2,
+                    "IsGroupCenter": false,
+                    "DelayTime": 0
+                  },
+                  {
+                    "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+                    "IsSelf": false,
+                    "UseFrameEffect": true,
+                    "FxPath": null,
+                    "FxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "EffectName": "table_fog_accent",
+                    "EffectAnimName": "idle",
+                    "Duration": 0.55,
+                    "PlayCenterPoint": false,
+                    "UseSameFx": true,
+                    "PointUseFrameEffect": false,
+                    "PlayCenterPointFxPath": null,
+                    "PointFxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "PointEffectName": null,
+                    "PointEffectAnimName": null,
+                    "PointType": 2,
+                    "IsGroupCenter": false,
+                    "DelayTime": 0.2
+                  },
+                  {
+                    "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+                    "IsSelf": false,
+                    "UseFrameEffect": true,
+                    "FxPath": null,
+                    "FxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "EffectName": "table_fog_signature",
+                    "EffectAnimName": "idle",
+                    "Duration": 0.56,
+                    "PlayCenterPoint": false,
+                    "UseSameFx": true,
+                    "PointUseFrameEffect": false,
+                    "PlayCenterPointFxPath": null,
+                    "PointFxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "PointEffectName": null,
+                    "PointEffectAnimName": null,
+                    "PointType": 3,
+                    "IsGroupCenter": false,
+                    "DelayTime": 0.08
+                  },
+                  {
+                    "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+                    "IsSelf": false,
+                    "UseFrameEffect": true,
+                    "FxPath": null,
+                    "FxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "EffectName": "table_fog_trail",
+                    "EffectAnimName": "idle",
+                    "Duration": 0.56,
+                    "PlayCenterPoint": false,
+                    "UseSameFx": true,
+                    "PointUseFrameEffect": false,
+                    "PlayCenterPointFxPath": null,
+                    "PointFxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "PointEffectName": null,
+                    "PointEffectAnimName": null,
+                    "PointType": 3,
+                    "IsGroupCenter": false,
+                    "DelayTime": 0.27
+                  }
+                ]
+              },
+              "TargetType": 0
+            },
+            {
+              "__type": "BattleSkillEvent.BuffChangeOption,Assembly-CSharp",
+              "ChangeType": 2,
+              "BuffId": 884134,
+              "TargetType": 2,
+              "LayerValue": 0,
+              "IgnoreLayerChangeOnFirstRound": false,
+              "IsTemp": false,
+              "CustomChangeCount": false,
+              "ChangeCount": null,
+              "RemoveByEffectType": false,
+              "BuffEffectType": 0,
+              "ExceptList": []
+            },
+            {
+              "__type": "BattleSkillEvent.BuffChangeOption,Assembly-CSharp",
+              "ChangeType": 1,
+              "BuffId": 884134,
+              "TargetType": 2,
+              "LayerValue": 0,
+              "IgnoreLayerChangeOnFirstRound": false,
+              "IsTemp": false,
+              "CustomChangeCount": false,
+              "ChangeCount": null,
+              "RemoveByEffectType": false,
+              "BuffEffectType": 0,
+              "ExceptList": []
+            },
+            {
+              "__type": "BattleSkillEvent.BuffChangeOption,Assembly-CSharp",
+              "ChangeType": 2,
+              "BuffId": 884134,
+              "TargetType": 3,
+              "LayerValue": 0,
+              "IgnoreLayerChangeOnFirstRound": false,
+              "IsTemp": false,
+              "CustomChangeCount": false,
+              "ChangeCount": null,
+              "RemoveByEffectType": false,
+              "BuffEffectType": 0,
+              "ExceptList": []
+            },
+            {
+              "__type": "BattleSkillEvent.BuffChangeOption,Assembly-CSharp",
+              "ChangeType": 1,
+              "BuffId": 884134,
+              "TargetType": 3,
+              "LayerValue": 0,
+              "IgnoreLayerChangeOnFirstRound": false,
+              "IsTemp": false,
+              "CustomChangeCount": false,
+              "ChangeCount": null,
+              "RemoveByEffectType": false,
+              "BuffEffectType": 0,
+              "ExceptList": []
+            }
+          ],
+          "AnyCheckReach": false
+        }
+      ],
+      "EffectShow": {
+        "Duration": 0.5,
+        "EffectShows": [
+          {
+            "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+            "IsSelf": true,
+            "UseFrameEffect": true,
+            "FxPath": null,
+            "FxPathReference": {
+              "ReferenceType": 10001,
+              "Key": ""
+            },
+            "EffectName": "table_fireball_charge",
+            "EffectAnimName": "idle",
+            "Duration": 0.5,
+            "PlayCenterPoint": false,
+            "UseSameFx": true,
+            "PointUseFrameEffect": false,
+            "PlayCenterPointFxPath": null,
+            "PointFxPathReference": {
+              "ReferenceType": 10001,
+              "Key": ""
+            },
+            "PointEffectName": null,
+            "PointEffectAnimName": null,
+            "PointType": 2,
+            "IsGroupCenter": false,
+            "DelayTime": 0
+          },
+          {
+            "__type": "MOD.PlayRoleAnimationData,Assembly-CSharp",
+            "IsSelf": true,
+            "SpriteAnimName": "cast",
+            "SpriteAnimFirst": true,
+            "BackToDefault": true,
+            "DelayTime": 0
+          }
+        ]
+      },
+      "BindingCharacter": false,
+      "BindingHero": false,
+      "BindingCharacterId": 0,
+      "EditorSheetKey": null
+    }
+  }
+}

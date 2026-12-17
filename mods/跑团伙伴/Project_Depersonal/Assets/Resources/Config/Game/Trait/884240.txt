@@ -1,0 +1,38 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 884240,
+      "IsCanCreateGet": false,
+      "IsCloseInherit": true,
+      "Type": 4,
+      "CanRepeate": false,
+      "TriggerLimit": 0,
+      "Localization_Name": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "那一日的记忆",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "<color=#BC925F><i>每次听到硬物落地，她都以为那片瓷面又碎了一次。</i></color>",
+        "Characteristic": null
+      },
+      "BuffsLink": [],
+      "Terms": [],
+      "CreateEvent": {
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "意志检定获得 1 颗惩罚骰。",
+          "Characteristic": null
+        },
+        "Inherent": []
+      },
+      "EditorSheetKey": null
+    }
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.MagicData,Assembly-CSharp",
+      "Id": 884212,
+      "Name": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "瞄准",
+        "Characteristic": null
+      },
+      "MagicDesc": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "<size=22><color=#BC925F><i>她呼了一口气，等手腕彻底稳下来。</i></color></size>",
+        "Characteristic": null
+      },
+      "EffectDesc": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "花一个行动回合瞄准。下一次射击检定获得 2 颗奖励骰。\r\n\r\n<color=#FF7568><b>【警告】</b></color> <color=#FFC68C>仅在持握军官制式大口径手枪时可用。</color>",
+        "Characteristic": null
+      },
+      "SpritePath": null,
+      "SpritePathReference": {
+        "ReferenceType": 1008,
+        "Key": "table_jedaiti_focus_card"
+      },
+      "Type": 3,
+      "CannotBeCancelled": false,
+      "MagicGetType": 1,
+      "ShowCheckList": [
+        {
+          "__type": "BattleSkillEvent.BuffCheck,Assembly-CSharp",
+          "Id": 884222,
+          "IsExit": false,
+          "IsTarget": false
+        },
+        {
+          "__type": "BattleSkillEvent.FilterCheck,Assembly-CSharp",
+          "FilterType": 2,
+          "CompareType": 4,
+          "CompareValue": 1,
+          "SelfItemFilter": {
+            "ItemFilter": [
+              {
+                "FilterType": 0,
+                "ItemId": 884203,
+                "Not": false
+              },
+              {
+                "FilterType": 5,
+                "InState": 3,
+                "Not": false
+              }
+            ]
+          }
+        }
+      ],
+      "AnyCheckReach": false,
+      "DisableOverlay": false,
+      "UseLimit": 1,
+      "TargetSelectDatas": [
+        {
+          "Checks": [],
+          "TargetType": 1,
+          "TargetId": 0,
+          "UseWeaponTargetType": false,
+          "RandomSelectTarget": false,
+          "CanChooseDeathRole": false
+        }
+      ],
+      "CheckList": [
+        {
+          "__type": "BattleSkillEvent.FilterCheck,Assembly-CSharp",
+          "FilterType": 2,
+          "CompareType": 4,
+          "CompareValue": 1,
+          "SelfItemFilter": {
+            "ItemFilter": [
+              {
+                "FilterType": 0,
+                "ItemId": 884203,
+                "Not": false
+              },
+              {
+                "FilterType": 5,
+                "InState": 3,
+                "Not": false
+              }
+            ]
+          }
+        }
+      ],
+      "AnyLimitCheckReach": false,
+      "Costs": [],
+      "CostRound": 1,
+      "NeedDice": false,
+      "DiceType": 0,
+      "DiceCheckType": 0,
+      "ResultCheckType": 0,
+      "DiceConfig": {
+        "SelfDiceData": null,
+        "TargetDiceData": null
+      },
+      "SkillValue": 0,
+      "NeedDamage": false,
+      "CustomDamage": null,
+      "DamageValueType": 0,
+      "IsCritical": false,
+      "DamageRatio": 1,
+      "MagicEffectList": [
+        {
+          "Trigger": 5,
+          "EffectChecks": [],
+          "EffectOption": [
+            {
+              "__type": "BattleSkillEvent.PlayEffectShowOption,Assembly-CSharp",
+              "UseCommonEffect": false,
+              "TargetType": 0,
+              "EffectShow": {
+                "Duration": 1.08,
+                "EffectShows": [
+                  {
+                    "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+                    "IsSelf": false,
+                    "UseFrameEffect": true,
+                    "FxPath": null,
+                    "FxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "EffectName": "table_jedaiti_focus",
+                    "EffectAnimName": "idle",
+                    "Duration": 0.8,
+                    "PlayCenterPoint": false,
+                    "UseSameFx": true,
+                    "PointUseFrameEffect": false,
+                    "PlayCenterPointFxPath": null,
+                    "PointFxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "PointEffectName": null,
+                    "PointEffectAnimName": null,
+                    "PointType": 2,
+                    "IsGroupCenter": false,
+                    "DelayTime": 0
+                  },
+                  {
+                    "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+                    "IsSelf": false,
+                    "UseFrameEffect": true,
+                    "FxPath": null,
+                    "FxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "EffectName": "table_jedaiti_focus_accent",
+                    "EffectAnimName": "idle",
+                    "Duration": 0.8,
+                    "PlayCenterPoint": false,
+                    "UseSameFx": true,
+                    "PointUseFrameEffect": false,
+                    "PlayCenterPointFxPath": null,
+                    "PointFxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "PointEffectName": null,
+                    "PointEffectAnimName": null,
+                    "PointType": 2,
+                    "IsGroupCenter": false,
+                    "DelayTime": 0.16
+                  }
+                ]
+              },
+              "IsUnBlock": true
+            },
+            {
+              "__type": "BattleSkillEvent.BuffChangeOption,Assembly-CSharp",
+              "ChangeType": 2,
+              "BuffId": 884222,
+              "TargetType": 0,
+              "LayerValue": 0,
+              "IgnoreLayerChangeOnFirstRound": false,
+              "IsTemp": false,
+              "CustomChangeCount": false,
+              "ChangeCount": null,
+              "RemoveByEffectType": false,
+              "BuffEffectType": 0,
+              "ExceptList": []
+            },
+            {
+              "__type": "BattleSkillEvent.BuffChangeOption,Assembly-CSharp",
+              "ChangeType": 1,
+              "BuffId": 884222,
+              "TargetType": 0,
+              "LayerValue": 0,
+              "IgnoreLayerChangeOnFirstRound": false,
+              "IsTemp": false,
+              "CustomChangeCount": false,
+              "ChangeCount": null,
+              "RemoveByEffectType": false,
+              "BuffEffectType": 0,
+              "ExceptList": []
+            }
+          ],
+          "AnyCheckReach": false
+        }
+      ],
+      "EffectShow": {
+        "Duration": 0.5,
+        "EffectShows": [
+          {
+            "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+            "IsSelf": true,
+            "UseFrameEffect": true,
+            "FxPath": null,
+            "FxPathReference": {
+              "ReferenceType": 10001,
+              "Key": ""
+            },
+            "EffectName": "table_jedaiti_focus_charge",
+            "EffectAnimName": "idle",
+            "Duration": 0.5,
+            "PlayCenterPoint": false,
+            "UseSameFx": true,
+            "PointUseFrameEffect": false,
+            "PlayCenterPointFxPath": null,
+            "PointFxPathReference": {
+              "ReferenceType": 10001,
+              "Key": ""
+            },
+            "PointEffectName": null,
+            "PointEffectAnimName": null,
+            "PointType": 2,
+            "IsGroupCenter": false,
+            "DelayTime": 0
+          },
+          {
+            "__type": "MOD.PlayRoleAnimationData,Assembly-CSharp",
+            "IsSelf": true,
+            "SpriteAnimName": "shoot",
+            "SpriteAnimFirst": true,
+            "BackToDefault": true,
+            "DelayTime": 0
+          }
+        ]
+      },
+      "BindingCharacter": false,
+      "BindingHero": false,
+      "BindingCharacterId": 0,
+      "EditorSheetKey": null
+    }
+  }
+}

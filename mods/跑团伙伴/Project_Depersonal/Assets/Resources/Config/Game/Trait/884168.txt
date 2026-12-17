@@ -1,0 +1,38 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 884168,
+      "IsCanCreateGet": false,
+      "IsCloseInherit": true,
+      "Type": 4,
+      "CanRepeate": false,
+      "TriggerLimit": 0,
+      "Localization_Name": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "什么都不知道",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "<color=#BC925F><i>她只当姐姐一直在给贵人做工。</i></color>",
+        "Characteristic": null
+      },
+      "BuffsLink": [],
+      "Terms": [],
+      "CreateEvent": {
+        "Inherent": [],
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "战斗中受恐惧时，若莉莉或多洛莉丝在队，先尝试由她们安抚。副本中的惊叫与安抚由场景处理。\r\n\r\n<color=#FF7568><b>【警告】</b></color> <color=#FFC68C>安抚失败，恐惧照常生效。</color>",
+          "Characteristic": null
+        }
+      },
+      "EditorSheetKey": null
+    }
+  }
+}

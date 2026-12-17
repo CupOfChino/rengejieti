@@ -1,0 +1,304 @@
+{
+  "Data": {
+    "__type": "MOD.ItemData,Assembly-CSharp",
+    "value": {
+      "IconPath": null,
+      "ItemId": 884112,
+      "UniqueKey": null,
+      "ItemName": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "教会权杖",
+        "Characteristic": null
+      },
+      "ItemDes": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "握紧权杖，虔诚祈祷，主就会回应你的请求。",
+        "Characteristic": null
+      },
+      "ItemEffectDes": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "意志 +10，普通攻击基础伤害 1D4。习得驱散、圣光、圣壁。施法消耗的魔法值蓄入权杖，下次普通攻击命中时追加等量法术伤害，行动结束时清空。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1004,
+        "Key": "table_coco_gear"
+      },
+      "Price": 0,
+      "ChargingCount": 0,
+      "ReplaceChargingConfig": [],
+      "AutoDestruct": false,
+      "Disassemble": {
+        "Items": {
+          "Type": 0,
+          "Ids": []
+        },
+        "PartsCount": 5
+      },
+      "IsCantDisboard": true,
+      "DesignTag": 1,
+      "TagList": [],
+      "ItemAttrValue": [],
+      "MythicalId": 0,
+      "ItemType": 2,
+      "ItemStaticAffixList": [],
+      "ItemDynamicAffixList": [],
+      "IsBindCharacter": true,
+      "BuffsLink": [],
+      "Terms": [],
+      "ConfigData": [],
+      "EquipmentConfigData": {
+        "__type": "MOD.WeaponConfigData,Assembly-CSharp",
+        "WeaponTypes": [
+          0
+        ],
+        "CheckSkill": 101,
+        "UniteCheckSkill": 0,
+        "DiceCheckType": 1,
+        "ResultCheckType": 1,
+        "DoubleWeapon": false,
+        "TargetSelect": 2,
+        "AttackType": 1,
+        "DifferentRondom": false,
+        "RandomCount": 0,
+        "AttackCount": 1,
+        "ContinuousAttackCount": 1,
+        "Damage": {
+          "DamageType": 0,
+          "AttackType": 0,
+          "AddAttrs": [
+            15
+          ],
+          "Value": "1D4",
+          "DB_Bonus": 0,
+          "WithSuckBlood": false,
+          "SuckBloodRatio": 0,
+          "UseCommonEffect": true,
+          "CommonEffectId": 1,
+          "EffectShow": {
+            "Duration": 0,
+            "EffectShows": []
+          },
+          "IsDirectDeath": false,
+          "IsNotBlock": false
+        },
+        "NeedReloadEffect": false,
+        "ReloadEffect": 3,
+        "ShowConfirmEquipPopup": false,
+        "ConfirmEquipDesc": {
+          "TarKey": null,
+          "SheetKey": "",
+          "InputText": null,
+          "Characteristic": null
+        },
+        "InfoDatas": [
+          {
+            "DisableTrigger": false,
+            "TriggerType": 2,
+            "ItemCheckList": [],
+            "BaseOptions": [
+              {
+                "__type": "MOD.Item_AddMagicOption,Assembly-CSharp",
+                "Magic": {
+                  "Type": 6,
+                  "Id": 884122
+                },
+                "IsRemove": false,
+                "IsRandom": false,
+                "RandomCount": 1,
+                "SourceKey": null
+              },
+              {
+                "__type": "MOD.Item_AddMagicOption,Assembly-CSharp",
+                "Magic": {
+                  "Type": 6,
+                  "Id": 884126
+                },
+                "IsRemove": false,
+                "IsRandom": false,
+                "RandomCount": 1,
+                "SourceKey": null
+              },
+              {
+                "__type": "MOD.Item_AddMagicOption,Assembly-CSharp",
+                "Magic": {
+                  "Type": 6,
+                  "Id": 884127
+                },
+                "IsRemove": false,
+                "IsRandom": false,
+                "RandomCount": 1,
+                "SourceKey": null
+              }
+            ]
+          },
+          {
+            "DisableTrigger": false,
+            "TriggerType": 7,
+            "ItemCheckList": [],
+            "BaseOptions": [
+              {
+                "__type": "MOD.Item_AddMagicOption,Assembly-CSharp",
+                "Magic": {
+                  "Type": 6,
+                  "Id": 884122
+                },
+                "IsRemove": true,
+                "IsRandom": false,
+                "RandomCount": 1,
+                "SourceKey": null
+              },
+              {
+                "__type": "MOD.Item_AddMagicOption,Assembly-CSharp",
+                "Magic": {
+                  "Type": 6,
+                  "Id": 884126
+                },
+                "IsRemove": true,
+                "IsRandom": false,
+                "RandomCount": 1,
+                "SourceKey": null
+              },
+              {
+                "__type": "MOD.Item_AddMagicOption,Assembly-CSharp",
+                "Magic": {
+                  "Type": 6,
+                  "Id": 884127
+                },
+                "IsRemove": true,
+                "IsRandom": false,
+                "RandomCount": 1,
+                "SourceKey": null
+              }
+            ]
+          }
+        ],
+        "EnableOverrideDesc": true,
+        "OverrideDesc": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "意志 +10，普通攻击基础伤害 1D4。习得驱散、圣光、圣壁。施法消耗的魔法值蓄入权杖，下次普通攻击命中时追加等量法术伤害，行动结束时清空。\r\n\r\n<color=#FF7568><b>【警告】</b></color> <color=#FFC68C>驱散需先吟唱一轮。流血和燃烧仍须另行处理。</color>",
+          "Characteristic": null
+        },
+        "Arrts": [
+          {
+            "IsTrackSource": true,
+            "RoleAttr": {
+              "Type": 4,
+              "Value": "10",
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "RoleExAttr": {
+              "Type": 0,
+              "Value": null,
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "RoleSkill": {
+              "Type": 0,
+              "Value": null,
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "RoleSystemAttr": {
+              "Type": 0,
+              "Value": null,
+              "IsRatio": false,
+              "Ratio": 0
+            },
+            "ExDiceData": {
+              "ExploreSkill": {
+                "Type": 0,
+                "ChangeAll": false,
+                "IsTemp": false,
+                "Value": 0
+              },
+              "HeroAttribute": {
+                "Type": 0,
+                "ChangeAll": false,
+                "IsTemp": false,
+                "Value": 0
+              },
+              "ExtraAttribute": {
+                "Type": 0,
+                "ChangeAll": false,
+                "IsTemp": false,
+                "Value": 0
+              }
+            }
+          }
+        ],
+        "Skills": [],
+        "Def": {
+          "FxPath": null,
+          "PointType": 0,
+          "AudioClip": {
+            "AudioRes": null,
+            "AudioReference": {
+              "ReferenceType": 0,
+              "Key": null
+            },
+            "Volume": 1,
+            "FadeTime": 1
+          },
+          "ArmorValue": 0
+        }
+      },
+      "ThrowConfigData": {
+        "CanThrowOnNoCharge": false,
+        "PlayThrowAnim": false,
+        "ThrowAnimtorName": null,
+        "ThrowSpriteAnimName": null,
+        "DiceCheckType": 1,
+        "ResultCheckType": 1,
+        "ExploreSkill": 201,
+        "UseTag": 1002,
+        "LimitType": 1,
+        "TargetSelect": 0,
+        "CanSelectDeathRole": false,
+        "TargetFilter": {
+          "RoleFilter": [],
+          "EnableMaxMinFilter": false,
+          "Attribute": 0,
+          "Skill": 0,
+          "ExtraAttr": 0,
+          "MaxMinType": 0,
+          "EnableDistanceFilter": false,
+          "DistanceFilterType": 0,
+          "EnableBuffLayerFilter": false,
+          "BuffId": 0,
+          "BuffLayerMaxMinType": 0
+        },
+        "FxPath": null,
+        "PointType": 0,
+        "AudioClip": {
+          "AudioRes": null,
+          "AudioReference": {
+            "ReferenceType": 0,
+            "Key": null
+          },
+          "Volume": 1,
+          "FadeTime": 1
+        },
+        "UsageCheck": [],
+        "ConfigResultFuncs": null,
+        "ResultFuncs": {},
+        "EnableOverrideDesc": false,
+        "OverrideDesc": {
+          "TarKey": null,
+          "SheetKey": "",
+          "InputText": null,
+          "Characteristic": null
+        },
+        "IgnoreInfoDesc": false
+      },
+      "GetItemOpts": [],
+      "EndingOpts": [],
+      "EditorSheetKey": null
+    }
+  }
+}

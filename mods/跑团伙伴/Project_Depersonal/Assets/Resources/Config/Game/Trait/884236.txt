@@ -1,0 +1,38 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 884236,
+      "IsCanCreateGet": false,
+      "IsCloseInherit": true,
+      "Type": 4,
+      "CanRepeate": false,
+      "TriggerLimit": 0,
+      "Localization_Name": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "战术医疗协调员",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "<color=#BC925F><i>她会先看退路，再给受伤的人留一个位置。</i></color>",
+        "Characteristic": null
+      },
+      "BuffsLink": [],
+      "Terms": [],
+      "CreateEvent": {
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "每战一次，可以评估战场。智力检定成功后，下一位主动检定的队友获得 1 颗奖励骰。",
+          "Characteristic": null
+        },
+        "Inherent": []
+      },
+      "EditorSheetKey": null
+    }
+  }
+}

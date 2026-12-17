@@ -1,0 +1,38 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 884235,
+      "IsCanCreateGet": false,
+      "IsCloseInherit": true,
+      "Type": 4,
+      "CanRepeate": false,
+      "TriggerLimit": 0,
+      "Localization_Name": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "深渊点灯人",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "<color=#BC925F><i>有时候一句正确的话，比一把手术刀更有力量。</i></color>",
+        "Characteristic": null
+      },
+      "BuffsLink": [],
+      "Terms": [],
+      "CreateEvent": {
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "《死者顿足》的调查经历。",
+          "Characteristic": null
+        },
+        "Inherent": []
+      },
+      "EditorSheetKey": null
+    }
+  }
+}

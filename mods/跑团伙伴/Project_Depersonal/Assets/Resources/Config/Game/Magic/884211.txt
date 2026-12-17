@@ -1,0 +1,230 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.MagicData,Assembly-CSharp",
+      "Id": 884211,
+      "Name": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "紧急镇痛药剂",
+        "Characteristic": null
+      },
+      "MagicDesc": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "<size=22><color=#BC925F><i>「要是战场上有这种药就好了。」</i></color></size>",
+        "Characteristic": null
+      },
+      "EffectDesc": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "消耗 1 次充能，为一名队友镇痛 3 轮。药效内抵消重伤造成的骨折惩罚骰。\r\n\r\n<color=#FF7568><b>【警告】</b></color> <color=#FFC68C>重复施用刷新持续时间。每次进入副本补满 2 次。</color>",
+        "Characteristic": null
+      },
+      "SpritePath": null,
+      "SpritePathReference": {
+        "ReferenceType": 1008,
+        "Key": "table_jedaiti_serum_card"
+      },
+      "Type": 3,
+      "CannotBeCancelled": false,
+      "MagicGetType": 1,
+      "ShowCheckList": [
+        {
+          "__type": "BattleSkillEvent.ItemChargingCheck,Assembly-CSharp",
+          "CompareType": 4,
+          "EquipOnly": false,
+          "CheckOffhandWeapon": false,
+          "ItemId": 884204,
+          "CompareValue": 1,
+          "CheckMasterWeapon": false
+        }
+      ],
+      "AnyCheckReach": false,
+      "DisableOverlay": false,
+      "UseLimit": 1,
+      "TargetSelectDatas": [
+        {
+          "Checks": [],
+          "TargetType": 7,
+          "TargetId": 0,
+          "UseWeaponTargetType": false,
+          "RandomSelectTarget": false,
+          "CanChooseDeathRole": false
+        }
+      ],
+      "CheckList": [
+        {
+          "__type": "BattleSkillEvent.ItemChargingCheck,Assembly-CSharp",
+          "CompareType": 4,
+          "EquipOnly": false,
+          "CheckOffhandWeapon": false,
+          "ItemId": 884204,
+          "CompareValue": 1,
+          "CheckMasterWeapon": false
+        }
+      ],
+      "AnyLimitCheckReach": false,
+      "Costs": [],
+      "CostRound": 1,
+      "NeedDice": false,
+      "DiceType": 0,
+      "DiceCheckType": 0,
+      "ResultCheckType": 0,
+      "DiceConfig": {
+        "SelfDiceData": null,
+        "TargetDiceData": null
+      },
+      "SkillValue": 0,
+      "NeedDamage": false,
+      "CustomDamage": null,
+      "DamageValueType": 0,
+      "IsCritical": false,
+      "DamageRatio": 1,
+      "MagicEffectList": [
+        {
+          "Trigger": 5,
+          "EffectChecks": [],
+          "EffectOption": [
+            {
+              "__type": "BattleSkillEvent.PlayEffectShowOption,Assembly-CSharp",
+              "UseCommonEffect": false,
+              "TargetType": 1,
+              "EffectShow": {
+                "Duration": 1.08,
+                "EffectShows": [
+                  {
+                    "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+                    "IsSelf": false,
+                    "UseFrameEffect": true,
+                    "FxPath": null,
+                    "FxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "EffectName": "table_jedaiti_serum",
+                    "EffectAnimName": "idle",
+                    "Duration": 0.8,
+                    "PlayCenterPoint": false,
+                    "UseSameFx": true,
+                    "PointUseFrameEffect": false,
+                    "PlayCenterPointFxPath": null,
+                    "PointFxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "PointEffectName": null,
+                    "PointEffectAnimName": null,
+                    "PointType": 2,
+                    "IsGroupCenter": false,
+                    "DelayTime": 0
+                  },
+                  {
+                    "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+                    "IsSelf": false,
+                    "UseFrameEffect": true,
+                    "FxPath": null,
+                    "FxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "EffectName": "table_jedaiti_serum_accent",
+                    "EffectAnimName": "idle",
+                    "Duration": 0.8,
+                    "PlayCenterPoint": false,
+                    "UseSameFx": true,
+                    "PointUseFrameEffect": false,
+                    "PlayCenterPointFxPath": null,
+                    "PointFxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "PointEffectName": null,
+                    "PointEffectAnimName": null,
+                    "PointType": 2,
+                    "IsGroupCenter": false,
+                    "DelayTime": 0.16
+                  }
+                ]
+              },
+              "IsUnBlock": true
+            },
+            {
+              "__type": "BattleSkillEvent.BuffChangeOption,Assembly-CSharp",
+              "ChangeType": 2,
+              "BuffId": 884221,
+              "TargetType": 1,
+              "LayerValue": 0,
+              "IgnoreLayerChangeOnFirstRound": false,
+              "IsTemp": false,
+              "CustomChangeCount": false,
+              "ChangeCount": null,
+              "RemoveByEffectType": false,
+              "BuffEffectType": 0,
+              "ExceptList": []
+            },
+            {
+              "__type": "BattleSkillEvent.BuffChangeOption,Assembly-CSharp",
+              "ChangeType": 1,
+              "BuffId": 884221,
+              "TargetType": 1,
+              "LayerValue": 0,
+              "IgnoreLayerChangeOnFirstRound": false,
+              "IsTemp": false,
+              "CustomChangeCount": false,
+              "ChangeCount": null,
+              "RemoveByEffectType": false,
+              "BuffEffectType": 0,
+              "ExceptList": []
+            }
+          ],
+          "AnyCheckReach": false
+        }
+      ],
+      "EffectShow": {
+        "Duration": 0.5,
+        "EffectShows": [
+          {
+            "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+            "IsSelf": true,
+            "UseFrameEffect": true,
+            "FxPath": null,
+            "FxPathReference": {
+              "ReferenceType": 10001,
+              "Key": ""
+            },
+            "EffectName": "table_jedaiti_serum_charge",
+            "EffectAnimName": "idle",
+            "Duration": 0.5,
+            "PlayCenterPoint": false,
+            "UseSameFx": true,
+            "PointUseFrameEffect": false,
+            "PlayCenterPointFxPath": null,
+            "PointFxPathReference": {
+              "ReferenceType": 10001,
+              "Key": ""
+            },
+            "PointEffectName": null,
+            "PointEffectAnimName": null,
+            "PointType": 2,
+            "IsGroupCenter": false,
+            "DelayTime": 0
+          },
+          {
+            "__type": "MOD.PlayRoleAnimationData,Assembly-CSharp",
+            "IsSelf": true,
+            "SpriteAnimName": "cast",
+            "SpriteAnimFirst": true,
+            "BackToDefault": true,
+            "DelayTime": 0
+          }
+        ]
+      },
+      "BindingCharacter": false,
+      "BindingHero": false,
+      "BindingCharacterId": 0,
+      "EditorSheetKey": null
+    }
+  }
+}

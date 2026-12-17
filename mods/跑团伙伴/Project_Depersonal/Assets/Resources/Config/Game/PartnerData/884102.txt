@@ -1,0 +1,208 @@
+{
+  "Data": {
+    "__type": "PartnerData,Assembly-CSharp",
+    "value": {
+      "HeadCoverIcon": {
+        "ReferenceType": 1001,
+        "Key": "table_coco_head"
+      },
+      "PartnerId": 884102,
+      "MythicalItemList": [],
+      "MagicUnlockList": [],
+      "EndingKeys": [],
+      "ExItems": [],
+      "ModuleKey": "",
+      "CharacterId": 0,
+      "UseNamePool": false,
+      "CharacterName": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "可可",
+        "Characteristic": null
+      },
+      "CharacterNamePool": [],
+      "CharacterDes": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "离开教会外出历练的见习神官。她在陌生的城镇停下来布道，也为路上受惊的人留一会儿。\r\n\r\n<color=#FF7568><b>【警告】</b></color> <color=#FFC68C>驱散需先吟唱一轮。流血和燃烧仍须另行处理。</color>\r\n\r\n<size=22><color=#BC925F><i>握紧权杖，虔诚祈祷，主就会回应你的请求。</i></color></size>",
+        "Characteristic": null
+      },
+      "CharacterIconReference": {
+        "ReferenceType": 1001,
+        "Key": "table_coco_head"
+      },
+      "ModelPathReference": {
+        "ReferenceType": 10002,
+        "Key": "table_coco"
+      },
+      "RoleModeName": "table_coco",
+      "BattleTips": [],
+      "Strength": 35,
+      "Dexterity": 50,
+      "Intelligence": 70,
+      "WillPower": 60,
+      "Constitution": 45,
+      "HP_Extra": 0,
+      "MP_Extra": 0,
+      "DB_Extra": null,
+      "WalkSpeed": 1,
+      "Dodge_Extra": 0,
+      "Speed_Extra": 0,
+      "Gold": 0,
+      "Bullets": 0,
+      "MoonLightStone": 0,
+      "Components": 0,
+      "Luck": 60,
+      "Armor": 0,
+      "AutoRecoverHp": 0,
+      "AutoRecoverMp": 0,
+      "SkillSets": [
+        {
+          "Id": 101,
+          "Value": 25
+        },
+        {
+          "Id": 102,
+          "Value": 30
+        },
+        {
+          "Id": 201,
+          "Value": 40
+        },
+        {
+          "Id": 203,
+          "Value": 30
+        },
+        {
+          "Id": 301,
+          "Value": 55
+        },
+        {
+          "Id": 302,
+          "Value": 55
+        },
+        {
+          "Id": 403,
+          "Value": 55
+        },
+        {
+          "Id": 405,
+          "Value": 40
+        },
+        {
+          "Id": 501,
+          "Value": 55
+        },
+        {
+          "Id": 502,
+          "Value": 50
+        },
+        {
+          "Id": 601,
+          "Value": 35
+        },
+        {
+          "Id": 603,
+          "Value": 60
+        }
+      ],
+      "ItemBagList": {
+        "Type": 7,
+        "Ids": [
+          884117
+        ]
+      },
+      "ItemEquipmentList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemWeaponList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemBagBindList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemEquipmentBindList": {
+        "Type": 7,
+        "Ids": [
+          884115,
+          884116
+        ]
+      },
+      "ItemWeaponBindList": {
+        "Type": 7,
+        "Ids": [
+          884112
+        ]
+      },
+      "BaseWeapon": 100,
+      "ItemPoolList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "MinItemCount": 0,
+      "MaxItemCount": 0,
+      "Magiclist": {
+        "Type": 6,
+        "Ids": []
+      },
+      "Bufflist": {
+        "Type": 5,
+        "Ids": []
+      },
+      "Specialist": {
+        "Type": 2,
+        "Ids": [
+          884242,
+          884157,
+          884158,
+          884159,
+          884160,
+          884161
+        ]
+      },
+      "CharacterSkillList": {
+        "Type": 8,
+        "Ids": []
+      },
+      "MonsterSkillList": {
+        "Type": 9,
+        "Ids": []
+      },
+      "Career": {
+        "Type": 1,
+        "Id": 5
+      },
+      "AlarmDistance": 0,
+      "CharacterType": 5,
+      "CharacterTags": [],
+      "CustomTags": [],
+      "BattleClueOption": null,
+      "CanControlInBattle": true,
+      "AI": {
+        "CommonActions": [
+          {
+            "IsMonster": false,
+            "IsMagic": false,
+            "IsItemUsage": false,
+            "IsThrowItem": false,
+            "Name": "使用武器攻击",
+            "Id": 3,
+            "RandomUseItem": false,
+            "ItemId": 0,
+            "ItemConfigIndex": -1,
+            "PreferData": null
+          }
+        ],
+        "FixedOrderAction": false,
+        "RandomAction": false,
+        "ReserveAfterSelect": false,
+        "Strategys": []
+      },
+      "EditorSheetKey": null,
+      "DefaultUnLock": true
+    }
+  }
+}

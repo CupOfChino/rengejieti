@@ -1,0 +1,38 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 884167,
+      "IsCanCreateGet": false,
+      "IsCloseInherit": true,
+      "Type": 4,
+      "CanRepeate": false,
+      "TriggerLimit": 0,
+      "Localization_Name": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "会记账的小脑子",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "<color=#BC925F><i>她记得是哪一天、谁欠了多少线钱。</i></color>",
+        "Characteristic": null
+      },
+      "BuffsLink": [],
+      "Terms": [],
+      "CreateEvent": {
+        "Inherent": [],
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "看过的名册、账页和数字可以凭记忆复述。",
+          "Characteristic": null
+        }
+      },
+      "EditorSheetKey": null
+    }
+  }
+}

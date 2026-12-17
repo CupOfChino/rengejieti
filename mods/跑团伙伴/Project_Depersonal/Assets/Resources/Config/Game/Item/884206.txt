@@ -1,0 +1,204 @@
+{
+  "Data": {
+    "__type": "MOD.ItemData,Assembly-CSharp",
+    "value": {
+      "IconPath": null,
+      "ItemId": 884206,
+      "UniqueKey": null,
+      "ItemName": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "特制皮鞭",
+        "Characteristic": null
+      },
+      "ItemDes": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "她轻轻抖腕，鞭梢在石地上打了一个弯。",
+        "Characteristic": null
+      },
+      "ItemEffectDes": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "斗殴检定，单体攻击或使用横扫。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1004,
+        "Key": "table_yeliu_whip_icon"
+      },
+      "Price": 0,
+      "ChargingCount": 0,
+      "ReplaceChargingConfig": [],
+      "AutoDestruct": false,
+      "Disassemble": {
+        "Items": {
+          "Type": 7,
+          "Ids": []
+        },
+        "PartsCount": 0
+      },
+      "IsCantDisboard": false,
+      "DesignTag": 1,
+      "TagList": [],
+      "ItemAttrValue": [],
+      "MythicalId": 0,
+      "ItemType": 2,
+      "ItemStaticAffixList": [],
+      "ItemDynamicAffixList": [],
+      "IsBindCharacter": true,
+      "BuffsLink": [],
+      "Terms": [],
+      "ConfigData": [],
+      "EquipmentConfigData": {
+        "__type": "MOD.WeaponConfigData,Assembly-CSharp",
+        "WeaponTypes": [
+          2
+        ],
+        "CheckSkill": 101,
+        "UniteCheckSkill": 0,
+        "DiceCheckType": 1,
+        "ResultCheckType": 1,
+        "DoubleWeapon": false,
+        "TargetSelect": 2,
+        "AttackType": 1,
+        "DifferentRondom": false,
+        "RandomCount": 0,
+        "AttackCount": 1,
+        "ContinuousAttackCount": 1,
+        "Damage": {
+          "DamageType": 0,
+          "AttackType": 0,
+          "AddAttrs": [],
+          "Value": "1D6+1",
+          "DB_Bonus": 0,
+          "WithSuckBlood": false,
+          "SuckBloodRatio": 0,
+          "UseCommonEffect": false,
+          "CommonEffectId": 1,
+          "EffectShow": {
+            "Duration": 0.85,
+            "EffectShows": [
+              {
+                "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+                "IsSelf": false,
+                "UseFrameEffect": true,
+                "FxPath": null,
+                "FxPathReference": {
+                  "ReferenceType": 10001,
+                  "Key": ""
+                },
+                "EffectName": "table_yeliu_whip",
+                "EffectAnimName": "idle",
+                "Duration": 0.85,
+                "PlayCenterPoint": false,
+                "UseSameFx": true,
+                "PointUseFrameEffect": false,
+                "PlayCenterPointFxPath": null,
+                "PointFxPathReference": {
+                  "ReferenceType": 10001,
+                  "Key": ""
+                },
+                "PointEffectName": null,
+                "PointEffectAnimName": null,
+                "PointType": 2,
+                "IsGroupCenter": false,
+                "DelayTime": 0
+              },
+              {
+                "__type": "MOD.PlayHitData,Assembly-CSharp",
+                "DelayTime": 0.24
+              }
+            ]
+          },
+          "IsDirectDeath": false,
+          "IsNotBlock": false
+        },
+        "NeedReloadEffect": false,
+        "ReloadEffect": 3,
+        "ShowConfirmEquipPopup": false,
+        "ConfirmEquipDesc": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": null,
+          "Characteristic": null
+        },
+        "InfoDatas": [],
+        "EnableOverrideDesc": true,
+        "OverrideDesc": {
+          "TarKey": "5e3d6501d0835a6461d49e063d94cc94",
+          "SheetKey": "",
+          "InputText": "装备：所有其他友方免疫流血、中毒、骨折状态\n使用此武器成功造成伤害后，使所有敌方获得1层【恐惧】",
+          "Characteristic": null
+        },
+        "Arrts": [],
+        "Skills": [],
+        "Def": {
+          "FxPath": null,
+          "PointType": 0,
+          "AudioClip": {
+            "AudioRes": null,
+            "AudioReference": {
+              "ReferenceType": 0,
+              "Key": null
+            },
+            "Volume": 1,
+            "FadeTime": 1
+          },
+          "ArmorValue": 0
+        }
+      },
+      "ThrowConfigData": {
+        "CanThrowOnNoCharge": false,
+        "PlayThrowAnim": false,
+        "ThrowAnimtorName": null,
+        "ThrowSpriteAnimName": null,
+        "DiceCheckType": 1,
+        "ResultCheckType": 1,
+        "ExploreSkill": 201,
+        "UseTag": 1002,
+        "LimitType": 1,
+        "TargetSelect": 0,
+        "CanSelectDeathRole": false,
+        "TargetFilter": {
+          "RoleFilter": [],
+          "EnableMaxMinFilter": false,
+          "Attribute": 0,
+          "Skill": 0,
+          "ExtraAttr": 0,
+          "MaxMinType": 0,
+          "EnableDistanceFilter": false,
+          "DistanceFilterType": 0,
+          "EnableBuffLayerFilter": false,
+          "BuffId": 0,
+          "BuffLayerMaxMinType": 0
+        },
+        "FxPath": null,
+        "PointType": 0,
+        "AudioClip": {
+          "AudioRes": null,
+          "AudioReference": {
+            "ReferenceType": 0,
+            "Key": null
+          },
+          "Volume": 1,
+          "FadeTime": 1
+        },
+        "UsageCheck": [],
+        "ConfigResultFuncs": null,
+        "ResultFuncs": {},
+        "EnableOverrideDesc": false,
+        "OverrideDesc": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": null,
+          "Characteristic": null
+        },
+        "IgnoreInfoDesc": false
+      },
+      "GetItemOpts": [],
+      "EndingOpts": [],
+      "EditorSheetKey": null
+    }
+  }
+}

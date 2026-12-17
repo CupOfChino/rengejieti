@@ -1,0 +1,38 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 884156,
+      "IsCanCreateGet": false,
+      "IsCloseInherit": true,
+      "Type": 4,
+      "CanRepeate": false,
+      "TriggerLimit": 0,
+      "Localization_Name": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "温柔之人",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "<color=#BC925F><i>她从不急着让受惊的人回答。</i></color>",
+        "Characteristic": null
+      },
+      "BuffsLink": [],
+      "Terms": [],
+      "CreateEvent": {
+        "Inherent": [],
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "战斗中可用「安抚」帮助一名同伴。副本中的安抚对话遵循场景剧情。\r\n\r\n<color=#FF7568><b>【警告】</b></color> <color=#FFC68C>亲手击杀人类时进行意志检定，失败失去 1D2 理智。</color>",
+          "Characteristic": null
+        }
+      },
+      "EditorSheetKey": null
+    }
+  }
+}

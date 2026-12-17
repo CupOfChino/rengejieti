@@ -1,0 +1,204 @@
+{
+  "Data": {
+    "__type": "PartnerData,Assembly-CSharp",
+    "value": {
+      "HeadCoverIcon": {
+        "ReferenceType": 1001,
+        "Key": "table_xiaotang_head"
+      },
+      "PartnerId": 884104,
+      "MythicalItemList": [],
+      "MagicUnlockList": [],
+      "EndingKeys": [],
+      "ExItems": [],
+      "ModuleKey": "",
+      "CharacterId": 0,
+      "UseNamePool": false,
+      "CharacterName": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "小棠",
+        "Characteristic": null
+      },
+      "CharacterNamePool": [],
+      "CharacterDes": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "多洛莉丝庄园的女仆，负责针线和衣物整理。她曾在北街的布行做学徒，记得线头藏在哪里，也记得账本上每一笔往来。\r\n\r\n<color=#FF7568><b>【警告】</b></color> <color=#FFC68C>莉莉在队伍时，意志检定得到 1 颗奖励骰。莉莉缺席时，意志检定区间 −5。</color>\r\n\r\n<size=22><color=#BC925F><i>等姐姐回来，她就把走线最整齐的那一段给姐姐看。</i></color></size>",
+        "Characteristic": null
+      },
+      "CharacterIconReference": {
+        "ReferenceType": 1001,
+        "Key": "table_xiaotang_head"
+      },
+      "ModelPathReference": {
+        "ReferenceType": 10002,
+        "Key": "table_xiaotang"
+      },
+      "RoleModeName": "table_xiaotang",
+      "BattleTips": [],
+      "Strength": 35,
+      "Dexterity": 60,
+      "Intelligence": 60,
+      "WillPower": 45,
+      "Constitution": 45,
+      "HP_Extra": 0,
+      "MP_Extra": 0,
+      "DB_Extra": null,
+      "WalkSpeed": 1,
+      "Dodge_Extra": 0,
+      "Speed_Extra": 0,
+      "Gold": 0,
+      "Bullets": 0,
+      "MoonLightStone": 0,
+      "Components": 0,
+      "Luck": 55,
+      "Armor": 0,
+      "AutoRecoverHp": 0,
+      "AutoRecoverMp": 0,
+      "SkillSets": [
+        {
+          "Id": 101,
+          "Value": 15
+        },
+        {
+          "Id": 102,
+          "Value": 15
+        },
+        {
+          "Id": 201,
+          "Value": 40
+        },
+        {
+          "Id": 203,
+          "Value": 40
+        },
+        {
+          "Id": 301,
+          "Value": 50
+        },
+        {
+          "Id": 302,
+          "Value": 45
+        },
+        {
+          "Id": 403,
+          "Value": 45
+        },
+        {
+          "Id": 405,
+          "Value": 50
+        },
+        {
+          "Id": 501,
+          "Value": 45
+        },
+        {
+          "Id": 502,
+          "Value": 5
+        },
+        {
+          "Id": 601,
+          "Value": 70
+        },
+        {
+          "Id": 603,
+          "Value": 20
+        }
+      ],
+      "ItemBagList": {
+        "Type": 7,
+        "Ids": [
+          884174,
+          884175,
+          884176
+        ]
+      },
+      "ItemEquipmentList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemWeaponList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemBagBindList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemEquipmentBindList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemWeaponBindList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "BaseWeapon": 100,
+      "ItemPoolList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "MinItemCount": 0,
+      "MaxItemCount": 0,
+      "Magiclist": {
+        "Type": 6,
+        "Ids": []
+      },
+      "Bufflist": {
+        "Type": 5,
+        "Ids": []
+      },
+      "Specialist": {
+        "Type": 2,
+        "Ids": [
+          884244,
+          884166,
+          884167,
+          884168,
+          884169
+        ]
+      },
+      "CharacterSkillList": {
+        "Type": 8,
+        "Ids": []
+      },
+      "MonsterSkillList": {
+        "Type": 9,
+        "Ids": []
+      },
+      "Career": {
+        "Type": 1,
+        "Id": 8
+      },
+      "AlarmDistance": 0,
+      "CharacterType": 5,
+      "CharacterTags": [],
+      "CustomTags": [],
+      "BattleClueOption": null,
+      "CanControlInBattle": true,
+      "AI": {
+        "CommonActions": [
+          {
+            "IsMonster": false,
+            "IsMagic": false,
+            "IsItemUsage": false,
+            "IsThrowItem": false,
+            "Name": "使用武器攻击",
+            "Id": 3,
+            "RandomUseItem": false,
+            "ItemId": 0,
+            "ItemConfigIndex": -1,
+            "PreferData": null
+          }
+        ],
+        "FixedOrderAction": false,
+        "RandomAction": false,
+        "ReserveAfterSelect": false,
+        "Strategys": []
+      },
+      "EditorSheetKey": null,
+      "DefaultUnLock": true
+    }
+  }
+}

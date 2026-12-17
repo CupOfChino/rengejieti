@@ -1,0 +1,214 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.MagicData,Assembly-CSharp",
+      "Id": 884177,
+      "Name": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "手表麻醉枪",
+        "Characteristic": null
+      },
+      "MagicDesc": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "<size=22><color=#BC925F><i>「看表的人不一定在等时间。」</i></color></size>",
+        "Characteristic": null
+      },
+      "EffectDesc": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "消耗一枚充能。以 1 颗奖励骰进行射击检定，成功使命中的目标昏睡，持续时间随体质缩短，最多 3 轮。\r\n\r\n<color=#FF7568><b>【警告】</b></color> <color=#FFC68C>失败仍消耗充能。护甲超过 2 或属于神话生物的目标免疫昏睡。</color>",
+        "Characteristic": null
+      },
+      "SpritePath": null,
+      "SpritePathReference": {
+        "ReferenceType": 1008,
+        "Key": "table_emma_dart_card"
+      },
+      "Type": 3,
+      "CannotBeCancelled": false,
+      "MagicGetType": 1,
+      "ShowCheckList": [
+        {
+          "__type": "BattleSkillEvent.ItemChargingCheck,Assembly-CSharp",
+          "EquipOnly": false,
+          "ItemId": 884181,
+          "CheckOffhandWeapon": false,
+          "CheckMasterWeapon": false,
+          "CompareValue": 1,
+          "CompareType": 4
+        }
+      ],
+      "AnyCheckReach": false,
+      "DisableOverlay": false,
+      "UseLimit": 1,
+      "TargetSelectDatas": [
+        {
+          "Checks": [],
+          "TargetType": 2,
+          "TargetId": 0,
+          "UseWeaponTargetType": false,
+          "RandomSelectTarget": false,
+          "CanChooseDeathRole": false
+        }
+      ],
+      "CheckList": [
+        {
+          "__type": "BattleSkillEvent.ItemChargingCheck,Assembly-CSharp",
+          "EquipOnly": false,
+          "ItemId": 884181,
+          "CheckOffhandWeapon": false,
+          "CheckMasterWeapon": false,
+          "CompareValue": 1,
+          "CompareType": 4
+        }
+      ],
+      "AnyLimitCheckReach": false,
+      "Costs": [],
+      "CostRound": 1,
+      "NeedDice": true,
+      "DiceType": 1,
+      "DiceCheckType": 2,
+      "ResultCheckType": 2,
+      "DiceConfig": {
+        "SelfDiceData": {
+          "CheckType": 1,
+          "Attr": 0,
+          "ExtraAttr": 0,
+          "Skill": 102,
+          "UniteSkill": 0,
+          "TargetResult": 2,
+          "IsOverrideCheck": false,
+          "OverrideCheckValue": 0,
+          "OverrideCheckString": null,
+          "CheckValueRatio": 1,
+          "TargetType": 0
+        },
+        "TargetDiceData": null
+      },
+      "SkillValue": 0,
+      "NeedDamage": false,
+      "CustomDamage": null,
+      "DamageValueType": 0,
+      "IsCritical": false,
+      "DamageRatio": 1,
+      "MagicEffectList": [
+        {
+          "Trigger": 5,
+          "EffectChecks": [],
+          "EffectOption": [
+            {
+              "__type": "BattleSkillEvent.PlayEffectShowOption,Assembly-CSharp",
+              "IsUnBlock": true,
+              "UseCommonEffect": false,
+              "EffectShow": {
+                "Duration": 1.08,
+                "EffectShows": [
+                  {
+                    "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+                    "IsSelf": false,
+                    "UseFrameEffect": true,
+                    "FxPath": null,
+                    "FxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "EffectName": "table_emma_dart",
+                    "EffectAnimName": "idle",
+                    "Duration": 0.8,
+                    "PlayCenterPoint": false,
+                    "UseSameFx": true,
+                    "PointUseFrameEffect": false,
+                    "PlayCenterPointFxPath": null,
+                    "PointFxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "PointEffectName": null,
+                    "PointEffectAnimName": null,
+                    "PointType": 2,
+                    "IsGroupCenter": false,
+                    "DelayTime": 0
+                  },
+                  {
+                    "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+                    "IsSelf": false,
+                    "UseFrameEffect": true,
+                    "FxPath": null,
+                    "FxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "EffectName": "table_emma_dart_accent",
+                    "EffectAnimName": "idle",
+                    "Duration": 0.8,
+                    "PlayCenterPoint": false,
+                    "UseSameFx": true,
+                    "PointUseFrameEffect": false,
+                    "PlayCenterPointFxPath": null,
+                    "PointFxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "PointEffectName": null,
+                    "PointEffectAnimName": null,
+                    "PointType": 2,
+                    "IsGroupCenter": false,
+                    "DelayTime": 0.16
+                  }
+                ]
+              },
+              "TargetType": 1
+            }
+          ],
+          "AnyCheckReach": false
+        }
+      ],
+      "EffectShow": {
+        "Duration": 0.5,
+        "EffectShows": [
+          {
+            "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+            "IsSelf": true,
+            "UseFrameEffect": true,
+            "FxPath": null,
+            "FxPathReference": {
+              "ReferenceType": 10001,
+              "Key": ""
+            },
+            "EffectName": "table_emma_dart_charge",
+            "EffectAnimName": "idle",
+            "Duration": 0.5,
+            "PlayCenterPoint": false,
+            "UseSameFx": true,
+            "PointUseFrameEffect": false,
+            "PlayCenterPointFxPath": null,
+            "PointFxPathReference": {
+              "ReferenceType": 10001,
+              "Key": ""
+            },
+            "PointEffectName": null,
+            "PointEffectAnimName": null,
+            "PointType": 2,
+            "IsGroupCenter": false,
+            "DelayTime": 0
+          },
+          {
+            "__type": "MOD.PlayRoleAnimationData,Assembly-CSharp",
+            "IsSelf": true,
+            "SpriteAnimName": "shoot",
+            "SpriteAnimFirst": true,
+            "BackToDefault": true,
+            "DelayTime": 0
+          }
+        ]
+      },
+      "BindingCharacter": false,
+      "BindingHero": false,
+      "BindingCharacterId": 0,
+      "EditorSheetKey": null
+    }
+  }
+}

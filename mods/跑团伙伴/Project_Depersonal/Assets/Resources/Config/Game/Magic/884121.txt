@@ -1,0 +1,413 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.MagicData,Assembly-CSharp",
+      "Id": 884121,
+      "Name": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "火球术",
+        "Characteristic": null
+      },
+      "MagicDesc": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "<size=22><color=#BC925F><i>有些遗产不是财富，而是命运。</i></color></size>",
+        "Characteristic": null
+      },
+      "EffectDesc": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "消耗 4 魔法值及 1D2 理智。神秘学检定成功时，对单体造成 1D8+2 火焰法术伤害。\r\n\r\n<color=#FF7568><b>【警告】</b></color> <color=#FFC68C>失败时仍消耗魔法值，火球反噬造成 1D2 火焰法术伤害。</color>",
+        "Characteristic": null
+      },
+      "SpritePath": null,
+      "SpritePathReference": {
+        "ReferenceType": 1008,
+        "Key": "table_fireball_card"
+      },
+      "Type": 1,
+      "CannotBeCancelled": false,
+      "MagicGetType": 1,
+      "ShowCheckList": [],
+      "AnyCheckReach": false,
+      "DisableOverlay": false,
+      "UseLimit": 1,
+      "TargetSelectDatas": [
+        {
+          "Checks": [],
+          "TargetType": 2,
+          "TargetId": 0,
+          "UseWeaponTargetType": false,
+          "RandomSelectTarget": false,
+          "CanChooseDeathRole": false
+        }
+      ],
+      "CheckList": [],
+      "AnyLimitCheckReach": false,
+      "Costs": [
+        {
+          "Attribute": 0,
+          "DataType": 2,
+          "ItemFilter": null,
+          "CostType": 1,
+          "ExtraAttr": 103,
+          "Skill": 0,
+          "Count": "4"
+        },
+        {
+          "Attribute": 0,
+          "DataType": 2,
+          "ItemFilter": null,
+          "CostType": 1,
+          "ExtraAttr": 102,
+          "Skill": 0,
+          "Count": "1D2"
+        }
+      ],
+      "CostRound": 1,
+      "NeedDice": true,
+      "DiceType": 1,
+      "DiceCheckType": 2,
+      "ResultCheckType": 2,
+      "DiceConfig": {
+        "SelfDiceData": {
+          "CheckType": 1,
+          "Attr": 0,
+          "ExtraAttr": 0,
+          "Skill": 502,
+          "UniteSkill": 0,
+          "TargetResult": 2,
+          "IsOverrideCheck": false,
+          "OverrideCheckValue": 0,
+          "OverrideCheckString": null,
+          "CheckValueRatio": 1,
+          "TargetType": 0
+        },
+        "TargetDiceData": null
+      },
+      "SkillValue": 0,
+      "NeedDamage": true,
+      "CustomDamage": {
+        "DamageType": 2,
+        "AttackType": 3,
+        "AddAttrs": [
+          1
+        ],
+        "Value": "1D8+2",
+        "DB_Bonus": 0,
+        "WithSuckBlood": false,
+        "SuckBloodRatio": 0,
+        "UseCommonEffect": false,
+        "CommonEffectId": 1,
+        "EffectShow": {
+          "Duration": 0.91,
+          "EffectShows": [
+            {
+              "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+              "IsSelf": false,
+              "UseFrameEffect": true,
+              "FxPath": null,
+              "FxPathReference": {
+                "ReferenceType": 10001,
+                "Key": ""
+              },
+              "EffectName": "table_fireball",
+              "EffectAnimName": "idle",
+              "Duration": 0.91,
+              "PlayCenterPoint": false,
+              "UseSameFx": true,
+              "PointUseFrameEffect": false,
+              "PlayCenterPointFxPath": null,
+              "PointFxPathReference": {
+                "ReferenceType": 10001,
+                "Key": ""
+              },
+              "PointEffectName": null,
+              "PointEffectAnimName": null,
+              "PointType": 2,
+              "IsGroupCenter": false,
+              "DelayTime": 0
+            },
+            {
+              "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+              "IsSelf": false,
+              "UseFrameEffect": true,
+              "FxPath": null,
+              "FxPathReference": {
+                "ReferenceType": 10001,
+                "Key": ""
+              },
+              "EffectName": "table_fireball_accent",
+              "EffectAnimName": "idle",
+              "Duration": 0.65,
+              "PlayCenterPoint": false,
+              "UseSameFx": true,
+              "PointUseFrameEffect": false,
+              "PlayCenterPointFxPath": null,
+              "PointFxPathReference": {
+                "ReferenceType": 10001,
+                "Key": ""
+              },
+              "PointEffectName": null,
+              "PointEffectAnimName": null,
+              "PointType": 2,
+              "IsGroupCenter": false,
+              "DelayTime": 0.3
+            },
+            {
+              "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+              "IsSelf": false,
+              "UseFrameEffect": true,
+              "FxPath": null,
+              "FxPathReference": {
+                "ReferenceType": 10001,
+                "Key": ""
+              },
+              "EffectName": "table_fireball_signature",
+              "EffectAnimName": "idle",
+              "Duration": 0.56,
+              "PlayCenterPoint": false,
+              "UseSameFx": true,
+              "PointUseFrameEffect": false,
+              "PlayCenterPointFxPath": null,
+              "PointFxPathReference": {
+                "ReferenceType": 10001,
+                "Key": ""
+              },
+              "PointEffectName": null,
+              "PointEffectAnimName": null,
+              "PointType": 2,
+              "IsGroupCenter": false,
+              "DelayTime": 0.29
+            },
+            {
+              "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+              "IsSelf": false,
+              "UseFrameEffect": true,
+              "FxPath": null,
+              "FxPathReference": {
+                "ReferenceType": 10001,
+                "Key": ""
+              },
+              "EffectName": "table_fireball_trail",
+              "EffectAnimName": "idle",
+              "Duration": 0.56,
+              "PlayCenterPoint": false,
+              "UseSameFx": true,
+              "PointUseFrameEffect": false,
+              "PlayCenterPointFxPath": null,
+              "PointFxPathReference": {
+                "ReferenceType": 10001,
+                "Key": ""
+              },
+              "PointEffectName": null,
+              "PointEffectAnimName": null,
+              "PointType": 2,
+              "IsGroupCenter": false,
+              "DelayTime": 0.41
+            },
+            {
+              "__type": "MOD.PlayHitData,Assembly-CSharp",
+              "DelayTime": 0.33
+            }
+          ]
+        },
+        "IsDirectDeath": false,
+        "IsNotBlock": false
+      },
+      "DamageValueType": 1,
+      "IsCritical": false,
+      "DamageRatio": 1,
+      "MagicEffectList": [
+        {
+          "Trigger": 7,
+          "EffectChecks": [],
+          "EffectOption": [
+            {
+              "__type": "BattleSkillEvent.DirectDamageOption,Assembly-CSharp",
+              "DamageRatio": 1,
+              "Damage": {
+                "DamageType": 2,
+                "AttackType": 3,
+                "AddAttrs": [
+                  1
+                ],
+                "Value": "1D2",
+                "DB_Bonus": 0,
+                "WithSuckBlood": false,
+                "SuckBloodRatio": 0,
+                "UseCommonEffect": false,
+                "CommonEffectId": 1,
+                "EffectShow": {
+                  "Duration": 0.91,
+                  "EffectShows": [
+                    {
+                      "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+                      "IsSelf": true,
+                      "UseFrameEffect": true,
+                      "FxPath": null,
+                      "FxPathReference": {
+                        "ReferenceType": 10001,
+                        "Key": ""
+                      },
+                      "EffectName": "table_fireball",
+                      "EffectAnimName": "idle",
+                      "Duration": 0.91,
+                      "PlayCenterPoint": false,
+                      "UseSameFx": true,
+                      "PointUseFrameEffect": false,
+                      "PlayCenterPointFxPath": null,
+                      "PointFxPathReference": {
+                        "ReferenceType": 10001,
+                        "Key": ""
+                      },
+                      "PointEffectName": null,
+                      "PointEffectAnimName": null,
+                      "PointType": 2,
+                      "IsGroupCenter": false,
+                      "DelayTime": 0
+                    },
+                    {
+                      "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+                      "IsSelf": true,
+                      "UseFrameEffect": true,
+                      "FxPath": null,
+                      "FxPathReference": {
+                        "ReferenceType": 10001,
+                        "Key": ""
+                      },
+                      "EffectName": "table_fireball_accent",
+                      "EffectAnimName": "idle",
+                      "Duration": 0.65,
+                      "PlayCenterPoint": false,
+                      "UseSameFx": true,
+                      "PointUseFrameEffect": false,
+                      "PlayCenterPointFxPath": null,
+                      "PointFxPathReference": {
+                        "ReferenceType": 10001,
+                        "Key": ""
+                      },
+                      "PointEffectName": null,
+                      "PointEffectAnimName": null,
+                      "PointType": 2,
+                      "IsGroupCenter": false,
+                      "DelayTime": 0.3
+                    },
+                    {
+                      "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+                      "IsSelf": true,
+                      "UseFrameEffect": true,
+                      "FxPath": null,
+                      "FxPathReference": {
+                        "ReferenceType": 10001,
+                        "Key": ""
+                      },
+                      "EffectName": "table_fireball_signature",
+                      "EffectAnimName": "idle",
+                      "Duration": 0.56,
+                      "PlayCenterPoint": false,
+                      "UseSameFx": true,
+                      "PointUseFrameEffect": false,
+                      "PlayCenterPointFxPath": null,
+                      "PointFxPathReference": {
+                        "ReferenceType": 10001,
+                        "Key": ""
+                      },
+                      "PointEffectName": null,
+                      "PointEffectAnimName": null,
+                      "PointType": 2,
+                      "IsGroupCenter": false,
+                      "DelayTime": 0.29
+                    },
+                    {
+                      "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+                      "IsSelf": true,
+                      "UseFrameEffect": true,
+                      "FxPath": null,
+                      "FxPathReference": {
+                        "ReferenceType": 10001,
+                        "Key": ""
+                      },
+                      "EffectName": "table_fireball_trail",
+                      "EffectAnimName": "idle",
+                      "Duration": 0.56,
+                      "PlayCenterPoint": false,
+                      "UseSameFx": true,
+                      "PointUseFrameEffect": false,
+                      "PlayCenterPointFxPath": null,
+                      "PointFxPathReference": {
+                        "ReferenceType": 10001,
+                        "Key": ""
+                      },
+                      "PointEffectName": null,
+                      "PointEffectAnimName": null,
+                      "PointType": 2,
+                      "IsGroupCenter": false,
+                      "DelayTime": 0.41
+                    },
+                    {
+                      "__type": "MOD.PlayHitData,Assembly-CSharp",
+                      "DelayTime": 0.33
+                    }
+                  ]
+                },
+                "IsDirectDeath": false,
+                "IsNotBlock": false
+              },
+              "IsCritical": false,
+              "TargetType": 0,
+              "DamageCount": 1,
+              "IsDirectDamage": false
+            }
+          ],
+          "AnyCheckReach": false
+        }
+      ],
+      "EffectShow": {
+        "Duration": 0.5,
+        "EffectShows": [
+          {
+            "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+            "IsSelf": true,
+            "UseFrameEffect": true,
+            "FxPath": null,
+            "FxPathReference": {
+              "ReferenceType": 10001,
+              "Key": ""
+            },
+            "EffectName": "table_fireball_charge",
+            "EffectAnimName": "idle",
+            "Duration": 0.5,
+            "PlayCenterPoint": false,
+            "UseSameFx": true,
+            "PointUseFrameEffect": false,
+            "PlayCenterPointFxPath": null,
+            "PointFxPathReference": {
+              "ReferenceType": 10001,
+              "Key": ""
+            },
+            "PointEffectName": null,
+            "PointEffectAnimName": null,
+            "PointType": 2,
+            "IsGroupCenter": false,
+            "DelayTime": 0
+          },
+          {
+            "__type": "MOD.PlayRoleAnimationData,Assembly-CSharp",
+            "IsSelf": true,
+            "SpriteAnimName": "cast",
+            "SpriteAnimFirst": true,
+            "BackToDefault": true,
+            "DelayTime": 0
+          }
+        ]
+      },
+      "BindingCharacter": false,
+      "BindingHero": false,
+      "BindingCharacterId": 0,
+      "EditorSheetKey": null
+    }
+  }
+}

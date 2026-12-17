@@ -1,0 +1,316 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.MagicData,Assembly-CSharp",
+      "Id": 884127,
+      "Name": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "圣壁",
+        "Characteristic": null
+      },
+      "MagicDesc": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "<size=22><color=#BC925F><i>「握紧权杖，虔诚祈祷。」</i></color></size>",
+        "Characteristic": null
+      },
+      "EffectDesc": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "消耗 1D8 魔法值和 1D6 理智，吟唱 1 轮。友方共享 30 耐久的屏障，屏障承伤减半，持续引导 3 轮。引导结束后冷却 2 轮。\r\n\r\n<color=#FF7568><b>【警告】</b></color> <color=#FFC68C>维持期间不能主动行动，受到攻击需要以意志维持。</color>",
+        "Characteristic": null
+      },
+      "SpritePath": null,
+      "SpritePathReference": {
+        "ReferenceType": 1008,
+        "Key": "table_holy_wall_card"
+      },
+      "Type": 3,
+      "CannotBeCancelled": false,
+      "MagicGetType": 1,
+      "ShowCheckList": [
+        {
+          "__type": "BattleSkillEvent.BuffCheck,Assembly-CSharp",
+          "IsTarget": false,
+          "IsExit": false,
+          "Id": 884141
+        }
+      ],
+      "AnyCheckReach": false,
+      "DisableOverlay": false,
+      "UseLimit": 1,
+      "TargetSelectDatas": [
+        {
+          "Checks": [],
+          "TargetType": 5,
+          "TargetId": 0,
+          "UseWeaponTargetType": false,
+          "RandomSelectTarget": false,
+          "CanChooseDeathRole": false
+        }
+      ],
+      "CheckList": [],
+      "AnyLimitCheckReach": false,
+      "Costs": [
+        {
+          "Attribute": 0,
+          "DataType": 2,
+          "ItemFilter": null,
+          "CostType": 1,
+          "ExtraAttr": 103,
+          "Skill": 0,
+          "Count": "1D8"
+        },
+        {
+          "Attribute": 0,
+          "DataType": 2,
+          "ItemFilter": null,
+          "CostType": 1,
+          "ExtraAttr": 102,
+          "Skill": 0,
+          "Count": "1D6"
+        }
+      ],
+      "CostRound": 2,
+      "NeedDice": false,
+      "DiceType": 0,
+      "DiceCheckType": 0,
+      "ResultCheckType": 0,
+      "DiceConfig": {
+        "SelfDiceData": null,
+        "TargetDiceData": null
+      },
+      "SkillValue": 0,
+      "NeedDamage": false,
+      "CustomDamage": null,
+      "DamageValueType": 0,
+      "IsCritical": false,
+      "DamageRatio": 1,
+      "MagicEffectList": [
+        {
+          "Trigger": 5,
+          "EffectChecks": [],
+          "EffectOption": [
+            {
+              "__type": "BattleSkillEvent.PlayEffectShowOption,Assembly-CSharp",
+              "IsUnBlock": true,
+              "UseCommonEffect": false,
+              "EffectShow": {
+                "Duration": 0.92,
+                "EffectShows": [
+                  {
+                    "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+                    "IsSelf": false,
+                    "UseFrameEffect": true,
+                    "FxPath": null,
+                    "FxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "EffectName": "table_holy_wall",
+                    "EffectAnimName": "idle",
+                    "Duration": 0.78,
+                    "PlayCenterPoint": true,
+                    "UseSameFx": true,
+                    "PointUseFrameEffect": false,
+                    "PlayCenterPointFxPath": null,
+                    "PointFxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "PointEffectName": null,
+                    "PointEffectAnimName": null,
+                    "PointType": 2,
+                    "IsGroupCenter": false,
+                    "DelayTime": 0
+                  },
+                  {
+                    "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+                    "IsSelf": false,
+                    "UseFrameEffect": true,
+                    "FxPath": null,
+                    "FxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "EffectName": "table_holy_wall_accent",
+                    "EffectAnimName": "idle",
+                    "Duration": 0.55,
+                    "PlayCenterPoint": false,
+                    "UseSameFx": true,
+                    "PointUseFrameEffect": false,
+                    "PlayCenterPointFxPath": null,
+                    "PointFxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "PointEffectName": null,
+                    "PointEffectAnimName": null,
+                    "PointType": 3,
+                    "IsGroupCenter": false,
+                    "DelayTime": 0.08
+                  },
+                  {
+                    "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+                    "IsSelf": false,
+                    "UseFrameEffect": true,
+                    "FxPath": null,
+                    "FxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "EffectName": "table_holy_wall_signature",
+                    "EffectAnimName": "idle",
+                    "Duration": 0.56,
+                    "PlayCenterPoint": true,
+                    "UseSameFx": true,
+                    "PointUseFrameEffect": false,
+                    "PlayCenterPointFxPath": null,
+                    "PointFxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "PointEffectName": null,
+                    "PointEffectAnimName": null,
+                    "PointType": 2,
+                    "IsGroupCenter": false,
+                    "DelayTime": 0.14
+                  },
+                  {
+                    "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+                    "IsSelf": false,
+                    "UseFrameEffect": true,
+                    "FxPath": null,
+                    "FxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "EffectName": "table_holy_wall_trail",
+                    "EffectAnimName": "idle",
+                    "Duration": 0.56,
+                    "PlayCenterPoint": true,
+                    "UseSameFx": true,
+                    "PointUseFrameEffect": false,
+                    "PlayCenterPointFxPath": null,
+                    "PointFxPathReference": {
+                      "ReferenceType": 10001,
+                      "Key": ""
+                    },
+                    "PointEffectName": null,
+                    "PointEffectAnimName": null,
+                    "PointType": 2,
+                    "IsGroupCenter": false,
+                    "DelayTime": 0.36
+                  }
+                ]
+              },
+              "TargetType": 2
+            },
+            {
+              "__type": "BattleSkillEvent.BuffChangeOption,Assembly-CSharp",
+              "ChangeType": 2,
+              "BuffId": 884140,
+              "TargetType": 2,
+              "LayerValue": 0,
+              "IgnoreLayerChangeOnFirstRound": false,
+              "IsTemp": false,
+              "CustomChangeCount": false,
+              "ChangeCount": null,
+              "RemoveByEffectType": false,
+              "BuffEffectType": 0,
+              "ExceptList": []
+            },
+            {
+              "__type": "BattleSkillEvent.BuffChangeOption,Assembly-CSharp",
+              "ChangeType": 1,
+              "BuffId": 884140,
+              "TargetType": 2,
+              "LayerValue": 0,
+              "IgnoreLayerChangeOnFirstRound": false,
+              "IsTemp": false,
+              "CustomChangeCount": false,
+              "ChangeCount": null,
+              "RemoveByEffectType": false,
+              "BuffEffectType": 0,
+              "ExceptList": []
+            },
+            {
+              "__type": "BattleSkillEvent.BuffChangeOption,Assembly-CSharp",
+              "ChangeType": 2,
+              "BuffId": 884139,
+              "TargetType": 0,
+              "LayerValue": 0,
+              "IgnoreLayerChangeOnFirstRound": false,
+              "IsTemp": false,
+              "CustomChangeCount": false,
+              "ChangeCount": null,
+              "RemoveByEffectType": false,
+              "BuffEffectType": 0,
+              "ExceptList": []
+            },
+            {
+              "__type": "BattleSkillEvent.BuffChangeOption,Assembly-CSharp",
+              "ChangeType": 1,
+              "BuffId": 884139,
+              "TargetType": 0,
+              "LayerValue": 0,
+              "IgnoreLayerChangeOnFirstRound": false,
+              "IsTemp": false,
+              "CustomChangeCount": false,
+              "ChangeCount": null,
+              "RemoveByEffectType": false,
+              "BuffEffectType": 0,
+              "ExceptList": []
+            }
+          ],
+          "AnyCheckReach": false
+        }
+      ],
+      "EffectShow": {
+        "Duration": 0.5,
+        "EffectShows": [
+          {
+            "__type": "MOD.PlayRoleEffectData,Assembly-CSharp",
+            "IsSelf": true,
+            "UseFrameEffect": true,
+            "FxPath": null,
+            "FxPathReference": {
+              "ReferenceType": 10001,
+              "Key": ""
+            },
+            "EffectName": "table_dispel_charge",
+            "EffectAnimName": "idle",
+            "Duration": 0.5,
+            "PlayCenterPoint": false,
+            "UseSameFx": true,
+            "PointUseFrameEffect": false,
+            "PlayCenterPointFxPath": null,
+            "PointFxPathReference": {
+              "ReferenceType": 10001,
+              "Key": ""
+            },
+            "PointEffectName": null,
+            "PointEffectAnimName": null,
+            "PointType": 2,
+            "IsGroupCenter": false,
+            "DelayTime": 0
+          },
+          {
+            "__type": "MOD.PlayRoleAnimationData,Assembly-CSharp",
+            "IsSelf": true,
+            "SpriteAnimName": "cast",
+            "SpriteAnimFirst": true,
+            "BackToDefault": true,
+            "DelayTime": 0
+          }
+        ]
+      },
+      "BindingCharacter": false,
+      "BindingHero": false,
+      "BindingCharacterId": 0,
+      "EditorSheetKey": null
+    }
+  }
+}

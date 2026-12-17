@@ -1,0 +1,216 @@
+{
+  "Data": {
+    "__type": "PartnerData,Assembly-CSharp",
+    "value": {
+      "HeadCoverIcon": {
+        "ReferenceType": 1001,
+        "Key": "table_jedaiti_head"
+      },
+      "PartnerId": 884107,
+      "MythicalItemList": [],
+      "MagicUnlockList": [],
+      "EndingKeys": [],
+      "ExItems": [],
+      "ModuleKey": "",
+      "CharacterId": 0,
+      "UseNamePool": false,
+      "CharacterName": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "洁黛蒂",
+        "Characteristic": null
+      },
+      "CharacterNamePool": [],
+      "CharacterDes": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "战争结束后开设诊所的前战地外科医生。她总把医疗箱放在伸手就能拿到的地方。\r\n\r\n<color=#FF7568><b>【警告】</b></color> <color=#FFC68C>紧急镇痛药剂每局初始 2 次，药效不能叠加。</color>\r\n\r\n<size=22><color=#BC925F><i>她救过很多人，但没能救所有人。</i></color></size>",
+        "Characteristic": null
+      },
+      "CharacterIconReference": {
+        "ReferenceType": 1001,
+        "Key": "table_jedaiti_head"
+      },
+      "ModelPathReference": {
+        "ReferenceType": 10002,
+        "Key": "table_jedaiti"
+      },
+      "RoleModeName": "table_jedaiti",
+      "BattleTips": [],
+      "Strength": 35,
+      "Dexterity": 60,
+      "Intelligence": 78,
+      "WillPower": 65,
+      "Constitution": 45,
+      "HP_Extra": 0,
+      "MP_Extra": 0,
+      "DB_Extra": null,
+      "WalkSpeed": 1,
+      "Dodge_Extra": 0,
+      "Speed_Extra": 0,
+      "Gold": 0,
+      "Bullets": 8,
+      "MoonLightStone": 0,
+      "Components": 0,
+      "Luck": 60,
+      "Armor": 0,
+      "AutoRecoverHp": 0,
+      "AutoRecoverMp": 0,
+      "SkillSets": [
+        {
+          "Id": 101,
+          "Value": 25
+        },
+        {
+          "Id": 102,
+          "Value": 38
+        },
+        {
+          "Id": 201,
+          "Value": 30
+        },
+        {
+          "Id": 203,
+          "Value": 40
+        },
+        {
+          "Id": 301,
+          "Value": 50
+        },
+        {
+          "Id": 302,
+          "Value": 50
+        },
+        {
+          "Id": 403,
+          "Value": 50
+        },
+        {
+          "Id": 405,
+          "Value": 53
+        },
+        {
+          "Id": 501,
+          "Value": 70
+        },
+        {
+          "Id": 502,
+          "Value": 30
+        },
+        {
+          "Id": 601,
+          "Value": 50
+        },
+        {
+          "Id": 603,
+          "Value": 75
+        }
+      ],
+      "ItemBagList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemEquipmentList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemWeaponList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemBagBindList": {
+        "Type": 7,
+        "Ids": [
+          884201,
+          884204
+        ]
+      },
+      "ItemEquipmentBindList": {
+        "Type": 7,
+        "Ids": [
+          884202
+        ]
+      },
+      "ItemWeaponBindList": {
+        "Type": 7,
+        "Ids": [
+          884203
+        ]
+      },
+      "BaseWeapon": 100,
+      "ItemPoolList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "MinItemCount": 0,
+      "MaxItemCount": 0,
+      "Magiclist": {
+        "Type": 6,
+        "Ids": [
+          884211,
+          884212,
+          884213
+        ]
+      },
+      "Bufflist": {
+        "Type": 5,
+        "Ids": []
+      },
+      "Specialist": {
+        "Type": 2,
+        "Ids": [
+          107,
+          1009,
+          884231,
+          884232,
+          884233,
+          884234,
+          884235,
+          884236
+        ]
+      },
+      "CharacterSkillList": {
+        "Type": 8,
+        "Ids": [
+          15
+        ]
+      },
+      "MonsterSkillList": {
+        "Type": 9,
+        "Ids": []
+      },
+      "Career": {
+        "Type": 1,
+        "Id": 6
+      },
+      "AlarmDistance": 0,
+      "CharacterType": 5,
+      "CharacterTags": [],
+      "CustomTags": [],
+      "BattleClueOption": null,
+      "CanControlInBattle": true,
+      "AI": {
+        "CommonActions": [
+          {
+            "IsMonster": false,
+            "IsMagic": false,
+            "IsItemUsage": false,
+            "IsThrowItem": false,
+            "Name": "使用武器攻击",
+            "Id": 3,
+            "RandomUseItem": false,
+            "ItemId": 0,
+            "ItemConfigIndex": -1,
+            "PreferData": null
+          }
+        ],
+        "FixedOrderAction": false,
+        "RandomAction": false,
+        "ReserveAfterSelect": false,
+        "Strategys": []
+      },
+      "EditorSheetKey": null,
+      "DefaultUnLock": true
+    }
+  }
+}

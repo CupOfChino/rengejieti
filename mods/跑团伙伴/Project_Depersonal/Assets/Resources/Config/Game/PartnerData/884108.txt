@@ -1,0 +1,209 @@
+{
+  "Data": {
+    "__type": "PartnerData,Assembly-CSharp",
+    "value": {
+      "HeadCoverIcon": {
+        "ReferenceType": 1001,
+        "Key": "table_yeliu_head"
+      },
+      "PartnerId": 884108,
+      "MythicalItemList": [],
+      "MagicUnlockList": [],
+      "EndingKeys": [],
+      "ExItems": [],
+      "ModuleKey": "",
+      "CharacterId": 0,
+      "UseNamePool": false,
+      "CharacterName": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "夜柳",
+        "Characteristic": null
+      },
+      "CharacterNamePool": [],
+      "CharacterDes": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "经营服装店的女人，与红灯区的帮派有旧。她认得不少面孔，唯独无法忘掉那一张假面。\r\n\r\n<color=#FF7568><b>【警告】</b></color> <color=#FFC68C>横扫两名及以上敌人时，斗殴检定得到 1 颗惩罚骰。</color>\r\n\r\n<size=22><color=#BC925F><i>「有些人不是你能惹得起的。」</i></color></size>",
+        "Characteristic": null
+      },
+      "CharacterIconReference": {
+        "ReferenceType": 1001,
+        "Key": "table_yeliu_head"
+      },
+      "ModelPathReference": {
+        "ReferenceType": 10002,
+        "Key": "table_yeliu"
+      },
+      "RoleModeName": "table_yeliu",
+      "BattleTips": [],
+      "Strength": 45,
+      "Dexterity": 60,
+      "Intelligence": 60,
+      "WillPower": 50,
+      "Constitution": 50,
+      "HP_Extra": 0,
+      "MP_Extra": 0,
+      "DB_Extra": null,
+      "WalkSpeed": 1,
+      "Dodge_Extra": 0,
+      "Speed_Extra": 0,
+      "Gold": 0,
+      "Bullets": 0,
+      "MoonLightStone": 0,
+      "Components": 0,
+      "Luck": 50,
+      "Armor": 0,
+      "AutoRecoverHp": 0,
+      "AutoRecoverMp": 0,
+      "SkillSets": [
+        {
+          "Id": 101,
+          "Value": 60
+        },
+        {
+          "Id": 102,
+          "Value": 45
+        },
+        {
+          "Id": 201,
+          "Value": 45
+        },
+        {
+          "Id": 203,
+          "Value": 40
+        },
+        {
+          "Id": 301,
+          "Value": 55
+        },
+        {
+          "Id": 302,
+          "Value": 60
+        },
+        {
+          "Id": 403,
+          "Value": 60
+        },
+        {
+          "Id": 405,
+          "Value": 60
+        },
+        {
+          "Id": 501,
+          "Value": 40
+        },
+        {
+          "Id": 502,
+          "Value": 30
+        },
+        {
+          "Id": 601,
+          "Value": 30
+        },
+        {
+          "Id": 603,
+          "Value": 30
+        }
+      ],
+      "ItemBagList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemEquipmentList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemWeaponList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemBagBindList": {
+        "Type": 7,
+        "Ids": [
+          884207,
+          884208
+        ]
+      },
+      "ItemEquipmentBindList": {
+        "Type": 7,
+        "Ids": [
+          884205
+        ]
+      },
+      "ItemWeaponBindList": {
+        "Type": 7,
+        "Ids": [
+          884206
+        ]
+      },
+      "BaseWeapon": 100,
+      "ItemPoolList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "MinItemCount": 0,
+      "MaxItemCount": 0,
+      "Magiclist": {
+        "Type": 6,
+        "Ids": [
+          884214
+        ]
+      },
+      "Bufflist": {
+        "Type": 5,
+        "Ids": []
+      },
+      "Specialist": {
+        "Type": 2,
+        "Ids": [
+          112,
+          884237,
+          884238,
+          884239,
+          884240
+        ]
+      },
+      "CharacterSkillList": {
+        "Type": 8,
+        "Ids": []
+      },
+      "MonsterSkillList": {
+        "Type": 9,
+        "Ids": []
+      },
+      "Career": {
+        "Type": 1,
+        "Id": 8
+      },
+      "AlarmDistance": 0,
+      "CharacterType": 5,
+      "CharacterTags": [],
+      "CustomTags": [],
+      "BattleClueOption": null,
+      "CanControlInBattle": true,
+      "AI": {
+        "CommonActions": [
+          {
+            "IsMonster": false,
+            "IsMagic": false,
+            "IsItemUsage": false,
+            "IsThrowItem": false,
+            "Name": "使用武器攻击",
+            "Id": 3,
+            "RandomUseItem": false,
+            "ItemId": 0,
+            "ItemConfigIndex": -1,
+            "PreferData": null
+          }
+        ],
+        "FixedOrderAction": false,
+        "RandomAction": false,
+        "ReserveAfterSelect": false,
+        "Strategys": []
+      },
+      "EditorSheetKey": null,
+      "DefaultUnLock": true
+    }
+  }
+}

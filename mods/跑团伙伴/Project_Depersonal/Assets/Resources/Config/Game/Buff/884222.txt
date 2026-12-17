@@ -1,0 +1,81 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "IconPath": "UI/Textures/Icon/Buff/icon_buff_zhuyou",
+      "Id": 884222,
+      "Name": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "瞄准",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "下一次射击检定获得 2 颗奖励骰。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "table_partner_crest"
+      },
+      "Comment": null,
+      "BuffType": 4,
+      "BuffEffectType": 1,
+      "OverlayType": 1,
+      "LayerCount": {
+        "Value": "1"
+      },
+      "OverrideInitLayer": false,
+      "InitLayer": 0,
+      "MaxLayer": 1,
+      "FxPlayType": 0,
+      "UseFxPrefab": null,
+      "EffectClip": {
+        "AudioRes": null,
+        "AudioReference": {
+          "ReferenceType": 0,
+          "Key": null
+        },
+        "Volume": 1,
+        "FadeTime": 1
+      },
+      "IsClipLoop": false,
+      "Duration": 0,
+      "Priority": 0,
+      "IsDeathClear": false,
+      "IsShowUI": true,
+      "Arrts": [],
+      "Events": [
+        {
+          "EBuffTrigger": 12,
+          "DiceCheckElements": [],
+          "Checks": [],
+          "SatisfyAny": false,
+          "Funcs": [
+            {
+              "__type": "MOD.Buff_BuffChangeOption,Assembly-CSharp",
+              "ChangeType": 2,
+              "BuffId": 884222,
+              "TargetType": 0,
+              "TargetAddData": {
+                "SpecificTagData": {
+                  "Tags": [],
+                  "Not": false
+                },
+                "CharacterIds": [],
+                "IncludeDeath": false,
+                "BuffId": 0
+              },
+              "IsSelf": false,
+              "SourceKey": null
+            }
+          ]
+        }
+      ],
+      "EditorSheetKey": null
+    }
+  }
+}

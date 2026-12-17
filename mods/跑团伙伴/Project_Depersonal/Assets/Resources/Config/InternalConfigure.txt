@@ -1,0 +1,5520 @@
+{
+	"ResourceReferenceConfigure" : {
+		"__type" : "ResourceReferenceConfigure,Assembly-CSharp",
+		"value" : {
+			"BgmResUnitDatas" : [
+				
+			],
+			"SoundResUnitDatas" : [
+				
+			],
+			"VoiceResUnitDatas" : [
+				
+			],
+			"HeadIconResUnitDatas" : [
+				
+			],
+			"CGResUnitDatas" : [
+				
+			],
+			"CloseUpResUnitDatas" : [
+				
+			],
+			"ItemIconResUnitDaras" : [
+				
+			],
+			"MythologicalResUnitDatas" : [
+				
+			],
+			"SkillIconResUnitDatas" : [
+				
+			],
+			"BuffIconResUnitDatas" : [
+				
+			],
+			"MagicIconResUnitDatas" : [
+				
+			],
+			"ModuleCoverResUnitDatas" : [
+				
+			],
+			"RelationSkillIconDatas" : [
+				
+			],
+			"CharaSprUnitDatas" : [
+				
+			],
+			"EffectResUnitDatas" : [
+				
+			],
+			"RoleModelUnitDatas" : [
+				
+			],
+			"SpecUnitDatas" : [
+				
+			],
+			"MeshMapNodeIconResUnitDatas" : [
+				
+			],
+			"TextModSceneDatas" : [
+				
+			],
+			"ExploreSkillDatas" : [
+				
+			],
+			"LogoDatas" : [
+				
+			],
+			"OptionTipDatas" : [
+				
+			],
+			"GameAchievementDatas" : [
+				
+			],
+			"RoleModelAnimDatas" : [
+				
+			],
+			"ShopRoleTextureDatas" : [
+				
+			],
+			"MapBgDatas" : [
+				
+			],
+			"SceneTextureDatas" : [
+				
+			],
+			"ScenePreviewDatas" : [
+				
+			],
+			"ExtraAndEffectDatas" : [
+				
+			],
+			"ResourceMap" : {
+  1001: [
+    {
+      "Key": "table_coco_head",
+      "Path": "Resources/Texture/HeadIcon/table_coco_head",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_head",
+      "Path": "Resources/Texture/HeadIcon/table_dorothy_head",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_lily_head",
+      "Path": "Resources/Texture/HeadIcon/table_lily_head",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_xiaotang_head",
+      "Path": "Resources/Texture/HeadIcon/table_xiaotang_head",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_head",
+      "Path": "Resources/Texture/HeadIcon/table_emma_head",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_head",
+      "Path": "Resources/Texture/HeadIcon/table_koishi_head",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_head",
+      "Path": "Resources/Texture/HeadIcon/table_jedaiti_head",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_head",
+      "Path": "Resources/Texture/HeadIcon/table_yeliu_head",
+      "Ext": ".png"
+    }
+  ],
+  1004: [
+    {
+      "Key": "table_coco_gear",
+      "Path": "Resources/Texture/Item/table_coco_gear",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_gear",
+      "Path": "Resources/Texture/Item/table_dorothy_gear",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_bible",
+      "Path": "Resources/Texture/Item/table_coco_bible",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_letter",
+      "Path": "Resources/Texture/Item/table_coco_letter",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_robe",
+      "Path": "Resources/Texture/Item/table_coco_robe",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_amulet",
+      "Path": "Resources/Texture/Item/table_dorothy_amulet",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_dress",
+      "Path": "Resources/Texture/Item/table_dorothy_dress",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_lily_apron",
+      "Path": "Resources/Texture/Item/table_lily_apron",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_lily_ribbon",
+      "Path": "Resources/Texture/Item/table_lily_ribbon",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_lily_scissors",
+      "Path": "Resources/Texture/Item/table_lily_scissors",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_xiaotang_cup",
+      "Path": "Resources/Texture/Item/table_xiaotang_cup",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_xiaotang_ledger",
+      "Path": "Resources/Texture/Item/table_xiaotang_ledger",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_xiaotang_sewing",
+      "Path": "Resources/Texture/Item/table_xiaotang_sewing",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_eye",
+      "Path": "Resources/Texture/Item/table_emma_eye",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_monocle",
+      "Path": "Resources/Texture/Item/table_emma_monocle",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_pipe",
+      "Path": "Resources/Texture/Item/table_emma_pipe",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_watch",
+      "Path": "Resources/Texture/Item/table_emma_watch",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_hat",
+      "Path": "Resources/Texture/Item/table_koishi_hat",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_sachet",
+      "Path": "Resources/Texture/Item/table_koishi_sachet",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke",
+      "Path": "Resources/Texture/Item/table_koishi_smoke",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray",
+      "Path": "Resources/Texture/Item/table_koishi_spray",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_ampoule",
+      "Path": "Resources/Texture/Item/table_jedaiti_ampoule",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_charm",
+      "Path": "Resources/Texture/Item/table_jedaiti_charm",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_kit",
+      "Path": "Resources/Texture/Item/table_jedaiti_kit",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_pistol",
+      "Path": "Resources/Texture/Item/table_jedaiti_pistol",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_mask",
+      "Path": "Resources/Texture/Item/table_yeliu_mask",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_perfume",
+      "Path": "Resources/Texture/Item/table_yeliu_perfume",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_phial",
+      "Path": "Resources/Texture/Item/table_yeliu_phial",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_icon",
+      "Path": "Resources/Texture/Item/table_yeliu_whip_icon",
+      "Ext": ".png"
+    }
+  ],
+  1007: [
+    {
+      "Key": "table_dispel_cd",
+      "Path": "Resources/Texture/Buff/table_dispel_cd",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_partner_crest",
+      "Path": "Resources/Texture/Buff/table_partner_crest",
+      "Ext": ".png"
+    }
+  ],
+  1008: [
+    {
+      "Key": "table_dispel_card",
+      "Path": "Resources/Texture/MagicCard/table_dispel_card",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_card",
+      "Path": "Resources/Texture/MagicCard/table_fireball_card",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_card",
+      "Path": "Resources/Texture/MagicCard/table_barrier_card",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_card",
+      "Path": "Resources/Texture/MagicCard/table_bless_card",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_card",
+      "Path": "Resources/Texture/MagicCard/table_fog_card",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_card",
+      "Path": "Resources/Texture/MagicCard/table_holy_light_card",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_card",
+      "Path": "Resources/Texture/MagicCard/table_holy_wall_card",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_card",
+      "Path": "Resources/Texture/MagicCard/table_soothe_card",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_card",
+      "Path": "Resources/Texture/MagicCard/table_emma_dart_card",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_card",
+      "Path": "Resources/Texture/MagicCard/table_koishi_smoke_card",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_card",
+      "Path": "Resources/Texture/MagicCard/table_koishi_spray_card",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_card",
+      "Path": "Resources/Texture/MagicCard/table_jedaiti_assess_card",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_card",
+      "Path": "Resources/Texture/MagicCard/table_jedaiti_focus_card",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_card",
+      "Path": "Resources/Texture/MagicCard/table_jedaiti_serum_card",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_card",
+      "Path": "Resources/Texture/MagicCard/table_yeliu_whip_card",
+      "Ext": ".png"
+    }
+  ],
+  1011: [
+    {
+      "Key": "table_coco_idle_0",
+      "Path": "Resources/Texture/Chara/table_coco_idle_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_idle_1",
+      "Path": "Resources/Texture/Chara/table_coco_idle_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_idle_2",
+      "Path": "Resources/Texture/Chara/table_coco_idle_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_idle_3",
+      "Path": "Resources/Texture/Chara/table_coco_idle_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_idle_0",
+      "Path": "Resources/Texture/Chara/table_dorothy_idle_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_idle_1",
+      "Path": "Resources/Texture/Chara/table_dorothy_idle_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_idle_2",
+      "Path": "Resources/Texture/Chara/table_dorothy_idle_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_idle_3",
+      "Path": "Resources/Texture/Chara/table_dorothy_idle_3",
+      "Ext": ".png"
+    }
+  ],
+  1018: [
+    {
+      "Key": "table_coco_idle_0",
+      "Path": "Resources/Texture/Charator/table_coco/idle/table_coco_idle_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_idle_1",
+      "Path": "Resources/Texture/Charator/table_coco/idle/table_coco_idle_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_idle_2",
+      "Path": "Resources/Texture/Charator/table_coco/idle/table_coco_idle_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_idle_3",
+      "Path": "Resources/Texture/Charator/table_coco/idle/table_coco_idle_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_idle_0",
+      "Path": "Resources/Texture/Charator/table_dorothy/idle/table_dorothy_idle_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_idle_1",
+      "Path": "Resources/Texture/Charator/table_dorothy/idle/table_dorothy_idle_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_idle_2",
+      "Path": "Resources/Texture/Charator/table_dorothy/idle/table_dorothy_idle_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_idle_3",
+      "Path": "Resources/Texture/Charator/table_dorothy/idle/table_dorothy_idle_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_pose_aim",
+      "Path": "Resources/Texture/Charator/table_coco/poses/table_coco_pose_aim",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_pose_cast",
+      "Path": "Resources/Texture/Charator/table_coco/poses/table_coco_pose_cast",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_pose_dodge",
+      "Path": "Resources/Texture/Charator/table_coco/poses/table_coco_pose_dodge",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_pose_fallen",
+      "Path": "Resources/Texture/Charator/table_coco/poses/table_coco_pose_fallen",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_pose_guard",
+      "Path": "Resources/Texture/Charator/table_coco/poses/table_coco_pose_guard",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_pose_hurt",
+      "Path": "Resources/Texture/Charator/table_coco/poses/table_coco_pose_hurt",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_pose_strike",
+      "Path": "Resources/Texture/Charator/table_coco/poses/table_coco_pose_strike",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_pose_walk_a",
+      "Path": "Resources/Texture/Charator/table_coco/poses/table_coco_pose_walk_a",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_pose_walk_b",
+      "Path": "Resources/Texture/Charator/table_coco/poses/table_coco_pose_walk_b",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_pose_walk_c",
+      "Path": "Resources/Texture/Charator/table_coco/poses/table_coco_pose_walk_c",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_pose_walk_d",
+      "Path": "Resources/Texture/Charator/table_coco/poses/table_coco_pose_walk_d",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_pose_windup",
+      "Path": "Resources/Texture/Charator/table_coco/poses/table_coco_pose_windup",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_pose_aim",
+      "Path": "Resources/Texture/Charator/table_dorothy/poses/table_dorothy_pose_aim",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_pose_cast",
+      "Path": "Resources/Texture/Charator/table_dorothy/poses/table_dorothy_pose_cast",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_pose_dodge",
+      "Path": "Resources/Texture/Charator/table_dorothy/poses/table_dorothy_pose_dodge",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_pose_fallen",
+      "Path": "Resources/Texture/Charator/table_dorothy/poses/table_dorothy_pose_fallen",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_pose_guard",
+      "Path": "Resources/Texture/Charator/table_dorothy/poses/table_dorothy_pose_guard",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_pose_hurt",
+      "Path": "Resources/Texture/Charator/table_dorothy/poses/table_dorothy_pose_hurt",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_pose_strike",
+      "Path": "Resources/Texture/Charator/table_dorothy/poses/table_dorothy_pose_strike",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_pose_walk_a",
+      "Path": "Resources/Texture/Charator/table_dorothy/poses/table_dorothy_pose_walk_a",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_pose_walk_b",
+      "Path": "Resources/Texture/Charator/table_dorothy/poses/table_dorothy_pose_walk_b",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_pose_walk_c",
+      "Path": "Resources/Texture/Charator/table_dorothy/poses/table_dorothy_pose_walk_c",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_pose_walk_d",
+      "Path": "Resources/Texture/Charator/table_dorothy/poses/table_dorothy_pose_walk_d",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_pose_windup",
+      "Path": "Resources/Texture/Charator/table_dorothy/poses/table_dorothy_pose_windup",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_lily_idle_0",
+      "Path": "Resources/Texture/Charator/table_lily/idle/table_lily_idle_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_lily_idle_1",
+      "Path": "Resources/Texture/Charator/table_lily/idle/table_lily_idle_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_lily_idle_2",
+      "Path": "Resources/Texture/Charator/table_lily/idle/table_lily_idle_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_lily_idle_3",
+      "Path": "Resources/Texture/Charator/table_lily/idle/table_lily_idle_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_lily_pose_aim",
+      "Path": "Resources/Texture/Charator/table_lily/poses/table_lily_pose_aim",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_lily_pose_cast",
+      "Path": "Resources/Texture/Charator/table_lily/poses/table_lily_pose_cast",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_lily_pose_dodge",
+      "Path": "Resources/Texture/Charator/table_lily/poses/table_lily_pose_dodge",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_lily_pose_fallen",
+      "Path": "Resources/Texture/Charator/table_lily/poses/table_lily_pose_fallen",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_lily_pose_guard",
+      "Path": "Resources/Texture/Charator/table_lily/poses/table_lily_pose_guard",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_lily_pose_hurt",
+      "Path": "Resources/Texture/Charator/table_lily/poses/table_lily_pose_hurt",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_lily_pose_strike",
+      "Path": "Resources/Texture/Charator/table_lily/poses/table_lily_pose_strike",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_lily_pose_walk_a",
+      "Path": "Resources/Texture/Charator/table_lily/poses/table_lily_pose_walk_a",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_lily_pose_walk_b",
+      "Path": "Resources/Texture/Charator/table_lily/poses/table_lily_pose_walk_b",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_lily_pose_walk_c",
+      "Path": "Resources/Texture/Charator/table_lily/poses/table_lily_pose_walk_c",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_lily_pose_walk_d",
+      "Path": "Resources/Texture/Charator/table_lily/poses/table_lily_pose_walk_d",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_lily_pose_windup",
+      "Path": "Resources/Texture/Charator/table_lily/poses/table_lily_pose_windup",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_xiaotang_idle_0",
+      "Path": "Resources/Texture/Charator/table_xiaotang/idle/table_xiaotang_idle_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_xiaotang_idle_1",
+      "Path": "Resources/Texture/Charator/table_xiaotang/idle/table_xiaotang_idle_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_xiaotang_idle_2",
+      "Path": "Resources/Texture/Charator/table_xiaotang/idle/table_xiaotang_idle_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_xiaotang_idle_3",
+      "Path": "Resources/Texture/Charator/table_xiaotang/idle/table_xiaotang_idle_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_xiaotang_pose_aim",
+      "Path": "Resources/Texture/Charator/table_xiaotang/poses/table_xiaotang_pose_aim",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_xiaotang_pose_cast",
+      "Path": "Resources/Texture/Charator/table_xiaotang/poses/table_xiaotang_pose_cast",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_xiaotang_pose_dodge",
+      "Path": "Resources/Texture/Charator/table_xiaotang/poses/table_xiaotang_pose_dodge",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_xiaotang_pose_fallen",
+      "Path": "Resources/Texture/Charator/table_xiaotang/poses/table_xiaotang_pose_fallen",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_xiaotang_pose_guard",
+      "Path": "Resources/Texture/Charator/table_xiaotang/poses/table_xiaotang_pose_guard",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_xiaotang_pose_hurt",
+      "Path": "Resources/Texture/Charator/table_xiaotang/poses/table_xiaotang_pose_hurt",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_xiaotang_pose_strike",
+      "Path": "Resources/Texture/Charator/table_xiaotang/poses/table_xiaotang_pose_strike",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_xiaotang_pose_walk_a",
+      "Path": "Resources/Texture/Charator/table_xiaotang/poses/table_xiaotang_pose_walk_a",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_xiaotang_pose_walk_b",
+      "Path": "Resources/Texture/Charator/table_xiaotang/poses/table_xiaotang_pose_walk_b",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_xiaotang_pose_walk_c",
+      "Path": "Resources/Texture/Charator/table_xiaotang/poses/table_xiaotang_pose_walk_c",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_xiaotang_pose_walk_d",
+      "Path": "Resources/Texture/Charator/table_xiaotang/poses/table_xiaotang_pose_walk_d",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_xiaotang_pose_windup",
+      "Path": "Resources/Texture/Charator/table_xiaotang/poses/table_xiaotang_pose_windup",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_idle_0",
+      "Path": "Resources/Texture/Charator/table_emma/idle/table_emma_idle_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_idle_1",
+      "Path": "Resources/Texture/Charator/table_emma/idle/table_emma_idle_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_idle_2",
+      "Path": "Resources/Texture/Charator/table_emma/idle/table_emma_idle_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_idle_3",
+      "Path": "Resources/Texture/Charator/table_emma/idle/table_emma_idle_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_pose_aim",
+      "Path": "Resources/Texture/Charator/table_emma/poses/table_emma_pose_aim",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_pose_cast",
+      "Path": "Resources/Texture/Charator/table_emma/poses/table_emma_pose_cast",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_pose_dodge",
+      "Path": "Resources/Texture/Charator/table_emma/poses/table_emma_pose_dodge",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_pose_fallen",
+      "Path": "Resources/Texture/Charator/table_emma/poses/table_emma_pose_fallen",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_pose_guard",
+      "Path": "Resources/Texture/Charator/table_emma/poses/table_emma_pose_guard",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_pose_hurt",
+      "Path": "Resources/Texture/Charator/table_emma/poses/table_emma_pose_hurt",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_pose_strike",
+      "Path": "Resources/Texture/Charator/table_emma/poses/table_emma_pose_strike",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_pose_walk_a",
+      "Path": "Resources/Texture/Charator/table_emma/poses/table_emma_pose_walk_a",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_pose_walk_b",
+      "Path": "Resources/Texture/Charator/table_emma/poses/table_emma_pose_walk_b",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_pose_walk_c",
+      "Path": "Resources/Texture/Charator/table_emma/poses/table_emma_pose_walk_c",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_pose_walk_d",
+      "Path": "Resources/Texture/Charator/table_emma/poses/table_emma_pose_walk_d",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_pose_windup",
+      "Path": "Resources/Texture/Charator/table_emma/poses/table_emma_pose_windup",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_idle_0",
+      "Path": "Resources/Texture/Charator/table_koishi/idle/table_koishi_idle_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_idle_1",
+      "Path": "Resources/Texture/Charator/table_koishi/idle/table_koishi_idle_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_idle_2",
+      "Path": "Resources/Texture/Charator/table_koishi/idle/table_koishi_idle_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_idle_3",
+      "Path": "Resources/Texture/Charator/table_koishi/idle/table_koishi_idle_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_pose_aim",
+      "Path": "Resources/Texture/Charator/table_koishi/poses/table_koishi_pose_aim",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_pose_cast",
+      "Path": "Resources/Texture/Charator/table_koishi/poses/table_koishi_pose_cast",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_pose_dodge",
+      "Path": "Resources/Texture/Charator/table_koishi/poses/table_koishi_pose_dodge",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_pose_fallen",
+      "Path": "Resources/Texture/Charator/table_koishi/poses/table_koishi_pose_fallen",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_pose_guard",
+      "Path": "Resources/Texture/Charator/table_koishi/poses/table_koishi_pose_guard",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_pose_hurt",
+      "Path": "Resources/Texture/Charator/table_koishi/poses/table_koishi_pose_hurt",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_pose_strike",
+      "Path": "Resources/Texture/Charator/table_koishi/poses/table_koishi_pose_strike",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_pose_walk_a",
+      "Path": "Resources/Texture/Charator/table_koishi/poses/table_koishi_pose_walk_a",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_pose_walk_b",
+      "Path": "Resources/Texture/Charator/table_koishi/poses/table_koishi_pose_walk_b",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_pose_walk_c",
+      "Path": "Resources/Texture/Charator/table_koishi/poses/table_koishi_pose_walk_c",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_pose_walk_d",
+      "Path": "Resources/Texture/Charator/table_koishi/poses/table_koishi_pose_walk_d",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_pose_windup",
+      "Path": "Resources/Texture/Charator/table_koishi/poses/table_koishi_pose_windup",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_0",
+      "Path": "Resources/Texture/Charator/table_coco/prayer/table_coco_prayer_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_1",
+      "Path": "Resources/Texture/Charator/table_coco/prayer/table_coco_prayer_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_2",
+      "Path": "Resources/Texture/Charator/table_coco/prayer/table_coco_prayer_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_3",
+      "Path": "Resources/Texture/Charator/table_coco/prayer/table_coco_prayer_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_4",
+      "Path": "Resources/Texture/Charator/table_coco/prayer/table_coco_prayer_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_5",
+      "Path": "Resources/Texture/Charator/table_coco/prayer/table_coco_prayer_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_6",
+      "Path": "Resources/Texture/Charator/table_coco/prayer/table_coco_prayer_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_7",
+      "Path": "Resources/Texture/Charator/table_coco/prayer/table_coco_prayer_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_idle_0",
+      "Path": "Resources/Texture/Charator/table_jedaiti/idle/table_jedaiti_idle_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_idle_1",
+      "Path": "Resources/Texture/Charator/table_jedaiti/idle/table_jedaiti_idle_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_idle_2",
+      "Path": "Resources/Texture/Charator/table_jedaiti/idle/table_jedaiti_idle_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_idle_3",
+      "Path": "Resources/Texture/Charator/table_jedaiti/idle/table_jedaiti_idle_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_pose_aim",
+      "Path": "Resources/Texture/Charator/table_jedaiti/poses/table_jedaiti_pose_aim",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_pose_cast",
+      "Path": "Resources/Texture/Charator/table_jedaiti/poses/table_jedaiti_pose_cast",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_pose_dodge",
+      "Path": "Resources/Texture/Charator/table_jedaiti/poses/table_jedaiti_pose_dodge",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_pose_fallen",
+      "Path": "Resources/Texture/Charator/table_jedaiti/poses/table_jedaiti_pose_fallen",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_pose_guard",
+      "Path": "Resources/Texture/Charator/table_jedaiti/poses/table_jedaiti_pose_guard",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_pose_hurt",
+      "Path": "Resources/Texture/Charator/table_jedaiti/poses/table_jedaiti_pose_hurt",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_pose_strike",
+      "Path": "Resources/Texture/Charator/table_jedaiti/poses/table_jedaiti_pose_strike",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_pose_walk_a",
+      "Path": "Resources/Texture/Charator/table_jedaiti/poses/table_jedaiti_pose_walk_a",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_pose_walk_b",
+      "Path": "Resources/Texture/Charator/table_jedaiti/poses/table_jedaiti_pose_walk_b",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_pose_walk_c",
+      "Path": "Resources/Texture/Charator/table_jedaiti/poses/table_jedaiti_pose_walk_c",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_pose_walk_d",
+      "Path": "Resources/Texture/Charator/table_jedaiti/poses/table_jedaiti_pose_walk_d",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_pose_windup",
+      "Path": "Resources/Texture/Charator/table_jedaiti/poses/table_jedaiti_pose_windup",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_idle_0",
+      "Path": "Resources/Texture/Charator/table_yeliu/idle/table_yeliu_idle_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_idle_1",
+      "Path": "Resources/Texture/Charator/table_yeliu/idle/table_yeliu_idle_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_idle_2",
+      "Path": "Resources/Texture/Charator/table_yeliu/idle/table_yeliu_idle_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_idle_3",
+      "Path": "Resources/Texture/Charator/table_yeliu/idle/table_yeliu_idle_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_pose_aim",
+      "Path": "Resources/Texture/Charator/table_yeliu/poses/table_yeliu_pose_aim",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_pose_cast",
+      "Path": "Resources/Texture/Charator/table_yeliu/poses/table_yeliu_pose_cast",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_pose_dodge",
+      "Path": "Resources/Texture/Charator/table_yeliu/poses/table_yeliu_pose_dodge",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_pose_fallen",
+      "Path": "Resources/Texture/Charator/table_yeliu/poses/table_yeliu_pose_fallen",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_pose_guard",
+      "Path": "Resources/Texture/Charator/table_yeliu/poses/table_yeliu_pose_guard",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_pose_hurt",
+      "Path": "Resources/Texture/Charator/table_yeliu/poses/table_yeliu_pose_hurt",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_pose_strike",
+      "Path": "Resources/Texture/Charator/table_yeliu/poses/table_yeliu_pose_strike",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_pose_walk_a",
+      "Path": "Resources/Texture/Charator/table_yeliu/poses/table_yeliu_pose_walk_a",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_pose_walk_b",
+      "Path": "Resources/Texture/Charator/table_yeliu/poses/table_yeliu_pose_walk_b",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_pose_walk_c",
+      "Path": "Resources/Texture/Charator/table_yeliu/poses/table_yeliu_pose_walk_c",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_pose_walk_d",
+      "Path": "Resources/Texture/Charator/table_yeliu/poses/table_yeliu_pose_walk_d",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_pose_windup",
+      "Path": "Resources/Texture/Charator/table_yeliu/poses/table_yeliu_pose_windup",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_hit_impact",
+      "Path": "Resources/Texture/Charator/table_coco/poses/table_coco_hit_impact",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_hit_recover",
+      "Path": "Resources/Texture/Charator/table_coco/poses/table_coco_hit_recover",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_hit_impact",
+      "Path": "Resources/Texture/Charator/table_dorothy/poses/table_dorothy_hit_impact",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_hit_recover",
+      "Path": "Resources/Texture/Charator/table_dorothy/poses/table_dorothy_hit_recover",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_hit_impact",
+      "Path": "Resources/Texture/Charator/table_emma/poses/table_emma_hit_impact",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_hit_recover",
+      "Path": "Resources/Texture/Charator/table_emma/poses/table_emma_hit_recover",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_hit_impact",
+      "Path": "Resources/Texture/Charator/table_jedaiti/poses/table_jedaiti_hit_impact",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_hit_recover",
+      "Path": "Resources/Texture/Charator/table_jedaiti/poses/table_jedaiti_hit_recover",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_hit_impact",
+      "Path": "Resources/Texture/Charator/table_koishi/poses/table_koishi_hit_impact",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_hit_recover",
+      "Path": "Resources/Texture/Charator/table_koishi/poses/table_koishi_hit_recover",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_lily_hit_impact",
+      "Path": "Resources/Texture/Charator/table_lily/poses/table_lily_hit_impact",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_lily_hit_recover",
+      "Path": "Resources/Texture/Charator/table_lily/poses/table_lily_hit_recover",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_xiaotang_hit_impact",
+      "Path": "Resources/Texture/Charator/table_xiaotang/poses/table_xiaotang_hit_impact",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_xiaotang_hit_recover",
+      "Path": "Resources/Texture/Charator/table_xiaotang/poses/table_xiaotang_hit_recover",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_hit_impact",
+      "Path": "Resources/Texture/Charator/table_yeliu/poses/table_yeliu_hit_impact",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_hit_recover",
+      "Path": "Resources/Texture/Charator/table_yeliu/poses/table_yeliu_hit_recover",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_pose_run_0",
+      "Path": "Resources/Texture/Charator/table_coco/poses/table_coco_pose_run_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_pose_run_1",
+      "Path": "Resources/Texture/Charator/table_coco/poses/table_coco_pose_run_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_pose_run_2",
+      "Path": "Resources/Texture/Charator/table_coco/poses/table_coco_pose_run_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_pose_run_3",
+      "Path": "Resources/Texture/Charator/table_coco/poses/table_coco_pose_run_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_pose_run_4",
+      "Path": "Resources/Texture/Charator/table_coco/poses/table_coco_pose_run_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_pose_run_5",
+      "Path": "Resources/Texture/Charator/table_coco/poses/table_coco_pose_run_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_pose_run_6",
+      "Path": "Resources/Texture/Charator/table_coco/poses/table_coco_pose_run_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_pose_run_7",
+      "Path": "Resources/Texture/Charator/table_coco/poses/table_coco_pose_run_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_pose_run_0",
+      "Path": "Resources/Texture/Charator/table_dorothy/poses/table_dorothy_pose_run_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_pose_run_1",
+      "Path": "Resources/Texture/Charator/table_dorothy/poses/table_dorothy_pose_run_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_pose_run_2",
+      "Path": "Resources/Texture/Charator/table_dorothy/poses/table_dorothy_pose_run_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_pose_run_3",
+      "Path": "Resources/Texture/Charator/table_dorothy/poses/table_dorothy_pose_run_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_pose_run_4",
+      "Path": "Resources/Texture/Charator/table_dorothy/poses/table_dorothy_pose_run_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_pose_run_5",
+      "Path": "Resources/Texture/Charator/table_dorothy/poses/table_dorothy_pose_run_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_pose_run_6",
+      "Path": "Resources/Texture/Charator/table_dorothy/poses/table_dorothy_pose_run_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_pose_run_7",
+      "Path": "Resources/Texture/Charator/table_dorothy/poses/table_dorothy_pose_run_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_pose_run_0",
+      "Path": "Resources/Texture/Charator/table_emma/poses/table_emma_pose_run_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_pose_run_1",
+      "Path": "Resources/Texture/Charator/table_emma/poses/table_emma_pose_run_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_pose_run_2",
+      "Path": "Resources/Texture/Charator/table_emma/poses/table_emma_pose_run_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_pose_run_3",
+      "Path": "Resources/Texture/Charator/table_emma/poses/table_emma_pose_run_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_pose_run_4",
+      "Path": "Resources/Texture/Charator/table_emma/poses/table_emma_pose_run_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_pose_run_5",
+      "Path": "Resources/Texture/Charator/table_emma/poses/table_emma_pose_run_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_pose_run_6",
+      "Path": "Resources/Texture/Charator/table_emma/poses/table_emma_pose_run_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_pose_run_7",
+      "Path": "Resources/Texture/Charator/table_emma/poses/table_emma_pose_run_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_pose_run_0",
+      "Path": "Resources/Texture/Charator/table_jedaiti/poses/table_jedaiti_pose_run_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_pose_run_1",
+      "Path": "Resources/Texture/Charator/table_jedaiti/poses/table_jedaiti_pose_run_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_pose_run_2",
+      "Path": "Resources/Texture/Charator/table_jedaiti/poses/table_jedaiti_pose_run_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_pose_run_3",
+      "Path": "Resources/Texture/Charator/table_jedaiti/poses/table_jedaiti_pose_run_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_pose_run_4",
+      "Path": "Resources/Texture/Charator/table_jedaiti/poses/table_jedaiti_pose_run_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_pose_run_5",
+      "Path": "Resources/Texture/Charator/table_jedaiti/poses/table_jedaiti_pose_run_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_pose_run_6",
+      "Path": "Resources/Texture/Charator/table_jedaiti/poses/table_jedaiti_pose_run_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_pose_run_7",
+      "Path": "Resources/Texture/Charator/table_jedaiti/poses/table_jedaiti_pose_run_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_pose_run_0",
+      "Path": "Resources/Texture/Charator/table_koishi/poses/table_koishi_pose_run_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_pose_run_1",
+      "Path": "Resources/Texture/Charator/table_koishi/poses/table_koishi_pose_run_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_pose_run_2",
+      "Path": "Resources/Texture/Charator/table_koishi/poses/table_koishi_pose_run_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_pose_run_3",
+      "Path": "Resources/Texture/Charator/table_koishi/poses/table_koishi_pose_run_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_pose_run_4",
+      "Path": "Resources/Texture/Charator/table_koishi/poses/table_koishi_pose_run_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_pose_run_5",
+      "Path": "Resources/Texture/Charator/table_koishi/poses/table_koishi_pose_run_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_pose_run_6",
+      "Path": "Resources/Texture/Charator/table_koishi/poses/table_koishi_pose_run_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_pose_run_7",
+      "Path": "Resources/Texture/Charator/table_koishi/poses/table_koishi_pose_run_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_pose_run_0",
+      "Path": "Resources/Texture/Charator/table_yeliu/poses/table_yeliu_pose_run_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_pose_run_1",
+      "Path": "Resources/Texture/Charator/table_yeliu/poses/table_yeliu_pose_run_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_pose_run_2",
+      "Path": "Resources/Texture/Charator/table_yeliu/poses/table_yeliu_pose_run_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_pose_run_3",
+      "Path": "Resources/Texture/Charator/table_yeliu/poses/table_yeliu_pose_run_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_pose_run_4",
+      "Path": "Resources/Texture/Charator/table_yeliu/poses/table_yeliu_pose_run_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_pose_run_5",
+      "Path": "Resources/Texture/Charator/table_yeliu/poses/table_yeliu_pose_run_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_pose_run_6",
+      "Path": "Resources/Texture/Charator/table_yeliu/poses/table_yeliu_pose_run_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_pose_run_7",
+      "Path": "Resources/Texture/Charator/table_yeliu/poses/table_yeliu_pose_run_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_1",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_10",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_11",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_12",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_13",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_14",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_14",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_15",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_15",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_17",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_17",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_18",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_18",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_19",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_19",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_2",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_20",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_20",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_21",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_21",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_22",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_22",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_23",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_23",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_25",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_25",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_26",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_26",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_27",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_27",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_28",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_28",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_29",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_29",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_3",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_30",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_30",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_31",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_31",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_4",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_5",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_6",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_7",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_drape_9",
+      "Path": "Resources/Texture/Charator/table_coco/drape/table_coco_drape_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_1",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_10",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_11",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_12",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_13",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_14",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_14",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_15",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_15",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_17",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_17",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_18",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_18",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_19",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_19",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_2",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_20",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_20",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_21",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_21",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_22",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_22",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_23",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_23",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_25",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_25",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_26",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_26",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_27",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_27",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_28",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_28",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_29",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_29",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_3",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_30",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_30",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_31",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_31",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_4",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_5",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_6",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_7",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dorothy_drape_9",
+      "Path": "Resources/Texture/Charator/table_dorothy/drape/table_dorothy_drape_9",
+      "Ext": ".png"
+    }
+  ],
+  1023: [
+    {
+      "Key": "table_dispel_charge_0",
+      "Path": "Resources/Texture/Effect/table_dispel_charge/idle/table_dispel_charge_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_charge_1",
+      "Path": "Resources/Texture/Effect/table_dispel_charge/idle/table_dispel_charge_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_charge_2",
+      "Path": "Resources/Texture/Effect/table_dispel_charge/idle/table_dispel_charge_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_charge_3",
+      "Path": "Resources/Texture/Effect/table_dispel_charge/idle/table_dispel_charge_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_charge_4",
+      "Path": "Resources/Texture/Effect/table_dispel_charge/idle/table_dispel_charge_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_charge_5",
+      "Path": "Resources/Texture/Effect/table_dispel_charge/idle/table_dispel_charge_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_charge_6",
+      "Path": "Resources/Texture/Effect/table_dispel_charge/idle/table_dispel_charge_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_charge_7",
+      "Path": "Resources/Texture/Effect/table_dispel_charge/idle/table_dispel_charge_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_0",
+      "Path": "Resources/Texture/Effect/table_dispel/idle/table_dispel_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_1",
+      "Path": "Resources/Texture/Effect/table_dispel/idle/table_dispel_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_10",
+      "Path": "Resources/Texture/Effect/table_dispel/idle/table_dispel_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_11",
+      "Path": "Resources/Texture/Effect/table_dispel/idle/table_dispel_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_12",
+      "Path": "Resources/Texture/Effect/table_dispel/idle/table_dispel_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_13",
+      "Path": "Resources/Texture/Effect/table_dispel/idle/table_dispel_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_2",
+      "Path": "Resources/Texture/Effect/table_dispel/idle/table_dispel_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_3",
+      "Path": "Resources/Texture/Effect/table_dispel/idle/table_dispel_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_4",
+      "Path": "Resources/Texture/Effect/table_dispel/idle/table_dispel_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_5",
+      "Path": "Resources/Texture/Effect/table_dispel/idle/table_dispel_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_6",
+      "Path": "Resources/Texture/Effect/table_dispel/idle/table_dispel_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_7",
+      "Path": "Resources/Texture/Effect/table_dispel/idle/table_dispel_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_8",
+      "Path": "Resources/Texture/Effect/table_dispel/idle/table_dispel_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_9",
+      "Path": "Resources/Texture/Effect/table_dispel/idle/table_dispel_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_charge_0",
+      "Path": "Resources/Texture/Effect/table_fireball_charge/idle/table_fireball_charge_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_charge_1",
+      "Path": "Resources/Texture/Effect/table_fireball_charge/idle/table_fireball_charge_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_charge_2",
+      "Path": "Resources/Texture/Effect/table_fireball_charge/idle/table_fireball_charge_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_charge_3",
+      "Path": "Resources/Texture/Effect/table_fireball_charge/idle/table_fireball_charge_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_charge_4",
+      "Path": "Resources/Texture/Effect/table_fireball_charge/idle/table_fireball_charge_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_charge_5",
+      "Path": "Resources/Texture/Effect/table_fireball_charge/idle/table_fireball_charge_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_charge_6",
+      "Path": "Resources/Texture/Effect/table_fireball_charge/idle/table_fireball_charge_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_charge_7",
+      "Path": "Resources/Texture/Effect/table_fireball_charge/idle/table_fireball_charge_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_0",
+      "Path": "Resources/Texture/Effect/table_fireball/idle/table_fireball_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_1",
+      "Path": "Resources/Texture/Effect/table_fireball/idle/table_fireball_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_10",
+      "Path": "Resources/Texture/Effect/table_fireball/idle/table_fireball_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_11",
+      "Path": "Resources/Texture/Effect/table_fireball/idle/table_fireball_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_12",
+      "Path": "Resources/Texture/Effect/table_fireball/idle/table_fireball_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_13",
+      "Path": "Resources/Texture/Effect/table_fireball/idle/table_fireball_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_2",
+      "Path": "Resources/Texture/Effect/table_fireball/idle/table_fireball_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_3",
+      "Path": "Resources/Texture/Effect/table_fireball/idle/table_fireball_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_4",
+      "Path": "Resources/Texture/Effect/table_fireball/idle/table_fireball_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_5",
+      "Path": "Resources/Texture/Effect/table_fireball/idle/table_fireball_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_6",
+      "Path": "Resources/Texture/Effect/table_fireball/idle/table_fireball_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_7",
+      "Path": "Resources/Texture/Effect/table_fireball/idle/table_fireball_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_8",
+      "Path": "Resources/Texture/Effect/table_fireball/idle/table_fireball_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_9",
+      "Path": "Resources/Texture/Effect/table_fireball/idle/table_fireball_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_0",
+      "Path": "Resources/Texture/Effect/table_barrier/idle/table_barrier_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_1",
+      "Path": "Resources/Texture/Effect/table_barrier/idle/table_barrier_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_10",
+      "Path": "Resources/Texture/Effect/table_barrier/idle/table_barrier_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_11",
+      "Path": "Resources/Texture/Effect/table_barrier/idle/table_barrier_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_2",
+      "Path": "Resources/Texture/Effect/table_barrier/idle/table_barrier_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_3",
+      "Path": "Resources/Texture/Effect/table_barrier/idle/table_barrier_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_4",
+      "Path": "Resources/Texture/Effect/table_barrier/idle/table_barrier_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_5",
+      "Path": "Resources/Texture/Effect/table_barrier/idle/table_barrier_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_6",
+      "Path": "Resources/Texture/Effect/table_barrier/idle/table_barrier_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_7",
+      "Path": "Resources/Texture/Effect/table_barrier/idle/table_barrier_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_8",
+      "Path": "Resources/Texture/Effect/table_barrier/idle/table_barrier_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_9",
+      "Path": "Resources/Texture/Effect/table_barrier/idle/table_barrier_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_0",
+      "Path": "Resources/Texture/Effect/table_bless/idle/table_bless_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_1",
+      "Path": "Resources/Texture/Effect/table_bless/idle/table_bless_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_10",
+      "Path": "Resources/Texture/Effect/table_bless/idle/table_bless_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_11",
+      "Path": "Resources/Texture/Effect/table_bless/idle/table_bless_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_2",
+      "Path": "Resources/Texture/Effect/table_bless/idle/table_bless_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_3",
+      "Path": "Resources/Texture/Effect/table_bless/idle/table_bless_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_4",
+      "Path": "Resources/Texture/Effect/table_bless/idle/table_bless_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_5",
+      "Path": "Resources/Texture/Effect/table_bless/idle/table_bless_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_6",
+      "Path": "Resources/Texture/Effect/table_bless/idle/table_bless_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_7",
+      "Path": "Resources/Texture/Effect/table_bless/idle/table_bless_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_8",
+      "Path": "Resources/Texture/Effect/table_bless/idle/table_bless_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_9",
+      "Path": "Resources/Texture/Effect/table_bless/idle/table_bless_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_0",
+      "Path": "Resources/Texture/Effect/table_fog/idle/table_fog_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_1",
+      "Path": "Resources/Texture/Effect/table_fog/idle/table_fog_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_10",
+      "Path": "Resources/Texture/Effect/table_fog/idle/table_fog_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_11",
+      "Path": "Resources/Texture/Effect/table_fog/idle/table_fog_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_2",
+      "Path": "Resources/Texture/Effect/table_fog/idle/table_fog_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_3",
+      "Path": "Resources/Texture/Effect/table_fog/idle/table_fog_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_4",
+      "Path": "Resources/Texture/Effect/table_fog/idle/table_fog_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_5",
+      "Path": "Resources/Texture/Effect/table_fog/idle/table_fog_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_6",
+      "Path": "Resources/Texture/Effect/table_fog/idle/table_fog_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_7",
+      "Path": "Resources/Texture/Effect/table_fog/idle/table_fog_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_8",
+      "Path": "Resources/Texture/Effect/table_fog/idle/table_fog_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_9",
+      "Path": "Resources/Texture/Effect/table_fog/idle/table_fog_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_0",
+      "Path": "Resources/Texture/Effect/table_holy_light/idle/table_holy_light_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_1",
+      "Path": "Resources/Texture/Effect/table_holy_light/idle/table_holy_light_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_10",
+      "Path": "Resources/Texture/Effect/table_holy_light/idle/table_holy_light_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_11",
+      "Path": "Resources/Texture/Effect/table_holy_light/idle/table_holy_light_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_2",
+      "Path": "Resources/Texture/Effect/table_holy_light/idle/table_holy_light_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_3",
+      "Path": "Resources/Texture/Effect/table_holy_light/idle/table_holy_light_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_4",
+      "Path": "Resources/Texture/Effect/table_holy_light/idle/table_holy_light_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_5",
+      "Path": "Resources/Texture/Effect/table_holy_light/idle/table_holy_light_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_6",
+      "Path": "Resources/Texture/Effect/table_holy_light/idle/table_holy_light_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_7",
+      "Path": "Resources/Texture/Effect/table_holy_light/idle/table_holy_light_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_8",
+      "Path": "Resources/Texture/Effect/table_holy_light/idle/table_holy_light_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_9",
+      "Path": "Resources/Texture/Effect/table_holy_light/idle/table_holy_light_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_0",
+      "Path": "Resources/Texture/Effect/table_holy_wall/idle/table_holy_wall_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_1",
+      "Path": "Resources/Texture/Effect/table_holy_wall/idle/table_holy_wall_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_10",
+      "Path": "Resources/Texture/Effect/table_holy_wall/idle/table_holy_wall_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_11",
+      "Path": "Resources/Texture/Effect/table_holy_wall/idle/table_holy_wall_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_2",
+      "Path": "Resources/Texture/Effect/table_holy_wall/idle/table_holy_wall_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_3",
+      "Path": "Resources/Texture/Effect/table_holy_wall/idle/table_holy_wall_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_4",
+      "Path": "Resources/Texture/Effect/table_holy_wall/idle/table_holy_wall_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_5",
+      "Path": "Resources/Texture/Effect/table_holy_wall/idle/table_holy_wall_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_6",
+      "Path": "Resources/Texture/Effect/table_holy_wall/idle/table_holy_wall_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_7",
+      "Path": "Resources/Texture/Effect/table_holy_wall/idle/table_holy_wall_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_8",
+      "Path": "Resources/Texture/Effect/table_holy_wall/idle/table_holy_wall_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_9",
+      "Path": "Resources/Texture/Effect/table_holy_wall/idle/table_holy_wall_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_0",
+      "Path": "Resources/Texture/Effect/table_soothe/idle/table_soothe_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_1",
+      "Path": "Resources/Texture/Effect/table_soothe/idle/table_soothe_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_10",
+      "Path": "Resources/Texture/Effect/table_soothe/idle/table_soothe_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_11",
+      "Path": "Resources/Texture/Effect/table_soothe/idle/table_soothe_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_2",
+      "Path": "Resources/Texture/Effect/table_soothe/idle/table_soothe_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_3",
+      "Path": "Resources/Texture/Effect/table_soothe/idle/table_soothe_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_4",
+      "Path": "Resources/Texture/Effect/table_soothe/idle/table_soothe_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_5",
+      "Path": "Resources/Texture/Effect/table_soothe/idle/table_soothe_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_6",
+      "Path": "Resources/Texture/Effect/table_soothe/idle/table_soothe_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_7",
+      "Path": "Resources/Texture/Effect/table_soothe/idle/table_soothe_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_8",
+      "Path": "Resources/Texture/Effect/table_soothe/idle/table_soothe_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_9",
+      "Path": "Resources/Texture/Effect/table_soothe/idle/table_soothe_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_accent_0",
+      "Path": "Resources/Texture/Effect/table_barrier_accent/idle/table_barrier_accent_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_accent_1",
+      "Path": "Resources/Texture/Effect/table_barrier_accent/idle/table_barrier_accent_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_accent_2",
+      "Path": "Resources/Texture/Effect/table_barrier_accent/idle/table_barrier_accent_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_accent_3",
+      "Path": "Resources/Texture/Effect/table_barrier_accent/idle/table_barrier_accent_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_accent_4",
+      "Path": "Resources/Texture/Effect/table_barrier_accent/idle/table_barrier_accent_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_accent_5",
+      "Path": "Resources/Texture/Effect/table_barrier_accent/idle/table_barrier_accent_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_accent_6",
+      "Path": "Resources/Texture/Effect/table_barrier_accent/idle/table_barrier_accent_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_accent_7",
+      "Path": "Resources/Texture/Effect/table_barrier_accent/idle/table_barrier_accent_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_accent_8",
+      "Path": "Resources/Texture/Effect/table_barrier_accent/idle/table_barrier_accent_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_accent_9",
+      "Path": "Resources/Texture/Effect/table_barrier_accent/idle/table_barrier_accent_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_accent_0",
+      "Path": "Resources/Texture/Effect/table_bless_accent/idle/table_bless_accent_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_accent_1",
+      "Path": "Resources/Texture/Effect/table_bless_accent/idle/table_bless_accent_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_accent_2",
+      "Path": "Resources/Texture/Effect/table_bless_accent/idle/table_bless_accent_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_accent_3",
+      "Path": "Resources/Texture/Effect/table_bless_accent/idle/table_bless_accent_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_accent_4",
+      "Path": "Resources/Texture/Effect/table_bless_accent/idle/table_bless_accent_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_accent_5",
+      "Path": "Resources/Texture/Effect/table_bless_accent/idle/table_bless_accent_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_accent_6",
+      "Path": "Resources/Texture/Effect/table_bless_accent/idle/table_bless_accent_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_accent_7",
+      "Path": "Resources/Texture/Effect/table_bless_accent/idle/table_bless_accent_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_accent_8",
+      "Path": "Resources/Texture/Effect/table_bless_accent/idle/table_bless_accent_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_accent_9",
+      "Path": "Resources/Texture/Effect/table_bless_accent/idle/table_bless_accent_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_accent_0",
+      "Path": "Resources/Texture/Effect/table_dispel_accent/idle/table_dispel_accent_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_accent_1",
+      "Path": "Resources/Texture/Effect/table_dispel_accent/idle/table_dispel_accent_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_accent_10",
+      "Path": "Resources/Texture/Effect/table_dispel_accent/idle/table_dispel_accent_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_accent_11",
+      "Path": "Resources/Texture/Effect/table_dispel_accent/idle/table_dispel_accent_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_accent_12",
+      "Path": "Resources/Texture/Effect/table_dispel_accent/idle/table_dispel_accent_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_accent_13",
+      "Path": "Resources/Texture/Effect/table_dispel_accent/idle/table_dispel_accent_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_accent_2",
+      "Path": "Resources/Texture/Effect/table_dispel_accent/idle/table_dispel_accent_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_accent_3",
+      "Path": "Resources/Texture/Effect/table_dispel_accent/idle/table_dispel_accent_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_accent_4",
+      "Path": "Resources/Texture/Effect/table_dispel_accent/idle/table_dispel_accent_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_accent_5",
+      "Path": "Resources/Texture/Effect/table_dispel_accent/idle/table_dispel_accent_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_accent_6",
+      "Path": "Resources/Texture/Effect/table_dispel_accent/idle/table_dispel_accent_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_accent_7",
+      "Path": "Resources/Texture/Effect/table_dispel_accent/idle/table_dispel_accent_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_accent_8",
+      "Path": "Resources/Texture/Effect/table_dispel_accent/idle/table_dispel_accent_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_accent_9",
+      "Path": "Resources/Texture/Effect/table_dispel_accent/idle/table_dispel_accent_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_accent_0",
+      "Path": "Resources/Texture/Effect/table_fireball_accent/idle/table_fireball_accent_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_accent_1",
+      "Path": "Resources/Texture/Effect/table_fireball_accent/idle/table_fireball_accent_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_accent_10",
+      "Path": "Resources/Texture/Effect/table_fireball_accent/idle/table_fireball_accent_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_accent_11",
+      "Path": "Resources/Texture/Effect/table_fireball_accent/idle/table_fireball_accent_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_accent_12",
+      "Path": "Resources/Texture/Effect/table_fireball_accent/idle/table_fireball_accent_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_accent_13",
+      "Path": "Resources/Texture/Effect/table_fireball_accent/idle/table_fireball_accent_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_accent_2",
+      "Path": "Resources/Texture/Effect/table_fireball_accent/idle/table_fireball_accent_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_accent_3",
+      "Path": "Resources/Texture/Effect/table_fireball_accent/idle/table_fireball_accent_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_accent_4",
+      "Path": "Resources/Texture/Effect/table_fireball_accent/idle/table_fireball_accent_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_accent_5",
+      "Path": "Resources/Texture/Effect/table_fireball_accent/idle/table_fireball_accent_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_accent_6",
+      "Path": "Resources/Texture/Effect/table_fireball_accent/idle/table_fireball_accent_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_accent_7",
+      "Path": "Resources/Texture/Effect/table_fireball_accent/idle/table_fireball_accent_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_accent_8",
+      "Path": "Resources/Texture/Effect/table_fireball_accent/idle/table_fireball_accent_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_accent_9",
+      "Path": "Resources/Texture/Effect/table_fireball_accent/idle/table_fireball_accent_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_accent_0",
+      "Path": "Resources/Texture/Effect/table_fog_accent/idle/table_fog_accent_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_accent_1",
+      "Path": "Resources/Texture/Effect/table_fog_accent/idle/table_fog_accent_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_accent_2",
+      "Path": "Resources/Texture/Effect/table_fog_accent/idle/table_fog_accent_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_accent_3",
+      "Path": "Resources/Texture/Effect/table_fog_accent/idle/table_fog_accent_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_accent_4",
+      "Path": "Resources/Texture/Effect/table_fog_accent/idle/table_fog_accent_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_accent_5",
+      "Path": "Resources/Texture/Effect/table_fog_accent/idle/table_fog_accent_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_accent_6",
+      "Path": "Resources/Texture/Effect/table_fog_accent/idle/table_fog_accent_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_accent_7",
+      "Path": "Resources/Texture/Effect/table_fog_accent/idle/table_fog_accent_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_accent_8",
+      "Path": "Resources/Texture/Effect/table_fog_accent/idle/table_fog_accent_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_accent_9",
+      "Path": "Resources/Texture/Effect/table_fog_accent/idle/table_fog_accent_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_accent_0",
+      "Path": "Resources/Texture/Effect/table_holy_light_accent/idle/table_holy_light_accent_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_accent_1",
+      "Path": "Resources/Texture/Effect/table_holy_light_accent/idle/table_holy_light_accent_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_accent_2",
+      "Path": "Resources/Texture/Effect/table_holy_light_accent/idle/table_holy_light_accent_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_accent_3",
+      "Path": "Resources/Texture/Effect/table_holy_light_accent/idle/table_holy_light_accent_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_accent_4",
+      "Path": "Resources/Texture/Effect/table_holy_light_accent/idle/table_holy_light_accent_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_accent_5",
+      "Path": "Resources/Texture/Effect/table_holy_light_accent/idle/table_holy_light_accent_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_accent_6",
+      "Path": "Resources/Texture/Effect/table_holy_light_accent/idle/table_holy_light_accent_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_accent_7",
+      "Path": "Resources/Texture/Effect/table_holy_light_accent/idle/table_holy_light_accent_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_accent_8",
+      "Path": "Resources/Texture/Effect/table_holy_light_accent/idle/table_holy_light_accent_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_accent_9",
+      "Path": "Resources/Texture/Effect/table_holy_light_accent/idle/table_holy_light_accent_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_accent_0",
+      "Path": "Resources/Texture/Effect/table_holy_wall_accent/idle/table_holy_wall_accent_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_accent_1",
+      "Path": "Resources/Texture/Effect/table_holy_wall_accent/idle/table_holy_wall_accent_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_accent_2",
+      "Path": "Resources/Texture/Effect/table_holy_wall_accent/idle/table_holy_wall_accent_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_accent_3",
+      "Path": "Resources/Texture/Effect/table_holy_wall_accent/idle/table_holy_wall_accent_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_accent_4",
+      "Path": "Resources/Texture/Effect/table_holy_wall_accent/idle/table_holy_wall_accent_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_accent_5",
+      "Path": "Resources/Texture/Effect/table_holy_wall_accent/idle/table_holy_wall_accent_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_accent_6",
+      "Path": "Resources/Texture/Effect/table_holy_wall_accent/idle/table_holy_wall_accent_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_accent_7",
+      "Path": "Resources/Texture/Effect/table_holy_wall_accent/idle/table_holy_wall_accent_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_accent_8",
+      "Path": "Resources/Texture/Effect/table_holy_wall_accent/idle/table_holy_wall_accent_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_accent_9",
+      "Path": "Resources/Texture/Effect/table_holy_wall_accent/idle/table_holy_wall_accent_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_accent_0",
+      "Path": "Resources/Texture/Effect/table_soothe_accent/idle/table_soothe_accent_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_accent_1",
+      "Path": "Resources/Texture/Effect/table_soothe_accent/idle/table_soothe_accent_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_accent_2",
+      "Path": "Resources/Texture/Effect/table_soothe_accent/idle/table_soothe_accent_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_accent_3",
+      "Path": "Resources/Texture/Effect/table_soothe_accent/idle/table_soothe_accent_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_accent_4",
+      "Path": "Resources/Texture/Effect/table_soothe_accent/idle/table_soothe_accent_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_accent_5",
+      "Path": "Resources/Texture/Effect/table_soothe_accent/idle/table_soothe_accent_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_accent_6",
+      "Path": "Resources/Texture/Effect/table_soothe_accent/idle/table_soothe_accent_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_accent_7",
+      "Path": "Resources/Texture/Effect/table_soothe_accent/idle/table_soothe_accent_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_accent_8",
+      "Path": "Resources/Texture/Effect/table_soothe_accent/idle/table_soothe_accent_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_accent_9",
+      "Path": "Resources/Texture/Effect/table_soothe_accent/idle/table_soothe_accent_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_signature_0",
+      "Path": "Resources/Texture/Effect/table_barrier_signature/idle/table_barrier_signature_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_signature_1",
+      "Path": "Resources/Texture/Effect/table_barrier_signature/idle/table_barrier_signature_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_signature_10",
+      "Path": "Resources/Texture/Effect/table_barrier_signature/idle/table_barrier_signature_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_signature_11",
+      "Path": "Resources/Texture/Effect/table_barrier_signature/idle/table_barrier_signature_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_signature_12",
+      "Path": "Resources/Texture/Effect/table_barrier_signature/idle/table_barrier_signature_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_signature_13",
+      "Path": "Resources/Texture/Effect/table_barrier_signature/idle/table_barrier_signature_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_signature_2",
+      "Path": "Resources/Texture/Effect/table_barrier_signature/idle/table_barrier_signature_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_signature_3",
+      "Path": "Resources/Texture/Effect/table_barrier_signature/idle/table_barrier_signature_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_signature_4",
+      "Path": "Resources/Texture/Effect/table_barrier_signature/idle/table_barrier_signature_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_signature_5",
+      "Path": "Resources/Texture/Effect/table_barrier_signature/idle/table_barrier_signature_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_signature_6",
+      "Path": "Resources/Texture/Effect/table_barrier_signature/idle/table_barrier_signature_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_signature_7",
+      "Path": "Resources/Texture/Effect/table_barrier_signature/idle/table_barrier_signature_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_signature_8",
+      "Path": "Resources/Texture/Effect/table_barrier_signature/idle/table_barrier_signature_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_signature_9",
+      "Path": "Resources/Texture/Effect/table_barrier_signature/idle/table_barrier_signature_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_trail_0",
+      "Path": "Resources/Texture/Effect/table_barrier_trail/idle/table_barrier_trail_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_trail_1",
+      "Path": "Resources/Texture/Effect/table_barrier_trail/idle/table_barrier_trail_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_trail_10",
+      "Path": "Resources/Texture/Effect/table_barrier_trail/idle/table_barrier_trail_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_trail_11",
+      "Path": "Resources/Texture/Effect/table_barrier_trail/idle/table_barrier_trail_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_trail_12",
+      "Path": "Resources/Texture/Effect/table_barrier_trail/idle/table_barrier_trail_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_trail_13",
+      "Path": "Resources/Texture/Effect/table_barrier_trail/idle/table_barrier_trail_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_trail_2",
+      "Path": "Resources/Texture/Effect/table_barrier_trail/idle/table_barrier_trail_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_trail_3",
+      "Path": "Resources/Texture/Effect/table_barrier_trail/idle/table_barrier_trail_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_trail_4",
+      "Path": "Resources/Texture/Effect/table_barrier_trail/idle/table_barrier_trail_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_trail_5",
+      "Path": "Resources/Texture/Effect/table_barrier_trail/idle/table_barrier_trail_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_trail_6",
+      "Path": "Resources/Texture/Effect/table_barrier_trail/idle/table_barrier_trail_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_trail_7",
+      "Path": "Resources/Texture/Effect/table_barrier_trail/idle/table_barrier_trail_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_trail_8",
+      "Path": "Resources/Texture/Effect/table_barrier_trail/idle/table_barrier_trail_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_barrier_trail_9",
+      "Path": "Resources/Texture/Effect/table_barrier_trail/idle/table_barrier_trail_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_signature_0",
+      "Path": "Resources/Texture/Effect/table_bless_signature/idle/table_bless_signature_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_signature_1",
+      "Path": "Resources/Texture/Effect/table_bless_signature/idle/table_bless_signature_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_signature_10",
+      "Path": "Resources/Texture/Effect/table_bless_signature/idle/table_bless_signature_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_signature_11",
+      "Path": "Resources/Texture/Effect/table_bless_signature/idle/table_bless_signature_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_signature_12",
+      "Path": "Resources/Texture/Effect/table_bless_signature/idle/table_bless_signature_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_signature_13",
+      "Path": "Resources/Texture/Effect/table_bless_signature/idle/table_bless_signature_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_signature_2",
+      "Path": "Resources/Texture/Effect/table_bless_signature/idle/table_bless_signature_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_signature_3",
+      "Path": "Resources/Texture/Effect/table_bless_signature/idle/table_bless_signature_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_signature_4",
+      "Path": "Resources/Texture/Effect/table_bless_signature/idle/table_bless_signature_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_signature_5",
+      "Path": "Resources/Texture/Effect/table_bless_signature/idle/table_bless_signature_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_signature_6",
+      "Path": "Resources/Texture/Effect/table_bless_signature/idle/table_bless_signature_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_signature_7",
+      "Path": "Resources/Texture/Effect/table_bless_signature/idle/table_bless_signature_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_signature_8",
+      "Path": "Resources/Texture/Effect/table_bless_signature/idle/table_bless_signature_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_signature_9",
+      "Path": "Resources/Texture/Effect/table_bless_signature/idle/table_bless_signature_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_trail_0",
+      "Path": "Resources/Texture/Effect/table_bless_trail/idle/table_bless_trail_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_trail_1",
+      "Path": "Resources/Texture/Effect/table_bless_trail/idle/table_bless_trail_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_trail_10",
+      "Path": "Resources/Texture/Effect/table_bless_trail/idle/table_bless_trail_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_trail_11",
+      "Path": "Resources/Texture/Effect/table_bless_trail/idle/table_bless_trail_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_trail_12",
+      "Path": "Resources/Texture/Effect/table_bless_trail/idle/table_bless_trail_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_trail_13",
+      "Path": "Resources/Texture/Effect/table_bless_trail/idle/table_bless_trail_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_trail_2",
+      "Path": "Resources/Texture/Effect/table_bless_trail/idle/table_bless_trail_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_trail_3",
+      "Path": "Resources/Texture/Effect/table_bless_trail/idle/table_bless_trail_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_trail_4",
+      "Path": "Resources/Texture/Effect/table_bless_trail/idle/table_bless_trail_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_trail_5",
+      "Path": "Resources/Texture/Effect/table_bless_trail/idle/table_bless_trail_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_trail_6",
+      "Path": "Resources/Texture/Effect/table_bless_trail/idle/table_bless_trail_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_trail_7",
+      "Path": "Resources/Texture/Effect/table_bless_trail/idle/table_bless_trail_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_trail_8",
+      "Path": "Resources/Texture/Effect/table_bless_trail/idle/table_bless_trail_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_bless_trail_9",
+      "Path": "Resources/Texture/Effect/table_bless_trail/idle/table_bless_trail_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_signature_0",
+      "Path": "Resources/Texture/Effect/table_dispel_signature/idle/table_dispel_signature_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_signature_1",
+      "Path": "Resources/Texture/Effect/table_dispel_signature/idle/table_dispel_signature_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_signature_10",
+      "Path": "Resources/Texture/Effect/table_dispel_signature/idle/table_dispel_signature_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_signature_11",
+      "Path": "Resources/Texture/Effect/table_dispel_signature/idle/table_dispel_signature_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_signature_12",
+      "Path": "Resources/Texture/Effect/table_dispel_signature/idle/table_dispel_signature_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_signature_13",
+      "Path": "Resources/Texture/Effect/table_dispel_signature/idle/table_dispel_signature_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_signature_2",
+      "Path": "Resources/Texture/Effect/table_dispel_signature/idle/table_dispel_signature_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_signature_3",
+      "Path": "Resources/Texture/Effect/table_dispel_signature/idle/table_dispel_signature_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_signature_4",
+      "Path": "Resources/Texture/Effect/table_dispel_signature/idle/table_dispel_signature_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_signature_5",
+      "Path": "Resources/Texture/Effect/table_dispel_signature/idle/table_dispel_signature_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_signature_6",
+      "Path": "Resources/Texture/Effect/table_dispel_signature/idle/table_dispel_signature_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_signature_7",
+      "Path": "Resources/Texture/Effect/table_dispel_signature/idle/table_dispel_signature_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_signature_8",
+      "Path": "Resources/Texture/Effect/table_dispel_signature/idle/table_dispel_signature_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_signature_9",
+      "Path": "Resources/Texture/Effect/table_dispel_signature/idle/table_dispel_signature_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_trail_0",
+      "Path": "Resources/Texture/Effect/table_dispel_trail/idle/table_dispel_trail_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_trail_1",
+      "Path": "Resources/Texture/Effect/table_dispel_trail/idle/table_dispel_trail_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_trail_10",
+      "Path": "Resources/Texture/Effect/table_dispel_trail/idle/table_dispel_trail_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_trail_11",
+      "Path": "Resources/Texture/Effect/table_dispel_trail/idle/table_dispel_trail_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_trail_12",
+      "Path": "Resources/Texture/Effect/table_dispel_trail/idle/table_dispel_trail_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_trail_13",
+      "Path": "Resources/Texture/Effect/table_dispel_trail/idle/table_dispel_trail_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_trail_2",
+      "Path": "Resources/Texture/Effect/table_dispel_trail/idle/table_dispel_trail_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_trail_3",
+      "Path": "Resources/Texture/Effect/table_dispel_trail/idle/table_dispel_trail_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_trail_4",
+      "Path": "Resources/Texture/Effect/table_dispel_trail/idle/table_dispel_trail_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_trail_5",
+      "Path": "Resources/Texture/Effect/table_dispel_trail/idle/table_dispel_trail_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_trail_6",
+      "Path": "Resources/Texture/Effect/table_dispel_trail/idle/table_dispel_trail_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_trail_7",
+      "Path": "Resources/Texture/Effect/table_dispel_trail/idle/table_dispel_trail_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_trail_8",
+      "Path": "Resources/Texture/Effect/table_dispel_trail/idle/table_dispel_trail_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_dispel_trail_9",
+      "Path": "Resources/Texture/Effect/table_dispel_trail/idle/table_dispel_trail_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_signature_0",
+      "Path": "Resources/Texture/Effect/table_fireball_signature/idle/table_fireball_signature_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_signature_1",
+      "Path": "Resources/Texture/Effect/table_fireball_signature/idle/table_fireball_signature_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_signature_10",
+      "Path": "Resources/Texture/Effect/table_fireball_signature/idle/table_fireball_signature_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_signature_11",
+      "Path": "Resources/Texture/Effect/table_fireball_signature/idle/table_fireball_signature_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_signature_12",
+      "Path": "Resources/Texture/Effect/table_fireball_signature/idle/table_fireball_signature_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_signature_13",
+      "Path": "Resources/Texture/Effect/table_fireball_signature/idle/table_fireball_signature_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_signature_2",
+      "Path": "Resources/Texture/Effect/table_fireball_signature/idle/table_fireball_signature_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_signature_3",
+      "Path": "Resources/Texture/Effect/table_fireball_signature/idle/table_fireball_signature_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_signature_4",
+      "Path": "Resources/Texture/Effect/table_fireball_signature/idle/table_fireball_signature_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_signature_5",
+      "Path": "Resources/Texture/Effect/table_fireball_signature/idle/table_fireball_signature_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_signature_6",
+      "Path": "Resources/Texture/Effect/table_fireball_signature/idle/table_fireball_signature_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_signature_7",
+      "Path": "Resources/Texture/Effect/table_fireball_signature/idle/table_fireball_signature_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_signature_8",
+      "Path": "Resources/Texture/Effect/table_fireball_signature/idle/table_fireball_signature_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_signature_9",
+      "Path": "Resources/Texture/Effect/table_fireball_signature/idle/table_fireball_signature_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_trail_0",
+      "Path": "Resources/Texture/Effect/table_fireball_trail/idle/table_fireball_trail_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_trail_1",
+      "Path": "Resources/Texture/Effect/table_fireball_trail/idle/table_fireball_trail_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_trail_10",
+      "Path": "Resources/Texture/Effect/table_fireball_trail/idle/table_fireball_trail_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_trail_11",
+      "Path": "Resources/Texture/Effect/table_fireball_trail/idle/table_fireball_trail_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_trail_12",
+      "Path": "Resources/Texture/Effect/table_fireball_trail/idle/table_fireball_trail_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_trail_13",
+      "Path": "Resources/Texture/Effect/table_fireball_trail/idle/table_fireball_trail_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_trail_2",
+      "Path": "Resources/Texture/Effect/table_fireball_trail/idle/table_fireball_trail_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_trail_3",
+      "Path": "Resources/Texture/Effect/table_fireball_trail/idle/table_fireball_trail_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_trail_4",
+      "Path": "Resources/Texture/Effect/table_fireball_trail/idle/table_fireball_trail_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_trail_5",
+      "Path": "Resources/Texture/Effect/table_fireball_trail/idle/table_fireball_trail_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_trail_6",
+      "Path": "Resources/Texture/Effect/table_fireball_trail/idle/table_fireball_trail_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_trail_7",
+      "Path": "Resources/Texture/Effect/table_fireball_trail/idle/table_fireball_trail_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_trail_8",
+      "Path": "Resources/Texture/Effect/table_fireball_trail/idle/table_fireball_trail_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fireball_trail_9",
+      "Path": "Resources/Texture/Effect/table_fireball_trail/idle/table_fireball_trail_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_signature_0",
+      "Path": "Resources/Texture/Effect/table_fog_signature/idle/table_fog_signature_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_signature_1",
+      "Path": "Resources/Texture/Effect/table_fog_signature/idle/table_fog_signature_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_signature_10",
+      "Path": "Resources/Texture/Effect/table_fog_signature/idle/table_fog_signature_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_signature_11",
+      "Path": "Resources/Texture/Effect/table_fog_signature/idle/table_fog_signature_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_signature_12",
+      "Path": "Resources/Texture/Effect/table_fog_signature/idle/table_fog_signature_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_signature_13",
+      "Path": "Resources/Texture/Effect/table_fog_signature/idle/table_fog_signature_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_signature_2",
+      "Path": "Resources/Texture/Effect/table_fog_signature/idle/table_fog_signature_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_signature_3",
+      "Path": "Resources/Texture/Effect/table_fog_signature/idle/table_fog_signature_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_signature_4",
+      "Path": "Resources/Texture/Effect/table_fog_signature/idle/table_fog_signature_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_signature_5",
+      "Path": "Resources/Texture/Effect/table_fog_signature/idle/table_fog_signature_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_signature_6",
+      "Path": "Resources/Texture/Effect/table_fog_signature/idle/table_fog_signature_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_signature_7",
+      "Path": "Resources/Texture/Effect/table_fog_signature/idle/table_fog_signature_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_signature_8",
+      "Path": "Resources/Texture/Effect/table_fog_signature/idle/table_fog_signature_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_signature_9",
+      "Path": "Resources/Texture/Effect/table_fog_signature/idle/table_fog_signature_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_trail_0",
+      "Path": "Resources/Texture/Effect/table_fog_trail/idle/table_fog_trail_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_trail_1",
+      "Path": "Resources/Texture/Effect/table_fog_trail/idle/table_fog_trail_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_trail_10",
+      "Path": "Resources/Texture/Effect/table_fog_trail/idle/table_fog_trail_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_trail_11",
+      "Path": "Resources/Texture/Effect/table_fog_trail/idle/table_fog_trail_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_trail_12",
+      "Path": "Resources/Texture/Effect/table_fog_trail/idle/table_fog_trail_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_trail_13",
+      "Path": "Resources/Texture/Effect/table_fog_trail/idle/table_fog_trail_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_trail_2",
+      "Path": "Resources/Texture/Effect/table_fog_trail/idle/table_fog_trail_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_trail_3",
+      "Path": "Resources/Texture/Effect/table_fog_trail/idle/table_fog_trail_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_trail_4",
+      "Path": "Resources/Texture/Effect/table_fog_trail/idle/table_fog_trail_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_trail_5",
+      "Path": "Resources/Texture/Effect/table_fog_trail/idle/table_fog_trail_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_trail_6",
+      "Path": "Resources/Texture/Effect/table_fog_trail/idle/table_fog_trail_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_trail_7",
+      "Path": "Resources/Texture/Effect/table_fog_trail/idle/table_fog_trail_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_trail_8",
+      "Path": "Resources/Texture/Effect/table_fog_trail/idle/table_fog_trail_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_fog_trail_9",
+      "Path": "Resources/Texture/Effect/table_fog_trail/idle/table_fog_trail_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_signature_0",
+      "Path": "Resources/Texture/Effect/table_holy_light_signature/idle/table_holy_light_signature_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_signature_1",
+      "Path": "Resources/Texture/Effect/table_holy_light_signature/idle/table_holy_light_signature_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_signature_10",
+      "Path": "Resources/Texture/Effect/table_holy_light_signature/idle/table_holy_light_signature_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_signature_11",
+      "Path": "Resources/Texture/Effect/table_holy_light_signature/idle/table_holy_light_signature_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_signature_12",
+      "Path": "Resources/Texture/Effect/table_holy_light_signature/idle/table_holy_light_signature_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_signature_13",
+      "Path": "Resources/Texture/Effect/table_holy_light_signature/idle/table_holy_light_signature_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_signature_2",
+      "Path": "Resources/Texture/Effect/table_holy_light_signature/idle/table_holy_light_signature_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_signature_3",
+      "Path": "Resources/Texture/Effect/table_holy_light_signature/idle/table_holy_light_signature_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_signature_4",
+      "Path": "Resources/Texture/Effect/table_holy_light_signature/idle/table_holy_light_signature_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_signature_5",
+      "Path": "Resources/Texture/Effect/table_holy_light_signature/idle/table_holy_light_signature_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_signature_6",
+      "Path": "Resources/Texture/Effect/table_holy_light_signature/idle/table_holy_light_signature_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_signature_7",
+      "Path": "Resources/Texture/Effect/table_holy_light_signature/idle/table_holy_light_signature_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_signature_8",
+      "Path": "Resources/Texture/Effect/table_holy_light_signature/idle/table_holy_light_signature_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_signature_9",
+      "Path": "Resources/Texture/Effect/table_holy_light_signature/idle/table_holy_light_signature_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_trail_0",
+      "Path": "Resources/Texture/Effect/table_holy_light_trail/idle/table_holy_light_trail_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_trail_1",
+      "Path": "Resources/Texture/Effect/table_holy_light_trail/idle/table_holy_light_trail_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_trail_10",
+      "Path": "Resources/Texture/Effect/table_holy_light_trail/idle/table_holy_light_trail_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_trail_11",
+      "Path": "Resources/Texture/Effect/table_holy_light_trail/idle/table_holy_light_trail_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_trail_12",
+      "Path": "Resources/Texture/Effect/table_holy_light_trail/idle/table_holy_light_trail_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_trail_13",
+      "Path": "Resources/Texture/Effect/table_holy_light_trail/idle/table_holy_light_trail_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_trail_2",
+      "Path": "Resources/Texture/Effect/table_holy_light_trail/idle/table_holy_light_trail_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_trail_3",
+      "Path": "Resources/Texture/Effect/table_holy_light_trail/idle/table_holy_light_trail_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_trail_4",
+      "Path": "Resources/Texture/Effect/table_holy_light_trail/idle/table_holy_light_trail_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_trail_5",
+      "Path": "Resources/Texture/Effect/table_holy_light_trail/idle/table_holy_light_trail_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_trail_6",
+      "Path": "Resources/Texture/Effect/table_holy_light_trail/idle/table_holy_light_trail_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_trail_7",
+      "Path": "Resources/Texture/Effect/table_holy_light_trail/idle/table_holy_light_trail_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_trail_8",
+      "Path": "Resources/Texture/Effect/table_holy_light_trail/idle/table_holy_light_trail_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_light_trail_9",
+      "Path": "Resources/Texture/Effect/table_holy_light_trail/idle/table_holy_light_trail_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_signature_0",
+      "Path": "Resources/Texture/Effect/table_holy_wall_signature/idle/table_holy_wall_signature_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_signature_1",
+      "Path": "Resources/Texture/Effect/table_holy_wall_signature/idle/table_holy_wall_signature_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_signature_10",
+      "Path": "Resources/Texture/Effect/table_holy_wall_signature/idle/table_holy_wall_signature_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_signature_11",
+      "Path": "Resources/Texture/Effect/table_holy_wall_signature/idle/table_holy_wall_signature_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_signature_12",
+      "Path": "Resources/Texture/Effect/table_holy_wall_signature/idle/table_holy_wall_signature_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_signature_13",
+      "Path": "Resources/Texture/Effect/table_holy_wall_signature/idle/table_holy_wall_signature_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_signature_2",
+      "Path": "Resources/Texture/Effect/table_holy_wall_signature/idle/table_holy_wall_signature_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_signature_3",
+      "Path": "Resources/Texture/Effect/table_holy_wall_signature/idle/table_holy_wall_signature_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_signature_4",
+      "Path": "Resources/Texture/Effect/table_holy_wall_signature/idle/table_holy_wall_signature_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_signature_5",
+      "Path": "Resources/Texture/Effect/table_holy_wall_signature/idle/table_holy_wall_signature_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_signature_6",
+      "Path": "Resources/Texture/Effect/table_holy_wall_signature/idle/table_holy_wall_signature_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_signature_7",
+      "Path": "Resources/Texture/Effect/table_holy_wall_signature/idle/table_holy_wall_signature_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_signature_8",
+      "Path": "Resources/Texture/Effect/table_holy_wall_signature/idle/table_holy_wall_signature_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_signature_9",
+      "Path": "Resources/Texture/Effect/table_holy_wall_signature/idle/table_holy_wall_signature_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_trail_0",
+      "Path": "Resources/Texture/Effect/table_holy_wall_trail/idle/table_holy_wall_trail_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_trail_1",
+      "Path": "Resources/Texture/Effect/table_holy_wall_trail/idle/table_holy_wall_trail_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_trail_10",
+      "Path": "Resources/Texture/Effect/table_holy_wall_trail/idle/table_holy_wall_trail_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_trail_11",
+      "Path": "Resources/Texture/Effect/table_holy_wall_trail/idle/table_holy_wall_trail_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_trail_12",
+      "Path": "Resources/Texture/Effect/table_holy_wall_trail/idle/table_holy_wall_trail_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_trail_13",
+      "Path": "Resources/Texture/Effect/table_holy_wall_trail/idle/table_holy_wall_trail_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_trail_2",
+      "Path": "Resources/Texture/Effect/table_holy_wall_trail/idle/table_holy_wall_trail_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_trail_3",
+      "Path": "Resources/Texture/Effect/table_holy_wall_trail/idle/table_holy_wall_trail_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_trail_4",
+      "Path": "Resources/Texture/Effect/table_holy_wall_trail/idle/table_holy_wall_trail_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_trail_5",
+      "Path": "Resources/Texture/Effect/table_holy_wall_trail/idle/table_holy_wall_trail_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_trail_6",
+      "Path": "Resources/Texture/Effect/table_holy_wall_trail/idle/table_holy_wall_trail_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_trail_7",
+      "Path": "Resources/Texture/Effect/table_holy_wall_trail/idle/table_holy_wall_trail_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_trail_8",
+      "Path": "Resources/Texture/Effect/table_holy_wall_trail/idle/table_holy_wall_trail_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_holy_wall_trail_9",
+      "Path": "Resources/Texture/Effect/table_holy_wall_trail/idle/table_holy_wall_trail_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_signature_0",
+      "Path": "Resources/Texture/Effect/table_soothe_signature/idle/table_soothe_signature_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_signature_1",
+      "Path": "Resources/Texture/Effect/table_soothe_signature/idle/table_soothe_signature_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_signature_10",
+      "Path": "Resources/Texture/Effect/table_soothe_signature/idle/table_soothe_signature_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_signature_11",
+      "Path": "Resources/Texture/Effect/table_soothe_signature/idle/table_soothe_signature_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_signature_12",
+      "Path": "Resources/Texture/Effect/table_soothe_signature/idle/table_soothe_signature_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_signature_13",
+      "Path": "Resources/Texture/Effect/table_soothe_signature/idle/table_soothe_signature_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_signature_2",
+      "Path": "Resources/Texture/Effect/table_soothe_signature/idle/table_soothe_signature_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_signature_3",
+      "Path": "Resources/Texture/Effect/table_soothe_signature/idle/table_soothe_signature_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_signature_4",
+      "Path": "Resources/Texture/Effect/table_soothe_signature/idle/table_soothe_signature_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_signature_5",
+      "Path": "Resources/Texture/Effect/table_soothe_signature/idle/table_soothe_signature_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_signature_6",
+      "Path": "Resources/Texture/Effect/table_soothe_signature/idle/table_soothe_signature_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_signature_7",
+      "Path": "Resources/Texture/Effect/table_soothe_signature/idle/table_soothe_signature_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_signature_8",
+      "Path": "Resources/Texture/Effect/table_soothe_signature/idle/table_soothe_signature_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_signature_9",
+      "Path": "Resources/Texture/Effect/table_soothe_signature/idle/table_soothe_signature_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_trail_0",
+      "Path": "Resources/Texture/Effect/table_soothe_trail/idle/table_soothe_trail_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_trail_1",
+      "Path": "Resources/Texture/Effect/table_soothe_trail/idle/table_soothe_trail_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_trail_10",
+      "Path": "Resources/Texture/Effect/table_soothe_trail/idle/table_soothe_trail_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_trail_11",
+      "Path": "Resources/Texture/Effect/table_soothe_trail/idle/table_soothe_trail_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_trail_12",
+      "Path": "Resources/Texture/Effect/table_soothe_trail/idle/table_soothe_trail_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_trail_13",
+      "Path": "Resources/Texture/Effect/table_soothe_trail/idle/table_soothe_trail_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_trail_2",
+      "Path": "Resources/Texture/Effect/table_soothe_trail/idle/table_soothe_trail_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_trail_3",
+      "Path": "Resources/Texture/Effect/table_soothe_trail/idle/table_soothe_trail_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_trail_4",
+      "Path": "Resources/Texture/Effect/table_soothe_trail/idle/table_soothe_trail_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_trail_5",
+      "Path": "Resources/Texture/Effect/table_soothe_trail/idle/table_soothe_trail_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_trail_6",
+      "Path": "Resources/Texture/Effect/table_soothe_trail/idle/table_soothe_trail_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_trail_7",
+      "Path": "Resources/Texture/Effect/table_soothe_trail/idle/table_soothe_trail_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_trail_8",
+      "Path": "Resources/Texture/Effect/table_soothe_trail/idle/table_soothe_trail_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_soothe_trail_9",
+      "Path": "Resources/Texture/Effect/table_soothe_trail/idle/table_soothe_trail_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_accent_0",
+      "Path": "Resources/Texture/Effect/table_emma_dart_accent/idle/table_emma_dart_accent_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_accent_1",
+      "Path": "Resources/Texture/Effect/table_emma_dart_accent/idle/table_emma_dart_accent_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_accent_10",
+      "Path": "Resources/Texture/Effect/table_emma_dart_accent/idle/table_emma_dart_accent_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_accent_11",
+      "Path": "Resources/Texture/Effect/table_emma_dart_accent/idle/table_emma_dart_accent_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_accent_12",
+      "Path": "Resources/Texture/Effect/table_emma_dart_accent/idle/table_emma_dart_accent_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_accent_13",
+      "Path": "Resources/Texture/Effect/table_emma_dart_accent/idle/table_emma_dart_accent_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_accent_14",
+      "Path": "Resources/Texture/Effect/table_emma_dart_accent/idle/table_emma_dart_accent_14",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_accent_15",
+      "Path": "Resources/Texture/Effect/table_emma_dart_accent/idle/table_emma_dart_accent_15",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_accent_2",
+      "Path": "Resources/Texture/Effect/table_emma_dart_accent/idle/table_emma_dart_accent_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_accent_3",
+      "Path": "Resources/Texture/Effect/table_emma_dart_accent/idle/table_emma_dart_accent_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_accent_4",
+      "Path": "Resources/Texture/Effect/table_emma_dart_accent/idle/table_emma_dart_accent_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_accent_5",
+      "Path": "Resources/Texture/Effect/table_emma_dart_accent/idle/table_emma_dart_accent_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_accent_6",
+      "Path": "Resources/Texture/Effect/table_emma_dart_accent/idle/table_emma_dart_accent_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_accent_7",
+      "Path": "Resources/Texture/Effect/table_emma_dart_accent/idle/table_emma_dart_accent_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_accent_8",
+      "Path": "Resources/Texture/Effect/table_emma_dart_accent/idle/table_emma_dart_accent_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_accent_9",
+      "Path": "Resources/Texture/Effect/table_emma_dart_accent/idle/table_emma_dart_accent_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_charge_0",
+      "Path": "Resources/Texture/Effect/table_emma_dart_charge/idle/table_emma_dart_charge_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_charge_1",
+      "Path": "Resources/Texture/Effect/table_emma_dart_charge/idle/table_emma_dart_charge_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_charge_2",
+      "Path": "Resources/Texture/Effect/table_emma_dart_charge/idle/table_emma_dart_charge_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_charge_3",
+      "Path": "Resources/Texture/Effect/table_emma_dart_charge/idle/table_emma_dart_charge_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_charge_4",
+      "Path": "Resources/Texture/Effect/table_emma_dart_charge/idle/table_emma_dart_charge_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_charge_5",
+      "Path": "Resources/Texture/Effect/table_emma_dart_charge/idle/table_emma_dart_charge_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_charge_6",
+      "Path": "Resources/Texture/Effect/table_emma_dart_charge/idle/table_emma_dart_charge_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_charge_7",
+      "Path": "Resources/Texture/Effect/table_emma_dart_charge/idle/table_emma_dart_charge_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_0",
+      "Path": "Resources/Texture/Effect/table_emma_dart/idle/table_emma_dart_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_1",
+      "Path": "Resources/Texture/Effect/table_emma_dart/idle/table_emma_dart_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_10",
+      "Path": "Resources/Texture/Effect/table_emma_dart/idle/table_emma_dart_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_11",
+      "Path": "Resources/Texture/Effect/table_emma_dart/idle/table_emma_dart_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_12",
+      "Path": "Resources/Texture/Effect/table_emma_dart/idle/table_emma_dart_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_13",
+      "Path": "Resources/Texture/Effect/table_emma_dart/idle/table_emma_dart_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_14",
+      "Path": "Resources/Texture/Effect/table_emma_dart/idle/table_emma_dart_14",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_15",
+      "Path": "Resources/Texture/Effect/table_emma_dart/idle/table_emma_dart_15",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_2",
+      "Path": "Resources/Texture/Effect/table_emma_dart/idle/table_emma_dart_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_3",
+      "Path": "Resources/Texture/Effect/table_emma_dart/idle/table_emma_dart_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_4",
+      "Path": "Resources/Texture/Effect/table_emma_dart/idle/table_emma_dart_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_5",
+      "Path": "Resources/Texture/Effect/table_emma_dart/idle/table_emma_dart_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_6",
+      "Path": "Resources/Texture/Effect/table_emma_dart/idle/table_emma_dart_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_7",
+      "Path": "Resources/Texture/Effect/table_emma_dart/idle/table_emma_dart_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_8",
+      "Path": "Resources/Texture/Effect/table_emma_dart/idle/table_emma_dart_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_dart_9",
+      "Path": "Resources/Texture/Effect/table_emma_dart/idle/table_emma_dart_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_eye_0",
+      "Path": "Resources/Texture/Effect/table_emma_eye/idle/table_emma_eye_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_eye_1",
+      "Path": "Resources/Texture/Effect/table_emma_eye/idle/table_emma_eye_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_eye_10",
+      "Path": "Resources/Texture/Effect/table_emma_eye/idle/table_emma_eye_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_eye_11",
+      "Path": "Resources/Texture/Effect/table_emma_eye/idle/table_emma_eye_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_eye_12",
+      "Path": "Resources/Texture/Effect/table_emma_eye/idle/table_emma_eye_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_eye_13",
+      "Path": "Resources/Texture/Effect/table_emma_eye/idle/table_emma_eye_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_eye_14",
+      "Path": "Resources/Texture/Effect/table_emma_eye/idle/table_emma_eye_14",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_eye_15",
+      "Path": "Resources/Texture/Effect/table_emma_eye/idle/table_emma_eye_15",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_eye_2",
+      "Path": "Resources/Texture/Effect/table_emma_eye/idle/table_emma_eye_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_eye_3",
+      "Path": "Resources/Texture/Effect/table_emma_eye/idle/table_emma_eye_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_eye_4",
+      "Path": "Resources/Texture/Effect/table_emma_eye/idle/table_emma_eye_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_eye_5",
+      "Path": "Resources/Texture/Effect/table_emma_eye/idle/table_emma_eye_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_eye_6",
+      "Path": "Resources/Texture/Effect/table_emma_eye/idle/table_emma_eye_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_eye_7",
+      "Path": "Resources/Texture/Effect/table_emma_eye/idle/table_emma_eye_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_eye_8",
+      "Path": "Resources/Texture/Effect/table_emma_eye/idle/table_emma_eye_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_eye_9",
+      "Path": "Resources/Texture/Effect/table_emma_eye/idle/table_emma_eye_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_overheat_0",
+      "Path": "Resources/Texture/Effect/table_emma_overheat/idle/table_emma_overheat_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_overheat_1",
+      "Path": "Resources/Texture/Effect/table_emma_overheat/idle/table_emma_overheat_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_overheat_10",
+      "Path": "Resources/Texture/Effect/table_emma_overheat/idle/table_emma_overheat_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_overheat_11",
+      "Path": "Resources/Texture/Effect/table_emma_overheat/idle/table_emma_overheat_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_overheat_12",
+      "Path": "Resources/Texture/Effect/table_emma_overheat/idle/table_emma_overheat_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_overheat_13",
+      "Path": "Resources/Texture/Effect/table_emma_overheat/idle/table_emma_overheat_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_overheat_14",
+      "Path": "Resources/Texture/Effect/table_emma_overheat/idle/table_emma_overheat_14",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_overheat_15",
+      "Path": "Resources/Texture/Effect/table_emma_overheat/idle/table_emma_overheat_15",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_overheat_2",
+      "Path": "Resources/Texture/Effect/table_emma_overheat/idle/table_emma_overheat_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_overheat_3",
+      "Path": "Resources/Texture/Effect/table_emma_overheat/idle/table_emma_overheat_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_overheat_4",
+      "Path": "Resources/Texture/Effect/table_emma_overheat/idle/table_emma_overheat_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_overheat_5",
+      "Path": "Resources/Texture/Effect/table_emma_overheat/idle/table_emma_overheat_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_overheat_6",
+      "Path": "Resources/Texture/Effect/table_emma_overheat/idle/table_emma_overheat_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_overheat_7",
+      "Path": "Resources/Texture/Effect/table_emma_overheat/idle/table_emma_overheat_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_overheat_8",
+      "Path": "Resources/Texture/Effect/table_emma_overheat/idle/table_emma_overheat_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_emma_overheat_9",
+      "Path": "Resources/Texture/Effect/table_emma_overheat/idle/table_emma_overheat_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_accent_0",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke_accent/idle/table_koishi_smoke_accent_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_accent_1",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke_accent/idle/table_koishi_smoke_accent_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_accent_10",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke_accent/idle/table_koishi_smoke_accent_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_accent_11",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke_accent/idle/table_koishi_smoke_accent_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_accent_12",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke_accent/idle/table_koishi_smoke_accent_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_accent_13",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke_accent/idle/table_koishi_smoke_accent_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_accent_14",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke_accent/idle/table_koishi_smoke_accent_14",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_accent_15",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke_accent/idle/table_koishi_smoke_accent_15",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_accent_2",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke_accent/idle/table_koishi_smoke_accent_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_accent_3",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke_accent/idle/table_koishi_smoke_accent_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_accent_4",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke_accent/idle/table_koishi_smoke_accent_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_accent_5",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke_accent/idle/table_koishi_smoke_accent_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_accent_6",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke_accent/idle/table_koishi_smoke_accent_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_accent_7",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke_accent/idle/table_koishi_smoke_accent_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_accent_8",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke_accent/idle/table_koishi_smoke_accent_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_accent_9",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke_accent/idle/table_koishi_smoke_accent_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_charge_0",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke_charge/idle/table_koishi_smoke_charge_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_charge_1",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke_charge/idle/table_koishi_smoke_charge_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_charge_2",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke_charge/idle/table_koishi_smoke_charge_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_charge_3",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke_charge/idle/table_koishi_smoke_charge_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_charge_4",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke_charge/idle/table_koishi_smoke_charge_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_charge_5",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke_charge/idle/table_koishi_smoke_charge_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_charge_6",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke_charge/idle/table_koishi_smoke_charge_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_charge_7",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke_charge/idle/table_koishi_smoke_charge_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_0",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke/idle/table_koishi_smoke_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_1",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke/idle/table_koishi_smoke_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_10",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke/idle/table_koishi_smoke_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_11",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke/idle/table_koishi_smoke_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_12",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke/idle/table_koishi_smoke_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_13",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke/idle/table_koishi_smoke_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_14",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke/idle/table_koishi_smoke_14",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_15",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke/idle/table_koishi_smoke_15",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_2",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke/idle/table_koishi_smoke_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_3",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke/idle/table_koishi_smoke_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_4",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke/idle/table_koishi_smoke_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_5",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke/idle/table_koishi_smoke_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_6",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke/idle/table_koishi_smoke_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_7",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke/idle/table_koishi_smoke_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_8",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke/idle/table_koishi_smoke_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_smoke_9",
+      "Path": "Resources/Texture/Effect/table_koishi_smoke/idle/table_koishi_smoke_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_accent_0",
+      "Path": "Resources/Texture/Effect/table_koishi_spray_accent/idle/table_koishi_spray_accent_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_accent_1",
+      "Path": "Resources/Texture/Effect/table_koishi_spray_accent/idle/table_koishi_spray_accent_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_accent_10",
+      "Path": "Resources/Texture/Effect/table_koishi_spray_accent/idle/table_koishi_spray_accent_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_accent_11",
+      "Path": "Resources/Texture/Effect/table_koishi_spray_accent/idle/table_koishi_spray_accent_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_accent_12",
+      "Path": "Resources/Texture/Effect/table_koishi_spray_accent/idle/table_koishi_spray_accent_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_accent_13",
+      "Path": "Resources/Texture/Effect/table_koishi_spray_accent/idle/table_koishi_spray_accent_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_accent_14",
+      "Path": "Resources/Texture/Effect/table_koishi_spray_accent/idle/table_koishi_spray_accent_14",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_accent_15",
+      "Path": "Resources/Texture/Effect/table_koishi_spray_accent/idle/table_koishi_spray_accent_15",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_accent_2",
+      "Path": "Resources/Texture/Effect/table_koishi_spray_accent/idle/table_koishi_spray_accent_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_accent_3",
+      "Path": "Resources/Texture/Effect/table_koishi_spray_accent/idle/table_koishi_spray_accent_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_accent_4",
+      "Path": "Resources/Texture/Effect/table_koishi_spray_accent/idle/table_koishi_spray_accent_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_accent_5",
+      "Path": "Resources/Texture/Effect/table_koishi_spray_accent/idle/table_koishi_spray_accent_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_accent_6",
+      "Path": "Resources/Texture/Effect/table_koishi_spray_accent/idle/table_koishi_spray_accent_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_accent_7",
+      "Path": "Resources/Texture/Effect/table_koishi_spray_accent/idle/table_koishi_spray_accent_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_accent_8",
+      "Path": "Resources/Texture/Effect/table_koishi_spray_accent/idle/table_koishi_spray_accent_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_accent_9",
+      "Path": "Resources/Texture/Effect/table_koishi_spray_accent/idle/table_koishi_spray_accent_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_charge_0",
+      "Path": "Resources/Texture/Effect/table_koishi_spray_charge/idle/table_koishi_spray_charge_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_charge_1",
+      "Path": "Resources/Texture/Effect/table_koishi_spray_charge/idle/table_koishi_spray_charge_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_charge_2",
+      "Path": "Resources/Texture/Effect/table_koishi_spray_charge/idle/table_koishi_spray_charge_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_charge_3",
+      "Path": "Resources/Texture/Effect/table_koishi_spray_charge/idle/table_koishi_spray_charge_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_charge_4",
+      "Path": "Resources/Texture/Effect/table_koishi_spray_charge/idle/table_koishi_spray_charge_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_charge_5",
+      "Path": "Resources/Texture/Effect/table_koishi_spray_charge/idle/table_koishi_spray_charge_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_charge_6",
+      "Path": "Resources/Texture/Effect/table_koishi_spray_charge/idle/table_koishi_spray_charge_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_charge_7",
+      "Path": "Resources/Texture/Effect/table_koishi_spray_charge/idle/table_koishi_spray_charge_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_0",
+      "Path": "Resources/Texture/Effect/table_koishi_spray/idle/table_koishi_spray_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_1",
+      "Path": "Resources/Texture/Effect/table_koishi_spray/idle/table_koishi_spray_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_10",
+      "Path": "Resources/Texture/Effect/table_koishi_spray/idle/table_koishi_spray_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_11",
+      "Path": "Resources/Texture/Effect/table_koishi_spray/idle/table_koishi_spray_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_12",
+      "Path": "Resources/Texture/Effect/table_koishi_spray/idle/table_koishi_spray_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_13",
+      "Path": "Resources/Texture/Effect/table_koishi_spray/idle/table_koishi_spray_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_14",
+      "Path": "Resources/Texture/Effect/table_koishi_spray/idle/table_koishi_spray_14",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_15",
+      "Path": "Resources/Texture/Effect/table_koishi_spray/idle/table_koishi_spray_15",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_2",
+      "Path": "Resources/Texture/Effect/table_koishi_spray/idle/table_koishi_spray_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_3",
+      "Path": "Resources/Texture/Effect/table_koishi_spray/idle/table_koishi_spray_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_4",
+      "Path": "Resources/Texture/Effect/table_koishi_spray/idle/table_koishi_spray_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_5",
+      "Path": "Resources/Texture/Effect/table_koishi_spray/idle/table_koishi_spray_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_6",
+      "Path": "Resources/Texture/Effect/table_koishi_spray/idle/table_koishi_spray_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_7",
+      "Path": "Resources/Texture/Effect/table_koishi_spray/idle/table_koishi_spray_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_8",
+      "Path": "Resources/Texture/Effect/table_koishi_spray/idle/table_koishi_spray_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_koishi_spray_9",
+      "Path": "Resources/Texture/Effect/table_koishi_spray/idle/table_koishi_spray_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_wave_0",
+      "Path": "Resources/Texture/Effect/table_coco_prayer_wave/idle/table_coco_prayer_wave_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_wave_1",
+      "Path": "Resources/Texture/Effect/table_coco_prayer_wave/idle/table_coco_prayer_wave_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_wave_10",
+      "Path": "Resources/Texture/Effect/table_coco_prayer_wave/idle/table_coco_prayer_wave_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_wave_11",
+      "Path": "Resources/Texture/Effect/table_coco_prayer_wave/idle/table_coco_prayer_wave_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_wave_12",
+      "Path": "Resources/Texture/Effect/table_coco_prayer_wave/idle/table_coco_prayer_wave_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_wave_13",
+      "Path": "Resources/Texture/Effect/table_coco_prayer_wave/idle/table_coco_prayer_wave_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_wave_14",
+      "Path": "Resources/Texture/Effect/table_coco_prayer_wave/idle/table_coco_prayer_wave_14",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_wave_15",
+      "Path": "Resources/Texture/Effect/table_coco_prayer_wave/idle/table_coco_prayer_wave_15",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_wave_16",
+      "Path": "Resources/Texture/Effect/table_coco_prayer_wave/idle/table_coco_prayer_wave_16",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_wave_17",
+      "Path": "Resources/Texture/Effect/table_coco_prayer_wave/idle/table_coco_prayer_wave_17",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_wave_18",
+      "Path": "Resources/Texture/Effect/table_coco_prayer_wave/idle/table_coco_prayer_wave_18",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_wave_19",
+      "Path": "Resources/Texture/Effect/table_coco_prayer_wave/idle/table_coco_prayer_wave_19",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_wave_2",
+      "Path": "Resources/Texture/Effect/table_coco_prayer_wave/idle/table_coco_prayer_wave_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_wave_20",
+      "Path": "Resources/Texture/Effect/table_coco_prayer_wave/idle/table_coco_prayer_wave_20",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_wave_21",
+      "Path": "Resources/Texture/Effect/table_coco_prayer_wave/idle/table_coco_prayer_wave_21",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_wave_22",
+      "Path": "Resources/Texture/Effect/table_coco_prayer_wave/idle/table_coco_prayer_wave_22",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_wave_23",
+      "Path": "Resources/Texture/Effect/table_coco_prayer_wave/idle/table_coco_prayer_wave_23",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_wave_3",
+      "Path": "Resources/Texture/Effect/table_coco_prayer_wave/idle/table_coco_prayer_wave_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_wave_4",
+      "Path": "Resources/Texture/Effect/table_coco_prayer_wave/idle/table_coco_prayer_wave_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_wave_5",
+      "Path": "Resources/Texture/Effect/table_coco_prayer_wave/idle/table_coco_prayer_wave_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_wave_6",
+      "Path": "Resources/Texture/Effect/table_coco_prayer_wave/idle/table_coco_prayer_wave_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_wave_7",
+      "Path": "Resources/Texture/Effect/table_coco_prayer_wave/idle/table_coco_prayer_wave_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_wave_8",
+      "Path": "Resources/Texture/Effect/table_coco_prayer_wave/idle/table_coco_prayer_wave_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_coco_prayer_wave_9",
+      "Path": "Resources/Texture/Effect/table_coco_prayer_wave/idle/table_coco_prayer_wave_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_accent_0",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess_accent/idle/table_jedaiti_assess_accent_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_accent_1",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess_accent/idle/table_jedaiti_assess_accent_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_accent_10",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess_accent/idle/table_jedaiti_assess_accent_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_accent_11",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess_accent/idle/table_jedaiti_assess_accent_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_accent_12",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess_accent/idle/table_jedaiti_assess_accent_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_accent_13",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess_accent/idle/table_jedaiti_assess_accent_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_accent_14",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess_accent/idle/table_jedaiti_assess_accent_14",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_accent_15",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess_accent/idle/table_jedaiti_assess_accent_15",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_accent_2",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess_accent/idle/table_jedaiti_assess_accent_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_accent_3",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess_accent/idle/table_jedaiti_assess_accent_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_accent_4",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess_accent/idle/table_jedaiti_assess_accent_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_accent_5",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess_accent/idle/table_jedaiti_assess_accent_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_accent_6",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess_accent/idle/table_jedaiti_assess_accent_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_accent_7",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess_accent/idle/table_jedaiti_assess_accent_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_accent_8",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess_accent/idle/table_jedaiti_assess_accent_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_accent_9",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess_accent/idle/table_jedaiti_assess_accent_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_charge_0",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess_charge/idle/table_jedaiti_assess_charge_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_charge_1",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess_charge/idle/table_jedaiti_assess_charge_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_charge_2",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess_charge/idle/table_jedaiti_assess_charge_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_charge_3",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess_charge/idle/table_jedaiti_assess_charge_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_charge_4",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess_charge/idle/table_jedaiti_assess_charge_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_charge_5",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess_charge/idle/table_jedaiti_assess_charge_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_charge_6",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess_charge/idle/table_jedaiti_assess_charge_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_charge_7",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess_charge/idle/table_jedaiti_assess_charge_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_0",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess/idle/table_jedaiti_assess_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_1",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess/idle/table_jedaiti_assess_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_10",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess/idle/table_jedaiti_assess_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_11",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess/idle/table_jedaiti_assess_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_12",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess/idle/table_jedaiti_assess_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_13",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess/idle/table_jedaiti_assess_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_14",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess/idle/table_jedaiti_assess_14",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_15",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess/idle/table_jedaiti_assess_15",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_2",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess/idle/table_jedaiti_assess_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_3",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess/idle/table_jedaiti_assess_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_4",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess/idle/table_jedaiti_assess_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_5",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess/idle/table_jedaiti_assess_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_6",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess/idle/table_jedaiti_assess_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_7",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess/idle/table_jedaiti_assess_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_8",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess/idle/table_jedaiti_assess_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_assess_9",
+      "Path": "Resources/Texture/Effect/table_jedaiti_assess/idle/table_jedaiti_assess_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_accent_0",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus_accent/idle/table_jedaiti_focus_accent_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_accent_1",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus_accent/idle/table_jedaiti_focus_accent_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_accent_10",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus_accent/idle/table_jedaiti_focus_accent_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_accent_11",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus_accent/idle/table_jedaiti_focus_accent_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_accent_12",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus_accent/idle/table_jedaiti_focus_accent_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_accent_13",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus_accent/idle/table_jedaiti_focus_accent_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_accent_14",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus_accent/idle/table_jedaiti_focus_accent_14",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_accent_15",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus_accent/idle/table_jedaiti_focus_accent_15",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_accent_2",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus_accent/idle/table_jedaiti_focus_accent_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_accent_3",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus_accent/idle/table_jedaiti_focus_accent_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_accent_4",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus_accent/idle/table_jedaiti_focus_accent_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_accent_5",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus_accent/idle/table_jedaiti_focus_accent_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_accent_6",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus_accent/idle/table_jedaiti_focus_accent_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_accent_7",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus_accent/idle/table_jedaiti_focus_accent_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_accent_8",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus_accent/idle/table_jedaiti_focus_accent_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_accent_9",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus_accent/idle/table_jedaiti_focus_accent_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_charge_0",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus_charge/idle/table_jedaiti_focus_charge_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_charge_1",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus_charge/idle/table_jedaiti_focus_charge_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_charge_2",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus_charge/idle/table_jedaiti_focus_charge_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_charge_3",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus_charge/idle/table_jedaiti_focus_charge_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_charge_4",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus_charge/idle/table_jedaiti_focus_charge_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_charge_5",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus_charge/idle/table_jedaiti_focus_charge_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_charge_6",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus_charge/idle/table_jedaiti_focus_charge_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_charge_7",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus_charge/idle/table_jedaiti_focus_charge_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_0",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus/idle/table_jedaiti_focus_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_1",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus/idle/table_jedaiti_focus_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_10",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus/idle/table_jedaiti_focus_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_11",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus/idle/table_jedaiti_focus_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_12",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus/idle/table_jedaiti_focus_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_13",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus/idle/table_jedaiti_focus_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_14",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus/idle/table_jedaiti_focus_14",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_15",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus/idle/table_jedaiti_focus_15",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_2",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus/idle/table_jedaiti_focus_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_3",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus/idle/table_jedaiti_focus_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_4",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus/idle/table_jedaiti_focus_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_5",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus/idle/table_jedaiti_focus_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_6",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus/idle/table_jedaiti_focus_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_7",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus/idle/table_jedaiti_focus_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_8",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus/idle/table_jedaiti_focus_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_focus_9",
+      "Path": "Resources/Texture/Effect/table_jedaiti_focus/idle/table_jedaiti_focus_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_accent_0",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum_accent/idle/table_jedaiti_serum_accent_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_accent_1",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum_accent/idle/table_jedaiti_serum_accent_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_accent_10",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum_accent/idle/table_jedaiti_serum_accent_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_accent_11",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum_accent/idle/table_jedaiti_serum_accent_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_accent_12",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum_accent/idle/table_jedaiti_serum_accent_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_accent_13",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum_accent/idle/table_jedaiti_serum_accent_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_accent_14",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum_accent/idle/table_jedaiti_serum_accent_14",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_accent_15",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum_accent/idle/table_jedaiti_serum_accent_15",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_accent_2",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum_accent/idle/table_jedaiti_serum_accent_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_accent_3",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum_accent/idle/table_jedaiti_serum_accent_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_accent_4",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum_accent/idle/table_jedaiti_serum_accent_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_accent_5",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum_accent/idle/table_jedaiti_serum_accent_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_accent_6",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum_accent/idle/table_jedaiti_serum_accent_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_accent_7",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum_accent/idle/table_jedaiti_serum_accent_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_accent_8",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum_accent/idle/table_jedaiti_serum_accent_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_accent_9",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum_accent/idle/table_jedaiti_serum_accent_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_charge_0",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum_charge/idle/table_jedaiti_serum_charge_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_charge_1",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum_charge/idle/table_jedaiti_serum_charge_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_charge_2",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum_charge/idle/table_jedaiti_serum_charge_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_charge_3",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum_charge/idle/table_jedaiti_serum_charge_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_charge_4",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum_charge/idle/table_jedaiti_serum_charge_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_charge_5",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum_charge/idle/table_jedaiti_serum_charge_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_charge_6",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum_charge/idle/table_jedaiti_serum_charge_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_charge_7",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum_charge/idle/table_jedaiti_serum_charge_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_0",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum/idle/table_jedaiti_serum_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_1",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum/idle/table_jedaiti_serum_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_10",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum/idle/table_jedaiti_serum_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_11",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum/idle/table_jedaiti_serum_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_12",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum/idle/table_jedaiti_serum_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_13",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum/idle/table_jedaiti_serum_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_14",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum/idle/table_jedaiti_serum_14",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_15",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum/idle/table_jedaiti_serum_15",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_2",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum/idle/table_jedaiti_serum_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_3",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum/idle/table_jedaiti_serum_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_4",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum/idle/table_jedaiti_serum_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_5",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum/idle/table_jedaiti_serum_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_6",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum/idle/table_jedaiti_serum_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_7",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum/idle/table_jedaiti_serum_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_8",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum/idle/table_jedaiti_serum_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_jedaiti_serum_9",
+      "Path": "Resources/Texture/Effect/table_jedaiti_serum/idle/table_jedaiti_serum_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_accent_0",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip_accent/idle/table_yeliu_whip_accent_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_accent_1",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip_accent/idle/table_yeliu_whip_accent_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_accent_10",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip_accent/idle/table_yeliu_whip_accent_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_accent_11",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip_accent/idle/table_yeliu_whip_accent_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_accent_12",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip_accent/idle/table_yeliu_whip_accent_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_accent_13",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip_accent/idle/table_yeliu_whip_accent_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_accent_14",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip_accent/idle/table_yeliu_whip_accent_14",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_accent_15",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip_accent/idle/table_yeliu_whip_accent_15",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_accent_2",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip_accent/idle/table_yeliu_whip_accent_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_accent_3",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip_accent/idle/table_yeliu_whip_accent_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_accent_4",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip_accent/idle/table_yeliu_whip_accent_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_accent_5",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip_accent/idle/table_yeliu_whip_accent_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_accent_6",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip_accent/idle/table_yeliu_whip_accent_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_accent_7",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip_accent/idle/table_yeliu_whip_accent_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_accent_8",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip_accent/idle/table_yeliu_whip_accent_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_accent_9",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip_accent/idle/table_yeliu_whip_accent_9",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_charge_0",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip_charge/idle/table_yeliu_whip_charge_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_charge_1",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip_charge/idle/table_yeliu_whip_charge_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_charge_2",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip_charge/idle/table_yeliu_whip_charge_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_charge_3",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip_charge/idle/table_yeliu_whip_charge_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_charge_4",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip_charge/idle/table_yeliu_whip_charge_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_charge_5",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip_charge/idle/table_yeliu_whip_charge_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_charge_6",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip_charge/idle/table_yeliu_whip_charge_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_charge_7",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip_charge/idle/table_yeliu_whip_charge_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_0",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip/idle/table_yeliu_whip_0",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_1",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip/idle/table_yeliu_whip_1",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_10",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip/idle/table_yeliu_whip_10",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_11",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip/idle/table_yeliu_whip_11",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_12",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip/idle/table_yeliu_whip_12",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_13",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip/idle/table_yeliu_whip_13",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_14",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip/idle/table_yeliu_whip_14",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_15",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip/idle/table_yeliu_whip_15",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_2",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip/idle/table_yeliu_whip_2",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_3",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip/idle/table_yeliu_whip_3",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_4",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip/idle/table_yeliu_whip_4",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_5",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip/idle/table_yeliu_whip_5",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_6",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip/idle/table_yeliu_whip_6",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_7",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip/idle/table_yeliu_whip_7",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_8",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip/idle/table_yeliu_whip_8",
+      "Ext": ".png"
+    },
+    {
+      "Key": "table_yeliu_whip_9",
+      "Path": "Resources/Texture/Effect/table_yeliu_whip/idle/table_yeliu_whip_9",
+      "Ext": ".png"
+    }
+  ]
+}
+		}
+	}
+}

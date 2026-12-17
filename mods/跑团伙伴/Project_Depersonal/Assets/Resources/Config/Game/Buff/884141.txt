@@ -1,0 +1,165 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "IconPath": "UI/Textures/Icon/Buff/icon_buff_zhuyou",
+      "Id": 884141,
+      "Name": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "圣壁冷却",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "倒数结束后可再次施放圣壁。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "table_partner_crest"
+      },
+      "Comment": null,
+      "BuffType": 4,
+      "BuffEffectType": 1,
+      "OverlayType": 1,
+      "LayerCount": {
+        "Value": "2"
+      },
+      "OverrideInitLayer": false,
+      "InitLayer": 0,
+      "MaxLayer": 2,
+      "FxPlayType": 0,
+      "UseFxPrefab": null,
+      "EffectClip": {
+        "AudioRes": null,
+        "AudioReference": {
+          "ReferenceType": 0,
+          "Key": null
+        },
+        "Volume": 1,
+        "FadeTime": 1
+      },
+      "IsClipLoop": false,
+      "Duration": 0,
+      "Priority": 0,
+      "IsDeathClear": false,
+      "IsShowUI": true,
+      "Arrts": [],
+      "Events": [
+        {
+          "EBuffTrigger": 1,
+          "DiceCheckElements": [],
+          "Checks": [],
+          "SatisfyAny": false,
+          "Funcs": [
+            {
+              "__type": "MOD.Buff_SaveRecordOption,Assembly-CSharp",
+              "RecordKey": "TableCompanions_Fresh_884141",
+              "Count": 0,
+              "Value": 0,
+              "SourceKey": null
+            }
+          ]
+        },
+        {
+          "EBuffTrigger": 3,
+          "DiceCheckElements": [],
+          "Checks": [
+            {
+              "__type": "MOD.BuffRecordCheck,Assembly-CSharp",
+              "Key": "TableCompanions_Fresh_884141",
+              "IsCompareValue": false,
+              "CompareType": 0,
+              "CompareValue": 0,
+              "Not": true
+            },
+            {
+              "__type": "MOD.Buff_InSceneCheck,Assembly-CSharp",
+              "IsInBattle": true
+            }
+          ],
+          "SatisfyAny": false,
+          "Funcs": [
+            {
+              "__type": "MOD.Buff_BuffLayerOption,Assembly-CSharp",
+              "IsSelf": true,
+              "TargetType": 0,
+              "TargetAddData": {
+                "SpecificTagData": {
+                  "Tags": [],
+                  "Not": false
+                },
+                "CharacterIds": [],
+                "IncludeDeath": false,
+                "BuffId": 0
+              },
+              "BuffId": 0,
+              "LayerCount": {
+                "Value": "-1"
+              },
+              "ChangeToSpecLayer": false,
+              "SpecLayer": 0,
+              "IgnoreLayerChangeOnFirstRound": false,
+              "SourceKey": null
+            }
+          ]
+        },
+        {
+          "EBuffTrigger": 3,
+          "DiceCheckElements": [],
+          "Checks": [
+            {
+              "__type": "MOD.BuffRecordCheck,Assembly-CSharp",
+              "Key": "TableCompanions_Fresh_884141",
+              "IsCompareValue": false,
+              "CompareType": 0,
+              "CompareValue": 0,
+              "Not": false
+            },
+            {
+              "__type": "MOD.Buff_InSceneCheck,Assembly-CSharp",
+              "IsInBattle": true
+            }
+          ],
+          "SatisfyAny": false,
+          "Funcs": [
+            {
+              "__type": "MOD.Buff_RemoveRecordOption,Assembly-CSharp",
+              "RecordKey": "TableCompanions_Fresh_884141",
+              "SourceKey": null
+            }
+          ]
+        },
+        {
+          "EBuffTrigger": 12,
+          "DiceCheckElements": [],
+          "Checks": [],
+          "SatisfyAny": false,
+          "Funcs": [
+            {
+              "__type": "MOD.Buff_BuffChangeOption,Assembly-CSharp",
+              "ChangeType": 2,
+              "BuffId": 884141,
+              "TargetType": 0,
+              "TargetAddData": {
+                "SpecificTagData": {
+                  "Tags": [],
+                  "Not": false
+                },
+                "CharacterIds": [],
+                "IncludeDeath": false,
+                "BuffId": 0
+              },
+              "IsSelf": false,
+              "SourceKey": null
+            }
+          ]
+        }
+      ],
+      "EditorSheetKey": null
+    }
+  }
+}

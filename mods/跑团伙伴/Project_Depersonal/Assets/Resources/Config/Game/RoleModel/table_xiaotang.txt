@@ -1,0 +1,664 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "RoleModelData,Assembly-CSharp",
+      "ModelName": "table_xiaotang",
+      "MoveStates": [
+        {
+          "MoveType": 1,
+          "Anim": null,
+          "MoveSound": {
+            "IntervalTime": 0.6,
+            "AudioData": {
+              "AudioRes": null,
+              "AudioReference": {
+                "ReferenceType": 2,
+                "Key": "FOOTSTEP_Trainers_Wood_Boards_Walk_RR1_mono"
+              },
+              "Volume": 1,
+              "FadeTime": 0
+            }
+          }
+        },
+        {
+          "MoveType": 2,
+          "Anim": null,
+          "MoveSound": {
+            "IntervalTime": 0.4,
+            "AudioData": {
+              "AudioRes": null,
+              "AudioReference": {
+                "ReferenceType": 2,
+                "Key": "FOOTSTEP_Trainers_Wood_Boards_Walk_RR6_mono"
+              },
+              "Volume": 1,
+              "FadeTime": 0
+            }
+          }
+        }
+      ],
+      "Speaker": "小棠",
+      "HeadIcons": [
+        {
+          "MatchParames": [],
+          "Type": 0,
+          "Offset": {
+            "x": 0,
+            "y": 0
+          },
+          "Icon": null,
+          "IconResference": {
+            "ReferenceType": 1001,
+            "Key": "table_xiaotang_head"
+          }
+        }
+      ],
+      "PointPosDatas": [],
+      "AnimationList": [
+        {
+          "Key": "idle",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.1,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_idle_0"
+              },
+              "ShowCount": 9.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_idle_1"
+              },
+              "ShowCount": 6.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_idle_2"
+              },
+              "ShowCount": 11.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_idle_3"
+              },
+              "ShowCount": 6.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "sp_idle",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.1,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_idle_0"
+              },
+              "ShowCount": 9.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_idle_1"
+              },
+              "ShowCount": 6.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_idle_2"
+              },
+              "ShowCount": 11.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_idle_3"
+              },
+              "ShowCount": 6.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "battle_idle",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.1,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_idle_0"
+              },
+              "ShowCount": 9.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_idle_1"
+              },
+              "ShowCount": 6.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_idle_2"
+              },
+              "ShowCount": 11.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_idle_3"
+              },
+              "ShowCount": 6.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "move",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.14,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_walk_a"
+              },
+              "ShowCount": 1.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_walk_b"
+              },
+              "ShowCount": 1.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_walk_c"
+              },
+              "ShowCount": 1.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_walk_d"
+              },
+              "ShowCount": 1.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "walk",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.14,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_walk_a"
+              },
+              "ShowCount": 1.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_walk_b"
+              },
+              "ShowCount": 1.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_walk_c"
+              },
+              "ShowCount": 1.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_walk_d"
+              },
+              "ShowCount": 1.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "run",
+          "IsLoop": true,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.085,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_walk_a"
+              },
+              "ShowCount": 1.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_walk_b"
+              },
+              "ShowCount": 1.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_walk_c"
+              },
+              "ShowCount": 1.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_walk_d"
+              },
+              "ShowCount": 1.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "attack",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.09,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_windup"
+              },
+              "ShowCount": 2.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_strike"
+              },
+              "ShowCount": 2.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_guard"
+              },
+              "ShowCount": 1.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "shoot",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.09,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_guard"
+              },
+              "ShowCount": 1.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_aim"
+              },
+              "ShowCount": 3.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_guard"
+              },
+              "ShowCount": 1.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "cast",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.1,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_guard"
+              },
+              "ShowCount": 1.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_cast"
+              },
+              "ShowCount": 3.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_guard"
+              },
+              "ShowCount": 1.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "hurt",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.1,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_hit_impact"
+              },
+              "ShowCount": 1.5,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_hurt"
+              },
+              "ShowCount": 0.7,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_hit_recover"
+              },
+              "ShowCount": 1.5,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "gethit",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.1,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_hit_impact"
+              },
+              "ShowCount": 1.5,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_hurt"
+              },
+              "ShowCount": 0.7,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_hit_recover"
+              },
+              "ShowCount": 1.5,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "dodge",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.1,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_dodge"
+              },
+              "ShowCount": 2.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_guard"
+              },
+              "ShowCount": 1.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        },
+        {
+          "Key": "death",
+          "IsLoop": false,
+          "IsUseOldMode": false,
+          "IntervalTime": 0.11,
+          "Sprites": null,
+          "SpriteDatas": [
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_hurt"
+              },
+              "ShowCount": 2.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_dodge"
+              },
+              "ShowCount": 2.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            },
+            {
+              "Sprite": null,
+              "AnimSprite": {
+                "ReferenceType": 1018,
+                "Key": "table_xiaotang_pose_fallen"
+              },
+              "ShowCount": 4.0,
+              "ActiveChild": false,
+              "ChildSprites": []
+            }
+          ]
+        }
+      ],
+      "DefaultName": "idle",
+      "CurrentPlayAnimKey": null,
+      "IsAwakePlay": false,
+      "AnimSpeed": 1,
+      "IsRandomNoise": false,
+      "DeathOpts": [],
+      "ShadowSize": {
+        "x": 1,
+        "y": 1
+      },
+      "ShadowPos": {
+        "x": 0,
+        "y": 0
+      },
+      "BackPos": {
+        "x": -0.3,
+        "y": 0.36
+      },
+      "BasePos": {
+        "x": 0,
+        "y": 0
+      },
+      "CenterPos": {
+        "x": 0,
+        "y": 0.45
+      },
+      "FrontPos": {
+        "x": 0.3,
+        "y": 0.344
+      },
+      "HeadPos": {
+        "x": 0,
+        "y": 0.9
+      },
+      "ModelBoxColiderSize": {
+        "x": 0.6,
+        "y": 0.9
+      },
+      "ModelBoxColiderCenter": {
+        "x": 0,
+        "y": 0.45
+      },
+      "IsShowPre": true,
+      "PreAnimName": "idle",
+      "EditorSheetKey": null
+    }
+  }
+}

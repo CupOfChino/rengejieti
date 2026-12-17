@@ -1,0 +1,92 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 884231,
+      "IsCanCreateGet": false,
+      "IsCloseInherit": true,
+      "Type": 4,
+      "CanRepeate": false,
+      "TriggerLimit": 0,
+      "Localization_Name": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "娇弱",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "<color=#BC925F><i>她习惯在开口以前先看清对方的神情。</i></color>",
+        "Characteristic": null
+      },
+      "BuffsLink": [],
+      "Terms": [],
+      "CreateEvent": {
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "交涉检定获得 1 颗奖励骰。力量对抗检定获得 1 颗惩罚骰。",
+          "Characteristic": null
+        },
+        "Inherent": [
+          {
+            "__type": "MOD.TraitEvent.ChangeRoleValueDataOption,Assembly-CSharp",
+            "TargetType": 1,
+            "Datas": [
+              {
+                "IsTrackSource": true,
+                "RoleAttr": {
+                  "Type": 6,
+                  "Value": "20",
+                  "IsRatio": false,
+                  "Ratio": 0
+                },
+                "RoleExAttr": {
+                  "Type": 0,
+                  "Value": null,
+                  "IsRatio": false,
+                  "Ratio": 0
+                },
+                "RoleSkill": {
+                  "Type": 0,
+                  "Value": null,
+                  "IsRatio": false,
+                  "Ratio": 0
+                },
+                "RoleSystemAttr": {
+                  "Type": 0,
+                  "Value": null,
+                  "IsRatio": false,
+                  "Ratio": 0
+                },
+                "ExDiceData": {
+                  "ExploreSkill": {
+                    "Type": 403,
+                    "ChangeAll": false,
+                    "IsTemp": false,
+                    "Value": 1
+                  },
+                  "HeroAttribute": {
+                    "Type": 0,
+                    "ChangeAll": false,
+                    "IsTemp": false,
+                    "Value": 0
+                  },
+                  "ExtraAttribute": {
+                    "Type": 0,
+                    "ChangeAll": false,
+                    "IsTemp": false,
+                    "Value": 0
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "EditorSheetKey": null
+    }
+  }
+}

@@ -693,6 +693,14 @@ MOD_Dynamic_Item.IsNeedBoth  →  Config.Weapon.DoubleWeapon      （反编译 1
 `BattleHelper.GetHeroTeamRoleList()` / `GetHeroBackupTeamRoleList()` 去各角色的
 `Weapons` / `BagItems` / `Equips` 里按引用兜底找。
 
+**瓦伦希娜 0.8.5 中途读档装备消失（2026-12-17）**
+
+- **现象**　队员携带「家族肃清者」885203 时有玩家反馈队长武器、饰品消失，背包也找不到。0.8.4 离线模拟中，队员有无特质都能复现饰品被挤出显示范围。新开剧本由 `ValennaKit.EnterModule` 给持有者发五件套，读档时不要重发。
+- **查因**　重启后直接读档，避免提前打开商店等操作加载物品。`MOD_Dynamic_Item.Reload` 用 `UniqueKey` 派生的 `Id` 查表，`ItemResFactory.Find` 在缓存未命中时只认文件名或其派生值。数字文件名如 `885211.txt` 对不上存档编号。书和护具缺配置时，原版装备面板把它们算进四个普通饰品格，末两件仍在 `Equips`。可查 `Player.log` 的「使用UniqueKeyId进行道具读取失败」。
+- **新物品也要检查**　保留已发布的 `UniqueKey`。参考瓦伦希娜 `tools/build.ps1` 和 `src/ValennaItemLookup.cs`，编译时生成本包文件名与键的索引。只在本包存档编号缺配置时，从当前工厂已登记的 UGC 表按需加载，核对 `ItemId`、`UniqueKey`、`GetUniqueId()`，让原版继续查找。别改物品实例、跨包接管或重新穿戴。
+- **回归**　队员有无特质各测一次。队长装备巴勒莫教材 885315、不完善的预知眼 885157 和四件饰品，另测队员转交铳剑 885211 到副手。保存、彻底重启后直接续读，核对原版 `UIItemManagementPanel.UpdateCurSelectRoleWeaponAndEquip` 的两个武器格和六个装备格，再存读查重。离线对照中本包按存档编号查表由 0/19 恢复到 19/19，原版 173 件武器和装备通过。未复现原版武器被删除，尚缺反馈者存档及实机验证。
+- **若存档本身缺件**　核对剧本 `WorldFile` 时间和剧情进度。按 `Id`、`SourceKey` 查 `HeroRole.Data` 与 `EnterModuleRoles` 各角色的 `Weapons`、`Equips`、`BagItems`。续读走 `WorldInstance.Install` 的 `IsExitRecord` 分支，队长走 `ReloadPlayer`，队员走 `_ReloadTeammate`。原版 `Launcher._ExitSave` 遇活动的 `GameWorld` 会提前返回，直接退出可能读到上次存档。
+
 **装备菜单里的"主手 / 副手"选项**读的是原始 `Config.Weapon.DoubleWeapon`（不是 `IsNeedBoth`）：
 就算把 `IsNeedBoth` 改成 false（当单手武器用），菜单里双手武器**仍然只有"装备（主手）"一个按钮**；
 想让它能主动装到副手，得另外补那两个 UI 菜单方法。

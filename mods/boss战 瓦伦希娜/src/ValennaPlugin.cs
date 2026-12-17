@@ -15,7 +15,7 @@ namespace ValennaBattle
 {
     [BepInDependency("codex.depersonal.xineditor", BepInDependency.DependencyFlags.HardDependency)]
     [BepInDependency("codex.depersonal.custombattlebg", "0.3.0")]
-    [BepInPlugin("ttrpg.valenna-battle", "boss战 瓦伦希娜", "0.8.4")]
+    [BepInPlugin("ttrpg.valenna-battle", "boss战 瓦伦希娜", "0.8.5")]
     [BepInDependency("codex.depersonal.duoactionslot", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("codex.depersonal.attacktargetvisualizer", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class ValennaPlugin : BaseUnityPlugin

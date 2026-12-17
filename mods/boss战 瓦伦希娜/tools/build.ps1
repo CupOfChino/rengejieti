@@ -11,6 +11,7 @@ $compiler = Join-Path $sdk 'sdk/8.0.425/Roslyn/bincore/csc.dll'
 $stage = Join-Path $mod ('temp/build-' + [guid]::NewGuid())
 $dll = Join-Path $stage 'ValennaBattle.dll'
 $response = Join-Path $stage 'compile.rsp'
+$itemIndex = Join-Path $stage 'item-keys.json'
 $destination = Join-Path $mod 'plugins/ValennaBattle.dll'
 $backup = Join-Path $stage 'previous.dll'
 $lucioArt = [Collections.Generic.List[string]]::new()
@@ -56,6 +57,21 @@ try {
     $arguments += "-resource:$lucioShows,ValennaBattle.LucioShows.json"
     $skillCamera = (Get-Item -LiteralPath (Join-Path $mod 'resource/skill-camera.json')).FullName
     $arguments += "-resource:$skillCamera,ValennaBattle.SkillCamera.json"
+    # 物品文件名是配置编号，旧存档保存的是 UniqueKey 派生值。索引随物品表一起更新。
+    $itemFolder = Join-Path $mod 'Project_Depersonal/Assets/Resources/Config/Game/Item'
+    $keys = [ordered]@{}
+    foreach ($file in Get-ChildItem -LiteralPath $itemFolder -File -Filter '*.txt' | Sort-Object Name) {
+        $text = Get-Content -LiteralPath $file.FullName -Raw -Encoding UTF8
+        # ES3 允许字典使用裸整数键。
+        $item = ($text -replace '(?m)^(\s*)(\d+)(?=\s*:)', '$1"$2"' | ConvertFrom-Json -AsHashtable).Data.value
+        if ([string]$item.ItemId -ne $file.BaseName) { throw "物品编号与文件名不一致 $($file.Name)" }
+        if (!$item.UniqueKey) { continue }
+        if ($keys.Values -ccontains $item.UniqueKey) { throw "重复物品键 $($item.UniqueKey)" }
+        $keys[$file.BaseName] = $item.UniqueKey
+    }
+    if (!$keys.Count) { throw '缺少带 UniqueKey 的物品表' }
+    [IO.File]::WriteAllText($itemIndex, (ConvertTo-Json -InputObject $keys -Compress), [Text.UTF8Encoding]::new($false))
+    $arguments += "-resource:$itemIndex,ValennaBattle.ItemKeys.json"
     $arguments += @(Get-ChildItem -LiteralPath (Join-Path $mod 'src') -File -Filter '*.cs' | ForEach-Object FullName)
     $effectDir = Join-Path $mod 'Project_Depersonal/Assets/Resources/Texture/Effect'
     foreach ($layer in 'rear', 'front', 'weapon', 'lucio_rear', 'lucio_front') {
@@ -123,7 +139,7 @@ try {
     Write-Output $destination
 }
 finally {
-    foreach ($file in $response, $dll) { [IO.File]::Delete($file) }
+    foreach ($file in $response, $dll, $itemIndex) { [IO.File]::Delete($file) }
     foreach ($file in $lucioArt) { [IO.File]::Delete($file) }
     if (-not [IO.File]::Exists($backup)) { [IO.Directory]::Delete($stage) }
 }

@@ -1,5 +1,28 @@
 # 里恩模组协作文档
 
+## 正式版屋顶战 · 2026-12-18
+
+- **锁血飘字**　[Direct](src/RienDamage.cs) 在反击与西装减伤后保存换相前的伤害。[RoofChanges](src/RienRoofDefence.cs) 在刃、血缘、Malkuth 和 SaiKai 判完后处理数字，也覆盖直接改血时的里恩体力下限。4.0.1 的 `playAnim` 只管动画，`HideHudNumbers` 才控制隐藏。实扣大于零时用框架 `ReplaceNext` 匹配目标和原数字，归零时沿原生结算队列或即时路径补一次。回归见 [check_roof](tools/check_roof.cs)，实机重点看连续触底、当轮免伤和转阶段是否每击只出一个数字。
+- **4.0.1 分段与闪避**　七项同启的屋顶实战只留下 28 条 886133 反击记录，不能据此认定普通攻击和强技已工作。正式版 [WeaponChecks](src/RienActions.cs) 在实际执行的 DiceCheckProcess 准备并播放，内层逐段掷骰交还原生。普通技按阶为 2、3、4 段，三版 Furioso 都应在日志出现第 1/9 至 9/9 段。不要用终局下令画面代替普通强技轮验收。
+- [WeaponRoll](src/RienRolls.cs) 分开保存每段的闪避结果。原生判定落败且对方成功闪避、或命中前被强制闪避时仍播动作，末次接触闪一次 MISS，不触发命中伤害和受击反馈。复测首段、中段及末段连续闪避、援护换人和中途死亡。瓦伦希娜使用其独立的 PartnerAttackHand，手牌固定需区分它与框架 AttackHand 的扣牌路径。
+- **终局行动槽**　[ForestSlot](src/RienForestCard.cs) 跟随良秀本轮选招实例或来源键，同时处理编辑牌和已选技能牌。回退重选及 [DuelBoard.Restore](src/RienDuel.cs) 时恢复。离线编译与模拟已通过，重打候选后仍须核对单槽和启用多行动槽时的实机显示。
+
+- 大厅伙伴页的双蛇杖在 [RienGear.Register](src/RienGear.cs) 通过[框架接口](../巴士战斗框架/接口手册.md)登记固定投影，伙伴 886101 对应神话编号 886111。玩家版「遗落的神谕」886361 保持可编辑。玩家可选列表仍由 [RienRewards](src/RienRewards.cs) 隔离。首次启用要连同框架重新生成正式版回调。
+- 混装回归时查本地单机版 `BepInEx/BusLocal/BusCombat.dll.bytes` 与 `pc/applied.tsv`。旧框架可能缺少 LockPartnerMythicalItem 和 TraitBadges，RegisterPartnerUI 用运行时查询，旧版复用已接入的 FreshView 绑定点击和箭头回调。检查格子换人复用、普通卸装、强制回收和 StaffInventory.Restore，切勿在这些路径覆盖已有的非空投影。
+
+- 双蛇杖削减闪避只认伙伴 886144 和屋顶 886343、886355。886147 仅为旧档占位。见 [PrescriptRange](src/RienActions.cs) 和 [DodgeRoof](src/RienRoofDefence.cs)，用当前攻闪骰或补掷的单颗闪避骰关联行动，交给框架合并区间，勿改常驻闪避。共用说明在 [rien_markup.py](tools/rien_markup.py)，新旧阶段和伙伴三条本地化都要同步。
+
+- Malkuth 的初始层数与发给谁共用 [OpenRules](src/RienRoofRounds.cs) 的单人判定。单人良秀固定 6 层，仅带召唤物也算单人。一名调查员带伙伴则给伙伴 11 层。改动时同步 886312 状态、886345 特质和屋顶战斗文本。
+- Malkuth 持有与保命次数分开。SetCrown 耗尽时直接写 CurLayer 为 0 并刷新 HUD，参考瓦伦希娜 ValennaBattleStatus 的空弹仓。通用 Set 和原生 ChangeLayer 都会清除零层。金光和胜利回复看 HoldsCrown，保命看 Stock。ClearRoof 在敌方 BattleEnd 清理前从 Shared 给实际持有者各回 50 精神，包含零层，不用终局临时队伍。直接完成、重开与败北不发。
+
+- Boss 装备在 [roof_room.py](tools/roof_room.py) 的 886301 模板中设置。双蛇杖走武器绑定，万能工具 886116 和指令终端 886113 走装备绑定。奖励骰和击杀增益分别沿用 RienActions.ExtraDice 与 RienDamage.Contact，后者只认实际死亡。RienTurns.StartRound 先分流至 RoofStart，按用户要求保留该顺序，避免屋顶里恩触发终端回血。开场 438 体力、0 护甲。
+- 绑定的屋顶西装 886364 单独生成，保留伙伴西装 886114 的图标，清空体力与护甲。正式版旧包的物品键在 [RienItemLookup](src/RienItemLookup.cs) 补齐。西装和反击共用 [RienDamage.Direct](src/RienDamage.cs) 的最终伤害，再由 [Rules.CounterGuard](src/Rules.cs) 同时判定 10 点门槛。西装仅算一件，低档 5%、高档 20%，不计入反击次数或守护。
+
+- 数值和冲突规则先看[机制与回归](里恩Boss战机制.md)中用户确认的口径。选槽入口在 [RienRoofAim](src/RienRoofAim.cs)，[RienRoofSlots](src/RienRoofSlots.cs) 记录角色和逻辑槽，优先级在 [RoofRules](src/RoofRules.cs)。要求敌方持有「对抗」，标记、最终目标与撤销都要核对。绿色图标取自本地 Wiki 主线 9-42 的友方危险等级 3，需要配套框架的 TraitBadges。
+- 终局卡见 [RienForestCard](src/RienForestCard.cs)。美术优先用作者提供的本地 Wiki「森罗炎象」保存页。更换素材时运行 [forest_card.ps1](tools/forest_card.ps1) 生成 resource/屋顶 的竖卡和行动图。正式版加载本地资源时检查这两张图、对抗.png 和战斗文本.json。改表后用 [combat_data.py](tools/combat_data.py) 在模组 temp 生成，同时核对并同步战斗文本.json，避免旧资源内的译文覆盖新表。
+- 正式版优先跑仓库 tools 下的 Test-CurrentMod 和 Test-CurrentHooks，先框架后里恩。规则和配置用 tools/check_roof.cs、tools/verify_combat.py。旧 Managed 的 verify_roof_native.ps1 仅供旧版。详情和界面回收仍需在游戏中核验。
+- 4.0.1 离线核对过 1,931 项规则。联动检查用新框架与里恩，另六个模块取本机同版本已编译副本，核对五库哈希并按签名重新定位后接入游戏 263 处、模组 14 处，跳过项为零。正式打包要重新生成接入清单，单独替换里恩 DLL 无法启用新增回调。
+
 ## 0.5.9 · 终局与正式版迁移
 
 - **正式版联调**　选目标等 UIBattlePanel.AddTargetAsync 或 RemoveLastSelectTarget 完成后再转火。编辑中的行动取当前角色指针，其他槽读快照。检查第一人对里恩选招后立即分流，撤销也应即时还原。

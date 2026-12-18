@@ -36,9 +36,9 @@ namespace RienPartner
         }
 
 #if DEP_CURRENT
-        private void LateUpdate() { Rien.WarmOpening(); Rien.Tick(); Rien.Sound.Tick(); }
+        private void LateUpdate() { Rien.WarmOpening(); Rien.Tick(); Rien.Sound.Tick(); Rien.RefreshAim(); }
 #else
-        private void LateUpdate() { Rien.Listen(); Rien.WarmOpening(); Rien.Tick(); Rien.Sound.Tick(); }
+        private void LateUpdate() { Rien.Listen(); Rien.WarmOpening(); Rien.Tick(); Rien.Sound.Tick(); Rien.RefreshAim(); }
 #endif
         private void OnDestroy() => Rien.Stop();
         internal static void RoofLog(string text) => instance?.Logger.LogInfo("[屋顶] "+text);
@@ -129,6 +129,17 @@ namespace RienPartner
             using var stream = Assembly.GetManifestResourceStream("Rien.Text.json");
             using var reader = new StreamReader(stream);
             var entries = JsonConvert.DeserializeObject<Dictionary<string, string[]>>(reader.ReadToEnd());
+#if DEP_CURRENT
+            // 正式版复用旧插件的素材包。修订文本随屋顶资源发布，避免旧翻译遮住表内的新机制。
+            if (!string.IsNullOrEmpty(Rien.Sound.ResourceRoot)) {
+                var patch = Path.Combine(Rien.Sound.ResourceRoot,"屋顶","战斗文本.json");
+                try {
+                    if (File.Exists(patch))
+                        foreach (var p in JsonConvert.DeserializeObject<Dictionary<string,string[]>>(File.ReadAllText(patch)))
+                            if (p.Value?.Length == 2) entries[p.Key] = p.Value;
+                } catch (Exception ex) { Warn("屋顶战斗文本读取失败 " + ex.Message); }
+            }
+#endif
             var sheet = new List<LocalizationSheet>();
             foreach (var pair in entries)
                 sheet.Add(new LocalizationSheet {

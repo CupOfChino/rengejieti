@@ -53,7 +53,7 @@ namespace RienPartner
                 MaxSelectCount=1,TargetSelectDatas={new TargetSelectData{TargetType=ETargetSelect.Enemy_Single}}
             };
             cfg.Name.InputText="森罗炎象";
-            cfg.Description.InputText="选择里恩，下令战斗。";
+            cfg.Description.InputText="锁定里恩，下令战斗。";
 #if DEP_CURRENT
             InstallTemporary(card,lead,cfg);
 #else
@@ -81,6 +81,18 @@ namespace RienPartner
             readonly bool wasHero,wasDecided,wasFinished;
             readonly List<BattleSkillData> originalSkills;
             readonly RoleData owner;
+            readonly ForestSlot forestSlot=new();
+            bool slotUnavailable;
+            public void RefreshSlot(){
+                if(slotUnavailable)return;
+                try{forestSlot.Refresh(this,fight);}
+                catch(Exception error){
+                    // 临时 HUD 被回收时保留原生选招流程，不能让换图失败变成战败。
+                    slotUnavailable=true;
+                    forestSlot.Clear();
+                    Plugin.Warn("森罗炎象行动槽刷新失败 "+error.Message);
+                }
+            }
 #else
             readonly bool leadGrabbed,bossGrabbed,skip;
 #endif
@@ -102,6 +114,8 @@ namespace RienPartner
 #endif
                 restrictions=Lead.OffActionTypes;
                 leadGrabbed=Lead.IsGrabbed;bossGrabbed=boss.IsGrabbed;skip=Lead.SkipBattleAction;
+                if(forestPortrait==null)forestPortrait=RoofSprite("森罗炎象卡");
+                if(forestAction==null)forestAction=RoofSprite("森罗炎象行动");
                 Menu=new List<BattleSkillData>{ForestCard(Lead)};
             }
             public bool Pair(BattleRole role)=>role==Lead||role==Boss;
@@ -176,8 +190,10 @@ namespace RienPartner
             }
             public void Restore(){
                 if(ending.Board!=this)return;
+                HideForestCard();
                 ending.Board=null;
 #if DEP_CURRENT
+                forestSlot.Clear();
                 owner.BattleSkills=originalSkills;
                 var roster=fight.BattleRecord?.DynamicData;
                 if(roster!=null){
@@ -267,7 +283,13 @@ namespace RienPartner
                     Plugin.RoofLog("终局对决，森罗炎象对 Furioso [Lacrimosa-Crescendo]，等待下令");
                     await ui.SwitchToShow(UIBattlePanel.EShowType.ActionShow);
                     // 返回重选、点中目标都不会设置 IsActionDecision。该标志由原生下令确认写入。
-                    while(Running()&&!lead.IsDeath&&!duel.Confirmed())await Task.Yield();
+                    while(Running()&&!lead.IsDeath&&!duel.Confirmed()){
+#if DEP_CURRENT
+                        if(end.Board!=duel)return;
+                        duel.RefreshSlot();
+#endif
+                        await Task.Yield();
+                    }
                     if(!Running())return;
 #if DEP_CURRENT
                     BattleFightContent.ServerSetBattleCurrentPhase(f.Key,EFightPhase.ResultStage);

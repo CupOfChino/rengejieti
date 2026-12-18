@@ -17,7 +17,12 @@ namespace RienPartner
             try{
                 using var stream=typeof(RienItemLookup).Assembly.GetManifestResourceStream("Rien.ItemKeys.json");
                 using var reader=new StreamReader(stream);
-                foreach(var pair in JsonConvert.DeserializeObject<Dictionary<int,string>>(reader.ReadToEnd())){
+                var keys=JsonConvert.DeserializeObject<Dictionary<int,string>>(reader.ReadToEnd());
+#if DEP_CURRENT
+                // 正式版沿用旧插件的物品索引，新西装同时支持表号和 UniqueKey 派生编号。
+                keys[Rien.RoofSuit]="rien_886364";
+#endif
+                foreach(var pair in keys){
                     int id=GameHelper.UniqueKeyToInt(pair.Value);
                     if(id!=0&&id!=pair.Key)result.Add(id,(pair.Key,pair.Value));
 #if DEP_CURRENT

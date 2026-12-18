@@ -50,11 +50,15 @@ namespace RienPartner
             throw new ArgumentOutOfRangeException(nameof(u));
         }
         internal static int CounterDamage(int points,bool boss=false)=>Scale(points,boss?50:200);
-        // 按实际送到 SetDamage 的伤害统一判定 10 点门槛，再相加各槽减伤，最低降至零。
-        internal static int CounterGuard(int damage,int slots)=>
-            (int)Math.Max(0L,1000L-Math.Max(0,slots)*(damage>=10?100L:50L));
-        internal static int FinalCounterDamage(int damage,int slots)=>
-            slots<=0||damage<=0?damage:Scale(damage,CounterGuard(damage,slots));
+        // 西装与反击槽共用 SetDamage 的同一份伤害。先判定门槛，加算后仅取整一次。
+        internal static int CounterGuard(int damage,int slots,bool suit=false){
+            bool high=damage>=10;
+            long reduction=Math.Max(0,slots)*(high?100L:50L);
+            if(suit)reduction+=high?200:50;
+            return (int)Math.Max(0L,1000L-reduction);
+        }
+        internal static int FinalCounterDamage(int damage,int slots,bool suit=false)=>
+            damage<=0?damage:Scale(damage,CounterGuard(damage,slots,suit));
         internal static int TakeCounterProtection(int slots,int round,ref int grantedRound){
             if(slots<=0||grantedRound==round)return 0;
             grantedRound=round;
@@ -73,6 +77,7 @@ namespace RienPartner
             1=>tag?1:0,2=>total>=6?1:0,3=>rings+Math.Min(id==886132?3:2,total/6),_=>0};
         internal static int Clash(int id,int karma,int total,bool tag)=>Tier(id) switch {
             0=>tag?10:0,2=>Math.Min(20,2*total),3=>(id-886129)*(10-Math.Min(5,karma/20)),_=>0};
+        internal static int StaffDodgeLoss(int sinking)=>10+2*Math.Clamp(sinking,0,5);
         // 进攻统一用千分数，双蛇杖与指令加护的半个百分点不提前舍入。
         internal static int StaffBonus(int stock)=>25*Math.Clamp(stock,0,10);
         internal static int IndexBonus(bool marked,int guard,int sanityLead)=>

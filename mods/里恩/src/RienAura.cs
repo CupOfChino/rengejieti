@@ -184,7 +184,7 @@ namespace RienPartner
                 if(body==null||body.sprite==null){v.Ready?.Hide();v.Lights?.Hide();return;}
                 var foot=Foot(body);float h=body.bounds.size.y;
                 if(h<=.01f){v.Ready?.Hide();v.Lights?.Hide();return;}
-                bool blade=x.IsAlly&&HasBlade(x), crown=x.IsAlly&&Layers(x,Crown)>0;
+                bool blade=x.IsAlly&&HasBlade(x), crown=x.IsAlly&&HoldsCrown(x);
                 if((blade||crown)&&body.isVisible&&body.enabled&&!BusCinema.Playing)
                     (v.Lights??=new RoofLights()).Render(body,foot,h,blade,crown);
                 else v.Lights?.Hide();

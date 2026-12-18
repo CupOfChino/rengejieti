@@ -26,7 +26,20 @@
         "Key": "rien_partner_model"
       },
       "RoleModeName": "rien_partner_model",
-      "BattleTips": [],
+      "BattleTips": [
+        {
+          "TarKey": "rien.partner.roof.886301.pull",
+          "SheetKey": "",
+          "InputText": "拆火｜单攻点选亮框行动槽 → 自己接招，阻止里恩完成指令。",
+          "Characteristic": null
+        },
+        {
+          "TarKey": "rien.partner.roof.886301.auto",
+          "SheetKey": "",
+          "InputText": "点里恩 → 从左往右拆火。须快过里恩，同槽快者优先。",
+          "Characteristic": null
+        }
+      ],
       "Strength": 80,
       "Dexterity": 40,
       "Intelligence": 60,
@@ -113,7 +126,11 @@
       },
       "ItemEquipmentBindList": {
         "Type": 7,
-        "Ids": []
+        "Ids": [
+          886116,
+          886113,
+          886364
+        ]
       },
       "ItemWeaponBindList": {
         "Type": 7,
@@ -178,7 +195,9 @@
       },
       "AlarmDistance": 0,
       "CharacterType": 0,
-      "CharacterTags": [],
+      "CharacterTags": [
+        10
+      ],
       "CustomTags": [
         "神谕代行者",
         "手指",

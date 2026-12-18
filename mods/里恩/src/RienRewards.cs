@@ -40,9 +40,17 @@ namespace RienPartner
             if(!all.TryGetValue(y,out var reward))all[y]=reward=new RoofRules.Reward();
             return reward;
         }
-        static bool AwakeReunion(BattleRole x)=>x?.GetTraitData(Reunion)?.CurrentState==ETraitState.Wake;
+        static async Task ReunionRound(Task prior,BattleRole role,BattleFightContent fight,int round){
+            await prior;
+            if(fight!=BattleHelper.FightContent||fight.Round!=round||!BattleHelper.IsInBattle||
+                BattleHelper.GameOptionIsBreak||!Alive(role)||Hp(role)<=0||
+                role.GetTraitData(Reunion)?.CurrentState!=ETraitState.Wake||
+                !RewardOf(fight,role).Recover(round))return;
+            await Change(role,ERoleExtraAttribute.CurrentHp,1);
+            if(fight==BattleHelper.FightContent&&!BattleHelper.GameOptionIsBreak)await Sanity(role,1);
+        }
 
-        // 技能、基础属性、理智和闪避走 WakeEvent 的三组原生奖励骰。自定义判定单列于 CommonExDice。
+        // 两态共用 CreateEvent 的三组原生奖励骰。自定义判定单列于 CommonExDice。
 #if DEP_CURRENT
         [HarmonyPatch(typeof(BattleHelper),nameof(BattleHelper.GetDiceChangeDetailList),new[]{
             typeof(RoleData),typeof(EDiceValueType),typeof(int),typeof(DiceVariableData),
@@ -55,8 +63,7 @@ namespace RienPartner
         static class ReunionCustomDice {
             static void Postfix(BattleRole __0,EDiceValueType __1,List<CheckDetailData> __result){
 #endif
-                if(__1!=EDiceValueType.Custom||__result==null||!AwakeReunion(__0))return;
-                var trait=__0.GetTraitData(Reunion);
+                if(__1!=EDiceValueType.Custom||__result==null||__0?.GetTraitData(Reunion) is not {} trait)return;
                 if(__result.Exists(q=>q?.TraitData==trait))return;
                 var row=BattleHelper.GetSourceKeyDetailData(__0,trait.SourceKey,1);
                 if(row!=null)__result.Add(row);

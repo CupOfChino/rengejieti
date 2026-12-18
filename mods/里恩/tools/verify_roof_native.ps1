@@ -411,6 +411,31 @@ if($CheckCallbacks){
     $direct.Invoke($null,$values)
     if($values[1] -ne $sample[2] -or $hit.Damage -ne $sample[2]){throw "法术和不足减伤次序错误 $sample → $($values[1])"}
   }
+  # 模拟真实装备栏。西装仅加一次，和反击共用父辈、法术减半后的同一个数值。
+  $priorGear=$enemy.Data.Equips
+  try{
+    $enemy.Data.Equips=[Collections.Generic.List[MOD_Dynamic_Item]]::new()
+    foreach($id in 886116,886113,886364){
+      $item=New-RoofTestObject ([MOD_Dynamic_Item])
+      $item.Config=New-RoofTestObject ([MOD.ItemData])
+      $item.Config.ItemId=$id
+      $enemy.Data.Equips.Add($item)
+    }
+    $bonus=$lib.GetType('RienPartner.Rien+ExtraDice',$true).GetMethod('Postfix',$all)
+    $details=[Collections.Generic.List[MOD.CheckDetailData]]::new()
+    $bonus.Invoke($null,@($enemy,$details))
+    if(@($details|Where-Object {$_.Id -eq 886116 -and $_.ChangeValue -eq 1}).Count -ne 1){throw '万能工具奖励骰异常'}
+    foreach($sample in @(@('Magic',36,8),@('Magic',40,6),@('Ordinary',18,8),@('Ordinary',20,6),@('Ordinary',22,7))){
+      $hit.DamageData.DamageType=$sample[0]
+      $values=[object[]]@($enemy,[uint32]$sample[1],$hit)
+      $direct.Invoke($null,$values)
+      if($values[1] -ne $sample[2] -or $hit.Damage -ne $sample[2]){throw "屋顶西装与两槽反击 $sample"}
+    }
+    $guardState.End=1
+    $values=[object[]]@($enemy,[uint32]20,$null)
+    $direct.Invoke($null,$values)
+    if($values[1] -ne 8){throw '回合结束后西装应继续生效，反击槽减伤应消失'}
+  }finally{$enemy.Data.Equips=$priorGear}
   $guardState.End=1
   $hit.DamageData.DamageType='Magic'
   $enemy.Data.BuffList=[Collections.Generic.List[BuffData]]::new()
@@ -635,7 +660,7 @@ $all=[Reflection.BindingFlags]'Public,NonPublic,Instance,Static'
 $hooks=@("RoofLimits","RoofCap","RoofSkillFloor","RoofSources","RoofChanges","GuardDamageText","DodgeCounter","Direct","RoofPayment","RoofHit","BladeStun","BladeAttack","RoofTarget","PreviewRedirect","UndoRedirect",
  "Arrival","PrologueHead","StoryClip","StoryDialogRow","StoryNarratorRow","FightEntry","RoofShopCamera","ReturnToRoof","NoteRetry","ExplainRetry",
     "HideRoofPartner","RoofRoster","RetireRoomCards","KeepRoofAction","KeepForcedRoofAction","FinishFurioso","DuelRound","DuelControl","DuelTarget","DuelButtons","DuelLuck","DuelPosition","DuelNoLuck","RoofEnding","FuriosoPage","RoofSkillTab","RoofSkillText",
- "PlayerProjections","PrivateStaff","StaffSelection","ReunionCustomDice","ReunionRecovery")
+ "PlayerProjections","PrivateStaff","StaffSelection","ReunionCustomDice","ReunionRecovery","RoofComa","RoofComaEffect","RoofDisarm")
 $viewHooks=@('Choose','Order','Switch','Phase','Retry')
 foreach($key in $hooks+$viewHooks){
  $k=if($key -in $viewHooks){$bus.GetType("BusCombat.BattleInspection+$key",$true)}else{$lib.GetType("RienPartner.Rien+$key",$true)}
@@ -679,7 +704,7 @@ $hook=$lookup.GetCustomAttributesData()|Where-Object {$_.AttributeType.Name -eq 
 $signature=$hook.ConstructorArguments
 if($signature[0].Value -ne [ItemResFactory] -or $signature[1].Value -ne 'Find' -or $signature[2].Value[0].Value -ne [int]){throw '读档补表目标不正确'}
 $keys=$lookup.GetField('Index',$all).GetValue($null)
-$known=@(886111..886119)+@(886361,886362)
+$known=@(886111..886119)+@(886361,886362,886364)
 $count=0
 foreach($file in Get-ChildItem -LiteralPath "$gamePath/Item" -File -Filter '*.txt'){
     $item=([IO.File]::ReadAllText($file.FullName) -replace '(?m)^(\s*)(\d+)(?=\s*:)', '$1"$2"'|ConvertFrom-Json -AsHashtable -Depth 128).Data.value
@@ -698,7 +723,7 @@ if($count -ne $keys.Count -or $count -lt $known.Count -or $keys.ContainsKey(1682
 "冷启动物品索引通过 $count 张，双蛇杖和遗落的神谕均含两种形态"
 $traitPath=Join-Path $mod 'Project_Depersonal/Assets/Resources/Config/Game/Trait/886363.txt'
 $traitData=([IO.File]::ReadAllText($traitPath)|ConvertFrom-Json -AsHashtable).Data.value
-$nativeOption=$traitData.WakeEvent.Inherent[0]
+$nativeOption=$traitData.CreateEvent.Inherent[0]
 $optType=[RoleData].Assembly.GetType($nativeOption.__type.Split(',')[0],$true)
 if([Enum]::GetName($optType.GetField('TargetType').FieldType,[int]$nativeOption.TargetType) -ne 'Self'){throw '奖励骰目标错误'}
 foreach($name in $nativeOption.Datas[0].ExDiceData.Keys){

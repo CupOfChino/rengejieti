@@ -16,7 +16,7 @@
       "Localization_Des": {
         "TarKey": "rien.partner.roof.886347.desc",
         "SheetKey": "",
-        "InputText": "速度高于里恩的敌人每以1个攻击行动指向里恩，就能引走1个普通攻击槽。\n良秀优先拦截。若被<color=#FFDE2D>「女儿」</color>锁定，良秀本回合无法拦截其他攻击。\n其余角色按速度从高到低分配，[[buff:886153]]<color=#62B9FF>食指的指令对象</color>最后分配。",
+        "InputText": "速度高于里恩且不是[[buff:886153]]<color=#62B9FF>食指的指令对象</color>时，每个攻击行动可引走1个普通攻击槽。\n单体攻击可点亮起的行动槽指定拆火。同槽速度快者优先，同速先选者优先。\n点里恩则从左往右分配剩余槽，良秀优先，其余按速度降序。\n被<color=#FFDE2D>「女儿」</color>锁定时，良秀无法拦截其他攻击。群攻不能指定槽。",
         "Characteristic": null
       },
       "BuffsLink": [

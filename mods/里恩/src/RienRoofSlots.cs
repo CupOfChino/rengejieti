@@ -18,6 +18,7 @@ namespace RienPartner
     internal static partial class Rien
     {
         const string RoofSlotKey="rien.roof.slots";
+        const int ClashTrait=886347;
         static readonly Func<BattleRole,int> EditRoofSlot=BindSlotApi<Func<BattleRole,int>>("GetEditingIndex");
         static readonly Func<BattleRole,int> BaseSlots=AccessTools.Method("DuoActionSlot.SlotManager:CalcTargetCount")?.CreateDelegate(typeof(Func<BattleRole,int>)) as Func<BattleRole,int>;
         static void RegisterRoofSlots(bool add){
@@ -70,33 +71,62 @@ namespace RienPartner
             int tier=RoofRules.Card(r.Open,r.PhaseRound,r.Addicted,index,n);
             return tier==0?Counter:tier==4?Daughter:First+(tier-1)*3+Rng.Range(0,3);
         }
-        static IEnumerable<BattleActiveBehaviorData> Commands(BattleRole role){
-            int count=SlotCount?.Invoke(role)??1;
-            int editing=EditRoofSlot?.Invoke(role)??0;
-            // 正式版会在确认时换掉当前行动对象，槽的快照要到切人时才同步。
-            for(int i=0;i<Math.Max(1,count);i++){
-                var a=(i==editing?role.CurrentBehaviourData:null)??SlotData?.Invoke(role,i);
-                if(a!=null)yield return a;
+        // 正式版会在确认时换掉当前行动对象，按出手者和逻辑槽保存选择。
+        static BattleActiveBehaviorData RoofCommand(BattleRole role,int index)=>
+            (index==(EditRoofSlot?.Invoke(role)??0)?role.CurrentBehaviourData:null)??SlotData?.Invoke(role,index);
+        static bool OrdinaryPlan(BattleActiveBehaviorData a)=>a?.BattleSkillData?.Id is >=First and <Replica;
+        static bool Attacking(BattleActiveBehaviorData a)=>a!=null&&!a.ActionFinish&&(a.IsAttackAction||Threat(a));
+        static bool SinglePull(BattleActiveBehaviorData a)=>Attacking(a)&&
+            a.TargetSelectType is ETargetSelect.Enemy_Single or ETargetSelect.All_Single or ETargetSelect.All_Single_ExceptSelf
+            &&a.GetMaxSelectCount()==1;
+        sealed class RoofChoice {
+            internal BattleRole Actor,Boss;
+            internal RoofBattle Roof;
+            internal int Round,Slot;
+            internal BattleActiveBehaviorData Plan;
+            internal void Apply(){
+                if(StateFor(Boss)?.Roof!=Roof||Roof.Round!=Round||BattleHelper.FightContent?.CurrentPhase==EFightPhase.ResultStage)return;
+                var command=RoofCommand(Actor,Slot);
+                var key=(Actor,Slot);
+                if(Plan!=null&&Roof.Plans.Contains(Plan)&&SinglePull(command)&&command.Targets.Contains(Boss)){
+                    if(!Roof.Picks.TryGetValue(key,out var old)||old.plan!=Plan)
+                        Roof.Picks[key]=(Plan,++Roof.PickOrder);
+                }else Roof.Picks.Remove(key);
+                OnSlotChosen(Actor,Slot);
             }
         }
+        static RoofChoice CaptureChoice(){
+            var boss=RoofActor();
+            if(StateFor(boss)?.Roof is not {} roof||BattleHelper.BattleHeroInfo is not {} actor)return null;
+            return new RoofChoice{Actor=actor,Boss=boss,Slot=EditRoofSlot?.Invoke(actor)??0,
+                                  Roof=roof,Round=roof.Round,Plan=clickedPlan};
+        }
 #if DEP_CURRENT
-        static async Task AfterRoofSelection(Task selection,BattleFightContent fight){
+        static async Task AfterRoofSelection(Task selection,RoofChoice choice){
             await selection;
-            if(fight!=null&&ReferenceEquals(fight,BattleHelper.FightContent)&&fight.CurrentPhase!=EFightPhase.ResultStage)
-                OnSlotChosen(null,0);
+            choice.Apply();
         }
         [HarmonyPatch(typeof(UIBattlePanel),"AddTargetAsync")]
         static class PreviewRedirect {
-            static void Postfix(ref Task __result)=>__result=AfterRoofSelection(__result,BattleHelper.FightContent);
+            static void Prefix(out RoofChoice __state,bool ____isEditingTargets,bool ____ordinaryReadyRequestPending)=>
+                __state=____isEditingTargets||____ordinaryReadyRequestPending?null:CaptureChoice();
+            static void Postfix(RoofChoice __state,ref Task __result){
+                if(__state!=null)__result=AfterRoofSelection(__result,__state);
+            }
         }
         [HarmonyPatch(typeof(UIBattlePanel),nameof(UIBattlePanel.RemoveLastSelectTarget))]
         static class UndoRedirect {
-            static void Postfix(ref Task __result)=>__result=AfterRoofSelection(__result,BattleHelper.FightContent);
+            static void Postfix(ref Task __result)=>__result=AfterUndo(__result,BattleHelper.FightContent);
+            static async Task AfterUndo(Task prior,BattleFightContent fight){
+                await prior;
+                if(fight==BattleHelper.FightContent&&fight?.CurrentPhase!=EFightPhase.ResultStage)OnSlotChosen(null,0);
+            }
         }
 #else
         [HarmonyPatch(typeof(UIBattlePanel),nameof(UIBattlePanel.AddTarget))]
         static class PreviewRedirect {
-            static void Postfix()=>OnSlotChosen(null,0);
+            static void Prefix(out RoofChoice __state)=>__state=CaptureChoice();
+            static void Postfix(RoofChoice __state)=>__state?.Apply();
         }
         [HarmonyPatch(typeof(UIBattlePanel),nameof(UIBattlePanel.RemoveLastSelectTarget))]
         static class UndoRedirect {
@@ -112,7 +142,7 @@ namespace RienPartner
             if(r==null||r.Special||r.Plans.Count==0)return;
             var pool=Opposite(x).ToArray();
             var focus=pool.Contains(s.Target)?s.Target:Replacement(x,s,false);
-            var plans=r.Plans.Where(a=>a?.BattleSkillData?.Id is >=First and <Replica).ToList();
+            var plans=r.Plans.Where(OrdinaryPlan).ToList();
             bool locked=false;
             foreach(var a in r.Plans.Where(a=>a.BattleSkillData?.Id==Daughter)){
 #if DEP_CURRENT
@@ -129,13 +159,23 @@ namespace RienPartner
                 locked|=victim!=null&&victim==s.Mistaken;
             }
             var pulls=new List<(int,int)>();
-            for(int j=0;j<pool.Length;j++){
+            var picks=new List<(int,int,int,int)>();
+            bool canPull=x.GetTraitData(ClashTrait)!=null;
+            for(int j=0;canPull&&j<pool.Length;j++){
                 var y=pool[j];
-                if(y.Data.Speed<=x.Data.Speed||y==focus)continue;
-                foreach(var a in Commands(y).Distinct())
-                    if((a.IsAttackAction||Threat(a))&&a.Targets?.Contains(x)==true)pulls.Add((j,y.Data.Speed));
+                var seen=new HashSet<BattleActiveBehaviorData>();
+                int count=Math.Max(1,SlotCount?.Invoke(y)??1);
+                for(int k=0;k<count;k++){
+                    var a=RoofCommand(y,k);
+                    if(!Attacking(a)||!seen.Add(a)||a.Targets?.Contains(x)!=true){
+                        r.Picks.Remove((y,k));continue;
+                    }
+                    if(r.Picks.TryGetValue((y,k),out var p)&&SinglePull(a))
+                        picks.Add((j,y.Data.Speed,plans.IndexOf(p.plan),p.order));
+                    else pulls.Add((j,y.Data.Speed));
+                }
             }
-            int[] targets=RoofRules.Redirect(plans.Count,Array.IndexOf(pool,focus),x.Data.Speed,pulls,Array.IndexOf(pool,s.Mistaken),locked);
+            int[] targets=RoofRules.Redirect(plans.Count,Array.IndexOf(pool,focus),x.Data.Speed,pulls,Array.IndexOf(pool,s.Mistaken),locked,picks);
             for(int i=0;i<plans.Count;i++){
                 var slot=plans[i];
                 if(slot.IsRunning||slot.ActionFinish)continue;

@@ -29,7 +29,7 @@ def art(d,k,idx,icon,folder):
     d[k]='UI/Textures/Icon/'+folder+'/'+icon
     d[k+'Reference']={'ReferenceType':idx,'Key':icon}
 def links(s):return list(dict.fromkeys(int(k) for k in re.findall(r'\[\[buff:(\d+)\]\]',s)))
-from rien_markup import timing,status_colors
+from rien_markup import timing,status_colors,staff_dodge
 # 这些状态在特质页点击下划线查看。技能、装备仍使用原生的说明链接。
 popup_ids={*range(886163,886170),*range(886171,886180)}
 def annotate(s):
@@ -86,7 +86,7 @@ for i,(title,key,cap,kind,desc) in enumerate(buffs,886151):
 gear=[
 ('神谕终端-双蛇杖',885313,'神话装备。不可缴械或出售。\n[装备时] 斗殴+10，最大生命值+5。\n[攻击前] 自身[呼吸法]与目标[沉沦]每合计1层，造成的伤害+2.5%（至多+25%）。\n[受到攻击时] 自身[呼吸法]与攻击者[沉沦]每合计1层，受到的伤害-5%（至多-50%）。\n[被闪避时] 不触发普通闪避反击。预知的「解兔」仍可发动。\n其他角色仅可装备在「其他」栏。\n[里恩专属] 视为双手武器，自动装备，不可卸下。装备后激活同名特质。伤害骰由每段抽取的武器决定。'),
 ('遮盖伤口的假面',885313,'[里恩专属] 自动装备，不可卸下。\n[装备时] 获得[遮盖伤口的假面]。\n战斗中生命值不高于上限的60%时，本回合内不再损失生命值。\n[下回合开始时] 假面转为[灼烧着的伤口]。\n[战斗结束时] 若生命值高于上限的60%，恢复假面。'),
-('指令终端',885313,'[装备时] 斗殴+5。\n[回合开始时] 恢复1点生命值。\n[击杀时] 若目标为[食指的指令对象]，下回合获得2层[威力提升]。'),
+('指令终端',885313,'[装备时] 斗殴+5。\n[回合开始时] 恢复1点生命值（屋顶战的敌方里恩除外）。\n[击杀时] 若目标为[食指的指令对象]，下回合获得2层[威力提升]。'),
 ('特制西装',885313,'[装备时] 最大生命值+4，<color=#AAC4D2>护甲</color>+1。'),
 ('指令的庇护',885313,'[装备时] <color=#AAC4D2>护甲</color>+1。\n[受到攻击时] 若攻击者为[食指的指令对象]，受到的伤害-25%。'),
 ('万能工具',885313,'[装备时] 所有检定获得1颗奖励骰。'),
@@ -160,7 +160,7 @@ traits=[
  ('食指父辈/仿造的一生',''),
  ('指令之意','[回合开始时] 根据解放阶段获得对应指令，并随机为2招技能附加[指令的印记]。\n未解放 → [指令【终端】I]\n[解放I] → [指令【终端】II]\n[解放II] → [指令【终端】III]\n[解放III] → [指令【终端】IV]\n随机指定1名敌人为[食指的指令对象]。普通攻击按所选目标出手。指令对象阵亡后重新指定。\n[攻击前] 每层[指令加护]使自身对[食指的指令对象]造成的伤害+2.5%（至多+20%）。达到9层时，改为对所有目标造成的伤害+30%。'),
  ('指令执行','[回合结束时] 每回合结算1次。\n[指令完成时] 恢复2点理智值，获得3层[指令加护]。\n[指令未完成时] 获得8层[业]。若已有9层[指令加护]或当前指令为[指令【终端】III]，则不获得[业]。'),
- ('神谕终端【双蛇杖】','速度+25。出招时一次掷完各段对抗骰。每段按抽到的武器与目标的闪避独立对抗，命中后投伤害骰。\n每种武器首次抽到时获得1层[代行【赫尔墨斯】]，未命中也计入。\n[反击时] 闪避成功触发反击时，从9种武器中等权抽取1种，向攻击者发动1段攻击。\n[回合开始时] 若[代行【赫尔墨斯】]达到9层，解锁<color=#F9CA75>Furioso</color>。\n[Furioso攻击后] 清空[代行【赫尔墨斯】]层数并重置武器记录。本场战斗首次使用后，获得[心-里恩]。\n'+'\n'.join('['+name+']' for name in weapon_titles)),
+ ('神谕终端【双蛇杖】','速度+25。出招时一次掷完各段对抗骰。每段按抽到的武器与目标的闪避独立对抗，命中后投伤害骰。\n'+staff_dodge+'\n每种武器首次抽到时获得1层[代行【赫尔墨斯】]，未命中也计入。\n[反击时] 闪避成功触发反击时，从9种武器中等权抽取1种，向攻击者发动1段攻击。\n[回合开始时] 若[代行【赫尔墨斯】]达到9层，解锁<color=#F9CA75>Furioso</color>。\n[Furioso攻击后] 清空[代行【赫尔墨斯】]层数并重置武器记录。本场战斗首次使用后，获得[心-里恩]。\n'+'\n'.join('['+name+']' for name in weapon_titles)),
  ('神谕代行者/解放','[回合结束时] 根据[指令加护]层数获得解放。\n3层 → [解放I]\n6层 → [解放II]\n9层 → [解放III]\n[回合开始时] 根据解放阶段，恢复1／2／3点理智值，并获得对应层数的[攻击等级提升]和[防御等级提升]。'),
  ('指令成瘾','获得[灼烧着的伤口]后启用。\n[回合开始时] 每3回合获得1层[指令成瘾]，并将[代行【赫尔墨斯】]设为9层。每获得1层[指令成瘾]，获得5层[业]。\n本场战斗中，<color=#F9CA75>Furioso[Crescendo]</color>永久替换<color=#F9CA75>Furioso-Replica</color>。\n生命值不高于上限的40%时，本场战斗永久改为<color=#F9CA75>Furioso [Lacrimosa-Crescendo]</color>。'),
  ('神谕终端-双蛇杖','[里恩专属] 已装备神谕终端-双蛇杖。'),
@@ -276,6 +276,13 @@ for kind,folder in [(1004,'ItemIcon'),(1005,'MythologicalObj'),(1006,'SkillIcon'
         shutil.copyfile(png,dst/png.name)
         group.append(dict(Key=png.stem,Path='Resources/Texture/'+folder+'/'+png.stem,Ext='.png'))
     if not group:raise RuntimeError(folder)
+# 屋顶专用西装沿用外观和衣物栏，清空伙伴西装的体力、护甲效果。
+record=read(dest/'Game/Item/886114.txt')
+item=obj(record)
+item.update(ItemId=886364,UniqueKey='rien_886364',IsCantDisboard=True)
+detail(item,886364,'ItemEffectDes','[战斗开始时] 本场战斗中，其他伤害计算完成后，受到的伤害-5%。\n若此时伤害<color=#F9CA75>≥10</color>，改为-20%。与反击槽的减伤相加。')
+item['EquipmentConfigData'].update(InfoDatas=[],Arrts=[],OverrideDesc=item['ItemEffectDes'])
+make('Item',886364,record)
 # 通关版使用独立物品和投影，切到里恩手中时保留同一个存档编号。
 for source,i in ((886111,886361),(886119,886362)):
     record=read(dest/f'Game/Item/{source}.txt')
@@ -301,17 +308,32 @@ m.update(Index=886361,ItemId=oracle_item,DefaultUnLock=False,
           '斗殴+10，最大体力+5。\n呼吸法与沉沦每层增伤2.5%、\n减伤5%，上限25%与50%。\n开战全敌沉沦、全友呼吸法各5层。\n命中各加1层，每回合各限3层。\n被闪避时不触发普通反击。\n装备在其他栏，里恩可作双手武器。'))
 m['TriggerEven']['Opts'][0].update(ItemList=[oracle_item],_baseKey='886361')
 make('MythicalItem',886361,record)
-# 原生唤醒事件随特质生效和移除，奖励骰按来源追踪。自定义判定由插件补齐。
+# 通用奖励骰随特质获取和移除，不随睡醒切换。探索参照原生特质 11010，战斗由 BeforeRoundStart 处理。
 record=table('Trait',885203)
 dice={key:dict(Type=0,ChangeAll=True,IsTemp=False,Value=1) for key in ('HeroAttribute','ExploreSkill','ExtraAttribute')}
 effect={'__type':'MOD.TraitEvent.ChangeRoleValueDataOption,Assembly-CSharp','TargetType':1,'IsRemove':False,
         'Datas':[dict(IsTrackSource=True,ExDiceData=dice)]}
-obj(record).update(Id=886363,CanRepeate=False,IsCanCreateGet=False,CreateEvent=None,
+restore=dict(__type=effect['__type'],TargetType=1,IsRemove=False,
+             Datas=[dict(IsTrackSource=False,RoleExAttr=dict(Type=attr,Value='1')) for attr in (101,102)])
+explore=dict(TriggerType=0,RoleTriggerType=0,TimeTriggerType=2,NotTriggerCountAdd=True,Options=[
+    dict(__type='MOD.TraitEvent.CheckOption,Assembly-CSharp',AnyReach=False,FailOpts=[],SuccessOpts=[restore],
+         Checks=[dict(__type='MOD.TraitEvent.CurrentStateCheck,Assembly-CSharp',IsInBattle=False)])])
+sleep=dict(__type='MOD.TraitEvent.ChangeMaxRoleValueDataOption,Assembly-CSharp',Attribute=0,Skill=0,
+           ExtraAttr=102,ChangeByRatio=False,AddValue='20',IsRemove=False)
+obj(record).update(Id=886363,CanRepeate=False,IsCanCreateGet=False,
     Localization_Name=local(886363,'title','SaiKai（再会）','SaiKai (Reunion)'),
     Localization_Des=local(886363,'desc',annotate('所有判定获得1颗奖励骰。\n[受到致命伤害时] 保留1点体力，本回合内免疫所有伤害。战斗结束时移除自身的重伤状态。每场战斗限1次。\n<color=#B48559><i>“再”并不是“再见”的“再”；“再”更不是“再见”的“再”</i></color>')),
-    WakeEvent=dict(Localization_Functin=text(''),Inherent=[effect],Triggers=[]))
+    CreateEvent=dict(Localization_Functin=text(''),Inherent=[effect],Triggers=[]),
+    WakeEvent=dict(Localization_Functin=local(886363,'wake','战斗和探索中，每回合恢复1点精神值和1点体力。',
+        'Recover 1 SAN and 1 HP each round in combat and exploration.'),Inherent=[],Triggers=[explore]),
+    SleepyEvent=dict(Localization_Functin=local(886363,'sleep','最大精神值+20。','Max SAN +20.'),Inherent=[sleep],Triggers=[]))
 make('Trait',886363,record)
 import roof_room
 roof_room.build(dest,mapping,v,read,save,text,root)
 save(p,d)
 save(project.parent/'text.json',names)
+# 正式版从旧版资源包读取其余本地化。修改以下条目时一并更新 resource/屋顶/战斗文本.json。
+delta=['roof.'+str(i)+'.desc' for i in (886312,886343,886345,886346,886347,886355)]
+delta+=['886144.Localization_Des']
+delta+=['roof.886301.pull','roof.886301.auto','886363.wake','886363.sleep','886113.ItemEffectDes','886364.ItemEffectDes']
+save(project.parent/'战斗文本.json',{k:names[k] for k in delta})

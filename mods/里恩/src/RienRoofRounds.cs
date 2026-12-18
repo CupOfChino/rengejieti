@@ -20,13 +20,15 @@ namespace RienPartner
         const int Blood=886310,Linked=886311,Crown=886312,Blade=886313,Fortune=886314,Alert=886315,
             BossHeart=886357,BossMask=886316,BossWound=886317,BossAddiction=886318,BossHermes=886319,BossOrder=886350,Daughter=RoofRules.Daughter;
         internal sealed class RoofBattle {
-            public int Issued,Round,PhaseRound,LastFurioso,SecondSlots,SkillBits,Weapons,Hits,Debt,Stock=12,LinkBonus,StartClash=-1;
-            public bool Open,Special,Addicted,HitMark,Kill,KillMark;
+            public int Issued,Round,PhaseRound,LastFurioso,SecondSlots,SkillBits,Weapons,Hits,Debt,Stock,LinkBonus,StartClash=-1;
+            public bool Open,Special,Addicted,HitMark,Kill,KillMark,Settling;
             public int FinalRound=-1;
             public BattleRole Extra,SecondExtra;
             public readonly HashSet<BattleRole> Shared=new(),Saved=new(),Enlarged=new();
             public readonly HashSet<int> Own=new();
             public readonly List<BattleActiveBehaviorData> Plans=new();
+            public readonly Dictionary<(BattleRole actor,int slot),(BattleActiveBehaviorData plan,int order)> Picks=new();
+            public int PickOrder;
             public readonly Dictionary<BattleActiveBehaviorData,int> Drain=new();
             public bool EscapeWasOff;
         }
@@ -39,7 +41,7 @@ namespace RienPartner
             !x.IsNPCSummonRole&&
 #endif
             !x.IsSummonRole;
-        // 只有认定良秀位时排除伙伴。跟队调查员可能使用 BattleNpcRole 与 NpcRoleData。
+        // 良秀位与 Malkuth 初始层数都按调查员判定。跟队调查员可能使用 BattleNpcRole 与 NpcRoleData。
         static bool Investigator(BattleRole x)=>RoofMember(x)&&
             x.Data is not PartnerRoleData&&x.Data.RoleType!=ERoleType.Partner&&x.Data.ConfigData is not PartnerData&&
 #if !DEP_CURRENT
@@ -57,23 +59,33 @@ namespace RienPartner
         static bool HasCompany(BattleRole x)=>BattleHelper.FightContent?.Allies.Any(y=>
             RoofRules.Companion(x==y,!RoofMember(y),Alive(y)&&Hp(y)>0))==true;
         const string CrownHpKey="rien.roof.malkuth.hp";
+        static bool HoldsCrown(BattleRole y)=>y?.Data?.BuffList!=null&&y.GetBuff(Crown)!=null;
         static void ReleaseCrown(RoofBattle r,BattleRole y){
             if(r.Enlarged.Remove(y))y?.Data?.Hp?.RemoveMax(CrownHpKey);
         }
         static async Task SetCrown(BattleRole x,RoofBattle r,BattleRole y){
-            if(r.Stock<=0)ReleaseCrown(r,y);
-            if(!Alive(y))return;
-            await Set(x,y,Crown,r.Stock);
-            if(r.Stock>0)Aura.Track(y);
-            if(r.Stock<=0||!r.Enlarged.Add(y))return;
+            if(r.Settling||!Alive(y))return;
+            if(!HoldsCrown(y))await y.AddBuff(x,Crown,showChangeTip:r.Stock>0);
+            var buff=y.GetBuff(Crown);
+            if(r.Settling||buff==null)return;
+            if(r.Stock==0){
+                // 原生 ChangeLayer 减至零会移除状态。仅对共享池写入真实的 0 并刷新图标。
+                buff.CurLayer=0;
+                if(PrefabSingleton<UIBattlePanel>.HasInstance)
+                    PrefabSingleton<UIBattlePanel>.Instance.UpdateRoleBuffShow(y);
+            }else if(buff.CurLayer!=r.Stock)await buff.ChangeLayer(y,r.Stock-buff.CurLayer);
+            if(r.Settling||!r.Enlarged.Add(y))return;
+            Aura.Track(y);
             int before=Hp(y),limit=MaxHp(y);
             await y.Data.ChangeMaxValue(true,"15",CrownHpKey,extraAttr:ERoleExtraAttribute.CurrentHp);
             int gain=Math.Min(before+15,MaxHp(y))-Hp(y);
             if(gain>0)await Change(y,ERoleExtraAttribute.CurrentHp,gain);
             Plugin.RoofLog($"Malkuth {y.Data.ConfigId} 共用 {r.Stock} 层，生命上限 {limit}→{MaxHp(y)}");
         }
-        static async Task OpenRules(BattleRole x,State s){
-            var r=s.Roof=new RoofBattle();
+        static async Task OpenRules(BattleRole x,State s,BattleRole[] members,int investigators){
+            // 层数与持有人共用入场判定。带伙伴时即使只有一名调查员，也走组队规则。
+            bool solo=s.Mistaken!=null&&!HasCompany(s.Mistaken);
+            var r=s.Roof=new RoofBattle{Stock=RoofRules.CrownStock(investigators,solo)};
             // 装备事件只加上限，战斗初始的 433 点还需补齐双蛇杖的 5 点。
             if(MaxHp(x)==433)await x.Data.ChangeMaxValue(true,"5","rien.roof.staff",extraAttr:ERoleExtraAttribute.CurrentHp);
             if(MaxHp(x)==438&&Hp(x)==433)await Change(x,ERoleExtraAttribute.CurrentHp,5);
@@ -94,21 +106,35 @@ namespace RienPartner
                 s.Mistaken.AddOffAction(EBattleActionType.Escape);
 #endif
             }
-            bool solo=s.Mistaken!=null&&!HasCompany(s.Mistaken);
-            foreach(var y in BattleHelper.FightContent.Allies.Where(y=>RoofRules.Share(RoofMember(y),y==s.Mistaken,solo)).ToArray()){
+            foreach(var y in members){
+                if(!RoofRules.Share(RoofMember(y),y==s.Mistaken,solo))continue;
                 r.Shared.Add(y);
                 await SetCrown(x,r,y);
             }
         }
         static async Task ClearRoof(State s){
-            if(s?.Roof==null)return;
-            foreach(var y in s.Roof.Shared){ReleaseCrown(s.Roof,y);await Clear(y,Crown);}
+            if(s?.Roof is not {} r||r.Settling)return;
+            r.Settling=true;
+            ClearAim();
+            // Boss 的 BattleEnd 在友方清理前触发。终局会临时缩减场上名单，始终遍历本场共享池。
+            var fight=BattleHelper.FightContent;
+            bool victory=fight?.CurrentResult==EFightResult.HeroWin&&!BattleHelper.GameOptionIsBreak&&
+                !fight.IsRestartBattleBreak&&!fight.IsGiveUpBattleBreak;
+            foreach(var y in r.Shared){
+                if(Alive(y)&&HasSan(y)){
+                    int gain=RoofRules.CrownRecovery(victory,HoldsCrown(y),San(y),
+                        y.Data.GetRoleExtraAttrMaxValue(ERoleExtraAttribute.CurrentSan));
+                    if(gain>0)await Sanity(y,gain);
+                }
+                ReleaseCrown(r,y);
+                await Clear(y,Crown);
+            }
             if(s.Mistaken!=null){
                 foreach(int key in new[]{Blood,Linked,Blade,Seat})await Clear(s.Mistaken,key);
 #if DEP_CURRENT
-                if(!s.Roof.EscapeWasOff)await s.Mistaken.RemoveOffAction(EBattleActionType.Escape);
+                if(!r.EscapeWasOff)await s.Mistaken.RemoveOffAction(EBattleActionType.Escape);
 #else
-                if(!s.Roof.EscapeWasOff)s.Mistaken.RemoveOffAction(EBattleActionType.Escape);
+                if(!r.EscapeWasOff)s.Mistaken.RemoveOffAction(EBattleActionType.Escape);
 #endif
             }
             s.Roof=null;
@@ -158,7 +184,7 @@ namespace RienPartner
             var r=s.Roof;
             if(r==null)return;
             r.Round++;r.Hits=0;r.HitMark=r.Kill=r.KillMark=false;
-            r.Drain.Clear();r.Plans.Clear();s.Tagged=Array.Empty<int>();
+            r.Drain.Clear();r.Plans.Clear();r.Picks.Clear();r.PickOrder=0;s.Tagged=Array.Empty<int>();
             foreach(var y in r.Saved.ToArray())if(Alive(y))await Change(y,ERoleExtraAttribute.CurrentHp,MaxHp(y)-Hp(y));
             r.Saved.Clear();
             // 有些外部扣血只改原生变量，未派发 HpChange。回合边界再检查一次。

@@ -26,12 +26,18 @@ namespace RienPartner
             readonly TaskCompletionSource<bool> release=new();
             public Task Native;
             public List<BattleDiceData> Dice;
+            public BattleRole Evaded;
             DiceResultData attack,defence;
             List<DiceResultData> defenders;
             EBattleDefenceType defenceType;
             bool clashed;
             public WeaponRoll(int index,BattleRole victim,bool hidden){
                 Index=index;Victim=victim;Hidden=hidden;
+            }
+            public bool Dodged(BattleRole victim){
+                var d=Dice?.FirstOrDefault()?.TargetData;
+                if(d?.Role!=victim)d=defenders?.Find(die=>die?.Role==victim);
+                return d!=null&&!d.IsNoRoll&&d.OriginExtraAttr==ERoleExtraAttribute.Dodge&&Pass(d.Result);
             }
             public Task Capture(BattleActiveBehaviorData action,Strike a,List<BattleDiceData> dice){
                 Dice=dice;
@@ -69,10 +75,16 @@ namespace RienPartner
                     a.WeakFinish=false;a.WeakOrder=false;
                     a.Target=Victim;
                     a.Resolve=resolve;
+                    a.Resolving=resolve==null?null:this;
                     // 跳过已经失效的目标时仍释放原生任务，但不能让旧结果触发命中或反击。
                     if(resolve==null)Dice.Clear();
                     release.SetResult(true);
                     await Native;
+                    // 原生闪避过滤可能清空全部目标，导致没有可交给 Result 的目标。仍播放一次挥空。
+                    if(resolve!=null&&a.Resolve!=null&&(Evaded!=null||Dodged(Victim))){
+                        a.Resolve=null;
+                        await resolve(false);
+                    }
                 }finally{
 #if DEP_CURRENT
                     action.TargetsKey=targets;
@@ -84,6 +96,7 @@ namespace RienPartner
                         CounterDice.Dice(action)=oldDefenders;
                     }
                     a.Resolve=null;
+                    a.Resolving=null;
                     a.Target=null;
                 }
             }
@@ -102,7 +115,8 @@ namespace RienPartner
                 var action=Rolling.Value??__0?.FirstOrDefault()?.SelfData?.Role?.CurrentBehaviourData;
                 if(!__runOriginal||__1||action==null||!Actions.TryGetValue(action,out var a)||
                     a.Pending==null||a.Pending.Dice!=null||__0?.Count!=1||
-                    __0[0].SelfData?.Role!=a.Actor||__0[0].TargetData?.Role!=a.Pending.Victim)return true;
+                    __0[0].SelfData?.Role!=a.Actor||
+                    (__0[0].TargetData?.Role is {} defender&&defender!=a.Pending.Victim))return true;
                 __result=a.Pending.Capture(action,a,__0);
                 return false;
             }

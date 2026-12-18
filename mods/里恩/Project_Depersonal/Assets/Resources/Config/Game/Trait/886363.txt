@@ -21,8 +21,7 @@
       },
       "BuffsLink": [],
       "Terms": [],
-      "CreateEvent": null,
-      "WakeEvent": {
+      "CreateEvent": {
         "Localization_Functin": {
           "TarKey": "",
           "SheetKey": "",
@@ -59,6 +58,79 @@
                 }
               }
             ]
+          }
+        ],
+        "Triggers": []
+      },
+      "WakeEvent": {
+        "Localization_Functin": {
+          "TarKey": "rien.partner.886363.wake",
+          "SheetKey": "",
+          "InputText": "战斗和探索中，每回合恢复1点精神值和1点体力。",
+          "Characteristic": null
+        },
+        "Inherent": [],
+        "Triggers": [
+          {
+            "TriggerType": 0,
+            "RoleTriggerType": 0,
+            "TimeTriggerType": 2,
+            "NotTriggerCountAdd": true,
+            "Options": [
+              {
+                "__type": "MOD.TraitEvent.CheckOption,Assembly-CSharp",
+                "AnyReach": false,
+                "FailOpts": [],
+                "SuccessOpts": [
+                  {
+                    "__type": "MOD.TraitEvent.ChangeRoleValueDataOption,Assembly-CSharp",
+                    "TargetType": 1,
+                    "IsRemove": false,
+                    "Datas": [
+                      {
+                        "IsTrackSource": false,
+                        "RoleExAttr": {
+                          "Type": 101,
+                          "Value": "1"
+                        }
+                      },
+                      {
+                        "IsTrackSource": false,
+                        "RoleExAttr": {
+                          "Type": 102,
+                          "Value": "1"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "Checks": [
+                  {
+                    "__type": "MOD.TraitEvent.CurrentStateCheck,Assembly-CSharp",
+                    "IsInBattle": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "SleepyEvent": {
+        "Localization_Functin": {
+          "TarKey": "rien.partner.886363.sleep",
+          "SheetKey": "",
+          "InputText": "最大精神值+20。",
+          "Characteristic": null
+        },
+        "Inherent": [
+          {
+            "__type": "MOD.TraitEvent.ChangeMaxRoleValueDataOption,Assembly-CSharp",
+            "Attribute": 0,
+            "Skill": 0,
+            "ExtraAttr": 102,
+            "ChangeByRatio": false,
+            "AddValue": "20",
+            "IsRemove": false
           }
         ],
         "Triggers": []

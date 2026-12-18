@@ -24,7 +24,7 @@ namespace RienPartner
     internal static partial class Rien
     {
         internal const int Staff=886111, Mask=886112, Terminal=886113, Suit=886114, Shield=886115, Tool=886116, Die=886117, Limit=886118;
-        internal const int LostOracle=886361,OracleHand=886362,Reunion=886363;
+        internal const int LostOracle=886361,OracleHand=886362,Reunion=886363,RoofSuit=886364;
         internal const int First=886121, Replica=886130, Last=886132, Counter=886133, Father=886141, Oracle=886144;
         internal const int Concealed=886151, Wound=886152, Mark=886153, Blessing=886154, Karma=B.KarmaId, Hermes=886156,
             Addiction=886157, Heart=886158, Strong=B.StrongId, Sinking=B.SinkingId, Vulnerable=B.VulnerableId, Shin=B.ShinId, Unlock=886163, Order=886166;
@@ -50,12 +50,69 @@ namespace RienPartner
         static GameEventManager events;
 #endif
         static readonly ConditionalWeakTable<RoleData, SemaphoreSlim> Gates=new();
+        static Sprite clashBadge,forestPortrait,forestAction;
+        static Sprite RoofSprite(string name){
+            if(string.IsNullOrEmpty(Sound.ResourceRoot))return null;
+            var path=Path.Combine(Sound.ResourceRoot,"屋顶",name+".png");
+            var texture=new Texture2D(2,2,TextureFormat.RGBA32,false){wrapMode=TextureWrapMode.Clamp};
+            Sprite result=null;
+            try{
+                if(ImageConversion.LoadImage(texture,File.ReadAllBytes(path),true))
+                    result=Sprite.Create(texture,new Rect(0,0,texture.width,texture.height),new Vector2(.5f,.5f),100f,0,SpriteMeshType.FullRect);
+            }catch(Exception error){Plugin.Warn(name+"读取失败 "+error.Message);}
+            finally{if(result==null)UnityEngine.Object.Destroy(texture);}
+            return result;
+        }
+        static void FreeRoofSprite(ref Sprite sprite){
+            if(sprite==null)return;
+            var texture=sprite.texture;
+            UnityEngine.Object.Destroy(sprite);UnityEngine.Object.Destroy(texture);sprite=null;
+        }
+#if DEP_CURRENT
+        // 单机版的旧框架没有这两个成员。避免 Register 在进入存档前就因缺少成员而中止。
+        static bool legacyStaffLock;
+        static void RegisterPartnerUI(BusProfile profile){
+            var bind=typeof(BusProfile).GetMethod("LockPartnerMythicalItem",new[]{typeof(int),typeof(int)});
+            legacyStaffLock=bind==null;
+            if(legacyStaffLock)Plugin.Warn("旧版巴士框架，使用伙伴双蛇杖兼容锁定。");
+            else bind.Invoke(profile,new object[]{Plugin.Partner,Staff});
+        }
+
+        // 旧单机版已经接入 FreshView。只替换本次绑定的操作回调，换人时原生 Clear/Init 会重置。
+        [HarmonyPatch(typeof(UICharacterMythicalItemInfoGradeElement),nameof(UICharacterMythicalItemInfoGradeElement.FreshView))]
+        static class LegacyStaffEdit {
+            static void Postfix(UICharacterMythicalItemInfoGradeElement __instance){
+                var row=__instance;
+                if(!legacyStaffLock||row.OnClicked?.Target is not UICharacterMythicalItemInfoPage page||
+                   page.ShowType!=EUICharacterMythicalItemInfoPanelEnterType.Edit||
+                   page.CurLibraryData is not PartnerLibraryData||page.CurRole?.ConfigId!=Plugin.Partner||
+                   row.ProjectionData is not {} slot||
+                   page.CurRole.RoleMythicalItemDatas?.Find(g=>g?.Grade==slot.Grade)?.MythicalId!=Staff)return;
+                var original=row.Data;
+                row.OnClicked=Locked;
+                // 原生箭头先改格子，再由 OnValueChanged 写入角色。此时只复原显示。
+                row.OnValueChanged=element=>{element.Data=original;Locked(element);};
+            }
+            static void Locked(UICharacterMythicalItemInfoGradeElement row){
+                row.ClickedElement=false;
+                _=PrefabSingleton<UIMsgHintPanel>.Instance.ShowPopup(
+                    new LocalizationKeyData{InputText="此伙伴不可编辑此神话物品"},needClick:false);
+            }
+        }
+#endif
         internal static void Register()
         {
             var p=new BusProfile{DamageBonus=PersonalBonus,BeforeReduction=Reduce,StatusImpact=RoofImpact};
+#if DEP_CURRENT
+            RegisterPartnerUI(p);
+#endif
             p.Skills.Add(Daughter,3);p.SkillTags[Daughter]=SkillTag.NoSupport;
             p.SkillColors.Add(Daughter,new Color32(255,222,45,255));
-            for(int j=0;j<8;j++)p.Traits.Add(886340+j,new[]{3,2,1,3,0,0,1,2}[j]);
+            for(int j=0;j<8;j++)p.Traits.Add(886340+j,new[]{3,2,1,3,0,0,1,1}[j]);
+            if(typeof(BusProfile).GetField("TraitBadges")?.GetValue(p) is Dictionary<int,(Color32,Sprite)> badges){
+                clashBadge=RoofSprite("对抗");
+                if(clashBadge!=null)badges.Add(ClashTrait,(new Color32(96,239,94,255),clashBadge));
+            }
             foreach(int id in new[]{886348,886349,886354,886355})p.Traits.Add(id,id==886354?1:id==886349?2:3);
             // 9-50 按每张卡自己的危险标识登记。强力技能判定独立于界面警告。
             for(int id=First;id<=Last;id++)
@@ -118,9 +175,11 @@ namespace RienPartner
         }
 #endif
         internal static void Stop(){
-            DropOpening();ReleaseCinema();RoofMotion(false);RegisterRoofSlots(false);
+            ClearAim();DropOpening();ReleaseCinema();RoofMotion(false);RegisterRoofSlots(false);
             BusApi.ActionIconChanged-=Seal.Selected;
             registration?.Dispose();registration=null;
+            HideForestCard();
+            FreeRoofSprite(ref clashBadge);FreeRoofSprite(ref forestPortrait);FreeRoofSprite(ref forestAction);
 #if DEP_CURRENT
             Aura.ClearAll();Sound.Shutdown();
 #else

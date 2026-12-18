@@ -40,7 +40,7 @@ namespace RienPartner
             public int Index;
             public BattleRole Target;
             public Func<bool,Task> Resolve;
-            public WeaponRoll Pending;
+            public WeaponRoll Pending,Resolving;
         }
         static readonly ConditionalWeakTable<BattleActiveBehaviorData,Strike> Actions=new();
         static bool Tagged(BattleRole x,State s,BattleSkillData skill){
@@ -79,6 +79,10 @@ namespace RienPartner
         }
         [HarmonyPatch(typeof(UIBattlePanel),"_OnClickBattleSkillSelectElement")]
         static class ChooseFurioso {
+            static void Postfix(UIBattlePanel __instance,BattleSkillSelectElement __0,ref Task __result){
+                if(Board is {} duel&&__0?.SkillData==duel.Menu[0])
+                    __result=EquipForest(__result,__instance,duel);
+            }
             static bool Prefix(BattleSkillSelectElement __0,ref Task __result){
                 if(Board is {} duel&&__0?.SkillData!=duel.Menu[0]){__result=Task.CompletedTask;return false;}
                 if(!FuriosoReserved(BattleHelper.BattleHeroInfo,__0?.SkillData?.Id??0))return true;
@@ -100,22 +104,27 @@ namespace RienPartner
         }
         [HarmonyPatch(typeof(BattleSkillSelectElement),nameof(BattleSkillSelectElement.SetSkillElement))]
         static class Stamp {
+            static void Prefix(BattleSkillSelectElement __instance){
+                if(forestRow==__instance)HideForestCard();
+            }
 #if DEP_CURRENT
             static void Postfix(BattleSkillSelectElement __instance,SkillInfoElementData __1,ref Task<bool> __result){
-                if(Skill(__1?.Skill?.Id??0))__result=After(__result,__instance,__1.Skill);
+                if(__1?.Skill?.Id==RoofRules.Forest||Skill(__1?.Skill?.Id??0))__result=After(__result,__instance,__1.Skill);
             }
             static async Task<bool> After(Task<bool> original,BattleSkillSelectElement element,BattleSkillData skill){
                 var ready=await original;
                 if(!ready||element==null||element.SkillData!=skill)return ready;
+                if(skill.Id==RoofRules.Forest){ShowForestCard(element);return ready;}
                 Seal.Tag(element.Image_CheckSkillIcon,element.ImageSwitch_Bg?.transform as RectTransform,skill.Role??BattleHelper.BattleHeroInfo,skill);
                 return ready;
 #else
             static void Postfix(BattleSkillSelectElement __instance,SkillInfoElementData __1,ref Task __result){
-                if(Skill(__1?.Skill?.Id??0))__result=After(__result,__instance,__1.Skill);
+                if(__1?.Skill?.Id==RoofRules.Forest||Skill(__1?.Skill?.Id??0))__result=After(__result,__instance,__1.Skill);
             }
             static async Task After(Task original,BattleSkillSelectElement element,BattleSkillData skill){
                 await original;
                 if(element==null||element.SkillData!=skill)return;
+                if(skill.Id==RoofRules.Forest){ShowForestCard(element);return;}
                 Seal.Tag(element.Image_CheckSkillIcon,element.ImageSwitch_Bg?.transform as RectTransform,skill.Role??BattleHelper.BattleHeroInfo,skill);
 #endif
             }
@@ -146,10 +155,32 @@ namespace RienPartner
         [HarmonyPatch(typeof(BattleActiveBehaviorData),nameof(BattleActiveBehaviorData.DiceCheckProcess))]
         static class WeaponChecks {
             static bool Prefix(BattleActiveBehaviorData __instance,ref Task __result){
-                if(!Actions.TryGetValue(__instance,out var a)||a.Target!=null)return true;
+                if(!Actions.TryGetValue(__instance,out var a)){
+#if DEP_CURRENT
+                    // 确认目标后可能换行动实例。只在实际掷骰的对象上准备一次，内层各段仍走原生攻闪。
+                    if(!Skill(__instance.BattleSkillData?.Id??0)||!Mine(__instance.Self))return true;
+                    __result=BeginAndPlay(__instance);
+                    return false;
+#else
+                    return true;
+#endif
+                }
+                if(a.Target!=null)return true;
                 __result=a.Started?Task.CompletedTask:Play(__instance,a);
                 return false;
             }
+#if DEP_CURRENT
+            static async Task BeginAndPlay(BattleActiveBehaviorData action){
+                await Begin(Task.CompletedTask,action);
+                if(!Actions.TryGetValue(action,out var strike)){
+                    if(Alive(action.Self)&&!Stopped(action.Self)&&!BattleHelper.GameOptionIsBreak)
+                        Plugin.Warn($"里恩未能准备分段，技能 {action.BattleSkillData?.Id}，目标 {action.Targets?.Count}，强技就绪 {StateFor(action.Self)?.Ready}");
+                    return;
+                }
+                try{await Play(action,strike);}
+                finally{Actions.Remove(action);}
+            }
+#endif
         }
         // 原生追击会沿用旧骰再走一次演出。武器段数由技能给定，当前段只结算一次。
         [HarmonyPatch(typeof(BattleActiveBehaviorData),nameof(BattleActiveBehaviorData.CanPursueAttack),MethodType.Getter)]
@@ -191,6 +222,20 @@ namespace RienPartner
             static bool Rolls(DiceResultData d)=>d?.Role?.Data!=null&&!d.IsNoRoll&&
                 d.CheckType!=EDiceValueType.None&&d.CheckValue>0&&d.FixedResult==EDiceResult.None;
 
+            static int StaffDodge(BattleRole target,List<DiceResultData> rolls){
+                if(rolls==null||rolls.Count==0||rolls[0]==null)return 0;
+                // 普通攻闪和反击共用本次攻击骰。对抗败北后单独补掷的闪避只有守方一颗骰。
+                if(!ExtraDodges.TryGetValue(rolls[0],out var action)){
+                    action=Rolling.Value;
+                    if(action?.RollDice==null||!rolls.Contains(action.RollDice)||
+                        action.Targets?.Contains(target)!=true)return 0;
+                }
+                var actor=action.Self;
+                if(actor==null||actor.IsAlly==target.IsAlly||action.BattleSkillData==null||!action.IsAttackAction||
+                   !(Has(actor,Oracle)||Has(actor,886343)||Has(actor,886355)))return 0;
+                return Rules.StaffDodgeLoss(Layers(target,Sinking));
+            }
+
             static bool Opposed(DiceResultData attack,DiceResultData defence){
                 if(attack.IsSkillCompareDice||defence.IsSkillCompareDice)return true;
                 // 反击临时创建的行动不会覆盖角色的 CurrentBehaviourData。
@@ -202,6 +247,9 @@ namespace RienPartner
                     Counters.TryGetValue(action,out var window)&&window.Defence.TryGetValue(defence.Role,out var die)&&die==defence;
             }
             static void Postfix(BattleRole __0,EDiceValueType __1,int __2,bool __3,ref int __result){
+                var rolls=StatusDice.Current;
+                if(__0!=null&&__1==EDiceValueType.ExtraAttr&&__2==(int)ERoleExtraAttribute.Dodge&&BattleHelper.IsInBattle)
+                    __result-=StaffDodge(__0,rolls);
                 if(__3&&__0!=null&&BattleHelper.IsInBattle){
                     if(IsRoofBoss(__0)&&Unmasked(__0))__result+=20;
                     if(Layers(__0,Blood)>0)__result+=10;
@@ -212,7 +260,6 @@ namespace RienPartner
                        strike.Finale&&strike.State.Roof!=null&&strike.Target==__0)
                         __result-=20+(strike.Id-Replica)*10;
                 }
-                var rolls=StatusDice.Current;
                 if(rolls==null||rolls.Count<2||!BattleHelper.IsInBattle||Layers(__0,Mark)<=0)return;
                 var attack=rolls[0];
                 if(!Rolls(attack))return;
@@ -262,6 +309,26 @@ namespace RienPartner
         static class MissAtContact {
             static bool Prefix(HUDElement __instance)=>!ReferenceEquals(DeferredMiss.Value,__instance);
         }
+#if DEP_CURRENT
+        // 强制闪避在原生攻闪判定之后才决定，此时入参仍可能是成功。只跟踪当前正在兑现的这一段。
+        [HarmonyPatch(typeof(BattleActiveBehaviorData),"ResolveForcedDodgesBeforeAttackEffect")]
+        static class ForcedMiss {
+            static void Postfix(BattleActiveBehaviorData __instance,ref Task<List<BeforeAttackEffectOnTargetContext>> __result){
+                if(Actions.TryGetValue(__instance,out var a)&&a.Resolving is {} roll)
+                    __result=Observe(__result,roll);
+            }
+            static async Task<List<BeforeAttackEffectOnTargetContext>> Observe(
+                Task<List<BeforeAttackEffectOnTargetContext>> original,WeaponRoll roll){
+                var contexts=await original;
+                if(contexts!=null)foreach(var c in contexts){
+                    if(c?.IsForcedDodge!=true||c.OriginalTarget!=roll.Victim&&c.ResolvedTarget!=roll.Victim)continue;
+                    roll.Evaded=c.ResolvedTarget??roll.Victim;
+                    break;
+                }
+                return contexts;
+            }
+        }
+#endif
         [HarmonyPatch(typeof(BattleActiveBehaviorData),nameof(BattleActiveBehaviorData.ActionEffectProcess))]
         static class Result {
             // 双方骰面和对抗胜负保持原样。仅在实际结算时让第九段的败北变成一次减伤命中。
@@ -272,7 +339,10 @@ namespace RienPartner
                 DeferredMiss.Value=null;
                 if(__5||__0 is not (EDiceResult.Fail or EDiceResult.GreatFail)||
                     !Actions.TryGetValue(__instance,out var a)||a.Resolve==null||__1?.Contains(a.Target)!=true)return;
-                if(a.Id==Daughter){
+                if(a.Resolving is {} roll&&roll.Dodged(a.Target)){
+                    roll.Evaded=a.Target;
+                    if(a.Target.Model!=null)DeferredMiss.Value=a.Target.Model.Hud;
+                }else if(a.Id==Daughter){
                     __0=EDiceResult.Success;
                 }else if(a.State.Roof!=null&&a.CounterTarget==null&&a.Target==a.State.Target&&a.Clashed){
                     var die=CounterDice.Dice(__instance)?.Find(d=>d.Role==a.Target);
@@ -305,12 +375,9 @@ namespace RienPartner
                 await resolve(land);
             }
         }
+#if !DEP_CURRENT
         [HarmonyPatch(typeof(BattleActiveBehaviorData),nameof(BattleActiveBehaviorData.TriggeOptionEffect),
-#if DEP_CURRENT
-            new[]{typeof(EBattleSkillTrigger),typeof(ParamTransmitionData),typeof(DiceResultData)})]
-#else
             new[]{typeof(EBattleSkillTrigger),typeof(ParamTransmitionData)})]
-#endif
         static class Execute {
             static void Postfix(BattleActiveBehaviorData __instance,EBattleSkillTrigger __0,ref Task __result){
                 if(__0==EBattleSkillTrigger.ActionStart&&Mine(__instance.Self)&&Skill(__instance.BattleSkillData?.Id??0)){
@@ -320,6 +387,7 @@ namespace RienPartner
                 if(__0==EBattleSkillTrigger.ActionEnd)Actions.Remove(__instance);
             }
         }
+#endif
         static async Task Begin(Task previous,BattleActiveBehaviorData action){
             await previous;
             var x=action.Self;
@@ -393,6 +461,8 @@ namespace RienPartner
                 int previousClip=-1;
                 bool crossed=false;
                 await PrepareRolls(action,a,rolls);
+                if(rolls.Any(roll=>roll.Dice==null)&&CanPlay(a))
+                    Plugin.Warn($"里恩技能 {a.Id} 收到攻闪 {rolls.Count(roll=>roll.Dice!=null)}/{a.Weapons.Length} 段");
                 for(int i=0;i<rolls.Count&&CanPlay(a);i++){
                     if(i>0&&!a.Finale)await SupportDefense.BeginSegment(action);
                     var roll=rolls[i];
@@ -421,10 +491,11 @@ namespace RienPartner
                         await roll.Complete(action,a,ShowSegment);
                         async Task ShowSegment(bool land){
                             // 仅本段演出和命中附效换人，不改写指令对象。
-                            y=a.Target;
+                            y=roll.Evaded??a.Target;
+                            if(roll.Evaded!=null)land=false;
                             if(!CanPlay(a)||!Enemy(x,y))return;
                             if(land&&a.WeakOrder&&CounterDice.Dice(action)?.Exists(d=>d?.Role==y&&
-                                d.OriginExtraAttr==ERoleExtraAttribute.Dodge)!=true)land=!await DodgeRoof(y);
+                                d.OriginExtraAttr==ERoleExtraAttribute.Dodge)!=true)land=!await DodgeRoof(y,action);
                             if(land&&a.Clashed&&!a.WeakOrder&&!a.WonClash&&Rules.Tier(a.Pattern)==2){
                                 a.WonClash=true;
                                 await Give(x,y,Sinking,2);

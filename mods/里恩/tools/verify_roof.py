@@ -1,5 +1,5 @@
 """随 verify_partner 运行。断言关卡、战场和镜头引用的实际产物。"""
-import json
+import json,re
 
 def verify(root,cfg,read,table):
     base=root/cfg.parent
@@ -59,11 +59,24 @@ def verify(root,cfg,read,table):
     reunion=table('Trait',886363)
     assert not reunion['CanRepeate'] and reunion['Localization_Name']['InputText']=='SaiKai（再会）'
     assert '「再」并不是「再见」的「再」；「再」更不是「再见」的「再」' in reunion['Localization_Des']['InputText']
-    native,=reunion['WakeEvent']['Inherent']
+    native,=reunion['CreateEvent']['Inherent']
     assert native['TargetType']==1 and not native['IsRemove'] and native['Datas'][0]['IsTrackSource']
     dice=native['Datas'][0]['ExDiceData']
     assert set(dice)=={'ExploreSkill','HeroAttribute','ExtraAttribute'}
     assert all(x['ChangeAll'] and not x['IsTemp'] and x['Value']==1 for x in dice.values())
+    wake,sleep=reunion['WakeEvent'],reunion['SleepyEvent']
+    assert not wake['Inherent'] and not sleep['Triggers']
+    assert '战斗和探索' in wake['Localization_Functin']['InputText'] and '最大精神值+20' in sleep['Localization_Functin']['InputText']
+    trigger,=wake['Triggers']
+    assert trigger['TimeTriggerType']==2 and trigger['NotTriggerCountAdd']
+    gate,=trigger['Options']
+    assert gate['Checks'][0]['IsInBattle'] is False and not gate['FailOpts']
+    restore,=gate['SuccessOpts']
+    assert restore['TargetType']==1 and not restore['IsRemove']
+    assert [(p['RoleExAttr']['Type'],p['RoleExAttr']['Value'],p['IsTrackSource']) for p in restore['Datas']]==[(101,'1',False),(102,'1',False)]
+    bonus,=sleep['Inherent']
+    assert 'ChangeMaxRoleValueDataOption' in bonus['__type'] and bonus['ExtraAttr']==102 and bonus['AddValue']=='20'
+    assert not bonus['ChangeByRatio'] and not bonus['IsRemove']
     crown=table('Buff',886312)['Des']['InputText']
     assert '最大体力+15' in crown and '\n巴士有12个人，倒下了有替补，咱们当然也可以:)' in crown
     assert all('非召唤' in table('Buff',i)['Des']['InputText'] for i in (886310,886311,886313))
@@ -112,9 +125,54 @@ def verify(root,cfg,read,table):
                 assert p['_ES3Ref']==obj['transformID'] and side*p['localPosition']['x']>0
     partner,boss=table('PartnerData',886101),table('Charator',886301)
     assert partner['CustomTags']==boss['CustomTags']==['神谕代行者','手指','食指','蜘蛛巢']
+    assert boss['CharacterTags']==[10] and 10 not in partner['CharacterTags']
+    tips=''.join(tip['InputText'] for tip in boss['BattleTips'])
+    assert all(word in tips for word in ('单攻','槽','拆火','阻止里恩完成指令','从左往右'))
+    assert '同槽速度快者优先' in table('Trait',886347)['Localization_Des']['InputText']
+    roof=root/'resource/屋顶'
+    assert (roof/'对抗.png').is_file()
+    for name,w,h in [('森罗炎象卡',432,632),('森罗炎象行动',168,168)]:
+        header=(roof/(name+'.png')).read_bytes()[:26]
+        assert header[:8]==b'\x89PNG\r\n\x1a\n' and header[25]==6, name
+        assert (int.from_bytes(header[16:20],'big'),int.from_bytes(header[20:24],'big'))==(w,h), name
+    patch=json.loads((roof/'战斗文本.json').read_text(encoding='utf-8'))
+    revised=boss['BattleTips']+[table('Buff',886312)['Des']]+[table('Trait',i)['Localization_Des'] for i in (886345,886346,886347)]
+    for i in (886144,886343,886355):
+        trait=table('Trait',i)
+        desc=trait['Localization_Des']
+        revised.append(desc)
+        penalty='<color=#55D8EF>[使用攻击技能时]</color> 攻击目标的闪避判定成功区间-10。目标每有1层[[buff:97264016]]<color=#68ADFF>沉沦</color>，额外降低2点（至多额外-10）。'
+        assert desc['InputText'].count(penalty)==1 and trait['BuffsLink'].count(97264016)==1,i
+    revised += [reunion[state]['Localization_Functin'] for state in ('WakeEvent','SleepyEvent')]
+    terminal=table('Item',886113)
+    suit=table('Item',886364)
+    revised.extend([terminal['ItemEffectDes'],suit['ItemEffectDes']])
+    for item in revised:
+        key=item['TarKey'].removeprefix('rien.partner.')
+        assert patch[key][0].translate(str.maketrans('“”','「」'))==item['InputText'],key
     for k in ('RoleModeName','SkillSets','Intelligence'):
         assert partner[k]==boss[k],k
     assert not boss['CanControlInBattle'] and boss['HP_Extra']==0 and boss['Constitution']*.2+5==438
+    assert boss['Armor']==0 and boss['BaseWeapon']==886111 and boss['ItemWeaponBindList']['Ids']==[886111]
+    assert boss['ItemEquipmentBindList']==dict(Type=7,Ids=[886116,886113,886364])
+    assert not boss['ItemEquipmentList']['Ids'] and not partner['ItemEquipmentBindList']['Ids']
+    tool=table('Item',886116)
+    for item in (tool,terminal):
+        eq=item['EquipmentConfigData']
+        assert eq['EquipType']==0 and not eq['InfoDatas'] and eq['OverrideDesc']==item['ItemEffectDes']
+    assert not tool['EquipmentConfigData']['Arrts'] and '1颗奖励骰' in tool['ItemEffectDes']['InputText']
+    attr,=terminal['EquipmentConfigData']['Arrts']
+    assert attr['RoleSkill']['Type']==101 and attr['RoleSkill']['Value']=='5'
+    assert all(attr[k]['Type']==0 for k in ('RoleAttr','RoleExAttr','RoleSystemAttr'))
+    assert all(word in terminal['ItemEffectDes']['InputText'] for word in ('屋顶战的敌方里恩除外','下回合获得2层','[[buff:97264014]]'))
+    original=table('Item',886114)
+    assert suit['UniqueKey']=='rien_886364' and suit['ItemId']==886364 and suit['IsCantDisboard']
+    assert all(suit[k]==original[k] for k in ('ItemName','IconPathReference','ItemType'))
+    coat=suit['EquipmentConfigData']
+    assert coat['EquipType']==2 and not coat['InfoDatas'] and not coat['Arrts']
+    assert original['EquipmentConfigData']['InfoDatas'] and original['EquipmentConfigData']['Arrts']
+    assert coat['OverrideDesc']==suit['ItemEffectDes']
+    assert all(word in suit['ItemEffectDes']['InputText'] for word in ('-5%','≥10','-20%','反击槽'))
     assert (boss['Strength'],boss['Dexterity'],boss['WillPower'],boss['Dodge_Extra'])==(80,40,300,0)
     assert boss['Specialist']['Ids']==list(range(886340,886348))
     assert boss['CharacterSkillList']['Ids']==list(range(886121,886135))
@@ -145,6 +203,7 @@ def verify(root,cfg,read,table):
             assert line.startswith(f'[[buff:{i}]]<color=#DCA56A>') and line.count('[[buff:')==1
     assert '伤害-50%' not in table('Trait',886345)['Localization_Des']['InputText']
     quick=table('Trait',886346)['Localization_Des']['InputText']
+    assert all(word in quick for word in ('免疫昏迷','无法被缴械','可攻击隐匿目标'))
     assert all(word in quick for word in ('再给行动槽最少的队员1槽','调查员或伙伴','均不计召唤物','各发放一次','此后固定','邪眼术','恐惧注入术'))
     assert '造成伤害-15%' in table('Buff',886316)['Des']['InputText']
     assert '造成伤害-25%' in table('Buff',886317)['Des']['InputText']
@@ -183,7 +242,11 @@ def verify(root,cfg,read,table):
     assert mark['Des']['InputText'].startswith('<color=#FF5353>良秀位死亡，接待失败</color>\n良秀使用了调查员的人格卡进行了投影......\n<color=#B48559><i>')
     assert '瓦尔普吉斯之夜发生时变为10年。说不定范围还会扩大到比这更大的区间。</i></color>' in mark['Des']['InputText']
     crown=table('Buff',886312)['Des']['InputText']
-    assert all(w in crown for w in ('共用12层</color>','最大体力+15</color>','免疫后续伤害</color>','恢复全部体力</color>','咱们当然也可以:)'))
+    for desc in (crown,table('Trait',886345)['Localization_Des']['InputText']):
+        assert '良秀单独入场时获得6层' in re.sub(r'<[^>]*>', '', desc)
+        assert '召唤物不影响单人判定' in desc and '12－入场调查员人数' in desc
+    assert all(w in crown for w in ('12－入场调查员人数</color>','含良秀，不计伙伴和召唤物','最大体力+15</color>','免疫后续伤害</color>','恢复全部体力</color>','咱们当然也可以:)'))
+    assert all(w in crown for w in ('0层时仍保留至战斗结束','若有剩余层数','[战斗结束时]','若胜利，持有者','恢复50点精神值','含0层'))
     assert crown.count('\n')>=6 and '被闪避时' not in table('Trait',886144)['Localization_Des']['InputText']
     assert asset(mark['IconPathReference']).read_bytes()==(root/'resource/屋顶/ryoshu.png').read_bytes()
     shots=json.loads((root/'resource/屋顶/镜头.js').read_text('utf-8-sig').split('=',1)[1])

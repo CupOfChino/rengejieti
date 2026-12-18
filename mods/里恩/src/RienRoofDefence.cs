@@ -19,7 +19,8 @@ namespace RienPartner
     internal static partial class Rien
     {
         // 对抗失败与被闪避分开结算。若技艺反击替换了原生闪避骰，补一次真实闪避。
-        static async Task<bool> DodgeRoof(BattleRole defender){
+        static readonly ConditionalWeakTable<DiceResultData,BattleActiveBehaviorData> ExtraDodges=new();
+        static async Task<bool> DodgeRoof(BattleRole defender,BattleActiveBehaviorData action){
 #if DEP_CURRENT
             var die=new DiceResultData{Key=defender.Key,CheckType=EDiceValueType.ExtraAttr,
 #else
@@ -28,7 +29,9 @@ namespace RienPartner
                 CheckId=(int)ERoleExtraAttribute.Dodge,OriginExtraAttr=ERoleExtraAttribute.Dodge,
                 CheckNameKey=ERoleExtraAttribute.Dodge.GetLocalizationKeyData(),
                 CheckValue=BattleHelper.GetDiceCheckValue(defender,extraType:ERoleExtraAttribute.Dodge,isCompareDice:true)};
-            await BattleHelper.UpdateDiceResultData(new List<DiceResultData>{die});
+            ExtraDodges.Add(die,action);
+            try{await BattleHelper.UpdateDiceResultData(new List<DiceResultData>{die});}
+            finally{ExtraDodges.Remove(die);}
             return Pass(die.Result);
         }
         [HarmonyPatch(typeof(BattleActiveBehaviorData),nameof(BattleActiveBehaviorData.ActionEffectProcess))]
@@ -51,6 +54,39 @@ namespace RienPartner
         static class KeepRoofAction {
             static void Postfix(BattleSkillData __instance,ref bool __result){
                 if(__result&&IsRoofBoss(__instance.Role))__result=false;
+            }
+        }
+        // 缴械直接遍历行动目标，绕过 GetTargets。仅为这次缴械分配独立目标表。
+        [HarmonyPatch(typeof(DisarmOption),nameof(DisarmOption.Run))]
+        static class RoofDisarm {
+            static bool Prefix(ref BattleActiveBehaviorData __0,ref Task __result){
+                var targets=__0?.Targets;
+                if(targets==null||!targets.Exists(IsRoofBoss))return true;
+                var others=targets.FindAll(y=>y!=null&&!IsRoofBoss(y));
+                if(others.Count==0){__result=Task.CompletedTask;return false;}
+#if DEP_CURRENT
+                __0=new BattleActiveBehaviorData{Key=__0.Key,TargetsKey=others.Select(y=>y.Key).ToList()};
+#else
+                __0=new BattleActiveBehaviorData{Self=__0.Self,Targets=others};
+#endif
+                return true;
+            }
+        }
+        // 原版直接改异常状态时先写入昏迷，后申请 101。不能只依赖特质表的状态免疫。
+        [HarmonyPatch(typeof(BattleRole),nameof(BattleRole.SetAbnormalState))]
+        static class RoofComa {
+            static bool Prefix(BattleRole __instance,EAbnormalState __0,ref Task __result){
+                if(__0!=EAbnormalState.Coma||!IsRoofBoss(__instance))return true;
+                __result=Task.CompletedTask;
+                return false;
+            }
+        }
+        [HarmonyPatch(typeof(Buff_ComaBuff),nameof(Buff_ComaBuff.OnAction))]
+        static class RoofComaEffect {
+            static bool Prefix(BattleRole __1,ref Task __result){
+                if(!IsRoofBoss(__1))return true;
+                __result=Task.CompletedTask;
+                return false;
             }
         }
         [HarmonyPatch(typeof(BattleSkillBaseOption),nameof(BattleSkillBaseOption.GetTargets))]
@@ -101,12 +137,12 @@ namespace RienPartner
         static class BladeStun {
 #if DEP_CURRENT
             static void Postfix(RoleData __0,int __1,ref bool __result){
-                // 只拦本次受伤附带的混乱，保留独立施加的混乱和其他状态。
-                if(__1==B.StunnedId&&__0!=null&&__0==HurtTarget.Value?.Data&&HasBlade(HurtTarget.Value))__result=true;
+                if(__1==B.StunnedId&&__0!=null&&(IsRoofBoss(__0.Role)||
+                    (__0==HurtTarget.Value?.Data&&HasBlade(HurtTarget.Value))))__result=true;
 #else
             static void Postfix(BattleRole __0,int __1,ref bool __result){
-                // 只拦本次受伤附带的混乱，保留独立施加的混乱和其他状态。
-                if(__1==B.StunnedId&&__0!=null&&__0==HurtTarget.Value&&HasBlade(__0))__result=true;
+                if(__1==B.StunnedId&&__0!=null&&(IsRoofBoss(__0)||
+                    (__0==HurtTarget.Value&&HasBlade(__0))))__result=true;
 #endif
             }
         }
@@ -202,7 +238,16 @@ namespace RienPartner
             return data;
         }
         // 仅给这一次原生受击飘字还原锁血前的伤害。真实体力、伤害事件和吸血仍走截断后的值。
-#if !DEP_CURRENT
+#if DEP_CURRENT
+        static IDisposable ShowGuardNumber(BattleRole target,(int value,int expected) number,BattleSettlementContext settlement){
+            if(number.value<=0||CoreHelper.IsInNetworkWorld||target.Model==null||target.Model.Hud==null)return null;
+            if(number.expected>0)return DeferredDamageNumbers.ReplaceNext(target,number.value,number.expected);
+            // 完全挡住时按原生的即时或批量路径补字，保留本段的暴击样式和演出时机。
+            if(settlement!=null)settlement.RecordHudNum(target,number.value,true);
+            else GameplayPresentationSync.ShowBattleHudNum(target,number.value,true);
+            return null;
+        }
+#else
         static readonly AsyncLocal<(HUDElement hud,int damage)> GuardNumber=new();
         [HarmonyPatch(typeof(HUDElement),nameof(HUDElement.ShowHudNum))]
         static class GuardDamageText {
@@ -222,7 +267,7 @@ namespace RienPartner
         [HarmonyPatch(typeof(RoleData),nameof(RoleData._ChangeAttr))]
         static class RoofChanges {
 #if DEP_CURRENT
-            static void Prefix(RoleData __instance,bool __0,ref ChangeAttrData __1,bool __4,BattleRole __6,out (State sync,BattleRole prior,IDisposable number) __state){
+            static void Prefix(RoleData __instance,bool __0,ref ChangeAttrData __1,BattleRole __6,BattleSettlementContext __8,out (State sync,BattleRole prior,IDisposable number) __state){
 #else
             static void Prefix(RoleData __instance,bool __0,ref ChangeAttrData __1,bool __4,BattleRole __6,out (State sync,BattleRole prior,(HUDElement hud,int damage) number) __state){
 #endif
@@ -233,35 +278,30 @@ namespace RienPartner
                 if(__state.number.damage>0)GuardNumber.Value=default;
 #endif
                 if(!__0||__1==null||!BattleHelper.IsInBattle||__instance.Role is not {} y)return;
-                if(IsRoofBoss(y)){
-                    GuardAttributes(__instance,ref __1);
-                    if(HpChange(__1) is {} bossHp&&StateFor(y)?.Roof?.Open==true){
-                        // 直扣、持续伤害也经此处。外部状态若移除了原生下限，在实际改血前恢复。
-                        if(Stopped(y)){
-                            __1=SetHpChange(__1,bossHp,0);
-                        }else if(__instance.HpBottomLimit?.SourceKey!=LockKey)
-                            __instance.AddHpBottomLimit(RoofRules.DuelHp,LockKey);
-                    }
+                bool boss=IsRoofBoss(y);
+                if(boss)GuardAttributes(__instance,ref __1);
+                if(HpChange(__1) is not {} hpChange)return;
+                bool stopped=false;
+                if(boss&&StateFor(y)?.Roof?.Open==true){
+                    // 直扣、持续伤害也经此处。外部状态若移除了原生下限，在实际改血前恢复。
+                    stopped=Stopped(y);
+                    if(!stopped&&__instance.HpBottomLimit?.SourceKey!=LockKey)
+                        __instance.AddHpBottomLimit(RoofRules.DuelHp,LockKey);
                 }
-                if(!y.IsAlly||HpChange(__1) is not {} hpChange)return;
-                var x=RoofActor();var s=StateFor(x);var r=s?.Roof;
+                int floor=0;
+#if DEP_CURRENT
+                if(__instance.HpBottomLimit?.SourceKey==LockKey)floor=__instance.HpBottomLimit.BottomValue;
+#endif
+                var x=y.IsAlly?RoofActor():null;var s=StateFor(x);var r=s?.Roof;
                 bool protectedRole=r!=null&&(y==s.Mistaken||r.Shared.Contains(y));
-                bool reunion=AwakeReunion(y);
-                if(!Alive(y)||!protectedRole&&!reunion)return;
-                int amount=hpChange.GetValue(__instance);
+                bool reunion=y.IsAlly&&y.GetTraitData(Reunion)!=null;
+                if(!stopped&&(!Alive(y)||!protectedRole&&!reunion&&floor<=0))return;
+                int requested=hpChange.GetValue(__instance);
+                int amount=stopped?0:requested;
                 if(protectedRole){
                     // 刃在发放后持续到回合末。血缘单独检查非召唤队友，再由共享池承担致死伤害。
                     var result=RoofRules.GuardHp(Hp(y),amount,r.Saved.Contains(y),
                         y==s.Mistaken&&(HasBlade(y)||HasCompany(y)),r.Shared.Contains(y),r.Stock);
-                    if(__4&&amount<result.amount&&y.Model!=null&&y.Model.Hud!=null){
-                        // 触底首击仍会经过原生 ShowHudNum。已经在 1 点时，原生不会再生成数字。
-#if DEP_CURRENT
-                        if(result.amount<0)__state.number=DeferredDamageNumbers.ReplaceNext(y,-amount);
-#else
-                        if(result.amount<0)GuardNumber.Value=(y.Model.Hud,-amount);
-#endif
-                        else y.Model.Hud.ShowHudNum(-amount,y.Model.transform,true);
-                    }
                     amount=result.amount;
                     if(result.spend){
                         r.Saved.Add(y);r.Stock--;__state.sync=s;
@@ -272,6 +312,16 @@ namespace RienPartner
                 }
                 if(reunion&&BattleHelper.FightContent is {} battle)
                     amount=RewardOf(battle,y).Guard(Hp(y),amount,battle.Round);
+                // 所有保命判定完成后只处理一次。正式版 playAnim 不控制飘字，专属数字由原调用者负责。
+#if DEP_CURRENT
+                if(!__1.HideHudNumbers)
+                    __state.number=ShowGuardNumber(y,RoofRules.GuardDisplay(requested,amount,Hp(y),floor),__8);
+#else
+                if(__4&&requested<amount&&y.Model!=null&&y.Model.Hud!=null){
+                    if(amount<0)GuardNumber.Value=(y.Model.Hud,-requested);
+                    else y.Model.Hud.ShowHudNum(-requested,y.Model.transform,true);
+                }
+#endif
                 __1=SetHpChange(__1,hpChange,amount);
             }
 #if DEP_CURRENT

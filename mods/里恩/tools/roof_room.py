@@ -133,6 +133,7 @@ def build(dest,parts,partner,read,save,text,root):
         moves.append(dict(partner['AI']['CommonActions'][0],Name=name,Id=i,Priority=0))
     boss.update(CharacterId=BOSS,CharacterType=0,CanControlInBattle=False,HP_Extra=partner['HP_Extra']+80,
                 ItemWeaponBindList=dict(Type=7,Ids=[886111]),BaseWeapon=886111,
+                ItemEquipmentBindList=dict(Type=7,Ids=[886116,886113,886364]),
                 AI=dict(CommonActions=moves,FixedOrderAction=False,RandomAction=True,ReserveAfterSelect=False,Strategys=[]))
     from roof_content import install
     install(dest,boss,read,save,text,register,sources)

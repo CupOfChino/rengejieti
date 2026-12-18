@@ -10,7 +10,7 @@ def table(folder,key,mod=root):
 def count(folder,expected):
  assert {int(p.stem) for p in (root/cfg/folder).glob('886*.txt')}==set(expected),folder
 for folder,keys in [('Item',range(886111,886120)),('Buff',[i for i in range(886151,886170) if i not in (886155,886159,886160,886161,886162)]+list(range(886171,886180))),('Trait',range(886141,886150)),('BattleSkill',range(886121,886134)),('MythicalItem',[886111])]:
- extra={'Item':[886361,886362],'MythicalItem':[886361],'Buff':[886180,*range(886310,886320),*range(886350,886354),886356,886357],'Trait':[*range(886340,886350),886354,886355,886363],'BattleSkill':[886134,*range(886321,886334)]}
+ extra={'Item':[886361,886362,886364],'MythicalItem':[886361],'Buff':[886180,*range(886310,886320),*range(886350,886354),886356,886357],'Trait':[*range(886340,886350),886354,886355,886363],'BattleSkill':[886134,*range(886321,886334)]}
  count(folder,[*keys,*extra.get(folder,[])])
 profile=read(root/'resource/伙伴.json')
 assert profile['text']['profession'][0]=='神谕代行者'

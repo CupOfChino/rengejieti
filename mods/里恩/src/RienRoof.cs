@@ -99,7 +99,7 @@ namespace RienPartner
         static Task RoomOptions()=>MonoSingleton<AvgPresenter>.Instance.FreshRoomOptionDatas(BattleHelper.MapHero);
         const string SuppliesKey="rien.roof.supplies",VictoryKey="rien.roof.completed",Pharmacy="医院药店";
         const string Spoiler="警告：本场战斗涉及边狱巴士9-50剧透，如果您不希望被剧透且想获得奖励，请选择直接完成剧本。";
-        const string Tactics="本场战斗重点是让高速队友主动代替指令目标承受里恩的伤害，阻碍他完成指令，叠加业报。";
+        const string Tactics="比里恩快时，可用单体攻击拆火。点里恩从左往右接招，点亮框行动槽指定接招。";
         static LocalizationKeyData RoofText(string s)=>new LocalizationKeyData{InputText=s};
 #if DEP_CURRENT
         static bool InLobby(ModuleRecordData record)=>record!=null&&record==BattleHelper.Record&&record.ModuleInfo?.ModuleKey==RoofModule&&!BattleHelper.IsInBattle;
@@ -336,10 +336,12 @@ namespace RienPartner
             if(state==null||state.Introduced)return;
             state.Introduced=true;
             // 首位调查员从本场最初的队列认定一次，不按行动速度和后续站位重选。
-            state.Mistaken=fight.Allies.FirstOrDefault(Investigator);
+            var members=fight.Allies.Distinct().ToArray();
+            var investigators=members.Where(Investigator).ToArray();
+            state.Mistaken=investigators.FirstOrDefault();
             RememberFinale(fight,state.Mistaken);
-            await OpenRules(x,state);
-            Plugin.RoofLog($"良秀位 {state.Mistaken?.Data?.ConfigId}，Malkuth {state.Roof.Shared.Count} 人");
+            await OpenRules(x,state,members,investigators.Length);
+            Plugin.RoofLog($"良秀位 {state.Mistaken?.Data?.ConfigId}，入场调查员 {investigators.Length} 人，Malkuth {state.Roof.Shared.Count} 人共用 {state.Roof.Stock} 层");
             if(state.Mistaken!=null)await Set(x,state.Mistaken,Seat,1);
             if(fight!=BattleHelper.FightContent||BattleHelper.GameOptionIsBreak)return;
             // 正常在准备房间已完成解析。快速接待时让出主线程，避免把长帧计入标题。

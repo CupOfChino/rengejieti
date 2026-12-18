@@ -328,6 +328,9 @@ namespace RienPartner
                 if(x?.Data==null||__0 is not(EBuffTriggerType.BattleStart or EBuffTriggerType.BeforeRoundStart or EBuffTriggerType.RoundStart or EBuffTriggerType.RoundEnd or EBuffTriggerType.BattleEnd or EBuffTriggerType.HpChange))return;
                 if(__0==EBuffTriggerType.BattleStart&&BattleHelper.FightContent is {} fight&&WearsOracle(x))
                     __result=OracleOpening(__result,x,fight);
+                if(__0==EBuffTriggerType.BeforeRoundStart&&BattleHelper.FightContent is {} battle&&
+                    x.GetTraitData(Reunion)?.CurrentState==ETraitState.Wake)
+                    __result=ReunionRound(__result,x,battle,battle.Round);
                 if(__0==EBuffTriggerType.BattleEnd&&x.GetBuff(Seat)!=null)
                     __result=RemoveSeat(__result,x);
                 if(Mine(x)||Wears(x,Mask)||Wears(x,Terminal)||StateFor(x)!=null||Layers(x,Mark)>0)
@@ -379,6 +382,7 @@ namespace RienPartner
         [HarmonyPatch(typeof(BattleFightContent),nameof(BattleFightContent.UninstallOnRestart))]
         static class Restart{
             static void Prefix(BattleFightContent __instance){
+                ClearAim();
                 if(Finales.TryGetValue(__instance,out var last))last.Board?.Restore();
                 if(Fights.TryGetValue(__instance,out var states))
                     foreach(var x in states.Keys){

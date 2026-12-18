@@ -238,7 +238,12 @@ namespace RienPartner
         [HarmonyPatch(typeof(BattleRole),nameof(BattleRole.SetDamage))]
         static class Direct{
             [HarmonyPriority(Priority.Last)]
+#if DEP_CURRENT
+            static void Prefix(BattleRole __instance,ref uint __0,RoleHitData __3,BattleSettlementContext __4,out IDisposable __state){
+                __state=null;
+#else
             static void Prefix(BattleRole __instance,ref uint __0,RoleHitData __3){
+#endif
                 if(!BattleHelper.IsInBattle||!Alive(__instance))return;
                 var x=__instance;
                 if(__3==null||(!ReferenceEquals(ActiveHit.Value,__3.AddData)&&!Spent(x,__3.DamageData,__3.AddData)))
@@ -246,19 +251,28 @@ namespace RienPartner
                 // 法术按本段伤害类型判定，和父辈减伤相乘。只在最终扣血入口处理一次。
                 if(__3?.DamageData?.DamageType==EDamageType.Magic&&IsRoofBoss(x))__0=__0/2+__0%2;
                 if(Dot.Value==x)__0=(uint)Math.Min(1,Math.Max(0,Hp(x)-1));
-                // 预计算、OnHit 和直接伤害只在这里扣一次反击减伤。原生护甲与框架暴击均已结算。
+                // 预计算、OnHit 和直接伤害只在这里扣一次反击与西装减伤。原生护甲与框架暴击均已结算。
                 // 锁血只限制体力损失，不能拿剩余体力代替本次伤害判断 10 点门槛。
                 var state=StateFor(x);
-                if(__0>0&&state!=null&&state.End!=state.Round&&Mine(x)){
-                    int slots=state.CountersSet?state.CounterSlots:CountCounters(x);
-                    if(slots>0)__0=(uint)Rules.FinalCounterDamage((int)Math.Min(int.MaxValue,__0),slots);
+                if(__0>0&&Mine(x)){
+                    int slots=state!=null&&state.End!=state.Round?(state.CountersSet?state.CounterSlots:CountCounters(x)):0;
+                    bool suit=IsRoofBoss(x)&&Wears(x,RoofSuit);
+                    if(slots>0||suit)__0=(uint)Rules.FinalCounterDamage((int)Math.Min(int.MaxValue,__0),slots,suit);
                 }
-                if(state?.Roof?.Open==true)__0=(uint)RoofRules.DuelDamage(Hp(x),(int)Math.Min(int.MaxValue,__0));
+                int beforeLock=(int)Math.Min(int.MaxValue,__0);
+                if(state?.Roof?.Open==true)__0=(uint)RoofRules.DuelDamage(Hp(x),beforeLock);
                 else if(state?.PendingWound==true)__0=0;
                 else if(Layers(x,Concealed)>0&&Hp(x)>MaskFloor(x))
                     __0=Math.Min(__0,(uint)(Hp(x)-MaskFloor(x)));
                 if(__3!=null)__3.Damage=(int)__0;
+#if DEP_CURRENT
+                // 转阶段在 SetDamage 已截断，后面的改血入口只能读到截断后的值。
+                if(__0<beforeLock)__state=ShowGuardNumber(x,RoofRules.GuardDisplay(-beforeLock,-(int)__0),__4);
+#endif
             }
+#if DEP_CURRENT
+            static void Finalizer(IDisposable __state)=>__state?.Dispose();
+#endif
         }
     }
 }

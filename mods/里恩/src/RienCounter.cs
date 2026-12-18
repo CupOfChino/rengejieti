@@ -214,7 +214,7 @@ namespace RienPartner
                     }
                     reply.Held=Holds(defence.Result,attack.Result);
                     if(reply.Held&&HasBlade(a.Self)&&IsRoofBoss(x))
-                        reply.Through=!await DodgeRoof(x);
+                        reply.Through=!await DodgeRoof(x,a);
                     if(reply.Held&&!reply.Through)held.Add(x);
                 }
                 var rest=targets.Where(t=>!held.Contains(t)).ToList();

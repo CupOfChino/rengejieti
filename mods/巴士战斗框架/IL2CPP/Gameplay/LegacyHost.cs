@@ -61,6 +61,13 @@ namespace BusCombat.Gameplay
         // 隔离验证只在内存中修改配置。正常编辑器需要在启动插件前显式开启写回。
         public static bool AllowConfigWrites { get; set; }
 
+        public static string Location(Assembly owner)
+        {
+            foreach (var info in Chainloader.PluginInfos.Values)
+                if (info.Instance.GetType().Assembly == owner) return info.Location;
+            return owner.Location;
+        }
+
         internal static void RequireMainThread()
         {
             if (!PlayerLoopHelper.IsMainThread)
@@ -115,6 +122,9 @@ namespace BusCombat.Gameplay
             for (int i = 0; i < Entries.Count; i++)
             {
                 var entry = Entries[i];
+#if BUS_WORKSHOP
+                long begin = InterludeTiming.Begin();
+#endif
                 try
                 {
                     if (!entry.Started)
@@ -135,12 +145,16 @@ namespace BusCombat.Gameplay
                         entry.Close();
                     }
                 }
+#if BUS_WORKSHOP
+                finally { InterludeTiming.End(begin, entry.Plugin, late); }
+#endif
             }
         }
 
         public static void Stop()
         {
             RequireMainThread();
+            EditorStatuses.Reset();
             for (int i = Entries.Count - 1; i >= 0; i--) Entries[i].Close();
             Entries.Clear();
             EditorNavigation.ReleaseAll();
@@ -207,7 +221,11 @@ namespace BepInEx
     {
         public static string GameRootPath => Path.GetDirectoryName(Application.dataPath);
         public static string BepInExRootPath => Path.Combine(GameRootPath, "BepInEx");
+#if BUS_WORKSHOP
+        public static string ConfigPath => Path.Combine(Application.persistentDataPath, "BusCombat", "config");
+#else
         public static string ConfigPath => Path.Combine(BepInExRootPath, "config");
+#endif
         public static string PluginPath => Path.Combine(BepInExRootPath, "plugins");
     }
 

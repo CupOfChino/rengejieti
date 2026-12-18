@@ -27,7 +27,16 @@ namespace BusCombat
         public readonly Dictionary<int, int> SupportBindings = new();
         public readonly Dictionary<int, TraitPage> TraitPages = new();
         public readonly Dictionary<string, string[]> ProfessionTags = new(StringComparer.Ordinal);
+        internal readonly HashSet<(int partner, int item)> FixedPartnerMythicals = new();
         internal readonly List<(int trait, EBuffTriggerType trigger, Delegate key, Func<BattleRole, object[], Task> run)> Rules = new();
+
+        // 只限制大厅伙伴页的编辑。物品编号取神话配置的 Index，不取实物 ItemId。
+        public void LockPartnerMythicalItem(int partnerId, int mythicalId)
+        {
+            if (partnerId <= 0) throw new ArgumentOutOfRangeException(nameof(partnerId));
+            if (mythicalId <= 0) throw new ArgumentOutOfRangeException(nameof(mythicalId));
+            FixedPartnerMythicals.Add((partnerId, mythicalId));
+        }
 
         public void OnTrait(int id, EBuffTriggerType trigger, Func<BattleRole, object[], Task> handler)
         {
@@ -90,7 +99,15 @@ namespace BusCombat
                     throw new ArgumentException("职业和标签不能为空");
                 profile.ProfessionTags.Add(p.Key.Trim(), p.Value.Select(s => s.Trim()).Distinct().ToArray());
             }
+            profile.FixedPartnerMythicals.UnionWith(config.FixedPartnerMythicals);
             profile.Rules.AddRange(config.Rules);
+        }
+
+        public static bool IsPartnerMythicalItemLocked(int partnerId, int mythicalId)
+        {
+            foreach (var p in Profiles)
+                if (p.FixedPartnerMythicals.Contains((partnerId, mythicalId))) return true;
+            return false;
         }
 
         internal static TraitPage Reader(int trait)

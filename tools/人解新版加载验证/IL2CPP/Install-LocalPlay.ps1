@@ -24,6 +24,8 @@ if($proof -notmatch 'gameplay modules=8 hooks=\d+ invocations=[1-9]\d* errors=0 
     throw '未取得完整启动记录'
 }
 & "$PSScriptRoot/Compare-ProbeTargets.ps1" -Directory $src -RequireBattleEvents | Out-Host
+$plan=& "$PSScriptRoot/Sync-LocalBaseline.ps1" -Trial $Verified -Game $Game
+$baseline="$Game\Depersonalization-Release_Data\StreamingAssets\HotfixBaseline\pc"
 foreach($name in 'Depersonalization-Release.exe','baselib.dll','UnityPlayer.dll','GameAssembly.dll'){
     if((Get-FileHash -LiteralPath "$Game/$name").Hash -ne (Get-FileHash -LiteralPath "$Verified/$name").Hash){throw "原版已改变 $name"}
 }
@@ -48,7 +50,9 @@ foreach($part in 'Depersonalization-Release_Data','D3D12','dotnet','BepInEx/core
             $info=[IO.FileInfo]::new($file)
             if($info.Attributes -band [IO.FileAttributes]::ReparsePoint){throw "拒绝文件链接 $file"}
             $target=Join-Path $dst $info.Name
-            if($native -and $info.Length -gt 1MB -and $info.Extension -in '.resS','.assets','.resource','.bundle'){
+            if($native -and $info.DirectoryName -eq $baseline -and $info.Name -cin $plan.Name){
+                [IO.File]::Copy("$Verified/Depersonalization-Release_Data/StreamingAssets/HotfixBaseline/pc/$($info.Name)",$target,$false)
+            }elseif($native -and $info.Length -gt 1MB -and $info.Extension -in '.resS','.assets','.resource','.bundle'){
                 [void](New-Item -ItemType HardLink -Path $target -Target $file)
             }else{
                 [IO.File]::Copy($file,$target,$false)
@@ -59,6 +63,7 @@ foreach($part in 'Depersonalization-Release_Data','D3D12','dotnet','BepInEx/core
 [void][IO.Directory]::CreateDirectory("$play/BepInEx/config")
 [void][IO.Directory]::CreateDirectory("$play/BepInEx/patchers")
 [IO.File]::Copy("$src/config/BepInEx.cfg","$play/BepInEx/config/BepInEx.cfg",$false)
+$null=& "$PSScriptRoot/Sync-LocalBaseline.ps1" -Trial $play -Game $Game
 $launcher=Join-Path $play '启动巴士单机版.exe'
 $source=Join-Path $PSScriptRoot 'Start-Local.cs'
 & "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /target:winexe /optimize+ /reference:System.Windows.Forms.dll "/out:$launcher" $source

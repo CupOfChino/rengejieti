@@ -453,6 +453,12 @@ namespace CustomBattleBg
                 UIFactory.SetCheckbox(_enemyBox, _enemyTarget);
 
                 List<ActionOption> effects = BuildEffectOptions();
+#if BUS_GAMEPLAY
+                // 首帧按号回显旧存档，后续增量补全不重置用户操作。
+                foreach (int value in new[] { _def.AllyEffectType, _def.EnemyEffectType })
+                    if (DomainEffectPreset.IsBuff(value) && !effects.Exists(item=>item.Type==value))
+                        effects.Add(new ActionOption(DomainEffectPreset.DisplayName(value),value,0));
+#endif
                 _allyEffectDropdown.SetOptions(effects);
                 _allyEffectDropdown.SelectByTypeAndId(_def.AllyEffectType, 0);
                 _enemyEffectDropdown.SetOptions(new List<ActionOption>(effects));
@@ -597,6 +603,9 @@ namespace CustomBattleBg
             try
             {
                 SuppressNavigation();
+#if BUS_GAMEPLAY
+                StatusRows.Step();
+#endif
                 if (Input.GetKeyDown(KeyCode.Escape))
                 {
                     CloseWindow();
@@ -856,6 +865,7 @@ namespace CustomBattleBg
                 int preset = DomainEffectPreset.Presets[i];
                 list.Add(new ActionOption(DomainEffectPreset.DisplayName(preset), preset, 0));
             }
+#if !BUS_GAMEPLAY
             int total = 0;
             int usable = 0;
             try
@@ -910,11 +920,12 @@ namespace CustomBattleBg
             }
             CustomBattleBgPlugin.LogInfo("效果列表构建：状态表共 " + total + " 条，可用 " + usable +
                 " 条，加预设后合计 " + list.Count + " 项");
+#endif
             return list;
         }
 
         /// <summary>取当前语言的状态名，未提供译文时用原文或编号。</summary>
-        private static string ResolveBuffName(BuffTableData cfg)
+        internal static string ResolveBuffName(BuffTableData cfg)
         {
             string fallback = cfg.Id > 0 ? DomainText.T("状态 " + cfg.Id, "Status " + cfg.Id) : "";
             return BuffPreviewInfo.ReadGameText(cfg.Name, fallback);

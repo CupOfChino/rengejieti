@@ -148,9 +148,12 @@ public class BattleRole {
  public async Task<bool> ServerOnSelectBehaviorAction(){await Task.Yield();CurrentBehaviourData.Chosen=true;return true;}
 }
 }
-public class GameNetRoleTrigger{public void RoundStart(){}public void Buff(){}}
+public class GameNetRoleTrigger{public void RoundStart(){}public void Buff(){}public void EnterModule(){}}
+public class GameNetRoleTriggerDispatcher{public void TriggerEnterModuleFlow(){}}
 public class DiceResultData{}
 public class BattleActiveBehaviorData {
+ public BattleSkillData TemporarySkillData;
+ public Task UnEquipSkill(bool update)=>Task.CompletedTask;
  public bool Chosen,ActionFinish; public int Id;public string Key="actor";
  public EBattleActionType ActionType;public BattleRole Self=>Sim.Role;public BattleSkillData BattleSkillData;
  public Task Clear()=>Task.CompletedTask;
@@ -208,7 +211,12 @@ public class Sim{
  static BattleSkillData Bind(BattleSkillSelectElement button,SkillInfoElementData row){
  Call(C("BindCardButton"),"Prefix",button,row);object[] a={button,Canon};Call(C("ResolveCardButton"),"Postfix",a);return button.SkillData=(BattleSkillData)a[1];}
  static async Task<BattleSkillData> Equip(){
- await Task.Yield();object[] p={Role.CurrentBehaviourData,Canon.SourceKey,null};Call(C("EquipCard"),"Prefix",p);return p[2] as BattleSkillData;}
+ await Task.Yield();object[] p={Role.CurrentBehaviourData,Canon.SourceKey,null,null};Call(C("EquipCard"),"Prefix",p);
+ if(p[2] is BattleSkillData card){
+   Role.CurrentBehaviourData.TemporarySkillData=card;
+   Call(C("EquipCard"),"Postfix",Role.CurrentBehaviourData,card,Task.CompletedTask,p[3]);
+ }
+ return p[2] as BattleSkillData;}
  static async Task RunSlots(){
  object[] p={Fight,Role,null,null};Assert(!(bool)Call(typeof(Patch_OnCalculationResult),"Prefix",p),"take control");await (Task<bool>)p[3];}
  public static async Task<string> Run(){
@@ -237,8 +245,17 @@ public class Sim{
  Assert((bool)Call(typeof(AttackHand),"Blocked",button),"already occupied");
  Assert(Bind(button,rows[0])!=card&&!(bool)Call(typeof(AttackHand),"Blocked",button),"reuse button different copy");
  Assert(Bind(button,new SkillInfoElementData())==Canon,"reuse button original skill");
- Call(C("PlayCard"),"Prefix",State.GetData(0),EBattleSkillTrigger.ActionStart);
+ var changed=State.Slots[0].Data=new BattleActiveBehaviorData{Id=0,BattleSkillData=new BattleSkillData{RoleKey=card.RoleKey,SourceKey=card.SourceKey,Id=card.Id}};
+ Assert(hand.ResolveSlot(0,changed.BattleSkillData)==1,"replace action and skill after selection");
+ Call(C("ActionEntry"),"Prefix",changed,EBattleSkillTrigger.RoundStart);
+ Assert(!hand.IsSpent(1),"other triggers do not spend");
+ Call(C("ActionEntry"),"Prefix",changed,EBattleSkillTrigger.ActionStart);
+ Call(C("PlayCard"),"Prefix",changed,EBattleSkillTrigger.ActionStart);
+ Call(C("ActionEntry"),"Finalizer",EBattleSkillTrigger.ActionStart);
  Assert(hand.IsSpent(1)&&!hand.IsSpent(0)&&!hand.IsSpent(2),"spend only second copy");
+ hand.BindSlot(1,hand.Slots[0].Skill);
+ Call(C("CancelCard"),"Prefix",State.GetData(1));
+ Assert(hand.ResolveSlot(1,changed.BattleSkillData)<0 && !hand.IsSpent(0),"cancel clears only association");
  Fight.Round++;AttackHand.Get(Role);Assert(hand.SlotOf(card)==-1&&!hand.IsSpent(1)&&hand.SlotOf(rows[0].Skill)==0,"replace only spent");
  Init(); object[] before={Role,null};Call(typeof(Patch_RoleEnterActionStage),"Prefix",before);
  Role.CurrentBehaviourData.Chosen=true;

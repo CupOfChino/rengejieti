@@ -7,8 +7,15 @@ param(
 $ErrorActionPreference = 'Stop'
 if (!(Test-Path -LiteralPath $CacheDir -PathType Container)) {throw "未找到缓存目录 $CacheDir"}
 $prefix = [IO.Path]::GetFullPath((Join-Path $Game '本地Mod测试\temp\可直接删除')).TrimEnd('\') + '\'
-$pattern = [regex]::new([regex]::Escape($prefix) + '[^\\/:*?"<>|\x00-\x1F]+\\Depersonalization-Release_Data\\StreamingAssets', 'IgnoreCase')
-foreach ($name in 'ModuleCacheData.MPT','ResCfgCacheData.MPT','ResLibCacheData.MPT','VoiceRootCache_v2.MPT') {
+$pattern = [regex]::new([regex]::Escape($prefix) + '(?:[^\\/:*?"<>|\x00-\x1F]+\\)+Depersonalization-Release_Data\\StreamingAssets', 'IgnoreCase')
+$names = @('ModuleCacheData.MPT','ResCfgCacheData.MPT','ResLibCacheData.MPT','VoiceRootCache_v2.MPT')
+$localization = Join-Path $CacheDir 'LocalizationSource'
+if (Test-Path -LiteralPath $localization -PathType Container) {
+    $names += @(Get-ChildItem -LiteralPath $localization -File -Filter '*.MPT' | ForEach-Object {
+        Join-Path 'LocalizationSource' $_.Name
+    })
+}
+foreach ($name in $names) {
     $path = Join-Path $CacheDir $name
     if (!(Test-Path -LiteralPath $path -PathType Leaf)) {
         [pscustomobject]@{File=$name; Status='待生成'; Hits=0; Root=''}

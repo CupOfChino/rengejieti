@@ -4,8 +4,6 @@ param([Parameter(Mandatory)][string]$Trial,
       [string]$Game='E:\SteamLibrary\steamapps\common\Depersonalization',
       [string]$CacheDir="$env:USERPROFILE\AppData\LocalLow\MeowNature\Depersonalization-Release\CacheData")
 $ErrorActionPreference='Stop'
-$repo=(Get-Item -LiteralPath $PSScriptRoot).Parent.Parent.Parent.FullName
-$runtime=& "$repo/mods/巴士战斗框架/IL2CPP/Resolve-GameCode.ps1" -Game $Game
 $root=Join-Path (Get-Item -LiteralPath $Trial).FullName 'BepInEx'
 $local="$root/BusLocal"
 function Assert-FileHash([string]$File,[string]$Expected){
@@ -16,16 +14,7 @@ function Assert-FileHash([string]$File,[string]$Expected){
 foreach($name in 'GameAssembly.dll','UnityPlayer.dll','baselib.dll','Depersonalization-Release.exe'){
     Assert-FileHash "$Trial/$name" (Get-FileHash -LiteralPath "$Game/$name").Hash
 }
-$code=Get-Content -LiteralPath "$local/pc/runtime.txt"
-if($code.Count -ne 5 -or (Get-Item -LiteralPath "$local/pc/skipped.tsv").Length){throw '本地战斗接口清单不完整'}
-$seen=@{}
-foreach($line in $code){
-    $name,$official,$trialHash=$line.Split(' ')
-    if($name -notmatch '^[\w.-]+\.dll\.bytes$' -or $seen.ContainsKey($name)){throw "游戏库清单异常 $name"}
-    $seen[$name]=$true
-    Assert-FileHash "$runtime/$name" $official
-    Assert-FileHash "$local/pc/$name" $trialHash
-}
+$null=& "$PSScriptRoot/Sync-LocalBaseline.ps1" -Trial $Trial -Game $Game
 $expected='BusCombat','DuoActionSlot','AttackTargetVisualizer','XinEditor','TableCompanions','CustomBattleBg','ValennaBattle','RienPartner'
 $rows=Import-Csv -LiteralPath "$local/gameplay.tsv" -Delimiter ([char]9) -Header Name,Hash,Type,Source
 if(Compare-Object $expected $rows.Name -CaseSensitive){throw '八个玩法模块不匹配'}

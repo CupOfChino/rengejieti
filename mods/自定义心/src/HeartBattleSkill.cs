@@ -114,6 +114,7 @@ namespace XinEditor
                 if (!hasCheck)
                 {
                     cfg.ShowCheck.Add(new HeartActivateCheck());
+                    hasCheck = true;
                 }
 
                 bool hasOption = false;

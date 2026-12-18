@@ -18,6 +18,7 @@ internal static partial class InspectTransforms
 {
     const string RuntimeName = "Project.Scripts.Runtime.dll.bytes";
     const string BridgeName = "BusCombat.Gameplay.TransformSites";
+    static string RulesOutput(string value) => OutputDirectory(value);
     static string OutputDirectory(string value, [CallerFilePath] string source = "")
     {
         var repo = new FileInfo(source).Directory?.Parent?.Parent?.Parent;
@@ -226,28 +227,7 @@ internal static partial class InspectTransforms
                 var original = Target(group.First());
                 var method = (MethodDefinition)module.LookupToken(original.MetadataToken);
                 targets.Add(original.MetadataToken, (method.FullName, method.Body.ExceptionHandlers.Count));
-                var data = (IList)read.Invoke(null, new object[]{ original });
-                var old = new Dictionary<object,(Instruction Ins, object Operand)>(ReferenceEqualityComparer.Instance);
-                if (method.Body.Instructions.Count != data.Count) throw new InvalidDataException("指令读取不一致 " + group.Key);
-                for (int i = 0; i < data.Count; i++)
-                    old.Add(data[i], (method.Body.Instructions[i], operand.GetValue(data[i])));
-                // 卢西奥需先在原生 Attr 之后插入结算，再由荆棘替换这一处 Attr。
-                // 里恩伤害骰按原声明的 Priority.Last 在其他数值修正完成后插入。
-                foreach (var check in group.OrderBy(c => c.Class == "LucioAttack+BurstDamageNumber" ? -1 :
-                    c.Class == "Rien+DiceHook" ? 1 : 0))
-                {
-                    string[] before = data.Cast<object>().Select(Snapshot).ToArray();
-                    var transformed = Transform(check, original, data);
-                    var next = (IList)Activator.CreateInstance(data.GetType());
-                    foreach (object item in transformed) next.Add(item);
-                    string[] after = next.Cast<object>().Select(Snapshot).ToArray();
-                    var edits = Diff(before, after);
-                    if (edits.Count == 0) throw new InvalidDataException("合并后没有变化 " + check.Callback);
-                    Console.WriteLine($"APPLY\t{check.Callback}\t{check.Original}\t{before.Length}\t{after.Length}\t{edits.Count}");
-                    applied.Add(string.Join("\t", check.Module, check.Callback, original.MetadataToken));
-                    data = next;
-                }
-                Attach(method, sites, old, data);
+                ApplyGroup(group, original, method, sites, applied);
             }
             if (applied.Count != Checks.Length) throw new InvalidDataException("复核总数异常");
             Directory.CreateDirectory(output);
@@ -271,6 +251,32 @@ internal static partial class InspectTransforms
             Report(Path.Combine(output, "transformed.tsv"), applied);
             Console.WriteLine($"TOTAL\t{applied.Count} transformations\t{targets.Count} bodies\t{sites.Rows.Count} callbacks");
             return 0;
+        }
+
+        void ApplyGroup(IEnumerable<Check> group, MethodInfo original, MethodDefinition method, Sites sites, List<string> applied)
+        {
+            var data = (IList)read.Invoke(null, new object[]{ original });
+            var old = new Dictionary<object,(Instruction Ins, object Operand)>(ReferenceEqualityComparer.Instance);
+            if (method.Body.Instructions.Count != data.Count) throw new InvalidDataException("指令读取不一致 " + method.FullName);
+            for (int i = 0; i < data.Count; i++)
+                old.Add(data[i], (method.Body.Instructions[i], operand.GetValue(data[i])));
+            // 卢西奥需先在原生 Attr 之后插入结算，再由荆棘替换这一处 Attr。
+            // 里恩伤害骰按原声明的 Priority.Last 在其他数值修正完成后插入。
+            foreach (var check in group.OrderBy(c => c.Class == "LucioAttack+BurstDamageNumber" ? -1 :
+                c.Class == "Rien+DiceHook" ? 1 : 0))
+            {
+                string[] before = data.Cast<object>().Select(Snapshot).ToArray();
+                var transformed = Transform(check, original, data);
+                var next = (IList)Activator.CreateInstance(data.GetType());
+                foreach (object item in transformed) next.Add(item);
+                string[] after = next.Cast<object>().Select(Snapshot).ToArray();
+                var edits = Diff(before, after);
+                if (edits.Count == 0) throw new InvalidDataException("合并后没有变化 " + check.Callback);
+                Console.WriteLine($"APPLY\t{check.Callback}\t{check.Original}\t{before.Length}\t{after.Length}\t{edits.Count}");
+                applied.Add(string.Join("\t", check.Module, check.Callback, original.MetadataToken));
+                data = next;
+            }
+            Attach(method, sites, old, data);
         }
 
         void Attach(MethodDefinition method, Sites sites, Dictionary<object,(Instruction Ins, object Operand)> old, IList data)

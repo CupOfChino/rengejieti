@@ -8,7 +8,6 @@ namespace BusCombat.Gameplay
 {
     public static class GameplayResources
     {
-        private static readonly string Root = Path.Combine(BepInEx.Paths.BepInExRootPath, "BusLocal");
         private static readonly Dictionary<Assembly, Pack> Packs = new Dictionary<Assembly, Pack>();
 
         private sealed class Pack
@@ -23,7 +22,11 @@ namespace BusCombat.Gameplay
                 var id = owner.GetName().Name;
                 if (string.IsNullOrEmpty(id) || id.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
                     throw new InvalidDataException("素材包程序集名无效");
-                FileName = Path.Combine(Root, id + ".assets");
+#if BUS_WORKSHOP
+                FileName = LocalPlugins.AssetPath(id);
+#else
+                FileName = Path.Combine(BepInEx.Paths.BepInExRootPath, "BusLocal", id + ".assets");
+#endif
                 var names = new List<string>();
                 using var reader = new BinaryReader(File.OpenRead(FileName));
                 var file = reader.BaseStream;

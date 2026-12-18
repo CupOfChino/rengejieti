@@ -23,6 +23,33 @@ namespace BusBattle.StartupCheck
                 var package=await Singleton<ModuleManager>.Instance.GetModulePackage(key);
                 text+=" "+key+"="+(package!=null && package.ModuleKey==key)+"/"+(package?.Rooms?.Count??-1);
             }
+            // 在原生资源工厂就绪后验证完整接待。只生成对白数据，不进入房间或修改存档。
+            const System.Reflection.BindingFlags access=System.Reflection.BindingFlags.Static|
+                System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic;
+            var story=System.Type.GetType("ValennaBattle.ValennaPrologue, ValennaBattle",true);
+            var plot=story.GetMethod("ProloguePlot",access);
+            var rows=(System.Array)story.GetMethod("ReadPrologue",access).Invoke(null,null);
+            int voices=0;
+            foreach(var row in rows)
+            {
+                var dialog=plot.Invoke(null,new object[]{row});
+                var context=dialog.GetType().GetField("VoiceContext",access).GetValue(dialog);
+                string id=(string)context.GetType().GetField("Speaker",access).GetValue(context);
+                if(id==(string)row.GetType().GetProperty("voice",access).GetValue(row))voices++;
+            }
+            text+=" S942B="+voices+"/"+rows.Length;
+            var locked=System.Type.GetType("BusCombat.BusApi, BusCombat",true)
+                .GetMethod("IsPartnerMythicalItemLocked",access);
+            bool Fixed(int partner,int item)=>(bool)locked.Invoke(null,new object[]{partner,item});
+            text+=" partnerLocks="+(Fixed(885101,885112)&&Fixed(885300,885315)&&
+                !Fixed(885101,885315)&&!Fixed(885300,885112)&&!Fixed(885400,885410));
+            foreach(string key in new[]{"valenna_thumbs_down","valenna_and_day_passes"})
+            {
+                var audio=new AudioResourceReference{ReferenceType=(EAudioReferenceType)1,Key=key};
+                float duration=0;
+                await audio.GetResLoad(delegate(AudioClip clip){if(clip!=null)duration=clip.length;});
+                text+=" "+key+"="+(int)duration;
+            }
             return text;
         }
         string InspectData()
@@ -38,6 +65,7 @@ namespace BusBattle.StartupCheck
             }
             return " partners="+(resources.PartnerFactory.Find(886101)!=null)+","+(resources.PartnerFactory.Find(885101)!=null)+
                 " bosses="+(resources.CharaFactory.Find(886301)!=null)+","+(resources.CharaFactory.Find(885201)!=null)+
+                " guide="+(resources.CharaFactory.Find(885400)!=null)+" guideModel="+(resources.RoleModelFactory.Find("vergilius_guide")!=null)+
                 " modules="+(list?.Count??-1)+" roof="+rien+" valenna="+val+" "+GameEvents.GameplayStatus();
         }
         public void Start(BattleContacts contacts)

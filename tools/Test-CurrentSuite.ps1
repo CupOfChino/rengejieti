@@ -55,7 +55,7 @@ foreach($name in $names.Keys){
     }
     $built[$name]=$proof.Binary
 }
-& "$PSScriptRoot/Test-CurrentHooks.ps1" -Game $Game -Core $Core -HotfixRoot $HotfixRoot
+& "$PSScriptRoot/Test-CurrentHooks.ps1" -Game $Game -Core $Core -HotfixRoot $HotfixRoot -UnityApi $UnityApi
 if($LASTEXITCODE){throw '声明式补丁未通过'}
 $flowArgs=if($HotfixRoot){@('-HotfixRoot',$HotfixRoot)}
 & "$PSHOME/pwsh.exe" -NoProfile -File "$PSScriptRoot/Test-CurrentFlow.ps1" -Game $Game -Core $Core @flowArgs
@@ -64,7 +64,7 @@ $resolver=[Mono.Cecil.DefaultAssemblyResolver]::new()
 $reader=[Mono.Cecil.ReaderParameters]::new()
 $reader.AssemblyResolver=$resolver
 $register=$resolver.GetType().GetMethod('RegisterAssembly',[Reflection.BindingFlags]'Instance,NonPublic,Public')
-$managed="$Game/Depersonalization-Release_BackUpThisFolder_ButDontShipItWithYourGame/Managed"
+$managed=& "$repo/mods/巴士战斗框架/IL2CPP/Resolve-GameReferences.ps1" -Game $Game -UnityApi $UnityApi
 try{
 $resolver.AddSearchDirectory($Core)
 $resolver.AddSearchDirectory($managed)

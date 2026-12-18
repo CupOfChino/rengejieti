@@ -27,6 +27,26 @@ namespace BusCombat
             internal bool Matches(BattleSkillData value) => value != null && ReferenceEquals(value, Skill);
         }
         internal readonly Card[] Slots;
+#if DEP_CURRENT
+        // 仅在这一幕保存经真实选牌确认的关联。两个同名牌可以占用不同的行动槽。
+        private readonly Dictionary<int,Card> selected = new();
+        internal void BindSlot(int slot,BattleSkillData skill)
+        {
+            if(slot<0)return;
+            int index=SlotOf(skill);
+            if(index<0) selected.Remove(slot);
+            else selected[slot]=Slots[index];
+        }
+        internal int ResolveSlot(int slot,BattleSkillData actual)
+        {
+            int exact=SlotOf(actual);
+            if(exact>=0 || actual==null || slot<0 || !selected.TryGetValue(slot,out var card))return exact;
+            var original=card.Skill;
+            if(original==null || string.IsNullOrEmpty(original.SourceKey) || original.Id!=actual.Id ||
+                original.SourceKey!=actual.SourceKey || original.RoleKey!=actual.RoleKey)return -1;
+            return Array.IndexOf(Slots,card);
+        }
+#endif
         public int Count => Slots.Length;
         /// 同名技能可占不同手牌位，按实例识别本回合标记。
         public int SlotOf(BattleSkillData skill) => Array.FindIndex(Slots, card => card?.Matches(skill) == true);
@@ -50,6 +70,9 @@ namespace BusCombat
         {
             if (_round == round) return;
             _round = round;
+#if DEP_CURRENT
+            selected.Clear();
+#endif
             for (int i = 0; i < Count; i++)
             {
                 if (Slots[i] != null && !Slots[i].Spent) continue;
@@ -186,20 +209,32 @@ namespace BusCombat
             private static void Prefix(BattleFightContent __instance) => Battles.Remove(__instance);
         }
 
-        [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.TriggeOptionEffect),
 #if DEP_CURRENT
-            new[] { typeof(EBattleSkillTrigger), typeof(ParamTransmitionData), typeof(DiceResultData) })]
+        // 125 的三参入口转到五参。保留原入口，五参覆盖未经过外层的执行路径。
+        [HarmonyPatch(typeof(BattleActiveBehaviorData), "TriggerHandOptionEffect")]
 #else
+        [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.TriggeOptionEffect),
             new[] { typeof(EBattleSkillTrigger), typeof(ParamTransmitionData) })]
 #endif
         private static class PlayCard
         {
-            private static void Prefix(BattleActiveBehaviorData __instance, EBattleSkillTrigger __0)
+            internal static void Prefix(BattleActiveBehaviorData __instance, EBattleSkillTrigger __0)
             {
                 if (__0 != EBattleSkillTrigger.ActionStart || __instance.ActionType != EBattleActionType.Attack ||
                     __instance.BattleSkillData == null) return;
                 var hand = Get(__instance.Self);
-                if (hand != null) hand.Spend(Array.FindIndex(hand.Slots, c => c.Matches(__instance.BattleSkillData)));
+                if (hand == null) return;
+#if DEP_CURRENT
+                var skill=__instance.BattleSkillData;
+                int slot=ActionSlot(__instance);
+                int index=hand.ResolveSlot(slot,skill);
+                if (index>=0 && hand.IsSpent(index))return;
+                bool spent=hand.Spend(index);
+                if (reports++<24)
+                    UnityEngine.Debug.Log($"[BusHand] ActionStart 技能 {skill.Id} 行动槽 {slot} 手牌 {index} 原引用 {hand.SlotOf(skill)>=0} 本次消耗 {spent}");
+#else
+                hand.Spend(hand.SlotOf(__instance.BattleSkillData));
+#endif
             }
         }
         private static bool InSlot(BattleRole actor, HandState.Card card, bool exceptEditing)
@@ -210,10 +245,25 @@ namespace BusCombat
             {
                 var slot = BusActionWarning.GetSlotData?.Invoke(actor, i);
                 if (slot != null && (!exceptEditing || slot != actor.CurrentBehaviourData) &&
-                    slot.ActionType == EBattleActionType.Attack && card.Matches(slot.BattleSkillData) && !slot.ActionFinish) return true;
+                    slot.ActionType == EBattleActionType.Attack && !slot.ActionFinish &&
+                    Matches(actor,card,slot,i)) return true;
             }
             return !exceptEditing && actor.CurrentBehaviourData?.ActionType == EBattleActionType.Attack &&
-                card.Matches(actor.CurrentBehaviourData.BattleSkillData) && !actor.CurrentBehaviourData.ActionFinish;
+                !actor.CurrentBehaviourData.ActionFinish && Matches(actor,card,actor.CurrentBehaviourData,-1);
+        }
+        static bool Matches(BattleRole actor,HandState.Card card,BattleActiveBehaviorData action,int slot)
+        {
+            var skill=action.BattleSkillData;
+            if (card.Matches(skill)) return true;
+#if DEP_CURRENT
+            var hand=Get(actor);
+            if(hand!=null && skill!=null)
+            {
+                int index=hand.ResolveSlot(slot>=0?slot:ActionSlot(action),skill);
+                return index>=0 && ReferenceEquals(card,hand.Slots[index]);
+            }
+#endif
+            return false;
         }
 
         internal static bool ShowCards(List<SkillInfoElementData> options, BattleRole actor)
@@ -272,6 +322,61 @@ namespace BusCombat
         private static readonly ConditionalWeakTable<SkillInfoElementData, BattleSkillData> MenuCards = new();
         private static readonly ConditionalWeakTable<BattleSkillSelectElement, BattleSkillData> ButtonCards = new();
         private static readonly AsyncLocal<BattleSkillData> SelectingCard = new();
+        static int reports;
+        // 诊断只包围同步分发栈。异步 Task 返回后即退栈，不跨帧保留角色或行动。
+        static int moduleDepth, startDepth, moduleCalls, moduleInner, startCalls, startInner;
+        [HarmonyPatch(typeof(GameNetRoleTrigger),nameof(GameNetRoleTrigger.EnterModule))]
+        static class ModuleEntry
+        {
+            static void Prefix()
+            {
+                moduleDepth++;
+                if (++moduleCalls<=8) UnityEngine.Debug.Log($"[BusFlow] EnterModule 外层 {moduleCalls}");
+            }
+            static void Finalizer() => moduleDepth=Math.Max(0,moduleDepth-1);
+        }
+        [HarmonyPatch(typeof(GameNetRoleTriggerDispatcher),"TriggerEnterModuleFlow")]
+        static class ModuleDispatch
+        {
+            static void Prefix()
+            {
+                if (++moduleInner<=8) UnityEngine.Debug.Log($"[BusFlow] TriggerEnterModuleFlow 内层 {moduleInner}，外层在栈 {moduleDepth>0}");
+            }
+        }
+        [HarmonyPatch(typeof(BattleActiveBehaviorData),nameof(BattleActiveBehaviorData.TriggeOptionEffect),
+            new[] {typeof(EBattleSkillTrigger),typeof(ParamTransmitionData),typeof(DiceResultData)})]
+        static class ActionEntry
+        {
+            static void Prefix(BattleActiveBehaviorData __instance,EBattleSkillTrigger __0)
+            {
+                if (__0!=EBattleSkillTrigger.ActionStart)return;
+                startDepth++;
+                if (++startCalls<=16)UnityEngine.Debug.Log($"[BusFlow] TriggeOptionEffect 外层 {startCalls}，枚举 {(int)__0}");
+                PlayCard.Prefix(__instance,__0);
+            }
+            static void Finalizer(EBattleSkillTrigger __0)
+            {
+                if (__0==EBattleSkillTrigger.ActionStart)startDepth=Math.Max(0,startDepth-1);
+            }
+        }
+        [HarmonyPatch(typeof(BattleActiveBehaviorData),"TriggerHandOptionEffect")]
+        static class ActionDispatch
+        {
+            static void Prefix(EBattleSkillTrigger __0)
+            {
+                if (__0==EBattleSkillTrigger.ActionStart && ++startInner<=16)
+                    UnityEngine.Debug.Log($"[BusFlow] TriggerHandOptionEffect 内层 {startInner}，枚举 {(int)__0}，外层在栈 {startDepth>0}");
+            }
+        }
+        static int ActionSlot(BattleActiveBehaviorData action)
+        {
+            var actor=action?.Self;
+            if (actor==null)return -1;
+            int count=BusActionWarning.GetSlotCount?.Invoke(actor)??1;
+            for(int i=0;i<count;i++)
+                if(ReferenceEquals(BusActionWarning.GetSlotData?.Invoke(actor,i),action))return i;
+            return count==1 && ReferenceEquals(actor.CurrentBehaviourData,action)?0:-1;
+        }
 
         private static bool IsSource(BattleSkillData skill, BattleSkillData card) =>
             skill != null && card != null && skill.Id == card.Id &&
@@ -326,12 +431,46 @@ namespace BusCombat
             new[] { typeof(string), typeof(BattleSkillData), typeof(Func<bool>) })]
         private static class EquipCard
         {
-            private static void Prefix(BattleActiveBehaviorData __instance, string __0, ref BattleSkillData __1)
+            private static void Prefix(BattleActiveBehaviorData __instance, string __0, ref BattleSkillData __1,
+                out BattleSkillData __state)
             {
+                __state=null;
+                if (CoreHelper.IsInNetworkWorld)return;
                 var card = SelectingCard.Value;
-                if (__1 == null && card != null && card.SourceKey == __0 && card.RoleKey == __instance.Key &&
-                    !CoreHelper.IsInNetworkWorld && Get(__instance.Self)?.SlotOf(card) >= 0)
+                if (card != null && (__1 == null || IsSource(__1,card)) && card.SourceKey == __0 && card.RoleKey == __instance.Key &&
+                    Get(__instance.Self)?.SlotOf(card) >= 0)
                     __1 = card; // 由原生 TemporarySkillData 完成挂载、撤销、选目标与结算
+                if (__1==null || __1.SourceKey!=__0)return;
+                // 应用选牌快照时原版先卸下旧技能，须在该步骤之前取出已经确认的牌。
+                var hand=Get(__instance.Self);
+                if(hand==null)return;
+                int index=hand.ResolveSlot(ActionSlot(__instance),__1);
+                if(index>=0)__state=hand.Slots[index].Skill;
+            }
+            private static void Postfix(BattleActiveBehaviorData __instance,BattleSkillData __1,Task __result,BattleSkillData __state)
+            {
+                if (__state==null || __result==null || CoreHelper.IsInNetworkWorld)return;
+                var hand=Get(__instance.Self);
+                if(hand==null || hand.SlotOf(__state)<0)return;
+                _=Remember(__result,__instance,hand,__1,__state);
+            }
+            static async Task Remember(Task equip,BattleActiveBehaviorData action,HandState hand,BattleSkillData applied,BattleSkillData card)
+            {
+                try { await equip; }
+                catch { return; } // 保持原任务的失败和取消语义
+                if (!CoreHelper.IsInNetworkWorld && ReferenceEquals(action.TemporarySkillData,applied) &&
+                    ReferenceEquals(Get(action.Self),hand))hand.BindSlot(ActionSlot(action),card);
+            }
+        }
+        [HarmonyPatch(typeof(BattleActiveBehaviorData),nameof(BattleActiveBehaviorData.UnEquipSkill))]
+        private static class CancelCard
+        {
+            private static void Prefix(BattleActiveBehaviorData __instance)
+            {
+                if (!CoreHelper.IsInNetworkWorld && __instance.Self is BattleRole role &&
+                    BattleHelper.FightContent is BattleFightContent fight &&
+                    Battles.TryGetValue(fight,out var hands) && hands.TryGetValue(role,out var entry))
+                    entry.Hand.BindSlot(ActionSlot(__instance),null);
             }
         }
 #endif

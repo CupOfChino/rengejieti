@@ -77,6 +77,8 @@
         <label class="check"><input type="checkbox" id="loop" checked> 循环</label>
         <label class="check"><input type="checkbox" id="guides" checked> 挂点</label>
         <label class="check"><input type="checkbox" id="stage-grid" checked> 网格</label>
+        <label class="check" id="vg-heart-control" style="display:none"><input type="checkbox" id="vg-heart" title="随角色常驻，不写入技能分镜"> 心</label>
+        <label class="check" id="vg-ring-control" style="display:none"><input type="checkbox" id="vg-ring" title="预览金环在短剑与脚之间切换，实际生效条件由技能决定"> 望</label>
         <label class="check" id="camera-control" style="display:none"><input type="checkbox" id="stage-camera" checked> 预览运镜</label>
         <label class="check">背景 <input type="color" id="stage-background" value="#17201e" aria-label="舞台背景色"></label>
         <button id="review" type="button">保存检查图</button>
@@ -110,6 +112,13 @@
               <option value="885304">解鹿</option>
               <option value="885305">以剑锋测量</option>
               <option value="885306">我将守护</option>
+            </optgroup>
+            <optgroup label="维吉里乌斯（常态）">
+              <option value="885401">烧灼穿刺</option>
+              <option value="885402">灼热切割</option>
+              <option value="885403">追随流向</option>
+              <option value="885404">我将开拓道路</option>
+              <option value="885405">闭嘴</option>
             </optgroup>
           </select>
           <button id="sound-load-skill" type="button" disabled>载入技能配置</button>

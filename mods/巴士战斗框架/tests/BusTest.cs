@@ -75,11 +75,17 @@ public class BusTest : BaseUnityPlugin
             Note("数值通过 "+tested);
             var reg = new BusProfile();
             reg.Skills[42]=3; reg.Traits[42]=2;
+            reg.LockPartnerMythicalItem(7, 81);
+            reg.LockPartnerMythicalItem(7, 82);
             var deck = new Deck().Add(1,4).Add(2,3).Add(3,2);
             reg.Hands[7]=deck;
             using (BusApi.Register("test", reg))
             {
                 reg.Skills.Clear();
+                reg.LockPartnerMythicalItem(7, 83);
+                Assert(BusApi.IsPartnerMythicalItemLocked(7, 81) && BusApi.IsPartnerMythicalItemLocked(7, 82)
+                    && !BusApi.IsPartnerMythicalItemLocked(8, 81) && !BusApi.IsPartnerMythicalItemLocked(7, 83),
+                    "伙伴固定投影按角色和物品配对，并在注册时复制");
                 Assert(BusApi.SkillLevel(42)==3 && BusApi.TraitLevel(42)==2,"配置快照");
                 var bad=new BusProfile();
                 bad.Skills[96]=2; bad.Traits[42]=3;
@@ -88,6 +94,7 @@ public class BusTest : BaseUnityPlugin
                 Assert(refused && BusApi.SkillLevel(96)==0, "原子拒绝重复 ID");
             }
             Assert(BusApi.SkillLevel(42)==0 && BusApi.TraitLevel(42)==0,"注销");
+            Assert(!BusApi.IsPartnerMythicalItemLocked(7, 81),"注销伙伴固定投影");
             var hand=new HandState(deck,123);
             var cards=new List<int>();
             for(int i=1;i<=3;i++){

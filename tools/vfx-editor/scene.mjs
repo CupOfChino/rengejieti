@@ -32,6 +32,13 @@ for(const id of [885121,885124,885125,885126,885127,885128])actionLabel['valenna
 Object.assign(actionLabel,{lucio_pose_idle:'站姿',lucio_pose_move:'冲步',lucio_pose_gud:'架刀',lucio_duel_ready:'解鹿蓄势'});
 
 export const modelFor = (project,side) => side==='right' ? project.rightModel : project.model;
+Object.assign(actionLabel,{
+  vg_run:'冲步',vg_pull:'屈臂收剑',vg_thrust:'直刺',vg_sting:'贯刺残影',vg_stab:'短刺',vg_point:'平举剑尖',
+  vg_reverse:'反手压剑',vg_trail:'回身挑刃',vg_recoil:'反手收势',vg_draw:'垂剑',vg_set:'横持蓄势',
+  vg_break:'折刃回切',vg_high:'高举短剑',vg_edge:'斜向斩',vg_waist:'收至腰侧',vg_lift:'扬刃',
+  vg_lunge:'踏步穿刺',vg_rush:'突刺前冲',vg_brace:'俯身蓄力',vg_wind:'起脚',vg_boot:'踢击定势',
+  vg_heel:'踢出',vg_raise:'举剑过顶',vg_sink:'压身回斩',vg_dive:'下沉突进'
+});
 export const actorClip = (model, action) => Object.hasOwn(model?.clips??{},action) ? model.clips[action] : model;
 export const actorCues = actor => [actor,...(actor.cues??[])];
 
@@ -201,7 +208,7 @@ export function stageAnchors(project, side) {
 export function sceneDuration(project, assetFor) {
   const fractureEnd=project.stage?.fracture?.end??0;
   if(project.lucio)return Math.max(fractureEnd,project.lucio.length/lucioFramesPerSecond(project.lucio),...project.layers.map(layer=>layer.start+layer.duration));
-  let length=Math.max(project.duration??0,fractureEnd,previewDuration(project,assetFor(project.model)));
+  let length=Math.max(project.duration??0,project.targetSteps?.at(-1)?.at??0,fractureEnd,previewDuration(project,assetFor(project.model)));
   for(const side of sides){
     const model=assetFor(modelFor(project,side));
     if(!model)continue;
@@ -261,7 +268,7 @@ export function busStep(steps,t) {
     const u=b.snap?0:Math.max(0,Math.min(1,(t-a.at)/(b.at-a.at)));
     const f=u*u*(3-2*u);
     const between=k=>a[k]+(b[k]-a[k])*f;
-    return {...a,reach:between('reach'),x:between('x'),y:between('y')};
+    return {...a,reach:(a.reach??0)+((b.reach??0)-(a.reach??0))*f,x:between('x'),y:between('y')};
   }
   return a;
 }
@@ -274,6 +281,11 @@ export function scenePlacements(project,time,idleTime,{assetFor,layoutActor}) {
   if(step){
     const dx=(positions.right.feet.x-positions.left.feet.x)*step.reach+step.x;
     for(const point of Object.values(positions.left)){point.x+=dx;point.y-=step.y;}
+  }
+  // 先按起始站位解算出招方，随后单独移动目标，避免击退把攻击者一起带走。
+  if(!project.lucio && project.targetSteps?.length){
+    const target=busStep(project.targetSteps,time);
+    for(const p of Object.values(positions.right)){p.x+=target.x;p.y-=target.y;}
   }
   if(project.lucio){
     const models=sides.map(side=>assetFor(modelFor(project,side)));
@@ -362,7 +374,14 @@ export function drawScene(context,project,time,idleTime,{assetFor,imageFor,drawA
     }
     context.stroke();
   }
-  const paintLayer=layer=>drawLayer(context,layer,time,assetFor(layer.asset),imageFor,positions[layer.side??'center']);
+  const paintLayer=layer=>{
+    const asset=assetFor(layer.asset);
+    const origin=positions[layer.side??'center'];
+    if(asset?.grounded&&layer.side==='right'&&project.targetSteps?.length){
+      const ground=stageAnchors(project,'right').feet.y;
+      drawLayer(context,layer,time,asset,imageFor,{...origin,feet:{x:origin.feet.x,y:ground}});
+    }else drawLayer(context,layer,time,asset,imageFor,origin);
+  };
   for(const layer of project.layers)if(layer.behind)paintLayer(layer);
   if(motion){
     for(const [side,feet] of [...characters.map(side=>[side,positions[side].feet]),...extraTargets.map(feet=>['right',feet])]){

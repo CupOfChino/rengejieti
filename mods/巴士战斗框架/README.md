@@ -1,6 +1,12 @@
 # 巴士战斗框架
 
-正式版开发与加载验证请先看[统一入口](IL2CPP/README.md)。以下为旧版使用说明。
+## 4.0.1 工坊版
+
+Windows 单机玩家先订阅 [DepModLoader](https://steamcommunity.com/sharedfiles/filedetails/?id=3857858378)，退出游戏，在该前置的目录运行一次 `一键安装前置_Install.bat`。之后订阅并启用巴士战斗框架和想玩的角色或功能，重启游戏即可。框架可独立使用。Steam 验证文件或更新游戏可能会还原入口。游戏根目录的 `DepMods/DepModLoader.log` 应能看到 `BusCombat.Loader.dll`。如果游戏代码更新后提示不匹配，请等待兼容更新。
+
+里恩完整拆火功能还需多行动槽。战前原声按需读取同一 Steam 库里玩家已安装的《边狱巴士》。瓦伦希娜需要同时订阅自定义心和自定义播放战斗背景和 BGM。仅使用伙伴时多行动槽可选，完整接待和直接接待均需[多行动槽 3813306323](https://steamcommunity.com/sharedfiles/filedetails/?id=3813306323)。玩家不需要编辑器或解包工具，作者读取原版打包帧时请自备解包工具。
+
+开发仓库中的构建和测试入口见 `IL2CPP/Workshop/README.md`。以下内容仅用于旧版开发参考。
 
 ## 旧版 0.2.1
 

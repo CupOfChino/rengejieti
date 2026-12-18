@@ -295,7 +295,7 @@ internal static class BuildCallSites
             a.AttributeType.FullName == "System.Runtime.CompilerServices.IsByRefLikeAttribute");
     }
 
-    sealed class CallSites
+    internal sealed class CallSites
     {
         readonly TypeReference obj, array, boolean;
         readonly GenericInstanceType callback;

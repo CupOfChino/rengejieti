@@ -80,17 +80,17 @@ function demo(){
  return p
 }
 function layer(asset){return {asset:asset.id,name:asset.label,side:'left',anchor:'body',motion:'still',size:190,x:0,y:0,angle:0,travelX:0,travelY:0,turn:0,motionTime:0,start:at,duration:.4,opacity:1,playbackRate:1,scaleX:1,scaleY:1,flipX:false,flipY:false,behind:false}}
-function sample(t){
+function sample(t,track=project.steps){
  let a={at:0,reach:0,x:0,y:0,face:1};
- for(const b of project.steps){
+ for(const b of track){
   if(b.at<=t+.00001){a=b;continue}
   const f=b.snap?0:ease(clamp((t-a.at)/(b.at-a.at)));
-  return {...a,reach:lerp(a.reach,b.reach,f),x:lerp(a.x,b.x,f),y:lerp(a.y,b.y,f)}
+  return {...a,reach:lerp(a.reach??0,b.reach??0,f),x:lerp(a.x,b.x,f),y:lerp(a.y,b.y,f)}
  }
  return a
 }
 function points(){
- const a=sample(at),origins={left:[172+320*a.reach+a.x,369-a.y],right:[492,369],center:[332,369]};
+ const a=sample(at),b=sample(at,project.targetSteps??[]),origins={left:[172+320*a.reach+a.x,369-a.y],right:[492+b.x,369-b.y],center:[332,369]};
  return Object.fromEntries(Object.entries(origins).map(([side,[x,y]])=>[side,{feet:{x,y},body:{x,y:y-93},head:{x,y:y-184}}]))
 }
 function actor(index,{x,y},face){
@@ -127,7 +127,7 @@ const fieldList=[
  ['start','起始秒'],['duration','持续秒'],['x','右移'],['y','上移'],['size','尺寸'],['angle','角度'],['scaleX','横比'],['scaleY','纵比'],['opacity','透明度'],['playbackRate','帧速比'],
  ['motion','动态',presets],['motionTime','运动秒'],['travelX','横移量'],['travelY','纵移量'],['turn','转动量'],['behind','放后景','checkbox'],['flipX','左右翻转','checkbox'],['flipY','上下翻转','checkbox']];
 const moveFields=[['at','时间秒'],['reach','路程'],['x','右移'],['y','上移'],['face','朝向',{'1':'向前','-1':'回身'}],['snap','瞬移','checkbox'],['action','动作键','text']];
-function bounds(){return Math.max(.1,...project.steps.map(s=>s.at),...project.hits,...project.layers.map(l=>round(l.start+l.duration)))}
+function bounds(){return Math.max(.1,project.targetSteps?.at(-1)?.at??0,...project.steps.map(s=>s.at),...project.hits,...project.layers.map(l=>round(l.start+l.duration)))}
 function inputPanel(el,target,fields){
  const pane=$(el);pane.replaceChildren();if(!target)return;
  for(const [id,title,type] of fields){
@@ -169,6 +169,7 @@ function load(p){
  if(p.layers.some(l=>!p.imported.some(f=>f.id===l.asset)))info.push('有外部贴图缺失，游戏需由 SpriteFor 提供。');
  if(p.layers.some(l=>!['feet','body','head'].includes(l.anchor)))throw Error('请先在原编辑器将专用锚点改为脚边、身体或头顶。');
  if(!Array.isArray(p.steps)||!Array.isArray(p.hits)||p.steps.some((s,i)=>!Number.isFinite(s.at)||s.at<0||i&&s.at<=p.steps[i-1].at))throw Error('请检查位移关键帧时间。');
+ if(p.targetSteps!==undefined&&(!Array.isArray(p.targetSteps)||p.targetSteps.some((k,i)=>!k||![k.at,k.x,k.y].every(Number.isFinite)||k.at<0||(i&&k.at<=p.targetSteps[i-1].at))))throw Error('请检查受击方位移。');
  p.steps=p.steps.map(s=>({x:0,y:0,reach:0,face:1,snap:false,action:'',...s}));
  if(!p.steps.length)p.steps.push({at:0,x:0,y:0,reach:0,face:1,snap:false,action:'idle'});
  project=p;images.clear();at=0;playing=false;dirty=false;key=pick=0;project.duration=Math.max(p.duration||0,bounds());note(info.join(' ')||'素材留在本机，保存工程会下载一个新文件。');seek(0);refresh()

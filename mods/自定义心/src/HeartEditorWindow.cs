@@ -193,7 +193,9 @@ namespace XinEditor
 
             // 兜底：把还没换过来的固定标签再过一遍（英文环境）
             XinText.LocalizeTree(go.transform);
+#if !BUS_GAMEPLAY
             StartCoroutine(WarmUpEffectDropdowns());
+#endif
         }
 
         /// <summary>
@@ -514,6 +516,9 @@ namespace XinEditor
             try
             {
                 SuppressNavigation();
+#if BUS_GAMEPLAY
+                StatusRows.Step();
+#endif
                 if (Input.GetKeyDown(KeyCode.Escape))
                 {
                     if (_visualWindow != null && _visualWindow.IsOpen) _visualWindow.HandleEscape();

@@ -9,8 +9,9 @@ $repo=(Get-Item -LiteralPath $base).Parent.Parent.FullName
 $work="$base/temp/可直接删除/输入测试-$([guid]::NewGuid().ToString('N').Substring(0,8))"
 [void][IO.Directory]::CreateDirectory($work)
 $sdk="$repo/tools-external/dotnet"
-$src="$Game/Depersonalization-Release_Data/StreamingAssets/HotfixBaseline/pc/Project.Scripts.Runtime.dll.bytes"
-$refs="$Game/Depersonalization-Release_BackUpThisFolder_ButDontShipItWithYourGame/Managed"
+$code=& "$base/IL2CPP/Resolve-GameCode.ps1" -Game $Game
+$src="$code/Project.Scripts.Runtime.dll.bytes"
+$refs=& "$base/IL2CPP/Resolve-GameReferences.ps1" -Game $Game
 Copy-Item -LiteralPath "$Overlay/BepInEx/core/Mono.Cecil.dll" -Destination $work
 $opts=@('-nologo','-target:exe','-nostdlib+','-langversion:latest','-optimize+','-parallel-',"-out:$work/WindowInput.dll","-r:$work/Mono.Cecil.dll")
 $opts+=@(Get-ChildItem -LiteralPath "$sdk/packs/Microsoft.NETCore.App.Ref/8.0.31/ref/net8.0" -File -Filter '*.dll'|ForEach-Object {"-r:$($_.FullName)"})

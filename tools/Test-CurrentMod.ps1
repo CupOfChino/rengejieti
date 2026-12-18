@@ -18,7 +18,7 @@ if(!$names[$Mod]){throw "未找到模组 $Mod"}
 $dir=Join-Path $mods $Mod
 $resolveCode="$mods/巴士战斗框架/IL2CPP/Resolve-GameCode.ps1"
 $hot=& $resolveCode -Game $Game -HotfixRoot $HotfixRoot
-$editor="$Game/Depersonalization-Release_BackUpThisFolder_ButDontShipItWithYourGame/Managed"
+$editor=& "$mods/巴士战斗框架/IL2CPP/Resolve-GameReferences.ps1" -Game $Game -UnityApi $UnityApi
 $sdk="$repo/tools-external/dotnet"
 if(!$UnityApi -and (Test-Path -LiteralPath "$editor/netstandard.dll")){$UnityApi=$editor}
 if(!$UnityApi){
@@ -101,7 +101,7 @@ try{
   [IO.File]::Copy("$stage/$assembly","$job/$assembly",$true)
   $record=[ordered]@{Mod=$Mod;Game=$gameAssemblies['Project.Scripts.Runtime'];GameAssemblies=$gameAssemblies
    Binary=(Get-FileHash -LiteralPath "$job/$assembly").Hash;Source=@{}}
-  foreach($inputFile in @($sources.FullName)+@("$PSScriptRoot/CurrentGame.cs",$PSCommandPath,$resolveCode)){
+  foreach($inputFile in @($sources.FullName)+@("$PSScriptRoot/CurrentGame.cs",$PSCommandPath,$resolveCode,"$mods/巴士战斗框架/IL2CPP/Resolve-GameReferences.ps1")){
    $record.Source[[IO.Path]::GetRelativePath($repo,$inputFile)]=(Get-FileHash -LiteralPath $inputFile).Hash
   }
   $record.Dependencies=$dependencyHashes

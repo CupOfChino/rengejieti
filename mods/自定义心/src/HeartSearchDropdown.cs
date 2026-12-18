@@ -32,6 +32,9 @@ namespace XinEditor
         private readonly List<HeartBuffChoice> _options;
         private readonly List<Button> _items = new List<Button>();
         private readonly float _width;
+#if BUS_GAMEPLAY
+        private readonly StatusRows statusRows;
+#endif
 
         private int _index;
         private string _filter = "";
@@ -132,6 +135,20 @@ namespace XinEditor
             _scroll.verticalNormalizedPosition = 1f;
             _scroll.onValueChanged.AddListener(delegate { _preview.ListScrolled(_listRt); });
 
+#if BUS_GAMEPLAY
+            if (_preview!=null)
+                statusRows=new StatusRows(_listRt,_scroll,_preview,_getPreview,MaxVisibleItems,_width,
+                    ()=>_options.ConvertAll(o=>new StatusRows.Choice(o.Value,o.Label)).ToArray(),
+                    (value,label)=>{
+                        int index=_options.FindIndex(o=>o.Value==value);
+                        if(index<0)
+                        {
+                            index=_options.Count;
+                            _options.Add(new HeartBuffChoice(label,value));
+                        }
+                        Pick(index);
+                    });
+#endif
             _listRoot.SetActive(false);
         }
 
@@ -164,12 +181,14 @@ namespace XinEditor
                 }
             }
             _options.Add(new HeartBuffChoice(label, value));
+#if !BUS_GAMEPLAY
             if (_builtCount >= _options.Count - 1)
             {
                 AppendItem(_options.Count - 1);
                 _builtCount = _options.Count;
                 _built = true;
             }
+#endif
             SetIndex(_options.Count - 1, false);
         }
 
@@ -250,6 +269,9 @@ namespace XinEditor
 
         private void EnsureBuilt()
         {
+#if BUS_GAMEPLAY
+            if(statusRows!=null)return;
+#endif
             if (_built)
             {
                 return;
@@ -259,6 +281,9 @@ namespace XinEditor
 
         private void LayoutItems()
         {
+#if BUS_GAMEPLAY
+            if(statusRows!=null) { statusRows.Filter(_filter); return; }
+#endif
             if (!_built)
             {
                 return;
@@ -329,6 +354,9 @@ namespace XinEditor
 
         private void Close()
         {
+#if BUS_GAMEPLAY
+            statusRows?.Close();
+#endif
             _preview.ClearList(_listRt);
             _listRoot.SetActive(false);
             try

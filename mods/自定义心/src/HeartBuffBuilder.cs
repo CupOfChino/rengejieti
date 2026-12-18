@@ -656,9 +656,11 @@ namespace XinEditor
             }
             if (!HeartBuffCatalog.ValidateBuff(buffId))
             {
-                // 可能只是还没读进内存（游戏本体状态是按需加载的），补读一次再判断。
+#if !BUS_GAMEPLAY
+                // 旧版的按号查询不能补读文件，4.0.1 GetConfig(int) 已会按文件名补读。
                 HeartBuffCatalog.LoadAllBuffsNow();
                 if (!HeartBuffCatalog.ValidateBuff(buffId))
+#endif
                 {
                     XinEditorPlugin.LogError("心效果 " + (index + 1) + " 要施加的状态不存在或是运行时状态，已跳过：" + buffId);
                     return 0;

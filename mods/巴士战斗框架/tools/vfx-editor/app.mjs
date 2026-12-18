@@ -19,7 +19,7 @@ let projectLoads=0;
 let loadRequest=0;
 
 const status=text=>{byId('status').textContent=text;};
-const sounds=audioTrack({byId,currentTime:()=>time,preciseTime:()=>!!project.lucio,status,onEdit:(changed=true)=>{
+const sounds=audioTrack({byId,currentTime:()=>time,preciseTime:()=>!!project.lucio||!!project.targetSteps?.length,status,onEdit:(changed=true)=>{
   if(changed)dirty=true;
   renderTimes();
   syncTransport();
@@ -95,7 +95,7 @@ function updateMaterials() {
   for(const item of assets.values()){
     if(item.kind==='model'){
       models.push(item);
-      if(!item.id.startsWith('lucio-editor-')&&(!defaultModel||item.label==='茉莉'))defaultModel=item.id;
+      if(item.id!=='vergilius-editor-model'&&!item.id.startsWith('lucio-editor-')&&(!defaultModel||item.label==='茉莉'))defaultModel=item.id;
     }else sources.add(item.source);
   }
   source.replaceChildren(option('','所有来源'),...[...sources].map(name=>option(name,name)));
@@ -145,7 +145,8 @@ function renderTimes(){
   const actions=sides.filter(side=>modelFor(project,side)).flatMap(side=>
     actorCues(project.actors[side]).filter(cue=>cue.action!=='hidden'&&cue.action!=='idle'&&!(project.lucio&&cue.hold!==undefined))
       .map(cue=>({at:cue.at,label:describeAction(cue.action)})));
-  const contacts=(project.lucio?.contacts??[]).map(([frame],index)=>({at:frame/fps,label:'第 '+(index+1)+' 段命中'}));
+  const hits=project.lucio?project.lucio.contacts.map(([frame])=>frame/fps):project.hits??[];
+  const contacts=hits.map((at,index)=>({at,label:'第 '+(index+1)+' 段命中'}));
   const keys=project.stage.camera?.keys??[];
   const camera=keys.flatMap((key,index)=>key.focus!==undefined&&key.zoom>1&&keys[index-1]?.zoom===1?
     [{at:key.at,label:key.zoom.toFixed(2)+'× 特写'}]:[]);
@@ -153,7 +154,7 @@ function renderTimes(){
     at:cue.at,end:cue.at+sounds.durationFor(cue),label:sounds.labelFor(cue.sound)
   }));
   byId('skill-timing').hidden=!actions.length&&!audio.length&&!camera.length;
-  byId('contact-timing').hidden=!project.lucio;
+  byId('contact-timing').hidden=!contacts.length;
   byId('camera-timing').hidden=!camera.length;
   byId('skill-duration').textContent='动作分镜 '+sceneDuration(project,assetFor).toFixed(2)+' 秒'+
     (project.lucio?' · '+project.lucio.length+' 帧 · 原片 30 fps × '+lucioRate(project.lucio):'');
@@ -211,7 +212,7 @@ function syncTransport(resetAudio=false) {
   const total=previewLength();
   time=Math.min(time,total);
   byId('seek').max=total;
-  byId('seek').step=project.lucio?'any':'0.01';
+  byId('seek').step=project.lucio||project.targetSteps?.length?'any':'0.01';
   byId('seek').value=time;
   byId('clock').value=time.toFixed(2)+' / '+total.toFixed(2)+' 秒'+
     (project.lucio?' · 第 '+Math.min(project.lucio.length,Math.floor(time*lucioFramesPerSecond(project.lucio)+1e-6))+' 帧':'');
@@ -221,9 +222,22 @@ function syncTransport(resetAudio=false) {
 function seekTo(next){
   sounds.stopAudition();
   newAudioPass=next===0;
-  time=next;modelTime=time;playing=false;syncTransport();
+  // 范围控件写回小数时会截去最后几个浮点位，拖到最右端也应等同于自然播完。
+  const end=previewLength();
+  time=next>=end-1e-6?end:next;modelTime=time;playing=false;syncTransport();
 }
+let savedLoopSetting;
 function refresh(){
+  const hasMounts=!!assetFor(project.model)?.attachment;
+  byId('vg-heart-control').style.display=hasMounts?'':'none';
+  byId('vg-ring-control').style.display=hasMounts?'':'none';
+  if(hasMounts&&savedLoopSetting===undefined){
+    savedLoopSetting=byId('loop').checked;
+    byId('loop').checked=false;
+  }else if(!hasMounts&&savedLoopSetting!==undefined){
+    byId('loop').checked=savedLoopSetting;
+    savedLoopSetting=undefined;
+  }
   byId('lucio-group-control').hidden=!project.lucio?.formation;
   byId('lucio-group').value=lucioGroupLayout(project.lucio?.previewGroup);
   byId('stage-grid').checked=project.stage.grid;
@@ -430,7 +444,7 @@ function validate(data){
   });
   const next={...blankProject(),name:String(data.name||'新特效').slice(0,72),layers:safeLayers};
   // 完整版重存离线版工程时，不能丢失命中时刻和游戏位移。
-  if(data.steps!==undefined||data.hits!==undefined){
+  if(data.steps!==undefined||data.hits!==undefined||data.targetSteps!==undefined){
     const track=(values,at)=>{
       if(!Array.isArray(values)||values.some((item,i)=>!Number.isFinite(at(item))||at(item)<0||i&&at(item)<=at(values[i-1])))
         throw Error('位移和命中时间必须非负且逐项递增');
@@ -442,7 +456,11 @@ function validate(data){
       if(![s.x,s.y,s.reach].every(Number.isFinite))throw Error('位移坐标无效');
       return s;
     });
-    next.duration=Math.max(Number.isFinite(data.duration)?data.duration:0,next.hits.at(-1)??0,next.steps.at(-1)?.at??0);
+    if(data.targetSteps!==undefined)next.targetSteps=track(data.targetSteps,k=>k?.at).map(({at,x,y,snap})=>{
+      if(!Number.isFinite(x)||!Number.isFinite(y))throw Error('受击方位移坐标无效');
+      return {at,x,y,...(snap?{snap:true}:{})};
+    });
+    next.duration=Math.max(Number.isFinite(data.duration)?data.duration:0,next.hits.at(-1)??0,next.steps.at(-1)?.at??0,next.targetSteps?.at(-1)?.at??0);
   }
   const timeline=readLucioTimeline(data.lucio);
   if(timeline)next.lucio=timeline;
@@ -513,6 +531,12 @@ showSkill.onclick=async()=>{
     const data=await scene.json();
     if(track?.ok)data.audioCues=(await track.json()).cues;
     if(serial!==loadRequest)return;
+    if(data.model==='vergilius-editor-model'){
+      // 快速穿身只停留一两帧，预读本招所需的图片，避免第一次播放漏掉关键帧。
+      if(!assets.has(data.model))await readCatalog();
+      await prepareReview(data,assetFor);
+      if(serial!==loadRequest)return;
+    }
     openProject(data);
     sounds.selectSkill(legacySkills&&id==='885130'?'':id);
     status('已打开「'+name+'」。点击播放，或点击演出时间中的条目跳转。');
@@ -603,17 +627,52 @@ function layoutActor(model,actor,feet,time,idleTime,flipOverride){
       y:feet.y+y+point.y*h/img.height
     };
   }
-  return {img,x,y,w,h,flip,points};
+  return {img,x,y,w,h,flip,points,mount:pivot?.mount};
 }
 
+// 金环被武器遮挡的半圈先画，外侧半圈后画。原图坐标由当前姿势给出。
+function drawWeaponRings(ctx,layout,t,front){
+  const point=layout.mount?.foot??layout.mount?.blade;
+  if(!point)return;
+  const [x,y,angle]=point, scale=layout.w/layout.img.width;
+  ctx.save();
+  ctx.translate(layout.x+x*scale,layout.y+y*scale);
+  ctx.rotate(angle*Math.PI/180);
+  const phase=2*Math.PI*t;
+  const radius=(layout.mount.foot?19:16.5)+Math.sin(phase)*.7;
+  const start=(front?-.5:.5)*Math.PI;
+  ctx.lineCap='round';
+  for(let i=0;i<2;i++){
+    const u=(i-.5)*6,v=radius-i*1.4;
+    for(const [w,col] of [[5,'#ff920044'],[2.55,'#ffc512'],[.96,'#fff68e']]){
+      ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();
+      ctx.ellipse(u,0,5.2,v,0,start,start+Math.PI);
+      ctx.stroke();
+    }
+    const a=phase*1.3+i*Math.PI;
+    if((Math.cos(a)>0)===front){
+      ctx.fillStyle='#ffffc5';ctx.beginPath();ctx.arc(u+5.2*Math.cos(a),v*Math.sin(a),1.42,0,2*Math.PI);ctx.fill();
+    }
+  }
+  ctx.restore();
+}
 function drawActor(context,model,actor,feet,time,idleTime,layout=layoutActor(model,actor,feet,time,idleTime),echo){
   if(!layout)return;
   context.save();
+  const attached=model.attachment&&!echo;
+  if(attached&&byId('vg-heart').checked){
+    const glow=assetFor(model.attachment);
+    drawLayer(context,{anchor:'feet',x:0,y:82,size:249,opacity:.86,start:0,duration:Infinity,
+      angle:0,motion:'still'},idleTime,glow,imageFor,{feet});
+  }
   context.translate(feet.x,feet.y);
   if(layout.flip<0)context.scale(-1,1);
   context.imageSmoothingEnabled=false;
+  const rings=attached&&byId('vg-ring').checked;
+  if(rings)drawWeaponRings(context,layout,idleTime,false);
   const image=paintedSprite(layout.img,echo??model.tint,0,true);
   context.drawImage(image,layout.x,layout.y,layout.w,layout.h);
+  if(rings)drawWeaponRings(context,layout,idleTime,true);
   context.restore();
 }
 function tick(now){
@@ -628,6 +687,10 @@ function tick(now){
     const crossedEnd=time>=total;
     if(crossedEnd){if(loop)time%=total;else{time=total;playing=false;}}
     syncTransport(crossedEnd&&loop);
+  }else if(assetFor(project.model)?.restAfterSkill && actorPoseAt(project.actors.left,time).action==='idle' &&
+           (time>=previewLength()||!project.actors.left.cues?.length)){
+    // 收招后只走呼吸时钟，音效、招式、位移和击退都停在末帧。
+    modelTime+=delta;
   }
   drawScene(ctx,project,time,modelTime,{assetFor,imageFor,drawActor,layoutActor,
     guides:byId('guides').checked,caption:sounds.captionAt(time)});
@@ -665,6 +728,7 @@ async function prepareReview(snapshot, lookup){
     const model=lookup(id), actor=snapshot.actors[side];
     if(!model)throw new Error(sideLabel[side]+'角色素材缺失');
     material.set(id,model);
+    if(model.attachment&&lookup(model.attachment))material.set(model.attachment,lookup(model.attachment));
     for(const cue of actorCues(actor)){
       if(cue.action==='hidden')continue;
       const clip=actorClip(model,cue.action);

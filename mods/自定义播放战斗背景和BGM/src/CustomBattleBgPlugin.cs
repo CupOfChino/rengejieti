@@ -41,8 +41,10 @@ namespace CustomBattleBg
         private static bool _gameConfigLoaded;
         private float _timer;
         private bool _startupDone;
+#if !BUS_GAMEPLAY
         private float _preloadTimer;
         private bool _preloadStarted;
+#endif
 
         private void Awake()
         {
@@ -147,8 +149,10 @@ namespace CustomBattleBg
                 {
                     LogInfo("游戏配置已加载，开始初始化领域数据");
                     DomainText.ApplyDataOverlay();
+#if !BUS_GAMEPLAY
                     LogInfo(DomainApi.DescribeStates());
                     LogRoles();
+#endif
                 }
                 catch (Exception e)
                 {
@@ -157,6 +161,7 @@ namespace CustomBattleBg
                 return;
             }
 
+#if !BUS_GAMEPLAY
             // 游戏就绪后等 5 秒再开始后台预加载状态表，避开启动争资源。
             if (!_preloadStarted)
             {
@@ -169,6 +174,7 @@ namespace CustomBattleBg
                 }
             }
 
+#endif
             // 玩家可以在设置里切换语言，定期刷新英文文案。
             _timer += UnityEngine.Time.unscaledDeltaTime;
             if (_timer >= 10f)

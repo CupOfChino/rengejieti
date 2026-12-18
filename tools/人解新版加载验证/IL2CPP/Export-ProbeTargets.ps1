@@ -11,7 +11,7 @@ $mods='巴士战斗框架','多行动槽','可视化攻击目标','自定义心'
 $relative='temp/可直接删除/正式版接口检查'
 $current=& "$repo/mods/巴士战斗框架/IL2CPP/Resolve-GameCode.ps1" -Game $Game
 $hot=Join-Path $current 'Project.Scripts.Runtime.dll.bytes'
-$managed="$Game/Depersonalization-Release_BackUpThisFolder_ButDontShipItWithYourGame/Managed"
+$managed=& "$repo/mods/巴士战斗框架/IL2CPP/Resolve-GameReferences.ps1" -Game $Game
 $hash=(Get-FileHash -LiteralPath $hot).Hash
 [void][Reflection.Assembly]::LoadFrom($CecilPath)
 $modules=@(

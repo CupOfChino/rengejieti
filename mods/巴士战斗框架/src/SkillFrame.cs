@@ -75,7 +75,7 @@ namespace BusCombat
         }
 
         private static void Show(Transform parent, Color accent, int level, bool selected, bool masked,
-            BusWarningStyle warningStyle = BusWarningStyle.Skill)
+            BusWarningStyle warningStyle = BusWarningStyle.Skill, Sprite badge = null)
         {
             Transform existing = parent.Find(OverlayName);
             BusSkillFrame overlay;
@@ -106,7 +106,7 @@ namespace BusCombat
             {
                 overlay.rectTransform.SetAsLastSibling();
                 if (art == null) art = overlay.gameObject.AddComponent<BusMenuWarning>();
-                art.Bind(level, masked, warningStyle);
+                art.Bind(level, masked, warningStyle, badge);
             }
             else
             {
@@ -126,9 +126,11 @@ namespace BusCombat
         {
             if (background == null) return;
             int level = TraitLevel(traitId);
-            if (heading != null) BusWarningArt.SetTraitHeadingBadge(heading, level);
+            var badge = level > 0 ? BusApi.TraitBadge(traitId) : default;
+            if (heading != null) BusWarningArt.SetTraitHeadingBadge(heading, level, badge.icon);
             if (level == 0) Hide(background);
-            else Show(background, level == 1 ? Yellow : level == 2 ? Orange : Red, level, selected: false, masked: false, warningStyle: style);
+            else Show(background, badge.icon != null ? (Color)badge.color : level == 1 ? Yellow : level == 2 ? Orange : Red,
+                level, selected: false, masked: false, warningStyle: style, badge: badge.icon);
         }
 
         private static int TraitLevel(int traitId) => BusApi.TraitLevel(traitId);

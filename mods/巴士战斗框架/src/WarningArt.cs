@@ -27,7 +27,7 @@ namespace BusCombat
 
         internal static Sprite Badge(int level) => GetSprite("danger_" + level);
 
-        internal static void SetTraitHeadingBadge(Text heading, int level)
+        internal static void SetTraitHeadingBadge(Text heading, int level, Sprite badge = null)
         {
             const string name = "BusTraitDanger";
             RectTransform rect = heading.rectTransform;
@@ -40,7 +40,7 @@ namespace BusCombat
 
             var right = new Vector2(1f, 0.5f);
             if (icon == null) icon = AddBadge(rect, name, right, right);
-            icon.sprite = Badge(level);
+            icon.sprite = badge != null ? badge : Badge(level);
             float edge = Mathf.Clamp(heading.fontSize * 0.8f, 10f, 18f);
             icon.rectTransform.sizeDelta = new Vector2(edge, edge);
             icon.rectTransform.anchoredPosition = new Vector2(-4f, 0f);
@@ -99,7 +99,7 @@ namespace BusCombat
         private float _tileWidth;
         private BusWarningStyle _style;
 
-        internal void Bind(int level, bool masked, BusWarningStyle style)
+        internal void Bind(int level, bool masked, BusWarningStyle style, Sprite badge)
         {
             _style = style;
             if (_strip == null)
@@ -117,7 +117,7 @@ namespace BusCombat
                 _strip.rectTransform.anchorMax = Vector2.one;
                 _strip.rectTransform.pivot = new Vector2(0.5f, 1f);
             }
-            _left.sprite = _right.sprite = BusWarningArt.Badge(level);
+            _left.sprite = _right.sprite = badge != null ? badge : BusWarningArt.Badge(level);
             Texture texture = BusWarningArt.GetSprite(level <= 2 ? "warning_2" : "warning_3")?.texture;
             if (texture != null) texture.wrapMode = TextureWrapMode.Repeat;
             _strip.texture = texture;

@@ -87,9 +87,10 @@ export function audioTrack({byId,currentTime,preciseTime,onEdit:notifyEdit,onJum
     for(const cue of cues){
       if(voices.has(cue)||!sounds.has(cue.sound))continue;
       const audio=createAudio(cue.sound);
-      audio.preload='metadata';
+      const oneShot=sounds.get(cue.sound).oneShot===true;
+      audio.preload=oneShot?'auto':'metadata';
       audio.preservesPitch=true;
-      voices.set(cue,{audio,active:false});
+      voices.set(cue,{audio,active:false,oneShot});
       audio.addEventListener('loadedmetadata',()=>{
         if(voices.has(cue))onEdit(false);
       });
@@ -118,9 +119,10 @@ export function audioTrack({byId,currentTime,preciseTime,onEdit:notifyEdit,onJum
         voice.active=false;
         continue;
       }
-      if(voice.active&&!reset&&Math.abs(audio.currentTime-offset)<0.18)continue;
+      // 短打击声在起音前已留两帧。低帧率下反复 seek 会打断解码、跳过刀头或重复敲响。
+      if(voice.active&&!reset&&(voice.oneShot||Math.abs(audio.currentTime-offset)<0.18))continue;
       const seeking=voice.active&&!reset;
-      audio.currentTime=offset;
+      if(!voice.oneShot||audio.currentTime!==0||offset>.06)audio.currentTime=offset;
       if(seeking)continue;
       voice.active=true;
       audio.play().catch(error=>{

@@ -47,6 +47,9 @@ namespace BusCombat.Gameplay
             {
                 if(args[args.Length-1] is Frame frame && Hooks.TryGetValue(id,out var list))
                 {
+#if BUS_WORKSHOP
+                    if(id==configId && list.Exists(h=>h.Target.DeclaringType==typeof(WorkshopHelper)))ConfigNotified=true;
+#endif
                     Run(list,"Postfix",instance,args,frame);
                     Run(list,"Finalizer",instance,args,frame);
                 }
@@ -54,11 +57,27 @@ namespace BusCombat.Gameplay
             }
         }
         static readonly Dictionary<Module,Bound> bindings=new();
+#if BUS_WORKSHOP
+        // 工坊可能晚于读表回调。等到可见菜单且全局表非空，只补发两项无参数的通知。
+        static readonly int configId=typeof(WorkshopHelper).GetMethod(nameof(WorkshopHelper.EndLoadConfigData),
+            BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Static,null,Type.EmptyTypes,null).MetadataToken;
+        internal static bool ConfigNotified {get;private set;}
+        internal static void NotifyConfigReady()
+        {
+            ConfigNotified=true;
+            if(!bindings.TryGetValue(typeof(WorkshopHelper).Module,out var binding) ||
+                !binding.Hooks.TryGetValue(configId,out var hooks))return;
+            Debug.Log("[BusWorkshop] 游戏已读完配置，补发配置就绪通知");
+            Run(hooks,"Postfix",null,new object[2],new Frame());
+        }
+#endif
         public static int Count {get;private set;}
         public static int Calls {get;private set;}
         public static int Errors {get;private set;}
         public static int Unavailable {get;private set;}
         public static void Bind(Assembly assembly,string[] targets)
+            => Bind(assembly,targets,assembly);
+        internal static void Bind(Assembly assembly,string[] targets,Assembly original)
         {
             var type=assembly.GetType("BusCombat.Gameplay.CallSites",true);
             var first=type.GetField("Before");
@@ -66,7 +85,7 @@ namespace BusCombat.Gameplay
             if(first==null || last==null || first.GetValue(null)!=null || last.GetValue(null)!=null)
                 throw new InvalidOperationException("巴士回调接口不存在或已使用");
             var item=new Bound{First=first,Last=last};
-            var name=assembly.GetName().Name+".dll";
+            var name=original.GetName().Name+".dll";
             foreach(var line in targets)
             {
                 var cols=line.Split('\t');
@@ -74,7 +93,10 @@ namespace BusCombat.Gameplay
                    !int.TryParse(cols[6],out var token) || !item.Known.Add(token))
                     throw new InvalidOperationException("业务回调清单错误");
             }
-            bindings.Add(type.Module,item);
+            // IL2CPP 不提供 Assembly.ManifestModule。业务回调仍以声明类型所属模块分区。
+            if(assembly!=original && original!=typeof(CoreHelper).Assembly)
+                throw new InvalidOperationException("游戏目标程序集不匹配");
+            bindings.Add(assembly==original?type.Module:typeof(CoreHelper).Module,item);
             first.SetValue(null,new Func<int,object,object[],bool>(item.Enter));
             last.SetValue(null,new Func<int,object,object[],bool>(item.Leave));
         }
@@ -149,6 +171,9 @@ namespace BusCombat.Gameplay
             {
                 Hook h=group[ordinal];
                 if(h.Kind!=kind || (kind=="Prefix" && !frame.Run && h.SkipIfCancelled)) continue;
+#if BUS_WORKSHOP
+                long begin=InterludeTiming.Begin();
+#endif
                 try
                 {
                     object[] values=new object[h.Map.Length];
@@ -180,6 +205,9 @@ namespace BusCombat.Gameplay
                     Errors++;
                     if(!h.ErrorLogged){h.ErrorLogged=true;Debug.LogError("[Bus] "+h.Owner+" "+h.Call+" "+ex);}
                 }
+#if BUS_WORKSHOP
+                finally { InterludeTiming.End(begin,h.Call,h.Target); }
+#endif
             }
         }
     }

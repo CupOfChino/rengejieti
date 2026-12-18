@@ -6,7 +6,7 @@
 
 已有隔离包可以先运行 `Test-LocalTrialPackage.ps1 -Trial $test`，只读核对游戏版本、玩法与检查模块哈希、共享缓存路径。实际运行结果仍须按下方流程检查。重新导出目标用单独的 PowerShell 7 进程，避免接口检查用的 Cecil 0.10 与入口的 0.11 冲突。改动框架代码后即使游戏方法数不变，框架方法的元数据编号也可能改变，需更新 targets.tsv 与 refs.csv。
 
-用户选择保留现有单机入口。用下文步骤重新编译并测试，游戏完全退出后执行 `Update-LocalPlay.ps1 -Verified $test`。只交换日常副本的 `BepInEx/plugins/Bus` 和 `BepInEx/BusLocal`，随后运行启动器的 `--check`。失败自动还原，成功保留同级 `单机版回退-时间/原件`，这两份目录必须成对还原。不要覆盖 Steam 目录或把检测插件、退出标记复制到日常版。
+游戏程序版本相同时，重新编译并测试，完全退出后执行 `Update-LocalPlay.ps1 -Verified $test`。它同步日常副本的启动器、`BepInEx/plugins/Bus`、`BepInEx/BusLocal` 及发生变化的副本基线，随后运行启动器的 `--check`。失败自动还原，成功保留同级 `单机版回退-时间/原件`。手动回退时要将这一组一起还原，`游戏基线` 中的文件对应下文的副本 pc 目录。游戏本体已升级时须保留旧包并从已验证副本重新安装。不要覆盖 Steam 原版或把检测插件、退出标记复制到日常版。
 
 战斗回归可只装 EventChecks，先于账号初始化检查原生空键首波、延迟完成、角色攻击、额外槽、锁血和指令。需要检查菜单时再加 StartupCheck。裸开隔离副本若停在「UserID 读取异常」，只说明没有完成 Steam 初始化。日常游玩用上面的启动器，在它自己的 BusPlayer.log 核对标题与接待，战斗回归通过不代表已进屋顶首轮。
 
@@ -14,6 +14,15 @@
 - 属性配置就绪后，单项可能被移到 RoleAttrs、RoleSkills、RoleExAttrs。发装备前要等 RoleItems 存在，物品表号、UniqueKey、存档派生编号见两份 ItemLookup。大厅里临时返回的空列表不会持久化。
 - 里恩战前用原生剧情状态和跳过节点，逐句构造 VoiceContext。HybridCLR 无法直接调用本机 FMOD 委托。Build-Runtime 可选编译 LocalStoryVoice，由宿主校验同库安装，传入内存采样。改读取逻辑后连同宿主重编。BepInEx/LogOutput.log 搜「巴士朗读」，BusPlayer.log 搜「战前原生剧情」。不分发音库或解码器。
 - 右侧新特质列表走 UICharacterBaseTraitElement.FreshData / Reset，旧详情页仍走原控件。复用行时要同时还原外框和文字缩进。固定双栏阅读由 BusTraitHooks、RienTraitHooks 分别处理 UICharacterBaseTraitElement.OnButtonClick，按特质归属打开。OnTraitClick 也用于悬停或键盘选中，避免在那一步弹窗。隔离检查使用未绑定特质的空行，只验证点击派发，实机另测词条、滚动和返回。
+
+### Steam 4.0.1 与安装基线 · 2026-12-18
+
+- 4.0.1 于 12 月 18 日下发的资源编号为 111，代码编号为 125。两者独立递增，不比较大小。Resolve-GameCode.ps1、LocalBuild.cs 和 Start-Local.cs 均保留平台、分支与编号有效性检查，启动时按当前来源逐个核对五库哈希。更新后按新代码重新生成接口清单、业务包、运行时和启动器，下载版要把隔离副本的安装基线恢复为原版。StartupCheck 中 S942B 只核对 92 句原生对白的语音标识，另由游戏资源工厂读取两首曲目时长，不播放声音。
+- 先看 `HotfixUpdate/hotfix_state.json` 的版本与代码编号。4.0.1 未下载热更时曾为 `buildId=0`、`codeAssetBuildId=0`，此时从 `StreamingAssets/HotfixBaseline/pc` 读取五库，避免沿用 4.0.0 的下载目录。单机启动器同时核对本体、副本及改写后的五库指纹。更新游戏后需重建副本。
+- 编号为零时，`GetHotfixCodeDir` 即使命中也不会决定实际加载路径。若将暂存包复制进独立测试副本，启动前执行 `Sync-LocalBaseline.ps1 -Trial $test -Apply`，五库对照后只替换副本中有变化的文件，实测仅 `Project.Scripts.Runtime.dll.bytes`。脚本不用 `-Apply` 时只读。直接用 `New-LocalGameplay.ps1` 输出到测试副本的 `BepInEx/BusLocal` 时自动执行。保留副本自带的 `aot.list` 和 `aot_meta`，无需再放到 BusLocal。代码编号大于零时沿用下载版入口。
+- 4.0.1 已去掉开发版 Managed。编译和转换通过 `mods/巴士战斗框架/IL2CPP/Resolve-GameReferences.ps1` 取当前 `aot_meta`，另从同库 Unity Managed 或 `DEP_UNITY_API` 补齐标准库和 Unity 模块。缺失的 Cinemachine、TextMeshPro、Sirenix.Serialization.Config、Rewired_Core 由 `DEP_EXTRA_MANAGED` 或本机 `tools-external/Depersonalization/Managed` 的四个独立引用提供。编译缓存位于巴士框架 `temp/可直接删除/编译引用-*`，不要打进运行包。
+- `New-BusRuntime.ps1` 可用 `-InteropSource` 指向已验证的 19 个本机互操作 DLL，默认取日常版的 `BepInEx/interop`。先核对本地互操作库组合与 GameAssembly 的 SHA-256，缺少完整 AOT 参考集时不能直接把裁剪后的编译引用拿来生成引导接口。
+- 八模组静态核对通过 85 项 IL 与反射检查、21 项模拟。实际构建核对 1664 项资源，22 项转换落在 13 个方法体，写入 257 处游戏接入和 14 处模组联动，两份 `skipped.tsv` 均为空。后续热更仍须重新核对动态定位、转换与游戏侧哈希。
 
 ### 热更 #105 的版本核对
 
@@ -24,7 +33,7 @@
 
 ### 大厅房间路径与共享缓存
 
-日常单机版、Steam 本体及旧验收副本可能共用 LocalLow 下的 CacheData。撤掉临时副本前和切换版本后运行 [Test-CachePaths.ps1](Test-CachePaths.ps1)，检查四种 MPT 里是否还指向「本地Mod测试/temp/可直接删除」。该脚本只读，可用 -CacheDir 指定备份。启动器的 --check 只校验游戏与模组文件，未涵盖这些缓存。
+日常单机版、Steam 本体及旧验收副本可能共用 LocalLow 下的 CacheData。撤掉临时副本前和切换版本后运行 [Test-CachePaths.ps1](Test-CachePaths.ps1)，检查四种主缓存及 LocalizationSource 下的 MPT 是否还指向「本地Mod测试/temp/可直接删除」。脚本支持多层工坊测试目录，只读，可用 -CacheDir 指定备份。启动器的 --check 只校验游戏与模组文件，未涵盖这些缓存。
 
 - 案例为 2026-12-17 的代码 #88。日志已出现「大厅模组与角色准备完成」，随后 2088 次读取错误都指向已撤掉的巴士热更78-1217。真正卡住的调用在 HallWorldInstance.Install → CoreHelper.GetRoomConfig → ESLoadManager.GetMptPath，抛出 Invalid path。先核对报错文件在当前 StreamingAssets 下是否存在。
 - 确认退出游戏后，只移出命中失效目录的 ModuleCacheData.MPT、ResCfgCacheData.MPT、ResLibCacheData.MPT、VoiceRootCache_v2.MPT，按文件校验备份。保留 GameCacheData.MPT、LocalizationSource、热更及所有玩家存档。首次重建会慢一些，复查新文件内容、日志中旧目录和房间报错，再以实际进入大厅为准。后续验收优先隔离数据目录。

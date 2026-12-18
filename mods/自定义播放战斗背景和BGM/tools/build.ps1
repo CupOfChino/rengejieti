@@ -73,6 +73,9 @@ New-Item -ItemType Directory -Force -Path $TempDir | Out-Null
 
 $cscArgs = @('-target:library', '-nostdlib+', '-noconfig', '-langversion:latest', '-define:CUSTOM_BATTLE_BG', "-out:$OutDll")
 
+$bus = Join-Path $RepoRoot 'mods/巴士战斗框架/plugins/BusCombat.dll'
+if (!(Test-Path -LiteralPath $bus)) { throw '请先构建巴士战斗框架' }
+$cscArgs += "-r:$bus"
 # 游戏程序集 + BepInEx 程序集全量引用；0Harmony20 和 0Harmony 里的类型会撞车，排掉旧的
 foreach ($dir in @($GameManaged, $BepInExCore)) {
   foreach ($f in (Get-ChildItem -LiteralPath $dir -File -Filter '*.dll' |

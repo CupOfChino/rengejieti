@@ -52,4 +52,9 @@ $rows=foreach($id in $map.Keys){
 }
 [IO.File]::WriteAllLines("$loc/gameplay.tsv",[string[]]$rows)
 
+if($loc.StartsWith($allowed[1],[StringComparison]::OrdinalIgnoreCase) -and
+   $loc.EndsWith('\BepInEx\BusLocal',[StringComparison]::OrdinalIgnoreCase)){
+    $trial=[IO.Directory]::GetParent($loc).Parent.FullName
+    $null=& "$PSScriptRoot/Sync-LocalBaseline.ps1" -Trial $trial -Game $Game -Apply
+}
 Write-Output $loc

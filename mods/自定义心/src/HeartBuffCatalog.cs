@@ -83,6 +83,7 @@ namespace XinEditor
                 }
             }
 
+#if !BUS_GAMEPLAY
             if (_normalChoices == null || _normalChoices.Count == 0 ||
                 _cacheEnglish != XinText.IsEnglish)
             {
@@ -97,6 +98,7 @@ namespace XinEditor
             XinEditorPlugin.LogInfo("心效果列表：普通状态 " +
                 (_normalChoices != null ? _normalChoices.Count : 0) +
                 " 条，加预设/无后合计 " + list.Count + " 项");
+#endif
             return list;
         }
 
@@ -282,7 +284,7 @@ namespace XinEditor
             return BuffPreviewInfo.FromStatus(config, XinText.T, heartRemoval);
         }
 
-        private static bool IsUsableStatic(BuffTableData cfg)
+        internal static bool IsUsableStatic(BuffTableData cfg)
         {
             if (cfg == null || cfg.Id <= 0)
             {
@@ -299,7 +301,7 @@ namespace XinEditor
             return true;
         }
 
-        private static string ResolveBuffName(BuffTableData cfg)
+        internal static string ResolveBuffName(BuffTableData cfg)
         {
             string fallback = cfg.Id > 0 ? XinText.T("状态 " + cfg.Id, "Status " + cfg.Id) : "";
             return BuffPreviewInfo.ReadGameText(cfg.Name, fallback);

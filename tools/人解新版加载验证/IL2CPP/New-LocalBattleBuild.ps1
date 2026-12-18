@@ -11,7 +11,7 @@ $repo=(Get-Item -LiteralPath $PSScriptRoot).Parent.Parent.Parent.FullName
 $bus="$repo/mods/巴士战斗框架/IL2CPP"
 $code=& "$bus/Resolve-GameCode.ps1" -Game $Game
 $gameRuntime="$code/Project.Scripts.Runtime.dll.bytes"
-$managed="$Game/Depersonalization-Release_BackUpThisFolder_ButDontShipItWithYourGame/Managed"
+$managed=& "$bus/Resolve-GameReferences.ps1" -Game $Game
 $inputs=Get-Content -LiteralPath "$Check/targets.tsv"
 if(!($inputs|Where-Object {$_ -like 'Project.Scripts.Runtime.dll*'})){throw '无已核对目标'}
 $work="$repo/mods/巴士战斗框架/temp/可直接删除/单机试编-$([Guid]::NewGuid().ToString('N').Substring(0,10))"

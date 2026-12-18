@@ -39,7 +39,9 @@ namespace XinEditor
         private ConfigEntry<bool> _debugAutoHeart;
         private float _timer;
         private bool _startupDone;
+#if !BUS_GAMEPLAY
         private bool _preloadStarted;
+#endif
 
         private void Awake()
         {
@@ -143,12 +145,14 @@ namespace XinEditor
                 _startupDone = true;
                 EnsureAllRegistered();
                 XinText.ApplyDataOverlay();
+#if !BUS_GAMEPLAY
                 if (!_preloadStarted)
                 {
                     _preloadStarted = true;
                     StartCoroutine(HeartBuffCatalog.PreloadAllBuffsCo());
                 }
                 LogRoles();
+#endif
                 if (_debugAutoHeart != null && _debugAutoHeart.Value && Store.Hearts.Count == 0)
                 {
                     CreateTestHeart();

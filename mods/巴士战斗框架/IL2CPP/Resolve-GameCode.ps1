@@ -13,11 +13,12 @@ if (-not $HotfixRoot) {
 }
 $stateFile = Join-Path $HotfixRoot 'hotfix_state.json'
 if (Test-Path -LiteralPath $stateFile -PathType Leaf) {
-    # 当前 PC 版本把代码与配置分别编号。目录不带版本号，必须按已提交状态选整套代码。
+    # 两条编号独立递增，4.0.1 已出现资源 111 和代码 125。按已提交状态选整套代码。
     $state = Get-Content -LiteralPath $stateFile -Raw -Encoding utf8 | ConvertFrom-Json
     if ($state.launcherContract -ne 2 -or $state.platform -cne 'pc' -or $state.branch -cne 'release' -or
         $state.appVersion -notmatch '^\d+\.\d+\.\d+$' -or $state.buildId -notmatch '^\d+$' -or
-        $state.codeAssetBuildId -notmatch '^\d+$' -or [long]$state.codeAssetBuildId -gt [long]$state.buildId) {
+        $state.codeAssetBuildId -notmatch '^\d+$' -or [long]$state.buildId -gt [int]::MaxValue -or
+        [long]$state.codeAssetBuildId -gt [int]::MaxValue) {
         throw "无法确认正式版 PC 热更状态，请检查 $stateFile"
     }
     # Unity 的 bundleVersion 在 globalgamemanagers 前部，按长度前缀和零填充识别。

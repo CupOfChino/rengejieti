@@ -16,6 +16,9 @@ namespace BusCombat
 {
     public static class Tremor
     {
+        // 由调用方提供状态图标，大小、错位、挤压和消隐与沉沦、破裂共用。
+        public static void ShowStatusLoss(BattleRole target, Sprite icon, int amount) =>
+            TremorBurstDisplay.ShowStatusLoss(target, icon, amount);
         private const int EnhancedBurstLayers = 5;
         private const int MaxExtraBurstCost = 3;
 
@@ -601,6 +604,7 @@ namespace BusCombat
         private sealed class GainPopup
         {
             internal PopupKind Kind;
+            internal Sprite CustomIcon;
             internal int Value;
             internal float Starts;
             internal int? ScorchDamage;
@@ -658,13 +662,16 @@ namespace BusCombat
             ShowValue(target, PopupKind.Sinking, cost);
 
         // 普通前移和沉沦只占一行，沿用最高层数字画布和同一目标的堆叠顺序。
-        private static void ShowValue(BattleRole target, PopupKind kind, int value)
+        internal static void ShowStatusLoss(BattleRole target, Sprite icon, int amount) =>
+            ShowValue(target, PopupKind.Rupture, amount, icon);
+
+        private static void ShowValue(BattleRole target, PopupKind kind, int value, Sprite icon = null)
         {
             if (value <= 0) return;
             var display = GetDisplay(target);
             if (display == null) return;
             display._gains.Add(new GainPopup {
-                Kind = kind, Value = kind is PopupKind.Sinking or PopupKind.Rupture ? -value : value, Starts = Time.unscaledTime
+                Kind = kind, CustomIcon = icon, Value = kind is PopupKind.Sinking or PopupKind.Rupture ? -value : value, Starts = Time.unscaledTime
             });
             display.RefreshNumbers();
         }
@@ -856,7 +863,10 @@ namespace BusCombat
             popup.Numbers = NewRect("TremorNumbers", _numbersOverlay);
             popup.NumberFade = FadeGroup(popup.Numbers);
             float availableWidth = popup.ScorchDamage.HasValue ? NumberColumnWidth : 2f * NumberColumnWidth;
-            var gain = popup.Kind == PopupKind.Rupture
+            var gain = popup.CustomIcon != null
+                ? BuildNumber(popup.Numbers, popup.Value, 66, new Color32(255, 195, 75, 255),
+                    new Color32(137, 31, 12, 255), popup.CustomIcon, availableWidth)
+                : popup.Kind == PopupKind.Rupture
                 ? BuildNumber(popup.Numbers, popup.Value, 66, Color.black,
                     new Color32(77, 242, 135, 255), BurstArt.RuptureIcon, availableWidth)
                 : popup.Kind == PopupKind.Sinking

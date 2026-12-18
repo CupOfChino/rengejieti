@@ -173,6 +173,147 @@ namespace DepersonalModUI
         }
     }
 
+#if BUS_GAMEPLAY
+    // 状态弹窗只保留可见行。已选项单独留在编辑器中，追加搜索结果不会覆盖值或滚动位置。
+    internal sealed class StatusRows
+    {
+        internal readonly struct Choice
+        {
+            internal readonly int Value;
+            internal readonly string Label;
+            internal Choice(int value,string label) { Value=value; Label=label; }
+        }
+        static readonly System.Collections.Generic.List<Choice> catalog=new();
+        static int generation=-1,cursor;
+        static bool english,sorted;
+        static StatusRows opened;
+        readonly System.Collections.Generic.List<Choice> filtered=new();
+        readonly System.Collections.Generic.HashSet<int> seen=new();
+        readonly RectTransform list,content;
+        readonly ScrollRect scroll;
+        readonly BuffPreview preview;
+        readonly Func<int,BuffPreviewInfo> describe;
+        readonly Action<int,string> select;
+        readonly Func<Choice[]> initial;
+        readonly Button[] rows;
+        readonly Text[] labels;
+        readonly BuffPreviewRow[] tips;
+        readonly float width;
+        int first=-1;
+        string filter="";
+
+        internal StatusRows(RectTransform list,ScrollRect scroll,BuffPreview preview,Func<int,BuffPreviewInfo> describe,
+            int visible,float width,Func<Choice[]> initial,Action<int,string> select)
+        {
+            this.list=list; this.scroll=scroll; this.content=scroll.content; this.preview=preview;
+            this.width=width; this.describe=describe; this.select=select; this.initial=initial;
+            rows=new Button[visible+2]; labels=new Text[rows.Length]; tips=new BuffPreviewRow[rows.Length];
+            scroll.onValueChanged.AddListener(delegate { if (opened==this) Draw(false); });
+        }
+
+        internal static void Step()
+        {
+            BusCombat.Gameplay.EditorStatuses.Step();
+            int current=BusCombat.Gameplay.EditorStatuses.Generation;
+#if CUSTOM_BATTLE_BG
+            bool en=CustomBattleBg.DomainText.IsEnglish;
+#else
+            bool en=XinEditor.XinText.IsEnglish;
+#endif
+            if (current!=generation || english!=en)
+            {
+                cursor=0; english=en; generation=current; sorted=false; catalog.Clear();
+                opened?.Filter(opened.filter);
+            }
+            var configs=BusCombat.Gameplay.EditorStatuses.Rows;
+            long start=System.Diagnostics.Stopwatch.GetTimestamp();
+            int before=catalog.Count;
+            int end=Math.Min(cursor+32,configs.Count);
+            while(cursor<end)
+            {
+                var cfg=configs[cursor++];
+#if CUSTOM_BATTLE_BG
+                if(cfg.Comment?.StartsWith(CustomBattleBg.DomainConstants.CommentTag)==true)continue;
+                string name=CustomBattleBg.DomainEditorWindow.ResolveBuffName(cfg);
+                int value=CustomBattleBg.DomainEffectPreset.BuffOffset+cfg.Id;
+#else
+                if(!XinEditor.HeartBuffCatalog.IsUsableStatic(cfg))continue;
+                string name=XinEditor.HeartBuffCatalog.ResolveBuffName(cfg);
+                int value=XinEditor.HeartConstants.EffectBuffOffset+cfg.Id;
+#endif
+                if(!string.IsNullOrEmpty(name))catalog.Add(new Choice(value,(en?"[Status] ":"【状态】")+name));
+                if(System.Diagnostics.Stopwatch.GetTimestamp()-start>=System.Diagnostics.Stopwatch.Frequency/2000)break;
+            }
+            if (opened!=null && opened.list!=null && opened.list.gameObject.activeInHierarchy)
+            {
+                if(catalog.Count!=before)opened.Append(before);
+            }
+            else if(!sorted && BusCombat.Gameplay.EditorStatuses.Ready && cursor==configs.Count)
+            {
+                catalog.Sort((a,b)=>a.Value.CompareTo(b.Value));
+                sorted=true;
+            }
+        }
+
+        internal void Close() { if(opened==this)opened=null; }
+        internal void Filter(string text)
+        {
+            if (!list.gameObject.activeInHierarchy)return;
+            opened=this; filter=text??""; first=-1; seen.Clear(); filtered.Clear();
+            foreach(var item in initial())Include(item);
+            scroll.StopMovement();
+            content.anchoredPosition=Vector2.zero;
+            Append(0);
+        }
+        void Include(Choice item)
+        {
+            if ((filter.Length==0 || (item.Label??"").IndexOf(filter,StringComparison.OrdinalIgnoreCase)>=0) &&
+                seen.Add(item.Value))filtered.Add(item);
+        }
+        void Append(int offset)
+        {
+            for(int i=offset;i<catalog.Count;i++)Include(catalog[i]);
+            content.sizeDelta=new Vector2(0f,Mathf.Max(8f,filtered.Count*36f+4f));
+            Draw(true);
+        }
+        void Draw(bool force)
+        {
+            int top=Mathf.Max(0,Mathf.FloorToInt(content.anchoredPosition.y/36f));
+            if(!force && top==first)return;
+            first=top;
+            for(int i=0;i<rows.Length;i++)
+            {
+                int index=top+i;
+                if(index>=filtered.Count)
+                {
+                    if(rows[i]!=null)rows[i].gameObject.SetActive(false);
+                    continue;
+                }
+                if(rows[i]==null)
+                {
+                    int row=i;
+                    var button=rows[i]=UIFactory.TextButton(content,"Visible"+i,"",delegate {
+                        int at=first+row;
+                        if(at>=0 && at<filtered.Count)select(filtered[at].Value,filtered[at].Label);
+                    },false,18);
+                    var text=labels[i]=button.transform.Find("Text").GetComponent<Text>();
+                    text.alignment=TextAnchor.MiddleLeft;
+                    text.horizontalOverflow=HorizontalWrapMode.Overflow;
+                    UIFactory.Stretch(text.rectTransform,10f,6f,2f,2f);
+                    tips[i]=button.gameObject.AddComponent<BuffPreviewRow>();
+                }
+                var item=filtered[index];
+                var rt=(RectTransform)rows[i].transform;
+                rt.gameObject.SetActive(true);
+                UIFactory.Place(rt,2f,2f+index*36f,width-24f,34f);
+                labels[i].text=item.Label;
+                tips[i].enabled=item.Value!=0;
+                tips[i].Bind(preview,list,rt,item.Label,item.Value,describe);
+            }
+        }
+    }
+#endif
+
     internal sealed class BuffPreviewRow : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         private BuffPreview _preview;

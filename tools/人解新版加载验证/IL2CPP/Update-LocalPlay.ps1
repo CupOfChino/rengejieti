@@ -1,5 +1,5 @@
 #Requires -Version 7.2
-# 已有日常单机副本的增量更新。只允许替换本地玩法目录与巴士插件，不接触 Steam 入口。
+# 已有日常单机副本的增量更新。启动器、巴士插件、玩法包及副本基线成组回退。
 param([Parameter(Mandatory)][string]$Verified,
     [string]$Game='E:\SteamLibrary\steamapps\common\Depersonalization')
 $ErrorActionPreference='Stop'
@@ -38,6 +38,7 @@ foreach($path in 'plugins/LocalBattleProbe.dll','BusModules','run-probe.once'){
     if(Test-Path -LiteralPath "$dst/$path"){throw "日常版混入测试组件 $path"}
 }
 & "$PSScriptRoot/Compare-ProbeTargets.ps1" -Directory $src -RequireBattleEvents | Out-Host
+$plan=& "$PSScriptRoot/Sync-LocalBaseline.ps1" -Trial $Verified -Game $Game
 if(!(Select-String -LiteralPath "$src/probe.txt" -Pattern 'gameplay modules=8 hooks=\d+ invocations=[1-9]\d* errors=0 pending=0 transforms=[1-9]\d*' -Quiet) -or
    !(Select-String -LiteralPath "$Verified/LocalTest.log" -SimpleMatch '[BusTrial] 接待首波空阵容' -Quiet)){throw '请先完成首波与单机加载验证'}
 $folder=Join-Path (Split-Path -Parent $play) ('单机版回退-'+(Get-Date -Format 'yyyyMMdd-HHmmss'))
@@ -60,22 +61,51 @@ foreach($part in $parts){
     }
 }
 foreach($file in 'BusCombat.Contracts.dll','BusCombat.Runtime.dll'){Assert-Real "$folder/新包/plugins/Bus/$file"}
+# 与验证副本保持一致。仅更新实际变化的代码文件，不写入 Steam 原始文件或同盘硬链接。
+$targets=[ordered]@{}
+foreach($part in $parts){$targets[$part]=Join-Path $dst $part}
+$targets['启动巴士单机版.exe']=Join-Path $play '启动巴士单机版.exe'
+$launcher=Join-Path $folder '新包\启动巴士单机版.exe'
+& "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /target:winexe /optimize+ /reference:System.Windows.Forms.dll "/out:$launcher" "$PSScriptRoot\Start-Local.cs"
+if($LASTEXITCODE){throw '本地启动器构建失败'}
+$old=@{}
+foreach($line in Get-Content -LiteralPath "$dst/BusLocal/pc/runtime.txt"){
+    $cols=$line.Split(' ')
+    if($cols.Count -ne 3 -or $cols[0] -cnotin $plan.Name -or $old.ContainsKey($cols[0])){throw '旧基线清单不完整'}
+    $old[$cols[0]]=$cols[2]
+}
+if($old.Count -ne 5){throw '旧基线清单缺项'}
+foreach($entry in $plan){
+    $name=$entry.Name
+    $path=Join-Path $play "Depersonalization-Release_Data\StreamingAssets\HotfixBaseline\pc\$name"
+    Assert-Real $path
+    $actual=(Get-FileHash -LiteralPath $path).Hash
+    if($actual -eq $entry.Expected){continue}
+    if($actual -ne $entry.Original -and $actual -ne $old[$name]){throw "日常副本中有未知修改 $name"}
+    $part="游戏基线\$name"
+    $targets[$part]=$path
+    [void][IO.Directory]::CreateDirectory("$folder/新包/游戏基线")
+    [IO.File]::Copy($entry.File,"$folder/新包/$part",$false)
+    Assert-Pair "$folder/新包/$part" $entry.File
+}
 Assert-Idle
 $done=@()
 try{
-    foreach($part in $parts){
-        $path=Join-Path $dst $part
+    foreach($part in $targets.Keys){
+        $path=$targets[$part]
         $bak=Join-Path $folder "原件/$part"
         [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($bak))
         Move-Item -LiteralPath $path -Destination $bak
         $done+=$part
         Move-Item -LiteralPath "$folder/新包/$part" -Destination $path
     }
+    $null=& "$PSScriptRoot/Sync-LocalBaseline.ps1" -Trial $play -Game $Game
     $result=Start-Process -FilePath "$play/启动巴士单机版.exe" -ArgumentList '--check' -WorkingDirectory $play -WindowStyle Hidden -Wait -PassThru
     if($result.ExitCode -ne 0){throw '单机启动器检查失败'}
 }catch{
+    [Array]::Reverse($done)
     foreach($part in $done){
-        $path=Join-Path $dst $part
+        $path=$targets[$part]
         if(Test-Path -LiteralPath $path){Move-Item -LiteralPath $path -Destination "$folder/新包/$part"}
         Move-Item -LiteralPath "$folder/原件/$part" -Destination $path
     }

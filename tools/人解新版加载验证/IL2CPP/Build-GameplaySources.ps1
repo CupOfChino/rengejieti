@@ -17,7 +17,7 @@ $Work=$ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($W
 $sdk="$repo/tools-external/dotnet"
 $compiler="$sdk/sdk/8.0.425/Roslyn/bincore/csc.dll"
 $standard="$sdk/packs/NETStandard.Library.Ref/2.1.0/ref/netstandard2.1"
-$managed="$Game/Depersonalization-Release_BackUpThisFolder_ButDontShipItWithYourGame/Managed"
+$managed=& "$repo/mods/巴士战斗框架/IL2CPP/Resolve-GameReferences.ps1" -Game $Game
 $hot=& "$repo/mods/巴士战斗框架/IL2CPP/Resolve-GameCode.ps1" -Game $Game
 $modules=[ordered]@{
     '巴士战斗框架'='BusCombat'
@@ -52,6 +52,7 @@ $refs['BusCombat.GameEvents']=$Bridge
 # Unity 的图片 API 将 ReadOnlySpan 放在 mscorlib，SDK 门面库无法解析该重载。
 # 与接口检查共用编译引用，只取标准库，绝不复制到游戏。
 $apiRoot=$env:DEP_UNITY_API
+if(!$apiRoot -and (Test-Path -LiteralPath "$managed/netstandard.dll")){$apiRoot=$managed}
 if(!$apiRoot){
     $paths=Join-Path (Split-Path -Parent $Game) '*/*_Data/Managed/netstandard.dll'
     $candidate=Get-ChildItem -Path $paths -File -ErrorAction SilentlyContinue | Where-Object {
@@ -147,6 +148,22 @@ function Convert-GameplayResourceCalls([string]$leaf,[string]$text){
 
 function Open-GameplayAsset($id,$asset){
     # 正式版从当前工程打包终局，旧插件只提供资源名和其他未改动的原料。
+    if($id -eq 'ValennaBattle'){
+        $folder="$repo/mods/boss战 瓦伦希娜"
+        if($asset.Name -ceq 'ValennaBattle.Localization.json'){return [IO.File]::OpenRead("$folder/resource/localization.json")}
+        if($asset.Name -ceq 'ValennaBattle.ItemKeys.json'){
+            $keys=[ordered]@{}
+            foreach($file in Get-ChildItem -LiteralPath "$folder/Project_Depersonal/Assets/Resources/Config/Game/Item" -Filter '*.txt' -File | Sort-Object Name){
+                $raw=Get-Content -LiteralPath $file.FullName -Raw
+                $item=($raw -replace '(?m)^(\s*)(\d+)(?=\s*:)', '$1"$2"' | ConvertFrom-Json -AsHashtable).Data.value
+                if([string]$item.ItemId -ne $file.BaseName){throw "物品编号不符 $file"}
+                if(!$item.UniqueKey){continue}
+                if($keys.Values -ccontains $item.UniqueKey){throw "重复物品键 $($item.UniqueKey)"}
+                $keys[$file.BaseName]=$item.UniqueKey
+            }
+            return [IO.MemoryStream]::new([Text.Encoding]::UTF8.GetBytes((ConvertTo-Json -InputObject $keys -Compress)))
+        }
+    }
     if($id -eq "RienPartner"){
         $roof=Join-Path $repo "mods/里恩/resource/屋顶"
         if($asset.Name -ceq "Rien.Cinema.finale"){return [IO.File]::OpenRead("$roof/终局.js")}
@@ -271,7 +288,9 @@ try{
             $text=[IO.File]::ReadAllText($inputFile)
             $convert=$id -eq 'RienPartner' -or $leaf -in 'BusApi.cs','LucioGuard.cs','RienFuriosoPage.cs','RienGear.cs',
                         'StatusDamageUp.cs','RienCounter.cs','RienActions.cs','RienRolls.cs','RienRoofDefence.cs'
-            if($convert -or $text.Contains('GetManifestResource')){
+            if($convert -or $text.Contains('GetManifestResource') -or $text.Contains('.Assembly.Location')){
+                # HybridCLR 从字节装载程序集。与 Info.Location 共用实际条目路径，兼容开发版和工坊版。
+                $text=$text -creplace 'typeof\((\w+)\)\.Assembly\.Location','global::BusCombat.Gameplay.LegacyHost.Location(typeof($1).Assembly)'
                 if($convert){$text=Convert-GameplaySource $leaf $text}
                 $text=Convert-GameplayResourceCalls $leaf $text
                 $inputFile="$Work/sources/$id/$leaf"

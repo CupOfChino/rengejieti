@@ -6,13 +6,14 @@ param(
     [string]$Game = 'E:/SteamLibrary/steamapps/common/Depersonalization',
     [string]$Core = 'E:/SteamLibrary/steamapps/workshop/content/1477070/2925170762/BepInEx/core',
     [switch]$SummaryOnly,
-    [string]$HotfixRoot
+    [string]$HotfixRoot,
+    [string]$UnityApi=$env:DEP_UNITY_API
 )
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = $OutputEncoding = [Text.UTF8Encoding]::new($false)
 $root = Split-Path -Parent $PSScriptRoot
 $hot = & "$root/mods/巴士战斗框架/IL2CPP/Resolve-GameCode.ps1" -Game $Game -HotfixRoot $HotfixRoot
-$managed = "$Game/Depersonalization-Release_BackUpThisFolder_ButDontShipItWithYourGame/Managed"
+$managed=& "$root/mods/巴士战斗框架/IL2CPP/Resolve-GameReferences.ps1" -Game $Game -UnityApi $UnityApi
 $mods = [ordered]@{
     '巴士战斗框架'='BusCombat'; '多行动槽'='DuoActionSlot'; '里恩'='RienPartner'
     'boss战 瓦伦希娜'='ValennaBattle'; '自定义心'='XinEditor'; '可视化攻击目标'='AttackTargetVisualizer'

@@ -1,5 +1,19 @@
 # 巴士战斗框架协作约定
 
+**[最高优先级 · 框架修改归属](../../AGENTS.md)**　只有负责框架的对话可以修改框架。其他模组请整理需求后发给框架对话统一处理。不清楚框架范围或负责对话时先联系用户。用户另行授权时听用户的安排。
+
+## 工坊底层 · 2026-12-18
+
+幕间性能、入本和行动回调复核见 [4.0.1 联调](IL2CPP/Workshop/README.md#幕间与行动回调联调)。定位用 `Player.log` 的 `[BusInterlude]`、`[BusFlow]`、`[BusHand]`。旧日志的读表总时长含分帧等待，不能用来估算幕间耗时。复测运行 `tests/Test-Interlude.ps1` 和 `tests/Test-SharedHooks.ps1`，再对照七项同启的实际游戏日志。
+
+构建、验证范围、版本限制和依赖表见 [Workshop/README](IL2CPP/Workshop/README.md)。优先查本次启动的 DepModLoader.log、Player.log 与游戏热更状态。前置有时在 BootCompleted 仍为零时扫描。仅把独立小入口放进 DepMods，宿主和业务代码在热更就绪后加载。IL2CPP 不支持 Assembly.ManifestModule，登记用声明类型的 Module。新增游戏回调需重建整份目标表，不能只替换子模组代码。发布时机由用户决定。
+
+## 伙伴神话物品锁定 · 2026-12-18
+
+正式版用 [BusProfile.LockPartnerMythicalItem](src/AuthorRules.cs) 注册伙伴与神话投影编号，调用见[接口手册](接口手册.md)。[PartnerMythicalLock](src/PartnerMythicalLock.cs) 按格子当前绑定的编辑页和实际投影判断。核查新版时先看原生 UICharacterMythicalItemInfoPage.InitGradeElements 与格子的 OnButtonClick、左右箭头、OnElementClick。下拉选择直接改槽数据，会绕过 RoleData.SetMythicalItem。回归同一格换人复用、玩家版、其他栏位、悬停和只读页。
+
+新版发布需重新生成接入清单。兼容旧单机版时，子模组可参考 [RienGear.RegisterPartnerUI](../里恩/src/RienGear.cs)，先检查框架有无接口，以免旧 DLL 在伙伴初始化时缺少方法。
+
 ## 统一入口 · 2026-12-17
 
 先看[运行时与业务层边界](IL2CPP/README.md)。构建独立入口用 IL2CPP/New-BusRuntime.ps1，用 tools/人解新版加载验证/IL2CPP 验证七个接口模块和一个战斗测试模块。主线程登记、战斗对象与输入镜头由 [GameEvents](IL2CPP/GameEvents.cs) 维护。BootCompleted 早于角色属性表，子模组需要表时等 OnGameData。角色攻击、受击只做通知，实际生命下限由原生 HpBottomLimit 控制。新版巴士无其他模组依赖，所有业务模组先加载巴士。状态组、下回合队列、跳字和技能警示统一在底层维护。禁止从子模组反向取队列或启动前强行查找后加载的组件。
@@ -79,6 +93,7 @@
 ## 0.1.2 的界面回归
 
 - 技能框染色与警告等级可分别登记。已选图标复用或清空时也要通知作者，入口见 [BusApi](src/BusApi.cs)、[接口手册](接口手册.md)。候选菜单在原版异步设置图标后再加标记。
+- 自定义特质警告先登记 Traits 非零等级，再用同编号 TraitBadges 指定边框色和图标。图标由提供者持有至注销，等级仍控制警戒带。里恩 886347「对抗」使用一级、绿色友方三叹号。检查列表和详情在自定义、默认、无警告间切换时不残留颜色、图标。
 - 旧瓦伦希娜会再次识别六位颜色关键词。数据保留原写法，框架排版时才把不透明色展开为八位，保留已有的链接透明度。图标占位色必须与旧模组明显不同，并同步 [InlineRules](src/InlineRules.cs) 和 [RuleWrapping](src/RuleWrapping.cs)。复用同一文本控件切换装备和技能，在多种宽度下查重复图标、串位和原始编号。排版失败只显示可读文字。
 
 ## 入口

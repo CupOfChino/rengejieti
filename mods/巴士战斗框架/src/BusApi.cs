@@ -54,6 +54,108 @@ namespace BusCombat
     }
 
     #if DEP_CURRENT
+    // 只旁听原版 Task。接口检查也必须看得到这些声明，否则工坊构建会缺少对应目标。
+    [HarmonyPatch(typeof(UIInterludePanel), "Open")]
+    internal static class InterludeOpen
+    {
+        private static void Prefix(out long __state)
+        {
+#if BUS_GAMEPLAY
+            __state = Gameplay.InterludeWork.Begin("Open");
+#else
+            __state = 0;
+#endif
+        }
+        private static void Postfix(long __state, System.Threading.Tasks.Task __result)
+        {
+#if BUS_GAMEPLAY
+            Gameplay.InterludeWork.Observe("Open", __state, __result);
+#endif
+        }
+    }
+
+    [HarmonyPatch(typeof(InterludeControl), "Init")]
+    internal static class InterludeInit
+    {
+        private static void Prefix(out long __state)
+        {
+#if BUS_GAMEPLAY
+            __state = Gameplay.InterludeWork.Begin("Init");
+#else
+            __state = 0;
+#endif
+        }
+        private static void Postfix(long __state, System.Threading.Tasks.Task __result)
+        {
+#if BUS_GAMEPLAY
+            Gameplay.InterludeWork.Observe("Init", __state, __result);
+#endif
+        }
+    }
+
+    [HarmonyPatch(typeof(InterludeControl), "LoadAllInterludeData")]
+    internal static class InterludeLoadAllInterludeData
+    {
+        private static bool Prefix(out long __state, ref System.Threading.Tasks.Task __result)
+        {
+#if BUS_GAMEPLAY
+            __state = Gameplay.InterludeWork.Begin("LoadAllInterludeData");
+            if (!Gameplay.InterludeWork.CanLoadNow(ref __result))
+            {
+                __state = 0; // 预读收束后再次进入，原版实际读表只测一次。
+                return false;
+            }
+#else
+            __state = 0;
+#endif
+            return true;
+        }
+        private static void Postfix(long __state, System.Threading.Tasks.Task __result)
+        {
+#if BUS_GAMEPLAY
+            Gameplay.InterludeWork.Observe("LoadAllInterludeData", __state, __result);
+#endif
+        }
+    }
+
+    [HarmonyPatch(typeof(UIInterludePanel), "FreshLibRole")]
+    internal static class InterludeFreshLibRole
+    {
+        private static void Prefix(out long __state)
+        {
+#if BUS_GAMEPLAY
+            __state = Gameplay.InterludeWork.Begin("FreshLibRole");
+#else
+            __state = 0;
+#endif
+        }
+        private static void Postfix(long __state, System.Threading.Tasks.Task __result)
+        {
+#if BUS_GAMEPLAY
+            Gameplay.InterludeWork.Observe("FreshLibRole", __state, __result);
+#endif
+        }
+    }
+
+    [HarmonyPatch(typeof(UIInterludePanel), "UpdateVacationInfo")]
+    internal static class InterludeUpdateVacationInfo
+    {
+        private static void Prefix(out long __state)
+        {
+#if BUS_GAMEPLAY
+            __state = Gameplay.InterludeWork.Begin("UpdateVacationInfo");
+#else
+            __state = 0;
+#endif
+        }
+        private static void Postfix(long __state, System.Threading.Tasks.Task __result)
+        {
+#if BUS_GAMEPLAY
+            Gameplay.InterludeWork.Observe("UpdateVacationInfo", __state, __result);
+#endif
+        }
+    }
+
     // 两场接待的多段命中会重复走同一条原生表现路径。只处理这两个房间，保留报错和警告。
     internal static class ReceptionPresentation
     {
@@ -92,6 +194,8 @@ namespace BusCombat
         public readonly Dictionary<int, int> Skills = new();
         public readonly Dictionary<int, Color32> SkillColors = new();
         public readonly Dictionary<int, int> Traits = new();
+        // 图标由提供方持有，注册期间保持有效。警告等级仍决定是否显示警戒带。
+        public readonly Dictionary<int, (Color32 color, Sprite icon)> TraitBadges = new();
         public readonly Dictionary<int, Deck> Hands = new();
         public readonly HashSet<int> MeterActors = new();
         // 参数依次为承受者、状态 ID、当前结算量。只改本次效果，不改变层数及消耗。
@@ -194,6 +298,12 @@ namespace BusCombat
             }
             Copy(config.Skills, Skills, profile.Skills, "技能");
             Copy(config.Traits, Traits, profile.Traits, "特质");
+            foreach (var pair in config.TraitBadges)
+            {
+                if (!profile.Traits.TryGetValue(pair.Key, out int level) || level == 0)
+                    throw new ArgumentException("请先登记对应的特质警告");
+                profile.TraitBadges.Add(pair.Key, pair.Value);
+            }
             foreach (var pair in config.SkillColors)
             {
                 if (!profile.Skills.ContainsKey(pair.Key)) throw new ArgumentException("请先登记对应的技能编号");
@@ -229,6 +339,12 @@ namespace BusCombat
 
         public static int SkillLevel(int id) => Skills.TryGetValue(id, out int level) ? level : 0;
         public static int TraitLevel(int id) => Traits.TryGetValue(id, out int level) ? level : 0;
+        internal static (Color32 color, Sprite icon) TraitBadge(int id)
+        {
+            foreach (var registration in All.Values)
+                if (registration.Profile.TraitBadges.TryGetValue(id, out var art)) return art;
+            return default;
+        }
         internal static bool AttackSkill(int id)
         {
             if (!Skills.ContainsKey(id)) return false;

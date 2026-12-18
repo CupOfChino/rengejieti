@@ -9,7 +9,7 @@ import { openEditor, authorPage } from './author.mjs';
 import { getCatalog } from './catalog.mjs';
 import { previewBridge } from './bridge.mjs';
 import { reviewRoutes } from './reviews.mjs';
-import { readSkillProject } from './skill-projects.mjs';
+import { readSkillProject, vergiliusSkill, vergiliusMaterials } from './skill-projects.mjs';
 import { lucioSkill, lucioFramesPerSecond, lucioMaterials, readLucioProject } from './lucio-projects.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -81,8 +81,14 @@ const lucio=author?{assets:[],media:new Map()}:await lucioMaterials(valennaRoot)
   console.warn('读取卢西奥分镜素材失败：'+error.message);
   return {assets:[],media:new Map()};
 });
-let catalog = {assets:lucio.assets,notes:[],loading:true};
-let media = lucio.media;
+const vergilius=author?{assets:[],media:new Map()}:await vergiliusMaterials(valennaRoot).catch(error=>{
+  console.warn('读取维吉里乌斯分镜素材失败：'+error.message);
+  return {assets:[],media:new Map()};
+});
+const portraits=[...lucio.assets,...vergilius.assets];
+const previewMedia=new Map([...lucio.media,...vergilius.media]);
+let catalog = {assets:portraits,notes:[],loading:true};
+let media = previewMedia;
 
 const handlePreview = await previewBridge(paths);
 const valennaSounds=new Map([...sounds.values()].filter(sound=>sound.valenna).map(sound=>[sound.valenna,sound.id]));
@@ -167,7 +173,7 @@ async function skillAudio(request,response,host,id) {
     }))},null,2)+'\n';
     if(Buffer.byteLength(body)>256*1024)return reply(413,{error:'音效配置过大'});
     await writeSkillAudio(filename,body);
-    if(author)return reply(200,{synced:false});
+    if(author||vergiliusSkill(id))return reply(200,{synced:false});
     const hosts=paths.workshop.flatMap(directory=>['3845388588','3813306323'].map(id=>path.join(directory,id)));
     let synced=false;
     let missingSounds=false;
@@ -209,7 +215,7 @@ const server = http.createServer(async (request,response)=>{
     try{
       const id=previewSkill[1];
       if(author&&!skills.has(id)){response.writeHead(404).end();return;}
-      const project=author ? JSON.parse((await fs.readFile(editor.previews.get(id)??path.join(valennaRoot,'resource','vfx',id+'.vfx.json'),'utf8')).replace(/^\uFEFF/,'')) :
+      const project=author||vergiliusSkill(id) ? JSON.parse((await fs.readFile(editor.previews?.get(id)??path.join(valennaRoot,'resource','vfx',id+'.vfx.json'),'utf8')).replace(/^\uFEFF/,'')) :
         lucioSkill(id)?await readLucioProject(valennaRoot,id):
         await readSkillProject(path.join(valennaRoot,'temp','特效浏览器'),id);
       if(!project){response.writeHead(404).end();return;}
@@ -222,7 +228,7 @@ const server = http.createServer(async (request,response)=>{
     return;
   }
   const skill=/^\/skill-audio\/(\d+)$/.exec(route);
-  if(skill && !(author?skills.has(skill[1]):/^(88512[1456789]|88530[1-6])$/.test(skill[1]))){
+  if(skill && !(author?skills.has(skill[1]):vergiliusSkill(skill[1])||/^(88512[1456789]|88530[1-6])$/.test(skill[1]))){
     response.writeHead(404).end();return;
   }
   if(skill){await skillAudio(request,response,host,skill[1]);return;}
@@ -241,7 +247,10 @@ const server = http.createServer(async (request,response)=>{
   if (request.method !== 'GET') { response.writeHead(405).end(); return; }
   if (route === '/sounds') {
     response.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});
-    response.end(JSON.stringify([...sounds.values()].map(({id,label,valenna})=>({id,label,subtitle:defaultSubtitles.get(valenna)}))));
+    response.end(JSON.stringify([...sounds.values()].map(({id,label,valenna})=>({
+      id,label,subtitle:defaultSubtitles.get(valenna),
+      oneShot:valenna?.startsWith('维吉里乌斯/常态/')||undefined
+    }))));
     return;
   }
   if (route === '/catalog') {
@@ -298,8 +307,8 @@ server.listen(Number(process.env.VFX_PORT || 0),'127.0.0.1', async ()=>{
   console.log('正在查找游戏和模组素材。关闭本窗口会退出编辑器。');
   try {
     await getCatalog(paths,temp,(next,index)=>{
-      catalog={...next,assets:[...next.assets,...lucio.assets]};
-      media=new Map([...index,...lucio.media]);
+      catalog={...next,assets:[...next.assets,...portraits]};
+      media=new Map([...index,...previewMedia]);
     });
     console.log('素材库完成，共 '+catalog.assets.length+' 个可用素材。');
   } catch (error) {

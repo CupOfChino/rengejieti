@@ -20,9 +20,9 @@ namespace BusCombat.Gameplay
         internal static int Calls=>calls;
         static string Key(string mod,string type,int token)=>mod+"\t"+type.Replace('/','+')+"\t"+token;
         static bool Allowed()=>active && PlayerLoopHelper.IsMainThread && !CoreHelper.IsInNetworkWorld;
-        internal static void Prepare(string pc,Dictionary<string,Assembly> loaded)
+        internal static void Prepare(string pc,Dictionary<string,Assembly> loaded,Assembly rules=null)
         {
-            var site=typeof(CoreHelper).Assembly.GetType("BusCombat.Gameplay.TransformSites",false);
+            var site=(rules??typeof(CoreHelper).Assembly).GetType("BusCombat.Gameplay.TransformSites",false);
             if(site==null)
             {
                 if(File.Exists(Path.Combine(pc,"transforms.tsv")))throw new InvalidDataException("单机构建缺少转换入口");
@@ -35,6 +35,7 @@ namespace BusCombat.Gameplay
             foreach(var row in File.ReadAllLines(Path.Combine(pc,"transforms.tsv")))
             {
                 var c=row.Split('\t');
+                if(rules!=null && c.Length==4 && !loaded.ContainsKey(c[1]))continue;
                 if(c.Length!=4 || !int.TryParse(c[0],out int id) || id<1 || !loaded.TryGetValue(c[1],out var assembly))
                     throw new InvalidDataException("转换入口格式不正确 "+row);
                 var method=assembly.GetType(c[2].Replace('/','+'),true).GetMethod(c[3],
@@ -45,6 +46,7 @@ namespace BusCombat.Gameplay
             foreach(var row in File.ReadAllLines(Path.Combine(pc,"transformed.tsv")))
             {
                 var c=row.Split('\t');
+                if(rules!=null && c.Length==3 && !loaded.ContainsKey(c[0]))continue;
                 if(c.Length!=3 || !loaded.ContainsKey(c[0]) || !int.TryParse(c[2],out var token) ||
                     !expected.Add(Key(c[0],c[1],token))) throw new InvalidDataException("转换核对表错误 "+row);
             }

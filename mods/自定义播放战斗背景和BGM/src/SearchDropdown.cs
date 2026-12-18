@@ -34,6 +34,9 @@ namespace CustomBattleBg
         private readonly List<ActionOption> _options;
         private readonly List<Button> _items = new List<Button>();
         private readonly float _width;
+#if BUS_GAMEPLAY
+        private readonly StatusRows statusRows;
+#endif
 
         private int _index;
         private string _filter = "";
@@ -134,6 +137,20 @@ namespace CustomBattleBg
                 _scroll.onValueChanged.AddListener(delegate { _preview.ListScrolled(_listRt); });
             }
 
+#if BUS_GAMEPLAY
+            if (_preview!=null)
+                statusRows=new StatusRows(_listRt,_scroll,_preview,_getPreview,MaxVisibleItems,_width,
+                    ()=>_options.ConvertAll(o=>new StatusRows.Choice(o.Type,o.Label)).ToArray(),
+                    (value,label)=>{
+                        int index=_options.FindIndex(o=>o.Type==value);
+                        if(index<0)
+                        {
+                            index=_options.Count;
+                            _options.Add(new ActionOption(label,value,0));
+                        }
+                        Pick(index);
+                    });
+#endif
             _listRoot.SetActive(false);
         }
 
@@ -218,6 +235,9 @@ namespace CustomBattleBg
         /// <summary>列表项懒构建：第一次点开列表时才建（选项几百个时不至于拖慢打开编辑窗）。</summary>
         private void EnsureBuilt()
         {
+#if BUS_GAMEPLAY
+            if(statusRows!=null)return;
+#endif
             if (_built)
             {
                 return;
@@ -268,6 +288,9 @@ namespace CustomBattleBg
         // 按关键词显示/隐藏列表项，并把可见项重新排好
         private void LayoutItems()
         {
+#if BUS_GAMEPLAY
+            if(statusRows!=null) { statusRows.Filter(_filter); return; }
+#endif
             if (!_built)
             {
                 return;   // 还没建过列表项（懒构建）
@@ -329,6 +352,9 @@ namespace CustomBattleBg
 
         private void Close()
         {
+#if BUS_GAMEPLAY
+            statusRows?.Close();
+#endif
             _preview?.ClearList(_listRt);
             _listRoot.SetActive(false);
             if (_opened == this)

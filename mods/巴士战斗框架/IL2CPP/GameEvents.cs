@@ -159,10 +159,14 @@ namespace BusCombat.Gameplay
         }
         public static float[] LocalAudio(string key,out int hz)
         {
+#if BUS_WORKSHOP
+            return StoryBank.Read(key,out hz);
+#else
             hz=0;
             if(key==null || !audio.TryGetValue(key,out var clip)) return null;
             hz=clip.hz;
             return clip.data;
+#endif
         }
         public static void Install()=>Schedule(null);
         public static void Attach(Type type)=>Schedule(type??throw new ArgumentNullException(nameof(type)));

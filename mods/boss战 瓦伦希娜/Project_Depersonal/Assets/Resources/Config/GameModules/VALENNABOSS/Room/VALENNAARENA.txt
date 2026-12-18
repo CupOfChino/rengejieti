@@ -35,12 +35,12 @@
       },
       "Auido": {
         "DefaultAudio": {
-          "AudioRes": "Sound/Audio/BGM/Soundimage/Urban-Assault",
+          "AudioRes": "",
           "AudioReference": {
             "ReferenceType": 1,
-            "Key": "The-Island-of-Horribleness"
+            "Key": "valenna_thumbs_down"
           },
-          "Volume": 1,
+          "Volume": 0.34,
           "FadeTime": 1
         },
         "AudioTriggers": []

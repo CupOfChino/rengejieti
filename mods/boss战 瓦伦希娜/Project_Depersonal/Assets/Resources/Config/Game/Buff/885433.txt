@@ -1,0 +1,45 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 885433,
+      "Name": {
+        "TarKey": "valenna.Buff.885433.Name",
+        "SheetKey": "",
+        "InputText": "心——猩红视线",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "valenna.Buff.885433.Des",
+        "SheetKey": "",
+        "InputText": "⁣速度+50⁤，造成的⁣伤害+50%⁤。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "xin_icon"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 1,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "InitLayer": 1,
+      "OverrideInitLayer": false,
+      "LayerCount": {
+        "Value": "1"
+      },
+      "MaxLayer": 1,
+      "Duration": 0,
+      "PlayFxInBattle": false,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": []
+    }
+  }
+}

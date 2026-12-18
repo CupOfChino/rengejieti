@@ -34,7 +34,8 @@ namespace ValennaBattle
         internal readonly BattleRole Actor;
         internal readonly bool AreaAttack;
         private BattleRole _huntPrimary;
-        private bool _halfCounter;
+        private bool _halfCounter, _played;
+        private readonly HashSet<BattleRole> _attempted = new();
         private bool _roundHalfUp = true;
 
         private LucioAttack(BattleRole actor, BattleSkillData skill, IEnumerable<BattleRole> targets, bool areaAttack = false)
@@ -81,22 +82,32 @@ namespace ValennaBattle
             }
         }
 
+#if !DEP_CURRENT
         [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.ActionEffectProcess))]
+#endif
         private static class CollectHits
         {
-            private static void Prefix(BattleActiveBehaviorData __instance, EDiceResult __0, List<BattleRole> __1)
+#if !DEP_CURRENT
+            private static void Prefix(BattleActiveBehaviorData __instance, EDiceResult __0, List<BattleRole> __1) =>
+                Collect(__instance, __0, __1);
+#endif
+            internal static void Collect(BattleActiveBehaviorData __instance, EDiceResult __0, List<BattleRole> __1)
             {
                 var skill = __instance.BattleSkillData;
                 if (skill == null || !LucioShows.IsAttackSkill(skill.Id) || !LucioShows.IsFighter(__instance.Self) ||
                     __1 == null) return;
                 bool success = __0.GetLevel() >= EDiceResult.Success.GetLevel();
-                if (!success && skill.Id != LucioActions.Deer) return;
+                if (__0 == EDiceResult.None) return;
                 var attack = Actions.GetValue(__instance, Start);
+                if (attack._played) return;
                 foreach (BattleRole target in __1)
                     if (LucioBattle.IsPresent(target) && target.IsAlly != attack.Actor.IsAlly &&
                         target.CheckCanBeSelectedAsTarget(attack.Actor))
                     {
-                        if (!success && !ValennaPrescience.IsClashFollowThrough(__instance, target, __0)) continue;
+                        attack._attempted.Add(target);
+                        attack.TargetAtUse(target);
+                        if (!success && (skill.Id != LucioActions.Deer ||
+                            !ValennaPrescience.IsClashFollowThrough(__instance, target, __0))) continue;
                         attack._results[target] = __0;
                         if (!success && !attack._lostClashes.ContainsKey(target))
                             attack._lostClashes.Add(target, new LostClashHit());
@@ -105,15 +116,21 @@ namespace ValennaBattle
         }
 
 #if DEP_CURRENT
-        [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.TriggeOptionEffect),
-            new[] { typeof(EBattleSkillTrigger), typeof(ParamTransmitionData),
-                typeof(DiceResultData) })]
+        [HarmonyPatch(typeof(BattleActiveBehaviorData), "TriggerHandOptionEffect")]
 #else
         [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.TriggeOptionEffect),
             new[] { typeof(EBattleSkillTrigger), typeof(ParamTransmitionData) })]
 #endif
         private static class FinishAction
         {
+            internal static Task Resolve(Task prior, BattleActiveBehaviorData action, LucioAttack attack)
+            {
+                if (attack._played) return prior;
+                attack._played = true;
+                var victims = (attack._attempted.Count == 0 ? attack._targets.Keys.AsEnumerable() : attack._attempted)
+                    .Where(t => t.IsAlly != attack.Actor.IsAlly && LucioBattle.IsPresent(t)).ToArray();
+                return Play(prior, action, attack, victims);
+            }
             private static void Postfix(BattleActiveBehaviorData __instance, EBattleSkillTrigger __0, ref Task __result)
             {
                 if (__0 == EBattleSkillTrigger.ActionStart)
@@ -124,8 +141,7 @@ namespace ValennaBattle
                 }
                 if (__0 != EBattleSkillTrigger.ActionEnd || !Actions.TryGetValue(__instance, out var attack)) return;
                 Actions.Remove(__instance);
-                var victims = attack._results.Keys.ToArray();
-                __result = Play(__result, __instance, attack, victims);
+                __result = Resolve(__result, __instance, attack);
             }
 
             private static async Task Play(Task original, BattleActiveBehaviorData action, LucioAttack attack, BattleRole[] victims)
@@ -145,6 +161,23 @@ namespace ValennaBattle
                 }
                 await LucioBattle.GrantManual(attack.Actor);
             }
+        }
+
+        internal static Task Resolve(BattleActiveBehaviorData action, EDiceResult result, List<BattleRole> targets,
+            HashSet<BattleRole> dodged)
+        {
+            Task prior = Task.CompletedTask;
+            CollectHits.Collect(action, result, targets);
+            if (!Actions.TryGetValue(action, out var attack)) return prior;
+            foreach (var victim in dodged)
+            {
+                attack._results.Remove(victim);
+                attack._lostClashes.Remove(victim);
+            }
+            if (attack._attempted.Count == 0 ||
+                (attack.AreaAttack && attack._targets.Keys.Any(t => LucioBattle.IsPresent(t) && !attack._attempted.Contains(t))))
+                return prior;
+            return FinishAction.Resolve(prior, action, attack);
         }
 
         internal static LucioAttack Counter(BattleRole actor, BattleRole target, bool weakened, EDiceResult result)

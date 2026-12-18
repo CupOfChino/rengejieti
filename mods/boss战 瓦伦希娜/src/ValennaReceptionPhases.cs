@@ -41,6 +41,7 @@ namespace ValennaBattle
         private static int ReceptionSlots(Encounter state, BattleRole role)
         {
             if (role == null || _readingBaseSlots) return 0;
+            if (IsGuide(role)) return 1;
             if (state.Classic)
                 return role == state.Boss ? 1 + state.Foes : role == state.OpeningOpponent ? 1 : 0;
             if (!state.Joined)
@@ -57,11 +58,11 @@ namespace ValennaBattle
             try
             {
                 int BaseSlots(BattleRole actor) => _baseCount?.Invoke(actor) ?? 1;
-                var players = fight.Allies.Where(IsActiveFoe).Select(role => (Role: role,
+                var players = fight.Allies.Where(r => IsActiveFoe(r) && !IsGuide(r)).Select(role => (Role: role,
                     Slots: BaseSlots(role) + (role == state.OpeningOpponent ? 1 : 0))).ToList();
                 if (atEntry)
                 {
-                    state.FatherSlotRecipient = players.OrderBy(p => p.Slots)
+                    state.FatherSlotRecipient = players.Where(p=>!p.Role.IsSummonRole && !p.Role.IsNPCSummonRole).OrderBy(p => p.Slots)
                         .ThenByDescending(p => p.Role.Data.Speed).ThenByDescending(p => p.Role.PositionInBattle)
                         .Select(p => p.Role).FirstOrDefault();
                     state.LucioBonusAtJoin = Math.Max(0, 3 - BaseSlots(state.Lucio));
@@ -69,7 +70,12 @@ namespace ValennaBattle
                 int enemies = players.Sum(p => p.Slots + (p.Role == state.FatherSlotRecipient ? 1 : 0));
                 int friends = fight.CurWaveEnemies.Where(r => IsActiveFoe(r) && !(state.Fallen && r == state.Lucio))
                     .Sum(r => r == state.Lucio ? 3 : BaseSlots(r)) + 2;
-                state.FatherBonusSlots = FatherExtraSlots(friends, enemies, atEntry ? 0 : state.LastLucioSlots);
+                int guideSlots = IsActiveFoe(state.Guide) ? 2 : 0;
+                // 先按原流程分配双方槽。入场后再加入向导的固定双槽复核一次，最多补一槽。
+                state.FatherBonusSlots = FatherExtraSlots(friends, enemies + (atEntry ? 0 : guideSlots),
+                    atEntry ? 0 : state.LastLucioSlots);
+                if (atEntry && guideSlots != 0 && friends + state.FatherBonusSlots - 2 < enemies + guideSlots)
+                    state.FatherBonusSlots++;
             }
             finally { _readingBaseSlots = false; }
         }
@@ -89,6 +95,7 @@ namespace ValennaBattle
 
             private static void Postfix(BattleRole __0, ref int __result)
             {
+                if (IsGuide(__0)) { __result = 2; return; }
                 if (!_readingBaseSlots && ValennaBossEncounter.IsLucio(__0) &&
                     FindEncounter() is Encounter state && state.Joined) __result = 3;
             }
@@ -113,6 +120,10 @@ namespace ValennaBattle
                     state.Started = true;
                     __result = Start(__result, state, __instance, BattleHelper.FightContent);
                 }
+#if DEP_CURRENT
+                else if (__0 == EBuffTriggerType.RoundEnd && !state.Classic && !state.Joined)
+                    __result = EnterNextRound.AfterActions(__result, BattleHelper.FightContent, state);
+#endif
                 else if (__0 == EBuffTriggerType.BeforeRoundStart && !state.Fallen)
                 {
                     int round = BattleHelper.FightContent.Round;
@@ -127,7 +138,15 @@ namespace ValennaBattle
                 await original;
                 ValennaBattleScene.PlayOpening(fight);
                 _ = ValennaEventAudio.Prepare();
-                _ = WarmReinforcement(fight, state);
+#if DEP_CURRENT
+                if (!ReceptionCinema.CastReady)
+                    _ = WarmCast(() => !state.Joining && !state.Joined && ReferenceEquals(fight, BattleHelper.FightContent) &&
+                        !fight.IsFightOver && !fight.IsGiveUpBattleBreak && !fight.IsRestartBattleBreak,
+                        ValennaBossEncounter.BossId, VergiliusRules.Guide);
+#else
+                _ = WarmCast(() => !state.Joining && !state.Joined && ReferenceEquals(fight, BattleHelper.FightContent) &&
+                    !fight.IsFightOver && !fight.IsGiveUpBattleBreak && !fight.IsRestartBattleBreak, ValennaBossEncounter.BossId);
+#endif
                 await LucioShows.BindSkills(role);
                 int max = role.Data.Hp.MaxValue;
 #if DEP_CURRENT
@@ -136,9 +155,22 @@ namespace ValennaBattle
                 role.Data.AddHpBottomLimit((max + 1) / 2, HalfHealthKey);
 #endif
                 int loss = max - (int)(max * 4L / 5);
-                await role.Data.ChangeAttr(true, new ChangeAttrData(ERoleExtraAttribute.CurrentHp, (-loss).ToString()),
-                    playAnim: false, showChangeTip: false);
+                state.InitialWound = true;
+                try { await role.Data.ChangeAttr(true, new ChangeAttrData(ERoleExtraAttribute.CurrentHp, (-loss).ToString()),
+                    playAnim: false, showChangeTip: false); }
+                finally { state.InitialWound = false; }
                 await GrantReceptionSupport(state);
+#if DEP_CURRENT
+                if (!state.Joined)
+                    await ReceptionCinema.Show("opening", () => ReferenceEquals(fight, BattleHelper.FightContent) &&
+                        !fight.IsFightOver && !fight.IsRestartBattleBreak && !fight.IsGiveUpBattleBreak);
+                if (ReferenceEquals(fight, BattleHelper.FightContent) && !fight.IsFightOver)
+                {
+                    foreach (int id in new[] { 885301, 885302, 885121, 885401, 885402, 885303, 885304, 885305 })
+                        StrikeAudio.PrepareSkill(id);
+                    _ = VergiliusFilm.Prime(fight);
+                }
+#endif
             }
 
             private static async Task RoundStart(Task original, Encounter state, BattleRole role, int round)
@@ -150,7 +182,7 @@ namespace ValennaBattle
             }
         }
 
-        private static async Task WarmReinforcement(BattleFightContent fight, Encounter state)
+        internal static async Task<bool> WarmCast(Func<bool> current, params int[] ids)
         {
             try
             {
@@ -160,42 +192,55 @@ namespace ValennaBattle
 #else
                 var resources = Singleton<ResManager>.Instance;
 #endif
-                var npc = resources.CharaFactory.Find(ValennaBossEncounter.BossId);
-                var model = npc == null ? null : resources.RoleModelFactory.Find(npc.RoleModeName);
-                if (model == null) return;
                 var seen = new HashSet<string>(StringComparer.Ordinal);
-                foreach (var anim in model.AnimationList)
-                foreach (var frame in anim.SpriteDatas)
+                foreach (int id in ids)
                 {
-                    if (state.Joining || state.Joined || !ReferenceEquals(fight, BattleHelper.FightContent) ||
-                        fight.IsFightOver || fight.IsGiveUpBattleBreak || fight.IsRestartBattleBreak) return;
-                    var image = frame?.AnimSprite;
-                    if (image == null || string.IsNullOrEmpty(image.Key) || !seen.Add(image.Key)) continue;
-                    await image.GetRes(null);
-                    if (seen.Count % 2 == 0) await new UnityEngine.WaitForEndOfFrame();
+                    if (!current()) return false;
+                    var npc = resources.CharaFactory.Find(id);
+                    var model = npc == null ? null : resources.RoleModelFactory.Find(npc.RoleModeName);
+                    if (model?.AnimationList == null) return false;
+                    foreach (var anim in model.AnimationList)
+                    foreach (var frame in anim.SpriteDatas)
+                    {
+                        if (!current()) return false;
+                        var image = frame?.AnimSprite;
+                        if (image == null || string.IsNullOrEmpty(image.Key) || !seen.Add(image.Key)) continue;
+                        await image.GetRes(null);
+                        await new UnityEngine.WaitForEndOfFrame();
+                    }
                 }
+                return current();
             }
-            catch (Exception error) { ValennaPlugin.Instance.Warn($"父辈模型预加载未完成。{error.Message}"); }
+            catch (Exception error)
+            {
+                ValennaPlugin.Instance.Warn($"接待模型预加载未完成。{error.Message}");
+                return false;
+            }
         }
 
         // 原版 HpBottomLimit 在生命值写入时生效，涵盖护甲结算后的伤害、持续伤害和直接扣血。
         [HarmonyPatch(typeof(RoleData), nameof(RoleData._ChangeAttr))]
         private static class HalfHealth
         {
-            private static void Postfix(RoleData __instance, ChangeAttrData __1, ref Task __result)
+            private static void Prefix(RoleData __instance, out int __state) =>
+                __state = __instance.ConfigId is ValennaBossEncounter.LucioBossId or ValennaBossEncounter.BossId
+                    ? __instance.Hp?.Value ?? 0 : 0;
+            private static void Postfix(RoleData __instance, ChangeAttrData __1, int __state, ref Task __result)
             {
-                if (__instance.ConfigId != ValennaBossEncounter.LucioBossId || __1 == null) return;
+                if (__instance.ConfigId is not (ValennaBossEncounter.LucioBossId or ValennaBossEncounter.BossId) || __1 == null) return;
                 // 正式版构造单条扣血时也写入 RoleExAttrs，单数字段可能保持默认值。
                 bool hpChanged = __1.RoleExAttr?.Type == ERoleExtraAttribute.CurrentHp;
 #if DEP_CURRENT
                 hpChanged |= __1.RoleExAttrs?.Exists(item => item?.Type == ERoleExtraAttribute.CurrentHp) == true;
 #endif
-                if (hpChanged) __result = Observe(__result, __instance);
+                if (hpChanged) __result = Observe(__result, __instance, __state);
             }
-            private static async Task Observe(Task original, RoleData data)
+            private static async Task Observe(Task original, RoleData data, int before)
             {
                 await original;
                 var state = FindEncounter();
+                if (state != null && !state.InitialWound && (state.Boss?.Data == data || state.Lucio?.Data == data)
+                    && before - data.Hp.Value > 20) state.Hardened[data] = BattleHelper.FightContent.Round;
                 if (state?.Lucio?.Data == data && !state.Joined && state.PendingRound < 0 &&
                     ReachedHalfHealth(data))
                 {
@@ -239,6 +284,10 @@ namespace ValennaBattle
             {
                 if (__0 != EFightPhase.PreprepareStage || !Encounters.TryGetValue(__instance, out var state)) return true;
                 state.PlannedActions.Clear();
+                state.Released.Clear();
+                state.Pulled.Clear();
+                state.ReleaseCount = 0;
+                state.SeenPlayerActions.Clear();
                 state.SlotTargets.Clear();
                 if (state.Joined)
                 {
@@ -258,7 +307,6 @@ namespace ValennaBattle
 #endif
                 if (state.Joining) { __result = state.JoinTask; return false; }
                 state.Joining = true;
-                ValennaEventAudio.PlayTransition(false, () => state.Boss);
                 __result = state.JoinTask = JoinAndPrepare(__instance, state);
                 return false;
             }
@@ -324,10 +372,24 @@ namespace ValennaBattle
             }
 #endif
 
+#if DEP_CURRENT
+            // 全部行动结束先播破窗。只在下一轮准备时登记两个角色，补播也复用同一个任务。
+            internal static async Task AfterActions(Task prior, BattleFightContent fight, Encounter state)
+            {
+                await prior;
+                if (state.PendingRound < 0 || state.Joined || !IsCurrent(fight, state)) return;
+                await (state.ArrivalFilm ??= ReceptionCinema.Show("arrival", () => IsCurrent(fight, state)));
+            }
+#endif
             private static async Task JoinAndPrepare(BattleFightContent fight, Encounter state)
             {
                 try
                 {
+#if DEP_CURRENT
+                    await AfterActions(Task.CompletedTask, fight, state);
+                    if (!IsCurrent(fight, state)) return;
+#endif
+                    ValennaEventAudio.PlayTransition(false, () => state.Boss);
                     await Join(fight, state);
                 }
                 catch (Exception error)
@@ -358,6 +420,9 @@ namespace ValennaBattle
 #endif
                 if (!fight.CurWaveEnemies.Contains(boss)) throw new InvalidOperationException("拇指父辈未能加入当前战场。");
 #if DEP_CURRENT
+                state.Boss = boss;
+                await PlaceGuide(fight,state);
+                if (!IsCurrent(fight,state)) return;
                 state.ArrivingBoss = null;
 #endif
                 state.Boss = boss;
@@ -388,6 +453,9 @@ namespace ValennaBattle
                 await boss.OnBattleFirstRound();
                 if (!IsCurrent(fight, state)) return;
                 await LucioGuard.GrantLayers(state.Lucio, LucioGuard.ProtectionBuff, 2);
+#if DEP_CURRENT
+                await GiveBloodScreen(fight,state);
+#endif
                 ValennaPlugin.Instance.Report($"苦战：第 {fight.Round} 回合瓦伦希娜已加入接待，卢西奥半血锁解除。");
             }
         }
@@ -406,6 +474,10 @@ namespace ValennaBattle
             if (heart == null) return;
             heart.CurrentState = ETraitState.Wake;
             ValennaHeart.RefreshSpeed(boss.Data, heart);
+            #if DEP_CURRENT
+            var guide = FindEncounter()?.Guide;
+            if (IsActiveFoe(guide)) await AddSupport(guide,VergiliusRules.Heart,1);
+#endif
             await ValennaPlugin.BattleSetup.ShowHeart(boss);
         }
 

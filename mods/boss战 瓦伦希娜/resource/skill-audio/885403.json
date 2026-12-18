@@ -1,0 +1,52 @@
+{
+ "cues": [
+  {
+   "file": "维吉里乌斯/战斗语音/9SV-BAT10-BR3-1.ogg",
+   "at": 0.07,
+   "volume": 78,
+   "speed": 1,
+   "group": 1,
+   "subtitle": ""
+  },
+  {
+   "file": "维吉里乌斯/战斗语音/9SV-BAT10-BR3-2.ogg",
+   "at": 0.07,
+   "volume": 78,
+   "speed": 1,
+   "group": 1,
+   "subtitle": ""
+  },
+  {
+   "file": "维吉里乌斯/战斗语音/9SV-BAT10-BR3-3.ogg",
+   "at": 0.07,
+   "volume": 78,
+   "speed": 1,
+   "group": 1,
+   "subtitle": ""
+  },
+  {
+   "file": "维吉里乌斯/常态/05 短剑贯入.ogg",
+   "at": 0.2,
+   "volume": 88,
+   "speed": 1,
+   "group": 0,
+   "subtitle": ""
+  },
+  {
+   "file": "维吉里乌斯/常态/06 逆身踢击.ogg",
+   "at": 1.133333,
+   "volume": 99,
+   "speed": 1,
+   "group": 0,
+   "subtitle": ""
+  },
+  {
+   "file": "维吉里乌斯/常态/07 下劈与刃鸣.ogg",
+   "at": 2.233333,
+   "volume": 99,
+   "speed": 1,
+   "group": 0,
+   "subtitle": ""
+  }
+ ]
+}

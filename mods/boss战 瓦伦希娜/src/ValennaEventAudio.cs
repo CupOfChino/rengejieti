@@ -58,13 +58,34 @@ namespace ValennaBattle
             string root = Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(ValennaPlugin.Instance.Info.Location)), "resource");
             var bank = new ValennaEventAudio(fight, root);
             _current = bank;
-            foreach (string file in new[] { BurstFile }.Concat(Success).Concat(Failure).Concat(BossEntrance).Concat(BossAlone).Concat(Overheat))
-                bank._files[file] = bank.Load(Path.Combine(root, "sound", file), file == BurstFile);
+            bank._files[BurstFile] = bank.Load(Path.Combine(root, "sound", BurstFile), true);
+            _ = bank.WarmDialogue(root);
             return bank._files[BurstFile];
         }
 
         private bool IsActive() => ReferenceEquals(_current, this) && BattleHelper.IsInBattle &&
             ReferenceEquals(BattleHelper.FightContent, _fight) && !_fight.IsRestartBattleBreak && !_fight.IsGiveUpBattleBreak;
+
+        private async Task WarmDialogue(string root)
+        {
+            try
+            {
+                var recordings = BossEntrance.Concat(Success).Concat(Failure).Concat(Overheat).Concat(BossAlone);
+                if (_fight.CurWaveEnemies?.Any(ValennaBossEncounter.IsLucio) == true)
+                    recordings = recordings.Concat(_events.Values.Where(e => e?.enabled == true && e.lines != null)
+                        .SelectMany(e => e.lines).Where(line => line?.speaker == "vergilius" &&
+                            StrikeAudio.GetSoundPath(Path.Combine(root, "sound"), line.file) != null).Select(line => line.file));
+                foreach (string file in recordings)
+                {
+                    await new WaitForEndOfFrame();
+                    if (!IsActive()) return;
+                    if (_files.ContainsKey(file)) continue;
+                    var loading = _files[file] = Load(Path.Combine(root, "sound", file), false);
+                    await loading;
+                }
+            }
+            catch (Exception error) { ValennaPlugin.Instance.Warn("战斗语音预读 " + error.Message); }
+        }
 
         private async Task<AudioClip> Load(string path, bool amplifyBurst)
         {

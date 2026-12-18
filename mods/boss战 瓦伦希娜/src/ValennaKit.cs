@@ -33,7 +33,8 @@ namespace ValennaBattle
             new ConditionalWeakTable<ModuleRecordData, HashSet<RoleData>>();
 
         private static bool Has(BattleRole role, int trait) => role?.Data != null &&
-            role.GetTraitData(trait)?.Config != null;
+            (role.GetTraitData(trait)?.Config != null || trait == ValennaBossEncounter.VictoryTraitId &&
+                role.Data.Traits?.Exists(t => t?.Id == trait) == true);
 
         // 配了 UniqueKey 的物品在存档中的实例 Id 与表里的 ItemId 不同。
         internal static bool IsItem(MOD_Dynamic_Item item, int id) => item?.Config?.ItemId == id || item?.Id == id;
@@ -196,6 +197,39 @@ namespace ValennaBattle
 
         private static bool IsOldPartnerName(string value) =>
             value == OldPartnerName || value == OldPartnerNameKey || value == PartnerName || value == PreviousNameKey;
+
+#if DEP_CURRENT
+        // 仅回收列表里的重复卡片。伙伴库对象、解锁记录与已保存的成长全部保留。
+        [HarmonyPatch(typeof(UIPartnerPanel), nameof(UIPartnerPanel.Fresh))]
+        private static class LibraryCards
+        {
+            private static void Postfix(UIPartnerPanel __instance)
+            {
+                var cards = __instance.Elements;
+                if (cards == null) return;
+                var current = cards.Where(c => c?.Data?.BaseData?.ConfigId == ValennaPlugin.PartnerId)
+                    .OrderByDescending(c => c.Data is PartnerLibraryData { Unlock: true })
+                    .ThenByDescending(c => c.Text_RoleName?.text != OldPartnerName)
+                    .ThenByDescending(c => c.Data.BaseData.Traits?.Count ?? 0).FirstOrDefault();
+                if (current == null) return;
+                for (int i = cards.Count - 1; i >= 0; --i)
+                {
+                    var card = cards[i];
+                    if (card == current || card?.Data?.BaseData == null) continue;
+                    var data = card.Data.BaseData;
+                    bool legacy = card.Data is PartnerLibraryData &&
+                        (card.Text_RoleName?.text == OldPartnerName || data.Name == OldPartnerName) &&
+                        (data.ConfigData == null || data.Traits?.Exists(t => t?.Id == StrikeProfiles.TraitId) == true);
+                    if (data.ConfigId != ValennaPlugin.PartnerId && !legacy) continue;
+                    cards.RemoveAt(i);
+                    card.Clear();
+                    __instance.Pool_Role.Recycle(card.transform);
+                }
+                if (current.Text_RoleName?.text == OldPartnerName)
+                    current.Text_RoleName.text = PartnerDisplayName.GetValue();
+            }
+        }
+#endif
 
         // 伙伴库与入队后的角色卡都会读取这两个结果。旧 RoleData 会保留建档时的本地化键。
         [HarmonyPatch(typeof(RoleData), nameof(RoleData.Name), MethodType.Getter)]
@@ -514,6 +548,37 @@ namespace ValennaBattle
             }
         }
 
+#if DEP_CURRENT
+        // 背包晚于角色建好时，留给进世界/首次开战补发。每件写入成功才记账。
+        private static readonly ConditionalWeakTable<RoleData, System.Threading.SemaphoreSlim> KitGates = new();
+        internal static async Task EnsurePurgerKit(BattleRole role, Task prior = null)
+        {
+            if (prior != null) await prior;
+            if (!Has(role, ValennaBossEncounter.VictoryTraitId) || role.IsDeath || !HasInventory(role.Data)) return;
+            var record = BattleHelper.Record;
+            if (record?.ModuleInfo == null) return;
+            var gate = KitGates.GetValue(role.Data, _ => new System.Threading.SemaphoreSlim(1));
+            await gate.WaitAsync();
+            try
+            {
+                var flags = new ValennaRuntime.Flags(record);
+                string owner = string.IsNullOrEmpty(role.Data.RoleLibraryKey) ? role.Data.Key : role.Data.RoleLibraryKey;
+                foreach (int id in PurgerKit)
+                {
+                    if (record != BattleHelper.Record || !HasInventory(role.Data)) return;
+                    string key = $"valenna.purger/{owner}/{id}";
+                    if (flags.ContainsKey(key)) continue;
+                    if (FindItem(role, id) == null)
+                        await role.Data.AddItem(id, triggerAutoEquip: false);
+                    if (FindItem(role, id) != null) flags[key] = "1";
+                    else ValennaPlugin.Instance.Warn($"家族肃清者套装未写入背包 {id}");
+                }
+            }
+            catch (Exception e) { ValennaPlugin.Instance.Report(e); }
+            finally { gate.Release(); }
+        }
+#endif
+
         internal static async Task EnterModule(BattleRole role)
         {
 #if DEP_CURRENT
@@ -526,12 +591,16 @@ namespace ValennaBattle
 
             ModuleRecordData record = BattleHelper.Record;
             bool firstEntry = record != null && ModuleStarts.GetOrCreateValue(record).Add(role.Data);
+#if DEP_CURRENT
+            if (isPurger) await EnsurePurgerKit(role);
+#else
             if (firstEntry && isPurger)
             {
                 foreach (int item in PurgerKit)
                     await role.Data.AddItem(item, triggerAutoEquip: false);
                 ValennaPlugin.Instance.Report($"家族肃清者套装发放到 {role.Data.Name} 的背包");
             }
+#endif
             if (!hasFamilySupplies) return;
             if (ValennaPlugin.IsValennaPartner(role)) await PartnerAttackHand.GiveDie(role);
             if (firstEntry)

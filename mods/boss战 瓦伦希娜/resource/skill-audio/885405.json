@@ -1,0 +1,84 @@
+{
+ "cues": [
+  {
+   "file": "维吉里乌斯/战斗语音/9SV-BAT10-BR5-1.ogg",
+   "at": 0.04,
+   "volume": 78,
+   "speed": 1,
+   "group": 1,
+   "subtitle": ""
+  },
+  {
+   "file": "维吉里乌斯/战斗语音/9SV-BAT10-BR5-2.ogg",
+   "at": 0.04,
+   "volume": 78,
+   "speed": 1,
+   "group": 1,
+   "subtitle": ""
+  },
+  {
+   "file": "维吉里乌斯/战斗语音/9SV-BAT10-BR5-3.ogg",
+   "at": 0.04,
+   "volume": 78,
+   "speed": 1,
+   "group": 1,
+   "subtitle": ""
+  },
+  {
+   "file": "维吉里乌斯/战斗语音/9SV-BAT10-BR5-4.ogg",
+   "at": 0.04,
+   "volume": 78,
+   "speed": 1,
+   "group": 1,
+   "subtitle": ""
+  },
+  {
+   "file": "维吉里乌斯/常态/13 掠地双刃.ogg",
+   "at": 0.133333,
+   "volume": 99,
+   "speed": 1,
+   "group": 0,
+   "subtitle": ""
+  },
+  {
+   "file": "维吉里乌斯/常态/14 二次滑斩.ogg",
+   "at": 0.966667,
+   "volume": 91,
+   "speed": 1,
+   "group": 0,
+   "subtitle": ""
+  },
+  {
+   "file": "维吉里乌斯/常态/15 转身顿步.ogg",
+   "at": 1.4,
+   "volume": 60,
+   "speed": 1,
+   "group": 0,
+   "subtitle": ""
+  },
+  {
+   "file": "维吉里乌斯/常态/16 重劈与金属余响.ogg",
+   "at": 1.833333,
+   "volume": 99,
+   "speed": 1,
+   "group": 0,
+   "subtitle": ""
+  },
+  {
+   "file": "维吉里乌斯/常态/17 飞踢命中.ogg",
+   "at": 3.066667,
+   "volume": 99,
+   "speed": 1,
+   "group": 0,
+   "subtitle": ""
+  },
+  {
+   "file": "维吉里乌斯/常态/18 踢飞与冲击余波.ogg",
+   "at": 3.933333,
+   "volume": 99,
+   "speed": 1,
+   "group": 0,
+   "subtitle": ""
+  }
+ ]
+}

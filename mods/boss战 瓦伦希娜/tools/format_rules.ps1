@@ -17,6 +17,13 @@ function Format-ValennaRules([System.Collections.IDictionary]$Tables) {
         '预知眼' = @{ Color = '8CD6EB'; Buff = $eyeId }
         '呼吸法' = @{ Color = 'EBC556'; Buff = 885131 }
         '加速弹' = @{ Color = '79CAD7'; Buff = 885137 }
+        '流血' = @{ Color = 'E76160'; Buff = 103 }
+        '鲜血屏障' = @{ Color = 'E76160'; Buff = 885431 }
+        '高温装置' = @{ Color = 'FFA15E'; Buff = 885432 }
+        '心——猩红视线' = @{ Color = 'E76160'; Buff = 885433 }
+        '虚弱' = @{ Color = 'EE827B'; Buff = 97264023 }
+        '易损' = @{ Color = 'EE827B'; Buff = 97264017 }
+        '防御等级降低' = @{ Color = 'EE827B'; Buff = 97264013 }
         '燃烧' = @{ Color = 'F35D50'; Buff = [ValennaBattle.StrikeProfiles]::BurnId }
         '烧伤' = @{ Color = 'F35D50'; Buff = [ValennaBattle.StrikeProfiles]::BurnId }
         '震颤' = @{ Color = 'FFA15E'; Buff = 885132 }
@@ -72,6 +79,7 @@ function Format-ValennaRules([System.Collections.IDictionary]$Tables) {
         '[消耗时]' = '55D8EF'; '[饮用时]' = '55D8EF'; '[辅助闪避]' = '55D8EF'
         '[检定时]' = '55D8EF'; '[检定成功时]' = 'A8E96D'; '[暴击时]' = 'B3F26E'; '[攻击时]' = '55D8EF'
         '[引爆时]' = 'FFA15E'; '[受击时]' = 'EE827B'; '[过热期间]' = 'E77167'; '[生命值归0时]' = 'EE827B'
+        '[被指定为攻击目标时]' = '55D8EF'
         '[对抗时]' = '55D8EF'; '[使用前]' = '55D8EF'
         '[处置专属]' = 'EE827B'; '[对抗结束后]' = '55D8EF'; '[对抗胜利]' = 'A8E96D'; '[对抗失败]' = 'EE827B'
         '战斗中进行对抗时' = '55D8EF'; '对抗失败时' = 'EE827B'
@@ -106,6 +114,11 @@ function Format-ValennaRules([System.Collections.IDictionary]$Tables) {
             if ($row.Contains('BuffsLink')) {
                 foreach ($match in $keywordOnly.Matches($plain)) {
                     $id = $styles[$match.Value].Buff
+                    if ($entry.Key -match '8854\d\d(?:\.txt)?$') {
+                        if ($match.Value -eq '「望」') { continue }
+                        if ($match.Value -eq '束缚') { $id = 97264008 }
+                        if ($match.Value -eq '攻击等级提升') { $id = 97264006 }
+                    }
                     if ($id -eq 885331 -and $category -eq 'Trait' -and $row.Id -eq 885222) { $id = 885338 }
                     if ($id -and $seenBuffs.Add([int]$id)) {
                         $links.Add([int]$id)

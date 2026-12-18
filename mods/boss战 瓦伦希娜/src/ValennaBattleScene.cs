@@ -16,6 +16,7 @@ namespace ValennaBattle
         internal const string IntroTrack = "Battle_Cp9_Boss_1.ogg";
         internal const string FullTrack = "Battle_Cp9_Boss_1_2.ogg";
         private static string _assets;
+        internal static string Assets => _assets;
         private const string Action = "装填子弹、切换背景";
         private const string BackgroundFile = "battle_thumb.png";
 
@@ -42,9 +43,11 @@ namespace ValennaBattle
         internal static void PlayOpening(BattleFightContent fight) =>
             ValennaReceptionMusic.Begin(fight, Path.Combine(_assets, FullTrack));
 
-        internal static void PlayIntroVisual()
+        internal static bool PlayIntroVisual()
         {
-            if (DomainApi.PlayVisual(Owner, IntroScene, "卢西奥接待")) AttachBackground();
+            if (!DomainApi.PlayVisual(Owner, IntroScene, "卢西奥接待")) return false;
+            AttachBackground();
+            return true;
         }
 
         internal static void Play()
@@ -68,6 +71,17 @@ namespace ValennaBattle
             ValennaBackgroundZoom zoom = image.GetComponent<ValennaBackgroundZoom>();
             if (zoom == null) zoom = image.gameObject.AddComponent<ValennaBackgroundZoom>();
             zoom.Attach(image, layer, coverUv);
+#if DEP_CURRENT
+            // 完整接待入场直接铺满，伙伴手动换图仍沿用前置的横向展开。
+            if (ValennaReceptionMusic.Active && layer is MonoBehaviour host &&
+                AccessTools.Field(layerType, "_maskRt")?.GetValue(layer) is RectTransform mask &&
+                AccessTools.Field(layerType, "_reveal")?.GetValue(layer) is Coroutine reveal)
+            {
+                host.StopCoroutine(reveal);
+                mask.sizeDelta = new Vector2(image.rectTransform.sizeDelta.x, mask.sizeDelta.y);
+                AccessTools.Field(layerType, "_reveal").SetValue(layer, null);
+            }
+#endif
         }
     }
 
@@ -82,9 +96,42 @@ namespace ValennaBattle
         private FieldInfo _coverUv;
         private float _swayAmplitude;
         private float _swayPeriod;
+#if DEP_CURRENT
+        private ReceptionWindow _window;
+        private bool _failed;
+        private void OnDestroy() => _window?.Dispose();
+
+        private void UpdateWindow()
+        {
+            if (_failed) return;
+            if (!ValennaReceptionMusic.Active || ValennaReceptionMusic.Joined || ReceptionCinema.Breached)
+            {
+                _window?.Dispose();
+                _window = null;
+                return;
+            }
+            try
+            {
+                _window ??= new ReceptionWindow(_image);
+                _window.Tick(_image);
+            }
+            catch (System.Exception e)
+            {
+                _failed = true;
+                _window?.Dispose();
+                _window = null;
+                ValennaPlugin.Instance.Warn("拇指大厅远景关闭 " + e.Message);
+            }
+        }
+#endif
 
         internal void Attach(RawImage image, object layer, FieldInfo coverUv)
         {
+#if DEP_CURRENT
+            _window?.Dispose();
+            _window = null;
+            _failed = false;
+#endif
             _image = image;
             _texture = image.texture;
             _layer = layer;
@@ -106,6 +153,9 @@ namespace ValennaBattle
             }
             // 基于当前分辨率的静态铺图范围计算，避免叠加背景模组已写入的摇晃偏移。
             _image.uvRect = SceneUv((Rect)_coverUv.GetValue(_layer), Time.unscaledTime, _swayAmplitude, _swayPeriod);
+#if DEP_CURRENT
+            UpdateWindow();
+#endif
         }
 
         private static Rect SceneUv(Rect background, float seconds, float amplitude, float period)

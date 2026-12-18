@@ -110,6 +110,7 @@ namespace ValennaBattle
                 try
                 {
 #if DEP_CURRENT
+                    ValennaPrologue.Hall();
                     var flags = new ValennaRuntime.Flags(record);
 #else
                     var flags = record.MapSaveRecord.ParamDict;
@@ -235,8 +236,7 @@ namespace ValennaBattle
         private static Route RouteFromVictory(string value) => value == "full" ? Route.Full : Route.Classic;
 
         private static LocalizationKeyData RoutePrompt(Route route) => route == Route.Full
-            ? Text("完整接待将从卢西奥开始。将他逼至半血后，瓦伦希娜会在下一回合加入。全队共享6层安瓿，瓦伦希娜登场时获得鲜血护盾。开始接待？",
-                "Face Lucio first. When he reaches half HP, Valencina joins next round. Your party shares 6 Ampules and gains Blood Shield when she enters. Begin the reception?")
+            ? Text("和维吉尔一起，迎战拇指父辈、子辈", "Face the Thumb Nursefather and Apprentice alongside Vergilius.")
             : Text("直接迎战瓦伦希娜。她以80%生命入场，心与狩猎时刻已启用。全队开场获得鲜血护盾，并共享3层安瓿。开始接待？",
                 "Face Valencina alone. She starts at 80% HP with Shin and Time to Hunt active. Your party starts with Blood Shield and shares 3 Ampules. Begin the reception?");
 
@@ -277,6 +277,21 @@ namespace ValennaBattle
                 }
                 PrefabSingleton<UIAvgPanel>.Instance.ClearOptionBtns();
 #if DEP_CURRENT
+                if (route == Route.Full)
+                {
+                    ReceptionCinema.Prime(record);
+                    if (factory.Find(VergiliusRules.Guide)==null || !await ValennaPrologue.PlayPrologue(record))
+                    {
+                        if (ReferenceEquals(BattleHelper.Record,record) && !BattleHelper.GameOptionIsBreak)
+                        {
+                            if(factory.Find(VergiliusRules.Guide)==null)
+                                await Explain("维吉里乌斯角色表未加载，请检查接待工程。","Vergilius is missing from the Reception data.");
+                            await ShowOptions();
+                        }
+                        return;
+                    }
+                    ReceptionCinema.Prepare(record);
+                }
                 var completion = await fight.EnterAndCaptureCompletion(BattleHelper.MapHero);
                 if (!ReferenceEquals(BattleHelper.Record, record)) return;
                 if (!BattleHelper.GameOptionIsBreak && completion?.Result == EFightResult.HeroWin && !completion.TechnicalFailure)
@@ -289,11 +304,25 @@ namespace ValennaBattle
                 {
                     record.MapSaveRecord.ParamDict[VictoryKey] = route == Route.Full ? "full" : "classic";
 #endif
+#if DEP_CURRENT
+                    // 只在首次真实胜利播放。带胜利标记读档由 PrepareReception 直接走原结算。
+                    if (route == Route.Full)
+                    {
+                        await ReceptionCinema.Show("finale", () => ReferenceEquals(BattleHelper.Record, record));
+                        if (!ReferenceEquals(BattleHelper.Record, record)) return;
+                    }
+#endif
                     await EndReception(route);
                 }
                 else await ShowOptions();
             }
-            finally { state.Busy = false; }
+            finally
+            {
+#if DEP_CURRENT
+                if (route == Route.Full) ReceptionCinema.Stop();
+#endif
+                state.Busy = false;
+            }
         }
 
         private static ModuleClearOption Ending(Route route) => new ModuleClearOption

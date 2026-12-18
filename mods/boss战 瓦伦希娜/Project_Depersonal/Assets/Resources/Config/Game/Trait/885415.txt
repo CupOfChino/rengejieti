@@ -1,0 +1,39 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 885415,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "valenna.Trait.885415.Localization_Name",
+        "SheetKey": "",
+        "InputText": "血幕",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "valenna.Trait.885415.Localization_Des",
+        "SheetKey": "",
+        "InputText": "<color=#55D8EF>[回合开始时]</color> 将自身的<color=#E76160>鲜血屏障</color>设为⁣600层⁤，其他友方（包括召唤物）设为⁣100层⁤。仅有一名调查员入场时，其他友方改为⁣150层⁤。",
+        "Characteristic": null
+      },
+      "BuffsLink": [
+        885431
+      ],
+      "Terms": [],
+      "CreateEvent": {
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "Inherent": [],
+        "Triggers": []
+      },
+      "WakeEvent": null
+    }
+  }
+}

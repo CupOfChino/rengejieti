@@ -28,8 +28,8 @@ foreach ($icon in $icons) {
     }
 }
 
-$mapJson = Get-Content -LiteralPath $registry -Raw
-$envelope = $mapJson -replace '(?m)^(\s*)(\d+)(?=\s*:)', '$1"$2"' | ConvertFrom-Json -AsHashtable
+. (Join-Path $PSScriptRoot 'sync_guide_resources.ps1')
+$envelope = Read-ValennaResourceIndex $registry
 $resourceMap = $envelope.ResourceReferenceConfigure.value.ResourceMap
 $iconKeys = @($icons.Key)
 $resourceMap['1006'] = @(
@@ -38,7 +38,7 @@ $resourceMap['1006'] = @(
         [ordered]@{ Key = $icon.Key; Path = "Resources/Texture/SkillIcon/$($icon.Key)"; Ext = '.png' }
     }
 )
-$mapJson = ($envelope | ConvertTo-Json -Depth 8) -replace '(?m)^(\s*)"(\d+)"(?=\s*:)', '$1$2'
+$mapJson = ConvertTo-ValennaResourceIndex $envelope $project
 
 if ($WikiImages) {
     [void][IO.Directory]::CreateDirectory($folder)

@@ -19,9 +19,9 @@
       "BGM": {
         "AudioReference": {
           "ReferenceType": 1,
-          "Key": "BGM_09"
+          "Key": "valenna_thumbs_down"
         },
-        "Volume": 1,
+        "Volume": 0.34,
         "FadeTime": 1
       },
       "NoProfNameList": [],

@@ -56,6 +56,10 @@ namespace ValennaBattle
 #if DEP_CURRENT
             var profile = new BusCombat.BusProfile();
             ValennaActionWarning.Configure(profile);
+            profile.StatusImpact = (target, id, amount) =>
+                ValennaBossBattle.IsGuide(target) && id == BusCombat.BattleStatus.TremorId ? 0 : amount;
+            profile.LockPartnerMythicalItem(PartnerId, StrikeProfiles.EyeItemId);
+            profile.LockPartnerMythicalItem(LucioShows.PartnerId, LucioBooks.ManualId);
             _warningRegistration = BusCombat.BusApi.Register("ttrpg.valenna-battle", profile);
 #endif
             ValennaBossBattle.RegisterSlots();
@@ -70,6 +74,11 @@ namespace ValennaBattle
             ValennaEyeEquipment.ListenForModuleEntry();
             StrikeAudio.CheckBattle();
             ValennaEventAudio.Update();
+#if DEP_CURRENT
+            ReceptionCinema.TryEnter();
+            VergiliusFilm.Update();
+            ValennaPrologue.Mix();
+#endif
             ValennaReceptionMusic.Update();
         }
 
@@ -100,6 +109,9 @@ namespace ValennaBattle
             StatusHooks.IsOpposed = null;
             StatusHooks.Bonus = null;
             StatusHooks.FinalDamage = null;
+#if DEP_CURRENT
+            ReceptionCinema.Stop();
+#endif
             ValennaReceptionMusic.End();
             ValennaEyeEquipment.StopListening();
             ValennaBossBattle.UnregisterSlots();
@@ -126,6 +138,10 @@ namespace ValennaBattle
             {
                 if (__0 == null || (__1 != EBattleActionType.Attack && __1 != EBattleActionType.Skill)) return;
                 BattleRole actor = BattleHelper.BattleHeroInfo;
+#if DEP_CURRENT
+                if (!ValennaBossBattle.IsGuide(actor))
+                    __0.RemoveAll(entry => VergiliusRules.IsMove(entry?.Skill?.Id ?? 0));
+#endif
                 if (__1 == EBattleActionType.Attack && PartnerAttackHand.ShowCards(__0, actor)) return;
                 if (LucioShows.IsPartner(actor))
                 {
@@ -201,11 +217,15 @@ namespace ValennaBattle
                 if (__0 == EBuffTriggerType.BattleStart)
                 {
                     ValennaAppearance.ApplyAllyFacing(__instance, __instance.IsAlly);
+#if DEP_CURRENT
+                    if (__instance.IsAlly) __result = ValennaKit.EnsurePurgerKit(__instance, __result);
+#endif
                     if (IsValennaPartner(__instance) || HasPalermo(__instance) ||
                         ValennaKit.HasStartingAmmo(__instance) ||
                         ValennaEyeEquipment.HasPrescience(__instance) || ValennaEyeEquipment.IsWorn(__instance))
                     {
-                        __result = Task.WhenAll(ValennaEventAudio.Prepare(), InitializeBattleRole(__result, __instance));
+                        _ = ValennaEventAudio.Prepare();
+                        __result = InitializeBattleRole(__result, __instance);
                     }
                     if (ValennaEyeEquipment.UsesImperfectEye(__instance))
                         __result = InstallImperfectEye(__result, __instance);

@@ -27,12 +27,12 @@
           "Key": "valenna_thumb_hall"
         },
         "Audio": {
-          "AudioRes": "Sound/Audio/BGM/Soundimage/Tick-Tock-Game_Looping",
+          "AudioRes": "",
           "AudioReference": {
             "ReferenceType": 1,
-            "Key": "Tick-Tock-Game_Looping"
+            "Key": "valenna_thumbs_down"
           },
-          "Volume": 1,
+          "Volume": 0.34,
           "FadeTime": 1
         },
         "Year": 0,

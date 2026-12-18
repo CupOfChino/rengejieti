@@ -13,6 +13,46 @@
             "Key": "lucio_partner_portrait",
             "Path": "Resources/Texture/HeadIcon/lucio_partner_portrait",
             "Ext": ".png"
+          },
+          {
+            "Key": "valenna_story_gregor",
+            "Path": "Resources/Texture/HeadIcon/valenna_story_gregor",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_story_heathcliff",
+            "Path": "Resources/Texture/HeadIcon/valenna_story_heathcliff",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_story_lucio",
+            "Path": "Resources/Texture/HeadIcon/valenna_story_lucio",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_story_rodion",
+            "Path": "Resources/Texture/HeadIcon/valenna_story_rodion",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_story_ryoshu",
+            "Path": "Resources/Texture/HeadIcon/valenna_story_ryoshu",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_story_valencina",
+            "Path": "Resources/Texture/HeadIcon/valenna_story_valencina",
+            "Ext": ".png"
+          },
+          {
+            "Key": "valenna_story_vergilius",
+            "Path": "Resources/Texture/HeadIcon/valenna_story_vergilius",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_portrait",
+            "Path": "Resources/Texture/HeadIcon/vergilius_portrait",
+            "Ext": ".png"
           }
         ],
         1004: [
@@ -89,6 +129,11 @@
           {
             "Key": "lucio_mythic_manual_icon",
             "Path": "Resources/Texture/ItemIcon/lucio_mythic_manual_icon",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_dagger_icon",
+            "Path": "Resources/Texture/ItemIcon/vergilius_dagger_icon",
             "Ext": ".png"
           }
         ],
@@ -173,6 +218,11 @@
           {
             "Key": "lucio_support_protect_icon",
             "Path": "Resources/Texture/BuffIcon/lucio_support_protect_icon",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_heat",
+            "Path": "Resources/Texture/BuffIcon/vergilius_heat",
             "Ext": ".png"
           }
         ],
@@ -876,6 +926,146 @@
           {
             "Key": "lucio_pose_ready_breath_23",
             "Path": "Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_23",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_guard",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_guard",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_hit",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_hit",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_idle-01",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_idle-01",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_idle-02",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_idle-02",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_idle-03",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_idle-03",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_idle-04",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_idle-04",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_idle-05",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_idle-05",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_idle-06",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_idle-06",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_idle-07",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_idle-07",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_idle-08",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_idle-08",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_idle-09",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_idle-09",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_idle-10",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_idle-10",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_idle-11",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_idle-11",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_idle-12",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_idle-12",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_idle-13",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_idle-13",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_idle-14",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_idle-14",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_idle-15",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_idle-15",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_idle-16",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_idle-16",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_idle-17",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_idle-17",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_idle-18",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_idle-18",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_idle-19",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_idle-19",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_idle-20",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_idle-20",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_idle-21",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_idle-21",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_idle-22",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_idle-22",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_idle-23",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_idle-23",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_idle",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_idle",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_run",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_run",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_thrust",
+            "Path": "Resources/Texture/Charator/vergilius_guide/vergilius_thrust",
             "Ext": ".png"
           }
         ],
@@ -2981,6 +3171,43 @@
             "Key": "lucio_skill_130606",
             "Path": "Resources/Texture/SkillIcon/lucio_skill_130606",
             "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_move_1",
+            "Path": "Resources/Texture/SkillIcon/vergilius_move_1",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_move_2",
+            "Path": "Resources/Texture/SkillIcon/vergilius_move_2",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_move_3",
+            "Path": "Resources/Texture/SkillIcon/vergilius_move_3",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_move_4",
+            "Path": "Resources/Texture/SkillIcon/vergilius_move_4",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vergilius_move_5",
+            "Path": "Resources/Texture/SkillIcon/vergilius_move_5",
+            "Ext": ".png"
+          }
+        ],
+        1: [
+          {
+            "Key": "valenna_and_day_passes",
+            "Path": "Resources/Audio/BGM/valenna_and_day_passes",
+            "Ext": ".mp3"
+          },
+          {
+            "Key": "valenna_thumbs_down",
+            "Path": "Resources/Audio/BGM/valenna_thumbs_down",
+            "Ext": ".mp3"
           }
         ]
       }

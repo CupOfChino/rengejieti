@@ -1,0 +1,59 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 885413,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "valenna.Trait.885413.Localization_Name",
+        "SheetKey": "",
+        "InputText": "猩红视线",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "valenna.Trait.885413.Localization_Des",
+        "SheetKey": "",
+        "InputText": "斗殴检定获得⁣1颗奖励骰⁤，困难成功和大成功区间各⁣+10⁤。\n<color=#A8E96D>[闪避成功后反击]</color> 使用「灼热切割」反击，造成的⁣伤害-50%⁤。\n<color=#55D8EF>[回合结束时]</color> 对当前生命值不低于最大生命值⁣50%⁤的敌方单位，下回合施加⁣3层<color=#8CD6EB>束缚</color>⁤。\n<color=#55D8EF>[被指定为攻击目标时]</color> 敌方发动攻击时，立即对其施加⁣1层<color=#EE827B>虚弱</color>⁤。",
+        "Characteristic": null
+      },
+      "BuffsLink": [
+        97264008,
+        97264023
+      ],
+      "Terms": [],
+      "CreateEvent": {
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "Inherent": [
+          {
+            "__type": "MOD.TraitEvent.ChangeRoleValueDataOption,Assembly-CSharp",
+            "TargetType": 1,
+            "Datas": [
+              {
+                "IsTrackSource": true,
+                "ExDiceData": {
+                  "ExploreSkill": {
+                    "Type": 101,
+                    "ChangeAll": false,
+                    "IsTemp": false,
+                    "Value": 1
+                  }
+                }
+              }
+            ],
+            "IsRemove": false
+          }
+        ],
+        "Triggers": []
+      },
+      "WakeEvent": null
+    }
+  }
+}

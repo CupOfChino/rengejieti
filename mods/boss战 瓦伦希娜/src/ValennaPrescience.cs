@@ -66,10 +66,83 @@ namespace ValennaBattle
             private static void Finalizer(FollowThrough __state) => PendingFollowThrough.Value = __state;
         }
 
+#if DEP_CURRENT
+        // 掷骰成功仍可能被预知眼改为闪避。只把本招的 MISS 移到第一段接触帧。
+        private sealed class AttackRoll
+        {
+            internal BattleActiveBehaviorData Action;
+            internal List<BattleRole> Targets;
+            internal readonly HashSet<BattleRole> Dodged = new();
+        }
+        private static readonly AsyncLocal<AttackRoll> Resolving = new();
+
+        [HarmonyPatch(typeof(BattleActiveBehaviorData), "ResolveForcedDodgesBeforeAttackEffect")]
+        private static class ForcedMiss
+        {
+            private static void Postfix(BattleActiveBehaviorData __instance,
+                ref Task<List<BeforeAttackEffectOnTargetContext>> __result)
+            {
+                if (Resolving.Value is AttackRoll roll && roll.Action == __instance)
+                    __result = Observe(__result, roll);
+            }
+
+            private static async Task<List<BeforeAttackEffectOnTargetContext>> Observe(
+                Task<List<BeforeAttackEffectOnTargetContext>> prior, AttackRoll roll)
+            {
+                var contexts = await prior;
+                if (contexts != null)
+                    foreach (var c in contexts)
+                    {
+                        if (c?.IsForcedDodge != true) continue;
+                        if (c.OriginalTarget != null) roll.Dodged.Add(c.OriginalTarget);
+                        if (c.ResolvedTarget != null) roll.Dodged.Add(c.ResolvedTarget);
+                    }
+                return contexts;
+            }
+        }
+
+        [HarmonyPatch(typeof(BattleActiveBehaviorData), nameof(BattleActiveBehaviorData.ActionEffectProcess))]
+        private static class ContactResult
+        {
+            private static void Prefix(BattleActiveBehaviorData __instance, EDiceResult __0, List<BattleRole> __1,
+                bool __5, out AttackRoll __state)
+            {
+                __state = Resolving.Value;
+                Resolving.Value = null;
+                if (__5 || __0 == EDiceResult.None || __1 == null || __1.Count == 0) return;
+                int id = __instance.BattleSkillData?.Id ?? 0;
+                if (!(VergiliusRules.IsMove(id) && ValennaBossBattle.IsGuide(__instance.Self)) &&
+                    !(LucioShows.IsAttackSkill(id) && LucioShows.IsFighter(__instance.Self))) return;
+                Resolving.Value = new AttackRoll { Action = __instance, Targets = new List<BattleRole>(__1) };
+            }
+
+            private static void Postfix(BattleActiveBehaviorData __instance, EDiceResult __0, bool __runOriginal, ref Task __result)
+            {
+                var roll = Resolving.Value;
+                if (!__runOriginal || roll?.Action != __instance) return;
+                Resolving.Value = null;
+                __result = ApplyResult(__result, roll, __0);
+            }
+            private static async Task ApplyResult(Task prior, AttackRoll roll, EDiceResult result)
+            {
+                await prior;
+                if (BattleHelper.GameOptionIsBreak || !BattleHelper.IsInBattle) return;
+                if (VergiliusRules.IsMove(roll.Action.BattleSkillData?.Id ?? 0))
+                    await VergiliusAttack.Resolve(roll.Action, result, roll.Targets, roll.Dodged);
+                else
+                    await LucioAttack.Resolve(roll.Action, result, roll.Targets, roll.Dodged);
+            }
+            private static void Finalizer(AttackRoll __state) => Resolving.Value = __state;
+        }
+#endif
+
         [HarmonyPatch(typeof(HUDElement), nameof(HUDElement.ShowMissTip))]
         private static class SkipFalseMiss
         {
             private static bool Prefix(HUDElement __instance) =>
+#if DEP_CURRENT
+                Resolving.Value?.Targets.Exists(role => role?.Model?.Hud == __instance) != true &&
+#endif
                 PendingFollowThrough.Value?.Targets.Exists(role => role.Model?.Hud == __instance) != true;
         }
 
@@ -388,6 +461,9 @@ namespace ValennaBattle
                         }
 
                         ValennaPlugin.Instance.Report("预知完整闪避，反击解兔");
+#if DEP_CURRENT
+                        await VergiliusAttack.Threaten(Task.CompletedTask,defender,attacker);
+#endif
                         ValennaHunt.BeginAttack(defender);
                         await StrikeSequence.Play(defender, attacker, skill, StrikeSequence.Clips[StrikeProfiles.RabbitId]);
                         await LucioBattle.AfterValennaAttack(defender, attacker);
@@ -536,6 +612,7 @@ namespace ValennaBattle
                         !(defence.IsSkillCompareDice || attack.IsSkillCompareDice ||
                           ((IsDodge(defence) || LucioGuard.IsMeasuredDefence(defence)) && IsHostileAction(action)))) continue;
                     if (state != null) state.RollWasOpposed = true;
+                    if (!IsDodge(defence)) BattleDialogue.GuideClash(attack.Role, target);
                     await LucioBattle.AfterClash(action, attack.Role, target);
 
                     int defenceLevel = defence.Result.GetLevel();
@@ -681,6 +758,8 @@ namespace ValennaBattle
                     if (dodged)
                     {
                         state.Evaded = true;
+                        if (ValennaBossBattle.IsGuide(__instance.Self) && ValennaBossEncounter.IsBoss(defender))
+                            VergiliusAttack.Evaded(__instance);
                         if (state.Mark.Display != null) state.Mark.Display.Confirm();
                     }
                     else if (threatens)
@@ -1040,6 +1119,9 @@ namespace ValennaBattle
                 ? defence.RollRangeBonus : CheckBonus(dice.Role, withPrescience: IsDodge(dice) && BattleHelper.IsInBattle);
             bonus += LucioBattle.CheckBonus(dice.Role, dice.CheckType, dice.CheckId, LucioBattle.CheckOpponent(dice, rolls));
             bonus += LucioBattle.SkillCheckBonus(dice, rolls);
+#if DEP_CURRENT
+            bonus += VergiliusAttack.Dice(dice, rolls, clash, IsDodge(dice));
+#endif
             if (clash) bonus += AcceleratedFuture.RangeBonus(dice.Role, clashOnly: true);
             return bonus;
         }

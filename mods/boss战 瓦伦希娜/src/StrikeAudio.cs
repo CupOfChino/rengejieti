@@ -60,6 +60,7 @@ namespace ValennaBattle
                 file.StartsWith("师徒对白/", StringComparison.OrdinalIgnoreCase) ||
                 file.StartsWith("技能音频/", StringComparison.OrdinalIgnoreCase)) return AudioKind.Dialogue;
             if (file.StartsWith("卢西奥/语气词/", StringComparison.OrdinalIgnoreCase) ||
+                file.StartsWith("维吉里乌斯/战斗语音/", StringComparison.OrdinalIgnoreCase) ||
                 file.StartsWith("其他语气词/", StringComparison.OrdinalIgnoreCase)) return AudioKind.Utterance;
             return AudioKind.Effect;
         }

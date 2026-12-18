@@ -939,7 +939,7 @@
               "Sprite": null,
               "AnimSprite": {
                 "ReferenceType": 1018,
-                "Key": "valenna_pose_fallen"
+                "Key": "valenna_pose_hurt"
               },
               "ShowCount": 1,
               "ActiveChild": false,

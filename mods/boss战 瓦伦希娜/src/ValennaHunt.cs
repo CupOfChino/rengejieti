@@ -112,6 +112,14 @@ namespace ValennaBattle
             private static bool Prefix(BattleRole __0, int __1, ref bool __result)
 #endif
             {
+#if DEP_CURRENT
+                // 震颤爆发的眩晕和原版混乱都不能夺走向导的行动。
+                if (VergiliusRules.Immune(__0?.ConfigId ?? 0, __1))
+                {
+                    __result = true;
+                    return false;
+                }
+#endif
                 if ((__1 != StrikeProfiles.HuntingPreyId && __1 != StrikeProfiles.BossHuntingPreyId) ||
 #if DEP_CURRENT
                     !IsHuntImmune(__0?.Role)) return true;
@@ -267,13 +275,15 @@ namespace ValennaBattle
             var candidates = new List<BattleRole>();
             if (owner.IsAlly) candidates.AddRange(fight.CurWaveEnemies);
             else candidates.AddRange(fight.Allies);
-            candidates.RemoveAll(role => role.IsAlly == owner.IsAlly || !LucioBattle.IsPresent(role) ||
+            candidates.RemoveAll(role => (hunt.IsBoss && ValennaBossBattle.IsGuide(role)) || role.IsAlly == owner.IsAlly || !LucioBattle.IsPresent(role) ||
                 IsHuntImmune(role) || !role.CheckCanBeSelectedAsTarget(owner) ||
 #if DEP_CURRENT
                 (!hunt.IsBoss && role.Data.HaveImmunizationBuff(StrikeProfiles.HuntingPreyId)));
 #else
                 (!hunt.IsBoss && role.HaveImmunizationBuff(StrikeProfiles.HuntingPreyId)));
 #endif
+            if (owner.Data.ConfigId == ValennaBossEncounter.BossId && candidates.Exists(ValennaBossBattle.IsInvestigator))
+                candidates.RemoveAll(r => !ValennaBossBattle.IsInvestigator(r));
             if (candidates.Count == 0) return;
 
             BattleRole target = preferred != null && candidates.Contains(preferred)

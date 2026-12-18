@@ -92,6 +92,16 @@ namespace ValennaBattle
             Vector2 foot;
             if (Poses.TryGetValue(data.Key, out ValennaPose pose))
                 foot = new Vector2(pose.FootX, pose.FootY);
+            else if (data.Key.StartsWith("vergilius_",System.StringComparison.Ordinal))
+            {
+                foot = data.Key switch {
+                    "vergilius_guard" => new Vector2(121,472),
+                    "vergilius_hit" => new Vector2(224,457),
+                    "vergilius_thrust" => new Vector2(156,439),
+                    "vergilius_run" => new Vector2(137,432),
+                    _ => new Vector2(94,474)
+                };
+            }
             else if (!LucioShows.TryGetPoseFoot(data.Key, out foot))
                 return;
             load = ApplyLayout(load, data.Key, foot);
@@ -164,6 +174,7 @@ namespace ValennaBattle
             if (!isAlly || role?.Data == null) return;
             SpriteRenderer body = role.Model?.SpriteRender;
             if (body == null) return;
+            if (ValennaBossBattle.IsGuide(role)) { body.flipX=false; return; }
             if (UsesValennaModel(role.Data, body) || LucioShows.IsPartner(role) &&
                 (body.sprite?.name.StartsWith(LucioShows.PosePrefix, System.StringComparison.Ordinal) == true ||
                     role.Data.Custom_RoleModelName == LucioShows.ModelKey))
@@ -183,6 +194,15 @@ namespace ValennaBattle
         private static class HitReaction
         {
             private const string HitPose = "gethit";
+#if DEP_CURRENT
+            private static bool Prefix(RoleModel __instance, ref Task __result)
+            {
+                if(!ValennaBossBattle.IsGuide(__instance.Role))return true;
+                __result=Task.CompletedTask;
+                VergiliusFilm.Guard(__instance.Role);
+                return false;
+            }
+#endif
 
             private static void Postfix(RoleModel __instance)
             {
@@ -329,6 +349,13 @@ namespace ValennaBattle
         {
             private static void Postfix(RoleData __instance, ref LocalizationKeyData __result)
             {
+#if DEP_CURRENT
+                if (__instance.ConfigId == VergiliusRules.Guide)
+                {
+                    __result = new LocalizationKeyData { InputText=ValennaText.IsEnglish ? "Fixer" : "收尾人" };
+                    return;
+                }
+#endif
                 if (IsLucioPartnerCard(__instance))
                 {
                     __result = ValennaText.Key("lucio.profession", "蜘蛛巢 拇指子辈");

@@ -212,8 +212,8 @@
     "en": "Imperfect Eye of Precognition - Overheat"
   },
   "valenna.Buff.885204.Des": {
-    "zh": "<color=#AAC4D2>护甲</color>⁣+1⁤。\n<color=#55D8EF>[瓦伦希娜登场时]</color> 单人获得⁣300层⁤。完整接待中，双人每人⁣250层⁤，三人每人⁣200层⁤。\n直接接待中，双人每人⁣200层⁤，三人每人⁣150层⁤。\n层数大于0时，扣除相应层数代替扣除生命值。\n<color=#55D8EF>[回合开始时]</color> 恢复⁣5层⁤。\n<color=#A8E96D>[命中时]</color> 下回合对目标施加⁣1层<color=#8CD6EB>束缚</color>⁤。\n\n<color=#B48559><i>虽然维吉尔不在，但是维吉尔还是给你套上了一次性的盾</i></color>",
-    "en": "<color=#AAC4D2>Armor</color> +1.\n<color=#55D8EF>[When Valencina Enters]</color> Gain 300 stacks solo. In the Full Reception, gain 250 each in a duo or 200 each in a trio.\nWhen facing Valencina directly, gain 200 each in a duo or 150 each in a trio.\nWhile stacks remain, lose 1 stack per point of damage absorbed in place of HP.\n<color=#55D8EF>[Turn Start]</color> Restore 5 stacks.\n<color=#A8E96D>[On Hit]</color> Apply 1 <color=#8CD6EB>Bind</color> next round.\n\n<color=#B48559><i>Even though Vergilius isn't here, he still gave you a one-use shield.</i></color>"
+    "zh": "<color=#AAC4D2>护甲</color>⁣+1⁤。\n<color=#55D8EF>[瓦伦希娜登场时]</color> 单人获得⁣300层⁤。\n直接接待中，双人每人⁣200层⁤，三人每人⁣150层⁤。\n层数大于0时，扣除相应层数代替扣除生命值。\n<color=#55D8EF>[回合开始时]</color> 恢复⁣5层⁤。\n<color=#A8E96D>[命中时]</color> 下回合对目标施加⁣1层<color=#8CD6EB>束缚</color>⁤。\n\n<color=#B48559><i>虽然维吉尔不在，但是维吉尔还是给你套上了一次性的盾</i></color>",
+    "en": "<color=#AAC4D2>Armor</color> +1.\n<color=#55D8EF>[When Valencina Enters]</color> Gain 300 stacks solo.\nWhen facing Valencina directly, gain 200 each in a duo or 150 each in a trio.\nWhile stacks remain, lose 1 stack per point of damage absorbed in place of HP.\n<color=#55D8EF>[Turn Start]</color> Restore 5 stacks.\n<color=#A8E96D>[On Hit]</color> Apply 1 <color=#8CD6EB>Bind</color> next round.\n\n<color=#B48559><i>Even though Vergilius isn't here, he still gave you a one-use shield.</i></color>"
   },
   "valenna.Buff.885204.Name": {
     "zh": "鲜血护盾",
@@ -228,8 +228,8 @@
     "en": "The Reception Continues"
   },
   "valenna.Buff.885207.Des": {
-    "zh": "<color=#55D8EF>[战斗开始时]</color> 所有非召唤物的调查员与随队伙伴共用⁣6层<color=#77D1DC>安瓿</color>⁤。\n<color=#EE827B>[生命值归0时]</color> 消耗全队⁣1层<color=#77D1DC>安瓿</color>⁤，免于本次倒下，恢复全部生命值。瓦伦希娜登场后，同时将<color=#E76160>鲜血护盾</color>恢复至登场时的层数。",
-    "en": "<color=#55D8EF>[Battle Start]</color> Non-summoned investigators and companions share 6 <color=#77D1DC>ampule</color> stacks.\n<color=#EE827B>[At 0 HP]</color> Spend 1 shared stack to avoid falling, and restore all HP. Once Valencina enters, also refill <color=#E76160>Blood Shield</color> to its entry stack count."
+    "zh": "<color=#55D8EF>[战斗开始时]</color> 所有非召唤物的调查员与随队伙伴共用⁣6层<color=#77D1DC>安瓿</color>⁤。\n<color=#EE827B>[生命值归0时]</color> 消耗全队⁣1层<color=#77D1DC>安瓿</color>⁤，免于本次倒下，恢复全部生命值。",
+    "en": "<color=#55D8EF>[Battle Start]</color> Non-summoned investigators and companions share 6 <color=#77D1DC>ampule</color> stacks.\n<color=#EE827B>[At 0 HP]</color> Spend 1 shared stack to avoid falling, and restore all HP."
   },
   "valenna.Buff.885207.Name": {
     "zh": "紧急用K公司安瓿",
@@ -672,8 +672,8 @@
     "en": "Accelerating Future"
   },
   "valenna.Trait.885202.Localization_Des": {
-    "zh": "⁣意志+100⁤，意志上限⁣+100⁤。\n攻击无法被取消。闪避检定获得⁣1颗奖励骰⁤。免疫<color=#D196C7>昏迷</color>（眩晕）、<color=#D196C7>魅惑</color>、<color=#D196C7>恐惧</color>和骨折。\n受到的负面状态⁣伤害-80%⁤，受到的法术⁣伤害-50%⁤。\n<color=#55D8EF>[瓦伦希娜登场时]</color> 自身行动槽⁣+2⁤。敌方行动槽最少的角色行动槽⁣+1⁤，持续至战斗结束。若此时友方行动槽总数较少，自身行动槽再⁣+1⁤。\n<color=#EE827B>[卢西奥阵亡时]</color> 重新比较双方行动槽。若友方较少，此项额外加成改为卢西奥阵亡前行动槽数的一半（向上取整），否则移除。\n<color=#55D8EF>[回合开始时]</color> 未过热的<color=#8CD6EB>预知眼</color>恢复⁣10层⁤。\n<color=#EE827B>[受击时]</color> <color=#8CD6EB>预知眼</color>⁣损失5层充能⁤。\n<color=#55D8EF>[辅助闪避]</color> 按在场敌人数消耗充能。三人及以上消耗⁣1层⁤，两人消耗⁣3层⁤，一人消耗⁣5层⁤。",
-    "en": "Willpower +100. Maximum Willpower +100.\nAttacks cannot be cancelled. Dodge checks gain 1 bonus die. Immune to <color=#D196C7>Stun</color>, <color=#D196C7>Charm</color>, <color=#D196C7>Fear</color>, and Fracture.\nTake 80% less damage from negative statuses and 50% less damage from spells.\n<color=#55D8EF>[When Valencina Enters]</color> Gain 2 action slots. The enemy with the fewest slots gains 1 slot for the rest of the battle. If your side now has fewer total slots, gain 1 additional slot.\n<color=#EE827B>[When Lucio Falls]</color> Compare both sides again. If your side has fewer slots, replace the additional bonus with half his last slot count, rounded up. Otherwise, remove the additional bonus.\n<color=#55D8EF>[Turn Start]</color> <color=#8CD6EB>Eye of Precognition</color> recovers 10 charge while it is not overheated.\n<color=#EE827B>[When Hit]</color> <color=#8CD6EB>Eye of Precognition</color> loses 5 charge.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 1 charge against three or more enemies still in battle, 3 against two, or 5 against one."
+    "zh": "最大生命值为320。⁣意志+100⁤，意志上限⁣+100⁤。\n攻击无法被取消。闪避检定获得⁣1颗奖励骰⁤。免疫<color=#D196C7>昏迷</color>（眩晕）、<color=#D196C7>魅惑</color>、<color=#D196C7>恐惧</color>和骨折。\n受到的负面状态⁣伤害-80%⁤，受到的法术⁣伤害-50%⁤。\n<color=#55D8EF>[瓦伦希娜登场时]</color> 自身行动槽⁣+2⁤。敌方行动槽最少的角色行动槽⁣+1⁤，持续至战斗结束。若此时友方行动槽总数较少，自身行动槽再⁣+1⁤。\n<color=#EE827B>[卢西奥阵亡时]</color> 重新比较双方行动槽。若友方较少，此项额外加成改为卢西奥阵亡前行动槽数的一半（向上取整），否则移除。\n<color=#55D8EF>[回合开始时]</color> 未过热的<color=#8CD6EB>预知眼</color>恢复⁣10层⁤。\n<color=#EE827B>[受击时]</color> <color=#8CD6EB>预知眼</color>损失充能。单人⁣3层⁤，双人⁣2层⁤，三人及以上⁣1层⁤，不计维吉里乌斯。\n<color=#55D8EF>[辅助闪避]</color> 按在场敌人数消耗充能。三人及以上消耗⁣1层⁤，两人消耗⁣3层⁤，一人消耗⁣5层⁤。",
+    "en": "Maximum HP is 320. Willpower +100. Maximum Willpower +100.\nAttacks cannot be cancelled. Dodge checks gain 1 bonus die. Immune to <color=#D196C7>Stun</color>, <color=#D196C7>Charm</color>, <color=#D196C7>Fear</color>, and Fracture.\nTake 80% less damage from negative statuses and 50% less damage from spells.\n<color=#55D8EF>[When Valencina Enters]</color> Gain 2 action slots. The enemy with the fewest slots gains 1 slot for the rest of the battle. If your side now has fewer total slots, gain 1 additional slot.\n<color=#EE827B>[When Lucio Falls]</color> Compare both sides again. If your side has fewer slots, replace the additional bonus with half his last slot count, rounded up. Otherwise, remove the additional bonus.\n<color=#55D8EF>[Turn Start]</color> <color=#8CD6EB>Eye of Precognition</color> recovers 10 charge while it is not overheated.\n<color=#EE827B>[When Hit]</color> <color=#8CD6EB>Eye of Precognition</color> loses 3/2/1 charge against one/two/three or more combatants, excluding Vergilius.\n<color=#55D8EF>[Assisted Dodge]</color> Spend 1 charge against three or more enemies still in battle, 3 against two, or 5 against one."
   },
   "valenna.Trait.885202.Localization_Name": {
     "zh": "boss战——速战速决",
@@ -688,8 +688,8 @@
     "en": "Famiglia Purger"
   },
   "valenna.Trait.885221.Localization_Des": {
-    "zh": "<color=#55D8EF>[战斗开始时]</color> 失去⁣20%⁤最大生命值。\n<color=#55D8EF>[回合开始时]</color> 前⁣3回合⁤获得⁣3层<color=#EE827B>威力降低</color>⁤。\n瓦伦希娜登场前，自身造成的⁣伤害-50%⁤，生命值不会低于⁣50%⁤。\n首次触及生命下限后的下回合开始时，瓦伦希娜登场，调查员方的非召唤单位按人数获得<color=#E76160>鲜血护盾</color>。\n\n<color=#B48559><i>与特色的战斗无疑让他变得更强。\n若是能够活下来，并将那份经验作为自身的食粮的话。</i></color>",
-    "en": "<color=#55D8EF>[Battle Start]</color> Lose 20% of maximum HP.\n<color=#55D8EF>[Turn Start]</color> On each of the first 3 turns, gain 3 <color=#EE827B>Power Down</color>.\nUntil Valencina enters, deal 50% less damage and HP cannot fall below 50%.\nAt the start of the turn after first reaching the HP floor, Valencina joins. Non-summoned investigators and companions gain <color=#E76160>Blood Shield</color> based on party size.\n\n<color=#B48559><i>Fighting a Color has surely made him stronger. If he lives to learn from it.</i></color>"
+    "zh": "<color=#55D8EF>[战斗开始时]</color> 失去⁣20%⁤最大生命值。\n<color=#55D8EF>[回合开始时]</color> 前⁣3回合⁤获得⁣3层<color=#EE827B>威力降低</color>⁤。\n瓦伦希娜登场前，自身造成的⁣伤害-50%⁤，生命值不会低于⁣50%⁤。\n首次触及生命下限后的下回合开始时，瓦伦希娜与维吉里乌斯同时登场。\n\n<color=#B48559><i>与特色的战斗无疑让他变得更强。\n若是能够活下来，并将那份经验作为自身的食粮的话。</i></color>",
+    "en": "<color=#55D8EF>[Battle Start]</color> Lose 20% of maximum HP.\n<color=#55D8EF>[Turn Start]</color> On each of the first 3 turns, gain 3 <color=#EE827B>Power Down</color>.\nUntil Valencina enters, deal 50% less damage and HP cannot fall below 50%.\nAt the start of the turn after first reaching the HP floor, Valencina and Vergilius join the fight.\n\n<color=#B48559><i>Fighting a Color has surely made him stronger. If he lives to learn from it.</i></color>"
   },
   "valenna.Trait.885221.Localization_Name": {
     "zh": "苦战",
@@ -704,16 +704,16 @@
     "en": "Faltering Stance"
   },
   "valenna.Trait.885223.Localization_Des": {
-    "zh": "<color=#55D8EF>[瓦伦希娜登场时]</color> 获得⁣2层<color=#8CD6EB>守护</color>⁤，自身行动槽变为3个。\n<color=#55D8EF>[此后每回合开始时]</color> 获得⁣1层<color=#8CD6EB>援护防御</color>⁤。\n\n<color=#B48559><i>“现在出手的话，说不定能把她杀掉吧。”\n\n看着入睡的师父，卢西奥的心中总是浮现出同样的念头。\n没有付诸行动的原因，是限于早已被深深灌输的恐惧，以及被对方从后巷带走的恩情。\n但不断积累的怨恨实在太过深厚。即便嘴上说着会真心服从命令，卢西奥仍在自己心中立下誓言。\n等这场战斗结束，一定要杀了她。连剩下的那只眼睛一起，砍下、刺穿、直到彻底杀死为止。\n浑身淤青的少年眼中，第一次浮现出了活力。</i></color>",
-    "en": "<color=#55D8EF>[When Valencina Enters]</color> Gain 2 <color=#8CD6EB>Protection</color>. Set your action slots to 3.\n<color=#55D8EF>[At Each Subsequent Turn Start]</color> Gain 1 <color=#8CD6EB>Support Defense</color>.\n\n<color=#B48559><i>'If I struck now, perhaps I could kill her.'\nWatching his master sleep, Lucio often thought the same thing. Fear had been beaten into him, and he owed her for taking him out of the Backstreets. Those were the reasons he stayed his hand. Yet the resentment had grown too deep. Even as he pledged obedience aloud, he swore an oath of his own. When this battle was over, he would kill her. He would slash and stab her remaining eye until she was dead. For the first time, life stirred in the eyes of the bruised boy.</i></color>"
+    "zh": "<color=#55D8EF>[瓦伦希娜登场时]</color> 获得⁣2层<color=#8CD6EB>守护</color>⁤，自身行动槽变为3个。优先与维吉里乌斯的单体攻击对抗。\n<color=#55D8EF>[此后每回合开始时]</color> 获得⁣1层<color=#8CD6EB>援护防御</color>⁤。\n\n<color=#B48559><i>“现在出手的话，说不定能把她杀掉吧。”\n\n看着入睡的师父，卢西奥的心中总是浮现出同样的念头。\n没有付诸行动的原因，是限于早已被深深灌输的恐惧，以及被对方从后巷带走的恩情。\n但不断积累的怨恨实在太过深厚。即便嘴上说着会真心服从命令，卢西奥仍在自己心中立下誓言。\n等这场战斗结束，一定要杀了她。连剩下的那只眼睛一起，砍下、刺穿、直到彻底杀死为止。\n浑身淤青的少年眼中，第一次浮现出了活力。</i></color>",
+    "en": "<color=#55D8EF>[When Valencina Enters]</color> Gain 2 <color=#8CD6EB>Protection</color>. Set your action slots to 3. Prioritize clashes against the single-target attacks of Vergilius.\n<color=#55D8EF>[At Each Subsequent Turn Start]</color> Gain 1 <color=#8CD6EB>Support Defense</color>.\n\n<color=#B48559><i>'If I struck now, perhaps I could kill her.'\nWatching his master sleep, Lucio often thought the same thing. Fear had been beaten into him, and he owed her for taking him out of the Backstreets. Those were the reasons he stayed his hand. Yet the resentment had grown too deep. Even as he pledged obedience aloud, he swore an oath of his own. When this battle was over, he would kill her. He would slash and stab her remaining eye until she was dead. For the first time, life stirred in the eyes of the bruised boy.</i></color>"
   },
   "valenna.Trait.885223.Localization_Name": {
     "zh": "拼死奋战",
     "en": "Desperate Struggle"
   },
   "valenna.Trait.885224.Localization_Des": {
-    "zh": "⁣最大生命值+100⁤，意志和意志上限⁣+100⁤。\n攻击无法被取消。免疫<color=#D196C7>昏迷</color>（眩晕）、<color=#D196C7>魅惑</color>、<color=#D196C7>恐惧</color>和骨折。\n受到的负面状态⁣伤害-80%⁤，受到的法术⁣伤害-50%⁤。\n<color=#55D8EF>[战斗开始时]</color> 自身行动槽⁣+1⁤，每有1名非召唤物敌人，再获得1个行动槽。敌方行动顺位第一的角色行动槽⁣+1⁤，持续至战斗结束。",
-    "en": "Maximum HP +100. Willpower and maximum Willpower +100.\nAttacks cannot be cancelled. Immune to <color=#D196C7>Stun</color>, <color=#D196C7>Charm</color>, <color=#D196C7>Fear</color>, and Fracture.\nTake 80% less damage from negative statuses and 50% less damage from spells.\n<color=#55D8EF>[Battle Start]</color> Gain 1 action slot, plus 1 per non-summoned enemy. The first enemy in action order gains 1 action slot for the rest of the battle."
+    "zh": "最大生命值为160，意志和意志上限⁣+100⁤。\n攻击无法被取消。免疫<color=#D196C7>昏迷</color>（眩晕）、<color=#D196C7>魅惑</color>、<color=#D196C7>恐惧</color>和骨折。\n受到的负面状态⁣伤害-80%⁤，受到的法术⁣伤害-50%⁤。\n<color=#55D8EF>[战斗开始时]</color> 自身行动槽⁣+1⁤，每有1名非召唤物敌人，再获得1个行动槽。敌方行动顺位第一的角色行动槽⁣+1⁤，持续至战斗结束。",
+    "en": "Maximum HP is 160. Willpower and maximum Willpower +100.\nAttacks cannot be cancelled. Immune to <color=#D196C7>Stun</color>, <color=#D196C7>Charm</color>, <color=#D196C7>Fear</color>, and Fracture.\nTake 80% less damage from negative statuses and 50% less damage from spells.\n<color=#55D8EF>[Battle Start]</color> Gain 1 action slot, plus 1 per non-summoned enemy. The first enemy in action order gains 1 action slot for the rest of the battle."
   },
   "valenna.Trait.885224.Localization_Name": {
     "zh": "速战速决（卢西奥）",
@@ -978,5 +978,173 @@
   "valenna.lucio.Item.885316.Equipment": {
     "zh": "<color=#55D8EF>[装备时]</color> 伙伴瓦伦希娜或卢西奥使用完整的攻击技能组。卸下后恢复抽取攻击技能。",
     "en": "<color=#55D8EF>[While Equipped]</color> Valencina or Lucio can choose from their full attack skill list. Unequip to resume drawing attack skills."
+  },
+  "valenna.BattleSkill.885401.Description": {
+    "zh": "斗殴检定｜⁣3段⁤\n<color=#55D8EF>[对抗时]</color> 目标的<color=#F35D50>燃烧</color>和<color=#E76160>流血</color>层数之和每有⁣1层⁤，对抗⁣成功区间+10⁤（至多⁣+20⁤）。\n<color=#55D8EF>[使用时]</color> 目标的<color=#F35D50>燃烧</color>和<color=#E76160>流血</color>层数之和每有⁣1层⁤，伤害骰子威力⁣+1⁤（至多⁣+2⁤）。\n【I】 ⁣1d6⁤\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#F35D50>燃烧</color>⁤。\n【II】 ⁣1d6⁤\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#F35D50>燃烧</color>⁤。\n【III】 ⁣1d6⁤\n<color=#A8E96D>[命中时]</color> 追加等同于目标<color=#F35D50>燃烧</color>层数的火焰伤害，随后<color=#F35D50>燃烧</color>层数⁣-1⁤。",
+    "en": "Brawl Check | 3 hits\n<color=#55D8EF>[On Clash]</color> +10 success range per combined stack of <color=#F35D50>Burn</color> and <color=#E76160>Bleed</color> on the target (max +20).\n<color=#55D8EF>[On Use]</color> +1 damage die power per combined stack of <color=#F35D50>Burn</color> and <color=#E76160>Bleed</color> on the target (max +2).\n<b><color=#EBCB91>【I】</color></b> 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#F35D50>Burn</color>.\n<b><color=#EBCB91>【II】</color></b> 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#F35D50>Burn</color>.\n<b><color=#EBCB91>【III】</color></b> 1d6\n<color=#A8E96D>[On Hit]</color> Deal extra fire damage equal to <color=#F35D50>Burn</color> stacks, then reduce <color=#F35D50>Burn</color> by 1."
+  },
+  "valenna.BattleSkill.885401.Name": {
+    "zh": "灼热穿刺",
+    "en": "Scorching Piercing"
+  },
+  "valenna.BattleSkill.885402.Description": {
+    "zh": "斗殴检定｜⁣3段⁤\n<color=#55D8EF>[对抗时]</color> 目标的<color=#F35D50>燃烧</color>和<color=#E76160>流血</color>层数之和每有⁣1层⁤，对抗⁣成功区间+10⁤（至多⁣+20⁤）。\n<color=#55D8EF>[使用时]</color> 目标的<color=#F35D50>燃烧</color>和<color=#E76160>流血</color>层数之和每有⁣1层⁤，伤害骰子威力⁣+1⁤（至多⁣+2⁤）。\n【I】 ⁣1d6⁤\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#F35D50>燃烧</color>⁤。\n【II】 ⁣1d6⁤\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#F35D50>燃烧</color>⁤。\n【III】 ⁣1d6⁤\n<color=#A8E96D>[命中时]</color> 追加等同于目标<color=#F35D50>燃烧</color>层数的火焰伤害，随后<color=#F35D50>燃烧</color>层数⁣-1⁤。",
+    "en": "Brawl Check | 3 hits\n<color=#55D8EF>[On Clash]</color> +10 success range per combined stack of <color=#F35D50>Burn</color> and <color=#E76160>Bleed</color> on the target (max +20).\n<color=#55D8EF>[On Use]</color> +1 damage die power per combined stack of <color=#F35D50>Burn</color> and <color=#E76160>Bleed</color> on the target (max +2).\n<b><color=#EBCB91>【I】</color></b> 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#F35D50>Burn</color>.\n<b><color=#EBCB91>【II】</color></b> 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#F35D50>Burn</color>.\n<b><color=#EBCB91>【III】</color></b> 1d6\n<color=#A8E96D>[On Hit]</color> Deal extra fire damage equal to <color=#F35D50>Burn</color> stacks, then reduce <color=#F35D50>Burn</color> by 1."
+  },
+  "valenna.BattleSkill.885402.Name": {
+    "zh": "灼热切割",
+    "en": "Scorching Slash"
+  },
+  "valenna.BattleSkill.885403.Description": {
+    "zh": "斗殴检定｜⁣3段⁤｜攻击容量2\n<color=#55D8EF>[对抗时]</color> 目标的<color=#F35D50>燃烧</color>和<color=#E76160>流血</color>层数之和每有⁣1层⁤，对抗⁣成功区间+10⁤（至多⁣+20⁤）。\n<color=#55D8EF>[使用时]</color> 目标的<color=#F35D50>燃烧</color>和<color=#E76160>流血</color>层数之和每有⁣1层⁤，伤害骰子威力⁣+1⁤（至多⁣+2⁤）。\n【I】 ⁣1d6⁤\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#F35D50>燃烧</color>⁤。\n【II】 ⁣1d6⁤\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#EE827B>易损</color>⁤。\n【III】 ⁣1d6⁤\n<color=#A8E96D>[命中时]</color> 追加等同于目标<color=#F35D50>燃烧</color>层数的火焰伤害，随后<color=#F35D50>燃烧</color>层数⁣-1⁤。",
+    "en": "Brawl Check | 3 hits | Attack Weight 2\n<color=#55D8EF>[On Clash]</color> +10 success range per combined stack of <color=#F35D50>Burn</color> and <color=#E76160>Bleed</color> on the target (max +20).\n<color=#55D8EF>[On Use]</color> +1 damage die power per combined stack of <color=#F35D50>Burn</color> and <color=#E76160>Bleed</color> on the target (max +2).\n<b><color=#EBCB91>【I】</color></b> 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#F35D50>Burn</color>.\n<b><color=#EBCB91>【II】</color></b> 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#EE827B>Vulnerable</color>.\n<b><color=#EBCB91>【III】</color></b> 1d6\n<color=#A8E96D>[On Hit]</color> Deal extra fire damage equal to <color=#F35D50>Burn</color> stacks, then reduce <color=#F35D50>Burn</color> by 1."
+  },
+  "valenna.BattleSkill.885403.Name": {
+    "zh": "追随流向",
+    "en": "Follow the Flow"
+  },
+  "valenna.BattleSkill.885404.Description": {
+    "zh": "斗殴检定｜⁣3段⁤｜攻击容量3\n<color=#55D8EF>[使用前]</color> 若理智未处于枯竭或精神衰弱，消耗⁣1点理智⁤，获得⁣1层<color=#F9CA75>「望」</color>⁤。\n<color=#F9CA75>「望」</color> 伤害骰子威力⁣+1⁤，造成的⁣伤害+15%⁤，对抗⁣成功区间+5⁤，攻击后解除。\n<color=#55D8EF>[对抗时]</color> 目标的<color=#F35D50>燃烧</color>和<color=#E76160>流血</color>层数之和每有⁣1层⁤，对抗⁣成功区间+10⁤（至多⁣+30⁤）。\n<color=#55D8EF>[使用时]</color> 目标的<color=#F35D50>燃烧</color>和<color=#E76160>流血</color>层数之和每有⁣1层⁤，伤害骰子威力⁣+1⁤（至多⁣+3⁤）。\n【I】 ⁣1d6⁤\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#F35D50>燃烧</color>⁤。\n【II】 ⁣1d6⁤\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#EE827B>易损</color>⁤。下回合开始时自身获得⁣3层<color=#EABA6D>攻击等级提升</color>⁤。\n【III】 ⁣1d6⁤\n<color=#A8E96D>[命中时]</color> 追加等同于目标<color=#F35D50>燃烧</color>层数的火焰伤害，随后<color=#F35D50>燃烧</color>层数⁣-1⁤。",
+    "en": "Brawl Check | 3 hits | Attack Weight 3\n<color=#55D8EF>[Before Use]</color> Unless depleted or mentally weakened, spend 1 SAN for 1 <color=#F9CA75>Mang</color>.\n<color=#F9CA75>Mang</color> grants +1 damage die power, +15% damage and +5 opposed success range until the attack ends.\n<color=#55D8EF>[On Clash]</color> +10 success range per combined stack of <color=#F35D50>Burn</color> and <color=#E76160>Bleed</color> on the target (max +30).\n<color=#55D8EF>[On Use]</color> +1 damage die power per combined stack of <color=#F35D50>Burn</color> and <color=#E76160>Bleed</color> on the target (max +3).\n<b><color=#EBCB91>【I】</color></b> 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#F35D50>Burn</color>.\n<b><color=#EBCB91>【II】</color></b> 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#EE827B>Vulnerable</color>. Gain 3 <color=#EABA6D>Attack Level Up</color> next turn.\n<b><color=#EBCB91>【III】</color></b> 1d6\n<color=#A8E96D>[On Hit]</color> Deal extra fire damage equal to <color=#F35D50>Burn</color> stacks, then reduce <color=#F35D50>Burn</color> by 1."
+  },
+  "valenna.BattleSkill.885404.Name": {
+    "zh": "我将开拓道路",
+    "en": "I Shall Pave the Way"
+  },
+  "valenna.BattleSkill.885405.Description": {
+    "zh": "斗殴检定｜⁣4段⁤｜攻击容量4\n<color=#55D8EF>[使用前]</color> 若理智未处于枯竭或精神衰弱，消耗⁣2点理智⁤，获得⁣2层<color=#F9CA75>「望」</color>⁤。\n<color=#F9CA75>「望」</color> 伤害骰子威力⁣+2⁤，造成的⁣伤害+30%⁤，对抗⁣成功区间+10⁤，攻击后解除。\n<color=#55D8EF>[对抗时]</color> 目标的<color=#F35D50>燃烧</color>和<color=#E76160>流血</color>层数之和每有⁣1层⁤，对抗⁣成功区间+10⁤（至多⁣+40⁤）。\n<color=#55D8EF>[使用时]</color> 目标的<color=#F35D50>燃烧</color>和<color=#E76160>流血</color>层数之和每有⁣1层⁤，伤害骰子威力⁣+1⁤（至多⁣+4⁤）。\n【I】 ⁣1d6⁤\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#F35D50>燃烧</color>⁤。\n【II】 ⁣1d6⁤\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#F35D50>燃烧</color>⁤。下回合对目标施加⁣3层<color=#EE827B>防御等级降低</color>⁤。\n【III】 ⁣1d6⁤\n<color=#A8E96D>[命中时]</color> 追加等同于目标<color=#F35D50>燃烧</color>层数的火焰伤害，随后<color=#F35D50>燃烧</color>层数⁣-1⁤。\n【IV】 ⁣1d6⁤\n<color=#A8E96D>[命中时]</color> 追加等同于目标<color=#F35D50>燃烧</color>层数的火焰伤害，随后<color=#F35D50>燃烧</color>层数⁣-1⁤。",
+    "en": "Brawl Check | 4 hits | Attack Weight 4\n<color=#55D8EF>[Before Use]</color> Unless depleted or mentally weakened, spend 2 SAN for 2 <color=#F9CA75>Mang</color>.\n<color=#F9CA75>Mang</color> grants +2 damage die power, +30% damage and +10 opposed success range until the attack ends.\n<color=#55D8EF>[On Clash]</color> +10 success range per combined stack of <color=#F35D50>Burn</color> and <color=#E76160>Bleed</color> on the target (max +40).\n<color=#55D8EF>[On Use]</color> +1 damage die power per combined stack of <color=#F35D50>Burn</color> and <color=#E76160>Bleed</color> on the target (max +4).\n<b><color=#EBCB91>【I】</color></b> 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#F35D50>Burn</color>.\n<b><color=#EBCB91>【II】</color></b> 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#F35D50>Burn</color>. Inflict 3 <color=#EE827B>Defense Level Down</color> next turn.\n<b><color=#EBCB91>【III】</color></b> 1d6\n<color=#A8E96D>[On Hit]</color> Deal extra fire damage equal to <color=#F35D50>Burn</color> stacks, then reduce <color=#F35D50>Burn</color> by 1.\n<b><color=#EBCB91>【IV】</color></b> 1d6\n<color=#A8E96D>[On Hit]</color> Deal extra fire damage equal to <color=#F35D50>Burn</color> stacks, then reduce <color=#F35D50>Burn</color> by 1."
+  },
+  "valenna.BattleSkill.885405.Name": {
+    "zh": "闭嘴",
+    "en": "Shut Up"
+  },
+  "valenna.Buff.885431.Des": {
+    "zh": "<color=#EE827B>[受击时]</color> 优先消耗等量层数代替损失生命值。不会自然恢复。",
+    "en": "<color=#EE827B>[When Hit]</color> Spend stacks before losing HP. Does not regenerate."
+  },
+  "valenna.Buff.885431.Name": {
+    "zh": "鲜血屏障",
+    "en": "Blood Barrier"
+  },
+  "valenna.Buff.885432.Des": {
+    "zh": "<color=#55D8EF>[回合结束时]</color> 每层失去最大生命值⁣0.5%⁤的生命值，随后解除此效果。",
+    "en": "<color=#55D8EF>[Turn End]</color> Lose 0.5% max HP per stack, then remove all stacks."
+  },
+  "valenna.Buff.885432.Name": {
+    "zh": "高温装置",
+    "en": "High Temperature Device"
+  },
+  "valenna.Buff.885433.Des": {
+    "zh": "⁣速度+50⁤，造成的⁣伤害+50%⁤。",
+    "en": "Speed +50. Deal 50% more damage."
+  },
+  "valenna.Buff.885433.Name": {
+    "zh": "心——猩红视线",
+    "en": "Shin — The Red Gaze"
+  },
+  "valenna.Charator.885400.AI.CommonActions.0.Name": {
+    "zh": "灼热穿刺",
+    "en": "Scorching Piercing"
+  },
+  "valenna.Charator.885400.AI.CommonActions.1.Name": {
+    "zh": "灼热切割",
+    "en": "Scorching Slash"
+  },
+  "valenna.Charator.885400.AI.CommonActions.2.Name": {
+    "zh": "追随流向",
+    "en": "Follow the Flow"
+  },
+  "valenna.Charator.885400.AI.CommonActions.3.Name": {
+    "zh": "我将开拓道路",
+    "en": "I Shall Pave the Way"
+  },
+  "valenna.Charator.885400.AI.CommonActions.4.Name": {
+    "zh": "闭嘴",
+    "en": "Shut Up"
+  },
+  "valenna.Charator.885400.CharacterDes": {
+    "zh": "收尾人 · 特色 · 边狱公司",
+    "en": "Fixer · The Color · Limbus Company"
+  },
+  "valenna.Charator.885400.CharacterName": {
+    "zh": "维吉里乌斯",
+    "en": "Vergilius"
+  },
+  "valenna.Item.885410.EquipmentConfigData.OverrideDesc": {
+    "zh": "单手武器，占用两个武器槽。伤害⁣1D8⁤。\n<color=#55D8EF>[装备时]</color> ⁣斗殴+10⁤。\n<color=#55D8EF>[攻击时]</color> 目标闪避⁣成功区间-10⁤。目标的<color=#F35D50>燃烧</color>和<color=#E76160>流血</color>层数之和每有⁣1层⁤，闪避成功区间额外⁣-2⁤（最多⁣-10⁤）。\n[攻击命中时] 对目标施加⁣1层<color=#FFA15E>高温装置</color>⁤。\n[攻击命中时] 触发目标的<color=#F35D50>燃烧</color>，并额外施加⁣1层<color=#FFA15E>高温装置</color>⁤，每回合限⁣1次⁤。",
+    "en": "One-handed. Occupies both weapon slots. Damage 1D8.\n<color=#55D8EF>[While Equipped]</color> Brawl +10.\n<color=#55D8EF>[On Attack]</color> Reduce the target’s Dodge success range by 10, plus 2 per stack of <color=#F35D50>Burn</color> and <color=#E76160>Bleed</color> (up to 10 extra).\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#FFA15E>High Temperature Device</color>.\n<color=#A8E96D>[On Hit]</color> Trigger <color=#F35D50>Burn</color> and inflict 1 additional <color=#FFA15E>High Temperature Device</color>, once per turn."
+  },
+  "valenna.Item.885410.ItemEffectDes": {
+    "zh": "单手武器，占用两个武器槽。伤害⁣1D8⁤。\n<color=#55D8EF>[装备时]</color> ⁣斗殴+10⁤。\n<color=#55D8EF>[攻击时]</color> 目标闪避⁣成功区间-10⁤。目标的<color=#F35D50>燃烧</color>和<color=#E76160>流血</color>层数之和每有⁣1层⁤，闪避成功区间额外⁣-2⁤（最多⁣-10⁤）。\n[攻击命中时] 对目标施加⁣1层<color=#FFA15E>高温装置</color>⁤。\n[攻击命中时] 触发目标的<color=#F35D50>燃烧</color>，并额外施加⁣1层<color=#FFA15E>高温装置</color>⁤，每回合限⁣1次⁤。",
+    "en": "One-handed. Occupies both weapon slots. Damage 1D8.\n<color=#55D8EF>[While Equipped]</color> Brawl +10.\n<color=#55D8EF>[On Attack]</color> Reduce the target’s Dodge success range by 10, plus 2 per stack of <color=#F35D50>Burn</color> and <color=#E76160>Bleed</color> (up to 10 extra).\n<color=#A8E96D>[On Hit]</color> Inflict 1 <color=#FFA15E>High Temperature Device</color>.\n<color=#A8E96D>[On Hit]</color> Trigger <color=#F35D50>Burn</color> and inflict 1 additional <color=#FFA15E>High Temperature Device</color>, once per turn."
+  },
+  "valenna.Item.885410.ItemName": {
+    "zh": "超高温罗马短剑",
+    "en": "Superheated Gladius"
+  },
+  "valenna.Trait.885411.Localization_Des": {
+    "zh": "自身阵亡，或调查员全部阵亡时，战斗失败。",
+    "en": "Lose the battle if Vergilius dies or all investigators die."
+  },
+  "valenna.Trait.885411.Localization_Name": {
+    "zh": "偏离命运",
+    "en": "Straying from Fate"
+  },
+  "valenna.Trait.885412.Localization_Des": {
+    "zh": "响应指挥，改变自身技能的目标。",
+    "en": "Redirects his skills in response to orders."
+  },
+  "valenna.Trait.885412.Localization_Name": {
+    "zh": "向导",
+    "en": "Guide"
+  },
+  "valenna.Trait.885413.Localization_Des": {
+    "zh": "斗殴检定获得⁣1颗奖励骰⁤，困难成功和大成功区间各⁣+10⁤。\n<color=#A8E96D>[闪避成功后反击]</color> 使用「灼热切割」反击，造成的⁣伤害-50%⁤。\n<color=#55D8EF>[回合结束时]</color> 对当前生命值不低于最大生命值⁣50%⁤的敌方单位，下回合施加⁣3层<color=#8CD6EB>束缚</color>⁤。\n<color=#55D8EF>[被指定为攻击目标时]</color> 敌方发动攻击时，立即对其施加⁣1层<color=#EE827B>虚弱</color>⁤。",
+    "en": "Gain 1 bonus die on Brawl checks. Increase the Hard and Critical Success thresholds by 10 each.\n<color=#A8E96D>[Counter after Dodge]</color> Counter with Scorching Slash for 50% less damage.\n<color=#55D8EF>[Turn End]</color> Inflict 3 <color=#8CD6EB>Bind</color> next turn on enemies at or above 50% HP.\n<color=#55D8EF>[When Targeted]</color> When an enemy starts an attack against this unit, inflict 1 <color=#EE827B>Weak</color> on them."
+  },
+  "valenna.Trait.885413.Localization_Name": {
+    "zh": "猩红视线",
+    "en": "The Red Gaze"
+  },
+  "valenna.Trait.885414.Localization_Des": {
+    "zh": "<color=#55D8EF>[使用时]</color> 消耗相当于最大生命值⁣3%⁤的<color=#E76160>鲜血屏障</color>。不足时扣除差额的生命值，最低保留⁣1点⁤。\n<color=#A8E96D>[命中时]</color> 恢复造成的生命值伤害的⁣10%⁤。",
+    "en": "<color=#55D8EF>[On Use]</color> Spend <color=#E76160>Blood Barrier</color> equal to 3% of max HP. Pay the remainder in HP, down to 1 HP.\n<color=#A8E96D>[On Hit]</color> Recover 10% of HP damage dealt."
+  },
+  "valenna.Trait.885414.Localization_Name": {
+    "zh": "血泪",
+    "en": "Blood Tears"
+  },
+  "valenna.Trait.885415.Localization_Des": {
+    "zh": "<color=#55D8EF>[回合开始时]</color> 将自身的<color=#E76160>鲜血屏障</color>设为⁣600层⁤，其他友方（包括召唤物）设为⁣100层⁤。仅有一名调查员入场时，其他友方改为⁣150层⁤。",
+    "en": "<color=#55D8EF>[Turn Start]</color> Set <color=#E76160>Blood Barrier</color> to 600 on self and 100 on all other allies, including summons. Set it to 150 on those allies if one investigator entered."
+  },
+  "valenna.Trait.885415.Localization_Name": {
+    "zh": "血幕",
+    "en": "Blood Curtain"
+  },
+  "valenna.Trait.885416.Localization_Des": {
+    "zh": "可以使用「猩红视线」。",
+    "en": "Can use The Red Gaze."
+  },
+  "valenna.Trait.885416.Localization_Name": {
+    "zh": "■■■■的朋友之眼",
+    "en": "Eyes of a Friend of ■■■■"
+  },
+  "valenna.Trait.885417.Localization_Des": {
+    "zh": "拇指父辈获得心——瓦伦希娜时，立即获得<color=#E76160>心——猩红视线</color>。",
+    "en": "Immediately gain <color=#E76160>Shin — The Red Gaze</color> when the Thumb Father gains Shin — Valencina."
+  },
+  "valenna.Trait.885417.Localization_Name": {
+    "zh": "心——猩红视线",
+    "en": "Shin — The Red Gaze"
+  },
+  "valenna.Trait.885418.Localization_Des": {
+    "zh": "尚未绽放。",
+    "en": "Not yet manifested."
+  },
+  "valenna.Trait.885418.Localization_Name": {
+    "zh": "绽放E.G.O::血之洗礼",
+    "en": "Effloresced E.G.O::Baptism of Blood"
   }
 }

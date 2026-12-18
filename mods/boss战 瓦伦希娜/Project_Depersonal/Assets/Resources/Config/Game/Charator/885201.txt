@@ -36,7 +36,7 @@
       "Intelligence": 50,
       "WillPower": 170,
       "Constitution": 70,
-      "HP_Extra": 80,
+      "HP_Extra": 306,
       "MP_Extra": 15,
       "DB_Extra": null,
       "WalkSpeed": 1,
@@ -112,7 +112,10 @@
       },
       "ItemEquipmentBindList": {
         "Type": 7,
-        "Ids": []
+        "Ids": [
+          885112,
+          885114
+        ]
       },
       "ItemWeaponBindList": {
         "Type": 7,

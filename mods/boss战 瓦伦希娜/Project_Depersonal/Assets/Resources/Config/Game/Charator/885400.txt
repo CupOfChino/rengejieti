@@ -1,0 +1,291 @@
+{
+  "Data": {
+    "__type": "MOD.CharacterData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.CharacterData,Assembly-CSharp",
+      "CharacterId": 885400,
+      "UseNamePool": false,
+      "CharacterName": {
+        "TarKey": "valenna.Charator.885400.CharacterName",
+        "SheetKey": "",
+        "InputText": "维吉里乌斯",
+        "Characteristic": null
+      },
+      "CharacterNamePool": [],
+      "CharacterDes": {
+        "TarKey": "valenna.Charator.885400.CharacterDes",
+        "SheetKey": "",
+        "InputText": "收尾人 · 特色 · 边狱公司",
+        "Characteristic": null
+      },
+      "CharacterIconReference": {
+        "ReferenceType": 1001,
+        "Key": "vergilius_portrait"
+      },
+      "ModelPathReference": {
+        "ReferenceType": 10002,
+        "Key": "vergilius_guide"
+      },
+      "RoleModeName": "vergilius_guide",
+      "BattleTips": [],
+      "PresetData": {
+        "StrengthAttrs": [
+          3,
+          2
+        ],
+        "WeaknesseAttrs": [],
+        "StrengthSkills": [
+          403,
+          502,
+          102,
+          201,
+          203
+        ],
+        "WeaknesseSkills": [
+          405,
+          502,
+          501,
+          603
+        ],
+        "PositiveProfiles": [
+          7,
+          7,
+          10,
+          8,
+          9,
+          9,
+          9
+        ],
+        "NegativeProfiles": []
+      },
+      "Strength": 85,
+      "Dexterity": 85,
+      "Intelligence": 75,
+      "WillPower": 90,
+      "Constitution": 90,
+      "HP_Extra": 312,
+      "MP_Extra": 0,
+      "DB_Extra": null,
+      "WalkSpeed": 1,
+      "Dodge_Extra": -22,
+      "Speed_Extra": 15,
+      "SV_Extra": 0,
+      "Armor": 0,
+      "AutoRecoverHp": 0,
+      "AutoRecoverMp": 0,
+      "Gold": 6000,
+      "Bullets": 18,
+      "MoonLightStone": 0,
+      "Components": 40,
+      "Luck": 50,
+      "SkillSets": [
+        {
+          "Id": 101,
+          "Value": 80
+        },
+        {
+          "Id": 102,
+          "Value": 60
+        },
+        {
+          "Id": 201,
+          "Value": 80
+        },
+        {
+          "Id": 203,
+          "Value": 55
+        },
+        {
+          "Id": 301,
+          "Value": 85
+        },
+        {
+          "Id": 302,
+          "Value": 85
+        },
+        {
+          "Id": 403,
+          "Value": 55
+        },
+        {
+          "Id": 405,
+          "Value": 75
+        },
+        {
+          "Id": 501,
+          "Value": 60
+        },
+        {
+          "Id": 502,
+          "Value": 40
+        },
+        {
+          "Id": 601,
+          "Value": 40
+        },
+        {
+          "Id": 603,
+          "Value": 45
+        }
+      ],
+      "ItemBagList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemEquipmentList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemWeaponList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemBagBindList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemEquipmentBindList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemWeaponBindList": {
+        "Type": 7,
+        "Ids": [
+          885410
+        ]
+      },
+      "BaseWeapon": 885410,
+      "ItemPoolList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "MinItemCount": 0,
+      "MaxItemCount": 0,
+      "Magiclist": {
+        "Type": 6,
+        "Ids": []
+      },
+      "Bufflist": {
+        "Type": 5,
+        "Ids": []
+      },
+      "Specialist": {
+        "Type": 2,
+        "Ids": [
+          885411,
+          885412,
+          885413,
+          885414,
+          885415,
+          885416,
+          885417,
+          885418
+        ]
+      },
+      "CharacterSkillList": {
+        "Type": 8,
+        "Ids": [
+          885401,
+          885402,
+          885403,
+          885404,
+          885405
+        ]
+      },
+      "MonsterSkillList": {
+        "Type": 9,
+        "Ids": []
+      },
+      "Career": {
+        "Type": 0,
+        "Id": 0
+      },
+      "AlarmDistance": 3,
+      "CharacterType": 0,
+      "CharacterTags": [],
+      "CustomTags": [
+        "收尾人",
+        "特色",
+        "边狱公司"
+      ],
+      "BattleClueOption": null,
+      "CanControlInBattle": false,
+      "AI": {
+        "CommonActions": [
+          {
+            "IsMonster": false,
+            "IsMagic": false,
+            "IsItemUsage": false,
+            "IsThrowItem": false,
+            "Name": "灼热穿刺",
+            "Id": 885401,
+            "Priority": 0,
+            "RandomUseItem": false,
+            "ItemId": 0,
+            "ItemConfigIndex": -1,
+            "PreferData": null
+          },
+          {
+            "IsMonster": false,
+            "IsMagic": false,
+            "IsItemUsage": false,
+            "IsThrowItem": false,
+            "Name": "灼热切割",
+            "Id": 885402,
+            "Priority": 0,
+            "RandomUseItem": false,
+            "ItemId": 0,
+            "ItemConfigIndex": -1,
+            "PreferData": null
+          },
+          {
+            "IsMonster": false,
+            "IsMagic": false,
+            "IsItemUsage": false,
+            "IsThrowItem": false,
+            "Name": "追随流向",
+            "Id": 885403,
+            "Priority": 0,
+            "RandomUseItem": false,
+            "ItemId": 0,
+            "ItemConfigIndex": -1,
+            "PreferData": null
+          },
+          {
+            "IsMonster": false,
+            "IsMagic": false,
+            "IsItemUsage": false,
+            "IsThrowItem": false,
+            "Name": "我将开拓道路",
+            "Id": 885404,
+            "Priority": 0,
+            "RandomUseItem": false,
+            "ItemId": 0,
+            "ItemConfigIndex": -1,
+            "PreferData": null
+          },
+          {
+            "IsMonster": false,
+            "IsMagic": false,
+            "IsItemUsage": false,
+            "IsThrowItem": false,
+            "Name": "闭嘴",
+            "Id": 885405,
+            "Priority": 0,
+            "RandomUseItem": false,
+            "ItemId": 0,
+            "ItemConfigIndex": -1,
+            "PreferData": null
+          }
+        ],
+        "FixedOrderAction": true,
+        "RandomAction": false,
+        "ReserveAfterSelect": false,
+        "Strategys": []
+      },
+      "IsTempDiscarded": false,
+      "IsMobile": false,
+      "EditorSheetKey": null
+    }
+  }
+}

@@ -10,7 +10,8 @@ namespace ValennaBattle
         internal static void Configure(BusProfile profile)
         {
             profile.SkillFramesOnly = true;
-            profile.SkillFrameVisible = (actor, id) => LucioShows.IsSkill(id) || ValennaPlugin.HasPalermo(actor);
+            profile.SkillFrameVisible = (actor, id) => VergiliusRules.IsMove(id) ? ValennaBossBattle.IsGuide(actor) :
+                LucioShows.IsSkill(id) || ValennaPlugin.HasPalermo(actor);
 
             var blue = new Color32(80, 176, 250, 255);
             var yellow = new Color32(246, 216, 85, 255);
@@ -27,6 +28,15 @@ namespace ValennaBattle
             }
 
             Skills(blue, 0, 885121, 885306);
+            Skills(red, 0, 885401, 885402, 885403);
+            Skills(red, 2, 885404);
+            Skills(red, 3, 885405);
+            var friendly = VergiliusFilm.Icon("ally");
+            for(int id=885411;id<=885418;id++)
+            {
+                profile.Traits.Add(id,1);
+                profile.TraitBadges.Add(id,(new Color32(104,225,142,255),friendly));
+            }
             Skills(blue, 2, 885126, 885305);
             Skills(yellow, 0, 885124, 885127);
             Skills(yellow, 2, 885303);

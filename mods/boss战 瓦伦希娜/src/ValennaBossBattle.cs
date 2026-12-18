@@ -43,6 +43,13 @@ namespace ValennaBattle
         private sealed class Encounter
         {
             internal BattleRole Boss;
+            internal BattleRole Guide;
+            internal int EntryInvestigators, JoinRound, ShieldRound = -1, GazeRound = -1, ReleaseCount;
+            internal bool GuideFell, InitialWound;
+            internal readonly Dictionary<RoleData,int> Hardened = new();
+            internal readonly HashSet<BattleActiveBehaviorData> Released = new();
+            internal readonly Dictionary<BattleActiveBehaviorData,BattleRole> Pulled = new();
+            internal readonly HashSet<BattleActiveBehaviorData> SeenPlayerActions = new();
             internal BattleRole Lucio;
             internal bool Classic;
             internal int AmpuleBuffId => Classic ? ClassicAmpuleId : AmpuleId;
@@ -67,6 +74,7 @@ namespace ValennaBattle
             internal BattleNpcRole ArrivingBoss;
 #endif
             internal Task JoinTask = Task.CompletedTask;
+            internal Task ArrivalFilm;
             internal int Round = -1;
             internal int NormalIndex = 1;
             internal int OverheatIndex;
@@ -95,9 +103,21 @@ namespace ValennaBattle
             _actualSlotCount = (Func<BattleRole, int>)AccessTools.Method(api, "GetSlotCount")?.CreateDelegate(typeof(Func<BattleRole, int>));
             _baseCount = (Func<BattleRole, int>)AccessTools.Method("DuoActionSlot.SlotManager:CalcTargetCount")?.CreateDelegate(typeof(Func<BattleRole, int>));
             if (HasSlots) register(SlotsKey, ExtraSlots);
+#if DEP_CURRENT
+            _slotData = (Func<BattleRole,int,BattleActiveBehaviorData>)AccessTools.Method(api,"GetSlotData")
+                ?.CreateDelegate(typeof(Func<BattleRole,int,BattleActiveBehaviorData>));
+            api.GetEvent("SlotChosen")?.AddEventHandler(null,(Action<BattleRole,int>)GuideSlotChanged);
+#endif
         }
 
-        internal static void UnregisterSlots() => _unregister?.Invoke(SlotsKey);
+        internal static void UnregisterSlots()
+        {
+            _unregister?.Invoke(SlotsKey);
+#if DEP_CURRENT
+            AccessTools.TypeByName("DuoActionSlot.ExtraActionSlotApi")?.GetEvent("SlotChosen")
+                ?.RemoveEventHandler(null,(Action<BattleRole,int>)GuideSlotChanged);
+#endif
+        }
 
         private static Encounter FindEncounter()
         {
@@ -113,6 +133,7 @@ namespace ValennaBattle
             {
                 Boss = boss, Lucio = lucio, Joined = boss != null, Classic = classic,
                 Foes = opponents.Count(IsActiveFoe),
+                EntryInvestigators = fight.Allies.Count(IsInvestigator),
                 OpeningOpponent = FirstOpponentInOrder(opponents)
             };
             Encounters.Add(fight, state);
@@ -151,9 +172,11 @@ namespace ValennaBattle
             .FirstOrDefault();
 
         internal static int EyeCost(BattleRole role, bool receivedHit = false) =>
-            !receivedHit && ValennaBossEncounter.IsBoss(role)
-                ? DodgeCost(BattleHelper.FightContent?.Allies?.Count(IsActiveFoe) ?? 1)
-                : StrikeProfiles.EyeUseCost;
+            role?.Data?.ConfigId == ValennaBossEncounter.BossId && ValennaBossEncounter.IsBoss(role)
+                ? receivedHit ? VergiliusRules.EyeLoss(BattleHelper.FightContent.Allies.Count(r=>EligibleForShield(r) && IsActiveFoe(r) && !IsGuide(r)))
+                              : DodgeCost(BattleHelper.FightContent.Allies.Count(r=>!IsGuide(r) && IsActiveFoe(r)))
+                : !receivedHit && ValennaBossEncounter.IsBoss(role)
+                    ? DodgeCost(BattleHelper.FightContent?.Allies?.Count(IsActiveFoe) ?? 1) : StrikeProfiles.EyeUseCost;
 
         private static int DodgeCost(int foes) => foes switch
         {
@@ -192,7 +215,7 @@ namespace ValennaBattle
 
         private static async Task GrantShields(Encounter encounter)
         {
-            if (encounter.ShieldGranted) return;
+            if (!encounter.Classic || encounter.ShieldGranted) return;
             encounter.ShieldGranted = true;
             var allies = BattleHelper.FightContent.Allies.Where(role => EligibleForShield(role) && IsActiveFoe(role)).ToArray();
             encounter.ShieldLayers = StartingShieldLayers(allies.Length, encounter.Classic);
@@ -245,7 +268,7 @@ namespace ValennaBattle
             ValennaPlugin.Instance.Report($"接待安瓿：{count} 名队员共用 {encounter.Ampules} 层。");
         }
 
-        private static void RefreshSupportHud(BattleRole role)
+        internal static void RefreshSupportHud(BattleRole role)
         {
             if (PrefabSingleton<UIBattlePanel>.HasInstance)
                 PrefabSingleton<UIBattlePanel>.Instance.UpdateRoleBuffShow(role);
@@ -254,6 +277,7 @@ namespace ValennaBattle
         private static async Task RemoveSupport(BattleRole role)
         {
             if (role.Data?.BuffList == null) return;
+            if (role.GetBuff(VergiliusRules.Screen) != null) await role.RemoveBuff(VergiliusRules.Screen, showChangeTip: false);
             if (role.GetBuff(ShieldId) != null) await role.RemoveBuff(ShieldId, showChangeTip: false);
             if (role.GetBuff(AmpuleId) != null) await role.RemoveBuff(AmpuleId, showChangeTip: false);
             if (role.GetBuff(ClassicAmpuleId) != null) await role.RemoveBuff(ClassicAmpuleId, showChangeTip: false);
@@ -413,7 +437,7 @@ namespace ValennaBattle
                     StatusOf(__instance, ShieldId) is BuffData shield)
                     __result = RecoverShield(__result, __instance, shield);
                 else if (__0 == EBuffTriggerType.BattleEnd &&
-                    (StatusOf(__instance, ShieldId) != null || StatusOf(__instance, AmpuleId) != null || StatusOf(__instance, ClassicAmpuleId) != null))
+                    (StatusOf(__instance, VergiliusRules.Screen) != null || StatusOf(__instance, ShieldId) != null || StatusOf(__instance, AmpuleId) != null || StatusOf(__instance, ClassicAmpuleId) != null))
                     __result = EndSupport(__result, __instance);
                 else if (__0 == EBuffTriggerType.BattleEnd && __instance.Data?.BuffList != null &&
                     __instance.GetBuff(ContinueId) != null)
@@ -484,7 +508,7 @@ namespace ValennaBattle
         {
             private static bool Prefix(BattleBaseAI __instance, ref Task __result)
             {
-                if (!ValennaBossEncounter.IsBoss(__instance.Self) && !ValennaBossEncounter.IsLucio(__instance.Self)) return true;
+                if (!IsGuide(__instance.Self) && !ValennaBossEncounter.IsBoss(__instance.Self) && !ValennaBossEncounter.IsLucio(__instance.Self)) return true;
                 Encounter encounter = FindEncounter();
                 if (encounter == null) return true;
                 __result = Choose(__instance, encounter);
@@ -501,7 +525,7 @@ namespace ValennaBattle
                     encounter.LucioRound = fight.Round;
                     encounter.LucioMoves = NextLucioMoves(encounter, LucioActions.ReadyTarget(fight, role) != null);
                 }
-                if (!disciple && encounter.Round != fight.Round)
+                if (role == encounter.Boss && encounter.Round != fight.Round)
                 {
                     encounter.Round = fight.Round;
                     encounter.Prey = null;
@@ -532,19 +556,20 @@ namespace ValennaBattle
 
                 int slot = Math.Max(0, _editIndex?.Invoke(role) ?? 0);
                 var action = role.CurrentBehaviourData;
-                var targetRole = PickTarget(encounter, slot, role);
+                int id = MoveFor(encounter, role, slot);
+                var targetRole = PickTarget(encounter, slot, role, id);
                 if (targetRole == null) return;
                 // 同名技能可能同时出现在多槽。各槽保存自己的选招和武器状态。
-                var moves = disciple ? encounter.LucioMoves : encounter.Moves;
+
 #if DEP_CURRENT
-                var skill = new BattleSkillData { Id = moves[Math.Min(slot, moves.Length - 1)], RoleKey = role.Key };
+                var skill = new BattleSkillData { Id = id, RoleKey = role.Key };
                 skill.Reload(role.Key);
                 if (skill.Config == null) return;
                 await ValennaRuntime.Equip(action, skill);
                 action.ActionType = skill.Config.ActionType == EBattleActionType.None ? EBattleActionType.Attack : skill.Config.ActionType;
                 await skill.UpdateValidTargetSelectData(role);
 #else
-                var skill = new BattleSkillData { Id = moves[Math.Min(slot, moves.Length - 1)], Role = role };
+                var skill = new BattleSkillData { Id = id, Role = role };
                 skill.Reload(role);
                 if (skill.Config == null) return;
                 await action.EquipSkill(skill);
@@ -561,7 +586,13 @@ namespace ValennaBattle
                 action.Targets.Add(counter ? role : targetRole);
 #endif
                 if (disciple) LucioActions.RefreshDeerTargets(action);
+#if DEP_CURRENT
+                if (role == encounter.Guide) { GuideTargets(action, targetRole); _ = VergiliusFilm.Warm(role,id); }
+#endif
                 encounter.PlannedActions[action] = slot;
+#if DEP_CURRENT
+                RedirectGuide(encounter);
+#endif
                 StrikeAudio.PrepareSkill(skill.Id);
                 if (ValennaHunt.IsExecution(action)) ExecutionReadyEffect.Attach(role);
             }
@@ -584,9 +615,38 @@ namespace ValennaBattle
             IsActiveFoe(target) && target.Data.GetRoleExtraAttrValue(ERoleExtraAttribute.CurrentHp) > 0 &&
             target.CheckCanBeSelectedAsTarget(boss);
 
-        private static BattleRole PickTarget(Encounter encounter, int slot, BattleRole boss) =>
-            boss == encounter.Boss && CanTarget(boss, encounter.Prey) ? encounter.Prey : BalancedTarget(encounter, boss == encounter.Boss ? slot : ~slot,
-                BattleHelper.FightContent.Allies.FindAll(target => CanTarget(boss, target)));
+        private static int GuideRound(Encounter state) =>
+            VergiliusRules.RotationRound(BattleHelper.FightContent.Round,state.JoinRound,state.Fallen ? state.HuntRound : 0);
+
+        private static int MoveFor(Encounter state, BattleRole role, int slot)
+        {
+            if (role == state.Guide) return VergiliusRules.Move(GuideRound(state), slot);
+            var moves = role == state.Lucio ? state.LucioMoves : state.Moves;
+            return moves[Math.Min(slot, moves.Length-1)];
+        }
+
+        private static BattleRole PickTarget(Encounter encounter, int slot, BattleRole boss, int id)
+        {
+            if (boss == encounter.Guide)
+                return CanTarget(boss, encounter.Lucio) ? encounter.Lucio : CanTarget(boss, encounter.Boss) ? encounter.Boss : null;
+            #if DEP_CURRENT
+            if (boss == encounter.Lucio && CanTarget(boss, encounter.Guide))
+            {
+                int round = GuideRound(encounter);
+                int singles = Enumerable.Range(0,2).Count(i=>VergiliusRules.Capacity(VergiliusRules.Move(round,i))==1);
+                return slot<singles ? encounter.Guide : InvestigatorTarget(encounter,boss,slot);
+            }
+#endif
+            var pool = BattleHelper.FightContent.Allies.FindAll(target => CanTarget(boss,target));
+            if (boss == encounter.Boss && !encounter.Classic)
+            {
+                if (id == StrikeProfiles.ExecutionId) pool.RemoveAll(IsGuide);
+                if (id is 885126 or 885128 or StrikeProfiles.ExecutionId && pool.Exists(IsInvestigator))
+                    pool.RemoveAll(role => !IsInvestigator(role));
+            }
+            return boss == encounter.Boss && pool.Contains(encounter.Prey) ? encounter.Prey :
+                BalancedTarget(encounter,boss == encounter.Boss ? slot : ~slot,pool);
+        }
 
         private static BattleRole BalancedTarget(Encounter encounter, int slot, List<BattleRole> targets)
         {
@@ -607,16 +667,24 @@ namespace ValennaBattle
         {
             BattleRole boss = action.Self;
             if (action.BattleSkillData?.Id == LucioGuard.CounterSkill) return;
+#if DEP_CURRENT
+            if (boss == encounter.Guide)
+            {
+                GuideTargets(action, encounter.Released.Contains(action) && CanTarget(boss,encounter.Boss)
+                    ? encounter.Boss : PickTarget(encounter,slot,boss,action.BattleSkillData.Id));
+                return;
+            }
+#endif
             LucioActions.RefreshDeerTargets(action);
             if (action.TargetSelectType == ETargetSelect.Enemy_All ||
                 (action.Targets.Count == 1 && CanTarget(boss, action.Targets[0]))) return;
 #if DEP_CURRENT
             action.TargetsKey.Clear();
-            BattleRole target = PickTarget(encounter, slot, boss);
+            BattleRole target = PickTarget(encounter, slot, boss, action.BattleSkillData?.Id ?? 0);
             if (target != null) action.TargetsKey.Add(target.Key);
 #else
             action.Targets.Clear();
-            BattleRole target = PickTarget(encounter, slot, boss);
+            BattleRole target = PickTarget(encounter, slot, boss, action.BattleSkillData?.Id ?? 0);
             if (target != null) action.Targets.Add(target);
 #endif
         }
@@ -630,11 +698,12 @@ namespace ValennaBattle
             private static bool Prefix(BattleActiveBehaviorData __instance)
 #endif
             {
-                if ((!ValennaBossEncounter.IsBoss(__instance.Self) && !ValennaBossEncounter.IsLucio(__instance.Self)) || FindEncounter() is not Encounter encounter ||
+                if ((!IsGuide(__instance.Self) && !ValennaBossEncounter.IsBoss(__instance.Self) && !ValennaBossEncounter.IsLucio(__instance.Self)) || FindEncounter() is not Encounter encounter ||
                     !encounter.PlannedActions.TryGetValue(__instance, out int slot)) return true;
 
                 // 原版重选会写角色当前槽。多槽确认时应只写传进来的这个槽。
 #if DEP_CURRENT
+                RedirectGuide(encounter);
                 Retarget(encounter, __instance, slot);
                 __result = Task.CompletedTask;
 #else
@@ -668,6 +737,7 @@ namespace ValennaBattle
         }
 
         private static BuffData ActiveShield(BattleRole target) =>
+            StatusOf(target,VergiliusRules.Screen) is BuffData screen && screen.CurLayer > 0 ? screen :
             EligibleForShield(target) && target.Data.BuffList != null && StatusOf(target, ShieldId) is BuffData shield &&
             shield.CurLayer > 0 ? shield : null;
 
@@ -718,7 +788,7 @@ namespace ValennaBattle
             bool negative = source?.SourceType == EDamageSourceType.Buff &&
                 (source is BurstHitNumbers.Scorch || (DamageBuffs.TryGetValue(source, out var buff) &&
                     buff.Effect == EBuffEffectType.Negative));
-            return ApplyBossResistance(damage, type, source, negative);
+            return VergiliusRules.Reduced(ApplyBossResistance(damage, type, source, negative), Guarded(target));
         }
 
 #if !DEP_CURRENT
@@ -743,7 +813,7 @@ namespace ValennaBattle
         private static class ReceptionDamage
         {
             [HarmonyPriority(Priority.Last)]
-            private static void Prefix(BattleRole __instance, ref uint __0, bool __1, bool __2, RoleHitData __3,
+            private static void Prefix(BattleRole __instance, ref uint __0, ref bool __1, bool __2, RoleHitData __3,
 #if DEP_CURRENT
                 out IDisposable __state)
             {
@@ -754,15 +824,26 @@ namespace ValennaBattle
                 __state = DisplayingShieldDamage.Value;
                 DisplayingShieldDamage.Value = null;
 #endif
+                #if DEP_CURRENT
+                VergiliusAttack.Contact(__3);
+#endif
                 if (__0 == 0 || ValennaRuntime.ModuleKey(BattleHelper.Record) != ValennaBossEncounter.ModuleKey) return;
 
                 uint original = __0;
                 if (__3 != null) __0 = BossDamage(__instance, __0, __3.DamageData, __3.AddData);
+                else if (Guarded(__instance)) __0 = VergiliusRules.Reduced(__0,true);
 
                 // 这里只吸收原版完成减伤和护甲计算后的伤害。
                 BuffData shield = ActiveShield(__instance);
                 if (__3 != null && __0 != original) __3.Damage = (int)__0;
-                if (shield == null) return;
+                if (shield == null)
+                {
+#if DEP_CURRENT
+                    // 无屏障也横剑。血泪另行扣屏障和生命，不经过受击入口。
+                    if (__0 > 0 && IsGuide(__instance)) { VergiliusFilm.Guard(__instance); __1 = false; }
+#endif
+                    return;
+                }
 
                 int displayed = (int)__0;
                 int absorb = Math.Min(displayed, shield.CurLayer);
@@ -775,6 +856,9 @@ namespace ValennaBattle
                 if (model == null) return;
                 // OnHitCore 可以先播放受击，再以 playAnim=false、showChangeTip=true 结算。
                 // 全吸收时没有原生扣血提示，溢出时则仅替换原生数字，避免重复。
+                #if DEP_CURRENT
+                if (absorb > 0 && IsGuide(__instance)) { VergiliusFilm.Guard(__instance); __1 = false; }
+#endif
                 if (__0 == 0 && __1) model.PlayHit();
                 if (!__2 || model.Hud == null || displayed <= 0) return;
                 if (__0 == 0)

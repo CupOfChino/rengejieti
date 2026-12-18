@@ -1,0 +1,37 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 885412,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "valenna.Trait.885412.Localization_Name",
+        "SheetKey": "",
+        "InputText": "向导",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "valenna.Trait.885412.Localization_Des",
+        "SheetKey": "",
+        "InputText": "响应指挥，改变自身技能的目标。",
+        "Characteristic": null
+      },
+      "BuffsLink": [],
+      "Terms": [],
+      "CreateEvent": {
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "Inherent": [],
+        "Triggers": []
+      },
+      "WakeEvent": null
+    }
+  }
+}

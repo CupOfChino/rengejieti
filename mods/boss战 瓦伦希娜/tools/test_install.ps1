@@ -98,6 +98,8 @@ $files += @(Get-ChildItem -LiteralPath (Join-Path $assets 'Config/GameModules') 
 $files += @((Get-Item -LiteralPath (Join-Path $assets 'Config/InternalConfigure.txt')).FullName)
 $files += @(Get-ChildItem -LiteralPath (Join-Path $assets 'Texture') -Recurse -File |
     Where-Object { $_.Extension -in '.png', '.rtmeta', '.rtview' -or $_.Name -eq 'pose-pivots.json' } | ForEach-Object FullName)
+$files += @(Get-ChildItem -LiteralPath (Join-Path $mod 'resource/battle-scene/reception') -File |
+    Where-Object Extension -in '.json','.png','.ogg' | ForEach-Object FullName)
 $soundRoot = Join-Path $mod 'resource/sound'
 if ([IO.Directory]::Exists($soundRoot)) {
     $files += @(Get-ChildItem -LiteralPath $soundRoot -Recurse -File -Filter '*.ogg' | ForEach-Object FullName)

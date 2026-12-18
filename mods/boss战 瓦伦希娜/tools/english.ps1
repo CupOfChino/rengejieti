@@ -122,11 +122,11 @@ $traitText = @{
         '[On Clash Loss] Lose all stacks.',
         'You can gain stacks while the Eye of Precognition is not overheated. A successful standalone dodge also grants 1 stack.',
         "Each stack increases the success range of all checks by $([ValennaBattle.StrikeProfiles]::ForesightRangePerStack), with a further +$([ValennaBattle.StrikeProfiles]::ForesightClashRangePerStack) per stack on clash checks." -join "`n"))
-    885202 = @('Boss Battle - Finish It Quickly', ("Willpower +100. Maximum Willpower +100.`nAttacks cannot be cancelled. Dodge checks gain 1 bonus die. Immune to Stun, Charm, Fear, and Fracture.`nTake 80% less damage from negative statuses and 50% less damage from spells.`n[When Valencina Enters] Gain 2 action slots. The enemy with the fewest slots gains 1 slot for the rest of the battle. If your side now has fewer total slots, gain 1 additional slot.`n[When Lucio Falls] Compare both sides again. If your side has fewer slots, replace the additional bonus with half his last slot count, rounded up. Otherwise, remove the additional bonus.`n[Turn Start] Eye of Precognition recovers 10 charge while it is not overheated.`n[When Hit] Eye of Precognition loses 5 charge.`n[Assisted Dodge] Spend 1 charge against three or more enemies still in battle, 3 against two, or 5 against one."))
-    885221 = @('A Hard-Fought Battle', "[Battle Start] Lose 20% of maximum HP.`n[Turn Start] On each of the first 3 turns, gain 3 Power Down.`nUntil Valencina enters, deal 50% less damage and HP cannot fall below 50%.`nAt the start of the turn after first reaching the HP floor, Valencina joins. Non-summoned investigators and companions gain Blood Shield based on party size.")
+    885202 = @('Boss Battle - Finish It Quickly', ("Maximum HP is 320. Willpower +100. Maximum Willpower +100.`nAttacks cannot be cancelled. Dodge checks gain 1 bonus die. Immune to Stun, Charm, Fear, and Fracture.`nTake 80% less damage from negative statuses and 50% less damage from spells.`n[When Valencina Enters] Gain 2 action slots. The enemy with the fewest slots gains 1 slot for the rest of the battle. If your side now has fewer total slots, gain 1 additional slot.`n[When Lucio Falls] Compare both sides again. If your side has fewer slots, replace the additional bonus with half his last slot count, rounded up. Otherwise, remove the additional bonus.`n[Turn Start] Eye of Precognition recovers 10 charge while it is not overheated.`n[When Hit] Eye of Precognition loses 3/2/1 charge against one/two/three or more combatants, excluding Vergilius.`n[Assisted Dodge] Spend 1 charge against three or more enemies still in battle, 3 against two, or 5 against one."))
+    885221 = @('A Hard-Fought Battle', "[Battle Start] Lose 20% of maximum HP.`n[Turn Start] On each of the first 3 turns, gain 3 Power Down.`nUntil Valencina enters, deal 50% less damage and HP cannot fall below 50%.`nAt the start of the turn after first reaching the HP floor, Valencina and Vergilius join the fight.")
     885222 = @('Faltering Stance', "[After Clash] Inflict 1 Duel Climax.`n[On Hit] Inflict 1 Duel Climax, once per target per skill. This is a negative status with a maximum of 5 stacks.`n[Turn Start] If an enemy has 5 Duel Climax, use the area Sezionatura di Cervo pattern. On the following turn, skip every pattern containing Sezionatura di Cervo.")
-    885223 = @('Desperate Struggle', "[When Valencina Enters] Gain 2 Protection. Set your action slots to 3.`n[At Each Subsequent Turn Start] Gain 1 Support Defense.")
-    885224 = @('Finish It Quickly (Lucio)', "Maximum HP +100. Willpower and maximum Willpower +100.`nAttacks cannot be cancelled. Immune to Stun, Charm, Fear, and Fracture.`nTake 80% less damage from negative statuses and 50% less damage from spells.`n[Battle Start] Gain 1 action slot, plus 1 per non-summoned enemy. The first enemy in action order gains 1 action slot for the rest of the battle.")
+    885223 = @('Desperate Struggle', "[When Valencina Enters] Gain 2 Protection. Set your action slots to 3. Prioritize clashes against the single-target attacks of Vergilius.`n[At Each Subsequent Turn Start] Gain 1 Support Defense.")
+    885224 = @('Finish It Quickly (Lucio)', "Maximum HP is 160. Willpower and maximum Willpower +100.`nAttacks cannot be cancelled. Immune to Stun, Charm, Fear, and Fracture.`nTake 80% less damage from negative statuses and 50% less damage from spells.`n[Battle Start] Gain 1 action slot, plus 1 per non-summoned enemy. The first enemy in action order gains 1 action slot for the rest of the battle.")
     885225 = @('Shin (心) - Valencina', 'When hit, or when Lucio falls, gain Shin (心) - Valencina.')
     885226 = @('Lucio, You Useless Wretch', 'At the start of the turn after Lucio falls, activate Time to Hunt.')
     885228 = @('Boss Battle - Finish It Quickly', ("Willpower +100. Maximum Willpower +100.`nAttacks cannot be cancelled. Dodge checks gain 1 bonus die. Immune to Stun, Charm, Fear, and Fracture.`nGain 1 action slot, plus 1 per enemy present at battle start. The slot count is fixed for the battle.`n[Battle Start] The first enemy in action order gains 1 action slot for this battle.`n[Turn Start] Eye of Precognition recovers 10 charge while it is not overheated.`n[When Hit] Eye of Precognition loses 5 charge.`n[Assisted Dodge] Spend 1 charge against three or more enemies still in battle, 3 against two, or 5 against one."))
@@ -271,10 +271,10 @@ $buffText = @{
         'Disposal can only select the Game Target.' -join "`n"))
     885140 = @('Shin (心) - Valencina', ($traitText[885155][1].Replace('[While Awakened] ', '')))
     885150 = @('Drunk', "Lasts 8 rounds, counting both combat and exploration.`n[On Check] Action checks gain 1 penalty die.")
-    885204 = @('Blood Shield', "Armor +1.`n[When Valencina Enters] Gain 300 stacks solo. In the Full Reception, gain 250 each in a duo or 200 each in a trio.`nWhen facing Valencina directly, gain 200 each in a duo or 150 each in a trio.`nWhile stacks remain, lose 1 stack per point of damage absorbed in place of HP.`n[Turn Start] Restore 5 stacks.`n[On Hit] Apply 1 Bind next round.")
+    885204 = @('Blood Shield', "Armor +1.`n[When Valencina Enters] Gain 300 stacks solo.`nWhen facing Valencina directly, gain 200 each in a duo or 150 each in a trio.`nWhile stacks remain, lose 1 stack per point of damage absorbed in place of HP.`n[Turn Start] Restore 5 stacks.`n[On Hit] Apply 1 Bind next round.")
     885206 = @('The Reception Continues', "[On Gain] Start the battle with 80% of your current HP.`nTake 75% less damage from debuffs.`nWhen a skill inflicts Tremor, inflict 1 additional stack of Tremor.")
     885229 = @('Emergency K Corp. Ampule', "[Battle Start] Non-summoned investigators and companions share 3 ampule stacks.`n[At 0 HP] Spend 1 shared stack to avoid falling, restore all HP, and refill Blood Shield to its starting stack count.")
-    885207 = @('Emergency K Corp. Ampule', "[Battle Start] Non-summoned investigators and companions share 6 ampule stacks.`n[At 0 HP] Spend 1 shared stack to avoid falling, and restore all HP. Once Valencina enters, also refill Blood Shield to its entry stack count.")
+    885207 = @('Emergency K Corp. Ampule', "[Battle Start] Non-summoned investigators and companions share 6 ampule stacks.`n[At 0 HP] Spend 1 shared stack to avoid falling, and restore all HP.")
     ([ValennaBattle.StrikeProfiles]::BossHuntingPreyId) = @('Game Target', "Take +20% damage from whoever marked you.`nYour Speed is fixed at 10.`n$huntExecutionEn`nIgnores status immunity. Cannot be cleansed, reflected, or transferred.`nDisposal can only select the Game Target and clears the mark on hit.")
     885154 = @('Mang', 'Spend this status on the last hit of Sezionatura di Cervo or Disposal to add +2 base damage.')
 }
@@ -305,6 +305,9 @@ function Format-ValennaEnglishRule([string]$Text) {
         'Support Defense' = '8CD6EB'; 'Protection' = '8CD6EB'; 'Haste' = '8CD6EB'
         'armor' = 'AAC4D2'; 'Disposal' = 'EE827B'; 'Sezionatura di Coniglio' = 'FFA15E'; 'Mang' = 'F9CA75'
         'Precognition' = '8CD6EB'
+        'Blood Barrier' = 'E76160'; 'Bleed' = 'E76160'; 'Shin — The Red Gaze' = 'E76160'
+        'High Temperature Device' = 'FFA15E'; 'Vulnerable' = 'EE827B'; 'Weak' = 'EE827B'
+        'Attack Level Up' = 'EABA6D'; 'Defense Level Down' = 'EE827B'
     }
     $triggers = @{
         'Next Turn Start' = '55D8EF'; 'When Valencina Enters' = '55D8EF'; 'After Clash' = 'A8E96D'
@@ -319,6 +322,7 @@ function Format-ValennaEnglishRule([string]$Text) {
         'Assisted Dodge' = '55D8EF'; 'On Check' = '55D8EF'; 'On Successful Check' = 'A8E96D'
         'On Critical' = 'B3F26E'; 'On Attack' = '55D8EF'; 'On Burst' = 'FFA15E'; 'When Hit' = 'EE827B'; 'At 0 HP' = 'EE827B'
         'While Overheated' = 'E77167'; 'Disposal Only' = 'EE827B'
+        'When Targeted' = '55D8EF'
         'On Clash' = '55D8EF'; 'Before Use' = '55D8EF'; 'On Clash Win' = 'A8E96D'; 'On Clash Loss' = 'EE827B'
     }
     $keywords = (($colors.Keys + @('Eye of Precognition - Overheat')) | Sort-Object Length -Descending |

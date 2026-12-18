@@ -87,8 +87,12 @@ namespace ValennaBattle
                 await EquipWeapon(role, CutlassId, 1, entering);
                 await EquipAccessory(role, BadgeId, entering);
                 await EquipAccessory(role, TieId, entering);
+#if DEP_CURRENT
+                await LucioBooks.EnterModule(role, entering);
+#else
                 if (entering) await LucioBooks.EnterModule(role);
                 else await LucioBooks.IssueTextbook(role, entering: false);
+#endif
                 if (LucioShows.IsPartner(role)) await PartnerAttackHand.GiveDie(role);
             }
             finally { gate.Release(); }

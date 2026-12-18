@@ -82,6 +82,7 @@ namespace ValennaBattle
             {
                 BattleRole role = __instance.Role;
                 if (ValennaHunt.HasActiveMark(role)) { __result = 10; return; }
+                if (ValennaBossBattle.IsGuide(role) && Layers(role,VergiliusRules.Heart)>0) __result+=50;
                 int duel = Math.Max(Layers(role, DuelBuff), Layers(role, BossDuelBuff));
                 __result += 5 * Layers(role, ManualBuff)
                     - 5 * Layers(role, TendonBuff) - (duel >= 3 ? 10 : 0);
@@ -183,6 +184,9 @@ namespace ValennaBattle
             int defendingDuel = DuelLayers(target, source);
             int flat = (duel >= 2 ? 1 : 0) + (duel >= 4 ? 1 : 0) - (Layers(source, TendonBuff) > 0 ? 1 : 0);
             int outgoing = 2 * duel + 5 * Math.Min(5, Layers(source, ManualBuff));
+#if DEP_CURRENT
+            outgoing += VergiliusAttack.Bonus(source,extra);
+#endif
             if (extra is LucioAttack.Segment deer && deer.Attack.Skill.Id == LucioActions.Deer)
                 outgoing += 20 * deer.Attack.ManualAtUse;
             int incoming = 5 * defendingDuel + 5 * Math.Min(5, Layers(target, ManualBuff));

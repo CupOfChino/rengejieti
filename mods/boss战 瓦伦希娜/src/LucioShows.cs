@@ -182,6 +182,9 @@ namespace ValennaBattle
                 return;
             }
             var fight = BattleHelper.FightContent;
+            #if DEP_CURRENT
+            await VergiliusAttack.Threaten(Task.CompletedTask,actor,target);
+#endif
             await actor.TriggerBuffs(EBuffTriggerType.StrickBackStart);
             try
             {
@@ -431,9 +434,8 @@ namespace ValennaBattle
                 if (!CanPlay) return;
                 int skillId = (int)_show["id"];
                 bool holdFinisher = skillId is 885302 or LucioActions.Deer;
-                Task audio = _audio.Load(skillId, () => CanPlay, _actor);
-                if (LucioAttack.IsBurstContact(skillId, 2)) await Task.WhenAll(audio, ValennaEventAudio.Prepare());
-                else await audio;
+                    _ = _audio.Load(skillId, () => CanPlay, _actor);
+                    if (LucioAttack.IsBurstContact(skillId, 2)) _ = ValennaEventAudio.Prepare();
                 if (!CanPlay) return;
                 var poses = (JArray)_show["poses"];
                 var moves = (JArray)_show["movement"];

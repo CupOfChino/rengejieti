@@ -41,13 +41,13 @@ function Stage-Path([string]$Relative) {
 }
 
 function Stage-Json([string]$Relative, $Record) {
-    $text = $Record | ConvertTo-Json -Depth 55
+    $text = if ($Relative -eq $mapPath) { ConvertTo-ValennaResourceIndex $Record $project }
+            else { $Record | ConvertTo-Json -Depth 55 }
     if ($Relative -eq 'Assets/Resources/Config/Game/Item/885314.txt') {
         # ES3 直接用 Read_int 读取 ResultFuncs 的枚举键，和伏特加的物品表相同。
         $text = $text -replace '("ResultFuncs": \{\r?\n[ \t]*)"2"(?=\s*:)', '${1}2'
         if ($text -notmatch '"ResultFuncs":\s*\{\s*2\s*:') { throw '教本缺少 ES3 可读的使用效果键 2' }
     }
-    if ($Relative -eq $mapPath) { $text = $text -replace '(?m)^(\s*)"(\d+)"(?=\s*:)', '$1$2' }
     [IO.File]::WriteAllText((Stage-Path $Relative), $text + [Environment]::NewLine, $utf8)
 }
 
@@ -88,11 +88,11 @@ for ($index = 0; $index -lt $counts.Count; $index++) {
     }
 }
 
-$oldMap = Get-Content -LiteralPath (Join-Path $project $mapPath) -Raw -Encoding UTF8
-$mapRecord = ($oldMap -replace '(?m)^(\s*)(\d+)(?=\s*:)', '$1"$2"') | ConvertFrom-Json -AsHashtable
+. (Join-Path $PSScriptRoot 'sync_guide_resources.ps1')
+$mapRecord = Read-ValennaResourceIndex (Join-Path $project $mapPath)
 $map = $mapRecord.ResourceReferenceConfigure.value.ResourceMap
 foreach ($type in '1001','1004','1005','1006','1007','1018','1023') {
-    $map[$type] = @($map[$type] | Where-Object { $_.Key -notmatch '^(lucio_|valenna_lucio_)' })
+    $map[$type] = @($map[$type] | Where-Object { $_.Key -notmatch '^(lucio_|valenna_lucio_|partner_die_icon$)' })
 }
 function Register-Image([string]$Type, [string]$Relative) {
     $key = [IO.Path]::GetFileNameWithoutExtension($Relative)

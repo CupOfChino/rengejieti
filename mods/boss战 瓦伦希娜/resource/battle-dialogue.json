@@ -82,5 +82,83 @@
         "file": "师徒对白/阵亡/S903V-1184.ogg"
       }
     ]
+  },
+  "guideClash": {
+    "pickOne": true,
+    "lines": [
+      {
+        "speaker": "vergilius",
+        "file": "维吉里乌斯/战斗语音/9SV-BAT10-02-1.ogg"
+      },
+      {
+        "speaker": "vergilius",
+        "file": "维吉里乌斯/战斗语音/9SV-BAT10-02-2.ogg"
+      },
+      {
+        "speaker": "vergilius",
+        "file": "维吉里乌斯/战斗语音/9SV-BAT10-02-3.ogg"
+      }
+    ]
+  },
+  "guideEvaded": {
+    "pickOne": true,
+    "lines": [
+      {
+        "speaker": "vergilius",
+        "file": "维吉里乌斯/战斗语音/9SV-BAT10-03-1.ogg"
+      },
+      {
+        "speaker": "vergilius",
+        "file": "维吉里乌斯/战斗语音/9SV-BAT10-03-2.ogg"
+      },
+      {
+        "speaker": "vergilius",
+        "file": "维吉里乌斯/战斗语音/9SV-BAT10-03-3.ogg"
+      }
+    ]
+  },
+  "guideLanded": {
+    "pickOne": true,
+    "lines": [
+      {
+        "speaker": "vergilius",
+        "file": "维吉里乌斯/战斗语音/9SV-BAT10-04-1.ogg"
+      },
+      {
+        "speaker": "vergilius",
+        "file": "维吉里乌斯/战斗语音/9SV-BAT10-04-3.ogg"
+      }
+    ]
+  },
+  "guideHeart": {
+    "pickOne": true,
+    "lines": [
+      {
+        "speaker": "vergilius",
+        "file": "维吉里乌斯/战斗语音/9SV-BAT10-04-1-01.ogg"
+      }
+    ]
+  },
+  "guideStagger": {
+    "pickOne": true,
+    "lines": [
+      {
+        "speaker": "vergilius",
+        "file": "维吉里乌斯/战斗语音/9SV-BAT10-04-2.ogg"
+      }
+    ]
+  },
+  "guideLoss": {
+    "pickOne": true,
+    "lines": [
+      {
+        "speaker": "vergilius",
+        "file": "维吉里乌斯/战斗语音/9SV-BAT10-05-1.ogg"
+      },
+      {
+        "speaker": "vergilius",
+        "file": "维吉里乌斯/战斗语音/9SV-BAT10-05-2.ogg"
+      }
+    ]
   }
 }

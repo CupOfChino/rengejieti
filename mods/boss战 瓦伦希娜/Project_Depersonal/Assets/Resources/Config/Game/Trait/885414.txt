@@ -1,0 +1,39 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 885414,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "valenna.Trait.885414.Localization_Name",
+        "SheetKey": "",
+        "InputText": "血泪",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "valenna.Trait.885414.Localization_Des",
+        "SheetKey": "",
+        "InputText": "<color=#55D8EF>[使用时]</color> 消耗相当于最大生命值⁣3%⁤的<color=#E76160>鲜血屏障</color>。不足时扣除差额的生命值，最低保留⁣1点⁤。\n<color=#A8E96D>[命中时]</color> 恢复造成的生命值伤害的⁣10%⁤。",
+        "Characteristic": null
+      },
+      "BuffsLink": [
+        885431
+      ],
+      "Terms": [],
+      "CreateEvent": {
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "Inherent": [],
+        "Triggers": []
+      },
+      "WakeEvent": null
+    }
+  }
+}

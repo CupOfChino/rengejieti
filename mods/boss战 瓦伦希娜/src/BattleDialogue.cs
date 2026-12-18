@@ -14,7 +14,8 @@ namespace ValennaBattle
     {
         private sealed class RoleEvents
         {
-            internal bool RecoveredSpoken, HeartPending;
+            internal bool RecoveredSpoken, HeartPending, GuideHeart, GuideLoss;
+            internal int ClashAt = -1, StaggerAt = -1;
             internal int LastReadyCheck = -1;
             internal int RecoverAt = -1, FallenAt = -1;
             internal BattleRole Killer;
@@ -25,6 +26,29 @@ namespace ValennaBattle
 
         private static RoleEvents Events(BattleFightContent fight, BattleRole role) =>
             Battles.GetOrCreateValue(fight).GetValue(role, _ => new RoleEvents());
+
+        internal static void GuideClash(BattleRole actor, BattleRole other)
+        {
+            var guide = ValennaBossBattle.IsGuide(actor) ? actor : other;
+            var fight = BattleHelper.FightContent;
+            if (!ValennaBossBattle.IsGuide(guide) || !ValennaBossEncounter.IsLucio(guide == actor ? other : actor) ||
+                !StrikeSequence.CanContinueBattle(fight)) return;
+            var events = Events(fight, guide);
+            if (events.ClashAt != fight.Round && ValennaEventAudio.GuideLine("guideClash", guide))
+                events.ClashAt = fight.Round;
+        }
+
+        internal static void GuideRound(BattleFightContent fight, BattleRole guide)
+        {
+            if (!StrikeSequence.CanContinueBattle(fight) || !ValennaBossBattle.IsGuide(guide)) return;
+            var events = Events(fight, guide);
+            if (!events.GuideHeart && guide.GetBuff(VergiliusRules.Heart) != null)
+                events.GuideHeart = ValennaEventAudio.GuideLine("guideHeart", guide);
+            else if (!events.GuideLoss && fight.AllAllies.Any(a => a != null && a != guide && a.IsDeath &&
+                !a.IsSummonRole && !a.IsNPCSummonRole && (ValennaBossBattle.IsInvestigator(a) ||
+                a.Data is PartnerRoleData || a.Data?.RoleType == ERoleType.Partner)))
+                events.GuideLoss = ValennaEventAudio.GuideLine("guideLoss", guide);
+        }
 
         private static bool IsValencina(BattleRole role) => role != null &&
             (ValennaPlugin.IsValennaPartner(role) || ValennaBossEncounter.IsBoss(role));
@@ -84,11 +108,25 @@ namespace ValennaBattle
 #endif
         private static class HeartGained
         {
-            private static void Postfix(BuffData __instance, BattleRole __0)
+            private static void Postfix(BuffData __instance, BattleRole __0, ref Task __result)
             {
                 var fight = BattleHelper.FightContent;
+                if (__instance.Id is 101 or 108 && ValennaBossEncounter.IsBoss(__0) &&
+                    StrikeSequence.CanContinueBattle(fight))
+                    __result = AfterStagger(__result, fight, __0, __instance);
                 if (__instance.Id == ValennaPlugin.HeartPreviewId && IsValencina(__0) &&
                     StrikeSequence.CanContinueBattle(fight)) Events(fight, __0).HeartPending = true;
+            }
+
+            private static async Task AfterStagger(Task prior, BattleFightContent fight, BattleRole boss, BuffData buff)
+            {
+                await prior;
+                if (fight != BattleHelper.FightContent || !StrikeSequence.CanContinueBattle(fight) ||
+                    !ReferenceEquals(boss.GetBuff(buff.Id), buff) || buff.DisableBuff ||
+                    fight.Allies.Find(ValennaBossBattle.IsGuide) is not BattleRole guide) return;
+                var events = Events(fight, guide);
+                if (events.StaggerAt != fight.Round && ValennaEventAudio.GuideLine("guideStagger", guide))
+                    events.StaggerAt = fight.Round;
             }
         }
 

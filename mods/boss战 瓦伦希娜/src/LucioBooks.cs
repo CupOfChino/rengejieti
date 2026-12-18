@@ -57,13 +57,27 @@ namespace ValennaBattle
                 await manual.EquipItem(role, false);
         }
 
-        internal static async Task EnterModule(BattleRole role)
+        internal static async Task EnterModule(BattleRole role, bool entering = true)
         {
             if (!LucioShows.IsPartner(role)) return;
+#if DEP_CURRENT
+            if (BattleHelper.Record?.ModuleInfo == null) return;
+            var flags = new ValennaRuntime.Flags(BattleHelper.Record);
+            string key = "valenna.lucio.manual/" + role.Data.RoleLibraryKey;
+            if (flags.ContainsKey(key))
+            {
+                await IssueTextbook(role, entering);
+                return;
+            }
+            await RestoreManual(role, equipNewBook: true);
+#endif
             var manual = role.Data.BagItems.Find(item => ValennaKit.IsItem(item, ManualId));
             if (manual != null && role.Data.Equips.TrueForAll(item => item?.EquipType != EEquipType.Book))
                 await manual.EquipItem(role, false);
-            await IssueTextbook(role, entering: true);
+#if DEP_CURRENT
+            if (HasManual(role) || manual != null) flags[key] = "1";
+#endif
+            await IssueTextbook(role, entering);
         }
 
         internal static async Task IssueTextbook(BattleRole role, bool entering)
@@ -88,7 +102,7 @@ namespace ValennaBattle
                 var textbook = await ValennaKit.KeepOneEquipment(role, TextbookId);
                 if (textbook == null)
                 {
-                    await role.Data.AddItem(TextbookId, 1);
+                    await role.Data.AddItem(TextbookId, triggerAutoEquip: false);
                     textbook = role.Data.BagItems.Find(item => ValennaKit.IsItem(item, TextbookId));
                     if (textbook == null)
                     {

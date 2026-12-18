@@ -27,6 +27,9 @@ namespace ValennaBattle
             _fullPath = fullPath;
         }
 
+        internal static bool Joined => _current?._joined == true;
+        private float _retryVisual;
+        private int _attempts;
         internal static bool Active => _current != null && ReferenceEquals(_current._fight, BattleHelper.FightContent);
 
         internal static void Begin(BattleFightContent fight, string fullPath)
@@ -65,8 +68,10 @@ namespace ValennaBattle
             {
                 // 领域播放器要求战场相机已创建；慢加载时在相机就绪的第一帧切入。
                 if (music._fight.Room?.RoomEntity?.Cam == null) return;
+                if (Time.realtimeSinceStartup < music._retryVisual) return;
+                music._retryVisual = Time.realtimeSinceStartup + .25f;
+                if (!ValennaBattleScene.PlayIntroVisual() && ++music._attempts < 4) return;
                 music._introRequested = true;
-                ValennaBattleScene.PlayIntroVisual();
                 if (music._joined) music._joinTime = Time.realtimeSinceStartup;
             }
             if (music._joined) music.Advance();

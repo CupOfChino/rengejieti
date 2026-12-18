@@ -1,0 +1,646 @@
+[
+  {
+    "id": 0,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "……来了？",
+    "voice": "S903V-734"
+  },
+  {
+    "id": 1,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "你们比我想的要……晚一点。",
+    "voice": "S903V-735"
+  },
+  {
+    "id": 2,
+    "speaker": "格里高尔",
+    "portrait": "gregor",
+    "text": "那个人……是在喝酒吗？",
+    "voice": "S903V-736"
+  },
+  {
+    "id": 3,
+    "speaker": "维吉里乌斯",
+    "portrait": "vergilius",
+    "text": "越是摇摇欲坠的人，就越是依赖毁坏自身的事物。",
+    "voice": "S903V-737"
+  },
+  {
+    "id": 4,
+    "speaker": "罗佳",
+    "portrait": "rodion",
+    "text": "……",
+    "voice": "S903V-738"
+  },
+  {
+    "id": 5,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "……哈。",
+    "voice": "S903V-739"
+  },
+  {
+    "id": 6,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "搞什么，红色的特色。你也来了？",
+    "voice": "S903V-740"
+  },
+  {
+    "id": 7,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "我当时……不是特地……把你那个累赘完好无损地还给你了吗？",
+    "voice": "S903V-741"
+  },
+  {
+    "id": 8,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "你原来是这么记仇的人吗？",
+    "voice": "S903V-742"
+  },
+  {
+    "id": 9,
+    "speaker": "维吉里乌斯",
+    "portrait": "vergilius",
+    "text": "我只是来让你付出相应的代价。",
+    "voice": "S903V-743"
+  },
+  {
+    "id": 10,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "喂，先别催了，在那坐一会儿吧。",
+    "voice": "S903V-744"
+  },
+  {
+    "id": 11,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "这可还剩着几口呢。",
+    "voice": "S903V-745"
+  },
+  {
+    "id": 12,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "你们这群杂碎可能不识货，但这可是很珍贵的酒。",
+    "voice": "S903V-746"
+  },
+  {
+    "id": 13,
+    "speaker": "维吉里乌斯",
+    "portrait": "vergilius",
+    "text": "老伯威士忌……",
+    "voice": "S903V-747"
+  },
+  {
+    "id": 14,
+    "speaker": "维吉里乌斯",
+    "portrait": "vergilius",
+    "text": "珍不珍贵我不清楚，但这酒确实跟你很搭。",
+    "voice": "S903V-748"
+  },
+  {
+    "id": 15,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "呼……哈哈，你知道吗？",
+    "voice": "S903V-749"
+  },
+  {
+    "id": 16,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "曾几何时……我也像你这样趾高气扬。",
+    "voice": "S903V-750"
+  },
+  {
+    "id": 17,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "曾几何时……",
+    "voice": "S903V-751"
+  },
+  {
+    "id": 18,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "我的地位高到像你们这种家伙都没资格擅自向我搭话。",
+    "voice": "S903V-752"
+  },
+  {
+    "id": 19,
+    "speaker": "希斯克利夫",
+    "portrait": "heathcliff",
+    "text": "……我可从没在喝个烂醉还说个没完的人们之中见过一个像样的家伙。",
+    "voice": "S903V-753"
+  },
+  {
+    "id": 20,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "所以说……连战争都没经历过的小鬼们跟我是聊不来的……",
+    "voice": "S903V-754"
+  },
+  {
+    "id": 21,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "烟霾战争时，只要提到伯纳特利家族的瓦伦希娜……就连堑壕里那些了不起的收尾人和帮派里的家伙们都得过来弯腰敬礼……你们知道么？",
+    "voice": "S903V-755"
+  },
+  {
+    "id": 22,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "我不负家族的荣光……用这把铳剑在最前线独自割开了所有敌人的脖子。",
+    "voice": "S903V-756"
+  },
+  {
+    "id": 23,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "每当对方的公司派出名气响当当的家伙时，管他是决斗还是单挑，我都会在他们头上开个洞再劈成两半以儆效尤……！",
+    "voice": "S903V-757"
+  },
+  {
+    "id": 24,
+    "speaker": "格里高尔",
+    "portrait": "gregor",
+    "text": "……现如今那些名誉都已经没意义了不是么？",
+    "voice": "S903V-758"
+  },
+  {
+    "id": 25,
+    "speaker": "格里高尔",
+    "portrait": "gregor",
+    "text": "你都沦落到为了阻止维吉里乌斯一人而把孩子当人质了……",
+    "voice": "S903V-759"
+  },
+  {
+    "id": 26,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "操！",
+    "voice": "S903V-760"
+  },
+  {
+    "id": 27,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "……但凡不是为了靠近券券，我也没必要抓着那小孩这样折腾。",
+    "voice": "S903V-761"
+  },
+  {
+    "id": 28,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "只靠这颗垃圾眼睛跟那个红色的家伙对峙不知道会死成什么样子……",
+    "voice": "S903V-762"
+  },
+  {
+    "id": 29,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "呼……教材。再给我拿个杯子过来。",
+    "voice": "S903V-763"
+  },
+  {
+    "id": 30,
+    "speaker": "卢西奥",
+    "portrait": "lucio",
+    "text": "是。",
+    "voice": "S903V-764"
+  },
+  {
+    "id": 31,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "只要这次顺利解决……我就能回归。",
+    "voice": "S903V-765"
+  },
+  {
+    "id": 32,
+    "speaker": "维吉里乌斯",
+    "portrait": "vergilius",
+    "text": "瓦伦希娜。",
+    "voice": "S903V-766"
+  },
+  {
+    "id": 33,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "我已经，哈……等了几十年了。",
+    "voice": "S903V-767"
+  },
+  {
+    "id": 34,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "以前只要我挥一挥手就得趴下来当狗的那些混蛋……",
+    "voice": "S903V-768"
+  },
+  {
+    "id": 35,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "现在竟然凭着比我更高的阶级，操……狗眼看人低……那帮得意忘形的东西……",
+    "voice": "S903V-769"
+  },
+  {
+    "id": 36,
+    "speaker": "维吉里乌斯",
+    "portrait": "vergilius",
+    "text": "你真的……从来都没有怀疑过吗？",
+    "voice": "S903V-770"
+  },
+  {
+    "id": 37,
+    "speaker": "维吉里乌斯",
+    "portrait": "vergilius",
+    "text": "关于这蜘蛛巢到底想要造出什么？",
+    "voice": "S903V-771"
+  },
+  {
+    "id": 38,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "……那当然是杀手了。只要动动手指就什么都能杀掉的……可供所有手指差遣的最强杀手，简直就是斩尽杀绝的利刃……",
+    "voice": "S903V-772"
+  },
+  {
+    "id": 39,
+    "speaker": "维吉里乌斯",
+    "portrait": "vergilius",
+    "text": "你嘴上这么说着，自己却不觉得奇怪吗？",
+    "voice": "S903V-773"
+  },
+  {
+    "id": 40,
+    "speaker": "维吉里乌斯",
+    "portrait": "vergilius",
+    "text": "献上了数十年的人生，却甚至都不知道是为了什么。",
+    "voice": "S903V-774"
+  },
+  {
+    "id": 41,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "不知道……操……我还……需要知道……那种东西吗……？",
+    "voice": "S903V-775"
+  },
+  {
+    "id": 42,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "券券……只要有券券就能得到奖赏……",
+    "voice": "S903V-776"
+  },
+  {
+    "id": 43,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "不管是我那跌落谷底的阶级。",
+    "voice": "S903V-777"
+  },
+  {
+    "id": 44,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "还是在这里浪费的数十年岁月。",
+    "voice": "S903V-779"
+  },
+  {
+    "id": 45,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "全都……全都可以得到回报……",
+    "voice": "S903V-780"
+  },
+  {
+    "id": 46,
+    "speaker": "维吉里乌斯",
+    "portrait": "vergilius",
+    "text": "……呵。",
+    "voice": "S903V-781"
+  },
+  {
+    "id": 47,
+    "speaker": "维吉里乌斯",
+    "portrait": "vergilius",
+    "text": "在蜘蛛网上待得太久……",
+    "voice": "S903V-782"
+  },
+  {
+    "id": 48,
+    "speaker": "维吉里乌斯",
+    "portrait": "vergilius",
+    "text": "就会因为天空看起来太近……",
+    "voice": "S903V-783"
+  },
+  {
+    "id": 49,
+    "speaker": "维吉里乌斯",
+    "portrait": "vergilius",
+    "text": "从而产生能靠自身力量飞起来的错觉。",
+    "voice": "S903V-784"
+  },
+  {
+    "id": 50,
+    "speaker": "维吉里乌斯",
+    "portrait": "vergilius",
+    "text": "但是……",
+    "voice": "S903V-785"
+  },
+  {
+    "id": 51,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "你知道我每天有多努力在打磨券券吗……？",
+    "voice": "S903V-786"
+  },
+  {
+    "id": 52,
+    "speaker": "维吉里乌斯",
+    "portrait": "vergilius",
+    "text": "你终究只是徒然地攥着一片虚无。",
+    "voice": "S903V-787"
+  },
+  {
+    "id": 53,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "……把券券带到我眼前来，马上。",
+    "voice": "S903V-788"
+  },
+  {
+    "id": 54,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "忘恩负义的东西，连自己的父辈现在如此痛苦都不知道……",
+    "voice": "S903V-789"
+  },
+  {
+    "id": 55,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "我亲手教了她多少东西……",
+    "voice": "S903V-790"
+  },
+  {
+    "id": 56,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "妈的……是把酒混着喝的缘故吗，真他妈头疼……",
+    "voice": "S903V-791"
+  },
+  {
+    "id": 57,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "你在角落里干什么？",
+    "voice": "S903V-792"
+  },
+  {
+    "id": 58,
+    "speaker": "良秀(Yoshihide)",
+    "portrait": "ryoshu",
+    "text": "妈妈……",
+    "voice": "S903V-793"
+  },
+  {
+    "id": 59,
+    "speaker": "良秀(Yoshihide)",
+    "portrait": "ryoshu",
+    "text": "我下次会更努力的……",
+    "voice": "S903V-794"
+  },
+  {
+    "id": 60,
+    "speaker": "良秀(Yoshihide)",
+    "portrait": "ryoshu",
+    "text": "对不起……",
+    "voice": "S903V-795"
+  },
+  {
+    "id": 61,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "……看来我下手太重了……",
+    "voice": "S903V-796"
+  },
+  {
+    "id": 62,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "券券，太难看了，用这个擦擦。",
+    "voice": "S903V-797"
+  },
+  {
+    "id": 63,
+    "speaker": "良秀(Yoshihide)",
+    "portrait": "ryoshu",
+    "text": "……",
+    "voice": "S903V-799"
+  },
+  {
+    "id": 64,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "……别擦那里，擦脸啊，你不是在流鼻血吗？",
+    "voice": "S903V-800"
+  },
+  {
+    "id": 65,
+    "speaker": "良秀(Yoshihide)",
+    "portrait": "ryoshu",
+    "text": "嘿嘿。",
+    "voice": "S903V-801"
+  },
+  {
+    "id": 66,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "你在笑什么？血呲呼啦的……",
+    "voice": "S903V-802"
+  },
+  {
+    "id": 67,
+    "speaker": "良秀(Yoshihide)",
+    "portrait": "ryoshu",
+    "text": "妈妈，我……",
+    "voice": "S903V-803"
+  },
+  {
+    "id": 68,
+    "speaker": "良秀(Yoshihide)",
+    "portrait": "ryoshu",
+    "text": "我一定会成为妈妈的黄金券券。",
+    "voice": "S903V-804"
+  },
+  {
+    "id": 69,
+    "speaker": "良秀(Yoshihide)",
+    "portrait": "ryoshu",
+    "text": "而不是破……破……烂烂的废纸。",
+    "voice": "S903V-805"
+  },
+  {
+    "id": 70,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "……",
+    "voice": "S903V-806"
+  },
+  {
+    "id": 71,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "券券，你真的做得到吗？",
+    "voice": "S903V-807"
+  },
+  {
+    "id": 72,
+    "speaker": "良秀(Yoshihide)",
+    "portrait": "ryoshu",
+    "text": "是的！",
+    "voice": "S903V-808"
+  },
+  {
+    "id": 73,
+    "speaker": "维吉里乌斯",
+    "portrait": "vergilius",
+    "text": "你对只在心血来潮时才会给予的爱……抱有太大的期待了。",
+    "voice": "S903V-809"
+  },
+  {
+    "id": 74,
+    "speaker": "维吉里乌斯",
+    "portrait": "vergilius",
+    "text": "差不多该起来了。你还没喝够吗？",
+    "voice": "S903V-810"
+  },
+  {
+    "id": 75,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "……急什么。",
+    "voice": "S903V-811"
+  },
+  {
+    "id": 76,
+    "speaker": "卢西奥",
+    "portrait": "lucio",
+    "text": "……",
+    "voice": "S903V-812"
+  },
+  {
+    "id": 77,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "我们家券券……",
+    "voice": "S903V-813"
+  },
+  {
+    "id": 78,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "必须得挨上几下，眼中才会有点光。",
+    "voice": "S903V-814"
+  },
+  {
+    "id": 79,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "但教材在这方面令我很满意。",
+    "voice": "S903V-815"
+  },
+  {
+    "id": 80,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "这家伙可不会哭。",
+    "voice": "S903V-816"
+  },
+  {
+    "id": 81,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "卢西奥，可别因为身上区区那点小伤一瘸一拐的。",
+    "voice": "S903V-817"
+  },
+  {
+    "id": 82,
+    "speaker": "卢西奥",
+    "portrait": "lucio",
+    "text": "是，师父。",
+    "voice": "S903V-818"
+  },
+  {
+    "id": 83,
+    "speaker": "希斯克利夫",
+    "portrait": "heathcliff",
+    "text": "……真是无法理解。",
+    "voice": "S903V-819"
+  },
+  {
+    "id": 84,
+    "speaker": "希斯克利夫",
+    "portrait": "heathcliff",
+    "text": "喂……你为什么被这么对待还要听那家伙的？",
+    "voice": "S903V-820"
+  },
+  {
+    "id": 85,
+    "speaker": "希斯克利夫",
+    "portrait": "heathcliff",
+    "text": "她动不动就揍你，根本就没把你当人看吧。",
+    "voice": "S903V-821"
+  },
+  {
+    "id": 86,
+    "speaker": "卢西奥",
+    "portrait": "lucio",
+    "text": "请注意……你的言辞。",
+    "voice": "S903V-822"
+  },
+  {
+    "id": 87,
+    "speaker": "卢西奥",
+    "portrait": "lucio",
+    "text": "师父收留了一无所有的我。她为本该悄无声息地死在后巷的我提供了温暖的食物和住处。",
+    "voice": "S903V-823"
+  },
+  {
+    "id": 88,
+    "speaker": "卢西奥",
+    "portrait": "lucio",
+    "text": "所以……我只会全心全意地服从命令。",
+    "voice": "S903V-824"
+  },
+  {
+    "id": 89,
+    "speaker": "希斯克利夫",
+    "portrait": "heathcliff",
+    "text": "呵……",
+    "voice": "S903V-825"
+  },
+  {
+    "id": 90,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "没错。别想那些有的没的，按我教你的去做。就按我教你的去做就行。",
+    "voice": "S903V-826"
+  },
+  {
+    "id": 91,
+    "speaker": "瓦伦希娜",
+    "portrait": "valencina",
+    "text": "毕竟这件事你还是挺擅长的。",
+    "voice": "S903V-827"
+  }
+]

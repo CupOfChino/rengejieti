@@ -240,7 +240,7 @@ $model.AnimationList = @(
     (Model-Clip 'hurt' $false 0.11 @('hurt', 'guard'))
     (Model-Clip 'dodge' $false 0.12 @('dodge', 'idle'))
     (Model-Clip 'valenna_prescience_dodge' $true 0.12 @('dodge'))
-    (Model-Clip 'death' $false 0.16 @('fallen'))
+    (Model-Clip 'death' $false 0.16 @('hurt'))
     (Model-Clip 'valenna_draw' $false ([ValennaBattle.StrikeProfiles]::DrawGripTime) @('idle', 'draw') @(1, 4))
     foreach ($show in [ValennaBattle.StrikeProfiles]::Shows) {
         $opening = [ValennaBattle.StrikeOpenings]::For($show)
@@ -618,11 +618,11 @@ if (Test-Path -LiteralPath $skillIconFolder) {
 $hallArt = 'Resources/Texture/CG/valenna_thumb_hall'
 Stage-Image "$hallArt.png" (Join-Path $mod 'resource/battle-scene/battle_thumb.png')
 # 卢西奥独立构建出的贴图也由同一张资源表注册。
-foreach ($folder in 'Charator/lucio_partner_model', 'Effect/lucio_pose_echoes', 'HeadIcon', 'SkillIcon', 'ItemIcon', 'BuffIcon') {
+foreach ($folder in 'Charator/lucio_partner_model', 'Effect/lucio_pose_echoes', 'HeadIcon', 'SkillIcon', 'ItemIcon', 'BuffIcon', 'MythologicalObj') {
     $sourceFolder = Join-Path $project "Assets/Resources/Texture/$folder"
     if (!(Test-Path -LiteralPath $sourceFolder -PathType Container)) { continue }
     foreach ($png in Get-ChildItem -LiteralPath $sourceFolder -File -Filter '*.png') {
-        if ($png.BaseName -notmatch '^(lucio_|valenna_lucio_)') { continue }
+        if ($png.BaseName -notmatch '^(lucio_|valenna_lucio_|partner_die_icon$)') { continue }
         $relative = "Resources/Texture/$folder/$($png.Name)"
         if (!(Test-Path -LiteralPath (Join-Path $assets $relative))) { Stage-Image $relative $png.FullName }
     }
@@ -646,7 +646,8 @@ $mapEnvelope = [ordered]@{
         value = [ordered]@{ ResourceMap = $resourceMap }
     }
 }
-$mapJson = ($mapEnvelope | ConvertTo-Json -Depth 8) -replace '(?m)^(\s*)"(1001|1004|1005|1006|1007|1009|1013|1018|1019|1023)"(?=\s*:)', '$1$2'
+. (Join-Path $PSScriptRoot 'sync_guide_resources.ps1')
+$mapJson = ConvertTo-ValennaResourceIndex $mapEnvelope $project
 Save-Text 'Resources/Config/InternalConfigure.txt' $mapJson
 
 Copy-Item -LiteralPath (Join-Path $project 'Project.rtmeta') -Destination (Join-Path $stagedProject 'Project.rtmeta')

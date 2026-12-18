@@ -208,6 +208,22 @@ namespace ValennaBattle
                     __result = Task.CompletedTask;
                     return false;
                 }
+#if DEP_CURRENT
+                if (ValennaBossBattle.IsGuide(__0) && __1 != null && rolls?.Action.Self == __1 &&
+                    rolls.Defences?.Exists(d => d?.Role == __0 && !d.IsNoRoll &&
+                        (d.OriginExtraAttr == ERoleExtraAttribute.Dodge ||
+                         d.CheckType == EDiceValueType.ExtraAttr && d.CheckId == (int)ERoleExtraAttribute.Dodge) &&
+                        d.Result.GetLevel() >= EDiceResult.Success.GetLevel()) == true)
+                {
+                    __result = Task.CompletedTask;
+                    if (!rolls.IsCurrent || !CanAct(rolls.Fight, __0) || !LucioBattle.IsPresent(__1) ||
+                        __0.IsAlly == __1.IsAlly || !rolls.Countered.Add(__0)) return false;
+                    if (__1.EnableExtraCheck && BattleHelper.GetExtraVaule(ERoleExtraAttribute.Dodge, __0.Data) <
+                        BattleHelper.GetSkillVaule(EExploreSkill.Combat, __1.Data)) return false;
+                    __result = VergiliusAttack.DodgeCounter(__0, __1);
+                    return false;
+                }
+#endif
                 // 原版已判定闪避可以反击。只借用测量的回击段，保留原版触发次数和黑手套限制。
                 // 按槽进行的斗殴已在上方排除。不要在此消耗槽、发放援护或重做守方对抗。
                 if (__1 != null && rolls?.Action.Self == __1 && LucioShows.IsFighter(__0) &&
@@ -952,6 +968,7 @@ namespace ValennaBattle
                 await GrantLayers(defender, ProtectionBuff, 3);
                 reaction.Reduction = LucioShows.RollDie(SkillId, 0);
                 if (!impact.IsCurrent || !CanAct(fight, defender)) return;
+                BattleDialogue.GuideClash(attacker, defender);
                 reaction.Visual = GuardVisual.TakePosition(impact, defender, victim, attacker);
                 impact.Reactions.Add(victim, reaction);
                 await reaction.Visual.Approach();

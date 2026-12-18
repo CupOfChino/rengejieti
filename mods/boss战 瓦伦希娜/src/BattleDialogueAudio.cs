@@ -32,6 +32,7 @@ namespace ValennaBattle
         {
             internal (AudioManager Manager, uint Handle) Voice;
             internal IDisposable Caption;
+            internal bool Guide;
             internal Func<BattleRole> TransitionSpeaker;
         }
 
@@ -105,6 +106,35 @@ namespace ValennaBattle
             return true;
         }
 
+        // 向导的事件句可以等当前一声出招、预知或入场对白说完，不阻塞战斗，也不积压逐段命中。
+        private string _pendingGuide;
+        internal static bool GuideLine(string key, BattleRole guide)
+        {
+            if (!ValennaBossBattle.IsGuide(guide) || !LucioBattle.IsPresent(guide)) return false;
+            _ = Prepare();
+            var bank = _current;
+            if (bank == null || !bank.CanSpeak || !bank._fight.Allies.Contains(guide)) return false;
+            if (bank._pendingGuide != null &&
+                !(key == "guideStagger" && bank._pendingGuide == "guideLanded")) return false;
+            if (!bank.Busy) return Announce(key, guide);
+            bank._pendingGuide = key;
+            _ = bank.AfterVoice(key, guide);
+            return true;
+        }
+
+        private async Task AfterVoice(string key, BattleRole guide)
+        {
+            float until = Time.realtimeSinceStartup + (key is "guideHeart" or "guideLoss" ? 12f : key == "guideStagger" ? 7f : 3f);
+            try
+            {
+                while (_pendingGuide == key && CanSpeak && Busy && Time.realtimeSinceStartup < until)
+                    await new WaitForEndOfFrame();
+                if (_pendingGuide == key && CanSpeak && !Busy && LucioBattle.IsPresent(guide))
+                    Announce(key, guide);
+            }
+            finally { if (_pendingGuide == key) _pendingGuide = null; }
+        }
+
         // 技能轨自己释放各自的尾音。对白需要看到仍在播放的每个技能句柄。
         internal static bool IsLucioRecording(string relative) =>
             relative.StartsWith("卢西奥/", StringComparison.OrdinalIgnoreCase) || _current?._lucioLines.Contains(relative) == true;
@@ -118,7 +148,9 @@ namespace ValennaBattle
             bool execution = skillId == StrikeProfiles.ExecutionId && hasWords;
             if (bank != null)
             {
-                if (!execution && (bank.TransitionSpeaking || IsPlaying(bank._executionVoice))) return 0;
+                if (!execution && (bank.TransitionSpeaking || IsPlaying(bank._executionVoice) ||
+                    bank._conversation?.Guide == true || (VergiliusRules.IsMove(skillId) &&
+                    (bank.Busy || bank._pendingGuide != null)))) return 0;
                 if (execution)
                 {
                     bank.StopConversation();
@@ -192,7 +224,7 @@ namespace ValennaBattle
         private void StartLines(Line[] lines, BattleRole valencina, BattleRole lucio, bool prescience = false)
         {
             // 同步占位，包括加载首句、换人应答和句间留白；没有等待播放的队列。
-            _conversation = new Conversation();
+            _conversation = new Conversation { Guide = lines.Length > 0 && lines[0].speaker == "vergilius" };
             _ = RunLines(_conversation, lines, valencina, lucio, prescience);
         }
 
@@ -221,7 +253,7 @@ namespace ValennaBattle
                 }
                 foreach (var line in lines)
                 {
-                    var speaker = line.speaker switch { "lucio" => lucio, "valencina" => valencina, _ => null };
+                    var speaker = line.speaker switch { "lucio" => lucio, "valencina" or "vergilius" => valencina, _ => null };
                     double after = AudioSettings.dspTime + Math.Max(0f, line.pauseBefore);
                     var clip = await _files[line.file];
                     while (_conversation == group && CanSpeak && AudioSettings.dspTime < after) await new WaitForEndOfFrame();

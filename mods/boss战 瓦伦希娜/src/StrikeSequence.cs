@@ -156,9 +156,8 @@ namespace ValennaBattle
             try
             {
                 if (!CanAnimate()) return;
-                Task audio = _audio.Load(_show.Id, CanAnimate, _source.Role);
-                if (_show.Cues.Last().BurstPeak > 0f) await Task.WhenAll(audio, ValennaEventAudio.Prepare());
-                else await audio;
+                _ = _audio.Load(_show.Id, CanAnimate, _source.Role);
+                if (_show.Cues.Last().BurstPeak > 0f) _ = ValennaEventAudio.Prepare();
                 if (!CanAnimate()) return;
 
                 var body = _source.Model.SpriteRender;

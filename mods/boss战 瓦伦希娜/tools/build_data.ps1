@@ -33,6 +33,8 @@ function Add-Table([string]$Path, [string]$Type, $Value) {
 function Attr-Change([string]$Field, [int]$Type, [string]$Value, [bool]$Track = $true) {
     $change = (Read-Table 'Trait/1').CreateEvent.Inherent[0].Datas[0]
     $change.IsTrackSource = $Track
+    # 4.0.1 的 Trait/1 将未用到的 RoleAttr 留空，显式补齐单项属性模板。
+    if (!$change.RoleAttr) { $change.RoleAttr = [ordered]@{Type=0;Value=$null;IsRatio=$false;Ratio=0;IsConverted=$false} }
     $change.RoleAttr.Type = 0
     $change.RoleAttr.Value = $null
     $change[$Field].Type = $Type
@@ -813,11 +815,12 @@ Add-Table "Buff/$([ValennaBattle.StrikeProfiles]::FocusId)" 'BaseSheetData' ([or
 })
 
 . (Join-Path $PSScriptRoot 'boss_data.ps1')
+. (Join-Path $mod 'tools/english.ps1')
+. (Join-Path $mod 'tools/vergilius_data.ps1')
 . (Join-Path $mod 'tools/format_rules.ps1')
 $ruleFormatting = Format-ValennaRules $tables
 Write-Output ("规则说明 {0} 条，已格式化 {1} 条，补齐状态链接 {2} 个" -f $ruleFormatting.RuleFields, $ruleFormatting.StyledFields, $ruleFormatting.BuffLinks)
 
-. (Join-Path $mod 'tools/english.ps1')
 $lexicon = Add-ValennaTableLocalization $tables
 . (Join-Path $PSScriptRoot 'flavor.ps1')
 $localizationPath = Join-Path $mod 'resource/localization.json'
@@ -832,12 +835,17 @@ foreach ($entry in $lexicon.GetEnumerator()) {
     }
 }
 
+. (Join-Path $PSScriptRoot 'sync_guide_resources.ps1')
+$indexPath = 'Assets/Resources/Config/InternalConfigure.txt'
+$tables[$indexPath] = Read-ValennaResourceIndex (Join-Path $project $indexPath)
 $scratch = Join-Path $mod ('temp/data-' + [guid]::NewGuid())
 $writes = [Collections.Generic.List[object]]::new()
 try {
     foreach ($entry in $tables.GetEnumerator()) {
         $target = Join-Path $project $entry.Key
-        $body = ($entry.Value | ConvertTo-Json -Depth 64) + [Environment]::NewLine
+        $json = if ($entry.Key -eq $indexPath) { ConvertTo-ValennaResourceIndex $entry.Value $project }
+                else { $entry.Value | ConvertTo-Json -Depth 64 }
+        $body = $json + [Environment]::NewLine
         if ($entry.Key -match '/Item/885[12]1[45]\.txt$') {
             # ES3 的 ResultFuncs 字典用枚举作键，读档时直接按整数读取。
             $body = $body -replace '("ResultFuncs": \{\r?\n[ \t]*)"2"(?=\s*:)', '${1}2'

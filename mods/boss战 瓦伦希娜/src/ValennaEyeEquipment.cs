@@ -68,7 +68,7 @@ namespace ValennaBattle
 
 #if DEP_CURRENT
         // 正式版的入本流程按角色派发，角色物品记录由原版在此之前建立。
-        [HarmonyPatch(typeof(GameNetRoleTrigger), nameof(GameNetRoleTrigger.EnterModule))]
+        [HarmonyPatch(typeof(GameNetRoleTriggerDispatcher), nameof(GameNetRoleTriggerDispatcher.TriggerEnterModuleFlow))]
         private static class PartnerEntry
         {
             private static void Postfix(BattleRole __0, ref Task __result) => __result = After(__result, __0);
@@ -115,6 +115,7 @@ namespace ValennaBattle
                 {
 #if DEP_CURRENT
                     if (!ValennaKit.HasInventory(role?.Data)) continue;
+                    await ValennaKit.EnsurePurgerKit(role);
 #endif
                     if (LucioShows.IsPartner(role))
                     {

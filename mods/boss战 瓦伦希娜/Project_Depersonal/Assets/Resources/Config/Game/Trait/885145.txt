@@ -16,7 +16,7 @@
       "Localization_Des": {
         "TarKey": "valenna.Trait.885145.Localization_Des",
         "SheetKey": "",
-        "InputText": "⁣意志+10⁤。\n⁣精神值上限+15⁤。",
+        "InputText": "意志+10，理智值上限+15。",
         "Characteristic": null
       },
       "BuffsLink": [],

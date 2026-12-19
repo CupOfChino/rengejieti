@@ -16,7 +16,7 @@
       "Localization_Des": {
         "TarKey": "valenna.Trait.885415.Localization_Des",
         "SheetKey": "",
-        "InputText": "<color=#55D8EF>[回合开始时]</color> 将自身的<color=#E76160>鲜血屏障</color>设为⁣600层⁤，其他友方（包括召唤物）设为⁣100层⁤。仅有一名调查员入场时，其他友方改为⁣150层⁤。",
+        "InputText": "<color=#55D8EF>[回合开始时]</color> 将自身的[[buff:885431]]<color=#E76160>鲜血屏障</color>重置为600层，其他友方重置为100层（含召唤物）。仅1名调查员入场时，其他友方改为150层。",
         "Characteristic": null
       },
       "BuffsLink": [

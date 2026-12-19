@@ -31,6 +31,7 @@ namespace ValennaBattle
         private const string PreparationKey = "valenna.reception.preparation";
         private const string VictoryKey = "valenna.reception.victory";
         private const string ArenaKey = "VALENNAARENA";
+        internal const string HallSceneKey = "VALENNAHALL";
         private const string WeaponShop = "哈里森军火店";
         private const string MedicineShop = "医院药店";
 
@@ -40,10 +41,16 @@ namespace ValennaBattle
         {
             internal bool Busy;
             internal bool ChoosingRoute;
+            internal bool FinalePlayed;
         }
 
         private static readonly ConditionalWeakTable<ModuleRecordData, Reception> Receptions =
             new ConditionalWeakTable<ModuleRecordData, Reception>();
+
+        internal static void MarkFinalePlayed(ModuleRecordData record)
+        {
+            if (record != null) Receptions.GetOrCreateValue(record).FinalePlayed = true;
+        }
 
         internal static bool IsBoss(BattleRole role) =>
             ValennaRuntime.ModuleKey(BattleHelper.Record) == ModuleKey && IsValencinaId(role?.Data?.ConfigId) && !role.IsAlly;
@@ -247,7 +254,7 @@ namespace ValennaBattle
             BattleTriggerKeys = route == Route.Classic
                 ? new List<BattleTriggerKeyData> { new BattleTriggerKeyData { Key = ContinueReception } }
                 : new List<BattleTriggerKeyData>(),
-            BattleSceneKey = "教堂"
+            BattleSceneKey = HallSceneKey
         };
 
         private static async Task BeginBattle(ModuleRecordData record, Reception state, Route route)
@@ -294,6 +301,10 @@ namespace ValennaBattle
                 }
                 var completion = await fight.EnterAndCaptureCompletion(BattleHelper.MapHero);
                 if (!ReferenceEquals(BattleHelper.Record, record)) return;
+#if DEP_CURRENT
+                bool finalePlayed = state.FinalePlayed;
+                state.FinalePlayed = false;
+#endif
                 if (!BattleHelper.GameOptionIsBreak && completion?.Result == EFightResult.HeroWin && !completion.TechnicalFailure)
                 {
                     record.ModuleInfo.SetPlayerRoleContentStorage(VictoryKey, route == Route.Full ? "full" : "classic");
@@ -306,7 +317,7 @@ namespace ValennaBattle
 #endif
 #if DEP_CURRENT
                     // 只在首次真实胜利播放。带胜利标记读档由 PrepareReception 直接走原结算。
-                    if (route == Route.Full)
+                    if (route == Route.Full && !finalePlayed)
                     {
                         await ReceptionCinema.Show("finale", () => ReferenceEquals(BattleHelper.Record, record));
                         if (!ReferenceEquals(BattleHelper.Record, record)) return;

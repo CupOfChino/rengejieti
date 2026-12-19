@@ -1,11 +1,11 @@
-# 教本沿用伏特加的战斗/探索使用入口、充能消耗和装备确认窗口。
+﻿# 教本沿用伏特加的战斗/探索使用入口、充能消耗和装备确认窗口。
 $bookRecord = Read-Table 'Item/885115'
 $book = $bookRecord.Data.value
 $book.ItemId = 885314
 $book.UniqueKey = 'lucio_textbook'
 $bookIcon = 'lucio_textbook_icon'
 $book.ItemName = Lucio-Text 'Item.885314.Name' '教本' 'Textbook'
-$book.ItemDes = Text-Data ''
+$book.ItemDes = Lucio-Text 'Item.885314.ItemDes' '被杀死，就是作为教本的职责。' 'To be killed is the duty of a textbook.'
 $book.ItemAttrValue = @(6)
 $book.MythicalId = 0
 $book.ThrowConfigData = $null
@@ -29,7 +29,7 @@ $manual = $manualRecord.Data.value
 $manual.ItemId = $manual.MythicalId = 885315
 $manual.UniqueKey = 'lucio_palermo_manual'
 $manual.ItemName = Lucio-Text 'Item.885315.Name' '巴勒莫教材' 'Palermo Manual'
-$manual.ItemDes = Text-Data ''
+$manual.ItemDes = Lucio-Text 'Item.885315.ItemDes' '给「教材」的剑术范本。' 'A swordsmanship manual for a "textbook."'
 $manualIcon = 'lucio_mythic_manual_icon'
 $manual.IconPath = "UI/Textures/Icon/Item/$manualIcon"
 $manual.IconPathReference = Ref 1004 $manualIcon
@@ -51,7 +51,7 @@ $myth = $mythRecord.Data.value
 $myth.Index = $myth.ItemId = $manual.ItemId
 $myth.DefaultUnLock = $true
 $myth.Localization_Name = Lucio-Text 'MythicalItem.885315.Name' '巴勒莫教材' 'Palermo Manual'
-$myth.Localization_Des = Text-Data ''
+$myth.Localization_Des = Lucio-Text 'MythicalItem.885315.Localization_Des' '给「教材」的剑术范本。' 'A swordsmanship manual for a "textbook."'
 $myth.Localization_Effct = Lucio-Text 'MythicalItem.885315.Effects' $manualRules $manualRulesEn $true
 $myth.TriggerEven.Opts[0].ItemList = @($manual.ItemId)
 $myth.TriggerEven.Opts[0]._baseKey = [string]$manual.ItemId

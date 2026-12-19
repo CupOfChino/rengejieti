@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "rien.partner.roof.886317.desc",
         "SheetKey": "",
-        "InputText": "造成伤害-25%（不随层数叠加）。\n<color=#55D8EF>[回合开始时]</color> 攻击等级和防御等级各-5。每层随机获得1层[[buff:104]]<color=#F35D50>燃烧</color>或[[buff:103]]<color=#E76160>流血</color>。\n受到施加燃烧或流血的技能伤害+10%，同时施加两者时改为+15%。最大值为5。\n<color=#B48559><i>那把刀接近时，伤口便无法愈合，曾被刀气的热度烧焦的肉将再度被烤熟。</i></color>",
+        "InputText": "至多5层。造成的伤害-25%（不随层数叠加）。\n<color=#55D8EF>[回合开始时]</color> 获得5层[[buff:97264011]]<color=#EE827B>攻击等级降低</color>和5层[[buff:97264013]]<color=#EE827B>防御等级降低</color>，每层随机获得1层[[buff:104]]<color=#F35D50>燃烧</color>或[[buff:103]]<color=#E76160>流血</color>。\n<color=#EE827B>[受到攻击时]</color> 受到施加[[buff:104]]<color=#F35D50>燃烧</color>或[[buff:103]]<color=#E76160>流血</color>的技能伤害+10%，同时施加两者时改为+15%。\n\n<color=#B48559><i>那把刀接近时，伤口便无法愈合，曾被刀气的热度烧焦的肉将再度被烤熟。</i></color>",
         "Characteristic": null
       },
       "IconPathReference": {

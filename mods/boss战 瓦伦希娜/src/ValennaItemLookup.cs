@@ -71,6 +71,19 @@ namespace ValennaBattle
                 return false;
             }
         }
+
+        // 4.0.1 结算的神话物品图标改走 TryFindQuiet；派生 Id 与表号都要走同一份物品索引。
+        [HarmonyPatch(typeof(ItemResFactory), nameof(ItemResFactory.TryFindQuiet), new[] { typeof(int) })]
+        private static class QuietLookup
+        {
+            private static bool Prefix(ItemResFactory __instance, int __0, ref ItemData __result)
+            {
+                var item = Resolve(__instance, __0);
+                if (item == null) return true;
+                __result = item;
+                return false;
+            }
+        }
 #else
         // 仅补当前工厂中缺失的配置。原版继续查找，保留加载优先级和所有物品实例状态。
         private static void Prefix(ItemResFactory __instance, int __0)

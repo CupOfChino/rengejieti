@@ -12,15 +12,15 @@
         "Characteristic": null
       },
       "ItemDes": {
-        "TarKey": "",
+        "TarKey": "rien.partner.886118.ItemDes",
         "SheetKey": "",
-        "InputText": "",
+        "InputText": "<color=#B48559><i>「致——，举刃对笑，如落叶之香气般对瀑布哭泣。」</i></color>",
         "Characteristic": null
       },
       "ItemEffectDes": {
         "TarKey": "rien.partner.886118.ItemEffectDes",
         "SheetKey": "",
-        "InputText": "<color=#55D8EF>[装备时]</color> 自身造成的伤害-90%。\n<color=#55D8EF>[使用时]</color> 消耗1层充能，恢复全部生命值。战斗中也可使用。",
+        "InputText": "<color=#55D8EF>[装备时]</color> 造成的伤害-90%。\n<color=#55D8EF>[使用时]</color> 消耗1层充能，恢复全部生命值（战斗中可用）。",
         "Characteristic": null
       },
       "IconPathReference": {
@@ -159,7 +159,7 @@
           },
           "EnableOverrideDesc": true,
           "OverrideDesc": {
-            "TarKey": "",
+            "TarKey": "rien.partner.886118.use",
             "SheetKey": "",
             "InputText": "消耗1层充能，恢复全部生命值。",
             "Characteristic": null
@@ -172,9 +172,9 @@
         "EquipType": 0,
         "ShowConfirmEquipPopup": true,
         "ConfirmEquipDesc": {
-          "TarKey": "",
+          "TarKey": "rien.partner.886118.confirm",
           "SheetKey": "",
-          "InputText": "装备后，自身造成的伤害降低90%。确认装备？",
+          "InputText": "装备后，造成的伤害-90%。确认装备？",
           "Characteristic": null
         },
         "InfoDatas": [],
@@ -182,7 +182,7 @@
         "OverrideDesc": {
           "TarKey": "rien.partner.886118.ItemEffectDes",
           "SheetKey": "",
-          "InputText": "<color=#55D8EF>[装备时]</color> 自身造成的伤害-90%。\n<color=#55D8EF>[使用时]</color> 消耗1层充能，恢复全部生命值。战斗中也可使用。",
+          "InputText": "<color=#55D8EF>[装备时]</color> 造成的伤害-90%。\n<color=#55D8EF>[使用时]</color> 消耗1层充能，恢复全部生命值（战斗中可用）。",
           "Characteristic": null
         },
         "Arrts": [],

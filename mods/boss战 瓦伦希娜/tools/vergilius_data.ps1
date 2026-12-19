@@ -1,4 +1,4 @@
-# 仅完整接待临时友军。复用已通过验证的单手近战模板，移除卢西奥的特质、装备与绑定技能。
+﻿# 仅完整接待临时友军。复用已通过验证的单手近战模板，移除卢西奥的特质、装备与绑定技能。
 function Read-GuideTemplate([string]$key) {
     $raw=Get-Content -LiteralPath "$project/Assets/Resources/Config/Game/$key.txt" -Raw -Encoding utf8
     ($raw -replace '(?m)^(\s*)(\d+)(?=\s*:)', '$1"$2"' | ConvertFrom-Json -AsHashtable).Data.value
@@ -48,9 +48,11 @@ $weapon=Read-GuideTemplate 'Item/885310'
 $weapon.ItemId=885410
 $weapon.UniqueKey='vergilius_superheated_gladius'
 $weapon.ItemName=Text-Data '超高温罗马短剑'
+$weapon.ItemDes=Text-Data '猩红视线的佩剑。剑身烧至赤红时，切开血肉的同时便会顺手封死伤口。'
 $weapon.IconPathReference.Key='vergilius_dagger_icon'
 $weapon.IconPath='UI/Textures/Icon/Item/vergilius_dagger_icon'
 $weapon.BuffsLink=@(885432,104)
+$weapon.ItemAttrValue=@(6)
 $wc=$weapon.EquipmentConfigData
 $brawlBonus=$wc.Arrts[0]
 $brawlBonus.RoleSkill.Type=101
@@ -63,7 +65,7 @@ $wc.Damage.Value='1D8'
 $weapon.ItemEffectDes=Text-Data "单手武器，占用两个武器槽。伤害1D8。`n[装备时] 斗殴+10。`n[攻击时] 目标闪避成功区间-10。目标的燃烧和流血层数之和每有1层，闪避成功区间额外-2（最多-10）。`n[攻击命中时] 对目标施加1层高温装置。`n[攻击命中时] 触发目标的燃烧，并额外施加1层高温装置，每回合限1次。"
 $wc.OverrideDesc=$weapon.ItemEffectDes
 $weaponEn="One-handed. Occupies both weapon slots. Damage 1D8.`n[While Equipped] Brawl +10.`n[On Attack] Reduce the target’s Dodge success range by 10, plus 2 per stack of Burn and Bleed (up to 10 extra).`n[On Hit] Inflict 1 High Temperature Device.`n[On Hit] Trigger Burn and inflict 1 additional High Temperature Device, once per turn."
-Add-GuideText 'Item/885410' $weapon @{ItemName='Superheated Gladius';ItemEffectDes=$weaponEn;'EquipmentConfigData.OverrideDesc'=$weaponEn} 'MOD.ItemData'
+Add-GuideText 'Item/885410' $weapon @{ItemName='Superheated Gladius';ItemDes='The blade of the Red Gaze. Heated to crimson, it cauterizes flesh the instant it cuts.';ItemEffectDes=$weaponEn;'EquipmentConfigData.OverrideDesc'=$weaponEn} 'MOD.ItemData'
 foreach($passive in @(
     @(885411,'偏离命运','自身阵亡，或调查员全部阵亡时，战斗失败。','Straying from Fate','Lose the battle if Vergilius dies or all investigators die.'),
     @(885412,'向导','响应指挥，改变自身技能的目标。','Guide','Redirects his skills in response to orders.'),
@@ -122,40 +124,10 @@ for($i=0;$i -lt 5;$i++){
     $icon='vergilius_move_'+($i+1)
     $skill.BattleSkillIconReference.Key=$skill.CustomSkillElementIconReference.Key=$icon
     $skill.BattleSkillIcon=$skill.CustomSkillElementIconPath="UI/Textures/Icon/Skill/$icon"
-    $shin=[Math]::Max(0,$i-2)
-    $limit=2+$shin
-    $hits=if($i -eq 4){4}else{3}
-    $zh=@("斗殴检定｜${hits}段")
-    $en=@("Brawl Check | $hits hits")
-    if($capacity -gt 1){
-        $zh[0]+="｜攻击容量$capacity"
-        $en[0]+=" | Attack Weight $capacity"
-    }
-    if($shin){
-        $zh+="[使用前] 若理智未处于枯竭或精神衰弱，消耗${shin}点理智，获得${shin}层「望」。`n「望」 伤害骰子威力+$shin，造成的伤害+$($shin*15)%，对抗成功区间+$($shin*5)，攻击后解除。"
-        $en+="[Before Use] Unless depleted or mentally weakened, spend $shin SAN for $shin Mang.`nMang grants +$shin damage die power, +$($shin*15)% damage and +$($shin*5) opposed success range until the attack ends."
-    }
-    $zh+="[对抗时] 目标的燃烧和流血层数之和每有1层，对抗成功区间+10（至多+$($limit*10)）。"
-    $zh+="[使用时] 目标的燃烧和流血层数之和每有1层，伤害骰子威力+1（至多+$limit）。"
-    $en+="[On Clash] +10 success range per combined stack of Burn and Bleed on the target (max +$($limit*10))."
-    $en+="[On Use] +1 damage die power per combined stack of Burn and Bleed on the target (max +$limit)."
-    $zh+=@('【I】 1d6','[命中时] 施加1层燃烧。','【II】 1d6')
-    $en+=@('【I】 1d6','[On Hit] Inflict 1 Burn.','【II】 1d6')
-    $zh+=@('[命中时] 施加1层燃烧。','[命中时] 施加1层燃烧。','[命中时] 施加1层易损。','[命中时] 施加1层易损。下回合开始时自身获得3层攻击等级提升。','[命中时] 施加1层燃烧。下回合对目标施加3层防御等级降低。')[$i]
-    $en+=@('[On Hit] Inflict 1 Burn.','[On Hit] Inflict 1 Burn.','[On Hit] Inflict 1 Vulnerable.','[On Hit] Inflict 1 Vulnerable. Gain 3 Attack Level Up next turn.','[On Hit] Inflict 1 Burn. Inflict 3 Defense Level Down next turn.').GetValue($i)
-    for($j=2;$j -lt $hits;$j++){
-        $stage=@('【III】 1d6','【IV】 1d6')[$j-2]
-        $zh+=$stage
-        $en+=$stage
-        $zh+='[命中时] 追加等同于目标燃烧层数的火焰伤害，随后燃烧层数-1。'
-        $en+='[On Hit] Deal extra fire damage equal to Burn stacks, then reduce Burn by 1.'
-    }
-    $skill.Description=Text-Data ($zh -join "`n")
-    $skill.BuffsLink=@(104,103,885432)
-    if($i -in 2,3){$skill.BuffsLink+=97264017}
-    if($i -eq 3){$skill.BuffsLink+=97264006}
-    if($i -eq 4){$skill.BuffsLink+=97264013}
-    Add-GuideText "BattleSkill/$($skill.Id)" $skill @{Name=$enMoves[$i];Description=($en -join "`n")}
+    $rule=$ruleBook["BattleSkill/$($skill.Id)"]
+    $skill.Description=Text-Data $rule.Zh
+    $skill.BuffsLink=$rule.Links
+    Add-GuideText "BattleSkill/$($skill.Id)" $skill @{Name=$enMoves[$i];Description=$rule.En}
 }
 $model=Read-GuideTemplate 'RoleModel/lucio_partner_model'
 $model.ModelName='vergilius_guide'

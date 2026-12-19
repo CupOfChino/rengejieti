@@ -1,4 +1,4 @@
-# 正式文字剧本和敌方角色。
+﻿# 正式文字剧本和敌方角色。
 $bossKey = 'VALENNABOSS'
 $bossRoomKey = 'VALENNAARENA'
 $bossName = '瓦伦希娜'
@@ -259,5 +259,14 @@ $room.Room.value.ResTrigger.DefaultRoomCover = [ordered]@{ ReferenceType = 1013;
 $room.Room.value.Auido.DefaultAudio = $module.Module.value.IntroduceConfig.Audio
 $room.Room.value.Auido.AudioTriggers = @()
 foreach ($field in 'NodeKeys', 'NpcKeys', 'DoorKeys', 'WayKeys', 'PerformaceStatusKeys') { $room.Room.value[$field] = @() }
-$room.Room.value.DefaultBattleScene = '教堂'
+$room.Room.value.DefaultBattleScene = 'VALENNAHALL'
+$room.Room.value.Battlefield = [ordered]@{ DefaultBattleScene = 'VALENNAHALL'; OverrideBattleScenes = @() }
+$room.Room.value.OverrideBattleScenes = @()
 $tables["$modulePath/Room/$bossRoomKey.txt"] = $room
+
+# 独立的拇指大厅真战斗场景：保留与原「教堂」一致的站位，由源工程的 VALENNAHALL.txt 维护。
+$hallScenePath = 'Assets/Resources/Config/GameModules/ZHANDOUCHANGJING/Room/VALENNAHALL.txt'
+$hallSceneSource = Join-Path $project $hallScenePath
+if (Test-Path -LiteralPath $hallSceneSource) {
+    $tables[$hallScenePath] = Get-Content -LiteralPath $hallSceneSource -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+}

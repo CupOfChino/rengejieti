@@ -1,49 +1,63 @@
-# 巴士正式版入口 0.2.0
+# IL2CPP 运行时与单机对照入口
 
-**工坊 4.0.1**　先读 [游戏内置加载器、独立订阅与工坊打包](Workshop/README.md)。以下为原单机开发版的验证路径。两种入口共用业务源码、资源和回调登记，禁止把独立副本覆盖到 Steam 本体。
+> **定位说明**：本目录包含两块职责不同的内容：
+> 1. **`Gameplay/` 与 `Workshop/`**：**现行 4.0.1 工坊正式版**的核心底座与打包链路。工坊安装、打包、热更适配与联调请直接看 [Workshop/README.md](Workshop/README.md)。
+> 2. **本页其余脚本（`New-BusRuntime.ps1`、`Build-Runtime.ps1`、`BusContracts.cs`、`ModuleHost.cs` 等）**：**2026-12-17 过渡期留下的 BepInEx 6 IL2CPP 本地单机开发/对照环境**，用于隔离测试与底层验证，**不参与 4.0.1 官方工坊启动**。
 
-本地开发版适配《人格解体》Steam build 27439983。固定运行环境为 BepInEx 6 IL2CPP be.793、配套 .NET 和 Il2CppInterop。巴士负责八个游戏侧模块的依赖顺序、资源、主线程和战斗回调。工坊 BepInEx 5 只用于旧接口编译对照。构建与测试见[单机验收流程](../../../tools/人解新版加载验证/IL2CPP/README.md)。下方空载检查沿用早期记录。
+严禁将任何独立测试副本覆盖到 Steam 游戏本体目录。
 
-## 从哪里开始
+---
 
-- [New-BusRuntime.ps1](New-BusRuntime.ps1) 从固定校验值的官方 ZIP 和本地游戏 AOT 参考集生成独立目录。生成过程不读取其他模组、工坊 DLL 或玩家存档。构建示例中的 `$zip` 为本地 [官方原包](https://builds.bepinex.dev/projects/bepinex_be/793/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.793%2Bdbc82f0.zip)。
-- [Build-Runtime.ps1](Build-Runtime.ps1) 生成 `BepInEx/plugins/Bus/BusCombat.Contracts.dll` 和 `BusCombat.Runtime.dll`。前者只引用 netstandard，后者是唯一的业务加载入口，插件标识为 `ttrpg.bus-combat.runtime`。日常构建不包含测试插件。
-- [BusRuntime.cs](BusRuntime.cs) 只轮询 AOT 的 `ProjectX.BootAOT.HotfixBootState.BootCompleted`，确认启动完成后读取骰级和战斗接口。启动时能枚举到热更程序集也可能还没建好类表，在此之前查询类曾使测试副本崩溃。超时或启动标志缺失时停止加载并报告错误，勿用固定延时取代标志。
-- [GameMetadata.cs](GameMetadata.cs) 在已接入游戏运行时的线程读取方法信息，不向子模组暴露原生指针。方法声明可用于版本检查，不能据此判断战斗补丁已执行。
+## 一、现行共用底座（工坊版与单机版共用）
+
+正式版业务源码位于 [../src](../src)，编译时定义 `DEP_CURRENT`（并按需叠加 `BUS_GAMEPLAY` / `BUS_GAME_EVENTS`）。`IL2CPP/Gameplay/` 与根目录桥接文件被工坊正式版复用：
+
+| 文件 / 模块 | 职责 |
+| --- | --- |
+| [GameEvents.cs](GameEvents.cs) | 通过 Unity 同步上下文挂接原生事件管理器，维护本机战斗状态、属性表就绪回调（`IGameDataModule`）与战斗镜头驱动 |
+| [BattleContacts.cs](BattleContacts.cs) | 封装本机战斗中的 Attack / Hit 观察订阅（只读通知；真实生命下限由原生 `HpBottomLimit` 控制） |
+| [Gameplay/HookRegistry.cs](Gameplay/HookRegistry.cs) / [Gameplay/LocalTransforms.cs](Gameplay/LocalTransforms.cs) / [Gameplay/Build-CallSites.cs](Gameplay/Build-CallSites.cs) | 统一管理跨模组回调分派、调用点采集与 IL 转换规则（如 4.0.1 伤害状态机与特殊技能页转换） |
+| [Gameplay/InterludeWork.cs](Gameplay/InterludeWork.cs) | 幕间分帧预筛与 `AllInterlude` 候选清单优化，减少首次打开幕间耗时 |
+| [Gameplay/LegacyHost.cs](Gameplay/LegacyHost.cs) / `LegacyPatches.cs` / `LegacyReflection.cs` | 为保留旧式 `BaseUnityPlugin` + `[HarmonyPatch]` 写法的业务源码提供 4.0.1 宿主桥接 |
+| [Resolve-GameCode.ps1](Resolve-GameCode.ps1) / [Resolve-GameReferences.ps1](Resolve-GameReferences.ps1) | 解析当前生效的 `HotfixUpdate` 或 `HotfixBaseline` 游戏程序集目录与编译引用 |
+| [Build-GameEvents.ps1](Build-GameEvents.ps1) | 构建宿主桥接库 `BusCombat.GameEvents.dll`（工坊版会带入生成的 `Catalog.cs`） |
+
+### 共享业务机制归属（`../src`）
+
+所有业务模组在 4.0.1 下均先依赖巴士框架启动，跨模组共享能力统一在框架内维护，禁止子模组反向抓取队列或启动前硬查未加载组件：
+
+- **[下回合状态](../src/NextRoundBuffs.cs)**：统一排队与 HUD 预告，自定义背景仅做转发。
+- **[状态组](../src/StatusSet.cs)**：统一 `972640xx` 与 `885xxx` 两套状态的计算与结算，各自保留独立混乱计量；呼吸法同击至多暴击并消耗一次。
+- **[跳字](../src/CriticalDamageNumbers.cs)**：统一即时与延迟跳字，里恩锁血、瓦伦希娜护盾只通过 `DeferredDamageNumbers` 提交替换值。
+- **[技能警示](../src/ActionWarning.cs)、[边框](../src/SkillFrame.cs)、[换行](../src/RuleWrapping.cs)**：统一渲染与排版；纯展示技能可用 `SkillFramesOnly` 排除攻击判定；多行动槽为可选接入，不是框架启动依赖。
+- **[战斗待命镜头](../src/BattleInspection.cs)**：正式版依靠帧回调与战斗 UI 状态复位，旧版保留 Harmony 前置。
+
+---
+
+## 二、本地单机过渡环境（BepInEx 6 IL2CPP，历史对照）
+
+以下内容适配早期《人格解体》Steam build 27439983，固定运行环境为 BepInEx 6 IL2CPP be.793 + .NET + Il2CppInterop。完整单机复跑流程见 [单机验收流程](../../../tools/人解新版加载验证/IL2CPP/README.md)。
+
+### 生成与自检
+
+- [New-BusRuntime.ps1](New-BusRuntime.ps1)：从固定校验值的官方 BepInEx 6 ZIP 与本地游戏 AOT 参考集生成独立运行目录，不读取工坊 DLL 或玩家存档。
+- [Build-Runtime.ps1](Build-Runtime.ps1)：生成 `BepInEx/plugins/Bus/BusCombat.Contracts.dll`（仅引用 `netstandard`）和 `BusCombat.Runtime.dll`（插件 ID `ttrpg.bus-combat.runtime`）。
+- [BusRuntime.cs](BusRuntime.cs)：轮询 AOT 的 `ProjectX.BootAOT.HotfixBootState.BootCompleted`，待热更类表就绪后再读取游戏接口（切勿用固定延时替代该标志）。
+- [GameMetadata.cs](GameMetadata.cs)：在已接入运行时的线程读取方法声明用于版本核对，不向外暴露原生指针。
+- [LocalBuild.cs](LocalBuild.cs) / [Gameplay/LocalPlugins.cs](Gameplay/LocalPlugins.cs)：单机副本下核对热更文件哈希并按清单加载八个业务模组，日志见 `BusPlayer.log` 的 `BusLocal`。
 
 ```powershell
 $lab = & './mods/巴士战斗框架/IL2CPP/New-BusRuntime.ps1' -Zip $zip
 pwsh -NoProfile -File './mods/巴士战斗框架/IL2CPP/tests/Test-Host.ps1' -Overlay "$lab/overlay"
 ```
 
-## 子模组约定
+### 单机 `IBusModule` 模块契约
 
-1. 只引用 [公共契约](BusContracts.cs) 的 DLL，目标 .NET Standard 2.1。提供一个公开、可无参构造的 `IBusModule` 实现。使用 `Start(BusContext game)` 登记自己的逻辑，使用 `Dispose()` 撤销本模块的登记。初始化在后台线程，不在此调用 Unity 场景、UI 或存档操作。读方法声明可用 `game.Methods`，骰级和对抗用 `game.GetLevel`、`game.Holds`。
-2. 业务模块路径为 `BepInEx/BusModules/BusModule.<Id>.dll`。Id 以 ASCII 字母开始，后续允许字母、数字和下划线，最多 64 位。只使用受信任的本地模块。清单哈希用于检测内容不一致，不提供签名认证或代码隔离。
-3. 在同目录的 `modules.tsv` 中每行写三列，以制表符分隔，依次为 Id、完整 SHA-256、以英文逗号分隔的依赖 Id。无依赖时保留末尾制表符。以 # 开头的行是注释。后续增加内容可以修改清单，无须修改巴士源码。没有目录或清单时独立运行。
-4. [ModuleHost.cs](ModuleHost.cs) 整表预检，按依赖顺序启动。缺失、循环及加载失败只阻止关联模块。重复 Id、路径异常和清单语法错误会拒绝整份清单。反向释放已启动模块。当前不支持进程内替换程序集，更新 DLL 后重启测试副本。
+1. 业务模块仅引用 [BusContracts.cs](BusContracts.cs)（`.NET Standard 2.1`），提供公开无参的 `IBusModule` 实现：`Start(BusContext game)` 登记逻辑、`Dispose()` 释放。初始化在后台线程，不得直接操作 Unity 场景、UI 或存档。
+2. 需要同步主线程战斗回调时，可将 `BusBattle.<Id>.dll` 作为同名嵌入资源打入 `BusModule.<Id>.dll` 并提供无参 `BusBattle.<Id>.Entry : IBattleModule`，由 [GameBridge.cs](GameBridge.cs) 校验后在主线程启动。
+3. 模块路径为 `BepInEx/BusModules/BusModule.<Id>.dll`（`Id` 以 ASCII 字母开头，允许字母/数字/下划线，≤64 位），并在同目录 `modules.tsv` 中按 `Id<TAB>SHA-256<TAB>依赖Id列表` 登记；[ModuleHost.cs](ModuleHost.cs) 会整表预检、按依赖拓扑启动并反向卸载。
 
-## 共享机制的归属
+### 早期验证与输入试验边界
 
-正式版业务源码在 [src](../src)，使用 `DEP_CURRENT` 检查，与本目录的运行时构建分开。所有其他模组的正式版试编先依赖巴士。背景和自定义心仍是瓦伦希娜的业务依赖。状态和技能表保留各自编号，避免影响原存档。
-
-- [下回合状态](../src/NextRoundBuffs.cs) 统一队列及 HUD。背景仅转发排队和刷新。旧版如重新构建背景，先构建巴士。
-- [状态组](../src/StatusSet.cs) 统一 972640xx 与 885xxx 两套状态的计算和结算，保留独立计量。呼吸法同击至多暴击并消耗一次。角色特有加成与特效由登记方提供。
-- [跳字](../src/CriticalDamageNumbers.cs) 处理即时和延迟数字。里恩锁血及瓦伦护盾只提交替换值，各自保留扣血规则。
-- [技能警示](../src/ActionWarning.cs)、[边框](../src/SkillFrame.cs)、[换行](../src/RuleWrapping.cs) 统一处理。瓦伦只登记编号和显示条件，纯展示技能不参与攻击判定。多槽是可选接入，不能作为巴士的启动依赖。
-
-## 游戏主线程与子模组
-
-- [GameBridge](GameBridge.cs) 只读入口自身和通过清单校验的模块中的固定嵌入资源。游戏侧库由 [Build-GameEvents.ps1](Build-GameEvents.ps1) 引用本机游戏、UniTask 和 SDK 标准库构建。DLL 只作为构建引用及嵌入资源，不单独放进插件目录。
-- 子模组仍用同一行清单和一个 `BusModule.Id.dll`。需要同步战斗回调时，把 `BusBattle.Id.dll` 以同名资源编入其中。提供无参的 `BusBattle.Id.Entry : IBattleModule`。先在宿主完成原有 `IBusModule.Start`，随后主线程执行战斗模块的 `Start(BattleContacts)`。任一步失败都不登记成功。方法签名仍以本地游戏当前基线为准。
-- [GameEvents](GameEvents.cs) 通过游戏的 Unity 同步上下文登记，跟随现有事件管理器的创建、更换与释放。仅接本机战斗。入场和行动开始、结束可不带键，换轮带战斗键，命中和掉血带角色。没有本机战斗或角色归属不匹配时跳过。需要配置表的模块可实现 `IGameDataModule`，在全局属性表可用后接收通知。真实配置加载通知仍待完整启动验收。
-- [BattleContacts](BattleContacts.cs) 在 `Start` 订阅 Attack、Hit，战斗中用 `Observe(role)` 跟踪指定角色。切换战斗或事件管理器时自动解除，需对新角色重新登记。原版回调传入的是临时数值，改动它不能减伤。不能把 GetHit、GetDamage 和实际扣血量混为一谈。入场或攻击时已经没有目标的情况要另测。
-- [战斗镜头](../src/BattleInspection.cs) 共用原有缩放、拖动和复位计算。正式版依靠帧回调和战斗 UI 状态复位，旧版保留 Harmony 前置。未验证真实点击帧、剧情遮挡及 Cinemachine 图像输出。
-
-## 单机玩法与验收边界
-
-本机副本由 [LocalBuild.cs](LocalBuild.cs) 在启动时核对五个热更文件，符合版本才选取临时构建。完成后解除选择逻辑。游戏侧通过 [LocalPlugins.cs](Gameplay/LocalPlugins.cs) 按清单启动八个模组。跨模组回调按程序集和写出后的方法编号分组。[LocalTransforms.cs](Gameplay/LocalTransforms.cs) 仅在已核对完整映射、主线程和单机环境中启用转换。启动检查模块与实际玩法模块分开计数，日常版的接口检查模块数量为 0 属于正常情况，实际玩法看 BusPlayer.log 的 BusLocal。
-
-12 月 17 日 #92／代码 #88 已在隔离进程通过菜单和两场接待数据检查，详见[单机验收](../../../tools/人解新版加载验证/IL2CPP/README.md)。后续先做实战验收。早期输入排查记录如下。
-
-[隔离实测与复跑](../../../tools/人解新版加载验证/IL2CPP/README.md) 使用独立的接口检查模块。已通过空载、七个接口检查模块加一个事件测试模块的短测。原始副本的输入初始化报错。另有只针对 build 27439983 的[单机输入试验](compat/New-WindowInput.ps1)，只输出临时文件，不包含在运行时包里。批处理副本 3 次输入初始化通过，后续官方强制更新失败。真实键鼠、完整玩法、场景、剧情和实战尚未验收。正式安装和工坊保持原样。
+- 2026-12-17 在隔离副本中通过了空载、接口检查模块与 #92/代码 #88 的菜单及两场接待数据检查。
+- `compat/New-WindowInput.ps1` 仅是针对 build 27439983 原始副本输入初始化报错的一次性试验脚本，产物只放临时目录，绝不打入任何发布包。

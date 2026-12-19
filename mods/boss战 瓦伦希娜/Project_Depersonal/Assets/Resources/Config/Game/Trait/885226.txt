@@ -16,7 +16,7 @@
       "Localization_Des": {
         "TarKey": "valenna.Trait.885226.Localization_Des",
         "SheetKey": "",
-        "InputText": "卢西奥阵亡后的下回合开始时，激活<color=#E76160>狩猎时刻</color>。",
+        "InputText": "<color=#EE827B>[卢西奥阵亡时]</color> 下回合开始时激活「狩猎时刻」。",
         "Characteristic": null
       },
       "BuffsLink": [],

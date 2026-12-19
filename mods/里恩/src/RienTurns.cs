@@ -143,8 +143,13 @@ namespace RienPartner
                 }else{
                     await Give(x,x,B.AttackLevelId,6);await Give(x,x,B.DefenceLevelDownId,6);
                     await Give(x,x,103,1);await Give(x,x,104,1);
-                    if(Mine(x)&&Unmasked(x)&&++s.AddictionRounds%3==0){
-                        await Give(x,x,Addiction,1);await Set(x,x,Hermes,9);await Give(x,x,Karma,5);
+                    if(Mine(x)&&Unmasked(x)){
+                        var (fill,grant)=Rules.PartnerCharge(ref s.AddictionRounds,Layers(x,Hermes),IsAddicted(x));
+                        if(fill)await Set(x,x,Hermes,9);
+                        if(grant){
+                            await Give(x,x,Addiction,1);
+                            await Give(x,x,Karma,5);
+                        }
                     }
                 }
             }
@@ -196,7 +201,8 @@ namespace RienPartner
                 if(s.Stage==3&&victory)s.Done=true;
                 int unused=Math.Max(0,s.CounterSlots-s.CounterSpent);
                 if(unused>0){
-                    await Give(x,x,Hermes,3*unused);
+                    // 未触发的反击槽也受 Furioso 当轮禁止积攒代行的限制，业照常结算。
+                    if(s.NoStack!=s.Round)await Give(x,x,Hermes,3*unused);
                     await Give(x,x,Karma,10*unused);
                 }
                 if(s.Done){

@@ -17,18 +17,51 @@ namespace RienPartner
         static bool rowRaycasts,addedGroup;
 
 #if DEP_CURRENT
-        // 选敌时原生 HUD 可能只收到 Attack 标记，既没有技能 ID 也没有技能名。
-        // 只跟随对决中良秀实际装备的卡，切换到确认牌或撤销时归还原图。
-        sealed class ForestSlot {
-            Image bound;
-            Sprite prior;
-            Image editor;
+        // 4.0.1 的黑底、金框和下方尖角都画在 BG 上。直接换掉整张底图，
+        // 暂停绘制上面的剑图标或编辑文字，保留按钮、先攻序号和动画节点。
+        sealed class ForestFace {
+            Image frame;
+            Graphic foreground;
+            Sprite prior,applied;
+            Image.Type priorType;
+            bool priorAspect,priorEnabled,priorForeground;
             public void Clear(){
-                if(bound!=null&&bound.overrideSprite==forestAction)bound.overrideSprite=prior;
-                bound=null;prior=null;
-                if(editor!=null){editor.gameObject.SetActive(false);Object.Destroy(editor.gameObject);}
-                editor=null;
+                if(frame!=null){
+                    // 退场时素材缓存可能已经释放，用实际挂上的图片判断归属。
+                    if(frame.overrideSprite==applied)frame.overrideSprite=prior;
+                    frame.type=priorType;
+                    frame.preserveAspect=priorAspect;
+                    frame.enabled=priorEnabled;
+                }
+                if(foreground!=null)foreground.enabled=priorForeground;
+                frame=null;foreground=null;prior=applied=null;
             }
+            public void Show(Transform body,Graphic content,bool visible){
+                if(body==null||!body.gameObject.activeInHierarchy){Clear();return;}
+                if(frame==null||frame.transform.parent!=body||foreground!=content){
+                    Clear();
+                    frame=body.Find("BG")?.GetComponent<Image>();
+                    // 其他版本若没有独立底板，至少仍替换技能图标。
+                    if(frame==null)frame=content as Image;
+                    if(frame==null)return;
+                    prior=frame.overrideSprite==frame.sprite?null:frame.overrideSprite;
+                    priorType=frame.type;priorAspect=frame.preserveAspect;priorEnabled=frame.enabled;
+                    foreground=content;
+                    if(foreground!=null)priorForeground=foreground.enabled;
+                    frame.type=Image.Type.Simple;
+                    frame.preserveAspect=true;
+                }
+                applied=forestAction;
+                if(frame.overrideSprite!=applied)frame.overrideSprite=applied;
+                if(frame.enabled!=visible)frame.enabled=visible;
+                if(foreground!=null&&foreground!=frame&&foreground.enabled)foreground.enabled=false;
+            }
+        }
+
+        // 选敌时 HUD 可能只收到 Attack 标记。以良秀实际装备的技能或来源键为准。
+        sealed class ForestSlot {
+            readonly ForestFace selected=new(),editor=new();
+            public void Clear(){selected.Clear();editor.Clear();}
             public void Refresh(DuelBoard duel,BattleFightContent fight){
                 var role=duel.Lead;
                 var hud=role.Model?.Hud;
@@ -42,31 +75,15 @@ namespace RienPartner
                 var icon=anchor!=null&&anchor.gameObject.activeInHierarchy?
                     anchor.Find("Image_SkillIcon")?.GetComponent<Image>():null;
                 if(icon==null)icon=hud.Image_SkillIcon;
-                if(bound!=icon){
-                    Clear();
-                    bound=icon;
-                }
-                if(icon!=null&&icon.overrideSprite!=forestAction){
-                    prior=icon.overrideSprite==icon.sprite?null:icon.overrideSprite;
-                    icon.overrideSprite=forestAction;
-                }
-                // 编辑行动牌与已选技能牌是两棵独立的 UI。保留原牌的动画和点击区域。
-                var hint=hud.Trans_EditorAction;
-                bool editing=hint!=null&&hint.gameObject.activeInHierarchy&&
+                // 终局只有第 0 槽。编辑牌与确认牌交接时可能同时激活，只画其中一张。
+                Transform hint=hud.Trans_EditorAction;
+                if(anchor!=null&&(hint==null||!hint.gameObject.activeInHierarchy)&&hud.Trans_Battle!=null)
+                    hint=hud.Trans_Battle.Find("DuoActionSlot_Editor_0");
+                var panel=hint!=null&&hint.gameObject.activeInHierarchy?hint.Find("Anim_EditorAction"):null;
+                bool editing=panel!=null&&panel.gameObject.activeInHierarchy&&
                     (icon==null||!icon.gameObject.activeInHierarchy);
-                if(editor!=null)editor.enabled=editing;
-                if(!editing||editor!=null)return;
-                var go=new GameObject("RienForestAction",typeof(RectTransform),typeof(LayoutElement),typeof(Image));
-                go.layer=hint.gameObject.layer;
-                go.GetComponent<LayoutElement>().ignoreLayout=true;
-                editor=go.GetComponent<Image>();
-                editor.raycastTarget=false;editor.preserveAspect=true;editor.sprite=forestAction;
-                var rect=editor.rectTransform;
-                rect.SetParent(hint,false);
-                rect.anchorMin=rect.anchorMax=rect.pivot=new Vector2(.5f,.5f);
-                rect.anchoredPosition=Vector2.zero;
-                float side=icon!=null?icon.rectTransform.rect.width:0;
-                rect.sizeDelta=Vector2.one*(side>0?side:100);
+                selected.Show(icon!=null?icon.transform.parent:null,icon,!editing);
+                editor.Show(panel,panel?.Find("Text_RoleActionSelect")?.GetComponent<Graphic>(),editing);
             }
         }
 #endif

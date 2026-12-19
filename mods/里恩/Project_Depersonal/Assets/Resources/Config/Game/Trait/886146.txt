@@ -16,13 +16,13 @@
       "Localization_Des": {
         "TarKey": "rien.partner.886146.Localization_Des",
         "SheetKey": "",
-        "InputText": "获得[[buff:886152]]<color=#E76160>灼烧着的伤口</color>后启用。\n<color=#55D8EF>[回合开始时]</color> 每3回合获得1层[[buff:886157]]<color=#E76160>指令成瘾</color>，并将[[buff:886156]]<color=#79DFFF>代行【赫尔墨斯】</color>设为9层。每获得1层[[buff:886157]]<color=#E76160>指令成瘾</color>，获得5层[[buff:97264019]]<color=#CBB1DD>业</color>。\n本场战斗中，<color=#F9CA75>Furioso[Crescendo]</color>永久替换<color=#F9CA75>Furioso-Replica</color>。\n生命值不高于上限的40%时，本场战斗永久改为<color=#F9CA75>Furioso [Lacrimosa-Crescendo]</color>。",
+        "InputText": "持有[[buff:886152]]<color=#E76160>灼烧着的伤口</color>时生效。\n本场战斗中，Furioso-Replica转为Furioso[Crescendo]。生命值不高于上限的40%时，转为Furioso [Lacrimosa-Crescendo]。\n<color=#55D8EF>[回合开始时]</color> 若Furioso系列技能尚未就绪，计数+1。计数达到3时，将[[buff:886156]]<color=#79DFFF>代行【赫尔墨斯】</color>补至9层。\nFurioso系列技能就绪时，计数归0。若未持有[[buff:886157]]<color=#E76160>指令成瘾</color>，获得该状态1层和5层[[buff:97264019]]<color=#CBB1DD>业</color>。",
         "Characteristic": null
       },
       "BuffsLink": [
         886152,
-        886157,
         886156,
+        886157,
         97264019
       ],
       "Terms": [],

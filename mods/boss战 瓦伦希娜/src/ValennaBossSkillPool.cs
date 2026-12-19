@@ -287,8 +287,14 @@ namespace ValennaBattle
                 ValennaWarningArt.SetTraitHeadingBadge(__instance.Text_Name, featured ? ValennaWarningArt.Level(__0.Id) : 0);
 #endif
                 if (!featured) return;
+#if DEP_CURRENT
+                // 特殊技能页会直接写入 Text，两个布局都需要在异步绑定完成后渲染段号及状态。
+                BusCombat.BusApi.Decorate(__instance.Text_Des);
+                BusCombat.BusApi.Decorate(__instance.Text_Des_Detail);
+#else
                 __instance.Text_Des.text = Clean(__instance.Text_Des.text);
                 __instance.Text_Des_Detail.text = Clean(__instance.Text_Des_Detail.text);
+#endif
             }
 
             private static string Clean(string text) => text?.Replace("\u2063", "").Replace("\u2064", "");

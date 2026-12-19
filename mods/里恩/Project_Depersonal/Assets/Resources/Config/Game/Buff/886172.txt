@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "rien.partner.886172.Des",
         "SheetKey": "",
-        "InputText": "锥｜敏捷＋斗殴联合检定｜1d4\n<color=#A8E96D>[命中时]</color> 施加2层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B48559><i>「若是在需要横向挥斩的时候拿到这个，我就会冷汗直流。这跟我完全合不来。」</i></color>",
+        "InputText": "锥｜敏捷＋斗殴联合检定｜1d4\n<color=#A8E96D>[命中时]</color> 施加2层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n\n<color=#B48559><i>「若是在需要横向挥斩的时候拿到这个，我就会冷汗直流。这跟我完全合不来。」</i></color>",
         "Characteristic": null
       },
       "IconPathReference": {

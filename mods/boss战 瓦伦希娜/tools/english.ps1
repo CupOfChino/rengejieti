@@ -1,87 +1,20 @@
-# 外层键为生成表的相对路径（不含扩展名）。内层键支持点分路径（数组下标用数字段）。
+﻿# 外层键为生成表的相对路径（不含扩展名）。内层键支持点分路径（数组下标用数字段）。
 $ValennaEnglish = @{}
 function Add-ValennaEnglish([string]$Path, [string]$NameField, [string]$Name, [string]$DescriptionField, [string]$Description) {
     $ValennaEnglish[$Path] = @{ $NameField = $Name; $DescriptionField = $Description }
 }
 
-$poiseBonus = '[On Use] At 6 or more Poise, each hit deals +1 damage (max +1).'
-$stackBonus = '[On Use] Each hit deals +1 damage per 6 combined stacks of Burn and Tremor on the target (max +2).'
-$spendRound = 'Spend 1 Acceleration Round if available.'
-$hitTremor = '[On Hit] Inflict 1 Tremor.'
-$hitBurnTremor = '[On Hit] Inflict 1 Burn and 1 Tremor.'
-$spentRoundBurn = '[On Hit After Spending Ammo] Inflict 1 Burn.'
-$scorch = '[On Hit] Convert Tremor to Tremor - Scorch.'
-$burst = '[On Hit] Trigger Tremor Burst once.'
-$clashLossEn = '[On Clash Loss] This skill still hits the target, deals 90% less attack damage, and can trigger Tremor Burst only once against that target.'
-$gainFocusEn = '[On Use] With at least 2 SP and while free of Frail and Unhinged, spend 2 SP and gain 1 Mang.'
 $huntExecutionEn = '[Disposal Only] The target takes 50% more critical damage and suffers twice the effect of Tremor Bursts from Disposal.'
-$skillText = @{
-    885121 = @('Colpi di Taglio', (
-        'Brawl check | 2 hits', $poiseBonus,
-        '【I】 1d4', '[On Hit] Inflict 1 Burn.',
-        '【II】 1d4', '[On Hit] Immediately resolve the target''s Burn once using the standard rules (1d3 Fire damage per stack).',
-        '[On Critical Hit] Inflict 1 Tremor.' -join "`n"))
-    885124 = @('Colpo di Punta', (
-        'Combined Brawl and Shoot check | 2 hits', $poiseBonus,
-        '【I】 1d3', $spendRound, $hitTremor, $spentRoundBurn,
-        '【II】 1d4', $spendRound, $hitTremor, $spentRoundBurn -join "`n"))
-    885125 = @('Sezionatura di Coniglio', (
-        'Brawl check | 2 hits', $poiseBonus,
-        '【I】 1d3', '[On Hit] Inflict 2 Tremor.',
-        '【II】 1d4', $scorch, $burst -join "`n"))
-    885126 = @('Sezionatura di Cervo', (
-        'Combined Brawl and Dexterity check | 3 hits', $poiseBonus, $stackBonus, '[On Use] Gain 4 Poise.', $gainFocusEn, $clashLossEn,
-        '【I】 1d6', $hitBurnTremor,
-        '【II】 1d6', '[On Hit] Inflict 2 Tremor.',
-        '【III】 1d6', 'If Mang is spent, this hit gains +2 base damage.', $scorch, '[On Hit] Trigger Tremor Burst twice.' -join "`n"))
-    885127 = @('I''ll Gladly Blast a Hole Through You', (
-        'Combined Brawl and Shoot check | 3 hits', $poiseBonus,
-        '[On Use] At 6 or more combined stacks of Burn and Tremor on the target, each hit deals +1 damage.',
-        '[On Use] Gain 2 Poise.',
-        '【I】 1d4', $spendRound, $hitTremor, $spentRoundBurn,
-        '【II】 1d4', $spendRound, $hitTremor, $spentRoundBurn,
-        '【III】 1d6', $burst -join "`n"))
-    885128 = @('Sezionatura di Elefante', (
-        'Combined Brawl and Dexterity check | 4 hits', $poiseBonus, $stackBonus, '[On Use] Gain 3 Poise.', $clashLossEn,
-        '【I】 1d4', $spendRound, '[On Hit] Inflict 1 Burn.', '[On Hit] Inflict 2 Tremor.', $spentRoundBurn,
-        '【II】 1d4', $spendRound, '[On Hit] Inflict 1 Burn.', '[On Hit] Inflict 2 Tremor.', $spentRoundBurn,
-        '【III】 1d6', $spendRound, $spentRoundBurn, $scorch,
-        '【IV】 1d6', '[On Hit] Trigger Tremor Burst twice.', '[On Critical Hit] Trigger 2 additional bursts.' -join "`n"))
-    885129 = @('Disposal', (
-        'Brawl check, minimum result: Success | 5 hits', $poiseBonus,
-        'Automatically locks onto the Game Target. This skill always hits and cannot be cancelled. It skips all clashes and dodges, including Precognition. Allies cannot intercept it.',
-        'Each hit deals 1 base damage. Below 10 Eye of Precognition stacks, roll no additional damage die.',
-        'At 10 Eye of Precognition stacks, roll 1d2. At 20, roll 1d4. At 30, roll 1d6.',
-        $stackBonus, '[On Use] Deal +10% damage for each combined stack of Tremor or Burn on the target, up to +100%. Double this bonus if the target has armor.',
-        '[On Use] Double the damage of the hit if the target is at half HP or lower.',
-        '[On Use] Gain 3 Poise.',
-        $gainFocusEn,
-        '[After Attack] Refill Acceleration Rounds to 10.',
-        '[After Attack] Remove the target''s Game Target mark.',
-        '[On Kill] Mark another enemy next round.',
-        '【I】 1 + Eye of Precognition damage die', $hitBurnTremor,
-        '【II】 1 + Eye of Precognition damage die', $hitBurnTremor,
-        '【III】 1 + Eye of Precognition damage die', $hitBurnTremor,
-        '【IV】 1 + Eye of Precognition damage die', $hitBurnTremor, $scorch,
-        '【V】 1 + Eye of Precognition damage die', 'Spend up to 5 Acceleration Rounds.',
-        'If Mang is spent, this hit gains +2 base damage.',
-        $hitBurnTremor,
-        '[On Hit] Trigger Tremor Burst 3 times.', '[On Critical Hit] Trigger 2 additional bursts.' -join "`n"))
-    885151 = @('Reload and Change Background', '[On Use] Refill Acceleration Rounds and switch the battle background and music.')
-    885152 = @('Precognition', (
-        'When dodging with Precognition, each stack of Eye of Precognition adds 1 more to this check''s success range, stacking with the eye''s own bonus.',
-        'You can dodge normally undodgeable attacks, including thrown items, spells, and counterattacks after an enemy dodges your attack. On a success, you avoid the effect on yourself.',
-        'These special dodges do not trigger [Sezionatura di Coniglio]. Dodging every hit of a normal attack still lets you counter with [Sezionatura di Coniglio].',
-        '[On Use] Refill Acceleration Rounds, once per action round.',
-        '[On Dodge] Gain 1 Poise, up to twice per action round.',
-        '[On Dodge] Restore 1 SP, up to twice per battle.' -join "`n"))
+$skillNames = @{
+    885121='Colpi di Taglio'; 885122='Returning Flame'; 885123='Crossflash Pursuit'
+    885124='Colpo di Punta'; 885125='Sezionatura di Coniglio'; 885126='Sezionatura di Cervo'
+    885127='I''ll Gladly Blast a Hole Through You'; 885128='Sezionatura di Elefante'; 885129='Disposal'
+    885130='Precognition'; 885151='Reload and Change Background'; 885152='Precognition'
 }
-foreach ($entry in $skillText.GetEnumerator()) {
-    Add-ValennaEnglish "BattleSkill/$($entry.Key)" 'Name' $entry.Value[0] 'Description' $entry.Value[1]
+foreach ($entry in $skillNames.GetEnumerator()) {
+    $path = "BattleSkill/$($entry.Key)"
+    Add-ValennaEnglish $path 'Name' $entry.Value 'Description' $ruleBook[$path].En
 }
-Add-ValennaEnglish 'BattleSkill/885122' 'Name' 'Returning Flame' 'Description' 'Follow a close-range rising slash with a backswing. Hits twice for 1 base damage each.'
-Add-ValennaEnglish 'BattleSkill/885123' 'Name' 'Crossflash Pursuit' 'Description' 'Follow two crossing slashes with a flash of the gunblade. Hits 3 times for 1 base damage each.'
-Add-ValennaEnglish 'BattleSkill/885130' 'Name' 'Precognition' 'Description' 'Prepare Precognition. After dodging every hit of one enemy attack, counter with Sezionatura di Coniglio.'
 
 Add-ValennaEnglish 'PartnerData/885101' 'CharacterName' 'Valencina' 'CharacterDes' '<color=#FF4040>Underboss</color> · The Fingers · The Thumb · House of Spiders · War Hero · <color=#FF4040>Seven Great Families</color> · Smoke War'
 $ValennaEnglish['PartnerData/885101']['AI.CommonActions.0.Name'] = 'Colpi di Taglio'
@@ -162,7 +95,7 @@ $supplyUseText = @{
         'Drunk lasts 8 rounds, counting both combat and exploration. Action checks gain 1 penalty die.' -join "`n")
 }
 $itemText = @{
-    885111 = @('Palermo - Gunblade', 'Valencina carries this gunblade slung across her back. Famiglia Bognatelli custom Acceleration Rounds fire the instant she strikes at close range.', (
+    885111 = @('Palermo - Gunblade', 'A gunblade that has pierced countless veterans, officers, and even the old G Corp. decisive weapon known as the Lord of the Flies.', (
         '[While Equipped] Dodge +5, Sport +5.',
         '[Battle Start] Refill Acceleration Rounds to 10.',
         '[On Hit] If this hit spent an Acceleration Round and passed the Shoot check, inflict 1 Burn and 1 Tremor.',
@@ -177,16 +110,16 @@ $itemText = @{
         '[On Dodge] Restore 1 SP.',
         'At zero charge, enter Eye of Precognition - Overheat. Dodge checks receive 1 penalty die.',
         'While overheated, build 10 stacks at the start of each turn. Recover at 30 stacks.')) -join "`n"))
-    885113 = @('Palermo - Cutlass', 'Valencina wears the other Palermo blade at her hip. She uses this one-handed sword for Colpi di Taglio.', (
+    885113 = @('Palermo - Cutlass', 'The off-hand blade of Palermo swordsmanship, meant for dismantling prey.', (
         '[While Equipped] Brawl +5, Strength +5.',
         '[On Attack] Count the target''s combined Burn and Tremor stacks.',
         'Deal +5% damage per stack, up to +100%.',
         'If the target still has armor, deal +10% damage per stack instead, up to +200%.' -join "`n"), '2D4')
-    885114 = @('Fine Cigars', 'A chain smoker''s favorite. “Where does that chain smoker get the money for custom rounds and expensive cigars?”',
+    885114 = @('Fine Cigars', 'Priced enough to feed and clothe an ordinary person for a full year.',
         ($supplyEquipText[885114] + "`n" + $supplyUseText[885114]))
-    885115 = @('High-Proof Vodka', 'A drunkard''s favorite. Valencina always keeps a bottle for herself.',
+    885115 = @('High-Proof Vodka', 'Claimed to be rare Old Boy Whiskey. In truth, it is just several harsh spirits mixed together, good for nothing but a headache.',
         ($supplyEquipText[885115] + "`n" + $supplyUseText[885115]))
-    885116 = @('Commander''s Hat', 'A deep-red, wide-brimmed hat with gold trim on the crown and brim. Standard issue for the family''s second-rank commanders.', '[While Equipped] Diplomacy +5, Armor +1, maximum HP +4.')
+    885116 = @('Commander''s Hat', 'Standard-issue dress hat of a Thumb commander.', '[While Equipped] Diplomacy +5, Armor +1, maximum HP +4.')
 }
 $imperfectId = [ValennaBattle.StrikeProfiles]::ImperfectEyeItemId
 $imperfectEyeRules = @(
@@ -289,59 +222,6 @@ foreach ($entry in $buffText.GetEnumerator()) {
     Add-ValennaEnglish "Buff/$($entry.Key)" 'Name' $entry.Value[0] 'Des' $entry.Value[1]
 }
 
-function Format-ValennaEnglishRule([string]$Text) {
-    $colors = @{
-        'Eye of Precognition' = '8CD6EB'; 'Tremor - Scorch' = 'F35D50'; 'Tremor Burst' = 'FFA15E'
-        'Imperfect Eye of Precognition' = '8CD6EB'; 'Imperfect Eye of Precognition - Overheat' = 'E77167'
-        'Momentary Foresight' = '77D1DC'
-        'Accelerating Future' = '77D1DC'; 'Game Target' = 'E76160'; 'Time to Hunt' = 'E76160'
-        'Damage Up' = 'EABA6D'; 'Poise' = 'EBC556'; 'Acceleration Round' = '79CAD7'; 'Acceleration Rounds' = '79CAD7'
-        'Burn' = 'F35D50'; 'Tremor' = 'FFA15E'; 'Drunk' = 'CBB1DD'; 'Coma' = 'D196C7'; 'Fear' = 'D196C7'
-        'Stun' = 'D196C7'; 'Charm' = 'D196C7'
-        'Blood Shield' = 'E76160'; 'Bind' = '8CD6EB'; 'The Reception Continues' = 'E76160'; 'Ampule' = '77D1DC'
-        'Famiglia Purger' = 'EABA6D'
-        'Duel Climax' = 'E76160'; 'Power Down' = 'EE827B'; 'Severed Tendon' = 'EE827B'; 'Offense Level Up' = 'EABA6D'
-        'Evolving Manual' = 'EBC556'; "Hunter's Mark" = 'E76160'
-        'Support Defense' = '8CD6EB'; 'Protection' = '8CD6EB'; 'Haste' = '8CD6EB'
-        'armor' = 'AAC4D2'; 'Disposal' = 'EE827B'; 'Sezionatura di Coniglio' = 'FFA15E'; 'Mang' = 'F9CA75'
-        'Precognition' = '8CD6EB'
-        'Blood Barrier' = 'E76160'; 'Bleed' = 'E76160'; 'Shin — The Red Gaze' = 'E76160'
-        'High Temperature Device' = 'FFA15E'; 'Vulnerable' = 'EE827B'; 'Weak' = 'EE827B'
-        'Attack Level Up' = 'EABA6D'; 'Defense Level Down' = 'EE827B'
-    }
-    $triggers = @{
-        'Next Turn Start' = '55D8EF'; 'When Valencina Enters' = '55D8EF'; 'After Clash' = 'A8E96D'
-        'At Each Subsequent Turn Start' = '55D8EF'; 'When Lucio Falls' = 'EE827B'
-        'On Use' = '55D8EF'; 'While Equipped' = '55D8EF'; 'On Hit' = 'A8E96D'; 'On Critical Hit' = 'B3F26E'
-        'On Hit After Spending Ammo' = 'A8E96D'
-        'Counter after Dodge' = 'A8E96D'; 'On Gain' = '55D8EF'
-        'On Dodge' = 'A8E96D'; 'After Attack' = 'A8E96D'; 'On Kill' = 'A8E96D'; 'On Killing the Game Target' = 'A8E96D'
-        'Battle Start' = '55D8EF'; 'On Entering a Scenario' = '55D8EF'; 'While Awakened' = '55D8EF'
-        'Turn Start' = '55D8EF'; 'Turn End' = '55D8EF'; 'Battle End' = '55D8EF'
-        'On Spending' = '55D8EF'; 'Drink' = '55D8EF'
-        'Assisted Dodge' = '55D8EF'; 'On Check' = '55D8EF'; 'On Successful Check' = 'A8E96D'
-        'On Critical' = 'B3F26E'; 'On Attack' = '55D8EF'; 'On Burst' = 'FFA15E'; 'When Hit' = 'EE827B'; 'At 0 HP' = 'EE827B'
-        'While Overheated' = 'E77167'; 'Disposal Only' = 'EE827B'
-        'When Targeted' = '55D8EF'
-        'On Clash' = '55D8EF'; 'Before Use' = '55D8EF'; 'On Clash Win' = 'A8E96D'; 'On Clash Loss' = 'EE827B'
-    }
-    $keywords = (($colors.Keys + @('Eye of Precognition - Overheat')) | Sort-Object Length -Descending |
-        ForEach-Object { [regex]::Escape($_) }) -join '|'
-    [regex]::Replace($Text, "(?im)^\[(?<trigger>[^\]\r\n]+)\]|^(?<stage>【[IV]+】)|\b(?<word>$keywords)\b", {
-        param($match)
-        $trigger = $match.Groups['trigger'].Value
-        if ($trigger) {
-            if (!$triggers.ContainsKey($trigger)) { throw "缺少触发标签色 $trigger" }
-            return "<color=#$($triggers[$trigger])>$($match.Value)</color>"
-        }
-        if ($match.Groups['stage'].Success) { return "<b><color=#EBCB91>$($match.Value)</color></b>" }
-        if ($match.Value -eq 'Eye of Precognition - Overheat') {
-            return '<color=#8CD6EB>Eye of Precognition</color><color=#E77167> - Overheat</color>'
-        }
-        return "<color=#$($colors[$match.Value])>$($match.Value)</color>"
-    })
-}
-
 function Add-ValennaTableLocalization([System.Collections.IDictionary]$Tables) {
     $lexicon = [ordered]@{
         'valenna.profession' = [ordered]@{ zh = '蜘蛛巢 拇指父辈'; en = 'House of Spiders · The Thumb Nursefather' }
@@ -394,10 +274,6 @@ function Add-ValennaTableLocalization([System.Collections.IDictionary]$Tables) {
                 $field.TarKey = $key
                 $parent[$fieldName] = $field
                 $source = $field.InputText
-                if ($fieldName -in 'Description', 'EffectDesc', 'Des', 'ItemEffectDes', 'OverrideDesc', 'Localization_Effct' -or
-                    ($tablePath.StartsWith('Trait/') -and $fieldName -eq 'Localization_Des')) {
-                    $english = Format-ValennaEnglishRule $english
-                }
             }
             $lexicon[$key] = [ordered]@{ zh = $source; en = $english }
         }

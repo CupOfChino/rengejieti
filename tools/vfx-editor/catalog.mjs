@@ -39,6 +39,15 @@ async function definitions(dir) {
   return configs;
 }
 
+export const assetStudio = repo => path.join(repo,'tools-external','AssetStudioCLI','AssetStudioModCLI_net472_win32_64','AssetStudioModCLI.exe');
+export async function gameLayout(root) {
+  if(!root)return '';
+  const data=path.join(root,'Depersonalization-Release_Data');
+  if(await isDir(path.join(data,'il2cpp_data')) &&
+    await fs.stat(path.join(root,'Depersonalization-Release.exe')).then(s=>s.isFile(),()=>false))return 'IL2CPP';
+  return await isDir(path.join(data,'Managed'))?'Mono':'';
+}
+
 export async function locate(repo) {
   const steamLocations = [...new Set([
     process.env['ProgramFiles(x86)'] && path.join(process.env['ProgramFiles(x86)'],'Steam'),
@@ -52,7 +61,7 @@ export async function locate(repo) {
   const gameCandidates = [process.env.DEPERSONAL_GAME, ...steamLocations.map(s=>path.join(s,'steamapps','common','Depersonalization'))];
   let game = null;
   for (const candidate of gameCandidates.filter(Boolean)) {
-    if (await isDir(path.join(candidate,'Depersonalization-Release_Data'))) {
+    if (await gameLayout(candidate)) {
       game = path.resolve(candidate);
       break;
     }
@@ -71,9 +80,9 @@ export async function locate(repo) {
 async function extractVanilla(paths, configs, temp) {
   if (!paths.game) return {files:[], note:'未找到游戏安装目录'};
   const packed = path.join(paths.game,'Depersonalization-Release_Data','resources.assets');
-  const exe = path.join(paths.repo,'tools-external','AssetStudioCLI','AssetStudioModCLI_net472_win32_64','AssetStudioModCLI.exe');
+  const exe = assetStudio(paths.repo);
   const stats = await Promise.all([fs.stat(packed),fs.stat(exe)]).catch(()=>null);
-  if (!stats) return {files:[], note:'找不到原版资源或仓库内的 AssetStudioCLI'};
+  if (!stats) return {files:[], note:'原版打包帧需要 resources.assets 和自备的 AssetStudioCLI，仍可使用自己的素材'};
   const names = new Set();
   for (const config of configs) {
     for (const anim of config.AnimationList) {

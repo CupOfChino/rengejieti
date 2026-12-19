@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "valenna.lucio.Buff.885334.Description",
         "SheetKey": "",
-        "InputText": "上限⁣5层⁤。每层使⁣速度+5⁤、所有判定⁣成功区间+2⁤、造成的⁣伤害+5%⁤、受到的⁣伤害-5%⁤。\n达到⁣3层⁤时，技能施加<color=#FFA15E>震颤</color>时额外施加⁣1层⁤。\n达到⁣5层⁤时，技能施加<color=#F35D50>燃烧</color>时额外施加⁣1层⁤。",
+        "InputText": "每层使速度+5，所有检定成功区间+2，造成的伤害+5%，受到的伤害-5%（至多5层）。\n达到3层时，技能施加[[buff:97264001]]<color=#FFA15E>震颤</color>时额外施加1层。\n达到5层时，技能施加[[buff:104]]<color=#F35D50>燃烧</color>时额外施加1层。",
         "Characteristic": null
       },
       "IconPathReference": {

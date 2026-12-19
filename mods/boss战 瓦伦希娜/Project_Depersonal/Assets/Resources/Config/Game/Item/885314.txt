@@ -12,15 +12,15 @@
         "Characteristic": null
       },
       "ItemDes": {
-        "TarKey": "",
+        "TarKey": "valenna.lucio.Item.885314.ItemDes",
         "SheetKey": "",
-        "InputText": "",
+        "InputText": "被杀死，就是作为教本的职责。",
         "Characteristic": null
       },
       "ItemEffectDes": {
         "TarKey": "valenna.lucio.Item.885314.Effects",
         "SheetKey": "",
-        "InputText": "<color=#55D8EF>[装备时]</color> 造成的⁣伤害-90%⁤。\n<color=#55D8EF>[使用时]</color> ⁣消耗1层充能⁤，恢复全部生命值。战斗中也可使用。",
+        "InputText": "<color=#55D8EF>[装备时]</color> 造成的伤害-90%。\n<color=#55D8EF>[使用时]</color> 消耗1点充能，恢复全部生命值（战斗中可用）。",
         "Characteristic": null
       },
       "IconPathReference": {
@@ -161,7 +161,7 @@
           "OverrideDesc": {
             "TarKey": "valenna.lucio.Item.885314.Use",
             "SheetKey": "",
-            "InputText": "<color=#55D8EF>[使用时]</color> ⁣消耗1层充能⁤，恢复全部生命值。战斗中也可使用。",
+            "InputText": "<color=#55D8EF>[使用时]</color> 消耗1点充能，恢复全部生命值（战斗中可用）。",
             "Characteristic": null
           },
           "IgnoreInfoDesc": false
@@ -182,7 +182,7 @@
         "OverrideDesc": {
           "TarKey": "valenna.lucio.Item.885314.Equipment",
           "SheetKey": "",
-          "InputText": "<color=#55D8EF>[装备时]</color> 造成的⁣伤害-90%⁤。",
+          "InputText": "<color=#55D8EF>[装备时]</color> 造成的伤害-90%。",
           "Characteristic": null
         },
         "Arrts": [],

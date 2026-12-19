@@ -16,7 +16,7 @@
       "Localization_Des": {
         "TarKey": "valenna.lucio.Trait.885323.Description",
         "SheetKey": "",
-        "InputText": "目标每有⁣1层<color=#E76160>决斗高潮</color>⁤，对其造成的⁣伤害+2%⁤，受到其⁣伤害-5%⁤，对其判定的⁣成功区间+2⁤。\n达到⁣2层⁤时，对其造成的⁣伤害+1⁤。\n达到⁣3层⁤时，对其行动获得⁣1颗奖励骰⁤。\n达到⁣4层⁤时，对其造成的伤害再⁣+1⁤。\n达到⁣5层⁤时，攻击命中后对其施加⁣3层<color=#EE827B>肌腱切断</color>⁤。",
+        "InputText": "目标每有1层[[buff:885331]]<color=#E76160>决斗高潮</color>，对其造成的伤害+2%，受到其伤害-5%，对其检定成功区间+2。\n达到2层时，对其造成的伤害+1点。\n达到3层时，对其行动获得1颗奖励骰。\n达到4层时，对其造成的伤害再+1点。\n<color=#A8E96D>[命中时]</color> 若目标的[[buff:885331]]<color=#E76160>决斗高潮</color>达到5层，施加3层[[buff:885332]]<color=#EE827B>肌腱切断</color>。",
         "Characteristic": null
       },
       "BuffsLink": [

@@ -1,161 +1,187 @@
-# 整理规则字段。物品故事、神话介绍、名称和语音字幕保持原文。
-function Format-ValennaRules([System.Collections.IDictionary]$Tables) {
-    $eyeId = [ValennaBattle.StrikeProfiles]::EyeChargeId
-    $overheatId = [ValennaBattle.StrikeProfiles]::EyeOverheatId
-    $styles = [ordered]@{
-        '不完善的预知眼·过热' = @{ Color = 'E77167'; Buff = [ValennaBattle.StrikeProfiles]::ImperfectEyeOverheatId }
-        '不完善的预知眼' = @{ Color = '8CD6EB'; Buff = [ValennaBattle.StrikeProfiles]::ImperfectEyeChargeId }
-        '瞬间的预知' = @{ Color = '77D1DC'; Buff = [ValennaBattle.StrikeProfiles]::MomentaryForesightId }
-        '预知眼·过热' = @{ Color = 'E77167'; Buff = $overheatId }
-        '震颤·灼热' = @{ Color = 'F35D50'; Buff = 885134 }
-        '灼热·震颤' = @{ Color = 'F35D50'; Buff = 885134 }
-        '震颤引爆' = @{ Color = 'FFA15E'; Buff = 885148 }
-        '加速的未来' = @{ Color = '77D1DC'; Buff = 885138 }
-        '狩猎目标' = @{ Color = 'E76160'; Buff = 885139 }
-        '狩猎时刻' = @{ Color = 'E76160' }
-        '伤害强化' = @{ Color = 'EABA6D'; Buff = 885153 }
-        '预知眼' = @{ Color = '8CD6EB'; Buff = $eyeId }
-        '呼吸法' = @{ Color = 'EBC556'; Buff = 885131 }
-        '加速弹' = @{ Color = '79CAD7'; Buff = 885137 }
-        '流血' = @{ Color = 'E76160'; Buff = 103 }
-        '鲜血屏障' = @{ Color = 'E76160'; Buff = 885431 }
-        '高温装置' = @{ Color = 'FFA15E'; Buff = 885432 }
-        '心——猩红视线' = @{ Color = 'E76160'; Buff = 885433 }
-        '虚弱' = @{ Color = 'EE827B'; Buff = 97264023 }
-        '易损' = @{ Color = 'EE827B'; Buff = 97264017 }
-        '防御等级降低' = @{ Color = 'EE827B'; Buff = 97264013 }
-        '燃烧' = @{ Color = 'F35D50'; Buff = [ValennaBattle.StrikeProfiles]::BurnId }
-        '烧伤' = @{ Color = 'F35D50'; Buff = [ValennaBattle.StrikeProfiles]::BurnId }
-        '震颤' = @{ Color = 'FFA15E'; Buff = 885132 }
-        '醉酒' = @{ Color = 'CBB1DD'; Buff = [ValennaBattle.StrikeProfiles]::DrunkId }
-        '昏迷' = @{ Color = 'D196C7'; Buff = [ValennaBattle.StrikeProfiles]::StunnedId }
-        '魅惑' = @{ Color = 'D196C7'; Buff = 113 }
-        '恐惧' = @{ Color = 'D196C7'; Buff = 128 }
-        '鲜血护盾' = @{ Color = 'E76160'; Buff = 885204 }
-        '束缚' = @{ Color = '8CD6EB'; Buff = 885205 }
-        '接待继续' = @{ Color = 'E76160'; Buff = 885206 }
-        '安瓿' = @{ Color = '77D1DC'; Buff = 885207 }
-        '家族肃清者' = @{ Color = 'EABA6D' }
-        '威力降低' = @{ Color = 'EE827B'; Buff = 885339 }
-        '决斗高潮' = @{ Color = 'E76160'; Buff = 885331 }
-        '肌腱切断' = @{ Color = 'EE827B'; Buff = 885332 }
-        '攻击等级提升' = @{ Color = 'EABA6D'; Buff = 885333 }
-        '逐渐完备的教材' = @{ Color = 'EBC556'; Buff = 885334 }
-        '援护防御' = @{ Color = '8CD6EB'; Buff = 885335 }
-        '迅捷' = @{ Color = '8CD6EB'; Buff = 885337 }
-        '「我将守护」' = @{ Color = '8CD6EB' }
-        '守护' = @{ Color = '8CD6EB'; Buff = 885336 }
-        '狩猎标记' = @{ Color = 'E76160' }
-        '护甲' = @{ Color = 'AAC4D2' }
-        '处置' = @{ Color = 'EE827B' }
-        '解兔' = @{ Color = 'FFA15E' }
-        '[预知]' = @{ Color = '8CD6EB' }
-        '「望」' = @{ Color = 'F9CA75'; Buff = [ValennaBattle.StrikeProfiles]::FocusId }
+# 一次生成同源的中英文规则与状态编号。技能配置直接使用这份结果。
+function New-ValennaRuleBook {
+    # 每行「时机~中文~英文」，无时机时省略首列。花括号按状态名精确引用，避免“望”误伤普通句子。
+    $timings = @{}
+    foreach ($line in @'
+55D8EF 战斗开始时 Battle Start
+55D8EF 回合开始时 Turn Start
+55D8EF 回合结束时 Turn End
+55D8EF 使用前 Before Use
+55D8EF 使用时 On Use
+55D8EF 装备时 On Equip
+55D8EF 进入剧本时 On Scenario Entry
+55D8EF 登场时 On Entry
+55D8EF 获得时 On Gain
+79CAD7 对抗时 On Clash
+79CAD7 检定时 On Check
+79CAD7 辅助闪避 Assisted Dodge
+FFA15E 攻击前 Before Attack
+FFA15E 反击时 On Counter
+FFA15E 引爆时 On Burst
+FFA15E 消耗时 On Spend
+A8E96D 对抗胜利 On Clash Win
+A8E96D 命中时 On Hit
+A8E96D 消耗加速弹并命中时 On Hit After Spending Ammo
+A8E96D 闪避成功时 On Successful Dodge
+A8E96D 击杀时 On Kill
+A8E96D 攻击后 After Attack
+A8E96D 对抗结束时 After Clash
+B3F26E 暴击命中时 On Critical Hit
+EE827B 对抗失败 On Clash Lose
+EE827B 受到攻击时 On Taking an Attack
+EE827B 受到致命伤害时 On Lethal Damage
+EE827B 卢西奥阵亡时 On Lucio's Death
+55D8EF 瓦伦希娜登场时 On Valencina's Entry
+BFA4EB 战斗结束时 Battle End
+'@ -split '\r?\n') {
+        $color,$zh,$en = $line -split ' ',3
+        $timings[$zh] = @("<color=#$color>[$zh]</color> ", "<color=#$color>[$en]</color> ")
     }
-
-    $keywords = ($styles.Keys | Sort-Object Length -Descending | ForEach-Object {
-        if ($_ -eq '守护') { '(?<!我将)守护' } else { [regex]::Escape($_) }
-    }) -join '|'
-    # 已经标记的段落整体保留，其它现存标签也不参与关键词匹配。
-    $markup = [regex]::new("(?is)<color\b[^>]*>.*?</color>|<[^>]+>|(?<keyword>$keywords)")
-    $keywordOnly = [regex]::new($keywords)
-    # 首尾标记只供旧版 UGUI 测量，适配不同面板宽度。先划分短语，再给里面的关键词上色。
-    $open = [string][char]0x2063
-    $close = [string][char]0x2064
-    $gap = '[\p{Zs}\t]*(?:\r?\n[\p{Zs}\t]*)?'
-    $number = '[0-9]+(?:[dD][0-9]+|\.[0-9]+)?(?:[-~～][0-9]+)?'
-    $stat = '精神值上限|最大生命值|(?:检定)?成功区间|震颤层数|[本每]段伤害|基础伤害|普通伤害|攻击伤害|伤害|速度|意志|体质|闪避|暴击率|隐匿|远程攻击|斗殴|运动|力量|能工巧匠|侦察|感知|交涉'
-    $unit = "点(?:的?(?:爆炸|额外|普通)?伤害|(?:理智|精神|生命)值?|充能)?|层(?:${gap}(?:\[加速的未来\]|$keywords|充能))?|颗(?:${gap}(?:奖励骰|惩罚骰))?|发(?:${gap}加速弹)?|个行动轮|小时|回合|精神值|理智值|资金|支|瓶|次(?:${gap}射击暗骰)?|倍|面|段|[%％](?:${gap}伤害)?"
-    $groups = [regex]::new("<[^>]+>|(?<phrase>第${gap}[0-9、]+${gap}段|(?:充能上限|至少)${gap}${number}层|(?:恢复|损失|消耗)${gap}${number}层充能|最多储存${gap}${number}发|(?:最低降至|速度高于)${gap}$number|(?:$stat)${gap}[+＋−-]${gap}$number(?:[%％])?|[+＋−-]?${number}${gap}(?:$unit)|[+＋−-]$number|[0-9]+[dD][0-9]+)")
-    $timingColors = @{
-        '[下回合开始时]' = '55D8EF'; '[瓦伦希娜登场时]' = '55D8EF'; '[对抗后]' = 'A8E96D'
-        '[此后每回合开始时]' = '55D8EF'; '[卢西奥阵亡时]' = 'EE827B'
-        '[使用时]' = '55D8EF'; '[装备时]' = '55D8EF'; '[命中时]' = 'A8E96D'; '[暴击命中时]' = 'B3F26E'
-        '[消耗加速弹并命中时]' = 'A8E96D'
-        '[闪避成功后反击]' = 'A8E96D'; '[获得时]' = '55D8EF'
-        '[闪避成功时]' = 'A8E96D'; '[攻击后]' = 'A8E96D'; '[击杀时]' = 'A8E96D'; '[回合开始]' = '55D8EF'
-        '[战斗开始时]' = '55D8EF'; '[进入剧本时]' = '55D8EF'; '[击杀猎物时]' = 'A8E96D'; '[苏醒时]' = '55D8EF'
-        '[苏醒期间]' = '55D8EF'; '[回合开始时]' = '55D8EF'; '[行动轮结束时]' = '55D8EF'; '[回合结束时]' = '55D8EF'; '[战斗结束时]' = '55D8EF'
-        '[消耗时]' = '55D8EF'; '[饮用时]' = '55D8EF'; '[辅助闪避]' = '55D8EF'
-        '[检定时]' = '55D8EF'; '[检定成功时]' = 'A8E96D'; '[暴击时]' = 'B3F26E'; '[攻击时]' = '55D8EF'
-        '[引爆时]' = 'FFA15E'; '[受击时]' = 'EE827B'; '[过热期间]' = 'E77167'; '[生命值归0时]' = 'EE827B'
-        '[被指定为攻击目标时]' = '55D8EF'
-        '[对抗时]' = '55D8EF'; '[使用前]' = '55D8EF'
-        '[处置专属]' = 'EE827B'; '[对抗结束后]' = '55D8EF'; '[对抗胜利]' = 'A8E96D'; '[对抗失败]' = 'EE827B'
-        '战斗中进行对抗时' = '55D8EF'; '对抗失败时' = 'EE827B'
+    # 公共状态使用框架编号。末段专用望、卢西奥援护、两种决斗和两种猎物必须指向各自的实际说明。
+    $terms = @{}
+    foreach ($line in @'
+104 F35D50 燃烧 Burn
+103 E76160 流血 Bleed
+97264001 FFA15E 震颤 Tremor
+97264002 F35D50 震颤·灼热 Tremor - Scorch
+97264003 FFA15E 震颤引爆 Tremor Burst
+97264004 EABA6D 攻击强化 Attack Up
+97264005 8CD6EB 守护 Protection
+97264006 EABA6D 攻击等级提升 Offense Level Up
+97264007 8CD6EB 迅捷 Haste
+97264008 8CD6EB 束缚 Bind
+97264009 EE827B 威力降低 Power Down
+97264010 EBC556 呼吸法 Poise
+97264013 EE827B 防御等级降低 Defense Level Down
+97264017 EE827B 易损 Fragile
+97264018 F9CA75 望 Mang
+97264023 EE827B 虚弱 Feeble
+0 AAC4D2 护甲 Armor
+101 D196C7 昏迷 Stun
+113 D196C7 魅惑 Charm
+128 D196C7 恐惧 Fear
+885135 8CD6EB 预知眼 Eye of Precognition
+885136 E77167 预知眼·过热 Eye of Precognition - Overheat
+885137 79CAD7 加速弹 Acceleration Round
+885138 77D1DC 加速的未来 Accelerating Future
+885139 E76160 狩猎目标 Game Target
+885140 DCA56A 心——瓦伦希娜 Shin (心) - Valencina
+885150 CBB1DD 醉酒 Drunk
+97264018 F9CA75 末段望 Mang
+885158 77D1DC 瞬间的预知 Momentary Foresight
+885159 8CD6EB 不完善的预知眼 Imperfect Eye of Precognition
+885160 E77167 不完善的预知眼·过热 Imperfect Eye of Precognition - Overheat
+885204 E76160 鲜血护盾 Blood Shield
+885208 E76160 首领猎物 Game Target
+885331 E76160 决斗高潮 Duel Climax
+885332 EE827B 肌腱切断 Severed Tendon
+885334 EBC556 逐渐完备的教材 Evolving Manual
+885335 8CD6EB 援护防御 Support Defense
+885338 E76160 首领决斗 Duel Climax
+885431 E76160 鲜血屏障 Blood Barrier
+885432 FFA15E 高温装置 High Temperature Device
+885433 E76160 心——猩红视线 Shin — The Red Gaze
+'@ -split '\r?\n') {
+        $id,$color,$term,$en = $line -split ' ',4
+        $zh = switch ($term) {
+            '末段望' { '望' }
+            '首领猎物' { '狩猎目标' }
+            '首领决斗' { '决斗高潮' }
+            default { $term }
+        }
+        $icon = if ($id -ne '0') { "[[buff:$id]]" } else { '' }
+        $terms[$term] = @("$icon<color=#$color>$zh</color>", "$icon<color=#$color>$en</color>")
     }
-    $timingPattern = '(?m)^(?:' + (($timingColors.Keys | ForEach-Object { [regex]::Escape($_) }) -join '|') + ')'
-    $stats = @{ RuleFields = 0; StyledFields = 0; BuffLinks = 0 }
+    $terms['引爆震颤'] = @('[[buff:97264003]]引爆<color=#FFA15E>震颤</color>', $terms['震颤引爆'][1])
+    $rules = @{}
+    . (Join-Path $PSScriptRoot 'rules_skills.ps1')
+    . (Join-Path $PSScriptRoot 'rules_traits.ps1')
+    . (Join-Path $PSScriptRoot 'rules_items.ps1')
 
-    foreach ($entry in $Tables.GetEnumerator()) {
-        $row = $entry.Value.Data.value
-        if ($row -isnot [System.Collections.IDictionary]) { continue }
-        $category = [IO.Path]::GetFileName([IO.Path]::GetDirectoryName($entry.Key))
-        $fields = @(switch ($category) {
-            'BattleSkill' { $row.Description; $row.EffectDesc }
-            'Item' {
-                $row.ItemEffectDes
-                $row.EquipmentConfigData.OverrideDesc
-                foreach ($use in $row.ConfigData) { $use.OverrideDesc }
-            }
-            'MythicalItem' { $row.Localization_Effct }
-            'Buff' { $row.Des }
-            'Trait' { $row.Localization_Des }
-        })
-        $seenBuffs = [Collections.Generic.HashSet[int]]::new()
+    $book = @{}
+    foreach ($key in $rules.Keys) {
         $links = [Collections.Generic.List[int]]::new()
-        foreach ($id in $row.BuffsLink) { if ($seenBuffs.Add([int]$id)) { $links.Add([int]$id) } }
-
-        foreach ($field in $fields) {
-            if ($field -isnot [System.Collections.IDictionary] -or
-                [string]::IsNullOrWhiteSpace($field.InputText)) { continue }
-            $stats.RuleFields++
-            $plain = [regex]::Replace([string]$field.InputText, '<[^>]+>', '')
-            if ($row.Contains('BuffsLink')) {
-                foreach ($match in $keywordOnly.Matches($plain)) {
-                    $id = $styles[$match.Value].Buff
-                    if ($entry.Key -match '8854\d\d(?:\.txt)?$') {
-                        if ($match.Value -eq '「望」') { continue }
-                        if ($match.Value -eq '束缚') { $id = 97264008 }
-                        if ($match.Value -eq '攻击等级提升') { $id = 97264006 }
-                    }
-                    if ($id -eq 885331 -and $category -eq 'Trait' -and $row.Id -eq 885222) { $id = 885338 }
-                    if ($id -and $seenBuffs.Add([int]$id)) {
-                        $links.Add([int]$id)
-                        $stats.BuffLinks++
-                    }
-                }
-            }
-            # 退役技能从现有表读取；新表可能已经排版，旧表则仍带 U+2060。
-            if ($field.InputText.Contains($open)) { continue }
-            $source = $field.InputText.Replace([string][char]0x2060, '')
-            $formatted = [regex]::Replace($source, '(?<=[\p{IsCJKUnifiedIdeographs}]) +(?=[+＋−-]?[0-9])', '')
-            $formatted = $groups.Replace($formatted, {
-                param($match)
-                if (!$match.Groups['phrase'].Success) { return $match.Value }
-                return $open + ($match.Value -replace '\s', '') + $close
-            })
-            $formatted = [regex]::Replace($formatted, $timingPattern, {
-                param($match)
-                "<color=#$($timingColors[$match.Value])>$($match.Value)</color>"
-            })
-            $formatted = $markup.Replace($formatted, {
-                param($match)
-                if (!$match.Groups['keyword'].Success) { return $match.Value }
-                $word = $match.Value
-                $style = $styles[$word]
-                if ($word -eq '预知眼·过热') { return "<color=#8CD6EB>预知眼</color><color=#$($style.Color)>·过热</color>" }
-                return "<color=#$($style.Color)>$word</color>"
-            })
-            if ($category -in 'BattleSkill','Trait') {
-                $formatted = [regex]::Replace($formatted, "(?m)(?<=^$open)第[0-9、]+段", '<b><color=#EBCB91>$0</color></b>')
-            }
-            if (![string]::Equals($formatted, $field.InputText, [StringComparison]::Ordinal)) {
-                $field.InputText = $formatted
-                $stats.StyledFields++
+        $rows = @([Collections.Generic.List[string]]::new(), [Collections.Generic.List[string]]::new())
+        foreach ($line in $rules[$key] -split '\r?\n') {
+            if (!$line.Trim()) { continue }
+            $parts = $line.Trim().Split('~')
+            $tag = @('','')
+            if ($parts.Count -eq 3) {
+                $tag = $timings[$parts[0]]
+                if (!$tag) { throw "未知时机 $key / $line" }
+            } elseif ($parts.Count -ne 2) { throw "双语规则不完整 $key / $line" }
+            for ($lang=0; $lang -lt 2; $lang++) {
+                $text = [regex]::Replace($parts[$parts.Count-2+$lang], '\{([^{}]+)\}', {
+                    param($match)
+                    $word = $match.Groups[1].Value
+                    if (!$terms.Contains($word)) { throw "未知状态 $key / $word" }
+                    $terms[$word][$lang]
+                })
+                if (!$text.Trim()) { throw "规则为空 $key / $line" }
+                $rows[$lang].Add($tag[$lang] + $text)
             }
         }
-        if ($row.Contains('BuffsLink')) { $row.BuffsLink = $links.ToArray() }
+        $zh = $rows[0] -join "`n"
+        $en = $rows[1] -join "`n"
+        $icons = '\[\[buff:(\d+)\]\]'
+        $a = @([regex]::Matches($zh,$icons) | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+        $b = @([regex]::Matches($en,$icons) | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+        if (($a -join ',') -ne ($b -join ',')) { throw "中英文词条不一致 $key" }
+        foreach ($hit in [regex]::Matches($zh,$icons)) {
+            $link = [int]$hit.Groups[1].Value
+            # 公共望图标相同，但框架通用说明是奖励骰。瓦伦希娜链接末段专属状态，向导在技能内列出本招实际加成。
+            if ($link -eq 97264018) {
+                if ($key -in 'BattleSkill/885404','BattleSkill/885405') { continue }
+                $link = 885154
+            }
+            if (!$links.Contains($link)) { $links.Add($link) }
+        }
+        $book[$key] = @{ Zh = $zh; En = $en; Links = $links.ToArray() }
+    }
+    return $book
+}
+
+# 在分配 TarKey 后统一填写正文、物品别名及词条链接。风味原文由主入口最后追加。
+function Format-ValennaRules([System.Collections.IDictionary]$Tables, [System.Collections.IDictionary]$Lexicon,
+                             [System.Collections.IDictionary]$Book = (New-ValennaRuleBook)) {
+    $stats = @{ RuleFields = 0; StyledFields = 0; BuffLinks = 0 }
+    function Set-RuleField($field, [string]$key) {
+        $ref = $field.TarKey
+        $rule = $Book[$key]
+        if (!$ref -or !$Lexicon.Contains($ref) -or !$rule) { throw "规则字段或词条缺失 $key / $ref" }
+        foreach ($link in $rule.Links) {
+            if (!$links.Contains($link)) { $links.Add($link) }
+        }
+        $stats.RuleFields++
+        if ($field.InputText -cne $rule.Zh -or $Lexicon[$ref].en -cne $rule.En) { $stats.StyledFields++ }
+        $field.InputText = $rule.Zh
+        $Lexicon[$ref].zh = $rule.Zh
+        $Lexicon[$ref].en = $rule.En
+    }
+
+    foreach ($entry in $Tables.GetEnumerator()) {
+        if ($entry.Key -notmatch '/Game/(Trait|Buff|Item|MythicalItem|BattleSkill)/(885\d{3})\.txt$') { continue }
+        $kind = $Matches[1]
+        $number = $Matches[2]
+        $row = $entry.Value.Data.value
+        $links = [Collections.Generic.List[int]]::new()
+        switch ($kind) {
+            'Trait' { Set-RuleField $row.Localization_Des "Trait/$number" }
+            'Buff' { Set-RuleField $row.Des "Buff/$number" }
+            'BattleSkill' { Set-RuleField $row.Description "BattleSkill/$number" }
+            'MythicalItem' { Set-RuleField $row.Localization_Effct "MythicalItem/$number" }
+            'Item' {
+                Set-RuleField $row.ItemEffectDes "Item/$number"
+                Set-RuleField $row.EquipmentConfigData.OverrideDesc "Equip/$number"
+                if ($Book["Use/$number"]) { Set-RuleField $row.ConfigData[0].OverrideDesc "Use/$number" }
+            }
+        }
+        if ($row.Contains('BuffsLink')) {
+            # 武器的附带效果仍可从向导的技能页查阅。
+            if ($kind -eq 'BattleSkill' -and [int]$number -in 885401..885405) { $links.Add(885432) }
+            $stats.BuffLinks += $links.Count
+            $row.BuffsLink = $links.ToArray()
+        }
     }
     return $stats
 }

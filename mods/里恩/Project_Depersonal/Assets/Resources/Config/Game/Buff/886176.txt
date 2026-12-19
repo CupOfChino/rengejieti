@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "rien.partner.886176.Des",
         "SheetKey": "",
-        "InputText": "大剑｜力量＋斗殴联合检定｜1d8\n<color=#FFA15E>[攻击前]</color> 伤害+10%。\n<color=#A8E96D>[命中时]</color> 下回合对目标施加1层[[buff:97264017]]<color=#EE827B>易损</color>。\n<color=#B48559><i>「这样又大又重的剑，其重心是最为重要的。」\n「适当利用它的重量为佳。」\n「我还记得从五层楼上跳下来，用它去暗杀1阶收尾人的时候。」</i></color>",
+        "InputText": "大剑｜力量＋斗殴联合检定｜1d8\n<color=#FFA15E>[攻击前]</color> 本段伤害+10%。\n<color=#A8E96D>[命中时]</color> 下回合施加1层[[buff:97264017]]<color=#EE827B>易损</color>。\n\n<color=#B48559><i>「这样又大又重的剑，其重心是最为重要的。」\n「适当利用它的重量为佳。」\n「我还记得从五层楼上跳下来，用它去暗杀1阶收尾人的时候。」</i></color>",
         "Characteristic": null
       },
       "IconPathReference": {

@@ -16,7 +16,7 @@
       "Localization_Des": {
         "TarKey": "valenna.lucio.Trait.885322.Description",
         "SheetKey": "",
-        "InputText": "<color=#55D8EF>[对抗结束后]</color> 对参与对抗的敌人施加⁣1层<color=#E76160>决斗高潮</color>⁤，最多⁣5层⁤。\n<color=#A8E96D>[命中时]</color> 对目标施加⁣1层<color=#E76160>决斗高潮</color>⁤。每次使用技能，对同一目标限⁣1次⁤。",
+        "InputText": "<color=#A8E96D>[对抗结束时]</color> 对参与对抗的敌人施加1层[[buff:885331]]<color=#E76160>决斗高潮</color>。\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:885331]]<color=#E76160>决斗高潮</color>（每次使用技能对同一目标至多1次）。",
         "Characteristic": null
       },
       "BuffsLink": [

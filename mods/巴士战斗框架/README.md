@@ -1,81 +1,97 @@
 # 巴士战斗框架
 
-## 4.0.1 工坊版
+给《人格解体》角色与战斗模组提供的**通用战斗规则、UI、演出底座与特效工具集**。
 
-Windows 单机版使用游戏内置加载器。订阅巴士战斗框架，在游戏内启用后重启游戏即可。框架可独立使用，无需手动安装外置前置。其他角色和功能请分别订阅、启用。若启动异常，请先检查是否同时加载了同名测试包，再查看本次 `Player.log` 的 `BusWorkshop` 记录。游戏代码更新后若提示版本不匹配，请等待兼容更新。
+- [Steam 工坊条目 3854908953](https://steamcommunity.com/sharedfiles/filedetails/?id=3854908953)
+- [Git 项目与源码](https://github.com/CupOfChino/rengejieti/tree/master/mods/%E5%B7%B4%E5%A3%AB%E6%88%98%E6%96%97%E6%A1%86%E6%9E%B6)
+- 当前基线：**《人格解体》4.0.1（Windows 单机，官方内置加载器）** · 业务接口版本 `0.3.2`
 
-里恩完整拆火功能还需多行动槽。战前原声按需读取同一 Steam 库里玩家已安装的《边狱巴士》。瓦伦希娜需要同时订阅自定义心和自定义播放战斗背景和 BGM。仅使用伙伴时多行动槽可选，完整接待和直接接待均需[多行动槽 3813306323](https://steamcommunity.com/sharedfiles/filedetails/?id=3813306323)。玩家不需要编辑器或解包工具，作者读取原版打包帧时请自备解包工具。
+---
 
-开发仓库中的构建和测试入口见 `IL2CPP/Workshop/README.md`。以下内容仅用于旧版开发参考。
+## 一眼看懂：按身份从这里开始
 
-## 旧版 0.2.1
+| 你的身份 | 你想做什么 | 直接看这里 |
+| --- | --- | --- |
+| **普通玩家** | 订阅并游玩依赖本框架的角色或功能模组 | [玩家安装（4.0.1 工坊版）](#玩家安装401-工坊版) |
+| **角色/剧情作者** | 使用 27 种通用状态、双语技能描述、特效与音轨编辑器 | [快速上手：按场景选择用法](#快速上手按场景选择用法) · [完整版接入指南](完整版接入指南.md) |
+| **C# 插件作者** | 查阅框架提供的规则、UI、分镜与大演出 API | [作者接口手册](接口手册.md) · `examples/` |
+| **仓库维护者 / AI** | 适配官方热更、重新打包七项工坊条目、联调排错 | 仓库内 `AI协作文档.md` 与 `IL2CPP/Workshop/README.md` |
 
-给《人格解体》角色模组作者的独立前置。使用游戏自身的程序集、BepInEx 和 Harmony。无需订阅自定义背景、自定义心、瓦伦希娜、里恩或多行动槽。默认不占用任何伙伴或技能。检测到兼容的多行动槽接口时可为额外槽显示警告和锁定已选手牌。
+---
 
-[工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3854908953) · [Git 项目与源码](https://github.com/CupOfChino/rengejieti/tree/master/mods/%E5%B7%B4%E5%A3%AB%E6%88%98%E6%96%97%E6%A1%86%E6%9E%B6) · [必需的插件支持](https://steamcommunity.com/sharedfiles/filedetails/?id=2925170762)
+## 玩家安装（4.0.1 工坊版）
 
-## 战斗规则接入
+1. **订阅并启用**：在创意工坊订阅本框架（`3854908953`）与想玩的角色/功能模组，在游戏内启用后**重启游戏**即可。
+2. **无需外置前置**：4.0.1 Windows 单机版直接使用游戏官方内置加载器，**不需要**手动安装 BepInEx 或旧版外置加载器。
+3. **常见配套关系**：
+   - 框架本身可独立启用，默认不占用任何伙伴或技能。
+   - **多行动槽**（`3813306323`）、**可视化攻击目标**（`3801731500`）、**自定义心**（`3801085814`）、**自定义播放战斗背景和 BGM**（`3810876729`）均以本框架为基础，按需分别订阅启用。
+   - **里恩**（`3856165907`）可单独搭配框架使用，完整拆火功能另需多行动槽；战前原声按需读取同一 Steam 库中玩家已安装的《边狱巴士》，未安装时仍保留对白。
+   - **瓦伦希娜**（`3845388588`）需同时启用自定义心、自定义播放战斗背景和 BGM；仅用伙伴时多行动槽可选，完整接待与直接接待均需[多行动槽 3813306323](https://steamcommunity.com/sharedfiles/filedetails/?id=3813306323)。
+4. **启动排错**：
+   - 请勿把旧版手动安装的同名测试包、残留 `winhttp.dll` 或旧外置加载器与 4.0.1 工坊版混装。
+   - 如启动异常，先查看本次 `Player.log` 中的 `BusWorkshop` 记录；若官方游戏代码热更后提示版本不匹配，请等待框架兼容更新。
+   - 普通玩家**不需要**特效编辑器或任何解包工具。
 
-[作者接口手册](接口手册.md)列出 27 种状态、下回合预告、援护、职业标签及特质回调。[援护与特质示例](examples/SupportExample.cs)展示如何绑定技能和开启双栏阅读。流血与烧伤直接使用人格解体的流血 103 和燃烧 104。
+---
 
-0.2.1 起，普通攻击默认把攻击强化、等级差和易损相加。角色额外加值可在注册时填入 `BusProfile.DamageBonus`，见[可编译示例](examples/AdvancedRules.cs)。呼吸法暴击单独结算。
+## 框架能做什么
 
-## 选择编辑器
+| 模块 | 核心能力 | 详细说明 |
+| --- | --- | --- |
+| **战斗状态与规则** | 27 种独立状态（震颤/灼热/引爆与混乱条、呼吸法、破裂、沉沦、充能、业、望、攻击/防御等级、拼点威力、虚弱/忍耐/破绽、援护防御等；复用原版流血 103 / 燃烧 104）、普通攻击伤害统一加算、援护防御（含连招分段重判）、下回合状态预告、预知补闪避、对抗失败追击、教本与防御骰减伤、状态影响量回调 | [接口手册](接口手册.md) · [SupportExample.cs](examples/SupportExample.cs) · [AdvancedRules.cs](examples/AdvancedRules.cs) |
+| **战斗 UI 与手牌** | 技能与特质警戒等级（0–3 级感叹号与警戒带）、技能框染色、自定义特质徽标、可控角色手牌抽牌（含变体等权抽取与自定义选牌）、行内图标排版（`[[stage:...]]` / `[[buff:...]]`）、固定双栏特质阅读页、伙伴固定神话物品锁定、战斗待命镜头滚轮缩放与拖动、职业标签与特质事件回调 | [接口手册](接口手册.md) · [巴士风技能描述](巴士风技能描述.md) |
+| **2D 招式与大演出** | 通用招式位移/图层/命中回调播放器（`CombatClip` / `CombatMotion`）；全屏与场景大演出套件（`BusCinema`、`CinemaPlates` 三种开场纹章与四角锁链/雾带、`CinemaBoard` 关键帧/稀疏序列帧/剪影/插镜、`CinemaTrack` 短片映射、`SceneMotion` 场景漂移与纵向滚动、`SceneLyrics` 同步歌词、`BattleScore` / `BattleArrangement` BGM 切段与原唱/伴奏切换） | [接口手册](接口手册.md) · [ExamplePartner.cs](examples/ExamplePartner.cs) · [CinemaExample.cs](examples/CinemaExample.cs) |
+| **特效与音轨编辑器** | 离线浏览器预览页 + Node.js 完整版编辑器（工程引导、动作/镜头/命中轨、语音音效与随机组、Agent 逐帧截图自查） | [特效编辑器.html](特效编辑器.html) · [完整版接入指南](完整版接入指南.md) · [Agent制作特效](Agent制作特效.md) |
 
-**离线版只供预览。** [特效编辑器.html](特效编辑器.html) 可以试画面、调位移和保存本地视觉工程。真正配置语音和音效，须用完整版接入《人格解体》的游戏路径及自己的角色模组目录。
+---
 
-**完整版**含我们制作角色时使用的编辑器、素材扫描、动作分镜、镜头、音轨、逐帧检查和联机预览代码。请先看 [给作者和 AI 的接入指南](完整版接入指南.md)，复制 tools 后让 AI 填 [作者配置.json](tools/作者配置.json)，再双击 [打开特效编辑器.cmd](tools/打开特效编辑器.cmd)。音轨写入你指定的角色工程，角色插件还须读取它。包内不含其他角色的素材库。
+## 快速上手：按场景选择用法
 
-[按需接入的预知、追击和防御骰示例](examples/AdvancedRules.cs) · [可编译的伙伴示例](examples/ExamplePartner.cs) · [越身示例工程](examples/cross.vfx.json) · [接口与重写示例](接口手册.md) · [巴士风技能描述与双语范例](巴士风技能描述.md) · [给 Agent 的制作指南](Agent制作特效.md)
+### 1. 只使用通用状态、图标与巴士风描述（无需写 C#）
 
-## 先试一个效果
+- 只要启用本框架，就可以在自己模组的配置表或文案中直接引用框架的 27 种独立状态编号 `97264001–97264027`（流血 103、燃烧 104 直接用原版）。
+- 文案里可用 `[[stage:I]]`～`[[stage:V]]`、`[[stage:IX]]` 和 `[[buff:97264001]]震颤` 自动渲染行内图标。写法规范与双语范例见 [巴士风技能描述.md](巴士风技能描述.md)。
 
-1. 用 Chrome 或 Edge 打开 `特效编辑器.html`。自带「渡光 · 越身」示例。空格播放，方向键逐帧。第 11 帧有一次命中，第 12 帧回身，第 23 帧瞬移归位。
-2. 点「人物位移」选择第 12 帧，把路程从 1.34 改为 1.15。看越身距离缩短。切到「右侧出招」再看一次。
-3. 选「主弧」，把锚定从出招方改到目标，观察跟随变化。切回出招方后保存工程。整个过程在浏览器本地完成，不需要 Node 或额外插件。
+### 2. 制作技能特效、位移分镜与音轨
 
-## 在角色模组接入
+- **先试用离线预览版**：用 Chrome 或 Edge 直接打开 [特效编辑器.html](特效编辑器.html)（自带「渡光 · 越身」示例，空格播放、方向键逐帧）。可试调位移、锚点与命中轨并保存 `.vfx.json`，但**不能连接游戏或保存真实音轨**。
+- **真正配置语音和音效用完整版**：先读 [完整版接入指南.md](完整版接入指南.md)，将框架中的 `tools` 复制到自己的可写工作目录，安装 Node.js 20+ 后双击工作副本中的 [打开特效编辑器.cmd](tools/打开特效编辑器.cmd)，在「工程设置」中核对《人格解体》路径、选择自己的角色工程并勾选技能。
+- **让 AI 协助出招或自查**：参考 [Agent制作特效.md](Agent制作特效.md) 与 [tools/vfx-editor/Agent自查指南.md](tools/vfx-editor/Agent自查指南.md)。作者如需读取游戏原版打包帧，请按指南自备解包工具。
 
-先让游戏的插件加载器和本框架都正常加载。框架的运行文件为 `plugins/BusCombat.dll`、`Project_Depersonal` 和 `resource/status/tremor.ogg`。不要把 DLL 或状态表再复制一份到每个角色包。开发时给角色的编译命令追加对框架 DLL 的引用。这里假定你的构建脚本已有游戏与 BepInEx 引用。
+### 3. 编写 C# 代码接入框架 API（注意 4.0.1 与旧版边界）
 
-```powershell
-$cscArgs += "-r:$RepoRoot\mods\巴士战斗框架\plugins\BusCombat.dll"
-```
+全部公开 C# 接口定义见 [接口手册.md](接口手册.md)，可编译示例见 [ExamplePartner.cs](examples/ExamplePartner.cs)、[SupportExample.cs](examples/SupportExample.cs)、[AdvancedRules.cs](examples/AdvancedRules.cs)、[CinemaExample.cs](examples/CinemaExample.cs) 与 [cross.vfx.json](examples/cross.vfx.json)。
 
-将 [ExamplePartner.cs](examples/ExamplePartner.cs) 放进你的源码目录，将 [cross.vfx.json](examples/cross.vfx.json) 复制到自己模组的 `resource`。在现有的插件类上声明依赖，在初始化时注册一次。下面的大写编号变量由你的角色表、特质表和技能表提供。用自己的插件 GUID 作为所有者。
+- **4.0.1 官方内置加载器（现行版本）**：
+  - 4.0.1 游戏运行在 IL2CPP + HybridCLR 之上，**不再加载旧版 `plugins/*.dll`**。
+  - 框架内的共享回调与模块清单目前由 `IL2CPP/Workshop/Build-Workshop.ps1` 统一采集并生成各条目的 `Bus/` 运行件（含 `mod.json`、入口标记 DLL、代码与哈希校验）。
+  - 仓库内受管模组的新增或改动需交由框架构建流程统一重建；如需在 4.0.1 下独立接入新 C# 业务模组，请先查阅开发仓库的 `IL2CPP/Workshop/README.md` 与 `IL2CPP/README.md` 了解宿主契约与构建要求。
+- **旧版 Mono / BepInEx 5（历史对照）**：
+  - 仅用于旧版《人格解体》+ [插件支持 2925170762](https://steamcommunity.com/sharedfiles/filedetails/?id=2925170762) 环境或离线接口对照。
+  - 编译时引用 `plugins/BusCombat.dll`，在插件类上声明 `[BepInDependency(BusPlugin.Id, BusPlugin.Version)]`（或在旧版写 `"0.2.1"`），初始化时调用 `BusApi.Register`，卸载时 `Dispose()`。
+  - 仓库内旧版编译入口为 PowerShell 7 运行 `./tools/build.ps1`（支持 `-Managed`、`-Core`、`-Sdk`、`-Tests`）。不要将框架 DLL 或状态表复制进角色包。
 
-```csharp
-using System.IO;
-using BepInEx;
-using BusCombat;
-using Game;
+---
 
-[BepInPlugin("example.author.partner", "示例伙伴", "1.0.0")]
-[BepInDependency(BusPlugin.Id, "0.2.1")]
-public sealed class PartnerPlugin : BaseUnityPlugin
-{
-    private ExamplePartner partner;
+## 兼容编号与边界约定
 
-    private void Awake()
-    {
-        string root = Directory.GetParent(Path.GetDirectoryName(Info.Location)).FullName;
-        partner = new ExamplePartner(Info.Metadata.GUID, root, ROLE_ID, TRAIT_ID,
-            COMMON_SKILL_ID, STRONG_SKILL_ID, FINAL_SKILL_ID);
-    }
+- **独立号段**：本框架固定占用状态 `97264001–97264027`、`bus97264_` 资源前缀和 `bus97264.` 本地化键。作者新增内容请避开此号段。
+- **冲突保护**：调用 `BusApi.Register` 时若发现同类 ID 冲突，会拒绝整份新配置并保持先注册方不变。
+- **不强迁旧数据**：框架不会迁移旧存档、修改其他模组既有 Buff 或自动合并不同来源的混乱进度；同一招请选用一套状态体系。
+- **编辑器边界**：通用 `.vfx.json` 由 `CombatClip.Read` 读取，支持位移轨、游戏动作键、前后景、内嵌 PNG/JPEG 序列与命中轨（脚边/身体/头顶锚点）。专属镜头、Spine、声音播放、特殊挂点与角色私人逻辑需在角色插件侧另行对接。
 
-    private void OnDestroy() => partner?.Dispose();
-}
-```
+---
 
-把示例中的 `await partner.Play(actor, target, cancel)` 接在自己技能的演出入口。若无需自定义撤销，可传 `CancellationToken.None`。示例按第一个命中点施加 4 层震颤并引爆一次，不替原生技能扣血。请先确认技能本身有没有相同的状态事件，以免重复施加。只想显示状态的作者可直接在表里按编号引用，或用 `BattleStatus.Grant`，无需注册手牌。
+## 文档导航
 
-## 兼容和发布
-
-- 本版使用独立的 `97264001–97264027`、`bus97264_` 图标和 `bus97264.` 文本键。请在自己的表中为新内容选择另一段。注册时发现同类 ID 冲突会拒绝整份新配置，先注册的作者保持不变。
-- 已发布角色继续使用它们原来的状态和前置。本框架不会迁移旧存档、修改旧 Buff 或自动合并两个来源的混乱进度。请为同一招选择一套状态接口。两种不同编号的增益同时施加时，各自按独立来源生效。
-- 工坊仅要求插件支持这个前置。示例和测试默认不会加载。接口插件可用性以你自己的游戏环境为准。
-- 从 Git 项目源码编译用 PowerShell 7 运行 `./tools/build.ps1`。可传 `-Managed`、`-Core`、`-Sdk` 覆盖路径，SDK 根须包含 dotnet.exe 与 sdk/8.0.425。加 `-Tests` 会额外编译示例和后台验证插件到 temp。发布包请排除 temp 和 tests。
-
-## 目前的边界
-
-编辑器支持静态角色参考图、位移轨、游戏动作键、前后景、PNG/JPEG 序列、命中轨和单帧导出。参考图只用于摆位，真实姿势由角色的模型动画表提供。内嵌图片的通用图层可直接播放。原工程的专属镜头、Spine、声音、特殊骨骼锚点和角色私人逻辑需另接。请保留原工程，在副本中调试。
+| 文档 | 内容 | 位置 |
+| --- | --- | --- |
+| [接口手册.md](接口手册.md) | 全部 C# 公开接口：注册、手牌、27 状态、伤害加算、援护、进阶规则、位移、大演出与音画 | 工坊包 & 仓库 |
+| [完整版接入指南.md](完整版接入指南.md) | 完整版特效/音轨编辑器的配置、试听、保存 JSON 与游戏侧播放约定 | 工坊包 & 仓库 |
+| [Agent制作特效.md](Agent制作特效.md) | 与 AI 协作设计招式动作、分层光效和逐帧验收的实操指南 | 工坊包 & 仓库 |
+| [巴士风技能描述.md](巴士风技能描述.md) | 巴士风格技能文案结构、中英文写法、颜色与行内图标规范 | 工坊包 & 仓库 |
+| [Agent自查指南.md](tools/vfx-editor/Agent自查指南.md) | `check-scene.mjs` 离线渲染对照与音轨编辑器详细操作 | 工坊包 & 仓库 |
+| `AI协作文档.md` | 仓库内部维护基线、架构地图、热更适配清单与避坑记录 | 仅开发仓库 |
+| `IL2CPP/Workshop/README.md` | 4.0.1 工坊加载原理、构建打包命令、七项依赖表与联调记录 | 仅开发仓库 |
+| `IL2CPP/README.md` | `IL2CPP/Gameplay` 共享底座说明与旧 BepInEx 6 单机开发对照入口 | 仅开发仓库 |

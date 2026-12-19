@@ -220,6 +220,14 @@ namespace ValennaBattle
                 return;
             }
             await ClearMark(hunt);
+            var fight = BattleHelper.FightContent;
+            if (fight != null)
+            {
+                // 处置清标后等 3 个完整行动轮结束再补标，不能让回合末的全局 %3 补标立刻接上。
+                hunt.RenewInRound = fight.Round + 4;
+                ValennaPlugin.Instance.Report(
+                    $"处置命中未击杀：狩猎印记已清除，补标推迟到第 {hunt.RenewInRound} 行动轮。");
+            }
         }
 
         private static async Task ClearMark(Hunt hunt)
@@ -330,7 +338,8 @@ namespace ValennaBattle
                 await original;
                 if (!fight.IsFightOver && Hunts.TryGetValue(fight, out var sides))
                     foreach (Hunt hunt in sides.Values)
-                        if (FindMark(hunt) == null) hunt.RenewInRound = fight.Round + 1;
+                        if (FindMark(hunt) == null && hunt.RenewInRound <= fight.Round)
+                            hunt.RenewInRound = fight.Round + 1;
             }
         }
 

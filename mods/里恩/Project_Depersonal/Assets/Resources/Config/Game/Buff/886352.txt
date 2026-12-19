@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "rien.partner.roof.886352.desc",
         "SheetKey": "",
-        "InputText": "使用运用九种武器的强力技能。\n<color=#55D8EF>[回合开始时]</color> [[buff:886164]]<color=#79DFFF>解放II</color>时获得。\n本指令最多可累积9层[[buff:886154]]<color=#79DFFF>指令加护</color>。\n<color=#B48559><i>指令会以多种形式被传达，其传达的形式会被单向地选择并确定，类似于神谕。</i></color>",
+        "InputText": "本回合内使用Furioso-Replica。\n本指令可使[[buff:886154]]<color=#79DFFF>指令加护</color>累积至9层。\n\n<color=#B48559><i>指令会以多种形式被传达，其传达的形式会被单向地选择并确定，类似于神谕。</i></color>",
         "Characteristic": null
       },
       "IconPathReference": {

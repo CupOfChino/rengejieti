@@ -37,6 +37,13 @@ namespace RienPartner
             if((mask&bit)!=0)return false;
             mask|=bit;return true;
         }
+        // 伙伴摘面后只累计回合开始时没有 Furioso 的连续回合。留牌期间计数始终为零。
+        internal static (bool fill,bool grant) PartnerCharge(ref int waiting,int hermes,bool addicted){
+            bool ready=hermes>=9;
+            if(!ready&&++waiting<3)return (false,false);
+            waiting=0;
+            return (!ready,!addicted);
+        }
         internal static int Tier(int skill)=>(skill-886121)/3;
         // 普通闪避等权抽一把。只有技艺反击才读取反击开始时的缺口，三次允许重复。
         internal static int AnyWeapon(double u)=>Math.Min(8,(int)(u*9));

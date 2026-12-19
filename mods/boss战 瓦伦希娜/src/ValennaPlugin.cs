@@ -56,6 +56,14 @@ namespace ValennaBattle
 #if DEP_CURRENT
             var profile = new BusCombat.BusProfile();
             ValennaActionWarning.Configure(profile);
+            // 仅登记本模组实际提供的特质。关联状态来自各条目的 BuffsLink。
+            foreach (int trait in new[] {
+                885141, 885142, 885143, 885144, 885145, 885146, 885147, 885155, 885156,
+                885202, 885203, 885221, 885222, 885223, 885224, 885225, 885226, 885228,
+                885321, 885322, 885323, 885324, 885325,
+                885411, 885412, 885413, 885414, 885415, 885416, 885417, 885418
+            })
+                profile.TraitPages.Add(trait, new BusCombat.TraitPage());
             profile.StatusImpact = (target, id, amount) =>
                 ValennaBossBattle.IsGuide(target) && id == BusCombat.BattleStatus.TremorId ? 0 : amount;
             profile.LockPartnerMythicalItem(PartnerId, StrikeProfiles.EyeItemId);
@@ -80,6 +88,9 @@ namespace ValennaBattle
             ValennaPrologue.Mix();
 #endif
             ValennaReceptionMusic.Update();
+#if DEP_CURRENT
+            ValennaBattleScene.TickReceptionWindow();
+#endif
         }
 
         private void LateUpdate() => LucioShows.UpdateIdle();
@@ -113,6 +124,9 @@ namespace ValennaBattle
             ReceptionCinema.Stop();
 #endif
             ValennaReceptionMusic.End();
+#if DEP_CURRENT
+            ValennaBattleScene.ClearReceptionWindow();
+#endif
             ValennaEyeEquipment.StopListening();
             ValennaBossBattle.UnregisterSlots();
             ValennaEventAudio.Clear();
@@ -217,6 +231,15 @@ namespace ValennaBattle
                 if (__0 == EBuffTriggerType.BattleStart)
                 {
                     ValennaAppearance.ApplyAllyFacing(__instance, __instance.IsAlly);
+                    // 完整接待从卢西奥登场起就准备师徒台词，直接接待、伙伴和调查员也覆盖。
+                    if (IsValennaPartner(__instance) || HasPalermo(__instance) ||
+                        ValennaBossEncounter.IsValencinaId(__instance.Data?.ConfigId) || ValennaBossEncounter.IsLucio(__instance))
+                    {
+                        StrikeAudio.PrepareSkill(885126);
+                        StrikeAudio.PrepareSkill(885128);
+                        StrikeAudio.PrepareSkill(885129);
+                    }
+                    if (LucioShows.IsFighter(__instance)) StrikeAudio.PrepareSkill(885304);
 #if DEP_CURRENT
                     if (__instance.IsAlly) __result = ValennaKit.EnsurePurgerKit(__instance, __result);
 #endif

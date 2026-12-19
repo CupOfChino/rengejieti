@@ -16,12 +16,13 @@
       "Localization_Des": {
         "TarKey": "rien.partner.roof.886341.desc",
         "SheetKey": "",
-        "InputText": "每回合仅结算本回合的1条指令。\n<color=#A8E96D>[指令完成时]</color> 恢复5点理智值，获得3层[[buff:886154]]<color=#79DFFF>指令加护</color>。\n<color=#EE827B>[指令未完成时]</color> 获得8层[[buff:97264019]]<color=#CBB1DD>业</color>，指令对象下回合获得1层[[buff:97264021]]<color=#EABA6D>拼点威力提升</color>。\n尚未解放时额外获得1层[[buff:886154]]<color=#79DFFF>指令加护</color>。已有9层时免除[[buff:97264019]]<color=#CBB1DD>业</color>。\n<color=#B48559><i>您希望我失去家庭吗。\n「亲爱的，我今天要去北部一趟。」\n「啊。下午会有包裹送来，能替我收一下吗，女儿。」</i></color>",
+        "InputText": "<color=#55D8EF>[回合结束时]</color> 结算本回合的指令。\n<color=#A8E96D>[指令完成时]</color> 恢复5点理智值，获得3层[[buff:886154]]<color=#79DFFF>指令加护</color>。\n<color=#EE827B>[指令未完成时]</color> 获得8层[[buff:97264019]]<color=#CBB1DD>业</color>，若已持有9层[[buff:886154]]<color=#79DFFF>指令加护</color>则免除。尚未解放时获得1层[[buff:886154]]<color=#79DFFF>指令加护</color>。\n[[buff:886153]]<color=#62B9FF>食指的指令对象</color>下回合获得1层[[buff:97264021]]<color=#EABA6D>拼点威力提升</color>。\n\n<color=#B48559><i>您希望我失去家庭吗。\n「亲爱的，我今天要去北部一趟。」\n「啊。下午会有包裹送来，能替我收一下吗，女儿。」</i></color>",
         "Characteristic": null
       },
       "BuffsLink": [
         886154,
         97264019,
+        886153,
         97264021
       ],
       "Terms": [],

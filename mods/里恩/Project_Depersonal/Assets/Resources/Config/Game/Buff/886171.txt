@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "rien.partner.886171.Des",
         "SheetKey": "",
-        "InputText": "手斧｜斗殴检定｜1d4\n<color=#A8E96D>[命中时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#B48559><i>「基本上没什么用，但比叉子好得多。」</i></color>",
+        "InputText": "手斧｜斗殴检定｜1d4\n<color=#A8E96D>[命中时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n\n<color=#B48559><i>「基本上没什么用，但比叉子好得多。」</i></color>",
         "Characteristic": null
       },
       "IconPathReference": {

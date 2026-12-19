@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "rien.partner.roof.886316.desc",
         "SheetKey": "",
-        "InputText": "造成伤害-15%。\n<color=#55D8EF>[回合开始时]</color> 防御等级-5。\n<color=#B48559><i>「即便是看到也会感到疼痛，因而将其遮起。」</i></color>",
+        "InputText": "造成的伤害-15%。\n<color=#55D8EF>[回合开始时]</color> 获得5层[[buff:97264013]]<color=#EE827B>防御等级降低</color>。\n\n<color=#B48559><i>「即便是看到也会感到疼痛，因而将其遮起。」</i></color>",
         "Characteristic": null
       },
       "IconPathReference": {

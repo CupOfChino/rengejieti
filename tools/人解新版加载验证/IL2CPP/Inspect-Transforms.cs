@@ -8,6 +8,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
+using System.Runtime.CompilerServices;
 using System.Runtime.Loader;
 using System.Security.Cryptography;
 using System.Text;
@@ -18,6 +19,7 @@ internal static partial class InspectTransforms
     const string Hp103 = "RoleData+<_ChangeAttr>d__283";
     const string Damage = "CoreHelper+<CalculationDamage>d__478";
     const string Damage88 = "CoreHelper+<CalculationDamage>d__479";
+    const string Damage154 = "CoreHelper+<CalculationDamage>d__480";
     const string Apply = "Game.BattleRole+<SetDamageCore>d__222";
     const string Clash = "BattleActiveBehaviorData+<DiceShowAndTriggerEffectProcess>d__118";
     const string Skills = "UICharacterSpecailSkillInfoPage+<Open>d__10";
@@ -88,12 +90,13 @@ internal static partial class InspectTransforms
                 "B08161D0344139669AD8D39BB761E65D691806A6991FF7F1BFCC91A63BB3D5DC" => 103,
                 "BC71E1B8F123E33F91F4A08DAB5E3BBBCABA41F85005938900400B5AD2ABF957" => 144,
                 "5F85022CE5851AAEA657FDE39BD2B0FF6180E3ED39C1F27F98EEF723CA7E381B" => 149,
+                "A3CE90BC5DD7EB7F117B96BD35E889C4E04D278693ADB326C42DFA523EA50B3B" => 154,
                 "41152DEC7284983953061D33709A5AA36DF831ED441CC12ECBB9E41B7DCF412E" => Steam401,
-                _ => throw new InvalidDataException("不是核对过的 #78、#88、#103、#144、#149 或 4.0.1 安装基线，停止复核")
+                _ => throw new InvalidDataException("不是核对过的 #78、#88、#103、#144、#149、#154 或 4.0.1 安装基线，停止复核")
             };
-            void Verify(string name, string hash78, string hash88, string hash103, string hash144, string hash149, string hash401)
+            void Verify(string name, string hash78, string hash88, string hash103, string hash144, string hash149, string hash154, string hash401)
             {
-                if (Hash(name) != (Version switch { 78 => hash78, 88 => hash88, 103 => hash103, 144 => hash144, 149 => hash149, Steam401 => hash401, _ => throw new InvalidDataException() }))
+                if (Hash(name) != (Version switch { 78 => hash78, 88 => hash88, 103 => hash103, 144 => hash144, 149 => hash149, 154 => hash154, Steam401 => hash401, _ => throw new InvalidDataException() }))
                     throw new InvalidDataException($"#{Version} 引用不符，拒绝混用 {name}");
             }
             Verify("Assembly-CSharp", "2AE31DF884947F3CE8E26E7C5E724FEED6F9AD02D69609173209602DE5EA43DE",
@@ -101,18 +104,21 @@ internal static partial class InspectTransforms
                 "37EBB13E673B9360E7CB2820E5459F8407A0C4DEAAD020B7E09717E7A62BDE46",
                 "ED0B4C574A2CBCBFF527781595762AF77A8A196FA169BD3DA039ED605F655ECC",
                 "955903F4898AAE573CFF5B30137329FC16038A06230BF023D4ACD166BC87C052",
+                "158D44B05D042142991EFE79D64C68B4572B33B8F1954FAC81A212D60F63AECA",
                 "8FBF6044E7D5B0DB333B1B5238FD658DB9D4109362917790C0F69981F1CD710B");
             Verify("Project.Data.Runtime", "ADDE1CFFCF970E4A58BCFEE95C40D44347114089F9E138335AD3EA1ABEDB12D2",
                 "EE2337D4552B156927A23C1C1D12CAC1EC0BB46D205036A17E1A8EED67A9DB68",
                 "D075AD1E3F9356084A6774427E9AD2621E3476860C7138680B73A9738E3045A8",
                 "6479C6EF02982BC3E9953BA7620692CB87AA8BD7D36E80AAB7B4BFD5636AD119",
                 "A0AC301FCC04C2F7077F2498BD1CF8C81B6108E6BC00EC8954A234C0D6C97DCA",
+                "F8E82DF0ACF65DD08F9D249E4A8495B1381816DE80E28B67FC130AC809F462C1",
                 "B3BC2AE20CBD0735D3BDCB481BB0F7AA24DE2EAC1EA078ADC86885F341D9F988");
             Verify("Project.ES3.Generated", "A47D32DC463137921FB78B14B10557026720EF4DF45415B9F40D9EF08FE29679",
                 "3B2496D3881C5299707959C901501887D8D68F48B5FA78B202AD330581221237",
                 "DB9636A2E81B360F169EDFB30908B346CDA1DD8BA5FA3F81B88D6C6C83A077C8",
                 "285C9196E82E166F4738718D144B65E114663C0FD620ACFC3373E553B5099FBB",
                 "F793B3F2724125FCFA2D3167702E635207BD94E0450E5B5B0E73C8E108EF07F9",
+                "1928E8010AF7654E17F228A8FEAEFE0AA1DD3EA36E0703A1059B35487E73443D",
                 "99C3E087563AD352461867A8B3156470329FFA3FA797311FF5673994DE9DF0AF");
             if (Hash("RTSLTypeModel") != "649B835E5F6AA7993A0C0820E4B23E5D905D26BE854B664E2D958D1BDD9FE6F0")
                 throw new InvalidDataException($"#{Version} RTSLTypeModel 不符");
@@ -169,11 +175,21 @@ internal static partial class InspectTransforms
             // 保留 #78 日志的原名。两个状态机按各版 AsyncStateMachineAttribute 核对。
             Checks = Known.Select(c => c.Target switch
             {
+                Damage when context.Version is 154 => c with { Target = Damage154 },
                 Damage when context.Version is 88 or 103 or 144 or 149 or LocalInputs.Steam401 => c with { Target = Damage88 },
-                Hp when context.Version is 103 or 144 or 149 or LocalInputs.Steam401 => c with { Target = Hp103 },
+                Hp when context.Version is 103 or 144 or 149 or 154 or LocalInputs.Steam401 => c with { Target = Hp103 },
                 _ => c
             }).ToArray();
             game = context.Read("Project.Scripts.Runtime");
+            // 新增的结算展示转换独立于 #78 的历史日志，跟随当前渲染方法的异步状态机。
+            if (context.Version == 154)
+            {
+                var render = game.GetType("UIModuleClearPanel", true).GetMethod("RenderDetailedInformation",
+                    Flags | BindingFlags.Instance, null, new[] { typeof(bool) }, null);
+                var state = render?.GetCustomAttribute<AsyncStateMachineAttribute>()?.StateMachineType
+                    ?? throw new MissingMethodException("UIModuleClearPanel.RenderDetailedInformation(bool)");
+                Checks = Checks.Append(new Check(Bus, "SettlementMythicals", state.FullName)).ToArray();
+            }
             var bridge = context.Read("BusCombat.GameEvents");
             read = bridge.GetType("HarmonyLib.PatchProcessor", true).GetMethod("GetOriginalInstructions", Flags | BindingFlags.Static);
             var item = bridge.GetType("HarmonyLib.CodeInstruction", true);
@@ -328,7 +344,7 @@ internal static partial class InspectTransforms
                     Console.WriteLine($"ERROR\t{check.Callback}\t{check.Original}\t{ex.GetBaseException()}");
                 }
             }
-            Console.WriteLine($"TOTAL\t{Known.Length}\tchanged={changed}\tunchanged={unchanged}\terrors={errors}");
+            Console.WriteLine($"TOTAL\t{reader.Checks.Length}\tchanged={changed}\tunchanged={unchanged}\terrors={errors}");
             return errors > 0 ? 2 : unchanged > 0 ? 1 : 0;
         }
         catch (Exception ex) { Console.Error.WriteLine(ex); return 3; }

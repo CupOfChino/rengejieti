@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "rien.partner.886157.Des",
         "SheetKey": "",
-        "InputText": "速度+50，自身速度不会低于200。\n本回合内，每次施加的[[buff:97264016]]<color=#68ADFF>沉沦</color>层数+1。\n<color=#F9CA75>Furioso</color>造成的伤害+30%，该技能每次施加[[buff:97264016]]<color=#68ADFF>沉沦</color>时再额外施加2层。\n<color=#A8E96D>[攻击后]</color> 若使用<color=#F9CA75>Furioso</color>，移除本效果。\n<color=#B48559><i>表面上心甘情愿地执行指令，在那之内却也能窥见对指令的怨恨。\n然而，正因所有的苦痛与快乐都能够戴着「指令」这张假面进行，那份本望最终被归结为对指令的感激。</i></color>",
+        "InputText": "速度+50，自身速度不低于200。每次施加的[[buff:97264016]]<color=#68ADFF>沉沦</color>层数+1。\nFurioso系列技能造成的伤害+30%，每次施加[[buff:97264016]]<color=#68ADFF>沉沦</color>时额外施加2层。\n<color=#A8E96D>[攻击后]</color> 使用Furioso系列技能后移除。\n\n<color=#B48559><i>表面上心甘情愿地执行指令，在那之内却也能窥见对指令的怨恨。\n然而，正因所有的苦痛与快乐都能够戴着「指令」这张假面进行，那份本望最终被归结为对指令的感激。</i></color>",
         "Characteristic": null
       },
       "IconPathReference": {

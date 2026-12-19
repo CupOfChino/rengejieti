@@ -12,15 +12,15 @@
         "Characteristic": null
       },
       "ItemDes": {
-        "TarKey": "",
+        "TarKey": "rien.partner.886113.ItemDes",
         "SheetKey": "",
-        "InputText": "",
+        "InputText": "<color=#B48559><i>「致——，没数完自然数e之前不要回家。」</i></color>",
         "Characteristic": null
       },
       "ItemEffectDes": {
         "TarKey": "rien.partner.886113.ItemEffectDes",
         "SheetKey": "",
-        "InputText": "<color=#55D8EF>[装备时]</color> 斗殴+5。\n<color=#55D8EF>[回合开始时]</color> 恢复1点生命值（屋顶战的敌方里恩除外）。\n<color=#A8E96D>[击杀时]</color> 若目标为[[buff:886153]]<color=#62B9FF>食指的指令对象</color>，下回合获得2层[[buff:97264014]]<color=#EABA6D>威力提升</color>。",
+        "InputText": "<color=#55D8EF>[装备时]</color> 斗殴+5。\n<color=#55D8EF>[回合开始时]</color> 恢复1点生命值。\n<color=#A8E96D>[击杀时]</color> 若目标为[[buff:886153]]<color=#62B9FF>食指的指令对象</color>，下回合获得2层[[buff:97264014]]<color=#EABA6D>威力提升</color>。",
         "Characteristic": null
       },
       "IconPathReference": {
@@ -41,7 +41,9 @@
       "IsCantDisboard": false,
       "DesignTag": 1,
       "TagList": [],
-      "ItemAttrValue": [],
+      "ItemAttrValue": [
+        6
+      ],
       "MythicalId": 0,
       "ItemType": 3,
       "ItemStaticAffixList": [],
@@ -68,7 +70,7 @@
         "OverrideDesc": {
           "TarKey": "rien.partner.886113.ItemEffectDes",
           "SheetKey": "",
-          "InputText": "<color=#55D8EF>[装备时]</color> 斗殴+5。\n<color=#55D8EF>[回合开始时]</color> 恢复1点生命值（屋顶战的敌方里恩除外）。\n<color=#A8E96D>[击杀时]</color> 若目标为[[buff:886153]]<color=#62B9FF>食指的指令对象</color>，下回合获得2层[[buff:97264014]]<color=#EABA6D>威力提升</color>。",
+          "InputText": "<color=#55D8EF>[装备时]</color> 斗殴+5。\n<color=#55D8EF>[回合开始时]</color> 恢复1点生命值。\n<color=#A8E96D>[击杀时]</color> 若目标为[[buff:886153]]<color=#62B9FF>食指的指令对象</color>，下回合获得2层[[buff:97264014]]<color=#EABA6D>威力提升</color>。",
           "Characteristic": null
         },
         "Arrts": [

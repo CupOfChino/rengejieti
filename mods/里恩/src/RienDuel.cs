@@ -52,8 +52,10 @@ namespace RienPartner
                 SkillType=ESkillType.Attack,NeedDice=false,CannotBeCancelled=true,
                 MaxSelectCount=1,TargetSelectDatas={new TargetSelectData{TargetType=ETargetSelect.Enemy_Single}}
             };
+            cfg.Name.TarKey="rien.partner.886335.Name";
             cfg.Name.InputText="森罗炎象";
-            cfg.Description.InputText="锁定里恩，下令战斗。";
+            cfg.Description.TarKey="rien.partner.886335.Description";
+            cfg.Description.InputText="锁定里恩｜无需检定\n下令战斗后与里恩展开最终对决。";
 #if DEP_CURRENT
             InstallTemporary(card,lead,cfg);
 #else
@@ -66,6 +68,7 @@ namespace RienPartner
         {
             public readonly BattleRole Lead,Boss;
             public readonly List<BattleSkillData> Menu;
+            public bool Charging;
             readonly BattleFightContent fight;
             readonly FinaleState ending;
             readonly List<BattleRole> allies;
@@ -281,14 +284,22 @@ namespace RienPartner
                     await RoofAI.Choose(boss,s,RoofSkill(boss,Last),new[]{lead});
                     if(!Running())return;
                     Plugin.RoofLog("终局对决，森罗炎象对 Furioso [Lacrimosa-Crescendo]，等待下令");
-                    await ui.SwitchToShow(UIBattlePanel.EShowType.ActionShow);
-                    // 返回重选、点中目标都不会设置 IsActionDecision。该标志由原生下令确认写入。
-                    while(Running()&&!lead.IsDeath&&!duel.Confirmed()){
+                    // 终局跳过常规行动轮，墨焰跟随等待下令这段时间，返回重选也不重播。
+                    Aura.Track(boss);
+                    duel.Charging=true;
+                    try{
+                        await ui.SwitchToShow(UIBattlePanel.EShowType.ActionShow);
+                        // 返回重选、点中目标都不会设置 IsActionDecision。该标志由原生下令确认写入。
+                        while(Running()&&!lead.IsDeath&&!duel.Confirmed()){
 #if DEP_CURRENT
-                        if(end.Board!=duel)return;
-                        duel.RefreshSlot();
+                            if(end.Board!=duel)return;
+                            duel.RefreshSlot();
 #endif
-                        await Task.Yield();
+                            await Task.Yield();
+                        }
+                    }finally{
+                        duel.Charging=false;
+                        Aura.HideCharge(boss);
                     }
                     if(!Running())return;
 #if DEP_CURRENT

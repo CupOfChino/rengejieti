@@ -16,7 +16,7 @@
       "Localization_Des": {
         "TarKey": "rien.partner.886363.desc",
         "SheetKey": "",
-        "InputText": "所有判定获得1颗奖励骰。\n<color=#EE827B>[受到致命伤害时]</color> 保留1点体力，本回合内免疫所有伤害。战斗结束时移除自身的重伤状态。每场战斗限1次。\n<color=#B48559><i>「再」并不是「再见」的「再」；「再」更不是「再见」的「再」</i></color>",
+        "InputText": "所有检定获得1颗奖励骰。\n<color=#EE827B>[受到致命伤害时]</color> 保留1点生命值，本回合内免疫后续伤害（每场战斗至多1次）。\n<color=#BFA4EB>[战斗结束时]</color> 若本场触发过保命，移除自身的重伤。\n\n<color=#B48559><i>「再」并不是「再见」的「再」；「再」更不是「再见」的「再」</i></color>",
         "Characteristic": null
       },
       "BuffsLink": [],
@@ -66,7 +66,7 @@
         "Localization_Functin": {
           "TarKey": "rien.partner.886363.wake",
           "SheetKey": "",
-          "InputText": "战斗和探索中，每回合恢复1点精神值和1点体力。",
+          "InputText": "<color=#55D8EF>[回合开始时]</color> 战斗和探索中，恢复1点理智值和1点生命值。",
           "Characteristic": null
         },
         "Inherent": [],
@@ -119,7 +119,7 @@
         "Localization_Functin": {
           "TarKey": "rien.partner.886363.sleep",
           "SheetKey": "",
-          "InputText": "最大精神值+20。",
+          "InputText": "最大理智值+20。",
           "Characteristic": null
         },
         "Inherent": [

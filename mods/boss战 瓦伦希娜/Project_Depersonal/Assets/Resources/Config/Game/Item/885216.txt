@@ -14,13 +14,13 @@
       "ItemDes": {
         "TarKey": "valenna.Item.885216.ItemDes",
         "SheetKey": "",
-        "InputText": "深红宽檐，帽身和帽檐镶着金色饰带。家族二级指挥官的标配。",
+        "InputText": "拇指指挥官的制式礼帽。",
         "Characteristic": null
       },
       "ItemEffectDes": {
         "TarKey": "valenna.Item.885216.ItemEffectDes",
         "SheetKey": "",
-        "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n<color=#55D8EF>[装备时]</color> ⁣交涉+5⁤，<color=#AAC4D2>护甲</color>⁣+1⁤，⁣最大生命值+4⁤。\n<color=#55D8EF>[装备时]</color> ⁣体质+10⁤。",
+        "InputText": "<color=#55D8EF>[家族肃清者套装]</color>\n<color=#55D8EF>[装备时]</color> 交涉+5，<color=#AAC4D2>护甲</color>+1，生命值上限+4，体质+10。",
         "Characteristic": null
       },
       "IconPathReference": {
@@ -41,7 +41,9 @@
       "IsCantDisboard": false,
       "DesignTag": 1,
       "TagList": [],
-      "ItemAttrValue": [],
+      "ItemAttrValue": [
+        6
+      ],
       "MythicalId": 0,
       "ItemType": 3,
       "ItemStaticAffixList": [],
@@ -100,7 +102,7 @@
         "OverrideDesc": {
           "TarKey": "valenna.Item.885216.EquipmentConfigData.OverrideDesc",
           "SheetKey": "",
-          "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n<color=#55D8EF>[装备时]</color> ⁣交涉+5⁤，<color=#AAC4D2>护甲</color>⁣+1⁤，⁣最大生命值+4⁤。\n<color=#55D8EF>[装备时]</color> ⁣体质+10⁤。",
+          "InputText": "<color=#55D8EF>[家族肃清者套装]</color>\n<color=#55D8EF>[装备时]</color> 交涉+5，<color=#AAC4D2>护甲</color>+1，生命值上限+4，体质+10。",
           "Characteristic": null
         },
         "Arrts": [

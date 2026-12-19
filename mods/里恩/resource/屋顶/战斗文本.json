@@ -1,54 +1,858 @@
 {
-  "roof.886312.desc": [
-    "良秀单独入场时获得<color=#EBC556>6层</color>，召唤物不影响单人判定。\n组队时，其他调查员和伙伴共用<color=#EBC556>12－入场调查员人数</color>层（含良秀，不计伙伴和召唤物）。\n<color=#55D8EF>[持有时]</color> <color=#8CD6EB>最大体力+15</color>，0层时仍保留至战斗结束。\n<color=#EE827B>[受到致命伤害时]</color> 若有剩余层数，<color=#EE827B>消耗1层</color>，保留1点体力。\n本回合内<color=#8CD6EB>免疫后续伤害</color>。本次消耗仅在第一阶段视为击杀。\n<color=#55D8EF>[下回合开始时]</color> <color=#A8E96D>恢复全部体力</color>。\n<color=#BFA4EB>[战斗结束时]</color> 若胜利，持有者<color=#A8E96D>恢复50点精神值</color>（含0层）。随后移除此效果。\n<color=#B48559><i>虽不完整、但仍具统治王国之力的碎片\n巴士有12个人，倒下了有替补，咱们当然也可以:)</i></color>",
-    "良秀单独入场时获得<color=#EBC556>6层</color>，召唤物不影响单人判定。\n组队时，其他调查员和伙伴共用<color=#EBC556>12－入场调查员人数</color>层（含良秀，不计伙伴和召唤物）。\n<color=#55D8EF>[持有时]</color> <color=#8CD6EB>最大体力+15</color>，0层时仍保留至战斗结束。\n<color=#EE827B>[受到致命伤害时]</color> 若有剩余层数，<color=#EE827B>消耗1层</color>，保留1点体力。\n本回合内<color=#8CD6EB>免疫后续伤害</color>。本次消耗仅在第一阶段视为击杀。\n<color=#55D8EF>[下回合开始时]</color> <color=#A8E96D>恢复全部体力</color>。\n<color=#BFA4EB>[战斗结束时]</color> 若胜利，持有者<color=#A8E96D>恢复50点精神值</color>（含0层）。随后移除此效果。\n<color=#B48559><i>虽不完整、但仍具统治王国之力的碎片\n巴士有12个人，倒下了有替补，咱们当然也可以:)</i></color>"
+  "886151.Name": [
+    "遮盖伤口的假面",
+    "Mask Concealing the Wound"
   ],
-  "roof.886343.desc": [
-    "<color=#55D8EF>[第一阶段时]</color> 每段武器伤害-1d2。\n<color=#55D8EF>[使用攻击技能时]</color> 攻击目标的闪避判定成功区间-10。目标每有1层[[buff:97264016]]<color=#68ADFF>沉沦</color>，额外降低2点（至多额外-10）。\n每种武器首次使用获得1层[[buff:886319]]<color=#79DFFF>代行【赫尔墨斯】</color>。\n<color=#55D8EF>[回合开始时]</color> 第5回合首次保底补满，此后从每次实际发动Furioso起重新计4回合，每补1层获得5层[[buff:97264019]]<color=#CBB1DD>业</color>。\n<color=#55D8EF>[回合开始时]</color> [[buff:886319]]<color=#79DFFF>代行【赫尔墨斯】</color>达到9层时仅使用<color=#F9CA75>Furioso</color>。速度+250，且不低于200。\n<color=#A8E96D>[Furioso攻击后]</color> 重置代行计数，结束所有人的回合。\n首次发动后获得[[buff:886357]]<color=#F9CA75>心-里恩</color>。下回合获得1层[[buff:97264017]]<color=#EE827B>易损</color>与2层[[buff:97264009]]<color=#EE827B>威力降低</color>。\n每段随机决定武器，触发对应效果。\n[[buff:886171]]<color=#DCA56A>用手斧将肋骨砍下时…</color>\n[[buff:886172]]<color=#DCA56A>用锥将肺贯穿时…</color>\n[[buff:886173]]<color=#DCA56A>用手半剑将肩膀击碎时…</color>\n[[buff:886174]]<color=#DCA56A>应该用刺剑在身体上开超过十个洞时…</color>\n[[buff:886175]]<color=#DCA56A>应该用锤子将后脑敲碎时…</color>\n[[buff:886176]]<color=#DCA56A>应该用大剑将躯干劈开时…</color>\n[[buff:886177]]<color=#DCA56A>应该用长枪刺穿一个20英寸的洞时…</color>\n[[buff:886178]]<color=#DCA56A>应该用鞭子抽落上万块肉时…</color>\n[[buff:886179]]<color=#DCA56A>应该用镰刀…像某人一般沿着空间斩裂时…</color>\n<color=#B48559><i>终端内部装有一种类似金属的液体，使用与奇点相似的技术，可以改变其形状与质量。\n这种液体会随着终端所接收到的指令改变其外形，根据暗杀对象的情报与限制时间变换成合适的武器。\n有一天，他收到了一把过短的匕首，只能等待它变成其他武器，但直到时限即将结束也没能出现可用的武器。最终出现的只有一把叉子，因此只能用那把叉子杀死目标。</i></color>",
-    "<color=#55D8EF>[第一阶段时]</color> 每段武器伤害-1d2。\n<color=#55D8EF>[使用攻击技能时]</color> 攻击目标的闪避判定成功区间-10。目标每有1层[[buff:97264016]]<color=#68ADFF>沉沦</color>，额外降低2点（至多额外-10）。\n每种武器首次使用获得1层[[buff:886319]]<color=#79DFFF>代行【赫尔墨斯】</color>。\n<color=#55D8EF>[回合开始时]</color> 第5回合首次保底补满，此后从每次实际发动Furioso起重新计4回合，每补1层获得5层[[buff:97264019]]<color=#CBB1DD>业</color>。\n<color=#55D8EF>[回合开始时]</color> [[buff:886319]]<color=#79DFFF>代行【赫尔墨斯】</color>达到9层时仅使用<color=#F9CA75>Furioso</color>。速度+250，且不低于200。\n<color=#A8E96D>[Furioso攻击后]</color> 重置代行计数，结束所有人的回合。\n首次发动后获得[[buff:886357]]<color=#F9CA75>心-里恩</color>。下回合获得1层[[buff:97264017]]<color=#EE827B>易损</color>与2层[[buff:97264009]]<color=#EE827B>威力降低</color>。\n每段随机决定武器，触发对应效果。\n[[buff:886171]]<color=#DCA56A>用手斧将肋骨砍下时…</color>\n[[buff:886172]]<color=#DCA56A>用锥将肺贯穿时…</color>\n[[buff:886173]]<color=#DCA56A>用手半剑将肩膀击碎时…</color>\n[[buff:886174]]<color=#DCA56A>应该用刺剑在身体上开超过十个洞时…</color>\n[[buff:886175]]<color=#DCA56A>应该用锤子将后脑敲碎时…</color>\n[[buff:886176]]<color=#DCA56A>应该用大剑将躯干劈开时…</color>\n[[buff:886177]]<color=#DCA56A>应该用长枪刺穿一个20英寸的洞时…</color>\n[[buff:886178]]<color=#DCA56A>应该用鞭子抽落上万块肉时…</color>\n[[buff:886179]]<color=#DCA56A>应该用镰刀…像某人一般沿着空间斩裂时…</color>\n<color=#B48559><i>终端内部装有一种类似金属的液体，使用与奇点相似的技术，可以改变其形状与质量。\n这种液体会随着终端所接收到的指令改变其外形，根据暗杀对象的情报与限制时间变换成合适的武器。\n有一天，他收到了一把过短的匕首，只能等待它变成其他武器，但直到时限即将结束也没能出现可用的武器。最终出现的只有一把叉子，因此只能用那把叉子杀死目标。</i></color>"
+  "886151.Des": [
+    "不可驱散。受到的所有伤害-25%。\n<color=#55D8EF>[回合开始时]</color> 获得2层[[buff:97264006]]<color=#EABA6D>攻击等级提升</color>和2层[[buff:97264013]]<color=#EE827B>防御等级降低</color>。\n\n<color=#B48559><i>“即便是看到也会感到疼痛，因而将其遮起。”</i></color>",
+    "Cannot be dispelled. Take 25% less damage.\n<color=#55D8EF>[Turn Start]</color> Gain 2 [[buff:97264006]]<color=#EABA6D>Offense Level Up</color> and 2 [[buff:97264013]]<color=#EE827B>Defense Level Down</color>.\n\n<color=#B48559><i>“Even the sight of it hurts. So I cover it up.”</i></color>"
   ],
-  "roof.886345.desc": [
-    "将第一位编入队伍的调查员认作良秀，不包括伙伴和召唤物。\n良秀持有[[buff:886310]]<color=#EE827B>血缘【けつえん】</color>，二阶段转为[[buff:886311]]<color=#F35D50>连血缘【れんけつえん】</color>。\n<color=#55D8EF>[回合开始时]</color> 首回合或有非召唤队友时获得[[buff:886313]]<color=#E76160>Gebura之刃</color>。\n良秀单独入场时获得6层[[buff:886312]]<color=#EBC556>Malkuth的统治-不完全显现</color>，召唤物不影响单人判定。组队时由其余调查员和伙伴共用，初始层数为12－入场调查员人数。召唤物可被指定为指令对象，无法维持血缘或刃。",
-    "将第一位编入队伍的调查员认作良秀，不包括伙伴和召唤物。\n良秀持有[[buff:886310]]<color=#EE827B>血缘【けつえん】</color>，二阶段转为[[buff:886311]]<color=#F35D50>连血缘【れんけつえん】</color>。\n<color=#55D8EF>[回合开始时]</color> 首回合或有非召唤队友时获得[[buff:886313]]<color=#E76160>Gebura之刃</color>。\n良秀单独入场时获得6层[[buff:886312]]<color=#EBC556>Malkuth的统治-不完全显现</color>，召唤物不影响单人判定。组队时由其余调查员和伙伴共用，初始层数为12－入场调查员人数。召唤物可被指定为指令对象，无法维持血缘或刃。"
+  "886152.Name": [
+    "灼烧着的伤口",
+    "Burning Wound"
   ],
-  "roof.886346.desc": [
-    "免疫昏迷（眩晕）、骨折、魅惑、恐惧、邪眼术和恐惧注入术。无法被缴械，可攻击隐匿目标。行动无法被诱敌等效果取消。前2回合[[buff:886319]]<color=#79DFFF>代行【赫尔墨斯】</color>最多8层。\n行动槽+2。\n<color=#55D8EF>[战斗开始时]</color> 最先行动的队员获得1槽。第一阶段自身槽数少于对方总数时，改为对方总数+1。\n<color=#55D8EF>[第2阶段开始时]</color> 保留首次加槽，再给行动槽最少的队员1槽。两次均优先选择良秀以外的调查员或伙伴，各发放一次。\n加槽和统计总槽数均不计召唤物。自身槽数不足时补至持平，此后固定。Furioso回合临时变为1槽。\n普通回合从第4槽起装备「不足」。[[buff:886318]]<color=#E76160>指令成瘾</color>时保留前4个攻击槽。",
-    "免疫昏迷（眩晕）、骨折、魅惑、恐惧、邪眼术和恐惧注入术。无法被缴械，可攻击隐匿目标。行动无法被诱敌等效果取消。前2回合[[buff:886319]]<color=#79DFFF>代行【赫尔墨斯】</color>最多8层。\n行动槽+2。\n<color=#55D8EF>[战斗开始时]</color> 最先行动的队员获得1槽。第一阶段自身槽数少于对方总数时，改为对方总数+1。\n<color=#55D8EF>[第2阶段开始时]</color> 保留首次加槽，再给行动槽最少的队员1槽。两次均优先选择良秀以外的调查员或伙伴，各发放一次。\n加槽和统计总槽数均不计召唤物。自身槽数不足时补至持平，此后固定。Furioso回合临时变为1槽。\n普通回合从第4槽起装备「不足」。[[buff:886318]]<color=#E76160>指令成瘾</color>时保留前4个攻击槽。"
+  "886152.Des": [
+    "不可驱散。受到的所有伤害-40%。以自身为目标的行动获得1颗惩罚骰。\n[[buff:103]]<color=#E76160>流血</color>和[[buff:104]]<color=#F35D50>燃烧</color>每次各造成1点伤害，无法致死。\n<color=#55D8EF>[获得时]</color> 所有人类敌人进行理智检定，失败时陷入<color=#D196C7>恐慌</color>。\n<color=#55D8EF>[回合开始时]</color> 获得6层[[buff:97264006]]<color=#EABA6D>攻击等级提升</color>和6层[[buff:97264013]]<color=#EE827B>防御等级降低</color>，并获得1层[[buff:103]]<color=#E76160>流血</color>和1层[[buff:104]]<color=#F35D50>燃烧</color>。\n\n<color=#B48559><i>那把刀接近时，伤口便无法愈合，曾被刀气的热度烧焦的肉将再度被烤熟。</i></color>",
+    "Cannot be dispelled. Take 40% less damage. Actions targeting you gain 1 penalty die.\nEach [[buff:103]]<color=#E76160>Bleed</color> or [[buff:104]]<color=#F35D50>Burn</color> trigger deals 1 nonlethal damage.\n<color=#55D8EF>[On Gain]</color> All human enemies make a SAN check. On failure, they <color=#D196C7>Panic</color>.\n<color=#55D8EF>[Turn Start]</color> Gain 6 [[buff:97264006]]<color=#EABA6D>Offense Level Up</color>, 6 [[buff:97264013]]<color=#EE827B>Defense Level Down</color>, 1 [[buff:103]]<color=#E76160>Bleed</color> and 1 [[buff:104]]<color=#F35D50>Burn</color>.\n\n<color=#B48559><i>When that blade draws near, the wound cannot heal. Flesh once seared by its heat cooks all over again.</i></color>"
   ],
-  "roof.886347.desc": [
-    "速度高于里恩且不是[[buff:886153]]<color=#62B9FF>食指的指令对象</color>时，每个攻击行动可引走1个普通攻击槽。\n单体攻击可点亮起的行动槽指定拆火。同槽速度快者优先，同速先选者优先。\n点里恩则从左往右分配剩余槽，良秀优先，其余按速度降序。\n被<color=#FFDE2D>「女儿」</color>锁定时，良秀无法拦截其他攻击。群攻不能指定槽。",
-    "速度高于里恩且不是[[buff:886153]]<color=#62B9FF>食指的指令对象</color>时，每个攻击行动可引走1个普通攻击槽。\n单体攻击可点亮起的行动槽指定拆火。同槽速度快者优先，同速先选者优先。\n点里恩则从左往右分配剩余槽，良秀优先，其余按速度降序。\n被<color=#FFDE2D>「女儿」</color>锁定时，良秀无法拦截其他攻击。群攻不能指定槽。"
+  "886153.Name": [
+    "食指的指令对象",
+    "Target of the Index’s Prescript"
   ],
-  "roof.886355.desc": [
-    "<color=#79CAD7>[对抗时]</color> 成功区间+20，困难成功区间+10。\n<color=#55D8EF>[使用攻击技能时]</color> 攻击目标的闪避判定成功区间-10。目标每有1层[[buff:97264016]]<color=#68ADFF>沉沦</color>，额外降低2点（至多额外-10）。\n每种攻击技能首次使用获得1层[[buff:886319]]<color=#79DFFF>代行【赫尔墨斯】</color>，包括<color=#FFDE2D>「女儿」</color>和实际发动的反击。\n<color=#55D8EF>[回合开始时]</color> 第2阶段第4回合首次保底补满，此后从每次实际发动Furioso起重新计4回合，每补1层获得5层[[buff:886314]]<color=#CBB1DD>业【福尔图娜】</color>。\n<color=#55D8EF>[回合开始时]</color> [[buff:886319]]<color=#79DFFF>代行【赫尔墨斯】</color>达到9层时仅使用<color=#F9CA75>Furioso</color>。速度+250，且不低于200。\n<color=#A8E96D>[Furioso攻击后]</color> 重置代行计数，结束所有人的回合。\n下回合获得2层[[buff:97264017]]<color=#EE827B>易损</color>与3层[[buff:97264009]]<color=#EE827B>威力降低</color>。\n每段随机决定武器，触发对应效果。\n[[buff:886171]]<color=#DCA56A>用手斧将肋骨砍下时…</color>\n[[buff:886172]]<color=#DCA56A>用锥将肺贯穿时…</color>\n[[buff:886173]]<color=#DCA56A>用手半剑将肩膀击碎时…</color>\n[[buff:886174]]<color=#DCA56A>应该用刺剑在身体上开超过十个洞时…</color>\n[[buff:886175]]<color=#DCA56A>应该用锤子将后脑敲碎时…</color>\n[[buff:886176]]<color=#DCA56A>应该用大剑将躯干劈开时…</color>\n[[buff:886177]]<color=#DCA56A>应该用长枪刺穿一个20英寸的洞时…</color>\n[[buff:886178]]<color=#DCA56A>应该用鞭子抽落上万块肉时…</color>\n[[buff:886179]]<color=#DCA56A>应该用镰刀…像某人一般沿着空间斩裂时…</color>\n<color=#B48559><i>由通过电波传达指令的都市之神赫尔墨斯所赐的最强的武器，同时也是诅咒。</i></color>",
-    "<color=#79CAD7>[对抗时]</color> 成功区间+20，困难成功区间+10。\n<color=#55D8EF>[使用攻击技能时]</color> 攻击目标的闪避判定成功区间-10。目标每有1层[[buff:97264016]]<color=#68ADFF>沉沦</color>，额外降低2点（至多额外-10）。\n每种攻击技能首次使用获得1层[[buff:886319]]<color=#79DFFF>代行【赫尔墨斯】</color>，包括<color=#FFDE2D>「女儿」</color>和实际发动的反击。\n<color=#55D8EF>[回合开始时]</color> 第2阶段第4回合首次保底补满，此后从每次实际发动Furioso起重新计4回合，每补1层获得5层[[buff:886314]]<color=#CBB1DD>业【福尔图娜】</color>。\n<color=#55D8EF>[回合开始时]</color> [[buff:886319]]<color=#79DFFF>代行【赫尔墨斯】</color>达到9层时仅使用<color=#F9CA75>Furioso</color>。速度+250，且不低于200。\n<color=#A8E96D>[Furioso攻击后]</color> 重置代行计数，结束所有人的回合。\n下回合获得2层[[buff:97264017]]<color=#EE827B>易损</color>与3层[[buff:97264009]]<color=#EE827B>威力降低</color>。\n每段随机决定武器，触发对应效果。\n[[buff:886171]]<color=#DCA56A>用手斧将肋骨砍下时…</color>\n[[buff:886172]]<color=#DCA56A>用锥将肺贯穿时…</color>\n[[buff:886173]]<color=#DCA56A>用手半剑将肩膀击碎时…</color>\n[[buff:886174]]<color=#DCA56A>应该用刺剑在身体上开超过十个洞时…</color>\n[[buff:886175]]<color=#DCA56A>应该用锤子将后脑敲碎时…</color>\n[[buff:886176]]<color=#DCA56A>应该用大剑将躯干劈开时…</color>\n[[buff:886177]]<color=#DCA56A>应该用长枪刺穿一个20英寸的洞时…</color>\n[[buff:886178]]<color=#DCA56A>应该用鞭子抽落上万块肉时…</color>\n[[buff:886179]]<color=#DCA56A>应该用镰刀…像某人一般沿着空间斩裂时…</color>\n<color=#B48559><i>由通过电波传达指令的都市之神赫尔墨斯所赐的最强的武器，同时也是诅咒。</i></color>"
+  "886153.Des": [
+    "攻击食指成员时，每段伤害骰点数-1d2。受到来自食指成员的伤害+10%。\n<color=#79CAD7>[对抗时]</color> 与食指成员对抗时，自身检定成功区间-10。\n<color=#55D8EF>[回合结束时]</color> 移除。",
+    "Subtract 1d2 from each hit’s damage roll against the Index. Take +10% damage from the Index.\n<color=#79CAD7>[On Clash]</color> Success range -10 against the Index.\n<color=#55D8EF>[Turn End]</color> Remove this effect."
+  ],
+  "886154.Name": [
+    "指令加护",
+    "Prescript’s Blessing"
+  ],
+  "886154.Des": [
+    "至多9层。\n<color=#55D8EF>[回合开始时]</color> 每3层获得1层[[buff:97264006]]<color=#EABA6D>攻击等级提升</color>。\n<color=#BFA4EB>[战斗结束时]</color> 移除。",
+    "Up to 9 stacks.\n<color=#55D8EF>[Turn Start]</color> Gain 1 [[buff:97264006]]<color=#EABA6D>Offense Level Up</color> per 3 stacks.\n<color=#BFA4EB>[Combat End]</color> Remove this effect."
+  ],
+  "886156.Name": [
+    "代行【赫尔墨斯】",
+    "Proxy [Hermes]"
+  ],
+  "886156.Des": [
+    "至多9层，可跨战斗保留。每种武器首次抽到时获得1层。\n<color=#55D8EF>[回合开始时]</color> 达到9层时解锁Furioso系列技能。\n<color=#A8E96D>[攻击后]</color> 使用Furioso系列技能后，清空层数并重置武器记录。\n\n<color=#B48559><i>“遵从神之旨意。”</i></color>",
+    "Up to 9 stacks. Carries over between battles. Gain 1 stack the first time each weapon is drawn.\n<color=#55D8EF>[Turn Start]</color> At 9 stacks, unlock a Furioso skill.\n<color=#A8E96D>[After Attack]</color> After a Furioso attack, clear all stacks and reset weapon draws.\n\n<color=#B48559><i>“Thy will be done.”</i></color>"
+  ],
+  "886157.Name": [
+    "指令成瘾",
+    "Prescript Addiction"
+  ],
+  "886157.Des": [
+    "速度+50，自身速度不低于200。每次施加的[[buff:97264016]]<color=#68ADFF>沉沦</color>层数+1。\nFurioso系列技能造成的伤害+30%，每次施加[[buff:97264016]]<color=#68ADFF>沉沦</color>时额外施加2层。\n<color=#A8E96D>[攻击后]</color> 使用Furioso系列技能后移除。\n\n<color=#B48559><i>表面上心甘情愿地执行指令，在那之内却也能窥见对指令的怨恨。\n然而，正因所有的苦痛与快乐都能够戴着“指令”这张假面进行，那份本望最终被归结为对指令的感激。</i></color>",
+    "Speed +50, to a minimum of 200. Inflict 1 more [[buff:97264016]]<color=#68ADFF>Sinking</color> with each application.\nFurioso skills deal +30% damage and inflict 2 additional [[buff:97264016]]<color=#68ADFF>Sinking</color> per application.\n<color=#A8E96D>[After Attack]</color> Remove after a Furioso attack.\n\n<color=#B48559><i>Beneath his willing obedience, one can glimpse resentment toward the Prescripts.\nYet it was the mask of the Prescript that let him indulge in every pain and pleasure. In the end, even that longing turned to gratitude.</i></color>"
+  ],
+  "886158.Name": [
+    "心——里恩",
+    "Heart——Rien"
+  ],
+  "886158.Des": [
+    "速度+50。通过技能获得的[[buff:97264010]]<color=#EBC556>呼吸法</color>层数+1。\n<color=#55D8EF>[回合开始时]</color> 每损失生命值上限的10%，获得1层[[buff:97264004]]<color=#EABA6D>攻击强化</color>（至多5层）。每损失生命值上限的20%，获得1层[[buff:97264015]]<color=#EABA6D>强壮</color>（至多4层）。\n<color=#FFA15E>[攻击前]</color> 自身理智值每高于目标2点，造成的伤害+1%（至多+30%）。\n<color=#BFA4EB>[战斗结束时]</color> 移除。",
+    "Speed +50. Gain 1 more [[buff:97264010]]<color=#EBC556>Poise</color> from skills.\n<color=#55D8EF>[Turn Start]</color> Gain 1 [[buff:97264004]]<color=#EABA6D>Attack Up</color> per 10% of max HP lost (up to 5) and 1 [[buff:97264015]]<color=#EABA6D>Strength</color> per 20% lost (up to 4).\n<color=#FFA15E>[Before Attack]</color> Deal +1% damage for every 2 SAN you have over the target (up to +30%).\n<color=#BFA4EB>[Combat End]</color> Remove this effect."
+  ],
+  "886163.Name": [
+    "解放I",
+    "Unlock I"
+  ],
+  "886163.Des": [
+    "<color=#55D8EF>[回合开始时]</color> 恢复1点理智值，获得1层[[buff:97264006]]<color=#EABA6D>攻击等级提升</color>和1层[[buff:97264012]]<color=#8CD6EB>防御等级提升</color>。\n<color=#BFA4EB>[战斗结束时]</color> 移除。",
+    "<color=#55D8EF>[Turn Start]</color> Recover 1 SAN and gain 1 [[buff:97264006]]<color=#EABA6D>Offense Level Up</color> and 1 [[buff:97264012]]<color=#8CD6EB>Defense Level Up</color>.\n<color=#BFA4EB>[Combat End]</color> Remove this effect."
+  ],
+  "886164.Name": [
+    "解放II",
+    "Unlock II"
+  ],
+  "886164.Des": [
+    "<color=#55D8EF>[回合开始时]</color> 恢复2点理智值，获得2层[[buff:97264006]]<color=#EABA6D>攻击等级提升</color>和2层[[buff:97264012]]<color=#8CD6EB>防御等级提升</color>。\n<color=#BFA4EB>[战斗结束时]</color> 移除。",
+    "<color=#55D8EF>[Turn Start]</color> Recover 2 SAN and gain 2 [[buff:97264006]]<color=#EABA6D>Offense Level Up</color> and 2 [[buff:97264012]]<color=#8CD6EB>Defense Level Up</color>.\n<color=#BFA4EB>[Combat End]</color> Remove this effect."
+  ],
+  "886165.Name": [
+    "解放III",
+    "Unlock III"
+  ],
+  "886165.Des": [
+    "<color=#55D8EF>[回合开始时]</color> 恢复3点理智值，获得3层[[buff:97264006]]<color=#EABA6D>攻击等级提升</color>和3层[[buff:97264012]]<color=#8CD6EB>防御等级提升</color>。\n<color=#BFA4EB>[战斗结束时]</color> 移除。",
+    "<color=#55D8EF>[Turn Start]</color> Recover 3 SAN and gain 3 [[buff:97264006]]<color=#EABA6D>Offense Level Up</color> and 3 [[buff:97264012]]<color=#8CD6EB>Defense Level Up</color>.\n<color=#BFA4EB>[Combat End]</color> Remove this effect."
+  ],
+  "886166.Name": [
+    "指令【终端】I",
+    "Prescript [Terminal] I"
+  ],
+  "886166.Des": [
+    "使用带有「指令的印记」的技能。\n<color=#A8E96D>[指令完成时]</color> 获得[[buff:886163]]<color=#79DFFF>解放I</color>。\n期限为下一条指令到来之前。\n\n<color=#B48559><i>指令会以多种形式被传达，其传达的形式会被单向地选择并确定，类似于神谕。</i></color>",
+    "Use a skill bearing the Prescript Mark.\n<color=#A8E96D>[Prescript Fulfilled]</color> Gain [[buff:886163]]<color=#79DFFF>Unlock I</color>.\nExpires when the next Prescript arrives.\n\n<color=#B48559><i>Prescripts come in many forms. Like an oracle, the form each takes is chosen without consulting its recipient.</i></color>"
+  ],
+  "886167.Name": [
+    "指令【终端】II",
+    "Prescript [Terminal] II"
+  ],
+  "886167.Des": [
+    "使用带有「指令的印记」的技能命中[[buff:886153]]<color=#62B9FF>食指的指令对象</color>。\n<color=#A8E96D>[指令完成时]</color> 获得[[buff:886164]]<color=#79DFFF>解放II</color>。\n期限为下一条指令到来之前。\n\n<color=#B48559><i>指令会以多种形式被传达，其传达的形式会被单向地选择并确定，类似于神谕。</i></color>",
+    "Hit the [[buff:886153]]<color=#62B9FF>Target of the Index’s Prescript</color> with a skill bearing the Prescript Mark.\n<color=#A8E96D>[Prescript Fulfilled]</color> Gain [[buff:886164]]<color=#79DFFF>Unlock II</color>.\nExpires when the next Prescript arrives.\n\n<color=#B48559><i>Prescripts come in many forms. Like an oracle, the form each takes is chosen without consulting its recipient.</i></color>"
+  ],
+  "886168.Name": [
+    "指令【终端】III",
+    "Prescript [Terminal] III"
+  ],
+  "886168.Des": [
+    "使用任一Furioso系列技能。\n<color=#A8E96D>[指令完成时]</color> 获得[[buff:886165]]<color=#79DFFF>解放III</color>。\n<color=#EE827B>[指令未完成时]</color> 不获得[[buff:97264019]]<color=#CBB1DD>业</color>。\n期限为下一条指令到来之前。\n\n<color=#B48559><i>指令会以多种形式被传达，其传达的形式会被单向地选择并确定，类似于神谕。</i></color>",
+    "Use any Furioso skill.\n<color=#A8E96D>[Prescript Fulfilled]</color> Gain [[buff:886165]]<color=#79DFFF>Unlock III</color>.\n<color=#EE827B>[Prescript Failed]</color> Do not gain [[buff:97264019]]<color=#CBB1DD>Karma</color>.\nExpires when the next Prescript arrives.\n\n<color=#B48559><i>Prescripts come in many forms. Like an oracle, the form each takes is chosen without consulting its recipient.</i></color>"
+  ],
+  "886169.Name": [
+    "指令【终端】IV",
+    "Prescript [Terminal] IV"
+  ],
+  "886169.Des": [
+    "消灭所有敌人。\n<color=#A8E96D>[指令完成时]</color> 额外恢复1d4点理智值。\n期限为下一条指令到来之前。\n\n<color=#B48559><i>指令会以多种形式被传达，其传达的形式会被单向地选择并确定，类似于神谕。</i></color>",
+    "Defeat all enemies.\n<color=#A8E96D>[Prescript Fulfilled]</color> Recover an additional 1d4 SAN.\nExpires when the next Prescript arrives.\n\n<color=#B48559><i>Prescripts come in many forms. Like an oracle, the form each takes is chosen without consulting its recipient.</i></color>"
+  ],
+  "886171.Name": [
+    "用手斧将肋骨砍下时…",
+    "When cleaving ribs with a hatchet…"
+  ],
+  "886171.Des": [
+    "手斧｜斗殴检定｜1d4\n<color=#A8E96D>[命中时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n\n<color=#B48559><i>“基本上没什么用，但比叉子好得多。”</i></color>",
+    "Hatchet | Brawl check | 1d4\n<color=#A8E96D>[On Hit]</color> Gain 2 [[buff:97264010]]<color=#EBC556>Poise</color>.\n\n<color=#B48559><i>“Practically useless, but much better than a fork.”</i></color>"
+  ],
+  "886172.Name": [
+    "用锥将肺贯穿时…",
+    "When piercing a lung with an awl…"
+  ],
+  "886172.Des": [
+    "锥｜敏捷＋斗殴联合检定｜1d4\n<color=#A8E96D>[命中时]</color> 施加2层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n\n<color=#B48559><i>“若是在需要横向挥斩的时候拿到这个，我就会冷汗直流。这跟我完全合不来。”</i></color>",
+    "Awl | Agility + Brawl check | 1d4\n<color=#A8E96D>[On Hit]</color> Inflict 2 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n\n<color=#B48559><i>“I break into a cold sweat when I get this and need to slash sideways. It really doesn’t suit me.”</i></color>"
+  ],
+  "886173.Name": [
+    "用手半剑将肩膀击碎时…",
+    "When smashing a shoulder with a bastard sword…"
+  ],
+  "886173.Des": [
+    "手半剑｜斗殴检定｜1d6\n<color=#FFA15E>[攻击前]</color> 本段伤害+5%。\n<color=#A8E96D>[命中时]</color> 下回合获得3层[[buff:97264006]]<color=#EABA6D>攻击等级提升</color>。\n\n<color=#B48559><i>“这把剑虽然没什么问题，但也有因为太过于没什么问题而有所不足的时候。不过只要有基础，就完全可以使用它了。”</i></color>",
+    "Bastard Sword | Brawl check | 1d6\n<color=#FFA15E>[Before Attack]</color> This hit deals +5% damage.\n<color=#A8E96D>[On Hit]</color> Gain 3 [[buff:97264006]]<color=#EABA6D>Offense Level Up</color> next turn.\n\n<color=#B48559><i>“There’s nothing wrong with this sword. Sometimes that very lack of faults leaves something wanting. Still, anyone with the basics can wield it.”</i></color>"
+  ],
+  "886174.Name": [
+    "应该用刺剑在身体上开超过十个洞时…",
+    "When a rapier must leave over ten holes in a body…"
+  ],
+  "886174.Des": [
+    "刺剑｜敏捷＋斗殴联合检定｜1d6\n<color=#FFA15E>[攻击前]</color> 本段伤害+5%。\n<color=#A8E96D>[命中时]</color> 下回合施加3层[[buff:97264013]]<color=#EE827B>防御等级降低</color>。\n\n<color=#B48559><i>“比锥更锋锐也更长的武器。我喜欢技巧，因此也喜欢刺剑。”</i></color>",
+    "Rapier | Agility + Brawl check | 1d6\n<color=#FFA15E>[Before Attack]</color> This hit deals +5% damage.\n<color=#A8E96D>[On Hit]</color> Inflict 3 [[buff:97264013]]<color=#EE827B>Defense Level Down</color> next turn.\n\n<color=#B48559><i>“Longer and sharper than an awl. I like finesse, so I like rapiers.”</i></color>"
+  ],
+  "886175.Name": [
+    "应该用锤子将后脑敲碎时…",
+    "When a hammer must crush the back of a skull…"
+  ],
+  "886175.Des": [
+    "锤子｜力量＋斗殴联合检定｜1d4\n<color=#A8E96D>[命中时]</color> 使目标的混乱值前移5点。\n\n<color=#B48559><i>“虽然单纯，但是切实。不像手斧那样不上不下。可以切实地用于击碎。”</i></color>",
+    "Hammer | Strength + Brawl check | 1d4\n<color=#A8E96D>[On Hit]</color> Advance the target’s Stagger meter by 5.\n\n<color=#B48559><i>“Simple, but reliable. None of the hatchet’s half measures. When you need to smash something, this will do it.”</i></color>"
+  ],
+  "886176.Name": [
+    "应该用大剑将躯干劈开时…",
+    "When a greatsword must split a torso…"
+  ],
+  "886176.Des": [
+    "大剑｜力量＋斗殴联合检定｜1d8\n<color=#FFA15E>[攻击前]</color> 本段伤害+10%。\n<color=#A8E96D>[命中时]</color> 下回合施加1层[[buff:97264017]]<color=#EE827B>易损</color>。\n\n<color=#B48559><i>“这样又大又重的剑，其重心是最为重要的。”\n“适当利用它的重量为佳。”\n“我还记得从五层楼上跳下来，用它去暗杀1阶收尾人的时候。”</i></color>",
+    "Greatsword | Strength + Brawl check | 1d8\n<color=#FFA15E>[Before Attack]</color> This hit deals +10% damage.\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264017]]<color=#EE827B>Fragile</color> next turn.\n\n<color=#B48559><i>“With a sword this big and heavy, balance is everything.”\n“Best put that weight to good use.”\n“I still remember jumping from the fifth floor to assassinate a Grade 1 Fixer with it.”</i></color>"
+  ],
+  "886177.Name": [
+    "应该用长枪刺穿一个20英寸的洞时…",
+    "When a lance must bore a 20-inch hole…"
+  ],
+  "886177.Des": [
+    "长枪｜斗殴检定｜1d8\n<color=#FFA15E>[攻击前]</color> 本段伤害+10%。\n<color=#A8E96D>[命中时]</color> 移除目标2点<color=#AAC4D2>护甲</color>。\n\n<color=#B48559><i>“是中奖般的武器。这把长枪还有自我加速功能，可以从远处将墙和阻挡者全部贯穿，并将目标穿透。”</i></color>",
+    "Lance | Brawl check | 1d8\n<color=#FFA15E>[Before Attack]</color> This hit deals +10% damage.\n<color=#A8E96D>[On Hit]</color> Remove 2 <color=#AAC4D2>Armor</color> from the target.\n\n<color=#B48559><i>“Getting this is like winning the lottery. The lance accelerates on its own. From a distance, it can punch through walls, anyone in the way, and the target beyond.”</i></color>"
+  ],
+  "886178.Name": [
+    "应该用鞭子抽落上万块肉时…",
+    "When a whip must flay away ten thousand pieces of flesh…"
+  ],
+  "886178.Des": [
+    "鞭子｜敏捷＋斗殴联合检定｜1d8\n<color=#FFA15E>[攻击前]</color> 本段伤害+10%。\n<color=#A8E96D>[命中时]</color> 下回合施加1层[[buff:97264009]]<color=#EE827B>威力降低</color>。\n\n<color=#B48559><i>“对某些人来说或许没什么用，但我很中意它。”\n“被这根鞭子打中的人，肉会被削下并开始流血。然后便会挣扎于痛苦和脱力之中。”\n“我喜欢看他们一点点变弱的样子。在紧急时刻，它也可以被用于绞杀。”</i></color>",
+    "Whip | Agility + Brawl check | 1d8\n<color=#FFA15E>[Before Attack]</color> This hit deals +10% damage.\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264009]]<color=#EE827B>Power Down</color> next turn.\n\n<color=#B48559><i>“Some might find it useless. I’m rather fond of it.”\n“It strips away flesh. They start bleeding, then they writhe in pain as their strength drains away.”\n“I like watching them grow weaker, little by little. In a pinch, it’ll do for strangling, too.”</i></color>"
+  ],
+  "886179.Name": [
+    "应该用镰刀…像某人一般沿着空间斩裂时…",
+    "When a scythe must… cut through space like someone I know…"
+  ],
+  "886179.Des": [
+    "镰刀｜敏捷＋斗殴联合检定｜1d10\n<color=#79CAD7>[检定时]</color> 攻击检定至少成功，目标仍可闪避。\n<color=#FFA15E>[攻击前]</color> 本段伤害+20%。\n<color=#A8E96D>[命中时]</color> 即使没有[[buff:97264010]]<color=#EBC556>呼吸法</color>也必定暴击。\n\n<color=#B48559><i>“镰刀……虽然难以理解，但见过苍蓝残响战斗的身姿之后，我就有感觉了。”\n“在那之后的很长一段时间内，指令都只允许我使用镰刀，因此与任何武器相比，我都更擅长、更喜好使用镰刀。”\n“它也是最擅长切割的。虽然切割空间的技术有好几种……嗯，这个还是以后再讲给你听比较好。”</i></color>",
+    "Scythe | Agility + Brawl check | 1d10\n<color=#79CAD7>[On Check]</color> The attack check is at least a success. The target can still evade.\n<color=#FFA15E>[Before Attack]</color> This hit deals +20% damage.\n<color=#A8E96D>[On Hit]</color> Always deal a critical hit, even without [[buff:97264010]]<color=#EBC556>Poise</color>.\n\n<color=#B48559><i>“A scythe… It baffled me at first. Then I saw the Blue Reverberation fight, and something clicked.”\n“For a long time after that, the Prescripts allowed me nothing else. I know it better and like it more than any other weapon.”\n“It cuts better than anything, too. There are several ways to slice through space… Well, I’ll tell you about that another time.”</i></color>"
+  ],
+  "886112.WoundDes": [
+    "<color=#EBC556>[里恩专属]</color> 自动装备，不可卸下。\n<color=#55D8EF>[装备时]</color> 获得[[buff:886152]]<color=#E76160>灼烧着的伤口</color>。\n<color=#BFA4EB>[战斗结束时]</color> 生命值高于上限的60%时，恢复为[[buff:886151]]<color=#AAC4D2>遮盖伤口的假面</color>。",
+    "<color=#EBC556>[Rien Only]</color> Automatically equipped. Cannot be unequipped.\n<color=#55D8EF>[On Equip]</color> Gain [[buff:886152]]<color=#E76160>Burning Wound</color>.\n<color=#BFA4EB>[Combat End]</color> Above 60% max HP, revert to [[buff:886151]]<color=#AAC4D2>Mask Concealing the Wound</color>."
+  ],
+  "886111.Name": [
+    "神谕终端-双蛇杖",
+    "Oracle Terminal - Caduceus"
+  ],
+  "886111.ItemDes": [
+    "<color=#B48559><i>由通过电波传达指令的都市之神赫尔墨斯所赐的最强的武器，同时也是诅咒。</i></color>",
+    "<color=#B48559><i>The mightiest weapon bestowed by Hermes, the god of the City who sends Prescripts over the airwaves. A curse, too.</i></color>"
+  ],
+  "886111.ItemEffectDes": [
+    "<color=#EBC556>[里恩专属]</color> 自动装备为双手武器，不可卸下。激活神谕终端【双蛇杖】，每段按抽取的武器决定伤害骰。\n神话装备。不可缴械或出售。其他角色仅可装备在「其他」栏。\n<color=#55D8EF>[装备时]</color> 斗殴+10，最大生命值+5。\n<color=#FFA15E>[攻击前]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，造成的伤害+2.5%（至多+25%）。\n<color=#EE827B>[被闪避时]</color> 不触发普通闪避反击。\n<color=#EE827B>[受到攻击时]</color> 友方持有者的[[buff:97264010]]<color=#EBC556>呼吸法</color>与攻击者的[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，受到的伤害-5%（至多-50%）。",
+    "<color=#EBC556>[Rien Only]</color> Automatically wielded in both hands. Cannot be unequipped. Activates Oracle Terminal [Caduceus]. Each draw determines that hit’s damage die.\nMythical equipment. Cannot be disarmed or sold. Other characters can only equip it in the Other slot.\n<color=#55D8EF>[On Equip]</color> Brawl +10, max HP +5.\n<color=#FFA15E>[Before Attack]</color> For every 1 stack of [[buff:97264010]]<color=#EBC556>Poise</color> on self or [[buff:97264016]]<color=#68ADFF>Sinking</color> on target, deal +2.5% damage (up to +25%).\n<color=#EE827B>[When Evaded]</color> Does not trigger a standard evade counter.\n<color=#EE827B>[When Attacked]</color> Allied wearers take -5% damage for every 1 stack of [[buff:97264010]]<color=#EBC556>Poise</color> on self or [[buff:97264016]]<color=#68ADFF>Sinking</color> on the attacker (up to -50%)."
+  ],
+  "886112.Name": [
+    "遮盖伤口的假面",
+    "Mask Concealing the Wound"
+  ],
+  "886112.ItemEffectDes": [
+    "<color=#EBC556>[里恩专属]</color> 自动装备，不可卸下。\n<color=#55D8EF>[装备时]</color> 获得[[buff:886151]]<color=#AAC4D2>遮盖伤口的假面</color>。\n战斗中生命值降至上限的60%时，本回合内不再损失生命值。\n<color=#55D8EF>[下回合开始时]</color> 假面转为[[buff:886152]]<color=#E76160>灼烧着的伤口</color>。\n<color=#BFA4EB>[战斗结束时]</color> 生命值高于上限的60%时，恢复为[[buff:886151]]<color=#AAC4D2>遮盖伤口的假面</color>。",
+    "<color=#EBC556>[Rien Only]</color> Automatically equipped. Cannot be unequipped.\n<color=#55D8EF>[On Equip]</color> Gain [[buff:886151]]<color=#AAC4D2>Mask Concealing the Wound</color>.\nAt 60% max HP or less in combat, prevent further HP loss this turn.\n<color=#55D8EF>[Next Turn Start]</color> The mask becomes [[buff:886152]]<color=#E76160>Burning Wound</color>.\n<color=#BFA4EB>[Combat End]</color> Above 60% max HP, revert to [[buff:886151]]<color=#AAC4D2>Mask Concealing the Wound</color>."
+  ],
+  "886113.Name": [
+    "指令终端",
+    "Prescript Terminal"
+  ],
+  "886113.ItemEffectDes": [
+    "<color=#55D8EF>[装备时]</color> 斗殴+5。\n<color=#55D8EF>[回合开始时]</color> 恢复1点生命值。\n<color=#A8E96D>[击杀时]</color> 若目标为[[buff:886153]]<color=#62B9FF>食指的指令对象</color>，下回合获得2层[[buff:97264014]]<color=#EABA6D>威力提升</color>。",
+    "<color=#55D8EF>[On Equip]</color> Brawl +5.\n<color=#55D8EF>[Turn Start]</color> Recover 1 HP.\n<color=#A8E96D>[On Kill]</color> If the victim was the [[buff:886153]]<color=#62B9FF>Target of the Index’s Prescript</color>, gain 2 [[buff:97264014]]<color=#EABA6D>Power Up</color> next turn."
+  ],
+  "886114.Name": [
+    "特制西装",
+    "Tailored Suit"
+  ],
+  "886114.ItemEffectDes": [
+    "<color=#55D8EF>[装备时]</color> 最大生命值+4，<color=#AAC4D2>护甲</color>+1。",
+    "<color=#55D8EF>[On Equip]</color> Max HP +4, <color=#AAC4D2>Armor</color> +1."
+  ],
+  "886115.Name": [
+    "指令的庇护",
+    "Shelter of the Prescript"
+  ],
+  "886115.ItemEffectDes": [
+    "<color=#55D8EF>[装备时]</color> <color=#AAC4D2>护甲</color>+1。\n<color=#EE827B>[受到攻击时]</color> 若攻击者为[[buff:886153]]<color=#62B9FF>食指的指令对象</color>，受到的伤害-25%。",
+    "<color=#55D8EF>[On Equip]</color> <color=#AAC4D2>Armor</color> +1.\n<color=#EE827B>[When Attacked]</color> Take 25% less damage from the [[buff:886153]]<color=#62B9FF>Target of the Index’s Prescript</color>."
+  ],
+  "886116.Name": [
+    "万能工具",
+    "All-Purpose Tool"
+  ],
+  "886116.ItemEffectDes": [
+    "<color=#55D8EF>[装备时]</color> 所有检定获得1颗奖励骰。",
+    "<color=#55D8EF>[On Equip]</color> Gain 1 bonus die on all checks."
+  ],
+  "886117.Name": [
+    "骰子",
+    "Dice"
+  ],
+  "886117.ItemEffectDes": [
+    "<color=#EBC556>[里恩专属]</color> 装备时可使用全部9招普通技能，卸下后恢复随机抽取。",
+    "<color=#EBC556>[Rien Only]</color> Access all 9 regular skills while equipped. Unequip to resume random draws."
+  ],
+  "886118.Name": [
+    "指令终端——限制",
+    "Prescript Terminal — Restriction"
+  ],
+  "886118.ItemEffectDes": [
+    "<color=#55D8EF>[装备时]</color> 造成的伤害-90%。\n<color=#55D8EF>[使用时]</color> 消耗1层充能，恢复全部生命值（战斗中可用）。",
+    "<color=#55D8EF>[On Equip]</color> Deal 90% less damage.\n<color=#55D8EF>[On Use]</color> Spend 1 charge to restore all HP. Usable in combat."
+  ],
+  "886118.confirm": [
+    "装备后，造成的伤害-90%。确认装备？",
+    "Deal 90% less damage while equipped. Equip?"
+  ],
+  "886118.use": [
+    "消耗1层充能，恢复全部生命值。",
+    "Spend 1 charge to restore all HP."
+  ],
+  "886119.Name": [
+    "神谕终端-双蛇杖",
+    "Oracle Terminal - Caduceus"
+  ],
+  "886119.ItemDes": [
+    "<color=#B48559><i>由通过电波传达指令的都市之神赫尔墨斯所赐的最强的武器，同时也是诅咒。</i></color>",
+    "<color=#B48559><i>The mightiest weapon bestowed by Hermes, the god of the City who sends Prescripts over the airwaves. A curse, too.</i></color>"
+  ],
+  "886119.ItemEffectDes": [
+    "<color=#EBC556>[里恩专属]</color> 自动装备为双手武器，不可卸下。激活神谕终端【双蛇杖】，每段按抽取的武器决定伤害骰。\n神话装备。不可缴械或出售。其他角色仅可装备在「其他」栏。\n<color=#55D8EF>[装备时]</color> 斗殴+10，最大生命值+5。\n<color=#FFA15E>[攻击前]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，造成的伤害+2.5%（至多+25%）。\n<color=#EE827B>[被闪避时]</color> 不触发普通闪避反击。\n<color=#EE827B>[受到攻击时]</color> 友方持有者的[[buff:97264010]]<color=#EBC556>呼吸法</color>与攻击者的[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，受到的伤害-5%（至多-50%）。",
+    "<color=#EBC556>[Rien Only]</color> Automatically wielded in both hands. Cannot be unequipped. Activates Oracle Terminal [Caduceus]. Each draw determines that hit’s damage die.\nMythical equipment. Cannot be disarmed or sold. Other characters can only equip it in the Other slot.\n<color=#55D8EF>[On Equip]</color> Brawl +10, max HP +5.\n<color=#FFA15E>[Before Attack]</color> For every 1 stack of [[buff:97264010]]<color=#EBC556>Poise</color> on self or [[buff:97264016]]<color=#68ADFF>Sinking</color> on target, deal +2.5% damage (up to +25%).\n<color=#EE827B>[When Evaded]</color> Does not trigger a standard evade counter.\n<color=#EE827B>[When Attacked]</color> Allied wearers take -5% damage for every 1 stack of [[buff:97264010]]<color=#EBC556>Poise</color> on self or [[buff:97264016]]<color=#68ADFF>Sinking</color> on the attacker (up to -50%)."
+  ],
+  "886111.MythDes": [
+    "<color=#B48559><i>由通过电波传达指令的都市之神赫尔墨斯所赐的最强的武器，同时也是诅咒。</i></color>",
+    "<color=#B48559><i>The mightiest weapon bestowed by Hermes, the god of the City who sends Prescripts over the airwaves. A curse, too.</i></color>"
+  ],
+  "886111.MythEffect": [
+    "斗殴+10，最大生命值+5。\n自身<color=#EBC556>呼吸法</color>与对方<color=#68ADFF>沉沦</color>每合计1层，\n增伤2.5%，至多25%。\n减伤5%，至多50%。\n被闪避时不触发普通反击。\n里恩不可卸下，他人装「其他」栏。",
+    "Brawl +10, max HP +5.\nPer 1 Poise on self or Sinking on foe,\ndeal +2.5% damage (up to +25%)\nand take -5% (up to -50%).\nNo standard evade counter.\nFixed on Rien. Others use Other."
+  ],
+  "886141.title": [
+    "食指父辈/仿造的一生",
+    "Index Father / An Imitation of Life"
+  ],
+  "886141.Localization_Des": [
+    "<color=#B48559><i>按着指令之言，我一直在等待那个时刻。\n女儿离开之后，我也一直、一直在继续等待。\n有一天，我收到了来自边狱公司的联络，后门也开启了。\n终端发出了声响，我明白，该是把女儿接回家的时候了。\n\n他总是觉得自己像是在模仿某个人，却不知道所模仿的究竟是谁，曾经一度产生怀疑并几乎违背指令。后来，他意识到了自己变得与谁相似，因而接受了指令之意，成为了完成态的虚假的父辈。</i></color>",
+    "<color=#B48559><i>As the Prescript bade me, I waited for that moment.\nEven after my daughter left, I waited and waited.\nOne day, Limbus Company contacted me, and the Backdoor opened.\nThe terminal sounded. I knew it was time to bring my daughter home.\n\nHe always felt he was imitating someone, though he could never tell whom. For a time his doubts brought him close to defying the Prescript. Then he realized whom he had come to resemble, accepted the will of the Prescript, and became a false father in full.</i></color>"
+  ],
+  "886142.title": [
+    "指令之意",
+    "Will of the Prescript"
+  ],
+  "886142.Localization_Des": [
+    "<color=#55D8EF>[回合开始时]</color> 按解放阶段获得指令，随机指定1名敌人为[[buff:886153]]<color=#62B9FF>食指的指令对象</color>。\n未解放 → [[buff:886166]]<color=#79DFFF>指令【终端】I</color>\n[[buff:886163]]<color=#79DFFF>解放I</color> → [[buff:886167]]<color=#79DFFF>指令【终端】II</color>\n[[buff:886164]]<color=#79DFFF>解放II</color> → [[buff:886168]]<color=#79DFFF>指令【终端】III</color>\n[[buff:886165]]<color=#79DFFF>解放III</color> → [[buff:886169]]<color=#79DFFF>指令【终端】IV</color>\n随机为2招技能附加「指令的印记」。已解锁的Furioso系列技能优先获得其中1枚。\n指令对象阵亡时重新指定。\n<color=#FFA15E>[攻击前]</color> 每层[[buff:886154]]<color=#79DFFF>指令加护</color>使对指令对象造成的伤害+2.5%（至多+20%），达到9层时改为对所有目标伤害+30%。\n\n<color=#B48559><i>您希望我组建家庭吗。\n“我怎么会和你这样的丈夫，有如此命中注定的邂逅呢。”\n\n我组建了家庭。\n“你现在不该在这里的。”\n“我的工作还在进行之中。我正要将其装饰得比其他任何事物都更精致且美丽。”\n“……你这混蛋难道是想违抗指令吗。”</i></color>",
+    "<color=#55D8EF>[Turn Start]</color> Receive a Prescript based on your Unlock stage. Designate 1 random enemy as the [[buff:886153]]<color=#62B9FF>Target of the Index’s Prescript</color>.\nLocked → [[buff:886166]]<color=#79DFFF>Prescript [Terminal] I</color>\n[[buff:886163]]<color=#79DFFF>Unlock I</color> → [[buff:886167]]<color=#79DFFF>Prescript [Terminal] II</color>\n[[buff:886164]]<color=#79DFFF>Unlock II</color> → [[buff:886168]]<color=#79DFFF>Prescript [Terminal] III</color>\n[[buff:886165]]<color=#79DFFF>Unlock III</color> → [[buff:886169]]<color=#79DFFF>Prescript [Terminal] IV</color>\nMark 2 random skills. If a Furioso skill is ready, it takes 1 of the marks.\nDesignate a new target if the current one dies.\n<color=#FFA15E>[Before Attack]</color> Deal +2.5% damage to the designated target per [[buff:886154]]<color=#79DFFF>Prescript’s Blessing</color> (up to +20%). At 9 stacks, deal +30% to all targets instead.\n\n<color=#B48559><i>Do You wish me to start a family?\n“How could a husband like you and I have met by such a twist of fate?”\n\nI started a family.\n“You shouldn’t be here right now.”\n“My work is still in progress. I intend to adorn it more beautifully, more exquisitely than anything else.”\n“…You bastard. Are you defying the Prescript?”</i></color>"
+  ],
+  "886143.title": [
+    "指令执行",
+    "Execute the Prescript"
+  ],
+  "886143.Localization_Des": [
+    "<color=#55D8EF>[回合结束时]</color> 结算本回合的指令。\n<color=#A8E96D>[指令完成时]</color> 恢复2点理智值，获得3层[[buff:886154]]<color=#79DFFF>指令加护</color>。\n<color=#EE827B>[指令未完成时]</color> 获得8层[[buff:97264019]]<color=#CBB1DD>业</color>。持有9层[[buff:886154]]<color=#79DFFF>指令加护</color>或本回合持有[[buff:886168]]<color=#79DFFF>指令【终端】III</color>时免除。\n\n<color=#B48559><i>您希望我失去家庭吗。\n“亲爱的，我今天要去北部一趟。”\n“啊。下午会有包裹送来，能替我收一下吗，女儿。”\n\n我失去了……家庭。\n“别走……”\n“不要就这样走掉……爸爸……救救……我们……”</i></color>",
+    "<color=#55D8EF>[Turn End]</color> Resolve this turn’s Prescript.\n<color=#A8E96D>[Prescript Fulfilled]</color> Recover 2 SAN and gain 3 [[buff:886154]]<color=#79DFFF>Prescript’s Blessing</color>.\n<color=#EE827B>[Prescript Failed]</color> Gain 8 [[buff:97264019]]<color=#CBB1DD>Karma</color> unless you have 9 [[buff:886154]]<color=#79DFFF>Prescript’s Blessing</color> or this turn’s order is [[buff:886168]]<color=#79DFFF>Prescript [Terminal] III</color>.\n\n<color=#B48559><i>Do You wish me to lose my family?\n“Darling, I’m heading north today.”\n“Ah. A parcel should arrive this afternoon. Will you take it for me, daughter?”\n\nI lost… my family.\n“Don’t go…”\n“Don’t just leave like this… Dad… Save… us…”</i></color>"
+  ],
+  "886144.title": [
+    "神谕终端【双蛇杖】",
+    "Oracle Terminal [Caduceus]"
   ],
   "886144.Localization_Des": [
-    "速度+25。出招时一次掷完各段对抗骰。每段按抽到的武器与目标的闪避独立对抗，命中后投伤害骰。\n<color=#55D8EF>[使用攻击技能时]</color> 攻击目标的闪避判定成功区间-10。目标每有1层[[buff:97264016]]<color=#68ADFF>沉沦</color>，额外降低2点（至多额外-10）。\n每种武器首次抽到时获得1层[[buff:886156]]<color=#79DFFF>代行【赫尔墨斯】</color>，未命中也计入。\n<color=#FFA15E>[反击时]</color> 闪避成功触发反击时，从9种武器中等权抽取1种，向攻击者发动1段攻击。\n<color=#55D8EF>[回合开始时]</color> 若[[buff:886156]]<color=#79DFFF>代行【赫尔墨斯】</color>达到9层，解锁<color=#F9CA75>Furioso</color>。\n<color=#A8E96D>[Furioso攻击后]</color> 清空[[buff:886156]]<color=#79DFFF>代行【赫尔墨斯】</color>层数并重置武器记录。本场战斗首次使用后，获得[[buff:886158]]<color=#F9CA75>心-里恩</color>。\n[[buff:886171]]<color=#DCA56A>用手斧将肋骨砍下时…</color>\n[[buff:886172]]<color=#DCA56A>用锥将肺贯穿时…</color>\n[[buff:886173]]<color=#DCA56A>用手半剑将肩膀击碎时…</color>\n[[buff:886174]]<color=#DCA56A>应该用刺剑在身体上开超过十个洞时…</color>\n[[buff:886175]]<color=#DCA56A>应该用锤子将后脑敲碎时…</color>\n[[buff:886176]]<color=#DCA56A>应该用大剑将躯干劈开时…</color>\n[[buff:886177]]<color=#DCA56A>应该用长枪刺穿一个20英寸的洞时…</color>\n[[buff:886178]]<color=#DCA56A>应该用鞭子抽落上万块肉时…</color>\n[[buff:886179]]<color=#DCA56A>应该用镰刀…像某人一般沿着空间斩裂时…</color>\n<color=#B48559><i>终端内部装有一种类似金属的液体，使用与奇点相似的技术，可以改变其形状与质量。\n这种液体会随着终端所接收到的指令改变其外形，根据暗杀对象的情报与限制时间变换成合适的武器。\n有一天，他收到了一把过短的匕首，只能等待它变成其他武器，但直到时限即将结束也没能出现可用的武器。最终出现的只有一把叉子，因此只能用那把叉子杀死目标。\n\n由通过电波传达指令的都市之神赫尔墨斯所赐的最强的武器，同时也是诅咒。</i></color>",
-    "速度+25。出招时一次掷完各段对抗骰。每段按抽到的武器与目标的闪避独立对抗，命中后投伤害骰。\n<color=#55D8EF>[使用攻击技能时]</color> 攻击目标的闪避判定成功区间-10。目标每有1层[[buff:97264016]]<color=#68ADFF>沉沦</color>，额外降低2点（至多额外-10）。\n每种武器首次抽到时获得1层[[buff:886156]]<color=#79DFFF>代行【赫尔墨斯】</color>，未命中也计入。\n<color=#FFA15E>[反击时]</color> 闪避成功触发反击时，从9种武器中等权抽取1种，向攻击者发动1段攻击。\n<color=#55D8EF>[回合开始时]</color> 若[[buff:886156]]<color=#79DFFF>代行【赫尔墨斯】</color>达到9层，解锁<color=#F9CA75>Furioso</color>。\n<color=#A8E96D>[Furioso攻击后]</color> 清空[[buff:886156]]<color=#79DFFF>代行【赫尔墨斯】</color>层数并重置武器记录。本场战斗首次使用后，获得[[buff:886158]]<color=#F9CA75>心-里恩</color>。\n[[buff:886171]]<color=#DCA56A>用手斧将肋骨砍下时…</color>\n[[buff:886172]]<color=#DCA56A>用锥将肺贯穿时…</color>\n[[buff:886173]]<color=#DCA56A>用手半剑将肩膀击碎时…</color>\n[[buff:886174]]<color=#DCA56A>应该用刺剑在身体上开超过十个洞时…</color>\n[[buff:886175]]<color=#DCA56A>应该用锤子将后脑敲碎时…</color>\n[[buff:886176]]<color=#DCA56A>应该用大剑将躯干劈开时…</color>\n[[buff:886177]]<color=#DCA56A>应该用长枪刺穿一个20英寸的洞时…</color>\n[[buff:886178]]<color=#DCA56A>应该用鞭子抽落上万块肉时…</color>\n[[buff:886179]]<color=#DCA56A>应该用镰刀…像某人一般沿着空间斩裂时…</color>\n<color=#B48559><i>终端内部装有一种类似金属的液体，使用与奇点相似的技术，可以改变其形状与质量。\n这种液体会随着终端所接收到的指令改变其外形，根据暗杀对象的情报与限制时间变换成合适的武器。\n有一天，他收到了一把过短的匕首，只能等待它变成其他武器，但直到时限即将结束也没能出现可用的武器。最终出现的只有一把叉子，因此只能用那把叉子杀死目标。\n\n由通过电波传达指令的都市之神赫尔墨斯所赐的最强的武器，同时也是诅咒。</i></color>"
+    "速度+25。\n每段独立抽取武器并与目标的闪避对抗，未命中也计入抽取。\n偏好武器的抽取权重+15%。每层[[buff:97264019]]<color=#CBB1DD>业</color>使抽到偏好武器的概率降低1%（至多降低50%）。\n每种武器首次抽到时获得1层[[buff:886156]]<color=#79DFFF>代行【赫尔墨斯】</color>。\n<color=#55D8EF>[回合开始时]</color> [[buff:886156]]<color=#79DFFF>代行【赫尔墨斯】</color>达到9层时解锁Furioso系列技能。\n<color=#55D8EF>[使用攻击技能时]</color> 目标的闪避检定成功区间-10，目标每有1层[[buff:97264016]]<color=#68ADFF>沉沦</color>，额外-2（至多额外-10）。\n<color=#A8E96D>[闪避成功时]</color> 触发普通反击时，从9种武器中等概率抽取1种，向攻击者发动1段攻击。\n<color=#A8E96D>[攻击后]</color> 使用Furioso系列技能后清空[[buff:886156]]<color=#79DFFF>代行【赫尔墨斯】</color>并重置抽取记录，本场首次使用后获得[[buff:886158]]<color=#F9CA75>心——里恩</color>。\n[[buff:886171]]<color=#DCA56A>用手斧将肋骨砍下时…</color>\n[[buff:886172]]<color=#DCA56A>用锥将肺贯穿时…</color>\n[[buff:886173]]<color=#DCA56A>用手半剑将肩膀击碎时…</color>\n[[buff:886174]]<color=#DCA56A>应该用刺剑在身体上开超过十个洞时…</color>\n[[buff:886175]]<color=#DCA56A>应该用锤子将后脑敲碎时…</color>\n[[buff:886176]]<color=#DCA56A>应该用大剑将躯干劈开时…</color>\n[[buff:886177]]<color=#DCA56A>应该用长枪刺穿一个20英寸的洞时…</color>\n[[buff:886178]]<color=#DCA56A>应该用鞭子抽落上万块肉时…</color>\n[[buff:886179]]<color=#DCA56A>应该用镰刀…像某人一般沿着空间斩裂时…</color>\n\n<color=#B48559><i>终端内部装有一种类似金属的液体，使用与奇点相似的技术，可以改变其形状与质量。\n这种液体会随着终端所接收到的指令改变其外形，根据暗杀对象的情报与限制时间变换成合适的武器。\n有一天，他收到了一把过短的匕首，只能等待它变成其他武器，但直到时限即将结束也没能出现可用的武器。最终出现的只有一把叉子，因此只能用那把叉子杀死目标。\n\n由通过电波传达指令的都市之神赫尔墨斯所赐的最强的武器，同时也是诅咒。</i></color>",
+    "Speed +25.\nEach hit draws a weapon and clashes with Evade independently. Misses still count as draws.\nPreferred weapons have +15% draw weight. Each [[buff:97264019]]<color=#CBB1DD>Karma</color> reduces the chance of drawing one by 1% (up to 50%).\nGain 1 [[buff:886156]]<color=#79DFFF>Proxy [Hermes]</color> the first time each weapon is drawn.\n<color=#55D8EF>[Turn Start]</color> At 9 [[buff:886156]]<color=#79DFFF>Proxy [Hermes]</color>, unlock a Furioso skill.\n<color=#55D8EF>[On Attack Skill Use]</color> Target’s Evade success range -10. For every 1 [[buff:97264016]]<color=#68ADFF>Sinking</color> on the target, reduce it by 2 more (up to 10 more).\n<color=#A8E96D>[On Evade]</color> For a standard counter, draw 1 of 9 weapons with equal probability and deal 1 hit to the attacker.\n<color=#A8E96D>[After Attack]</color> After a Furioso attack, clear [[buff:886156]]<color=#79DFFF>Proxy [Hermes]</color> and reset weapon draws. Gain [[buff:886158]]<color=#F9CA75>Heart——Rien</color> after the first such attack this battle.\n[[buff:886171]]<color=#DCA56A>When cleaving ribs with a hatchet…</color>\n[[buff:886172]]<color=#DCA56A>When piercing a lung with an awl…</color>\n[[buff:886173]]<color=#DCA56A>When smashing a shoulder with a bastard sword…</color>\n[[buff:886174]]<color=#DCA56A>When a rapier must leave over ten holes in a body…</color>\n[[buff:886175]]<color=#DCA56A>When a hammer must crush the back of a skull…</color>\n[[buff:886176]]<color=#DCA56A>When a greatsword must split a torso…</color>\n[[buff:886177]]<color=#DCA56A>When a lance must bore a 20-inch hole…</color>\n[[buff:886178]]<color=#DCA56A>When a whip must flay away ten thousand pieces of flesh…</color>\n[[buff:886179]]<color=#DCA56A>When a scythe must… cut through space like someone I know…</color>\n\n<color=#B48559><i>The terminal contains a metallic liquid. Technology akin to a Singularity allows it to change shape and mass.\nAs Prescripts reach the terminal, the liquid takes the form of a weapon suited to the target and the time allotted.\nOne day he received a dagger far too short for the task. He waited for it to change, but even as the deadline drew near, no useful weapon appeared. In the end, all he got was a fork. So he killed the target with it.\n\nThe mightiest weapon bestowed by Hermes, the god of the City who sends Prescripts over the airwaves. A curse, too.</i></color>"
+  ],
+  "886145.title": [
+    "神谕代行者/解放",
+    "Proxy of the Oracle / Unlock"
+  ],
+  "886145.Localization_Des": [
+    "<color=#55D8EF>[回合开始时]</color> 按解放阶段恢复1／2／3点理智值，并获得相同层数的[[buff:97264006]]<color=#EABA6D>攻击等级提升</color>和[[buff:97264012]]<color=#8CD6EB>防御等级提升</color>。\n<color=#55D8EF>[回合结束时]</color> [[buff:886154]]<color=#79DFFF>指令加护</color>达到3／6／9层时，分别获得[[buff:886163]]<color=#79DFFF>解放I</color>、[[buff:886164]]<color=#79DFFF>解放II</color>或[[buff:886165]]<color=#79DFFF>解放III</color>。\n\n<color=#B48559><i>“只要遵从指令前进，封闭的东西自然就会被解开。”</i></color>",
+    "<color=#55D8EF>[Turn Start]</color> Recover 1/2/3 SAN based on your Unlock stage and gain that many stacks of [[buff:97264006]]<color=#EABA6D>Offense Level Up</color> and [[buff:97264012]]<color=#8CD6EB>Defense Level Up</color>.\n<color=#55D8EF>[Turn End]</color> At 3/6/9 [[buff:886154]]<color=#79DFFF>Prescript’s Blessing</color>, gain [[buff:886163]]<color=#79DFFF>Unlock I</color>, [[buff:886164]]<color=#79DFFF>Unlock II</color> or [[buff:886165]]<color=#79DFFF>Unlock III</color> respectively.\n\n<color=#B48559><i>“Follow the Prescripts, and what is sealed will open of its own accord.”</i></color>"
+  ],
+  "886146.title": [
+    "指令成瘾",
+    "Prescript Addiction"
+  ],
+  "886146.Localization_Des": [
+    "持有[[buff:886152]]<color=#E76160>灼烧着的伤口</color>时生效。\n本场战斗中，Furioso-Replica转为Furioso[Crescendo]。生命值不高于上限的40%时，转为Furioso [Lacrimosa-Crescendo]。\n<color=#55D8EF>[回合开始时]</color> 若Furioso系列技能尚未就绪，计数+1。计数达到3时，将[[buff:886156]]<color=#79DFFF>代行【赫尔墨斯】</color>补至9层。\nFurioso系列技能就绪时，计数归0。若未持有[[buff:886157]]<color=#E76160>指令成瘾</color>，获得该状态1层和5层[[buff:97264019]]<color=#CBB1DD>业</color>。",
+    "Active while you have [[buff:886152]]<color=#E76160>Burning Wound</color>.\nFor the rest of battle, Furioso-Replica becomes Furioso[Crescendo]. At 40% max HP or less, it becomes Furioso [Lacrimosa-Crescendo].\n<color=#55D8EF>[Turn Start]</color> If no Furioso skill is ready, increase the counter by 1. At 3, fill [[buff:886156]]<color=#79DFFF>Proxy [Hermes]</color> to 9 stacks.\nWhen a Furioso skill is ready, reset the counter to 0. If you lack [[buff:886157]]<color=#E76160>Prescript Addiction</color>, gain 1 stack of it and 5 [[buff:97264019]]<color=#CBB1DD>Karma</color>."
+  ],
+  "886147.title": [
+    "神谕终端-双蛇杖",
+    "Oracle Terminal - Caduceus"
+  ],
+  "886147.Localization_Des": [
+    "<color=#EBC556>[里恩专属]</color> 已装备神谕终端-双蛇杖。",
+    "<color=#EBC556>[Rien Only]</color> Oracle Terminal - Caduceus equipped."
+  ],
+  "886148.title": [
+    "",
+    ""
+  ],
+  "886148.Localization_Des": [
+    "",
+    ""
+  ],
+  "886149.title": [
+    "心——里恩",
+    "Heart——Rien"
+  ],
+  "886149.Localization_Des": [
+    "<color=#55D8EF>[获得时]</color> 获得[[buff:886152]]<color=#E76160>灼烧着的伤口</color>时，同时获得[[buff:886158]]<color=#F9CA75>心——里恩</color>。\n<color=#55D8EF>[战斗开始时]</color> 若已持有[[buff:886152]]<color=#E76160>灼烧着的伤口</color>，获得[[buff:886158]]<color=#F9CA75>心——里恩</color>。\n<color=#A8E96D>[攻击后]</color> 本场战斗首次使用Furioso系列技能后，获得[[buff:886158]]<color=#F9CA75>心——里恩</color>。\n<color=#BFA4EB>[战斗结束时]</color> 移除[[buff:886158]]<color=#F9CA75>心——里恩</color>。",
+    "<color=#55D8EF>[On Gain]</color> On gaining [[buff:886152]]<color=#E76160>Burning Wound</color>, also gain [[buff:886158]]<color=#F9CA75>Heart——Rien</color>.\n<color=#55D8EF>[Combat Start]</color> If you already have [[buff:886152]]<color=#E76160>Burning Wound</color>, gain [[buff:886158]]<color=#F9CA75>Heart——Rien</color>.\n<color=#A8E96D>[After Attack]</color> Gain [[buff:886158]]<color=#F9CA75>Heart——Rien</color> after your first Furioso attack this battle.\n<color=#BFA4EB>[Combat End]</color> Remove [[buff:886158]]<color=#F9CA75>Heart——Rien</color>."
+  ],
+  "886121.Name": [
+    "施加重量下压，破坏身体",
+    "Bear Down and Break the Body"
+  ],
+  "886121.Description": [
+    "<color=#92D76B>打击偏好｜2段</color>\n<color=#79DFFF>[指令的印记]</color> 对抗成功区间+10。\n<color=#55D8EF>[使用时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#FFA15E>[攻击前]</color> 抽到偏好武器时，本段伤害+10%，否则本段伤害-10%。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 下回合获得1层[[buff:97264006]]<color=#EABA6D>攻击等级提升</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#A8E96D>[命中时]</color> 使目标的混乱值前移3点。",
+    "<color=#92D76B>Blunt preference | 2 hits</color>\n<color=#79DFFF>[Prescript Mark]</color> Clash success range +10.\n<color=#55D8EF>[On Use]</color> Gain 2 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#FFA15E>[Before Attack]</color> This hit deals +10% damage with a preferred weapon, otherwise -10%.\n[[stage:I]] <color=#A8E96D>[On Hit]</color> Gain 1 [[buff:97264006]]<color=#EABA6D>Offense Level Up</color> next turn.\n[[stage:II]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#A8E96D>[On Hit]</color> Advance the target’s Stagger meter by 3."
+  ],
+  "886122.Name": [
+    "立起刃端，刺入至核心",
+    "Raise the Point and Pierce the Core"
+  ],
+  "886122.Description": [
+    "<color=#5785FF>突刺偏好｜2段</color>\n<color=#79DFFF>[指令的印记]</color> 对抗成功区间+10。\n<color=#55D8EF>[使用时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#FFA15E>[攻击前]</color> 抽到偏好武器时，本段伤害+10%，否则本段伤害-10%。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 下回合获得1层[[buff:97264006]]<color=#EABA6D>攻击等级提升</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#A8E96D>[命中时]</color> 使目标的混乱值前移3点。",
+    "<color=#5785FF>Pierce preference | 2 hits</color>\n<color=#79DFFF>[Prescript Mark]</color> Clash success range +10.\n<color=#55D8EF>[On Use]</color> Gain 2 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#FFA15E>[Before Attack]</color> This hit deals +10% damage with a preferred weapon, otherwise -10%.\n[[stage:I]] <color=#A8E96D>[On Hit]</color> Gain 1 [[buff:97264006]]<color=#EABA6D>Offense Level Up</color> next turn.\n[[stage:II]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#A8E96D>[On Hit]</color> Advance the target’s Stagger meter by 3."
+  ],
+  "886123.Name": [
+    "横置刀刃，如绝息般斩切",
+    "Turn the Blade and Sever Breath"
+  ],
+  "886123.Description": [
+    "<color=#83DCFF>斩击偏好｜2段</color>\n<color=#79DFFF>[指令的印记]</color> 对抗成功区间+10。\n<color=#55D8EF>[使用时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#FFA15E>[攻击前]</color> 抽到偏好武器时，本段伤害+10%，否则本段伤害-10%。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 下回合获得1层[[buff:97264006]]<color=#EABA6D>攻击等级提升</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#A8E96D>[命中时]</color> 使目标的混乱值前移3点。",
+    "<color=#83DCFF>Slash preference | 2 hits</color>\n<color=#79DFFF>[Prescript Mark]</color> Clash success range +10.\n<color=#55D8EF>[On Use]</color> Gain 2 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#FFA15E>[Before Attack]</color> This hit deals +10% damage with a preferred weapon, otherwise -10%.\n[[stage:I]] <color=#A8E96D>[On Hit]</color> Gain 1 [[buff:97264006]]<color=#EABA6D>Offense Level Up</color> next turn.\n[[stage:II]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#A8E96D>[On Hit]</color> Advance the target’s Stagger meter by 3."
+  ],
+  "886124.Name": [
+    "挥舞下压，令其倒伏于地",
+    "Swing Down and Fell Them"
+  ],
+  "886124.Description": [
+    "<color=#92D76B>打击偏好｜3段</color>\n<color=#79DFFF>[指令的印记]</color> 每段伤害骰点数+1。\n<color=#55D8EF>[使用时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#FFA15E>[攻击前]</color> 抽到偏好武器时，本段伤害+15%，否则本段伤害-15%。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#A8E96D>[命中时]</color> 下回合施加2层[[buff:97264011]]<color=#EE827B>攻击等级降低</color>。\n[[stage:III]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。",
+    "<color=#92D76B>Blunt preference | 3 hits</color>\n<color=#79DFFF>[Prescript Mark]</color> Add 1 to each hit’s damage roll.\n<color=#55D8EF>[On Use]</color> Gain 2 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#FFA15E>[Before Attack]</color> This hit deals +15% damage with a preferred weapon, otherwise -15%.\n[[stage:I]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Inflict 1 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n[[stage:II]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 2 [[buff:97264011]]<color=#EE827B>Offense Level Down</color> next turn.\n[[stage:III]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Gain 1 [[buff:97264010]]<color=#EBC556>Poise</color>."
+  ],
+  "886125.Name": [
+    "瞄准一点，使其内部震荡",
+    "Strike One Point and Rattle Them Within"
+  ],
+  "886125.Description": [
+    "<color=#5785FF>突刺偏好｜3段</color>\n<color=#79DFFF>[指令的印记]</color> 每段伤害骰点数+1。\n<color=#55D8EF>[使用时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#FFA15E>[攻击前]</color> 抽到偏好武器时，本段伤害+15%，否则本段伤害-15%。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#A8E96D>[命中时]</color> 下回合施加2层[[buff:97264011]]<color=#EE827B>攻击等级降低</color>。\n[[stage:III]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。",
+    "<color=#5785FF>Pierce preference | 3 hits</color>\n<color=#79DFFF>[Prescript Mark]</color> Add 1 to each hit’s damage roll.\n<color=#55D8EF>[On Use]</color> Gain 2 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#FFA15E>[Before Attack]</color> This hit deals +15% damage with a preferred weapon, otherwise -15%.\n[[stage:I]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Inflict 1 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n[[stage:II]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 2 [[buff:97264011]]<color=#EE827B>Offense Level Down</color> next turn.\n[[stage:III]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Gain 1 [[buff:97264010]]<color=#EBC556>Poise</color>."
+  ],
+  "886126.Name": [
+    "压低刃轨，剥离残留",
+    "Lower the Blade and Strip What Remains"
+  ],
+  "886126.Description": [
+    "<color=#83DCFF>斩击偏好｜3段</color>\n<color=#79DFFF>[指令的印记]</color> 每段伤害骰点数+1。\n<color=#55D8EF>[使用时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#FFA15E>[攻击前]</color> 抽到偏好武器时，本段伤害+15%，否则本段伤害-15%。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#A8E96D>[命中时]</color> 下回合施加2层[[buff:97264011]]<color=#EE827B>攻击等级降低</color>。\n[[stage:III]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。",
+    "<color=#83DCFF>Slash preference | 3 hits</color>\n<color=#79DFFF>[Prescript Mark]</color> Add 1 to each hit’s damage roll.\n<color=#55D8EF>[On Use]</color> Gain 2 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#FFA15E>[Before Attack]</color> This hit deals +15% damage with a preferred weapon, otherwise -15%.\n[[stage:I]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Inflict 1 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n[[stage:II]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 2 [[buff:97264011]]<color=#EE827B>Offense Level Down</color> next turn.\n[[stage:III]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Gain 1 [[buff:97264010]]<color=#EBC556>Poise</color>."
+  ],
+  "886127.Name": [
+    "粉碎声音，踏平思维",
+    "Crush the Voice, Trample Thought"
+  ],
+  "886127.Description": [
+    "<color=#92D76B>打击偏好｜4段</color>\n<color=#79DFFF>[指令的印记]</color> 本技能造成的伤害+20%。\n<color=#79CAD7>[对抗时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，成功区间+2（至多+20）。\n<color=#55D8EF>[使用时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#55D8EF>[使用时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>合计不低于6层时，每段伤害骰点数+1。\n<color=#A8E96D>[对抗胜利]</color> 首次胜利时施加2层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#FFA15E>[攻击前]</color> 抽到偏好武器时，本段伤害+25%，否则本段伤害-25%。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 下回合获得1层[[buff:97264014]]<color=#EABA6D>威力提升</color>。\n<color=#A8E96D>[命中时]</color> 下回合施加1层[[buff:97264009]]<color=#EE827B>威力降低</color>。\n[[stage:III]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n[[stage:IV]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。",
+    "<color=#92D76B>Blunt preference | 4 hits</color>\n<color=#79DFFF>[Prescript Mark]</color> This skill deals +20% damage.\n<color=#79CAD7>[On Clash]</color> For every 1 stack of [[buff:97264010]]<color=#EBC556>Poise</color> on self or [[buff:97264016]]<color=#68ADFF>Sinking</color> on target, clash success range +2 (up to +20).\n<color=#55D8EF>[On Use]</color> Gain 2 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#55D8EF>[On Use]</color> With at least 6 combined [[buff:97264010]]<color=#EBC556>Poise</color> on self and [[buff:97264016]]<color=#68ADFF>Sinking</color> on target, add 1 to each hit’s damage roll.\n<color=#A8E96D>[On Clash Win]</color> Inflict 2 [[buff:97264016]]<color=#68ADFF>Sinking</color> on the first clash win.\n<color=#FFA15E>[Before Attack]</color> This hit deals +25% damage with a preferred weapon, otherwise -25%.\n[[stage:I]] <color=#A8E96D>[On Hit]</color> Gain 1 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#B3F26E>[On Critical Hit]</color> Gain 1 additional [[buff:97264010]]<color=#EBC556>Poise</color>.\n[[stage:II]] <color=#A8E96D>[On Hit]</color> Gain 1 [[buff:97264014]]<color=#EABA6D>Power Up</color> next turn.\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264009]]<color=#EE827B>Power Down</color> next turn.\n[[stage:III]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Inflict 1 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n[[stage:IV]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Inflict 1 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>."
+  ],
+  "886128.Name": [
+    "刺入静寂的心，贯穿记忆",
+    "Pierce the Silent Heart, Impale Memory"
+  ],
+  "886128.Description": [
+    "<color=#5785FF>突刺偏好｜4段</color>\n<color=#79DFFF>[指令的印记]</color> 本技能造成的伤害+20%。\n<color=#79CAD7>[对抗时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，成功区间+2（至多+20）。\n<color=#55D8EF>[使用时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#55D8EF>[使用时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>合计不低于6层时，每段伤害骰点数+1。\n<color=#A8E96D>[对抗胜利]</color> 首次胜利时施加2层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#FFA15E>[攻击前]</color> 抽到偏好武器时，本段伤害+25%，否则本段伤害-25%。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 下回合获得1层[[buff:97264014]]<color=#EABA6D>威力提升</color>。\n<color=#A8E96D>[命中时]</color> 下回合施加1层[[buff:97264009]]<color=#EE827B>威力降低</color>。\n[[stage:III]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n[[stage:IV]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。",
+    "<color=#5785FF>Pierce preference | 4 hits</color>\n<color=#79DFFF>[Prescript Mark]</color> This skill deals +20% damage.\n<color=#79CAD7>[On Clash]</color> For every 1 stack of [[buff:97264010]]<color=#EBC556>Poise</color> on self or [[buff:97264016]]<color=#68ADFF>Sinking</color> on target, clash success range +2 (up to +20).\n<color=#55D8EF>[On Use]</color> Gain 2 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#55D8EF>[On Use]</color> With at least 6 combined [[buff:97264010]]<color=#EBC556>Poise</color> on self and [[buff:97264016]]<color=#68ADFF>Sinking</color> on target, add 1 to each hit’s damage roll.\n<color=#A8E96D>[On Clash Win]</color> Inflict 2 [[buff:97264016]]<color=#68ADFF>Sinking</color> on the first clash win.\n<color=#FFA15E>[Before Attack]</color> This hit deals +25% damage with a preferred weapon, otherwise -25%.\n[[stage:I]] <color=#A8E96D>[On Hit]</color> Gain 1 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#B3F26E>[On Critical Hit]</color> Gain 1 additional [[buff:97264010]]<color=#EBC556>Poise</color>.\n[[stage:II]] <color=#A8E96D>[On Hit]</color> Gain 1 [[buff:97264014]]<color=#EABA6D>Power Up</color> next turn.\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264009]]<color=#EE827B>Power Down</color> next turn.\n[[stage:III]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Inflict 1 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n[[stage:IV]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Inflict 1 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>."
+  ],
+  "886129.Name": [
+    "以淬炼锋利的秘技，斩落其形",
+    "With a Honed Secret Art, Cut Down Their Form"
+  ],
+  "886129.Description": [
+    "<color=#83DCFF>斩击偏好｜4段</color>\n<color=#79DFFF>[指令的印记]</color> 本技能造成的伤害+20%。\n<color=#79CAD7>[对抗时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，成功区间+2（至多+20）。\n<color=#55D8EF>[使用时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#55D8EF>[使用时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>合计不低于6层时，每段伤害骰点数+1。\n<color=#A8E96D>[对抗胜利]</color> 首次胜利时施加2层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#FFA15E>[攻击前]</color> 抽到偏好武器时，本段伤害+25%，否则本段伤害-25%。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 下回合获得1层[[buff:97264014]]<color=#EABA6D>威力提升</color>。\n<color=#A8E96D>[命中时]</color> 下回合施加1层[[buff:97264009]]<color=#EE827B>威力降低</color>。\n[[stage:III]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n[[stage:IV]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。",
+    "<color=#83DCFF>Slash preference | 4 hits</color>\n<color=#79DFFF>[Prescript Mark]</color> This skill deals +20% damage.\n<color=#79CAD7>[On Clash]</color> For every 1 stack of [[buff:97264010]]<color=#EBC556>Poise</color> on self or [[buff:97264016]]<color=#68ADFF>Sinking</color> on target, clash success range +2 (up to +20).\n<color=#55D8EF>[On Use]</color> Gain 2 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#55D8EF>[On Use]</color> With at least 6 combined [[buff:97264010]]<color=#EBC556>Poise</color> on self and [[buff:97264016]]<color=#68ADFF>Sinking</color> on target, add 1 to each hit’s damage roll.\n<color=#A8E96D>[On Clash Win]</color> Inflict 2 [[buff:97264016]]<color=#68ADFF>Sinking</color> on the first clash win.\n<color=#FFA15E>[Before Attack]</color> This hit deals +25% damage with a preferred weapon, otherwise -25%.\n[[stage:I]] <color=#A8E96D>[On Hit]</color> Gain 1 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#B3F26E>[On Critical Hit]</color> Gain 1 additional [[buff:97264010]]<color=#EBC556>Poise</color>.\n[[stage:II]] <color=#A8E96D>[On Hit]</color> Gain 1 [[buff:97264014]]<color=#EABA6D>Power Up</color> next turn.\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264009]]<color=#EE827B>Power Down</color> next turn.\n[[stage:III]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Inflict 1 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n[[stage:IV]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Inflict 1 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>."
+  ],
+  "886130.Name": [
+    "Furioso-Replica",
+    "Furioso-Replica"
+  ],
+  "886130.Description": [
+    "<color=#F9CA75>广域乱射｜9段｜全体敌人</color>\n首段锁定[[buff:886153]]<color=#62B9FF>食指的指令对象</color>，其余各段随机攻击1名敌人。目标阵亡时重新选取。\n前8段各从9种武器中等概率抽取1种，允许重复。\n每回合至多装备1次。\n<color=#79DFFF>[指令的印记]</color> 本技能造成的伤害+10%。\n<color=#55D8EF>[使用前]</color> 理智值大于0且未陷入精神衰竭或崩溃时，消耗3点理智值，获得1层[[buff:97264018]]<color=#F9CA75>望</color>（对抗时获得1颗奖励骰，每段伤害骰点数+1）。\n<color=#79CAD7>[对抗时]</color> 成功区间+10，每20层[[buff:97264019]]<color=#CBB1DD>业</color>使加成减少1点（至多减少5点）。\n<color=#55D8EF>[使用时]</color> 获得3层[[buff:97264010]]<color=#EBC556>呼吸法</color>，本回合无法获得[[buff:886156]]<color=#79DFFF>代行【赫尔墨斯】</color>。\n<color=#55D8EF>[使用时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与首个目标的[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计6层，每段伤害骰点数+1（至多+2）。\n<color=#A8E96D>[命中时]</color> 随机施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>或获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#A8E96D>[攻击后]</color> 下回合对全体敌人施加[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>、[[buff:97264008]]<color=#8CD6EB>束缚</color>和[[buff:97264017]]<color=#EE827B>易损</color>各3层。\n[[stage:IX]]　固定抽取镰刀。\n<color=#EE827B>[对抗失败]</color> 仍然命中，本段伤害-80%。\n<color=#A8E96D>[命中时]</color> 额外施加3层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 本段伤害+90%。",
+    "<color=#F9CA75>Mass Attack | 9 hits | All enemies</color>\nThe first hit aims at the [[buff:886153]]<color=#62B9FF>Target of the Index’s Prescript</color>. Each subsequent hit targets 1 random enemy. Reselect if the target dies.\nEach of the first 8 hits draws 1 of 9 weapons with equal probability. Repeats are possible.\nEquip up to 1 copy per turn.\n<color=#79DFFF>[Prescript Mark]</color> This skill deals +10% damage.\n<color=#55D8EF>[Before Use]</color> If SAN is above 0 and not in Mental Exhaustion or Collapse, spend 3 SAN to gain 1 [[buff:97264018]]<color=#F9CA75>Shin</color> (gain 1 bonus die in clashes and add 1 to each hit’s damage roll).\n<color=#79CAD7>[On Clash]</color> Success range +10. Every 20 [[buff:97264019]]<color=#CBB1DD>Karma</color> reduces this bonus by 1 (up to 5).\n<color=#55D8EF>[On Use]</color> Gain 3 [[buff:97264010]]<color=#EBC556>Poise</color>. Cannot gain [[buff:886156]]<color=#79DFFF>Proxy [Hermes]</color> this turn.\n<color=#55D8EF>[On Use]</color> For every 6 combined [[buff:97264010]]<color=#EBC556>Poise</color> on self and [[buff:97264016]]<color=#68ADFF>Sinking</color> on the first target, add 1 to each hit’s damage roll (up to +2).\n<color=#A8E96D>[On Hit]</color> Randomly inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color> or gain 1 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#A8E96D>[After Attack]</color> Next turn, inflict 3 each of [[buff:104]]<color=#F35D50>Burn</color>, [[buff:103]]<color=#E76160>Bleed</color>, [[buff:97264008]]<color=#8CD6EB>Bind</color> and [[buff:97264017]]<color=#EE827B>Fragile</color> on all enemies.\n[[stage:IX]] Always draw the Scythe.\n<color=#EE827B>[On Clash Lose]</color> Still hit, dealing -80% damage on this hit.\n<color=#A8E96D>[On Hit]</color> Inflict 3 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Damage +90% on this hit."
+  ],
+  "886131.Name": [
+    "Furioso[Crescendo]",
+    "Furioso[Crescendo]"
+  ],
+  "886131.Description": [
+    "<color=#F9CA75>广域乱射｜9段｜全体敌人</color>\n首段锁定[[buff:886153]]<color=#62B9FF>食指的指令对象</color>，其余各段随机攻击1名敌人。目标阵亡时重新选取。\n前8段各从9种武器中等概率抽取1种，允许重复。\n每回合至多装备1次。\n<color=#79DFFF>[指令的印记]</color> 本技能造成的伤害+10%。\n<color=#55D8EF>[使用前]</color> 理智值大于0且未陷入精神衰竭或崩溃时，消耗6点理智值，获得2层[[buff:97264018]]<color=#F9CA75>望</color>（对抗时获得2颗奖励骰，每段伤害骰点数+2）。\n<color=#79CAD7>[对抗时]</color> 成功区间+20，每20层[[buff:97264019]]<color=#CBB1DD>业</color>使加成减少2点（至多减少10点）。\n<color=#55D8EF>[使用时]</color> 获得6层[[buff:97264010]]<color=#EBC556>呼吸法</color>，本回合无法获得[[buff:886156]]<color=#79DFFF>代行【赫尔墨斯】</color>。\n<color=#55D8EF>[使用时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与首个目标的[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计6层，每段伤害骰点数+1（至多+2）。\n<color=#A8E96D>[命中时]</color> 随机施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>或获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#A8E96D>[攻击后]</color> 下回合对全体敌人施加[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>、[[buff:97264008]]<color=#8CD6EB>束缚</color>和[[buff:97264017]]<color=#EE827B>易损</color>各3层。\n[[stage:IX]]　固定抽取镰刀。\n<color=#EE827B>[对抗失败]</color> 仍然命中，本段伤害-80%。\n<color=#A8E96D>[命中时]</color> 额外施加3层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 本段伤害+120%。",
+    "<color=#F9CA75>Mass Attack | 9 hits | All enemies</color>\nThe first hit aims at the [[buff:886153]]<color=#62B9FF>Target of the Index’s Prescript</color>. Each subsequent hit targets 1 random enemy. Reselect if the target dies.\nEach of the first 8 hits draws 1 of 9 weapons with equal probability. Repeats are possible.\nEquip up to 1 copy per turn.\n<color=#79DFFF>[Prescript Mark]</color> This skill deals +10% damage.\n<color=#55D8EF>[Before Use]</color> If SAN is above 0 and not in Mental Exhaustion or Collapse, spend 6 SAN to gain 2 [[buff:97264018]]<color=#F9CA75>Shin</color> (gain 2 bonus dice in clashes and add 2 to each hit’s damage roll).\n<color=#79CAD7>[On Clash]</color> Success range +20. Every 20 [[buff:97264019]]<color=#CBB1DD>Karma</color> reduces this bonus by 2 (up to 10).\n<color=#55D8EF>[On Use]</color> Gain 6 [[buff:97264010]]<color=#EBC556>Poise</color>. Cannot gain [[buff:886156]]<color=#79DFFF>Proxy [Hermes]</color> this turn.\n<color=#55D8EF>[On Use]</color> For every 6 combined [[buff:97264010]]<color=#EBC556>Poise</color> on self and [[buff:97264016]]<color=#68ADFF>Sinking</color> on the first target, add 1 to each hit’s damage roll (up to +2).\n<color=#A8E96D>[On Hit]</color> Randomly inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color> or gain 1 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#A8E96D>[After Attack]</color> Next turn, inflict 3 each of [[buff:104]]<color=#F35D50>Burn</color>, [[buff:103]]<color=#E76160>Bleed</color>, [[buff:97264008]]<color=#8CD6EB>Bind</color> and [[buff:97264017]]<color=#EE827B>Fragile</color> on all enemies.\n[[stage:IX]] Always draw the Scythe.\n<color=#EE827B>[On Clash Lose]</color> Still hit, dealing -80% damage on this hit.\n<color=#A8E96D>[On Hit]</color> Inflict 3 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Damage +120% on this hit."
+  ],
+  "886132.Name": [
+    "Furioso [Lacrimosa-Crescendo]",
+    "Furioso [Lacrimosa-Crescendo]"
+  ],
+  "886132.Description": [
+    "<color=#F9CA75>广域乱射｜9段｜全体敌人</color>\n首段锁定[[buff:886153]]<color=#62B9FF>食指的指令对象</color>，其余各段随机攻击1名敌人。目标阵亡时重新选取。\n前8段各从9种武器中等概率抽取1种，允许重复。\n每回合至多装备1次。\n<color=#79DFFF>[指令的印记]</color> 本技能造成的伤害+10%。\n<color=#55D8EF>[使用前]</color> 理智值大于0且未陷入精神衰竭或崩溃时，消耗9点理智值，获得3层[[buff:97264018]]<color=#F9CA75>望</color>（对抗时获得3颗奖励骰，每段伤害骰点数+3）。\n<color=#79CAD7>[对抗时]</color> 成功区间+30，每20层[[buff:97264019]]<color=#CBB1DD>业</color>使加成减少3点（至多减少15点）。\n<color=#55D8EF>[使用时]</color> 获得9层[[buff:97264010]]<color=#EBC556>呼吸法</color>，本回合无法获得[[buff:886156]]<color=#79DFFF>代行【赫尔墨斯】</color>。\n<color=#55D8EF>[使用时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与首个目标的[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计6层，每段伤害骰点数+1（至多+3）。\n<color=#A8E96D>[命中时]</color> 随机施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>或获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#A8E96D>[攻击后]</color> 下回合对全体敌人施加[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>、[[buff:97264008]]<color=#8CD6EB>束缚</color>和[[buff:97264017]]<color=#EE827B>易损</color>各3层。\n[[stage:IX]]　固定抽取镰刀。\n<color=#EE827B>[对抗失败]</color> 仍然命中，本段伤害-80%。\n<color=#A8E96D>[命中时]</color> 额外施加3层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 本段伤害+180%。",
+    "<color=#F9CA75>Mass Attack | 9 hits | All enemies</color>\nThe first hit aims at the [[buff:886153]]<color=#62B9FF>Target of the Index’s Prescript</color>. Each subsequent hit targets 1 random enemy. Reselect if the target dies.\nEach of the first 8 hits draws 1 of 9 weapons with equal probability. Repeats are possible.\nEquip up to 1 copy per turn.\n<color=#79DFFF>[Prescript Mark]</color> This skill deals +10% damage.\n<color=#55D8EF>[Before Use]</color> If SAN is above 0 and not in Mental Exhaustion or Collapse, spend 9 SAN to gain 3 [[buff:97264018]]<color=#F9CA75>Shin</color> (gain 3 bonus dice in clashes and add 3 to each hit’s damage roll).\n<color=#79CAD7>[On Clash]</color> Success range +30. Every 20 [[buff:97264019]]<color=#CBB1DD>Karma</color> reduces this bonus by 3 (up to 15).\n<color=#55D8EF>[On Use]</color> Gain 9 [[buff:97264010]]<color=#EBC556>Poise</color>. Cannot gain [[buff:886156]]<color=#79DFFF>Proxy [Hermes]</color> this turn.\n<color=#55D8EF>[On Use]</color> For every 6 combined [[buff:97264010]]<color=#EBC556>Poise</color> on self and [[buff:97264016]]<color=#68ADFF>Sinking</color> on the first target, add 1 to each hit’s damage roll (up to +3).\n<color=#A8E96D>[On Hit]</color> Randomly inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color> or gain 1 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#A8E96D>[After Attack]</color> Next turn, inflict 3 each of [[buff:104]]<color=#F35D50>Burn</color>, [[buff:103]]<color=#E76160>Bleed</color>, [[buff:97264008]]<color=#8CD6EB>Bind</color> and [[buff:97264017]]<color=#EE827B>Fragile</color> on all enemies.\n[[stage:IX]] Always draw the Scythe.\n<color=#EE827B>[On Clash Lose]</color> Still hit, dealing -80% damage on this hit.\n<color=#A8E96D>[On Hit]</color> Inflict 3 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Damage +180% on this hit."
+  ],
+  "886133.Name": [
+    "不足之处填补3次",
+    "Make Up for What Is Lacking 3 Times"
+  ],
+  "886133.Description": [
+    "<color=#E8B450>斗殴反击｜3段</color>\n<color=#55D8EF>[装备时]</color> 每个反击槽使最终受到的伤害-5%，单次伤害不低于10点时改为每槽-10%（可叠加）。\n<color=#55D8EF>[下令战斗时]</color> 每个反击槽获得1层[[buff:97264005]]<color=#8CD6EB>守护</color>。\n<color=#EE827B>[受到攻击时]</color> 每槽可反击1次。无法对抗的必中攻击不消耗反击次数。\n<color=#79CAD7>[对抗时]</color> 以斗殴代替闪避。\n<color=#A8E96D>[对抗胜利]</color> 免受本次攻击。\n<color=#EE827B>[对抗失败]</color> 受击后仍可反击，本技能造成的伤害-80%。\n<color=#FFA15E>[反击时]</color> 从反击开始时尚未抽到的武器中随机抽取，允许重复。已抽齐时从全部9种武器中抽取。\n<color=#55D8EF>[回合结束时]</color> 每个未触发的反击槽获得3层[[buff:886156]]<color=#79DFFF>代行【赫尔墨斯】</color>和10层[[buff:97264019]]<color=#CBB1DD>业</color>。",
+    "<color=#E8B450>Brawl Counter | 3 hits</color>\n<color=#55D8EF>[On Equip]</color> Final damage taken -5% per equipped slot, or -10% per slot against hits of 10 damage or more (stackable).\n<color=#55D8EF>[On Combat Order]</color> Gain 1 [[buff:97264005]]<color=#8CD6EB>Protection</color> per counter slot.\n<color=#EE827B>[When Attacked]</color> Each slot grants 1 counter. Unclashable guaranteed hits do not consume a counter.\n<color=#79CAD7>[On Clash]</color> Use Brawl instead of Evade.\n<color=#A8E96D>[On Clash Win]</color> Negate the incoming attack.\n<color=#EE827B>[On Clash Lose]</color> Counter after taking the hit. This skill deals -80% damage.\n<color=#FFA15E>[On Counter]</color> Draw from the weapons missing at the start of the counter. Repeats are possible. If none are missing, draw from all 9.\n<color=#55D8EF>[Turn End]</color> Gain 3 [[buff:886156]]<color=#79DFFF>Proxy [Hermes]</color> and 10 [[buff:97264019]]<color=#CBB1DD>Karma</color> per unused counter slot."
+  ],
+  "886364.ItemEffectDes": [
+    "<color=#55D8EF>[战斗开始时]</color> 本场战斗受到的伤害-5%，单次伤害不低于10点时改为-20%（与反击槽减伤叠加）。",
+    "<color=#55D8EF>[Combat Start]</color> Take 5% less damage this battle, or 20% less against hits of 10 damage or more. Stacks with counter slots."
+  ],
+  "886365.ItemEffectDes": [
+    "<color=#55D8EF>[装备时]</color> 斗殴+5。\n<color=#A8E96D>[击杀时]</color> 若目标为[[buff:886153]]<color=#62B9FF>食指的指令对象</color>，下回合获得2层[[buff:97264014]]<color=#EABA6D>威力提升</color>。",
+    "<color=#55D8EF>[On Equip]</color> Brawl +5.\n<color=#A8E96D>[On Kill]</color> If the victim was the [[buff:886153]]<color=#62B9FF>Target of the Index’s Prescript</color>, gain 2 [[buff:97264014]]<color=#EABA6D>Power Up</color> next turn."
+  ],
+  "886361.Name": [
+    "遗落的神谕",
+    "The Forsaken Prescript"
+  ],
+  "886361.ItemEffectDes": [
+    "<color=#EBC556>[里恩专属]</color> 可作为双手武器装备。\n神话装备。不可缴械或出售。其他角色仅可装备在「其他」栏。\n<color=#55D8EF>[装备时]</color> 斗殴+10，最大生命值+5。\n<color=#55D8EF>[战斗开始时]</color> 向全体敌人施加5层[[buff:97264016]]<color=#68ADFF>沉沦</color>，全体友方获得5层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#FFA15E>[攻击前]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，造成的伤害+2.5%（至多+25%）。\n<color=#EE827B>[被闪避时]</color> 不触发普通闪避反击。\n<color=#EE827B>[受到攻击时]</color> 友方持有者的[[buff:97264010]]<color=#EBC556>呼吸法</color>与攻击者的[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，受到的伤害-5%（至多-50%）。\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>，自身获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>（每回合各至多3层）。",
+    "<color=#EBC556>[Rien Only]</color> Can be wielded in both hands.\nMythical equipment. Cannot be disarmed or sold. Other characters can only equip it in the Other slot.\n<color=#55D8EF>[On Equip]</color> Brawl +10, max HP +5.\n<color=#55D8EF>[Combat Start]</color> Inflict 5 [[buff:97264016]]<color=#68ADFF>Sinking</color> on all enemies. All allies gain 5 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#FFA15E>[Before Attack]</color> For every 1 stack of [[buff:97264010]]<color=#EBC556>Poise</color> on self or [[buff:97264016]]<color=#68ADFF>Sinking</color> on target, deal +2.5% damage (up to +25%).\n<color=#EE827B>[When Evaded]</color> Does not trigger a standard evade counter.\n<color=#EE827B>[When Attacked]</color> Allied wearers take -5% damage for every 1 stack of [[buff:97264010]]<color=#EBC556>Poise</color> on self or [[buff:97264016]]<color=#68ADFF>Sinking</color> on the attacker (up to -50%).\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color> and gain 1 [[buff:97264010]]<color=#EBC556>Poise</color> (up to 3 of each per turn)."
+  ],
+  "886362.Name": [
+    "遗落的神谕",
+    "The Forsaken Prescript"
+  ],
+  "886362.ItemEffectDes": [
+    "<color=#EBC556>[里恩专属]</color> 可作为双手武器装备。\n神话装备。不可缴械或出售。其他角色仅可装备在「其他」栏。\n<color=#55D8EF>[装备时]</color> 斗殴+10，最大生命值+5。\n<color=#55D8EF>[战斗开始时]</color> 向全体敌人施加5层[[buff:97264016]]<color=#68ADFF>沉沦</color>，全体友方获得5层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#FFA15E>[攻击前]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，造成的伤害+2.5%（至多+25%）。\n<color=#EE827B>[被闪避时]</color> 不触发普通闪避反击。\n<color=#EE827B>[受到攻击时]</color> 友方持有者的[[buff:97264010]]<color=#EBC556>呼吸法</color>与攻击者的[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，受到的伤害-5%（至多-50%）。\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>，自身获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>（每回合各至多3层）。",
+    "<color=#EBC556>[Rien Only]</color> Can be wielded in both hands.\nMythical equipment. Cannot be disarmed or sold. Other characters can only equip it in the Other slot.\n<color=#55D8EF>[On Equip]</color> Brawl +10, max HP +5.\n<color=#55D8EF>[Combat Start]</color> Inflict 5 [[buff:97264016]]<color=#68ADFF>Sinking</color> on all enemies. All allies gain 5 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#FFA15E>[Before Attack]</color> For every 1 stack of [[buff:97264010]]<color=#EBC556>Poise</color> on self or [[buff:97264016]]<color=#68ADFF>Sinking</color> on target, deal +2.5% damage (up to +25%).\n<color=#EE827B>[When Evaded]</color> Does not trigger a standard evade counter.\n<color=#EE827B>[When Attacked]</color> Allied wearers take -5% damage for every 1 stack of [[buff:97264010]]<color=#EBC556>Poise</color> on self or [[buff:97264016]]<color=#68ADFF>Sinking</color> on the attacker (up to -50%).\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color> and gain 1 [[buff:97264010]]<color=#EBC556>Poise</color> (up to 3 of each per turn)."
+  ],
+  "886361.MythName": [
+    "遗落的神谕",
+    "The Forsaken Prescript"
+  ],
+  "886361.MythEffect": [
+    "斗殴+10，最大生命值+5。\n自身<color=#EBC556>呼吸法</color>与对方<color=#68ADFF>沉沦</color>每合计1层，\n增伤2.5%，至多25%。\n减伤5%，至多50%。\n开战全敌沉沦、全友呼吸法各5层。\n命中各加1层，每回合各至多3层。\n被闪避时不触发普通反击。\n装备在「其他」栏，里恩可双手持用。",
+    "Brawl +10, max HP +5.\nPer 1 Poise on self or Sinking on foe,\ndeal +2.5% damage (up to +25%)\nand take -5% (up to -50%).\nStart with 5 each of Sinking on foes\nand Poise on allies. On hit, add 1\nof each (up to 3 each per turn).\nNo standard evade counter.\nOther slot. Rien may wield it."
+  ],
+  "886363.title": [
+    "SaiKai（再会）",
+    "SaiKai (Reunion)"
+  ],
+  "886363.desc": [
+    "所有检定获得1颗奖励骰。\n<color=#EE827B>[受到致命伤害时]</color> 保留1点生命值，本回合内免疫后续伤害（每场战斗至多1次）。\n<color=#BFA4EB>[战斗结束时]</color> 若本场触发过保命，移除自身的重伤。\n\n<color=#B48559><i>“再”并不是“再见”的“再”；“再”更不是“再见”的“再”</i></color>",
+    "Gain 1 bonus die on all checks.\n<color=#EE827B>[On Lethal Damage]</color> Survive with 1 HP and prevent further damage this turn (1 use per battle).\n<color=#BFA4EB>[Combat End]</color> If you survived a lethal hit this way, remove Severe Wound.\n\n<color=#B48559><i>The “again” in “we meet again” isn’t the “again” in “until we meet again.” It never was.</i></color>"
+  ],
+  "886363.wake": [
+    "<color=#55D8EF>[回合开始时]</color> 战斗和探索中，恢复1点理智值和1点生命值。",
+    "<color=#55D8EF>[Turn Start]</color> Recover 1 SAN and 1 HP in combat and exploration."
+  ],
+  "886363.sleep": [
+    "最大理智值+20。",
+    "Max SAN +20."
+  ],
+  "886335.Name": [
+    "森罗炎象",
+    "Forest for the Flames"
+  ],
+  "886335.Description": [
+    "锁定里恩｜无需检定\n下令战斗后与里恩展开最终对决。",
+    "Locks onto Rien | No check\nStart combat to face Rien in the final duel."
+  ],
+  "seat.name": [
+    "良秀位",
+    "Ryōshū"
+  ],
+  "seat.desc": [
+    "<color=#FF5353>良秀位死亡时，接待失败。</color>\n\n<color=#B48559><i>良秀使用了调查员的人格卡进行了投影......\n人格对应着镜中世界下罪人们所属不同势力的可能性，但丁从引擎中抽取人格卡和E.G.O并装备在终端上，进入战斗时，被插入凹槽的人格卡和E.G.O就会反映到罪人们身上。提取的范围为罪人们从过去到未来的3年之内，但这一范围会在瓦尔普吉斯之夜发生时变为10年。说不定范围还会扩大到比这更大的区间。</i></color>",
+    "<color=#FF5353>If the Investigator in Ryōshū’s place dies, the reception fails.</color>\n\n<color=#B48559><i>Ryōshū projected herself using the Investigator’s Identity card......\nIdentities reflect the possibility that Sinners belong to different factions in Mirror Worlds. Dante extracts Identity cards and E.G.O from the Engine and equips them on the terminal. When battle begins, the cards and E.G.O slotted into the terminal are reflected onto the Sinners. Extraction normally reaches three years into their past or future. During Walpurgis Night, the range extends to ten years. Perhaps it will stretch even further.</i></color>"
+  ],
+  "roof.886310.name": [
+    "血缘【けつえん】",
+    "Blood Ties"
+  ],
+  "roof.886310.desc": [
+    "无法撤退。有其他非召唤友方存活时，生命值不低于1点。\n<color=#79CAD7>[对抗时]</color> 成功区间+10。\n\n<color=#B48559><i>为掌控天杀星刀-阿赖耶识而制作的，良秀独一无二的刀鞘。于不灭的烈火之中所锻造的，阿赖耶的E.G.O。</i></color>",
+    "Cannot flee. HP cannot fall below 1 while another non-summoned ally is alive.\n<color=#79CAD7>[On Clash]</color> Success range +10.\n\n<color=#B48559><i>Ryōshū’s one-of-a-kind sheath, made to master the Star of Heavenly Slaughter — Ālayavijñāna. Alaya’s E.G.O, forged in undying flames.</i></color>"
+  ],
+  "roof.886311.name": [
+    "连血缘【れんけつえん】",
+    "Interwoven Blood Ties"
+  ],
+  "roof.886311.desc": [
+    "无法撤退。有其他非召唤友方存活时，生命值不低于1点。\n攻击伤害+25%。\n<color=#55D8EF>[回合开始时]</color> 里恩每有1层[[buff:886317]]<color=#E76160>灼烧着的伤口</color>，自身获得1层[[buff:97264006]]<color=#EABA6D>攻击等级提升</color>和1层[[buff:97264012]]<color=#8CD6EB>防御等级提升</color>，本回合攻击伤害额外+5%（至多+25%）。\n<color=#79CAD7>[对抗时]</color> 成功区间+20。\n\n<color=#B48559><i>只残余模糊自我的，悖论的E.G.O。\n即便看上去只是为了对方，也并非绝对的利他性。\n若要把他人的人生所具有的意义置于自己的人生之上，需要的是绝对的利己心。\n“希望妈妈不要就这样忘记我，但我更不想就这样失去妈妈。”\n“所以请先忘掉我，更珍惜你自己吧。”</i></color>",
+    "Cannot flee. HP cannot fall below 1 while another non-summoned ally is alive.\nAttack damage +25%.\n<color=#55D8EF>[Turn Start]</color> For every 1 [[buff:886317]]<color=#E76160>Burning Wound</color> on Rien, gain 1 [[buff:97264006]]<color=#EABA6D>Offense Level Up</color> and 1 [[buff:97264012]]<color=#8CD6EB>Defense Level Up</color> and deal +5% additional attack damage this turn (up to +25%).\n<color=#79CAD7>[On Clash]</color> Success range +20.\n\n<color=#B48559><i>A paradoxical E.G.O, with only a hazy trace of self left.\nEven what seems to be done solely for another is never entirely selfless.\nTo place the meaning of another’s life above one’s own takes absolute selfishness.\n“I don’t want you to forget me, Mom. But I want to lose you even less.”\n“So forget me for now, and treasure yourself a little more.”</i></color>"
+  ],
+  "roof.886312.name": [
+    "Malkuth的统治-不完全显现",
+    "Malkuth’s Dominion - Incomplete Manifestation"
+  ],
+  "roof.886312.desc": [
+    "<color=#8CD6EB>最大生命值+15</color>，0层时仍保留至战斗结束。\n良秀单独入场时获得6层（不计召唤物）。\n组队时，其他调查员和伙伴共用<color=#EBC556>12－入场调查员人数</color>层（含良秀，不计伙伴和召唤物）。\n<color=#EE827B>[受到致命伤害时]</color> 若有剩余层数，消耗1层，保留1点生命值，本回合内<color=#8CD6EB>免疫后续伤害</color>。\n消耗层数仅在第1阶段视为完成击杀指令。\n<color=#55D8EF>[下回合开始时]</color> 本次获救的持有者<color=#A8E96D>恢复全部生命值</color>。\n<color=#BFA4EB>[战斗结束时]</color> 若胜利，持有者<color=#A8E96D>恢复50点理智值</color>（含0层）。随后移除本效果。\n\n<color=#B48559><i>虽不完整、但仍具统治王国之力的碎片\n巴士有12个人，倒下了有替补，咱们当然也可以:)</i></color>",
+    "<color=#8CD6EB>Max HP +15</color>. Persists until combat ends, even at 0 stacks.\nIf Ryōshū enters alone, she gains 6 stacks. Summons do not count.\nIn a party, the other investigators and companions share <color=#EBC556>12 − the number of investigators</color> stacks. Count Ryōshū, excluding companions and summons.\n<color=#EE827B>[On Lethal Damage]</color> Spend 1 stack if available to survive with 1 HP and <color=#8CD6EB>prevent further damage</color> this turn.\nSpending a stack counts as a kill for Prescripts only in Phase 1.\n<color=#55D8EF>[Next Turn Start]</color> Saved holders <color=#A8E96D>recover all HP</color>.\n<color=#BFA4EB>[Combat End]</color> On victory, holders <color=#A8E96D>recover 50 SAN</color>, even at 0 stacks. Then remove this effect.\n\n<color=#B48559><i>An incomplete fragment that still holds the power to rule a kingdom.\nThere are 12 people on the bus. If they get substitutes when they fall, so do we :)</i></color>"
+  ],
+  "roof.886313.name": [
+    "Gebura之刃",
+    "Blade of Gebura"
+  ],
+  "roof.886313.desc": [
+    "造成的伤害+100%。生命值不低于1点，不会因伤害陷入混乱。\n<color=#55D8EF>[回合开始时]</color> 首回合必定获得，此后仅在有其他非召唤友方存活时获得。\n<color=#79CAD7>[对抗时]</color> 成功区间+10，失败区间-10。\n<color=#EE827B>[对抗失败]</color> 仍可攻击，目标仍可闪避。\n<color=#A8E96D>[命中时]</color> 恢复相当于目标实际损失生命值10%的生命值（每次攻击行动至多100点）。\n<color=#55D8EF>[回合结束时]</color> 移除。",
+    "Damage +100%. HP cannot fall below 1. Damage cannot Stagger you.\n<color=#55D8EF>[Turn Start]</color> Always gained on the first turn. On later turns, requires another living non-summoned ally.\n<color=#79CAD7>[On Clash]</color> Success range +10, failure range -10.\n<color=#EE827B>[On Clash Lose]</color> Still attack. The target can evade.\n<color=#A8E96D>[On Hit]</color> Recover 10% of the HP the target actually lost (up to 100 HP per attack action).\n<color=#55D8EF>[Turn End]</color> Remove this effect."
+  ],
+  "roof.886314.name": [
+    "业【福尔图娜】",
+    "Karma [Fortuna]"
+  ],
+  "roof.886314.desc": [
+    "至多200层。\n<color=#55D8EF>[回合开始时]</color> 每10层获得1层[[buff:97264013]]<color=#EE827B>防御等级降低</color>，每20层获得1层[[buff:97264017]]<color=#EE827B>易损</color>，每40层获得1层[[buff:97264022]]<color=#EE827B>拼点威力降低</color>。\n\n<color=#B48559><i>O Fortúna velut luna statu variabilis\n（哦，命运，像月亮般变化无常）</i></color>",
+    "Up to 200 stacks.\n<color=#55D8EF>[Turn Start]</color> Gain 1 [[buff:97264013]]<color=#EE827B>Defense Level Down</color> per 10 stacks, 1 [[buff:97264017]]<color=#EE827B>Fragile</color> per 20 stacks and 1 [[buff:97264022]]<color=#EE827B>Clash Power Down</color> per 40 stacks.\n\n<color=#B48559><i>O Fortúna velut luna statu variabilis\n(O Fortune, fickle as the moon)</i></color>"
+  ],
+  "roof.886315.name": [
+    "指令【终端】-警告",
+    "Prescript [Terminal] - Warning"
+  ],
+  "roof.886315.desc": [
+    "本回合内击杀[[buff:886153]]<color=#62B9FF>食指的指令对象</color>。消耗[[buff:886312]]<color=#EBC556>Malkuth的统治-不完全显现</color>的层数不算击杀。\n\n<color=#B48559><i>“每当指令无法执行时，终端发出的哔哔声便会不断加快。”\n“在那急迫的声音之中，我的心率似乎也在不断上升。”</i></color>",
+    "Kill the [[buff:886153]]<color=#62B9FF>Target of the Index’s Prescript</color> this turn. Spending a stack of [[buff:886312]]<color=#EBC556>Malkuth’s Dominion - Incomplete Manifestation</color> does not count as a kill.\n\n<color=#B48559><i>“Whenever I can’t carry out a Prescript, the terminal beeps faster and faster.”\n“Amid that frantic beeping, I can feel my heart racing too.”</i></color>"
+  ],
+  "roof.886316.name": [
+    "里恩的假面",
+    "Rien’s Mask"
+  ],
+  "roof.886316.desc": [
+    "造成的伤害-15%。\n<color=#55D8EF>[回合开始时]</color> 获得5层[[buff:97264013]]<color=#EE827B>防御等级降低</color>。\n\n<color=#B48559><i>“即便是看到也会感到疼痛，因而将其遮起。”</i></color>",
+    "Damage -15%.\n<color=#55D8EF>[Turn Start]</color> Gain 5 [[buff:97264013]]<color=#EE827B>Defense Level Down</color>.\n\n<color=#B48559><i>“Even the sight of it hurts. So I cover it up.”</i></color>"
+  ],
+  "roof.886317.name": [
+    "灼烧着的伤口",
+    "Burning Wound"
+  ],
+  "roof.886317.desc": [
+    "至多5层。造成的伤害-25%（不随层数叠加）。\n<color=#55D8EF>[回合开始时]</color> 获得5层[[buff:97264011]]<color=#EE827B>攻击等级降低</color>和5层[[buff:97264013]]<color=#EE827B>防御等级降低</color>，每层随机获得1层[[buff:104]]<color=#F35D50>燃烧</color>或[[buff:103]]<color=#E76160>流血</color>。\n<color=#EE827B>[受到攻击时]</color> 受到施加[[buff:104]]<color=#F35D50>燃烧</color>或[[buff:103]]<color=#E76160>流血</color>的技能伤害+10%，同时施加两者时改为+15%。\n\n<color=#B48559><i>那把刀接近时，伤口便无法愈合，曾被刀气的热度烧焦的肉将再度被烤熟。</i></color>",
+    "Up to 5 stacks. Damage -25% regardless of stacks.\n<color=#55D8EF>[Turn Start]</color> Gain 5 [[buff:97264011]]<color=#EE827B>Offense Level Down</color> and 5 [[buff:97264013]]<color=#EE827B>Defense Level Down</color>. For each stack, randomly gain 1 stack of [[buff:104]]<color=#F35D50>Burn</color> or [[buff:103]]<color=#E76160>Bleed</color>.\n<color=#EE827B>[When Attacked]</color> Take +10% damage from skills that inflict [[buff:104]]<color=#F35D50>Burn</color> or [[buff:103]]<color=#E76160>Bleed</color>, or +15% if they inflict both.\n\n<color=#B48559><i>When that blade draws near, the wound cannot heal. Flesh once seared by its heat cooks all over again.</i></color>"
+  ],
+  "roof.886318.name": [
+    "指令成瘾",
+    "Prescript Addiction"
+  ],
+  "roof.886318.desc": [
+    "速度+25。每次施加的[[buff:97264016]]<color=#68ADFF>沉沦</color>层数+1。\n<color=#55D8EF>[回合开始时]</color> 若[[buff:886319]]<color=#79DFFF>代行【赫尔墨斯】</color>未满，使用<color=#FFDE2D>「女儿，还记得吗？这一招应该只有你能接下了」</color>。\n<color=#B3F26E>[暴击命中时]</color> 本段伤害+25%。\n<color=#55D8EF>[回合结束时]</color> 移除。\n\n<color=#B48559><i>表面上心甘情愿地执行指令，在那之内却也能窥见对指令的怨恨。\n然而，正因所有的苦痛与快乐都能够戴着“指令”这张假面进行，那份本望最终被归结为对指令的感激。</i></color>",
+    "Speed +25. Inflict 1 more [[buff:97264016]]<color=#68ADFF>Sinking</color> with each application.\n<color=#55D8EF>[Turn Start]</color> If [[buff:886319]]<color=#79DFFF>Proxy [Hermes]</color> is not full, use <color=#FFDE2D>“Daughter, Do You Remember? Only You Could Withstand This Move”</color>.\n<color=#B3F26E>[On Critical Hit]</color> This hit deals +25% damage.\n<color=#55D8EF>[Turn End]</color> Remove this effect.\n\n<color=#B48559><i>Beneath his willing obedience, one can glimpse resentment toward the Prescripts.\nYet it was the mask of the Prescript that let him indulge in every pain and pleasure. In the end, even that longing turned to gratitude.</i></color>"
+  ],
+  "roof.886319.name": [
+    "代行【赫尔墨斯】",
+    "Proxy [Hermes]"
+  ],
+  "roof.886319.desc": [
+    "至多9层，前2回合至多8层。\n第1阶段每种武器首次抽到时获得1层。\n第2阶段每种攻击技能首次发动时获得1层，包括<color=#FFDE2D>「女儿，还记得吗？这一招应该只有你能接下了」</color>和<color=#FFDE2D>「不足之处填补1次」</color>。\n<color=#55D8EF>[回合开始时]</color> 达到9层时使用Furioso系列技能。\n<color=#A8E96D>[攻击后]</color> 使用Furioso系列技能后清空层数并重置记录。\n\n<color=#B48559><i>“遵从神之旨意。”</i></color>",
+    "Up to 9 stacks, limited to 8 for the first 2 turns.\nIn Phase 1, gain 1 stack on the first draw of each weapon.\nIn Phase 2, gain 1 stack the first time each attack skill activates, including <color=#FFDE2D>“Daughter, Do You Remember? Only You Could Withstand This Move”</color> and <color=#FFDE2D>“Make Up for What Is Lacking 1 Time”</color>.\n<color=#55D8EF>[Turn Start]</color> At 9 stacks, use a Furioso skill.\n<color=#A8E96D>[After Attack]</color> After a Furioso attack, clear all stacks and reset the record.\n\n<color=#B48559><i>“Thy will be done.”</i></color>"
+  ],
+  "roof.886356.name": [
+    "伤害弱化",
+    "Damage Down"
+  ],
+  "roof.886356.desc": [
+    "至多10层。每层使造成的伤害-10%。\n<color=#55D8EF>[回合结束时]</color> 移除。",
+    "Up to 10 stacks. Deal 10% less damage per stack.\n<color=#55D8EF>[Turn End]</color> Remove this effect."
+  ],
+  "roof.886357.name": [
+    "心——里恩",
+    "Heart——Rien"
+  ],
+  "roof.886357.desc": [
+    "速度+50。通过技能获得的[[buff:97264010]]<color=#EBC556>呼吸法</color>层数+1。\n<color=#55D8EF>[回合开始时]</color> 每损失生命值上限的15%，获得1层[[buff:97264004]]<color=#EABA6D>攻击强化</color>（至多5层）。每损失生命值上限的20%，获得1层[[buff:97264015]]<color=#EABA6D>强壮</color>（至多4层）。\n<color=#FFA15E>[攻击前]</color> 自身理智值每高于目标2点，造成的伤害+1%（至多+30%）。\n<color=#BFA4EB>[战斗结束时]</color> 移除。",
+    "Speed +50. Gain 1 more [[buff:97264010]]<color=#EBC556>Poise</color> from skills.\n<color=#55D8EF>[Turn Start]</color> Gain 1 [[buff:97264004]]<color=#EABA6D>Attack Up</color> per 15% of max HP lost (up to 5) and 1 [[buff:97264015]]<color=#EABA6D>Strength</color> per 20% lost (up to 4).\n<color=#FFA15E>[Before Attack]</color> Deal +1% damage for every 2 SAN you have over the target (up to +30%).\n<color=#BFA4EB>[Combat End]</color> Remove this effect."
+  ],
+  "roof.886350.name": [
+    "指令【终端】I",
+    "Prescript [Terminal] I"
+  ],
+  "roof.886350.desc": [
+    "本回合内命中[[buff:886153]]<color=#62B9FF>食指的指令对象</color>。\n本指令可使[[buff:886154]]<color=#79DFFF>指令加护</color>累积至3层。\n\n<color=#B48559><i>指令会以多种形式被传达，其传达的形式会被单向地选择并确定，类似于神谕。</i></color>",
+    "Hit the [[buff:886153]]<color=#62B9FF>Target of the Index’s Prescript</color> this turn.\nThis order can raise [[buff:886154]]<color=#79DFFF>Prescript’s Blessing</color> to 3 stacks.\n\n<color=#B48559><i>Prescripts come in many forms. Like an oracle, the form each takes is chosen without consulting its recipient.</i></color>"
+  ],
+  "roof.886351.name": [
+    "指令【终端】II",
+    "Prescript [Terminal] II"
+  ],
+  "roof.886351.desc": [
+    "本回合内命中[[buff:886153]]<color=#62B9FF>食指的指令对象</color>，或累计命中4次。\n本指令可使[[buff:886154]]<color=#79DFFF>指令加护</color>累积至6层。\n\n<color=#B48559><i>指令会以多种形式被传达，其传达的形式会被单向地选择并确定，类似于神谕。</i></color>",
+    "Hit the [[buff:886153]]<color=#62B9FF>Target of the Index’s Prescript</color> or land 4 hits this turn.\nThis order can raise [[buff:886154]]<color=#79DFFF>Prescript’s Blessing</color> to 6 stacks.\n\n<color=#B48559><i>Prescripts come in many forms. Like an oracle, the form each takes is chosen without consulting its recipient.</i></color>"
+  ],
+  "roof.886352.name": [
+    "指令【终端】III",
+    "Prescript [Terminal] III"
+  ],
+  "roof.886352.desc": [
+    "本回合内使用Furioso-Replica。\n本指令可使[[buff:886154]]<color=#79DFFF>指令加护</color>累积至9层。\n\n<color=#B48559><i>指令会以多种形式被传达，其传达的形式会被单向地选择并确定，类似于神谕。</i></color>",
+    "Use Furioso-Replica this turn.\nThis order can raise [[buff:886154]]<color=#79DFFF>Prescript’s Blessing</color> to 9 stacks.\n\n<color=#B48559><i>Prescripts come in many forms. Like an oracle, the form each takes is chosen without consulting its recipient.</i></color>"
+  ],
+  "roof.886353.name": [
+    "指令【终端】IV",
+    "Prescript [Terminal] IV"
+  ],
+  "roof.886353.desc": [
+    "本回合内击杀任一敌人，或使敌人消耗1层[[buff:886312]]<color=#EBC556>Malkuth的统治-不完全显现</color>。\n\n<color=#B48559><i>指令会以多种形式被传达，其传达的形式会被单向地选择并确定，类似于神谕。</i></color>",
+    "Kill an enemy or make one spend 1 stack of [[buff:886312]]<color=#EBC556>Malkuth’s Dominion - Incomplete Manifestation</color> this turn.\n\n<color=#B48559><i>Prescripts come in many forms. Like an oracle, the form each takes is chosen without consulting its recipient.</i></color>"
+  ],
+  "roof.886340.title": [
+    "指令之意",
+    "Will of the Prescript"
+  ],
+  "roof.886340.desc": [
+    "<color=#55D8EF>[回合开始时]</color> 按解放阶段获得指令。\n未解放 → [[buff:886350]]<color=#79DFFF>指令【终端】I</color>\n[[buff:886163]]<color=#79DFFF>解放I</color> → [[buff:886351]]<color=#79DFFF>指令【终端】II</color>\n[[buff:886164]]<color=#79DFFF>解放II</color> → [[buff:886352]]<color=#79DFFF>指令【终端】III</color>\n[[buff:886165]]<color=#79DFFF>解放III</color> → [[buff:886353]]<color=#79DFFF>指令【终端】IV</color>\n随机指定良秀以外的1名敌人为[[buff:886153]]<color=#62B9FF>食指的指令对象</color>并优先攻击。无其他目标时指定良秀。\n目标失效时优先改为生命值最低的其他敌人。\n<color=#EE827B>[对抗失败]</color> 仍可攻击指令对象，本段伤害-90%，目标仍可闪避。\n<color=#FFA15E>[攻击前]</color> 每层[[buff:886154]]<color=#79DFFF>指令加护</color>使对指令对象的伤害+2.5%（至多+20%），达到9层时改为对全体伤害+30%。\n\n<color=#B48559><i>您希望我组建家庭吗。\n“我怎么会和你这样的丈夫，有如此命中注定的邂逅呢。”</i></color>",
+    "<color=#55D8EF>[Turn Start]</color> Receive a Prescript based on the current Unlock stage.\nLocked → [[buff:886350]]<color=#79DFFF>Prescript [Terminal] I</color>\n[[buff:886163]]<color=#79DFFF>Unlock I</color> → [[buff:886351]]<color=#79DFFF>Prescript [Terminal] II</color>\n[[buff:886164]]<color=#79DFFF>Unlock II</color> → [[buff:886352]]<color=#79DFFF>Prescript [Terminal] III</color>\n[[buff:886165]]<color=#79DFFF>Unlock III</color> → [[buff:886353]]<color=#79DFFF>Prescript [Terminal] IV</color>\nDesignate 1 random enemy other than Ryōshū as the [[buff:886153]]<color=#62B9FF>Target of the Index’s Prescript</color> and prioritize them. Choose Ryōshū if no one else is available.\nIf the target becomes unavailable, prioritize another enemy with the lowest HP.\n<color=#EE827B>[On Clash Lose]</color> Still attack the designated target. This hit deals -90% damage and can be evaded.\n<color=#FFA15E>[Before Attack]</color> Deal +2.5% damage to the designated target per [[buff:886154]]<color=#79DFFF>Prescript’s Blessing</color> (up to +20%). At 9 stacks, deal +30% to all targets instead.\n\n<color=#B48559><i>Do You wish me to start a family?\n“How could a husband like you and I have met by such a twist of fate?”</i></color>"
+  ],
+  "roof.886341.title": [
+    "指令执行",
+    "Execute the Prescript"
+  ],
+  "roof.886341.desc": [
+    "<color=#55D8EF>[回合结束时]</color> 结算本回合的指令。\n<color=#A8E96D>[指令完成时]</color> 恢复5点理智值，获得3层[[buff:886154]]<color=#79DFFF>指令加护</color>。\n<color=#EE827B>[指令未完成时]</color> 获得8层[[buff:97264019]]<color=#CBB1DD>业</color>，若已持有9层[[buff:886154]]<color=#79DFFF>指令加护</color>则免除。尚未解放时获得1层[[buff:886154]]<color=#79DFFF>指令加护</color>。\n[[buff:886153]]<color=#62B9FF>食指的指令对象</color>下回合获得1层[[buff:97264021]]<color=#EABA6D>拼点威力提升</color>。\n\n<color=#B48559><i>您希望我失去家庭吗。\n“亲爱的，我今天要去北部一趟。”\n“啊。下午会有包裹送来，能替我收一下吗，女儿。”</i></color>",
+    "<color=#55D8EF>[Turn End]</color> Resolve this turn’s Prescript.\n<color=#A8E96D>[Prescript Fulfilled]</color> Recover 5 SAN and gain 3 [[buff:886154]]<color=#79DFFF>Prescript’s Blessing</color>.\n<color=#EE827B>[Prescript Failed]</color> Gain 8 [[buff:97264019]]<color=#CBB1DD>Karma</color> unless already at 9 [[buff:886154]]<color=#79DFFF>Prescript’s Blessing</color>. If still locked, gain 1 [[buff:886154]]<color=#79DFFF>Prescript’s Blessing</color>.\nThe [[buff:886153]]<color=#62B9FF>Target of the Index’s Prescript</color> gains 1 [[buff:97264021]]<color=#EABA6D>Clash Power Up</color> next turn.\n\n<color=#B48559><i>Do You wish me to lose my family?\n“Darling, I’m heading north today.”\n“Ah. A parcel should arrive this afternoon. Will you take it for me, daughter?”</i></color>"
+  ],
+  "roof.886342.title": [
+    "食指父辈 里恩",
+    "Rien, Father of the Index"
+  ],
+  "roof.886342.desc": [
+    "受到的伤害及[[buff:97264001]]<color=#FFA15E>震颤</color>、[[buff:97264020]]<color=#92D76B>破裂</color>、[[buff:97264016]]<color=#68ADFF>沉沦</color>的影响-50%。<color=#79DFFF>法术伤害</color>额外减半。\n基础属性和全部技能值不会因外界效果降低。闪避、速度、生命值和对抗区间仍可降低。\n<color=#55D8EF>[战斗开始时]</color> 获得[[buff:886316]]<color=#AAC4D2>里恩的假面</color>。\n生命值首次降至上限的55%时，锁定在241点。下回合进入第2阶段，移除外来状态并清空[[buff:886319]]<color=#79DFFF>代行【赫尔墨斯】</color>。\n将全部[[buff:97264019]]<color=#CBB1DD>业</color>转为[[buff:886314]]<color=#CBB1DD>业【福尔图娜】</color>，额外获得10层。\n\n<color=#B48559><i>按着指令之言，我一直在等待那个时刻。\n女儿离开之后，我也一直、一直在继续等待。\n有一天，我收到了来自边狱公司的联络，后门也开启了。\n终端发出了声响，我明白，该是把女儿接回家的时候了。</i></color>",
+    "Reduce damage taken and the effects of [[buff:97264001]]<color=#FFA15E>Tremor</color>, [[buff:97264020]]<color=#92D76B>Rupture</color> and [[buff:97264016]]<color=#68ADFF>Sinking</color> by 50%. Halve incoming <color=#79DFFF>magic damage</color> again.\nBase attributes and skill values cannot be reduced by outside effects. Evade, Speed, HP and clash ranges can still be reduced.\n<color=#55D8EF>[Combat Start]</color> Gain [[buff:886316]]<color=#AAC4D2>Rien’s Mask</color>.\nAt 55% max HP, lock HP at 241. Enter Phase 2 next turn, removing external effects and clearing [[buff:886319]]<color=#79DFFF>Proxy [Hermes]</color>.\nConvert all [[buff:97264019]]<color=#CBB1DD>Karma</color> to [[buff:886314]]<color=#CBB1DD>Karma [Fortuna]</color> and gain 10 more stacks.\n\n<color=#B48559><i>As the Prescript bade me, I waited for that moment.\nEven after my daughter left, I waited and waited.\nOne day, Limbus Company contacted me, and the Backdoor opened.\nThe terminal sounded. I knew it was time to bring my daughter home.</i></color>"
+  ],
+  "roof.886343.title": [
+    "神谕终端【双蛇杖】",
+    "Oracle Terminal [Caduceus]"
+  ],
+  "roof.886343.desc": [
+    "每段伤害骰点数-1d2。\n每段独立抽取武器并与目标的闪避对抗，未命中也计入抽取。\n偏好武器的抽取权重+15%。每层[[buff:97264019]]<color=#CBB1DD>业</color>使抽到偏好武器的概率降低1%（至多降低50%）。\n每种武器首次抽到时获得1层[[buff:886319]]<color=#79DFFF>代行【赫尔墨斯】</color>。\n<color=#55D8EF>[回合开始时]</color> 本阶段第5回合将[[buff:886319]]<color=#79DFFF>代行【赫尔墨斯】</color>补至9层，按补足的层数每层获得5层[[buff:97264019]]<color=#CBB1DD>业</color>。每次使用Furioso系列技能后，改在4回合后补满。\n达到9层时，本回合仅使用Furioso系列技能，速度+250且不低于200。\n<color=#55D8EF>[使用攻击技能时]</color> 目标的闪避检定成功区间-10，目标每有1层[[buff:97264016]]<color=#68ADFF>沉沦</color>，额外-2（至多额外-10）。\n<color=#A8E96D>[攻击后]</color> 使用Furioso系列技能后，清空[[buff:886319]]<color=#79DFFF>代行【赫尔墨斯】</color>并结束本回合。\n本场首次使用后获得[[buff:886357]]<color=#F9CA75>心——里恩</color>。\n下回合获得1层[[buff:97264017]]<color=#EE827B>易损</color>和2层[[buff:97264009]]<color=#EE827B>威力降低</color>。\n[[buff:886171]]<color=#DCA56A>用手斧将肋骨砍下时…</color>\n[[buff:886172]]<color=#DCA56A>用锥将肺贯穿时…</color>\n[[buff:886173]]<color=#DCA56A>用手半剑将肩膀击碎时…</color>\n[[buff:886174]]<color=#DCA56A>应该用刺剑在身体上开超过十个洞时…</color>\n[[buff:886175]]<color=#DCA56A>应该用锤子将后脑敲碎时…</color>\n[[buff:886176]]<color=#DCA56A>应该用大剑将躯干劈开时…</color>\n[[buff:886177]]<color=#DCA56A>应该用长枪刺穿一个20英寸的洞时…</color>\n[[buff:886178]]<color=#DCA56A>应该用鞭子抽落上万块肉时…</color>\n[[buff:886179]]<color=#DCA56A>应该用镰刀…像某人一般沿着空间斩裂时…</color>\n\n<color=#B48559><i>终端内部装有一种类似金属的液体，使用与奇点相似的技术，可以改变其形状与质量。\n这种液体会随着终端所接收到的指令改变其外形，根据暗杀对象的情报与限制时间变换成合适的武器。\n有一天，他收到了一把过短的匕首，只能等待它变成其他武器，但直到时限即将结束也没能出现可用的武器。最终出现的只有一把叉子，因此只能用那把叉子杀死目标。</i></color>",
+    "Subtract 1d2 from each hit’s damage roll.\nEach hit draws a weapon and clashes with Evade independently. Misses still count as draws.\nPreferred weapons have +15% draw weight. Each [[buff:97264019]]<color=#CBB1DD>Karma</color> reduces the chance of drawing one by 1% (up to 50%).\nGain 1 [[buff:886319]]<color=#79DFFF>Proxy [Hermes]</color> the first time each weapon is drawn.\n<color=#55D8EF>[Turn Start]</color> On turn 5 of this phase, fill [[buff:886319]]<color=#79DFFF>Proxy [Hermes]</color> to 9 stacks. Gain 5 [[buff:97264019]]<color=#CBB1DD>Karma</color> per missing stack. Using a Furioso skill resets the next refill to 4 turns later.\nAt 9 stacks, use only a Furioso skill this turn. Speed +250, to a minimum of 200.\n<color=#55D8EF>[On Attack Skill Use]</color> Target’s Evade success range -10. For every 1 [[buff:97264016]]<color=#68ADFF>Sinking</color> on the target, reduce it by 2 more (up to 10 more).\n<color=#A8E96D>[After Attack]</color> After a Furioso attack, clear [[buff:886319]]<color=#79DFFF>Proxy [Hermes]</color> and end the turn.\nGain [[buff:886357]]<color=#F9CA75>Heart——Rien</color> after the first such attack this battle.\nGain 1 [[buff:97264017]]<color=#EE827B>Fragile</color> and 2 [[buff:97264009]]<color=#EE827B>Power Down</color> next turn.\n[[buff:886171]]<color=#DCA56A>When cleaving ribs with a hatchet…</color>\n[[buff:886172]]<color=#DCA56A>When piercing a lung with an awl…</color>\n[[buff:886173]]<color=#DCA56A>When smashing a shoulder with a bastard sword…</color>\n[[buff:886174]]<color=#DCA56A>When a rapier must leave over ten holes in a body…</color>\n[[buff:886175]]<color=#DCA56A>When a hammer must crush the back of a skull…</color>\n[[buff:886176]]<color=#DCA56A>When a greatsword must split a torso…</color>\n[[buff:886177]]<color=#DCA56A>When a lance must bore a 20-inch hole…</color>\n[[buff:886178]]<color=#DCA56A>When a whip must flay away ten thousand pieces of flesh…</color>\n[[buff:886179]]<color=#DCA56A>When a scythe must… cut through space like someone I know…</color>\n\n<color=#B48559><i>The terminal contains a metallic liquid. Technology akin to a Singularity allows it to change shape and mass.\nAs Prescripts reach the terminal, the liquid takes the form of a weapon suited to the target and the time allotted.\nOne day he received a dagger far too short for the task. He waited for it to change, but even as the deadline drew near, no useful weapon appeared. In the end, all he got was a fork. So he killed the target with it.</i></color>"
+  ],
+  "roof.886344.title": [
+    "解放",
+    "Unlock"
+  ],
+  "roof.886344.desc": [
+    "<color=#55D8EF>[回合结束时]</color> 第1阶段达到条件时直接解放至对应阶段。\n[[buff:886163]]<color=#79DFFF>解放I</color>　[[buff:886154]]<color=#79DFFF>指令加护</color>达到3层、生命值不高于95%或第1回合结束。\n[[buff:886164]]<color=#79DFFF>解放II</color>　[[buff:886154]]<color=#79DFFF>指令加护</color>达到6层、生命值不高于85%或第4回合结束。\n[[buff:886165]]<color=#79DFFF>解放III</color>　[[buff:886154]]<color=#79DFFF>指令加护</color>达到9层或生命值不高于75%。\n因生命值或回合数解放时补足加护，下回合按补足的层数每层获得10层[[buff:97264019]]<color=#CBB1DD>业</color>。\n\n<color=#B48559><i>“只要遵从指令前进，封闭的东西自然就会被解开。”</i></color>",
+    "<color=#55D8EF>[Turn End]</color> In Phase 1, reach the highest Unlock stage available.\n[[buff:886163]]<color=#79DFFF>Unlock I</color>　Reach 3 [[buff:886154]]<color=#79DFFF>Prescript’s Blessing</color>, fall to 95% HP or finish turn 1.\n[[buff:886164]]<color=#79DFFF>Unlock II</color>　Reach 6 [[buff:886154]]<color=#79DFFF>Prescript’s Blessing</color>, fall to 85% HP or finish turn 4.\n[[buff:886165]]<color=#79DFFF>Unlock III</color>　Reach 9 [[buff:886154]]<color=#79DFFF>Prescript’s Blessing</color> or fall to 75% HP.\nUnlocking through HP or turn count fills missing Blessing stacks. Gain 10 [[buff:97264019]]<color=#CBB1DD>Karma</color> per stack filled next turn.\n\n<color=#B48559><i>“Follow the Prescripts, and what is sealed will open of its own accord.”</i></color>"
+  ],
+  "roof.886345.title": [
+    "镜世界的投射",
+    "Mirror World Projection"
+  ],
+  "roof.886345.desc": [
+    "首位编入队伍的调查员视为良秀。召唤物可被指定为指令对象。\n<color=#55D8EF>[战斗开始时]</color> 良秀获得[[buff:886310]]<color=#EE827B>血缘【けつえん】</color>。单独入场时，良秀获得6层[[buff:886312]]<color=#EBC556>Malkuth的统治-不完全显现</color>（不计召唤物）。\n组队时，其余调查员和伙伴共用[[buff:886312]]<color=#EBC556>Malkuth的统治-不完全显现</color>，初始层数为12－入场调查员人数。\n<color=#55D8EF>[第2阶段开始时]</color> 良秀的血缘转为[[buff:886311]]<color=#F35D50>连血缘【れんけつえん】</color>。\n<color=#55D8EF>[回合开始时]</color> 首回合或有其他非召唤友方存活时，良秀获得[[buff:886313]]<color=#E76160>Gebura之刃</color>。",
+    "The first investigator in the party takes Ryōshū’s place. Summons can be designated as Prescript targets.\n<color=#55D8EF>[Combat Start]</color> Ryōshū gains [[buff:886310]]<color=#EE827B>Blood Ties</color>. If alone, she also gains 6 [[buff:886312]]<color=#EBC556>Malkuth’s Dominion - Incomplete Manifestation</color>. Summons do not count.\nIn a party, the other investigators and companions share [[buff:886312]]<color=#EBC556>Malkuth’s Dominion - Incomplete Manifestation</color>, starting with 12 − the number of investigators.\n<color=#55D8EF>[Phase 2 Start]</color> Ryōshū’s Blood Ties become [[buff:886311]]<color=#F35D50>Interwoven Blood Ties</color>.\n<color=#55D8EF>[Turn Start]</color> Ryōshū gains [[buff:886313]]<color=#E76160>Blade of Gebura</color> on the first turn or while another non-summoned ally is alive."
+  ],
+  "roof.886346.title": [
+    "速战速决——里恩",
+    "Swift Resolution — Rien"
+  ],
+  "roof.886346.desc": [
+    "免疫[[buff:101]]<color=#D196C7>昏迷</color>、骨折、魅惑、[[buff:128]]<color=#D196C7>恐惧</color>、邪眼术和恐惧注入术。无法被缴械，可攻击隐匿目标。行动无法被取消。\n行动槽+2。双方计算与分配行动槽时均不计召唤物，额外行动槽优先分给良秀以外的调查员或伙伴。\n<color=#55D8EF>[战斗开始时]</color> 对方速度最快的队员获得1槽。第1阶段对方总槽数超过自身基础槽数时，自身槽数改为对方总数+1。\n<color=#55D8EF>[第2阶段开始时]</color> 保留开场加槽，行动槽最少的队员再获得1槽。自身槽数至少与对方总数持平，此后固定。\n普通回合从第4槽起装备<color=#FFDE2D>「不足之处填补1次」</color>。持有[[buff:886318]]<color=#E76160>指令成瘾</color>时优先保留4个攻击槽。使用Furioso系列技能时仅保留1槽。",
+    "Immune to [[buff:101]]<color=#D196C7>Coma</color>, Fracture, Charm, [[buff:128]]<color=#D196C7>Fear</color>, Evil Eye and Instill Fear. Cannot be disarmed. Can target hidden enemies. Actions cannot be canceled.\nGain 2 action slots. Summons do not count toward slot totals or allocation. Extra slots favor investigators and companions other than Ryōshū.\n<color=#55D8EF>[Combat Start]</color> The fastest opposing member gains 1 slot. In Phase 1, if the opposing side has more slots than Rien’s base total, he gains enough to exceed their total by 1.\n<color=#55D8EF>[Phase 2 Start]</color> Keep the opening slot. The opposing member with the fewest slots gains 1 more. Rien’s slot count rises to match their total if needed, then stays fixed.\nNormally equip <color=#FFDE2D>“Make Up for What Is Lacking 1 Time”</color> from slot 4 onward. Reserve up to 4 attack slots with [[buff:886318]]<color=#E76160>Prescript Addiction</color>. Use only 1 slot on Furioso turns."
+  ],
+  "roof.886347.title": [
+    "对抗",
+    "Interception"
+  ],
+  "roof.886347.desc": [
+    "速度高于里恩且未被指定为[[buff:886153]]<color=#62B9FF>食指的指令对象</color>时，每次攻击可使里恩的1个普通攻击改以自身为目标。\n单体攻击可指定行动槽，群攻无法指定。同槽速度快者优先，同速时先选者优先。\n被<color=#FFDE2D>「女儿，还记得吗？这一招应该只有你能接下了」</color>锁定时，良秀无法拦截其他攻击。",
+    "If faster than Rien and not the [[buff:886153]]<color=#62B9FF>Target of the Index’s Prescript</color>, each attack can redirect 1 of his regular attacks to you.\nOnly single-target attacks can select a slot. Faster interceptors take priority. Ties favor the first to choose.\nWhile targeted by <color=#FFDE2D>“Daughter, Do You Remember? Only You Could Withstand This Move”</color>, Ryōshū cannot intercept other attacks."
+  ],
+  "roof.886348.title": [
+    "指令之意",
+    "Will of the Prescript"
+  ],
+  "roof.886348.desc": [
+    "<color=#55D8EF>[回合开始时]</color> 每层[[buff:886154]]<color=#79DFFF>指令加护</color>获得1层[[buff:97264005]]<color=#8CD6EB>守护</color>，每20层[[buff:886314]]<color=#CBB1DD>业【福尔图娜】</color>少获得1层。每2回合获得[[buff:886318]]<color=#E76160>指令成瘾</color>。\n随机指定良秀以外的1名敌人为[[buff:886153]]<color=#62B9FF>食指的指令对象</color>并优先攻击。无其他目标时指定良秀。\n目标失效时优先改为生命值最低的其他敌人。\n重新指定时，跳过仅剩1点生命值的其他敌人。\n<color=#EE827B>[对抗失败]</color> 仍可攻击指令对象，本段伤害-90%，目标仍可闪避。\n<color=#FFA15E>[攻击前]</color> 每层加护使对指令对象的伤害+5%（至多+40%），达到9层时改为对全体伤害+50%。\n\n<color=#B48559><i>我组建了家庭。\n“你现在不该在这里的。”\n“我的工作还在进行之中。我正要将其装饰得比其他任何事物都更精致且美丽。”\n“……你这混蛋难道是想违抗指令吗。”</i></color>",
+    "<color=#55D8EF>[Turn Start]</color> For each [[buff:886154]]<color=#79DFFF>Prescript’s Blessing</color>, gain 1 [[buff:97264005]]<color=#8CD6EB>Protection</color>. Gain 1 fewer per 20 [[buff:886314]]<color=#CBB1DD>Karma [Fortuna]</color>. Gain [[buff:886318]]<color=#E76160>Prescript Addiction</color> every 2 turns.\nDesignate 1 random enemy other than Ryōshū as the [[buff:886153]]<color=#62B9FF>Target of the Index’s Prescript</color> and prioritize them. Choose Ryōshū if no one else is available.\nIf the target becomes unavailable, prioritize another enemy with the lowest HP.\nSkip other enemies at 1 HP when reassigning the target.\n<color=#EE827B>[On Clash Lose]</color> Still attack the designated target. This hit deals -90% damage and can be evaded.\n<color=#FFA15E>[Before Attack]</color> Deal +5% damage to the designated target per Blessing (up to +40%). At 9 stacks, deal +50% to all targets instead.\n\n<color=#B48559><i>I started a family.\n“You shouldn’t be here right now.”\n“My work is still in progress. I intend to adorn it more beautifully, more exquisitely than anything else.”\n“…You bastard. Are you defying the Prescript?”</i></color>"
+  ],
+  "roof.886349.title": [
+    "指令执行",
+    "Execute the Prescript"
+  ],
+  "roof.886349.desc": [
+    "<color=#55D8EF>[回合结束时]</color> 结算[[buff:886315]]<color=#EE827B>指令【终端】-警告</color>。\n<color=#A8E96D>[指令完成时]</color> 恢复7点理智值，获得1层[[buff:886154]]<color=#79DFFF>指令加护</color>。\n<color=#EE827B>[指令未完成时]</color> 获得10层[[buff:886314]]<color=#CBB1DD>业【福尔图娜】</color>，失去1层[[buff:886154]]<color=#79DFFF>指令加护</color>。本回合使用过Furioso系列技能时，改为获得15层并失去3层。\n[[buff:886153]]<color=#62B9FF>食指的指令对象</color>下回合获得2层[[buff:97264021]]<color=#EABA6D>拼点威力提升</color>。\n\n<color=#B48559><i>我失去了……家庭。\n“别走……”\n“不要就这样走掉……爸爸……救救……我们……”</i></color>",
+    "<color=#55D8EF>[Turn End]</color> Resolve [[buff:886315]]<color=#EE827B>Prescript [Terminal] - Warning</color>.\n<color=#A8E96D>[Prescript Fulfilled]</color> Recover 7 SAN and gain 1 [[buff:886154]]<color=#79DFFF>Prescript’s Blessing</color>.\n<color=#EE827B>[Prescript Failed]</color> Gain 10 [[buff:886314]]<color=#CBB1DD>Karma [Fortuna]</color> and lose 1 [[buff:886154]]<color=#79DFFF>Prescript’s Blessing</color>. If a Furioso skill was used this turn, gain 15 and lose 3 instead.\nThe [[buff:886153]]<color=#62B9FF>Target of the Index’s Prescript</color> gains 2 [[buff:97264021]]<color=#EABA6D>Clash Power Up</color> next turn.\n\n<color=#B48559><i>I lost… my family.\n“Don’t go…”\n“Don’t just leave like this… Dad… Save… us…”</i></color>"
+  ],
+  "roof.886354.title": [
+    "父辈 里恩[仿造品]",
+    "Father Rien [Replica]"
+  ],
+  "roof.886354.desc": [
+    "受到的伤害及[[buff:97264001]]<color=#FFA15E>震颤</color>、[[buff:97264020]]<color=#92D76B>破裂</color>、[[buff:97264016]]<color=#68ADFF>沉沦</color>的影响-75%。<color=#79DFFF>法术伤害</color>额外减半。\n基础属性和全部技能值不会因外界效果降低。闪避、速度、生命值和对抗区间仍可降低。\n强力技能转为Furioso[Crescendo]，生命值不高于上限的25%时转为Furioso [Lacrimosa-Crescendo]。\n<color=#55D8EF>[第2阶段开始时]</color> 获得[[buff:886315]]<color=#EE827B>指令【终端】-警告</color>与[[buff:886357]]<color=#F9CA75>心——里恩</color>，假面转为[[buff:886317]]<color=#E76160>灼烧着的伤口</color>。将全部[[buff:97264019]]<color=#CBB1DD>业</color>转为[[buff:886314]]<color=#CBB1DD>业【福尔图娜】</color>，额外获得10层。\n<color=#55D8EF>[回合开始时]</color> 解放恢复理智值后，理智值不低于15点。\n<color=#EE827B>[生命值降至10点时]</color> 锁定生命值，取消自身剩余行动及反击。下回合与良秀单独对决。\n\n<color=#B48559><i>他总是觉得自己像是在模仿某个人，却不知道所模仿的究竟是谁，曾经一度产生怀疑并几乎违背指令。后来，他意识到了自己变得与谁相似，因而接受了指令之意，成为了完成态的虚假的父辈。</i></color>",
+    "Reduce damage taken and the effects of [[buff:97264001]]<color=#FFA15E>Tremor</color>, [[buff:97264020]]<color=#92D76B>Rupture</color> and [[buff:97264016]]<color=#68ADFF>Sinking</color> by 75%. Halve incoming <color=#79DFFF>magic damage</color> again.\nBase attributes and skill values cannot be reduced by outside effects. Evade, Speed, HP and clash ranges can still be reduced.\nUse Furioso[Crescendo] as the special skill. At 25% max HP or less, it becomes Furioso [Lacrimosa-Crescendo].\n<color=#55D8EF>[Phase 2 Start]</color> Gain [[buff:886315]]<color=#EE827B>Prescript [Terminal] - Warning</color> and [[buff:886357]]<color=#F9CA75>Heart——Rien</color>. The mask becomes [[buff:886317]]<color=#E76160>Burning Wound</color>. Convert all [[buff:97264019]]<color=#CBB1DD>Karma</color> to [[buff:886314]]<color=#CBB1DD>Karma [Fortuna]</color> and gain 10 more stacks.\n<color=#55D8EF>[Turn Start]</color> After Unlock restores SAN, retain at least 15 SAN.\n<color=#EE827B>[At 10 HP]</color> Lock HP and cancel all remaining actions and counters. Duel Ryōshū alone next turn.\n\n<color=#B48559><i>He always felt he was imitating someone, though he could never tell whom. For a time his doubts brought him close to defying the Prescript. Then he realized whom he had come to resemble, accepted the will of the Prescript, and became a false father in full.</i></color>"
+  ],
+  "roof.886355.title": [
+    "神谕终端【双蛇杖】－完全解放",
+    "Oracle Terminal [Caduceus] - Fully Unlocked"
+  ],
+  "roof.886355.desc": [
+    "每段独立抽取武器并与目标的闪避对抗，未命中也计入抽取。\n偏好武器的抽取权重+15%。每层[[buff:886314]]<color=#CBB1DD>业【福尔图娜】</color>使抽到偏好武器的概率降低1%（至多降低50%）。\n每种攻击技能首次发动时获得1层[[buff:886319]]<color=#79DFFF>代行【赫尔墨斯】</color>。\n<color=#55D8EF>[回合开始时]</color> 本阶段第4回合将[[buff:886319]]<color=#79DFFF>代行【赫尔墨斯】</color>补至9层，按补足的层数每层获得5层[[buff:886314]]<color=#CBB1DD>业【福尔图娜】</color>。每次使用Furioso系列技能后，改在4回合后补满。\n达到9层时，本回合仅使用Furioso系列技能，速度+250且不低于200。\n<color=#55D8EF>[使用攻击技能时]</color> 目标的闪避检定成功区间-10，目标每有1层[[buff:97264016]]<color=#68ADFF>沉沦</color>，额外-2（至多额外-10）。\n<color=#79CAD7>[对抗时]</color> 成功区间+20，困难成功区间+10。\n<color=#A8E96D>[攻击后]</color> 使用Furioso系列技能后，清空[[buff:886319]]<color=#79DFFF>代行【赫尔墨斯】</color>并结束本回合。\n下回合获得2层[[buff:97264017]]<color=#EE827B>易损</color>和3层[[buff:97264009]]<color=#EE827B>威力降低</color>。\n[[buff:886171]]<color=#DCA56A>用手斧将肋骨砍下时…</color>\n[[buff:886172]]<color=#DCA56A>用锥将肺贯穿时…</color>\n[[buff:886173]]<color=#DCA56A>用手半剑将肩膀击碎时…</color>\n[[buff:886174]]<color=#DCA56A>应该用刺剑在身体上开超过十个洞时…</color>\n[[buff:886175]]<color=#DCA56A>应该用锤子将后脑敲碎时…</color>\n[[buff:886176]]<color=#DCA56A>应该用大剑将躯干劈开时…</color>\n[[buff:886177]]<color=#DCA56A>应该用长枪刺穿一个20英寸的洞时…</color>\n[[buff:886178]]<color=#DCA56A>应该用鞭子抽落上万块肉时…</color>\n[[buff:886179]]<color=#DCA56A>应该用镰刀…像某人一般沿着空间斩裂时…</color>\n\n<color=#B48559><i>由通过电波传达指令的都市之神赫尔墨斯所赐的最强的武器，同时也是诅咒。</i></color>",
+    "Each hit draws a weapon and clashes with Evade independently. Misses still count as draws.\nPreferred weapons have +15% draw weight. Each [[buff:886314]]<color=#CBB1DD>Karma [Fortuna]</color> reduces the chance of drawing one by 1% (up to 50%).\nGain 1 [[buff:886319]]<color=#79DFFF>Proxy [Hermes]</color> the first time each attack skill activates.\n<color=#55D8EF>[Turn Start]</color> On turn 4 of this phase, fill [[buff:886319]]<color=#79DFFF>Proxy [Hermes]</color> to 9 stacks. Gain 5 [[buff:886314]]<color=#CBB1DD>Karma [Fortuna]</color> per missing stack. Using a Furioso skill resets the next refill to 4 turns later.\nAt 9 stacks, use only a Furioso skill this turn. Speed +250, to a minimum of 200.\n<color=#55D8EF>[On Attack Skill Use]</color> Target’s Evade success range -10. For every 1 [[buff:97264016]]<color=#68ADFF>Sinking</color> on the target, reduce it by 2 more (up to 10 more).\n<color=#79CAD7>[On Clash]</color> Success range +20, hard success range +10.\n<color=#A8E96D>[After Attack]</color> After a Furioso attack, clear [[buff:886319]]<color=#79DFFF>Proxy [Hermes]</color> and end the turn.\nGain 2 [[buff:97264017]]<color=#EE827B>Fragile</color> and 3 [[buff:97264009]]<color=#EE827B>Power Down</color> next turn.\n[[buff:886171]]<color=#DCA56A>When cleaving ribs with a hatchet…</color>\n[[buff:886172]]<color=#DCA56A>When piercing a lung with an awl…</color>\n[[buff:886173]]<color=#DCA56A>When smashing a shoulder with a bastard sword…</color>\n[[buff:886174]]<color=#DCA56A>When a rapier must leave over ten holes in a body…</color>\n[[buff:886175]]<color=#DCA56A>When a hammer must crush the back of a skull…</color>\n[[buff:886176]]<color=#DCA56A>When a greatsword must split a torso…</color>\n[[buff:886177]]<color=#DCA56A>When a lance must bore a 20-inch hole…</color>\n[[buff:886178]]<color=#DCA56A>When a whip must flay away ten thousand pieces of flesh…</color>\n[[buff:886179]]<color=#DCA56A>When a scythe must… cut through space like someone I know…</color>\n\n<color=#B48559><i>The mightiest weapon bestowed by Hermes, the god of the City who sends Prescripts over the airwaves. A curse, too.</i></color>"
+  ],
+  "roof.886321.description": [
+    "<color=#92D76B>打击偏好｜2段</color>\n<color=#55D8EF>[使用时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#FFA15E>[攻击前]</color> 抽到偏好武器时，本段伤害+10%，否则本段伤害-10%。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 下回合获得1层[[buff:97264006]]<color=#EABA6D>攻击等级提升</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#A8E96D>[命中时]</color> 使目标的混乱值前移3点。",
+    "<color=#92D76B>Blunt preference | 2 hits</color>\n<color=#55D8EF>[On Use]</color> Gain 2 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#FFA15E>[Before Attack]</color> This hit deals +10% damage with a preferred weapon, otherwise -10%.\n[[stage:I]] <color=#A8E96D>[On Hit]</color> Gain 1 [[buff:97264006]]<color=#EABA6D>Offense Level Up</color> next turn.\n[[stage:II]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#A8E96D>[On Hit]</color> Advance the target’s Stagger meter by 3."
+  ],
+  "roof.886322.description": [
+    "<color=#5785FF>突刺偏好｜2段</color>\n<color=#55D8EF>[使用时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#FFA15E>[攻击前]</color> 抽到偏好武器时，本段伤害+10%，否则本段伤害-10%。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 下回合获得1层[[buff:97264006]]<color=#EABA6D>攻击等级提升</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#A8E96D>[命中时]</color> 使目标的混乱值前移3点。",
+    "<color=#5785FF>Pierce preference | 2 hits</color>\n<color=#55D8EF>[On Use]</color> Gain 2 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#FFA15E>[Before Attack]</color> This hit deals +10% damage with a preferred weapon, otherwise -10%.\n[[stage:I]] <color=#A8E96D>[On Hit]</color> Gain 1 [[buff:97264006]]<color=#EABA6D>Offense Level Up</color> next turn.\n[[stage:II]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#A8E96D>[On Hit]</color> Advance the target’s Stagger meter by 3."
+  ],
+  "roof.886323.description": [
+    "<color=#83DCFF>斩击偏好｜2段</color>\n<color=#55D8EF>[使用时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#FFA15E>[攻击前]</color> 抽到偏好武器时，本段伤害+10%，否则本段伤害-10%。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 下回合获得1层[[buff:97264006]]<color=#EABA6D>攻击等级提升</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#A8E96D>[命中时]</color> 使目标的混乱值前移3点。",
+    "<color=#83DCFF>Slash preference | 2 hits</color>\n<color=#55D8EF>[On Use]</color> Gain 2 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#FFA15E>[Before Attack]</color> This hit deals +10% damage with a preferred weapon, otherwise -10%.\n[[stage:I]] <color=#A8E96D>[On Hit]</color> Gain 1 [[buff:97264006]]<color=#EABA6D>Offense Level Up</color> next turn.\n[[stage:II]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#A8E96D>[On Hit]</color> Advance the target’s Stagger meter by 3."
+  ],
+  "roof.886324.description": [
+    "<color=#92D76B>打击偏好｜3段</color>\n<color=#55D8EF>[使用时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#FFA15E>[攻击前]</color> 抽到偏好武器时，本段伤害+15%，否则本段伤害-15%。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#A8E96D>[命中时]</color> 下回合施加2层[[buff:97264011]]<color=#EE827B>攻击等级降低</color>。\n[[stage:III]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。",
+    "<color=#92D76B>Blunt preference | 3 hits</color>\n<color=#55D8EF>[On Use]</color> Gain 2 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#FFA15E>[Before Attack]</color> This hit deals +15% damage with a preferred weapon, otherwise -15%.\n[[stage:I]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Inflict 1 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n[[stage:II]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 2 [[buff:97264011]]<color=#EE827B>Offense Level Down</color> next turn.\n[[stage:III]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Gain 1 [[buff:97264010]]<color=#EBC556>Poise</color>."
+  ],
+  "roof.886325.description": [
+    "<color=#5785FF>突刺偏好｜3段</color>\n<color=#55D8EF>[使用时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#FFA15E>[攻击前]</color> 抽到偏好武器时，本段伤害+15%，否则本段伤害-15%。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#A8E96D>[命中时]</color> 下回合施加2层[[buff:97264011]]<color=#EE827B>攻击等级降低</color>。\n[[stage:III]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。",
+    "<color=#5785FF>Pierce preference | 3 hits</color>\n<color=#55D8EF>[On Use]</color> Gain 2 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#FFA15E>[Before Attack]</color> This hit deals +15% damage with a preferred weapon, otherwise -15%.\n[[stage:I]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Inflict 1 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n[[stage:II]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 2 [[buff:97264011]]<color=#EE827B>Offense Level Down</color> next turn.\n[[stage:III]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Gain 1 [[buff:97264010]]<color=#EBC556>Poise</color>."
+  ],
+  "roof.886326.description": [
+    "<color=#83DCFF>斩击偏好｜3段</color>\n<color=#55D8EF>[使用时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#FFA15E>[攻击前]</color> 抽到偏好武器时，本段伤害+15%，否则本段伤害-15%。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#A8E96D>[命中时]</color> 下回合施加2层[[buff:97264011]]<color=#EE827B>攻击等级降低</color>。\n[[stage:III]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。",
+    "<color=#83DCFF>Slash preference | 3 hits</color>\n<color=#55D8EF>[On Use]</color> Gain 2 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#FFA15E>[Before Attack]</color> This hit deals +15% damage with a preferred weapon, otherwise -15%.\n[[stage:I]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Inflict 1 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n[[stage:II]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 2 [[buff:97264011]]<color=#EE827B>Offense Level Down</color> next turn.\n[[stage:III]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Gain 1 [[buff:97264010]]<color=#EBC556>Poise</color>."
+  ],
+  "roof.886327.description": [
+    "<color=#92D76B>打击偏好｜4段</color>\n<color=#79CAD7>[对抗时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，成功区间+2（至多+20）。\n<color=#55D8EF>[使用时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#55D8EF>[使用时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>合计不低于6层时，每段伤害骰点数+1。\n<color=#A8E96D>[对抗胜利]</color> 首次胜利时施加2层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#FFA15E>[攻击前]</color> 抽到偏好武器时，本段伤害+25%，否则本段伤害-25%。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 下回合获得1层[[buff:97264014]]<color=#EABA6D>威力提升</color>。\n<color=#A8E96D>[命中时]</color> 下回合施加1层[[buff:97264009]]<color=#EE827B>威力降低</color>。\n[[stage:III]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n[[stage:IV]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。",
+    "<color=#92D76B>Blunt preference | 4 hits</color>\n<color=#79CAD7>[On Clash]</color> For every 1 stack of [[buff:97264010]]<color=#EBC556>Poise</color> on self or [[buff:97264016]]<color=#68ADFF>Sinking</color> on target, clash success range +2 (up to +20).\n<color=#55D8EF>[On Use]</color> Gain 2 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#55D8EF>[On Use]</color> With at least 6 combined [[buff:97264010]]<color=#EBC556>Poise</color> on self and [[buff:97264016]]<color=#68ADFF>Sinking</color> on target, add 1 to each hit’s damage roll.\n<color=#A8E96D>[On Clash Win]</color> Inflict 2 [[buff:97264016]]<color=#68ADFF>Sinking</color> on the first clash win.\n<color=#FFA15E>[Before Attack]</color> This hit deals +25% damage with a preferred weapon, otherwise -25%.\n[[stage:I]] <color=#A8E96D>[On Hit]</color> Gain 1 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#B3F26E>[On Critical Hit]</color> Gain 1 additional [[buff:97264010]]<color=#EBC556>Poise</color>.\n[[stage:II]] <color=#A8E96D>[On Hit]</color> Gain 1 [[buff:97264014]]<color=#EABA6D>Power Up</color> next turn.\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264009]]<color=#EE827B>Power Down</color> next turn.\n[[stage:III]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Inflict 1 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n[[stage:IV]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Inflict 1 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>."
+  ],
+  "roof.886328.description": [
+    "<color=#5785FF>突刺偏好｜4段</color>\n<color=#79CAD7>[对抗时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，成功区间+2（至多+20）。\n<color=#55D8EF>[使用时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#55D8EF>[使用时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>合计不低于6层时，每段伤害骰点数+1。\n<color=#A8E96D>[对抗胜利]</color> 首次胜利时施加2层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#FFA15E>[攻击前]</color> 抽到偏好武器时，本段伤害+25%，否则本段伤害-25%。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 下回合获得1层[[buff:97264014]]<color=#EABA6D>威力提升</color>。\n<color=#A8E96D>[命中时]</color> 下回合施加1层[[buff:97264009]]<color=#EE827B>威力降低</color>。\n[[stage:III]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n[[stage:IV]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。",
+    "<color=#5785FF>Pierce preference | 4 hits</color>\n<color=#79CAD7>[On Clash]</color> For every 1 stack of [[buff:97264010]]<color=#EBC556>Poise</color> on self or [[buff:97264016]]<color=#68ADFF>Sinking</color> on target, clash success range +2 (up to +20).\n<color=#55D8EF>[On Use]</color> Gain 2 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#55D8EF>[On Use]</color> With at least 6 combined [[buff:97264010]]<color=#EBC556>Poise</color> on self and [[buff:97264016]]<color=#68ADFF>Sinking</color> on target, add 1 to each hit’s damage roll.\n<color=#A8E96D>[On Clash Win]</color> Inflict 2 [[buff:97264016]]<color=#68ADFF>Sinking</color> on the first clash win.\n<color=#FFA15E>[Before Attack]</color> This hit deals +25% damage with a preferred weapon, otherwise -25%.\n[[stage:I]] <color=#A8E96D>[On Hit]</color> Gain 1 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#B3F26E>[On Critical Hit]</color> Gain 1 additional [[buff:97264010]]<color=#EBC556>Poise</color>.\n[[stage:II]] <color=#A8E96D>[On Hit]</color> Gain 1 [[buff:97264014]]<color=#EABA6D>Power Up</color> next turn.\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264009]]<color=#EE827B>Power Down</color> next turn.\n[[stage:III]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Inflict 1 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n[[stage:IV]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Inflict 1 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>."
+  ],
+  "roof.886329.description": [
+    "<color=#83DCFF>斩击偏好｜4段</color>\n<color=#79CAD7>[对抗时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，成功区间+2（至多+20）。\n<color=#55D8EF>[使用时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#55D8EF>[使用时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>合计不低于6层时，每段伤害骰点数+1。\n<color=#A8E96D>[对抗胜利]</color> 首次胜利时施加2层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#FFA15E>[攻击前]</color> 抽到偏好武器时，本段伤害+25%，否则本段伤害-25%。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 下回合获得1层[[buff:97264014]]<color=#EABA6D>威力提升</color>。\n<color=#A8E96D>[命中时]</color> 下回合施加1层[[buff:97264009]]<color=#EE827B>威力降低</color>。\n[[stage:III]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n[[stage:IV]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。",
+    "<color=#83DCFF>Slash preference | 4 hits</color>\n<color=#79CAD7>[On Clash]</color> For every 1 stack of [[buff:97264010]]<color=#EBC556>Poise</color> on self or [[buff:97264016]]<color=#68ADFF>Sinking</color> on target, clash success range +2 (up to +20).\n<color=#55D8EF>[On Use]</color> Gain 2 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#55D8EF>[On Use]</color> With at least 6 combined [[buff:97264010]]<color=#EBC556>Poise</color> on self and [[buff:97264016]]<color=#68ADFF>Sinking</color> on target, add 1 to each hit’s damage roll.\n<color=#A8E96D>[On Clash Win]</color> Inflict 2 [[buff:97264016]]<color=#68ADFF>Sinking</color> on the first clash win.\n<color=#FFA15E>[Before Attack]</color> This hit deals +25% damage with a preferred weapon, otherwise -25%.\n[[stage:I]] <color=#A8E96D>[On Hit]</color> Gain 1 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#B3F26E>[On Critical Hit]</color> Gain 1 additional [[buff:97264010]]<color=#EBC556>Poise</color>.\n[[stage:II]] <color=#A8E96D>[On Hit]</color> Gain 1 [[buff:97264014]]<color=#EABA6D>Power Up</color> next turn.\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264009]]<color=#EE827B>Power Down</color> next turn.\n[[stage:III]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Inflict 1 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n[[stage:IV]] <color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Inflict 1 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>."
+  ],
+  "roof.886330.description": [
+    "<color=#F9CA75>广域乱射｜9段｜全体敌人</color>\n首段锁定[[buff:886153]]<color=#62B9FF>食指的指令对象</color>，其余各段随机攻击1名敌人。目标阵亡时重新选取。\n前8段各从9种武器中等概率抽取1种，允许重复。\n<color=#55D8EF>[回合开始时]</color> 与全体目标各进行1次斗殴对抗。\n<color=#55D8EF>[使用前]</color> 理智值大于0且未陷入精神衰竭或崩溃时，消耗3点理智值，获得1层[[buff:97264018]]<color=#F9CA75>望</color>（对抗时获得1颗奖励骰，每段伤害骰点数+1）。\n<color=#79CAD7>[对抗时]</color> 成功区间+10，每20层[[buff:97264019]]<color=#CBB1DD>业</color>使加成减少1点（至多减少5点）。\n<color=#79CAD7>[对抗时]</color> 目标的闪避类对抗成功区间-20。\n<color=#55D8EF>[使用时]</color> 获得3层[[buff:97264010]]<color=#EBC556>呼吸法</color>，本回合无法获得[[buff:886319]]<color=#79DFFF>代行【赫尔墨斯】</color>。\n<color=#55D8EF>[使用时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与首个目标的[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计6层，每段伤害骰点数+1（至多+2）。\n<color=#EE827B>[对抗失败]</color> 回合开始的斗殴对抗每失败1次，本回合获得3层[[buff:886356]]<color=#EE827B>伤害弱化</color>。\n<color=#A8E96D>[命中时]</color> 随机施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>或获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#A8E96D>[攻击后]</color> 下回合对全体敌人施加[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>、[[buff:97264008]]<color=#8CD6EB>束缚</color>和[[buff:97264017]]<color=#EE827B>易损</color>各3层。\n[[stage:IX]]　固定抽取镰刀。\n<color=#EE827B>[对抗失败]</color> 仍然命中，本段伤害-80%。\n<color=#A8E96D>[命中时]</color> 额外施加3层[[buff:97264016]]<color=#68ADFF>沉沦</color>。",
+    "<color=#F9CA75>Mass Attack | 9 hits | All enemies</color>\nThe first hit aims at the [[buff:886153]]<color=#62B9FF>Target of the Index’s Prescript</color>. Each subsequent hit targets 1 random enemy. Reselect if the target dies.\nEach of the first 8 hits draws 1 of 9 weapons with equal probability. Repeats are possible.\n<color=#55D8EF>[Turn Start]</color> Make 1 Brawl clash against each target.\n<color=#55D8EF>[Before Use]</color> If SAN is above 0 and not in Mental Exhaustion or Collapse, spend 3 SAN to gain 1 [[buff:97264018]]<color=#F9CA75>Shin</color> (gain 1 bonus die in clashes and add 1 to each hit’s damage roll).\n<color=#79CAD7>[On Clash]</color> Success range +10. Every 20 [[buff:97264019]]<color=#CBB1DD>Karma</color> reduces this bonus by 1 (up to 5).\n<color=#79CAD7>[On Clash]</color> Target’s Evade clash success range -20.\n<color=#55D8EF>[On Use]</color> Gain 3 [[buff:97264010]]<color=#EBC556>Poise</color>. Cannot gain [[buff:886319]]<color=#79DFFF>Proxy [Hermes]</color> this turn.\n<color=#55D8EF>[On Use]</color> For every 6 combined [[buff:97264010]]<color=#EBC556>Poise</color> on self and [[buff:97264016]]<color=#68ADFF>Sinking</color> on the first target, add 1 to each hit’s damage roll (up to +2).\n<color=#EE827B>[On Clash Lose]</color> For every 1 Brawl clash lost at turn start, gain 3 [[buff:886356]]<color=#EE827B>Damage Down</color> this turn.\n<color=#A8E96D>[On Hit]</color> Randomly inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color> or gain 1 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#A8E96D>[After Attack]</color> Next turn, inflict 3 each of [[buff:104]]<color=#F35D50>Burn</color>, [[buff:103]]<color=#E76160>Bleed</color>, [[buff:97264008]]<color=#8CD6EB>Bind</color> and [[buff:97264017]]<color=#EE827B>Fragile</color> on all enemies.\n[[stage:IX]] Always draw the Scythe.\n<color=#EE827B>[On Clash Lose]</color> Still hit, dealing -80% damage on this hit.\n<color=#A8E96D>[On Hit]</color> Inflict 3 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>."
+  ],
+  "roof.886331.description": [
+    "<color=#F9CA75>广域乱射｜9段｜全体敌人</color>\n首段锁定[[buff:886153]]<color=#62B9FF>食指的指令对象</color>，其余各段随机攻击1名敌人。目标阵亡时重新选取。\n前8段各从9种武器中等概率抽取1种，允许重复。\n<color=#55D8EF>[回合开始时]</color> 与全体目标各进行1次斗殴对抗。\n<color=#55D8EF>[使用前]</color> 理智值大于0且未陷入精神衰竭或崩溃时，消耗6点理智值，获得2层[[buff:97264018]]<color=#F9CA75>望</color>（对抗时获得2颗奖励骰，每段伤害骰点数+2）。\n<color=#79CAD7>[对抗时]</color> 成功区间+20，每20层[[buff:886314]]<color=#CBB1DD>业【福尔图娜】</color>使加成减少2点（至多减少10点）。\n<color=#79CAD7>[对抗时]</color> 目标的闪避类对抗成功区间-30。\n<color=#55D8EF>[使用时]</color> 获得6层[[buff:97264010]]<color=#EBC556>呼吸法</color>，本回合无法获得[[buff:886319]]<color=#79DFFF>代行【赫尔墨斯】</color>。\n<color=#55D8EF>[使用时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与首个目标的[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计6层，每段伤害骰点数+1（至多+2）。\n<color=#EE827B>[对抗失败]</color> 回合开始的斗殴对抗每失败1次，本回合获得3层[[buff:886356]]<color=#EE827B>伤害弱化</color>。\n<color=#A8E96D>[命中时]</color> 随机施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>或获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#A8E96D>[攻击后]</color> 下回合对全体敌人施加[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>、[[buff:97264008]]<color=#8CD6EB>束缚</color>和[[buff:97264017]]<color=#EE827B>易损</color>各3层。\n[[stage:IX]]　固定抽取镰刀。\n<color=#EE827B>[对抗失败]</color> 仍然命中，本段伤害-80%。\n<color=#A8E96D>[命中时]</color> 额外施加3层[[buff:97264016]]<color=#68ADFF>沉沦</color>。",
+    "<color=#F9CA75>Mass Attack | 9 hits | All enemies</color>\nThe first hit aims at the [[buff:886153]]<color=#62B9FF>Target of the Index’s Prescript</color>. Each subsequent hit targets 1 random enemy. Reselect if the target dies.\nEach of the first 8 hits draws 1 of 9 weapons with equal probability. Repeats are possible.\n<color=#55D8EF>[Turn Start]</color> Make 1 Brawl clash against each target.\n<color=#55D8EF>[Before Use]</color> If SAN is above 0 and not in Mental Exhaustion or Collapse, spend 6 SAN to gain 2 [[buff:97264018]]<color=#F9CA75>Shin</color> (gain 2 bonus dice in clashes and add 2 to each hit’s damage roll).\n<color=#79CAD7>[On Clash]</color> Success range +20. Every 20 [[buff:886314]]<color=#CBB1DD>Karma [Fortuna]</color> reduces this bonus by 2 (up to 10).\n<color=#79CAD7>[On Clash]</color> Target’s Evade clash success range -30.\n<color=#55D8EF>[On Use]</color> Gain 6 [[buff:97264010]]<color=#EBC556>Poise</color>. Cannot gain [[buff:886319]]<color=#79DFFF>Proxy [Hermes]</color> this turn.\n<color=#55D8EF>[On Use]</color> For every 6 combined [[buff:97264010]]<color=#EBC556>Poise</color> on self and [[buff:97264016]]<color=#68ADFF>Sinking</color> on the first target, add 1 to each hit’s damage roll (up to +2).\n<color=#EE827B>[On Clash Lose]</color> For every 1 Brawl clash lost at turn start, gain 3 [[buff:886356]]<color=#EE827B>Damage Down</color> this turn.\n<color=#A8E96D>[On Hit]</color> Randomly inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color> or gain 1 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#A8E96D>[After Attack]</color> Next turn, inflict 3 each of [[buff:104]]<color=#F35D50>Burn</color>, [[buff:103]]<color=#E76160>Bleed</color>, [[buff:97264008]]<color=#8CD6EB>Bind</color> and [[buff:97264017]]<color=#EE827B>Fragile</color> on all enemies.\n[[stage:IX]] Always draw the Scythe.\n<color=#EE827B>[On Clash Lose]</color> Still hit, dealing -80% damage on this hit.\n<color=#A8E96D>[On Hit]</color> Inflict 3 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>."
+  ],
+  "roof.886332.description": [
+    "<color=#F9CA75>广域乱射｜9段｜全体敌人</color>\n首段锁定[[buff:886153]]<color=#62B9FF>食指的指令对象</color>，其余各段随机攻击1名敌人。目标阵亡时重新选取。\n前8段各从9种武器中等概率抽取1种，允许重复。\n<color=#55D8EF>[回合开始时]</color> 与全体目标各进行1次斗殴对抗。\n<color=#55D8EF>[使用前]</color> 理智值大于0且未陷入精神衰竭或崩溃时，消耗9点理智值，获得3层[[buff:97264018]]<color=#F9CA75>望</color>（对抗时获得3颗奖励骰，每段伤害骰点数+3）。\n<color=#79CAD7>[对抗时]</color> 成功区间+30，每20层[[buff:886314]]<color=#CBB1DD>业【福尔图娜】</color>使加成减少3点（至多减少15点）。\n<color=#79CAD7>[对抗时]</color> 目标的闪避类对抗成功区间-40。\n<color=#55D8EF>[使用时]</color> 获得9层[[buff:97264010]]<color=#EBC556>呼吸法</color>，本回合无法获得[[buff:886319]]<color=#79DFFF>代行【赫尔墨斯】</color>。\n<color=#55D8EF>[使用时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与首个目标的[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计6层，每段伤害骰点数+1（至多+3）。\n<color=#EE827B>[对抗失败]</color> 回合开始的斗殴对抗每失败1次，本回合获得3层[[buff:886356]]<color=#EE827B>伤害弱化</color>。\n<color=#A8E96D>[命中时]</color> 随机施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>或获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#A8E96D>[攻击后]</color> 下回合对全体敌人施加[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>、[[buff:97264008]]<color=#8CD6EB>束缚</color>和[[buff:97264017]]<color=#EE827B>易损</color>各3层。\n[[stage:IX]]　固定抽取镰刀。\n<color=#EE827B>[对抗失败]</color> 仍然命中，本段伤害-80%。\n<color=#A8E96D>[命中时]</color> 额外施加3层[[buff:97264016]]<color=#68ADFF>沉沦</color>。",
+    "<color=#F9CA75>Mass Attack | 9 hits | All enemies</color>\nThe first hit aims at the [[buff:886153]]<color=#62B9FF>Target of the Index’s Prescript</color>. Each subsequent hit targets 1 random enemy. Reselect if the target dies.\nEach of the first 8 hits draws 1 of 9 weapons with equal probability. Repeats are possible.\n<color=#55D8EF>[Turn Start]</color> Make 1 Brawl clash against each target.\n<color=#55D8EF>[Before Use]</color> If SAN is above 0 and not in Mental Exhaustion or Collapse, spend 9 SAN to gain 3 [[buff:97264018]]<color=#F9CA75>Shin</color> (gain 3 bonus dice in clashes and add 3 to each hit’s damage roll).\n<color=#79CAD7>[On Clash]</color> Success range +30. Every 20 [[buff:886314]]<color=#CBB1DD>Karma [Fortuna]</color> reduces this bonus by 3 (up to 15).\n<color=#79CAD7>[On Clash]</color> Target’s Evade clash success range -40.\n<color=#55D8EF>[On Use]</color> Gain 9 [[buff:97264010]]<color=#EBC556>Poise</color>. Cannot gain [[buff:886319]]<color=#79DFFF>Proxy [Hermes]</color> this turn.\n<color=#55D8EF>[On Use]</color> For every 6 combined [[buff:97264010]]<color=#EBC556>Poise</color> on self and [[buff:97264016]]<color=#68ADFF>Sinking</color> on the first target, add 1 to each hit’s damage roll (up to +3).\n<color=#EE827B>[On Clash Lose]</color> For every 1 Brawl clash lost at turn start, gain 3 [[buff:886356]]<color=#EE827B>Damage Down</color> this turn.\n<color=#A8E96D>[On Hit]</color> Randomly inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color> or gain 1 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#A8E96D>[After Attack]</color> Next turn, inflict 3 each of [[buff:104]]<color=#F35D50>Burn</color>, [[buff:103]]<color=#E76160>Bleed</color>, [[buff:97264008]]<color=#8CD6EB>Bind</color> and [[buff:97264017]]<color=#EE827B>Fragile</color> on all enemies.\n[[stage:IX]] Always draw the Scythe.\n<color=#EE827B>[On Clash Lose]</color> Still hit, dealing -80% damage on this hit.\n<color=#A8E96D>[On Hit]</color> Inflict 3 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>."
+  ],
+  "roof.886333.name": [
+    "不足之处填补1次",
+    "Make Up for What Is Lacking 1 Time"
+  ],
+  "roof.886333.description": [
+    "<color=#E8B450>斗殴反击｜2段</color>\n<color=#55D8EF>[装备时]</color> 每个反击槽使最终受到的伤害-5%，单次伤害不低于10点时改为每槽-10%（可叠加）。\n<color=#55D8EF>[下令战斗时]</color> 每个反击槽获得1层[[buff:97264005]]<color=#8CD6EB>守护</color>。\n<color=#EE827B>[受到攻击时]</color> 每槽可反击1次。无法对抗的必中攻击不消耗反击次数。\n<color=#79CAD7>[对抗时]</color> 以斗殴代替闪避。\n<color=#A8E96D>[对抗胜利]</color> 免受本次攻击。\n<color=#EE827B>[对抗失败]</color> 受击后仍可反击，本技能造成的伤害-95%。\n[[stage:I]]　<color=#FFA15E>[反击时]</color> 必定抽取尚未抽到的武器，已抽齐时随机抽取。\n[[stage:II]]　<color=#FFA15E>[反击时]</color> 从全部9种武器中随机抽取，可与首段重复。",
+    "<color=#E8B450>Brawl Counter | 2 hits</color>\n<color=#55D8EF>[On Equip]</color> Final damage taken -5% per equipped slot, or -10% per slot against hits of 10 damage or more (stackable).\n<color=#55D8EF>[On Combat Order]</color> Gain 1 [[buff:97264005]]<color=#8CD6EB>Protection</color> per counter slot.\n<color=#EE827B>[When Attacked]</color> Each slot grants 1 counter. Unclashable guaranteed hits do not consume a counter.\n<color=#79CAD7>[On Clash]</color> Use Brawl instead of Evade.\n<color=#A8E96D>[On Clash Win]</color> Negate the incoming attack.\n<color=#EE827B>[On Clash Lose]</color> Counter after taking the hit. This skill deals -95% damage.\n[[stage:I]] <color=#FFA15E>[On Counter]</color> Draw a missing weapon, or a random weapon if none are missing.\n[[stage:II]] <color=#FFA15E>[On Counter]</color> Draw from all 9 weapons. This can repeat the first draw."
+  ],
+  "roof.886134.name": [
+    "女儿，还记得吗？这一招应该只有你能接下了",
+    "Daughter, Do You Remember? Only You Could Withstand This Move"
+  ],
+  "roof.886134.description": [
+    "<color=#FFDE2D>锁定良秀｜4段</color>\n仅良秀可与本技能对抗。锁定期间，良秀无法拦截其他攻击。良秀不在场时改选其他目标。\n<color=#EE827B>[对抗失败]</color> 获得1层[[buff:886317]]<color=#E76160>灼烧着的伤口</color>。\n<color=#55D8EF>[使用时]</color> 随机选择打击、突刺或斩击作为偏好。本次攻击无法被闪避。\n<color=#55D8EF>[使用时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#55D8EF>[使用时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>合计不低于6层时，每段伤害骰点数+1。\n<color=#FFA15E>[攻击前]</color> 抽到偏好武器时，本段伤害+25%，否则本段伤害-25%。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#A8E96D>[命中时]</color> 额外获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#A8E96D>[命中时]</color> 获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#A8E96D>[命中时]</color> 额外获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#A8E96D>[命中时]</color> 下回合获得1层[[buff:97264014]]<color=#EABA6D>威力提升</color>。\n<color=#A8E96D>[命中时]</color> 下回合施加1层[[buff:97264009]]<color=#EE827B>威力降低</color>。\n[[stage:III]]　<color=#A8E96D>[命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#A8E96D>[命中时]</color> 额外获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n[[stage:IV]]　<color=#A8E96D>[命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#A8E96D>[命中时]</color> 额外获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。",
+    "<color=#FFDE2D>Locks onto Ryōshū | 4 hits</color>\nOnly Ryōshū can clash with this skill. She cannot intercept other attacks while targeted. If absent, another target is chosen.\n<color=#EE827B>[On Clash Lose]</color> Gain 1 [[buff:886317]]<color=#E76160>Burning Wound</color>.\n<color=#55D8EF>[On Use]</color> Randomly favor Blunt, Pierce or Slash. This attack cannot be evaded.\n<color=#55D8EF>[On Use]</color> Gain 2 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#55D8EF>[On Use]</color> With at least 6 combined [[buff:97264010]]<color=#EBC556>Poise</color> on self and [[buff:97264016]]<color=#68ADFF>Sinking</color> on target, add 1 to each hit’s damage roll.\n<color=#FFA15E>[Before Attack]</color> This hit deals +25% damage with a preferred weapon, otherwise -25%.\n[[stage:I]] <color=#A8E96D>[On Hit]</color> Inflict 1 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#A8E96D>[On Hit]</color> Gain 1 additional [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#A8E96D>[On Hit]</color> Gain 1 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#B3F26E>[On Critical Hit]</color> Gain 1 additional [[buff:97264010]]<color=#EBC556>Poise</color>.\n[[stage:II]] <color=#A8E96D>[On Hit]</color> Inflict 1 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#A8E96D>[On Hit]</color> Gain 1 additional [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#A8E96D>[On Hit]</color> Gain 1 [[buff:97264014]]<color=#EABA6D>Power Up</color> next turn.\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264009]]<color=#EE827B>Power Down</color> next turn.\n[[stage:III]] <color=#A8E96D>[On Hit]</color> Inflict 1 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#A8E96D>[On Hit]</color> Gain 1 additional [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Inflict 1 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n[[stage:IV]] <color=#A8E96D>[On Hit]</color> Inflict 1 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#A8E96D>[On Hit]</color> Gain 1 additional [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#B3F26E>[On Critical Hit]</color> Inflict 1 additional [[buff:97264016]]<color=#68ADFF>Sinking</color>."
+  ],
+  "roof.886301.name": [
+    "食指父辈-里恩",
+    "Rien, Father of the Index"
   ],
   "roof.886301.pull": [
     "拆火｜单攻点选亮框行动槽 → 自己接招，阻止里恩完成指令。",
-    "Intercept | Outpace Rien and target a lit slot with a single-target attack to take the hit and thwart his Prescript."
+    "Intercept | Target a lit slot with a single-target attack to take the hit and thwart Rien’s Prescript."
   ],
   "roof.886301.auto": [
     "点里恩 → 从左往右拆火。须快过里恩，同槽快者优先。",
-    "Target Rien for automatic interception from left to right. The faster interceptor wins a contested slot."
+    "Target Rien to intercept from left to right. You must outpace him. The faster interceptor wins."
   ],
-  "886363.wake": [
-    "战斗和探索中，每回合恢复1点精神值和1点体力。",
-    "Recover 1 SAN and 1 HP each round in combat and exploration."
+  "roof.886301.tags": [
+    "神谕代行者 · 手指 · 食指 · 蜘蛛巢 · 食指父辈",
+    "Proxy · Finger · Index · House of Spiders · Index Father"
   ],
-  "886363.sleep": [
-    "最大精神值+20。",
-    "Max SAN +20."
+  "886112.ItemDes": [
+    "<color=#B48559><i>「即便是看到也会感到疼痛，因而将其遮起。」</i></color>",
+    "<color=#B48559><i>\"It hurts even to look at, so it is kept covered.\"</i></color>"
   ],
-  "886113.ItemEffectDes": [
-    "<color=#55D8EF>[装备时]</color> 斗殴+5。\n<color=#55D8EF>[回合开始时]</color> 恢复1点生命值（屋顶战的敌方里恩除外）。\n<color=#A8E96D>[击杀时]</color> 若目标为[[buff:886153]]<color=#62B9FF>食指的指令对象</color>，下回合获得2层[[buff:97264014]]<color=#EABA6D>威力提升</color>。",
-    "<color=#55D8EF>[装备时]</color> 斗殴+5。\n<color=#55D8EF>[回合开始时]</color> 恢复1点生命值（屋顶战的敌方里恩除外）。\n<color=#A8E96D>[击杀时]</color> 若目标为[[buff:886153]]<color=#62B9FF>食指的指令对象</color>，下回合获得2层[[buff:97264014]]<color=#EABA6D>威力提升</color>。"
+  "886113.ItemDes": [
+    "<color=#B48559><i>「致——，没数完自然数e之前不要回家。」</i></color>",
+    "<color=#B48559><i>\"To —, do not return home until you have finished counting Euler’s number e.\"</i></color>"
   ],
-  "886364.ItemEffectDes": [
-    "<color=#55D8EF>[战斗开始时]</color> 本场战斗中，其他伤害计算完成后，受到的伤害-5%。\n若此时伤害<color=#F9CA75>≥10</color>，改为-20%。与反击槽的减伤相加。",
-    "<color=#55D8EF>[战斗开始时]</color> 本场战斗中，其他伤害计算完成后，受到的伤害-5%。\n若此时伤害<color=#F9CA75>≥10</color>，改为-20%。与反击槽的减伤相加。"
+  "886114.ItemDes": [
+    "<color=#B48559><i>剪裁考究的黑色西装，内衬织入了高密度防割纤维。样式莫名眼熟。</i></color>",
+    "<color=#B48559><i>A finely tailored black suit lined with high-density cut-resistant fiber. Its cut looks strangely familiar.</i></color>"
+  ],
+  "886115.ItemDes": [
+    "<color=#B48559><i>只要遵守指令，厄运便会绕道而行。</i></color>",
+    "<color=#B48559><i>So long as the Prescript is obeyed, misfortune will pass you by.</i></color>"
+  ],
+  "886116.ItemDes": [
+    "<color=#B48559><i>从撬锁针到修钟表的小钳子，一应俱全。他曾经很擅长用这些替家里修东西。</i></color>",
+    "<color=#B48559><i>Everything from lockpicks to tiny watchmaker’s pliers. He used to be quite good at fixing things around the house with these.</i></color>"
+  ],
+  "886117.ItemDes": [
+    "<color=#B48559><i>决定你的命运。</i></color>",
+    "<color=#B48559><i>Decide your fate.</i></color>"
+  ],
+  "886118.ItemDes": [
+    "<color=#B48559><i>「致——，举刃对笑，如落叶之香气般对瀑布哭泣。」</i></color>",
+    "<color=#B48559><i>\"To —, raise your blade with a smile, and weep at the waterfall like the scent of fallen leaves.\"</i></color>"
   ]
 }

@@ -247,6 +247,13 @@
             "Ext": ".png"
           }
         ],
+        1021: [
+          {
+            "Key": "valenna_thumb_hall",
+            "Path": "Resources/Texture/CG/valenna_thumb_hall",
+            "Ext": ".png"
+          }
+        ],
         1018: [
           {
             "Key": "valenna_pose_aim_double",

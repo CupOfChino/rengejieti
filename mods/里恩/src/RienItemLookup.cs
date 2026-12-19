@@ -19,8 +19,9 @@ namespace RienPartner
                 using var reader=new StreamReader(stream);
                 var keys=JsonConvert.DeserializeObject<Dictionary<int,string>>(reader.ReadToEnd());
 #if DEP_CURRENT
-                // 正式版沿用旧插件的物品索引，新西装同时支持表号和 UniqueKey 派生编号。
+                // 正式版沿用旧插件的物品索引，屋顶专属装备同时支持表号和 UniqueKey 派生编号。
                 keys[Rien.RoofSuit]="rien_886364";
+                keys[Rien.RoofTerminal]="rien_886365";
 #endif
                 foreach(var pair in keys){
                     int id=GameHelper.UniqueKeyToInt(pair.Value);
@@ -66,6 +67,19 @@ namespace RienPartner
                 var item = Resolve(__instance, __0);
                 if (item == null) return true;
                 __result = System.Threading.Tasks.Task.FromResult(item);
+                return false;
+            }
+        }
+
+        // 4.0.1 结算的神话物品图标改走 TryFindQuiet；派生 Id 与表号都要走同一份物品索引。
+        [HarmonyPatch(typeof(ItemResFactory), nameof(ItemResFactory.TryFindQuiet), new[] { typeof(int) })]
+        private static class QuietLookup
+        {
+            private static bool Prefix(ItemResFactory __instance, int __0, ref ItemData __result)
+            {
+                var item = Resolve(__instance, __0);
+                if (item == null) return true;
+                __result = item;
                 return false;
             }
         }

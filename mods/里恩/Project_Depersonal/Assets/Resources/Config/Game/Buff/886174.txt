@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "rien.partner.886174.Des",
         "SheetKey": "",
-        "InputText": "刺剑｜敏捷＋斗殴联合检定｜1d6\n<color=#FFA15E>[攻击前]</color> 伤害+5%。\n<color=#A8E96D>[命中时]</color> 下回合对目标施加3层[[buff:97264013]]<color=#EE827B>防御等级降低</color>。\n<color=#B48559><i>「比锥更锋锐也更长的武器。我喜欢技巧，因此也喜欢刺剑。」</i></color>",
+        "InputText": "刺剑｜敏捷＋斗殴联合检定｜1d6\n<color=#FFA15E>[攻击前]</color> 本段伤害+5%。\n<color=#A8E96D>[命中时]</color> 下回合施加3层[[buff:97264013]]<color=#EE827B>防御等级降低</color>。\n\n<color=#B48559><i>「比锥更锋锐也更长的武器。我喜欢技巧，因此也喜欢刺剑。」</i></color>",
         "Characteristic": null
       },
       "IconPathReference": {

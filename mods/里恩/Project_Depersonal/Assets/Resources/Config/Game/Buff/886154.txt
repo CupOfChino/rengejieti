@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "rien.partner.886154.Des",
         "SheetKey": "",
-        "InputText": "<color=#55D8EF>[回合开始时]</color> 每3层获得1层[[buff:97264006]]<color=#EABA6D>攻击等级提升</color>。\n<color=#BFA4EB>[战斗结束时]</color> 清空所有层数。",
+        "InputText": "至多9层。\n<color=#55D8EF>[回合开始时]</color> 每3层获得1层[[buff:97264006]]<color=#EABA6D>攻击等级提升</color>。\n<color=#BFA4EB>[战斗结束时]</color> 移除。",
         "Characteristic": null
       },
       "IconPathReference": {

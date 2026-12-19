@@ -16,7 +16,7 @@
       "Description": {
         "TarKey": "rien.partner.886128.Description",
         "SheetKey": "",
-        "InputText": "<color=#83DCFF>突刺偏好｜4段</color>　同类武器的抽取权重+15%。\n出招时一次掷完各段对抗骰，仅展示首次对抗。\n每段以抽到的武器与目标的闪避独立对抗，胜利才投伤害骰。\n失败仍计入抽取次数，继续下一段。\n所选目标阵亡后结束本次攻击。\n<color=#79DFFF>[指令的印记]</color> 造成的伤害+20%。\n<color=#79CAD7>[对抗时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，对抗成功区间+2（至多+20）。\n<color=#A8E96D>[对抗胜利]</color> 本次技能首次对抗胜利时，施加2层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#55D8EF>[使用时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#55D8EF>[使用时]</color> 每层[[buff:97264019]]<color=#CBB1DD>业</color>使抽到偏好武器的概率降低1%（至多降低50%）。\n<color=#55D8EF>[使用时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>合计不少于6层时，武器伤害骰+1。\n<color=#FFA15E>[攻击前]</color> 武器符合偏好时，伤害+25%。\n<color=#FFA15E>[攻击前]</color> 武器不符合偏好时，伤害-25%。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 下回合获得1层[[buff:97264014]]<color=#EABA6D>威力提升</color>。\n<color=#A8E96D>[命中时]</color> 下回合对目标施加1层[[buff:97264009]]<color=#EE827B>威力降低</color>。\n[[stage:III]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n[[stage:IV]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。",
+        "InputText": "<color=#5785FF>突刺偏好｜4段</color>\n<color=#79DFFF>[指令的印记]</color> 本技能造成的伤害+20%。\n<color=#79CAD7>[对抗时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，成功区间+2（至多+20）。\n<color=#55D8EF>[使用时]</color> 获得2层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#55D8EF>[使用时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>合计不低于6层时，每段伤害骰点数+1。\n<color=#A8E96D>[对抗胜利]</color> 首次胜利时施加2层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#FFA15E>[攻击前]</color> 抽到偏好武器时，本段伤害+25%，否则本段伤害-25%。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 下回合获得1层[[buff:97264014]]<color=#EABA6D>威力提升</color>。\n<color=#A8E96D>[命中时]</color> 下回合施加1层[[buff:97264009]]<color=#EE827B>威力降低</color>。\n[[stage:III]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n[[stage:IV]]　<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 额外施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。",
         "Characteristic": null
       },
       "EffectDesc": {
@@ -39,7 +39,6 @@
       "BuffsLink": [
         97264010,
         97264016,
-        97264019,
         97264014,
         97264009
       ],

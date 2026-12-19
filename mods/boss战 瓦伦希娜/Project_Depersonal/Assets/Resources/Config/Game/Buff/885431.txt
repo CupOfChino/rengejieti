@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "valenna.Buff.885431.Des",
         "SheetKey": "",
-        "InputText": "<color=#EE827B>[受击时]</color> 优先消耗等量层数代替损失生命值。不会自然恢复。",
+        "InputText": "每层可代替1点生命值承受伤害，不会自然恢复（至多600层）。",
         "Characteristic": null
       },
       "IconPathReference": {

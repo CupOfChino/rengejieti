@@ -32,7 +32,7 @@ namespace RienPartner
             static void Postfix(MOD_Dynamic_Item __0,List<Transform> ____itemDescElements)
             {
                 int id=__0?.Config?.ItemId??0;
-                if(id>=Rien.Staff && id<=886119||id is Rien.LostOracle or Rien.OracleHand)DecorateRows(____itemDescElements);
+                if(id>=Rien.Staff && id<=886119||id is Rien.LostOracle or Rien.OracleHand or Rien.RoofTerminal)DecorateRows(____itemDescElements);
             }
         }
 

@@ -96,6 +96,9 @@ namespace RienPartner
                 return v;
             }
             public static void Track(BattleRole x)=>Get(x);
+            public static void HideCharge(BattleRole x){
+                if(Views.TryGetValue(x,out var v))v.Ready?.Hide();
+            }
             public static void Remove(BattleRole role){
                 if(Views.TryGetValue(role,out var v)){v.Dispose();Views.Remove(role);}
             }
@@ -177,6 +180,32 @@ namespace RienPartner
                 if(t<fade+hold)return 1f;
                 return Mathf.SmoothStep(1f,0f,(t-fade-hold)/fade);
             }
+            static void RenderCharge(BattleRole x,View v,SpriteRenderer body,Vector3 foot,float h){
+                var state=Mine(x)?StateFor(x):null;
+                // 终局跳过常规行动。对手和蓄力时段由对决指定，不读上轮动作、技能快照或动画名。
+                if(state?.Roof is {FinalRound:>=0}){
+                    var duel=Board;
+                    if(duel!=null&&duel.Boss==x&&duel.Charging&&Alive(duel.Lead)&&
+                        body.enabled&&body.gameObject.activeInHierarchy&&!BusCinema.Playing){
+                        bool faceLeft=FaceTarget(x,duel.Lead)<0;
+                        (v.Ready??=new ReadyFlame()).Show(body,foot,h,true,faceLeft);
+                    }else v.Ready?.Hide();
+                    return;
+                }
+                bool idle=state!=null&&!v.Moving&&body.enabled&&IsIdle(x.Model?.SpriteAnim?.CurrentPlayAnimKey);
+                int actionId=x.CurrentBehaviourData?.IsRunning==true?x.CurrentBehaviourData.BattleSkillData?.Id??-1:0;
+                var selected=actionId is >=First and <Replica?x.CurrentBehaviourData.Targets?.Find(t=>Enemy(x,t)):null;
+                var focus=state?.CounterFocus??selected??state?.Target;
+                if(idle&&!state.Running&&Alive(focus)&&(actionId==0||state.CounterFocus!=null||Skill(actionId)))
+                    FaceTarget(x,focus);
+                if(idle&&state.Ready&&!state.Running&&(actionId==0||actionId is >=Replica and <=Last)){
+                    bool flip=PositionSide(body,Body(focus),ScreenRotation()*Vector3.right)<0;
+                    (v.Ready??=new ReadyFlame()).Show(body,foot,h,Unmasked(x),flip);
+                }else if(v.Ready!=null&&!v.Launching){
+                    if(state?.Ready==true)v.Ready.Hide();
+                    else {v.Ready.Dispose();v.Ready=null;}
+                }
+            }
             static void Render(BattleRole x,View v){
                 var body=Body(x);
                 if(!Alive(x)){Remove(x);return;}
@@ -198,20 +227,7 @@ namespace RienPartner
                     v.Star.transform.localScale=Vector3.one*h*(.535f+.035f*Mathf.Sin(5*Time.time))*(2f/3f);
                     v.Star.transform.rotation=Quaternion.Euler(0,0,8*Mathf.Sin(Time.time*2));
                 }else if(v.Star!=null)v.Star.enabled=false;
-                var state=Mine(x)?StateFor(x):null;
-                bool idle=state!=null&&!v.Moving&&body.enabled&&IsIdle(x.Model?.SpriteAnim?.CurrentPlayAnimKey);
-                int actionId=x.CurrentBehaviourData?.IsRunning==true?x.CurrentBehaviourData.BattleSkillData?.Id??-1:0;
-                var selected=actionId is >=First and <Replica?x.CurrentBehaviourData.Targets?.Find(t=>Enemy(x,t)):null;
-                var focus=state?.CounterFocus??selected??state?.Target;
-                if(idle&&!state.Running&&Alive(focus)&&(actionId==0||state.CounterFocus!=null||Skill(actionId)))
-                    FaceTarget(x,focus);
-                if(idle&&state.Ready&&!state.Running&&(actionId==0||actionId is >=Replica and <=Last)){
-                    bool flip=PositionSide(body,Body(focus),ScreenRotation()*Vector3.right)<0;
-                    (v.Ready??=new ReadyFlame()).Show(body,foot,h,Unmasked(x),flip);
-                }else if(v.Ready!=null&&!v.Launching){
-                    if(state?.Ready==true)v.Ready.Hide();
-                    else {v.Ready.Dispose();v.Ready=null;}
-                }
+                RenderCharge(x,v,body,foot,h);
                 if(!Mine(x))return;
                 HeartEffect(v,body,origin,h,Layers(x,Heart)>0);
                 if(IsAddicted(x)&&!v.Moving&&IsIdle(x.Model?.SpriteAnim?.CurrentPlayAnimKey)){

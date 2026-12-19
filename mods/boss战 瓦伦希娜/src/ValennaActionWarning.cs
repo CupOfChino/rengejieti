@@ -31,12 +31,12 @@ namespace ValennaBattle
             Skills(red, 0, 885401, 885402, 885403);
             Skills(red, 2, 885404);
             Skills(red, 3, 885405);
-            var friendly = VergiliusFilm.Icon("ally");
-            for(int id=885411;id<=885418;id++)
-            {
-                profile.Traits.Add(id,1);
-                profile.TraitBadges.Add(id,(new Color32(104,225,142,255),friendly));
-            }
+            // 9-42 被动栏仅「向导」和「猩红视线」有友方危险等级，心是独立被动。
+            var friendly = new Color32(104, 225, 142, 255);
+            profile.Traits.Add(885412, 3);
+            profile.TraitBadges.Add(885412, (friendly, VergiliusFilm.Icon("ally3")));
+            profile.Traits.Add(885413, 1);
+            profile.TraitBadges.Add(885413, (friendly, VergiliusFilm.Icon("ally")));
             Skills(blue, 2, 885126, 885305);
             Skills(yellow, 0, 885124, 885127);
             Skills(yellow, 2, 885303);

@@ -1,4 +1,4 @@
-#Requires -Version 7.2
+﻿#Requires -Version 7.2
 # 离线检查助战规则、双语数据、原声和编辑器分镜，不读存档。
 param([string]$IndexPath)
 $ErrorActionPreference='Stop'
@@ -44,7 +44,7 @@ foreach($track in @{HallMusic='valenna_thumbs_down';MemoryMusic='valenna_and_day
     Assert-GuideResource 1 $key 'Audio/BGM' '.mp3'
     Assert-Guide ((Get-Item -LiteralPath "$resources/Audio/BGM/$key.mp3").Length -gt 50000) "背景音乐 $key"
 }
-foreach($type in 1009,1013,1019){Assert-GuideResource $type 'valenna_thumb_hall' 'Texture/CG'}
+foreach($type in 1009,1013,1019,1021){Assert-GuideResource $type 'valenna_thumb_hall' 'Texture/CG'}
 if(!('ValennaBattle.VergiliusRules' -as [type])){
     Add-Type -TypeDefinition ((Get-Content "$mod/src/VergiliusRules.cs" -Raw).Replace('internal ','public '))
 }
@@ -170,9 +170,9 @@ foreach($id in 885401..885405){
     Assert-Guide ($sk.BuffsLink -notcontains 885333 -and $sk.BuffsLink -contains 103 -and $sk.BuffsLink -contains 104) "共享状态链接 $id"
     foreach($lang in 'zh','en'){
         $value=$loc["valenna.BattleSkill.$id.Description"][$lang] -replace '<[^>]+>|[\u2060-\u2064]',''
-        $parts=[regex]::Matches($value,'(?m)^【([IV]+)】 1d6\r?\n\[(?:命中时|On Hit)\]')
+        $parts=[regex]::Matches($value,'(?m)^\[\[stage:([IV]+)\]\] 1d6\r?\n\[(?:命中时|On Hit)\]')
         Assert-Guide ($parts.Count -eq $r::Segments($id)) "逐骰排版 $id $lang"
-        Assert-Guide ($value.IndexOf('【I】') -gt $value.IndexOf($(if($lang -eq 'zh'){'[使用时]'}else{'[On Use]'}))) "整招规则置前 $id $lang"
+        Assert-Guide ($value.IndexOf('[[stage:I]]') -gt $value.IndexOf($(if($lang -eq 'zh'){'[使用时]'}else{'[On Use]'}))) "整招规则置前 $id $lang"
     }
     $icon="vergilius_move_$($id-885400)"
     Assert-GuideTexture $sk.BattleSkillIconReference 1006 $icon 'SkillIcon'

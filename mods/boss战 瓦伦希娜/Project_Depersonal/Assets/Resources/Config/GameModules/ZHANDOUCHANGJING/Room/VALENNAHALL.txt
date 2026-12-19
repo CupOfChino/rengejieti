@@ -1,0 +1,1571 @@
+{
+  "Room": {
+    "__type": "BaseRoomConfig,Assembly-CSharp",
+    "value": {
+      "__type": "BattleRoomConfig,Assembly-CSharp",
+      "ModuleKey": "战斗场景",
+      "RoomKey": "VALENNAHALL",
+      "Localization_RoomName": null,
+      "Auido": {
+        "DefaultAudio": {
+          "AudioRes": null,
+          "AudioReference": {
+            "ReferenceType": 1,
+            "Key": ""
+          },
+          "Volume": 1,
+          "FadeTime": 1
+        },
+        "AudioTriggers": []
+      },
+      "Battlefield": null,
+      "IsActiveTransferMap": false,
+      "NodeKeys": [],
+      "NpcKeys": [],
+      "DoorKeys": [],
+      "WayKeys": [],
+      "PerformaceStatusKeys": [],
+      "DefaultBattleScene": null,
+      "OverrideBattleScenes": [],
+      "IsNoise": false,
+      "CameraSize": 2.8,
+      "CameraOffset": {
+        "x": 0,
+        "y": 0
+      },
+      "SceneType": 0
+    }
+  },
+  "Art": {
+    "__type": "GameObject",
+    "value": {
+      "_ES3Ref": "8852012000000075",
+      "transformID": "8852012000000076",
+      "layer": 0,
+      "tag": "Untagged",
+      "name": "ArtRoot",
+      "hideFlags": 0,
+      "active": true,
+      "children": [
+        {
+          "_ES3Ref": "8852012000000078",
+          "transformID": "8852012000000079",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "valenna_thumb_hall",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8852012000000079",
+              "goID": "8852012000000078",
+              "parent": {
+                "_ES3Ref": "8852012000000076"
+              },
+              "localPosition": {
+                "x": 0.0,
+                "y": -0.56,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 0.675384,
+                "y": 0.675384,
+                "z": 1
+              },
+              "siblingIndex": 0
+            },
+            {
+              "__type": "CustomSpriteRenderEditor,Assembly-CSharp",
+              "_ES3Ref": "8852012000000081",
+              "goID": "8852012000000078",
+              "Config": {
+                "EffectSetConfig": false,
+                "SpriteTexture": {
+                  "ReferenceType": 1021,
+                  "Key": "valenna_thumb_hall"
+                },
+                "SortName": "BG",
+                "SortOrder": -50,
+                "FlipX": false,
+                "FlipY": false,
+                "SpriteColor": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                },
+                "SpriteMaskMode": 0,
+                "IsCustomPivot": true,
+                "SpritePivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "RenderDrawMode": 0,
+                "SpriteSizeX": 1,
+                "SpriteSizeY": 1,
+                "TileMode": 0,
+                "StartSpriteSize": {
+                  "x": 31.25,
+                  "y": 18.75
+                }
+              }
+            },
+            {
+              "__type": "UnityEngine.SpriteRenderer,UnityEngine.CoreModule",
+              "_ES3Ref": "8852012000000082",
+              "goID": "8852012000000078",
+              "size": {
+                "x": 31.25,
+                "y": 18.75
+              },
+              "color": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 1
+              },
+              "maskInteraction": 0,
+              "flipX": false,
+              "flipY": false,
+              "spriteSortPoint": 1,
+              "enabled": true,
+              "sortingLayerName": "BG",
+              "sortingLayerID": 1679819639,
+              "sortingOrder": -50,
+              "renderingLayerMask": 1
+            }
+          ]
+        }
+      ],
+      "components": [
+        {
+          "__type": "Transform",
+          "_ES3Ref": "8852012000000076",
+          "goID": "8852012000000075",
+          "parent": {
+            "_ES3Ref": "8852012000000000"
+          },
+          "localPosition": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "localRotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "localScale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "siblingIndex": 1
+        }
+      ]
+    }
+  },
+  "Design": {
+    "__type": "GameObject",
+    "value": {
+      "_ES3Ref": "8852012000000001",
+      "transformID": "8852012000000002",
+      "layer": 0,
+      "tag": "Untagged",
+      "name": "DesignRoot",
+      "hideFlags": 0,
+      "active": true,
+      "children": [
+        {
+          "_ES3Ref": "8852012000000004",
+          "transformID": "8852012000000005",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "Common",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8852012000000005",
+              "goID": "8852012000000004",
+              "parent": {
+                "_ES3Ref": "8852012000000002"
+              },
+              "localPosition": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "siblingIndex": 0
+            }
+          ]
+        },
+        {
+          "_ES3Ref": "8852012000000007",
+          "transformID": "8852012000000008",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "Branch01",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8852012000000008",
+              "goID": "8852012000000007",
+              "parent": {
+                "_ES3Ref": "8852012000000002"
+              },
+              "localPosition": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "siblingIndex": 1
+            }
+          ]
+        },
+        {
+          "_ES3Ref": "8852012000000011",
+          "transformID": "8852012000000012",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "BattleNode",
+          "hideFlags": 0,
+          "active": true,
+          "children": [
+            {
+              "_ES3Ref": "8852012000000014",
+              "transformID": "8852012000000015",
+              "layer": 0,
+              "tag": "Untagged",
+              "name": "Hero",
+              "hideFlags": 0,
+              "active": true,
+              "children": [
+                {
+                  "_ES3Ref": "8852012000000017",
+                  "transformID": "8852012000000018",
+                  "layer": 0,
+                  "tag": "Untagged",
+                  "name": "One",
+                  "hideFlags": 0,
+                  "active": true,
+                  "children": [
+                    {
+                      "_ES3Ref": "8852012000000020",
+                      "transformID": "8852012000000021",
+                      "layer": 0,
+                      "tag": "Untagged",
+                      "name": "Node_0",
+                      "hideFlags": 0,
+                      "active": true,
+                      "children": [],
+                      "components": [
+                        {
+                          "__type": "Transform",
+                          "_ES3Ref": "8852012000000021",
+                          "goID": "8852012000000020",
+                          "parent": {
+                            "_ES3Ref": "8852012000000018"
+                          },
+                          "localPosition": {
+                            "x": -1.24,
+                            "y": -1.188,
+                            "z": 0
+                          },
+                          "localRotation": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                          },
+                          "localScale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "siblingIndex": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "components": [
+                    {
+                      "__type": "Transform",
+                      "_ES3Ref": "8852012000000018",
+                      "goID": "8852012000000017",
+                      "parent": {
+                        "_ES3Ref": "8852012000000015"
+                      },
+                      "localPosition": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 0
+                    }
+                  ]
+                },
+                {
+                  "_ES3Ref": "8852012000000023",
+                  "transformID": "8852012000000024",
+                  "layer": 0,
+                  "tag": "Untagged",
+                  "name": "Two",
+                  "hideFlags": 0,
+                  "active": true,
+                  "children": [
+                    {
+                      "_ES3Ref": "8852012000000026",
+                      "transformID": "8852012000000027",
+                      "layer": 0,
+                      "tag": "Untagged",
+                      "name": "Node_0",
+                      "hideFlags": 0,
+                      "active": true,
+                      "children": [],
+                      "components": [
+                        {
+                          "__type": "Transform",
+                          "_ES3Ref": "8852012000000027",
+                          "goID": "8852012000000026",
+                          "parent": {
+                            "_ES3Ref": "8852012000000024"
+                          },
+                          "localPosition": {
+                            "x": -1.03,
+                            "y": -0.98,
+                            "z": 0
+                          },
+                          "localRotation": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                          },
+                          "localScale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "siblingIndex": 0
+                        }
+                      ]
+                    },
+                    {
+                      "_ES3Ref": "8852012000000029",
+                      "transformID": "8852012000000030",
+                      "layer": 0,
+                      "tag": "Untagged",
+                      "name": "Node_1",
+                      "hideFlags": 0,
+                      "active": true,
+                      "children": [],
+                      "components": [
+                        {
+                          "__type": "Transform",
+                          "_ES3Ref": "8852012000000030",
+                          "goID": "8852012000000029",
+                          "parent": {
+                            "_ES3Ref": "8852012000000024"
+                          },
+                          "localPosition": {
+                            "x": -1.85,
+                            "y": -1.48,
+                            "z": 0
+                          },
+                          "localRotation": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                          },
+                          "localScale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "siblingIndex": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "components": [
+                    {
+                      "__type": "Transform",
+                      "_ES3Ref": "8852012000000024",
+                      "goID": "8852012000000023",
+                      "parent": {
+                        "_ES3Ref": "8852012000000015"
+                      },
+                      "localPosition": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 1
+                    }
+                  ]
+                },
+                {
+                  "_ES3Ref": "8852012000000032",
+                  "transformID": "8852012000000033",
+                  "layer": 0,
+                  "tag": "Untagged",
+                  "name": "Three",
+                  "hideFlags": 0,
+                  "active": true,
+                  "children": [
+                    {
+                      "_ES3Ref": "8852012000000035",
+                      "transformID": "8852012000000036",
+                      "layer": 0,
+                      "tag": "Untagged",
+                      "name": "Node_0",
+                      "hideFlags": 0,
+                      "active": true,
+                      "children": [],
+                      "components": [
+                        {
+                          "__type": "Transform",
+                          "_ES3Ref": "8852012000000036",
+                          "goID": "8852012000000035",
+                          "parent": {
+                            "_ES3Ref": "8852012000000033"
+                          },
+                          "localPosition": {
+                            "x": -1.03,
+                            "y": -1.188,
+                            "z": 0
+                          },
+                          "localRotation": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                          },
+                          "localScale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "siblingIndex": 0
+                        }
+                      ]
+                    },
+                    {
+                      "_ES3Ref": "8852012000000038",
+                      "transformID": "8852012000000039",
+                      "layer": 0,
+                      "tag": "Untagged",
+                      "name": "Node_1",
+                      "hideFlags": 0,
+                      "active": true,
+                      "children": [],
+                      "components": [
+                        {
+                          "__type": "Transform",
+                          "_ES3Ref": "8852012000000039",
+                          "goID": "8852012000000038",
+                          "parent": {
+                            "_ES3Ref": "8852012000000033"
+                          },
+                          "localPosition": {
+                            "x": -1.7,
+                            "y": -1.5,
+                            "z": 0
+                          },
+                          "localRotation": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                          },
+                          "localScale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "siblingIndex": 1
+                        }
+                      ]
+                    },
+                    {
+                      "_ES3Ref": "8852012000000041",
+                      "transformID": "8852012000000042",
+                      "layer": 0,
+                      "tag": "Untagged",
+                      "name": "Node_2",
+                      "hideFlags": 0,
+                      "active": true,
+                      "children": [],
+                      "components": [
+                        {
+                          "__type": "Transform",
+                          "_ES3Ref": "8852012000000042",
+                          "goID": "8852012000000041",
+                          "parent": {
+                            "_ES3Ref": "8852012000000033"
+                          },
+                          "localPosition": {
+                            "x": -2.31,
+                            "y": -1.03,
+                            "z": 0
+                          },
+                          "localRotation": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                          },
+                          "localScale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "siblingIndex": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "components": [
+                    {
+                      "__type": "Transform",
+                      "_ES3Ref": "8852012000000033",
+                      "goID": "8852012000000032",
+                      "parent": {
+                        "_ES3Ref": "8852012000000015"
+                      },
+                      "localPosition": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 2
+                    }
+                  ]
+                }
+              ],
+              "components": [
+                {
+                  "__type": "Transform",
+                  "_ES3Ref": "8852012000000015",
+                  "goID": "8852012000000014",
+                  "parent": {
+                    "_ES3Ref": "8852012000000012"
+                  },
+                  "localPosition": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "localRotation": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "w": 1
+                  },
+                  "localScale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                  },
+                  "siblingIndex": 0
+                }
+              ]
+            },
+            {
+              "_ES3Ref": "8852012000000044",
+              "transformID": "8852012000000045",
+              "layer": 0,
+              "tag": "Untagged",
+              "name": "Enemy",
+              "hideFlags": 0,
+              "active": true,
+              "children": [
+                {
+                  "_ES3Ref": "8852012000000047",
+                  "transformID": "8852012000000048",
+                  "layer": 0,
+                  "tag": "Untagged",
+                  "name": "One",
+                  "hideFlags": 0,
+                  "active": true,
+                  "children": [
+                    {
+                      "_ES3Ref": "8852012000000050",
+                      "transformID": "8852012000000051",
+                      "layer": 0,
+                      "tag": "Untagged",
+                      "name": "Node_0",
+                      "hideFlags": 0,
+                      "active": true,
+                      "children": [],
+                      "components": [
+                        {
+                          "__type": "Transform",
+                          "_ES3Ref": "8852012000000051",
+                          "goID": "8852012000000050",
+                          "parent": {
+                            "_ES3Ref": "8852012000000048"
+                          },
+                          "localPosition": {
+                            "x": 1.3,
+                            "y": -1.188,
+                            "z": 0
+                          },
+                          "localRotation": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                          },
+                          "localScale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "siblingIndex": 0
+                        }
+                      ]
+                    }
+                  ],
+                  "components": [
+                    {
+                      "__type": "Transform",
+                      "_ES3Ref": "8852012000000048",
+                      "goID": "8852012000000047",
+                      "parent": {
+                        "_ES3Ref": "8852012000000045"
+                      },
+                      "localPosition": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 0
+                    }
+                  ]
+                },
+                {
+                  "_ES3Ref": "8852012000000053",
+                  "transformID": "8852012000000054",
+                  "layer": 0,
+                  "tag": "Untagged",
+                  "name": "Two",
+                  "hideFlags": 0,
+                  "active": true,
+                  "children": [
+                    {
+                      "_ES3Ref": "8852012000000056",
+                      "transformID": "8852012000000057",
+                      "layer": 0,
+                      "tag": "Untagged",
+                      "name": "Node_0",
+                      "hideFlags": 0,
+                      "active": true,
+                      "children": [],
+                      "components": [
+                        {
+                          "__type": "Transform",
+                          "_ES3Ref": "8852012000000057",
+                          "goID": "8852012000000056",
+                          "parent": {
+                            "_ES3Ref": "8852012000000054"
+                          },
+                          "localPosition": {
+                            "x": 0.92,
+                            "y": -0.98,
+                            "z": 0
+                          },
+                          "localRotation": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                          },
+                          "localScale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "siblingIndex": 0
+                        }
+                      ]
+                    },
+                    {
+                      "_ES3Ref": "8852012000000059",
+                      "transformID": "8852012000000060",
+                      "layer": 0,
+                      "tag": "Untagged",
+                      "name": "Node_1",
+                      "hideFlags": 0,
+                      "active": true,
+                      "children": [],
+                      "components": [
+                        {
+                          "__type": "Transform",
+                          "_ES3Ref": "8852012000000060",
+                          "goID": "8852012000000059",
+                          "parent": {
+                            "_ES3Ref": "8852012000000054"
+                          },
+                          "localPosition": {
+                            "x": 1.59,
+                            "y": -1.44,
+                            "z": 0
+                          },
+                          "localRotation": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                          },
+                          "localScale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "siblingIndex": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "components": [
+                    {
+                      "__type": "Transform",
+                      "_ES3Ref": "8852012000000054",
+                      "goID": "8852012000000053",
+                      "parent": {
+                        "_ES3Ref": "8852012000000045"
+                      },
+                      "localPosition": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 1
+                    }
+                  ]
+                },
+                {
+                  "_ES3Ref": "8852012000000062",
+                  "transformID": "8852012000000063",
+                  "layer": 0,
+                  "tag": "Untagged",
+                  "name": "Three",
+                  "hideFlags": 0,
+                  "active": true,
+                  "children": [
+                    {
+                      "_ES3Ref": "8852012000000065",
+                      "transformID": "8852012000000066",
+                      "layer": 0,
+                      "tag": "Untagged",
+                      "name": "Node_0",
+                      "hideFlags": 0,
+                      "active": true,
+                      "children": [],
+                      "components": [
+                        {
+                          "__type": "Transform",
+                          "_ES3Ref": "8852012000000066",
+                          "goID": "8852012000000065",
+                          "parent": {
+                            "_ES3Ref": "8852012000000063"
+                          },
+                          "localPosition": {
+                            "x": 0.92,
+                            "y": -1.188,
+                            "z": 0
+                          },
+                          "localRotation": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                          },
+                          "localScale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "siblingIndex": 0
+                        }
+                      ]
+                    },
+                    {
+                      "_ES3Ref": "8852012000000068",
+                      "transformID": "8852012000000069",
+                      "layer": 0,
+                      "tag": "Untagged",
+                      "name": "Node_1",
+                      "hideFlags": 0,
+                      "active": true,
+                      "children": [],
+                      "components": [
+                        {
+                          "__type": "Transform",
+                          "_ES3Ref": "8852012000000069",
+                          "goID": "8852012000000068",
+                          "parent": {
+                            "_ES3Ref": "8852012000000063"
+                          },
+                          "localPosition": {
+                            "x": 1.54,
+                            "y": -1.5,
+                            "z": 0
+                          },
+                          "localRotation": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                          },
+                          "localScale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "siblingIndex": 1
+                        }
+                      ]
+                    },
+                    {
+                      "_ES3Ref": "8852012000000071",
+                      "transformID": "8852012000000072",
+                      "layer": 0,
+                      "tag": "Untagged",
+                      "name": "Node_2",
+                      "hideFlags": 0,
+                      "active": true,
+                      "children": [],
+                      "components": [
+                        {
+                          "__type": "Transform",
+                          "_ES3Ref": "8852012000000072",
+                          "goID": "8852012000000071",
+                          "parent": {
+                            "_ES3Ref": "8852012000000063"
+                          },
+                          "localPosition": {
+                            "x": 2.12,
+                            "y": -1.03,
+                            "z": 0
+                          },
+                          "localRotation": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "w": 1
+                          },
+                          "localScale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "siblingIndex": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "components": [
+                    {
+                      "__type": "Transform",
+                      "_ES3Ref": "8852012000000063",
+                      "goID": "8852012000000062",
+                      "parent": {
+                        "_ES3Ref": "8852012000000045"
+                      },
+                      "localPosition": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 2
+                    }
+                  ]
+                }
+              ],
+              "components": [
+                {
+                  "__type": "Transform",
+                  "_ES3Ref": "8852012000000045",
+                  "goID": "8852012000000044",
+                  "parent": {
+                    "_ES3Ref": "8852012000000012"
+                  },
+                  "localPosition": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "localRotation": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "w": 1
+                  },
+                  "localScale": {
+                    "x": 1,
+                    "y": 1,
+                    "z": 1
+                  },
+                  "siblingIndex": 1
+                }
+              ]
+            }
+          ],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8852012000000012",
+              "goID": "8852012000000011",
+              "parent": {
+                "_ES3Ref": "8852012000000002"
+              },
+              "localPosition": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "siblingIndex": 2
+            },
+            {
+              "__type": "BattleRoomNodeData,Assembly-CSharp",
+              "_ES3Ref": "8852012000000074",
+              "goID": "8852012000000011",
+              "HeroPosDatas": [
+                {
+                  "Type": 1,
+                  "PosNodes": [
+                    {
+                      "_ES3Ref": "8852012000000021",
+                      "goID": "8852012000000020",
+                      "parent": {
+                        "_ES3Ref": "8852012000000018"
+                      },
+                      "localPosition": {
+                        "x": -1.24,
+                        "y": -1.188,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 0
+                    }
+                  ]
+                },
+                {
+                  "Type": 2,
+                  "PosNodes": [
+                    {
+                      "_ES3Ref": "8852012000000027",
+                      "goID": "8852012000000026",
+                      "parent": {
+                        "_ES3Ref": "8852012000000024"
+                      },
+                      "localPosition": {
+                        "x": -1.03,
+                        "y": -0.98,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 0
+                    },
+                    {
+                      "_ES3Ref": "8852012000000030",
+                      "goID": "8852012000000029",
+                      "parent": {
+                        "_ES3Ref": "8852012000000024"
+                      },
+                      "localPosition": {
+                        "x": -1.85,
+                        "y": -1.48,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 1
+                    }
+                  ]
+                },
+                {
+                  "Type": 3,
+                  "PosNodes": [
+                    {
+                      "_ES3Ref": "8852012000000036",
+                      "goID": "8852012000000035",
+                      "parent": {
+                        "_ES3Ref": "8852012000000033"
+                      },
+                      "localPosition": {
+                        "x": -1.03,
+                        "y": -1.188,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 0
+                    },
+                    {
+                      "_ES3Ref": "8852012000000039",
+                      "goID": "8852012000000038",
+                      "parent": {
+                        "_ES3Ref": "8852012000000033"
+                      },
+                      "localPosition": {
+                        "x": -1.7,
+                        "y": -1.5,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 1
+                    },
+                    {
+                      "_ES3Ref": "8852012000000042",
+                      "goID": "8852012000000041",
+                      "parent": {
+                        "_ES3Ref": "8852012000000033"
+                      },
+                      "localPosition": {
+                        "x": -2.31,
+                        "y": -1.03,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 2
+                    }
+                  ]
+                }
+              ],
+              "EnemyPosDatas": [
+                {
+                  "Type": 1,
+                  "PosNodes": [
+                    {
+                      "_ES3Ref": "8852012000000051",
+                      "goID": "8852012000000050",
+                      "parent": {
+                        "_ES3Ref": "8852012000000048"
+                      },
+                      "localPosition": {
+                        "x": 1.3,
+                        "y": -1.188,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 0
+                    }
+                  ]
+                },
+                {
+                  "Type": 2,
+                  "PosNodes": [
+                    {
+                      "_ES3Ref": "8852012000000057",
+                      "goID": "8852012000000056",
+                      "parent": {
+                        "_ES3Ref": "8852012000000054"
+                      },
+                      "localPosition": {
+                        "x": 0.92,
+                        "y": -0.98,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 0
+                    },
+                    {
+                      "_ES3Ref": "8852012000000060",
+                      "goID": "8852012000000059",
+                      "parent": {
+                        "_ES3Ref": "8852012000000054"
+                      },
+                      "localPosition": {
+                        "x": 1.59,
+                        "y": -1.44,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 1
+                    }
+                  ]
+                },
+                {
+                  "Type": 3,
+                  "PosNodes": [
+                    {
+                      "_ES3Ref": "8852012000000066",
+                      "goID": "8852012000000065",
+                      "parent": {
+                        "_ES3Ref": "8852012000000063"
+                      },
+                      "localPosition": {
+                        "x": 0.92,
+                        "y": -1.188,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 0
+                    },
+                    {
+                      "_ES3Ref": "8852012000000069",
+                      "goID": "8852012000000068",
+                      "parent": {
+                        "_ES3Ref": "8852012000000063"
+                      },
+                      "localPosition": {
+                        "x": 1.54,
+                        "y": -1.5,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 1
+                    },
+                    {
+                      "_ES3Ref": "8852012000000072",
+                      "goID": "8852012000000071",
+                      "parent": {
+                        "_ES3Ref": "8852012000000063"
+                      },
+                      "localPosition": {
+                        "x": 2.12,
+                        "y": -1.03,
+                        "z": 0
+                      },
+                      "localRotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                      },
+                      "localScale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "siblingIndex": 2
+                    }
+                  ]
+                }
+              ],
+              "ObserverPosDatas": {
+                "Type": 100,
+                "PosNodes": []
+              }
+            }
+          ]
+        }
+      ],
+      "components": [
+        {
+          "__type": "Transform",
+          "_ES3Ref": "8852012000000002",
+          "goID": "8852012000000001",
+          "parent": {
+            "_ES3Ref": "8852012000000000"
+          },
+          "localPosition": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "localRotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "localScale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "siblingIndex": 0
+        },
+        {
+          "__type": "MapRoomDesignRoot,Assembly-CSharp",
+          "_ES3Ref": "8852012000000010",
+          "goID": "8852012000000001",
+          "Common": {
+            "_ES3Ref": "8852012000000005"
+          },
+          "Branchs": [],
+          "BranchDatas": [
+            {
+              "Index": 0,
+              "CanLoopActive": false,
+              "IsJoinCheck": false,
+              "Checks": [],
+              "Node": {
+                "_ES3Ref": "8852012000000008"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "Light": {
+    "__type": "GameObject",
+    "value": {
+      "_ES3Ref": "8852012000000083",
+      "transformID": "8852012000000084",
+      "layer": 0,
+      "tag": "Untagged",
+      "name": "LightRoot",
+      "hideFlags": 0,
+      "active": true,
+      "children": [
+        {
+          "_ES3Ref": "8852012000000086",
+          "transformID": "8852012000000087",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "DefaultLight",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8852012000000087",
+              "goID": "8852012000000086",
+              "parent": {
+                "_ES3Ref": "8852012000000084"
+              },
+              "localPosition": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "siblingIndex": 0
+            },
+            {
+              "__type": "UnityEngine.Rendering.Universal.Light2D,Unity.RenderPipelines.Universal.2D.Runtime",
+              "_ES3Ref": "8852012000000089",
+              "goID": "8852012000000086",
+              "m_LightType": 4,
+              "m_BlendStyleIndex": 0,
+              "m_Color": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 1
+              },
+              "m_Intensity": 1,
+              "m_ApplyToSortingLayers": [
+                0,
+                -311234991,
+                -662981373,
+                1679819639
+              ]
+            },
+            {
+              "__type": "CustomLight2D,Assembly-CSharp",
+              "_ES3Ref": "8852012000000090",
+              "goID": "8852012000000086",
+              "Config": {
+                "LightTag": null,
+                "LightType": 4,
+                "LightColor": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                },
+                "LightIntensity": 1,
+                "LightOrder": 0,
+                "LightSprite": {
+                  "ReferenceType": 1021,
+                  "Key": null
+                },
+                "RadiusInner": 0,
+                "RadiusOuter": 1,
+                "InnerSpotAngle": 0,
+                "OuterSpotAngle": 360,
+                "FalloffStrength": 0
+              }
+            }
+          ]
+        }
+      ],
+      "components": [
+        {
+          "__type": "Transform",
+          "_ES3Ref": "8852012000000084",
+          "goID": "8852012000000083",
+          "parent": {
+            "_ES3Ref": "8852012000000000"
+          },
+          "localPosition": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "localRotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "localScale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "siblingIndex": 2
+        },
+        {
+          "__type": "MapRoomLightRoot,Assembly-CSharp",
+          "_ES3Ref": "8852012000000091",
+          "goID": "8852012000000083",
+          "Branchs": [
+            {
+              "UseBranchIds": [
+                0
+              ],
+              "Node": {
+                "_ES3Ref": "8852012000000087"
+              }
+            }
+          ],
+          "DefaultLight": {
+            "_ES3Ref": "8852012000000089"
+          }
+        }
+      ]
+    }
+  }
+}

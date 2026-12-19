@@ -7,13 +7,13 @@
       "Name": {
         "TarKey": "rien.partner.886158.Name",
         "SheetKey": "",
-        "InputText": "心-里恩",
+        "InputText": "心——里恩",
         "Characteristic": null
       },
       "Des": {
         "TarKey": "rien.partner.886158.Des",
         "SheetKey": "",
-        "InputText": "速度+50。通过技能获得的[[buff:97264010]]<color=#EBC556>呼吸法</color>层数+1。\n<color=#55D8EF>[回合开始时]</color> 每损失生命值上限的10%，获得1层[[buff:97264004]]<color=#EABA6D>攻击强化</color>（至多5层）。每损失生命值上限的20%，获得1层[[buff:97264015]]<color=#EABA6D>强壮</color>（至多4层）。\n<color=#FFA15E>[攻击前]</color> 自身理智值每高于目标2点，造成的伤害+1%（至多+30%）。无理智值的目标按0点计算。\n<color=#BFA4EB>[战斗结束时]</color> 移除。",
+        "InputText": "速度+50。通过技能获得的[[buff:97264010]]<color=#EBC556>呼吸法</color>层数+1。\n<color=#55D8EF>[回合开始时]</color> 每损失生命值上限的10%，获得1层[[buff:97264004]]<color=#EABA6D>攻击强化</color>（至多5层）。每损失生命值上限的20%，获得1层[[buff:97264015]]<color=#EABA6D>强壮</color>（至多4层）。\n<color=#FFA15E>[攻击前]</color> 自身理智值每高于目标2点，造成的伤害+1%（至多+30%）。\n<color=#BFA4EB>[战斗结束时]</color> 移除。",
         "Characteristic": null
       },
       "IconPathReference": {

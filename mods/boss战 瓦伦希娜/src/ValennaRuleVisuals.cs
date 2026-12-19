@@ -23,7 +23,8 @@ namespace ValennaBattle
 #endif
 
         private static bool IsOurs(int id) =>
-            id is (>= 885101 and <= 885160) or (>= 885202 and <= 885229) or (>= 885301 and <= 885337);
+            id is (>= 885101 and <= 885160) or (>= 885202 and <= 885229) or (>= 885301 and <= 885338) or
+            (>= 885401 and <= 885405) or (>= 885410 and <= 885418) or (>= 885431 and <= 885433);
 
         private static void Style(Text label, string text, bool activeSkill = false)
         {
@@ -31,6 +32,18 @@ namespace ValennaBattle
             var inline = label.GetComponent<ValennaInlineRules>();
             if (inline != null) text = inline.SourceFor(text);
             bool quantities = ValennaRuleWrapping.IsMarked(text);
+#if DEP_CURRENT
+            // 新说明只交给框架排版。框架首次绑定就会把标签变成图标槽，后续回调也不能再按颜色补图标。
+            if (!quantities)
+            {
+                if (inline != null && inline.enabled) inline.Set(label, false, false);
+                if (!string.IsNullOrEmpty(text) && (text.Contains("[[buff:") || text.Contains("[[stage:")))
+                    BusCombat.BusApi.Decorate(label);
+                else if (activeSkill && !string.IsNullOrEmpty(text) && text.Contains("<color="))
+                    label.supportRichText = true;
+                return;
+            }
+#endif
             bool styled = !string.IsNullOrEmpty(text) && (activeSkill || ValennaInlineRules.HasRuleMarkup(text) ||
                 (quantities && text.Contains("<color=#")));
             if ((styled || quantities) && inline == null) inline = label.gameObject.AddComponent<ValennaInlineRules>();
@@ -277,7 +290,8 @@ namespace ValennaBattle
             if (text == null) return;
             var inline = text.GetComponent<ValennaInlineRules>();
             string source = inline != null ? inline.SourceFor(text.text) : text.text;
-            if (ValennaRuleWrapping.IsMarked(source) || ValennaInlineRules.HasRuleMarkup(source)) Style(text, source);
+            if (ValennaRuleWrapping.IsMarked(source) || ValennaInlineRules.HasRuleMarkup(source) ||
+                (source != null && (source.Contains("[[buff:") || source.Contains("[[stage:")))) Style(text, source);
             else inline?.Set(text, false, false);
         }
 
@@ -487,11 +501,13 @@ namespace ValennaBattle
             RefreshHeight();
             if (_content.rect.height < _requiredHeight)
                 _content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, _requiredHeight);
+#if !DEP_CURRENT
             float distance = _content.rect.height - _viewport.rect.height;
             if (distance <= 0.5f) return;
             float speed = _label.fontSize * _label.lineSpacing * LinesPerSecond;
             _scroll.StopMovement();
             _scroll.verticalNormalizedPosition = 1f - Mathf.Clamp01((Time.unscaledTime - _startTime) * speed / distance);
+#endif
         }
 
         private void RefreshHeight()

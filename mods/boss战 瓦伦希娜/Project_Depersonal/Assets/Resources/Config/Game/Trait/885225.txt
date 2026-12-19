@@ -16,10 +16,12 @@
       "Localization_Des": {
         "TarKey": "valenna.Trait.885225.Localization_Des",
         "SheetKey": "",
-        "InputText": "<color=#EE827B>[受击时]</color> 获得心——瓦伦希娜。\n<color=#EE827B>[卢西奥阵亡时]</color> 同样获得心——瓦伦希娜。\n\n<color=#B48559><i>「呼……说到底就是按那狂信徒的计划潜入进去，然后大闹一通就行了吧……这样做真能把券券弄回来吗？」</i></color>",
+        "InputText": "<color=#EE827B>[受到攻击时]</color> 获得[[buff:885140]]<color=#DCA56A>心——瓦伦希娜</color>。\n<color=#EE827B>[卢西奥阵亡时]</color> 获得[[buff:885140]]<color=#DCA56A>心——瓦伦希娜</color>。\n\n<color=#B48559><i>「呼……说到底就是按那狂信徒的计划潜入进去，然后大闹一通就行了吧……这样做真能把券券弄回来吗？」</i></color>",
         "Characteristic": null
       },
-      "BuffsLink": [],
+      "BuffsLink": [
+        885140
+      ],
       "Terms": [],
       "CreateEvent": {
         "Localization_Functin": {

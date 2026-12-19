@@ -12,15 +12,15 @@
         "Characteristic": null
       },
       "ItemDes": {
-        "TarKey": "",
+        "TarKey": "valenna.lucio.Item.885310.ItemDes",
         "SheetKey": "",
-        "InputText": "",
+        "InputText": "剑脊上留着无数次被硬生生格开、又被勒令重练的磕痕。",
         "Characteristic": null
       },
       "ItemEffectDes": {
         "TarKey": "valenna.lucio.Item.885310.Effects",
         "SheetKey": "",
-        "InputText": "<color=#55D8EF>[装备时]</color> ⁣斗殴+5⁤，<color=#AAC4D2>护甲</color>⁣+1⁤。\n<color=#A8E96D>[命中时]</color> 对目标施加⁣1层<color=#FFA15E>震颤</color>⁤，每回合限⁣2次⁤。\n<color=#FFA15E>[引爆时]</color> 下回合获得⁣2层<color=#EABA6D>攻击等级提升</color>⁤，每回合最多触发⁣3次⁤。",
+        "InputText": "<color=#55D8EF>[装备时]</color> 斗殴+5，<color=#AAC4D2>护甲</color>+1。\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264001]]<color=#FFA15E>震颤</color>（每回合至多2次）。\n<color=#FFA15E>[引爆时]</color> 下回合获得2层[[buff:97264006]]<color=#EABA6D>攻击等级提升</color>（每回合至多3次）。",
         "Characteristic": null
       },
       "IconPathReference": {
@@ -41,15 +41,17 @@
       "IsCantDisboard": false,
       "DesignTag": 2,
       "TagList": [],
-      "ItemAttrValue": [],
+      "ItemAttrValue": [
+        6
+      ],
       "MythicalId": 0,
       "ItemType": 2,
       "ItemStaticAffixList": [],
       "ItemDynamicAffixList": [],
       "IsBindCharacter": false,
       "BuffsLink": [
-        885132,
-        885333
+        97264001,
+        97264006
       ],
       "Terms": [],
       "ConfigData": [],
@@ -100,7 +102,7 @@
         "OverrideDesc": {
           "TarKey": "valenna.lucio.Item.885310.Equipment",
           "SheetKey": "",
-          "InputText": "武器面板伤害⁣1D8⁤。\n<color=#55D8EF>[装备时]</color> ⁣斗殴+5⁤，<color=#AAC4D2>护甲</color>⁣+1⁤。\n<color=#A8E96D>[命中时]</color> 对目标施加⁣1层<color=#FFA15E>震颤</color>⁤，每回合限⁣2次⁤。\n<color=#FFA15E>[引爆时]</color> 下回合获得⁣2层<color=#EABA6D>攻击等级提升</color>⁤，每回合最多触发⁣3次⁤。",
+          "InputText": "武器伤害1d8。\n<color=#55D8EF>[装备时]</color> 斗殴+5，<color=#AAC4D2>护甲</color>+1。\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264001]]<color=#FFA15E>震颤</color>（每回合至多2次）。\n<color=#FFA15E>[引爆时]</color> 下回合获得2层[[buff:97264006]]<color=#EABA6D>攻击等级提升</color>（每回合至多3次）。",
           "Characteristic": null
         },
         "Arrts": [

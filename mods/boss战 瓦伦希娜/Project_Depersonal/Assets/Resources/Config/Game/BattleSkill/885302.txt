@@ -16,7 +16,7 @@
       "Description": {
         "TarKey": "valenna.lucio.BattleSkill.885302.Description",
         "SheetKey": "",
-        "InputText": "斗殴检定｜⁣3段⁤\n<color=#55D8EF>[使用时]</color> 目标<color=#F35D50>燃烧</color>与<color=#FFA15E>震颤</color>每合计⁣6层⁤，⁣每段伤害+1⁤，至多⁣+2⁤。\n【I】 ⁣1d2⁤\n<color=#A8E96D>[命中时]</color> 施加⁣2层<color=#FFA15E>震颤</color>⁤。\n【II】 ⁣1d3⁤\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#F35D50>燃烧</color>⁤。\n【III】 ⁣1d4⁤\n<color=#A8E96D>[命中时]</color> 引爆<color=#FFA15E>震颤</color>⁣1次⁤。",
+        "InputText": "斗殴检定｜3段\n<color=#55D8EF>[使用时]</color> 目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:97264001]]<color=#FFA15E>震颤</color>每合计6层，每段伤害骰点数+1（至多+2）。\n[[stage:I]] 1d2\n<color=#A8E96D>[命中时]</color> 施加2层[[buff:97264001]]<color=#FFA15E>震颤</color>。\n[[stage:II]] 1d3\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n[[stage:III]] 1d4\n<color=#A8E96D>[命中时]</color> [[buff:97264003]]引爆<color=#FFA15E>震颤</color>1次。",
         "Characteristic": null
       },
       "EffectDesc": {
@@ -37,9 +37,9 @@
       "HideInSkillSelectList": false,
       "CanShowInUnselectSkillList": true,
       "BuffsLink": [
-        885132,
         104,
-        885148
+        97264001,
+        97264003
       ],
       "Terms": [],
       "UseCustomIcon": true,

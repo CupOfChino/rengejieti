@@ -16,7 +16,7 @@
       "Description": {
         "TarKey": "valenna.BattleSkill.885126.Description",
         "SheetKey": "",
-        "InputText": "斗殴＋敏捷联合检定｜⁣3段⁤\n<color=#55D8EF>[使用时]</color> 自身<color=#EBC556>呼吸法</color>达到⁣6层⁤时，⁣每段伤害+1⁤（最多⁣+1⁤）。\n<color=#55D8EF>[使用时]</color> 目标<color=#F35D50>燃烧</color>与<color=#FFA15E>震颤</color>每合计⁣6层⁤，⁣每段伤害+1⁤，至多⁣+2⁤。\n<color=#55D8EF>[使用时]</color> 获得⁣4层<color=#EBC556>呼吸法</color>⁤。\n<color=#55D8EF>[使用时]</color> 至少有⁣2点理智⁤且未陷入精神衰弱或精神枯竭时，消耗⁣2点理智⁤并获得⁣1层<color=#F9CA75>「望」</color>⁤。\n<color=#EE827B>[对抗失败]</color> 此技能依然命中目标，造成的⁣攻击伤害-90%⁤，对该目标只能触发⁣1次⁤<color=#FFA15E>震颤引爆</color>。\n【I】 ⁣1d6⁤\n<color=#A8E96D>[命中时]</color> 施加⁣1层<color=#F35D50>燃烧</color>⁤和⁣1层<color=#FFA15E>震颤</color>⁤。\n【II】 ⁣1d6⁤\n<color=#A8E96D>[命中时]</color> 施加⁣2层<color=#FFA15E>震颤</color>⁤。\n【III】 ⁣1d6⁤\n消耗<color=#F9CA75>「望」</color>时，本段⁣基础伤害+2⁤。\n<color=#A8E96D>[命中时]</color> 将<color=#FFA15E>震颤</color>转为<color=#F35D50>震颤·灼热</color>。\n<color=#A8E96D>[命中时]</color> 引爆<color=#FFA15E>震颤</color>⁣2次⁤。",
+        "InputText": "斗殴＋敏捷联合检定｜3段\n<color=#55D8EF>[使用时]</color> 获得4层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#55D8EF>[使用时]</color> 理智值不低于2点且未陷入精神衰弱或精神枯竭时，消耗2点理智值，获得1层[[buff:97264018]]<color=#F9CA75>望</color>。\n<color=#EE827B>[对抗失败]</color> 仍会命中该目标，造成的伤害-90%，对其至多触发1次[[buff:97264003]]<color=#FFA15E>震颤引爆</color>。\n[[stage:I]] 1d6\n自身[[buff:97264010]]<color=#EBC556>呼吸法</color>达到6层时，本段伤害骰点数+1。\n目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:97264001]]<color=#FFA15E>震颤</color>每合计6层，本段伤害骰点数+1（至多+2）。\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264001]]<color=#FFA15E>震颤</color>。\n[[stage:II]] 1d6\n自身[[buff:97264010]]<color=#EBC556>呼吸法</color>达到6层时，本段伤害骰点数+1。\n目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:97264001]]<color=#FFA15E>震颤</color>每合计6层，本段伤害骰点数+1（至多+2）。\n<color=#A8E96D>[命中时]</color> 施加2层[[buff:97264001]]<color=#FFA15E>震颤</color>。\n[[stage:III]] 1d6\n自身[[buff:97264010]]<color=#EBC556>呼吸法</color>达到6层时，本段伤害骰点数+1。\n目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:97264001]]<color=#FFA15E>震颤</color>每合计6层，本段伤害骰点数+1（至多+2）。\n消耗1层[[buff:97264018]]<color=#F9CA75>望</color>时，本段伤害骰点数+2。\n<color=#A8E96D>[命中时]</color> 将目标的[[buff:97264001]]<color=#FFA15E>震颤</color>转为[[buff:97264002]]<color=#F35D50>震颤·灼热</color>。\n<color=#A8E96D>[命中时]</color> [[buff:97264003]]引爆<color=#FFA15E>震颤</color>2次。",
         "Characteristic": null
       },
       "EffectDesc": {
@@ -37,12 +37,12 @@
       "HideInSkillSelectList": false,
       "CanShowInUnselectSkillList": true,
       "BuffsLink": [
+        97264010,
         885154,
-        885131,
+        97264003,
         104,
-        885132,
-        885148,
-        885134
+        97264001,
+        97264002
       ],
       "Terms": [],
       "UseCustomIcon": true,

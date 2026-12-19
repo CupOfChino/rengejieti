@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "rien.partner.roof.886310.desc",
         "SheetKey": "",
-        "InputText": "有其他非召唤友方存活时，体力不会降至1点以下。\n无法撤退。\n<color=#79CAD7>[对抗时]</color> 成功区间+10。\n<color=#B48559><i>为掌控天杀星刀-阿赖耶识而制作的，良秀独一无二的刀鞘。于不灭的烈火之中所锻造的，阿赖耶的E.G.O。</i></color>",
+        "InputText": "无法撤退。有其他非召唤友方存活时，生命值不低于1点。\n<color=#79CAD7>[对抗时]</color> 成功区间+10。\n\n<color=#B48559><i>为掌控天杀星刀-阿赖耶识而制作的，良秀独一无二的刀鞘。于不灭的烈火之中所锻造的，阿赖耶的E.G.O。</i></color>",
         "Characteristic": null
       },
       "IconPathReference": {

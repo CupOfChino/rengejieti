@@ -16,14 +16,14 @@
       "Localization_Des": {
         "TarKey": "rien.partner.roof.886345.desc",
         "SheetKey": "",
-        "InputText": "将第一位编入队伍的调查员认作良秀，不包括伙伴和召唤物。\n良秀持有[[buff:886310]]<color=#EE827B>血缘【けつえん】</color>，二阶段转为[[buff:886311]]<color=#F35D50>连血缘【れんけつえん】</color>。\n<color=#55D8EF>[回合开始时]</color> 首回合或有非召唤队友时获得[[buff:886313]]<color=#E76160>Gebura之刃</color>。\n良秀单独入场时获得6层[[buff:886312]]<color=#EBC556>Malkuth的统治-不完全显现</color>，召唤物不影响单人判定。组队时由其余调查员和伙伴共用，初始层数为12－入场调查员人数。召唤物可被指定为指令对象，无法维持血缘或刃。",
+        "InputText": "首位编入队伍的调查员视为良秀。召唤物可被指定为指令对象。\n<color=#55D8EF>[战斗开始时]</color> 良秀获得[[buff:886310]]<color=#EE827B>血缘【けつえん】</color>。单独入场时，良秀获得6层[[buff:886312]]<color=#EBC556>Malkuth的统治-不完全显现</color>（不计召唤物）。\n组队时，其余调查员和伙伴共用[[buff:886312]]<color=#EBC556>Malkuth的统治-不完全显现</color>，初始层数为12－入场调查员人数。\n<color=#55D8EF>[第2阶段开始时]</color> 良秀的血缘转为[[buff:886311]]<color=#F35D50>连血缘【れんけつえん】</color>。\n<color=#55D8EF>[回合开始时]</color> 首回合或有其他非召唤友方存活时，良秀获得[[buff:886313]]<color=#E76160>Gebura之刃</color>。",
         "Characteristic": null
       },
       "BuffsLink": [
         886310,
+        886312,
         886311,
-        886313,
-        886312
+        886313
       ],
       "Terms": [],
       "CreateEvent": null,

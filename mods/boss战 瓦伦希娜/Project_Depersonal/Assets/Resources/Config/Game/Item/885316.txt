@@ -12,15 +12,15 @@
         "Characteristic": null
       },
       "ItemDes": {
-        "TarKey": "",
+        "TarKey": "valenna.lucio.Item.885316.ItemDes",
         "SheetKey": "",
-        "InputText": "",
+        "InputText": "决定你的命运。",
         "Characteristic": null
       },
       "ItemEffectDes": {
         "TarKey": "valenna.lucio.Item.885316.Effects",
         "SheetKey": "",
-        "InputText": "<color=#55D8EF>[装备时]</color> 伙伴瓦伦希娜或卢西奥使用完整的攻击技能组。卸下后恢复抽取攻击技能。",
+        "InputText": "<color=#55D8EF>[装备时]</color> 伙伴瓦伦希娜或卢西奥可使用全部攻击技能。卸下后恢复抽取攻击技能。",
         "Characteristic": null
       },
       "IconPathReference": {
@@ -41,7 +41,9 @@
       "IsCantDisboard": false,
       "DesignTag": 1,
       "TagList": [],
-      "ItemAttrValue": [],
+      "ItemAttrValue": [
+        6
+      ],
       "MythicalId": 0,
       "ItemType": 3,
       "ItemStaticAffixList": [],
@@ -65,7 +67,7 @@
         "OverrideDesc": {
           "TarKey": "valenna.lucio.Item.885316.Equipment",
           "SheetKey": "",
-          "InputText": "<color=#55D8EF>[装备时]</color> 伙伴瓦伦希娜或卢西奥使用完整的攻击技能组。卸下后恢复抽取攻击技能。",
+          "InputText": "<color=#55D8EF>[装备时]</color> 伙伴瓦伦希娜或卢西奥可使用全部攻击技能。卸下后恢复抽取攻击技能。",
           "Characteristic": null
         },
         "Arrts": [],

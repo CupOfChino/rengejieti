@@ -16,7 +16,7 @@
       "Localization_Des": {
         "TarKey": "valenna.Trait.885411.Localization_Des",
         "SheetKey": "",
-        "InputText": "自身阵亡，或调查员全部阵亡时，战斗失败。",
+        "InputText": "自身阵亡或调查员全部阵亡时，战斗失败。",
         "Characteristic": null
       },
       "BuffsLink": [],

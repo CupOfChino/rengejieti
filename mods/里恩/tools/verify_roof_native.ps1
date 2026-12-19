@@ -415,7 +415,7 @@ if($CheckCallbacks){
   $priorGear=$enemy.Data.Equips
   try{
     $enemy.Data.Equips=[Collections.Generic.List[MOD_Dynamic_Item]]::new()
-    foreach($id in 886116,886113,886364){
+    foreach($id in 886116,886365,886364){
       $item=New-RoofTestObject ([MOD_Dynamic_Item])
       $item.Config=New-RoofTestObject ([MOD.ItemData])
       $item.Config.ItemId=$id
@@ -704,7 +704,7 @@ $hook=$lookup.GetCustomAttributesData()|Where-Object {$_.AttributeType.Name -eq 
 $signature=$hook.ConstructorArguments
 if($signature[0].Value -ne [ItemResFactory] -or $signature[1].Value -ne 'Find' -or $signature[2].Value[0].Value -ne [int]){throw '读档补表目标不正确'}
 $keys=$lookup.GetField('Index',$all).GetValue($null)
-$known=@(886111..886119)+@(886361,886362,886364)
+$known=@(886111..886119)+@(886361,886362,886364,886365)
 $count=0
 foreach($file in Get-ChildItem -LiteralPath "$gamePath/Item" -File -Filter '*.txt'){
     $item=([IO.File]::ReadAllText($file.FullName) -replace '(?m)^(\s*)(\d+)(?=\s*:)', '$1"$2"'|ConvertFrom-Json -AsHashtable -Depth 128).Data.value

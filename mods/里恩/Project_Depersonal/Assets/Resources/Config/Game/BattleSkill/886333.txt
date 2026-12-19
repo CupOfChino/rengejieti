@@ -16,7 +16,7 @@
       "Description": {
         "TarKey": "rien.partner.roof.886333.description",
         "SheetKey": "",
-        "InputText": "<color=#E8B450>斗殴反击｜2段</color>\n<color=#55D8EF>[装备时]</color> 其他伤害计算完成后，每个装备本技能的行动槽使最终伤害-5%。\n若此时伤害<color=#F9CA75>≥10</color>，改为每槽-10%。各槽减伤可叠加。\n<color=#55D8EF>[下令战斗时]</color> 每个装备本技能的行动槽获得1层[[buff:97264005]]<color=#8CD6EB>守护</color>。\n<color=#EE827B>[受到攻击时]</color> 每个已装备的行动槽可反击1次。\n无法与「处置」对抗，不消耗反击次数。\n<color=#79CAD7>[对抗时]</color> 以斗殴代替闪避，与攻击者对抗。\n<color=#A8E96D>[对抗胜利]</color> 免受本次攻击。\n<color=#EE827B>[对抗失败]</color> 受击后仍可反击，反击伤害-95%。\n<color=#FFA15E>[反击时]</color> 向攻击者发动2段攻击。\n首段必定抽取尚未获得[[buff:886319]]<color=#79DFFF>代行【赫尔墨斯】</color>的武器，抽齐后随机抽取。第二段从全部9种武器中随机抽取，可与首段重复。未触发不增加计数。\n出招时一次掷完各段对抗骰，仅展示首次对抗。\n每段以抽到的武器与目标的闪避独立对抗，胜利才投伤害骰。\n失败仍计入抽取次数，继续下一段。\n所选目标阵亡后结束本次攻击。",
+        "InputText": "<color=#E8B450>斗殴反击｜2段</color>\n<color=#55D8EF>[装备时]</color> 每个反击槽使最终受到的伤害-5%，单次伤害不低于10点时改为每槽-10%（可叠加）。\n<color=#55D8EF>[下令战斗时]</color> 每个反击槽获得1层[[buff:97264005]]<color=#8CD6EB>守护</color>。\n<color=#EE827B>[受到攻击时]</color> 每槽可反击1次。无法对抗的必中攻击不消耗反击次数。\n<color=#79CAD7>[对抗时]</color> 以斗殴代替闪避。\n<color=#A8E96D>[对抗胜利]</color> 免受本次攻击。\n<color=#EE827B>[对抗失败]</color> 受击后仍可反击，本技能造成的伤害-95%。\n[[stage:I]]　<color=#FFA15E>[反击时]</color> 必定抽取尚未抽到的武器，已抽齐时随机抽取。\n[[stage:II]]　<color=#FFA15E>[反击时]</color> 从全部9种武器中随机抽取，可与首段重复。",
         "Characteristic": null
       },
       "EffectDesc": {
@@ -37,8 +37,7 @@
       "HideInSkillSelectList": true,
       "CanShowInUnselectSkillList": true,
       "BuffsLink": [
-        97264005,
-        886319
+        97264005
       ],
       "Terms": [],
       "UseCustomIcon": true,

@@ -14,13 +14,13 @@
       "ItemDes": {
         "TarKey": "valenna.Item.885214.ItemDes",
         "SheetKey": "",
-        "InputText": "烟鬼的最爱。「这个烟鬼哪里的钱用定制的子弹和名贵雪茄？」",
+        "InputText": "价格足以让普通人在1年里衣食无忧。",
         "Characteristic": null
       },
       "ItemEffectDes": {
         "TarKey": "valenna.Item.885214.ItemEffectDes",
         "SheetKey": "",
-        "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n<color=#55D8EF>[装备时]</color> 探索每回合恢复⁣1点精神值⁤。\n满装⁣3支⁤。\n<color=#55D8EF>[使用时]</color> 消耗⁣1点充能⁤，恢复⁣4点精神值⁤。战斗中也可使用。",
+        "InputText": "<color=#55D8EF>[家族肃清者套装]</color>\n<color=#55D8EF>[装备时]</color> 每个探索回合恢复1点理智值。\n满装3支，战斗中可用。\n<color=#55D8EF>[使用时]</color> 消耗1点充能，恢复4点理智值。",
         "Characteristic": null
       },
       "IconPathReference": {
@@ -41,7 +41,9 @@
       "IsCantDisboard": false,
       "DesignTag": 1,
       "TagList": [],
-      "ItemAttrValue": [],
+      "ItemAttrValue": [
+        6
+      ],
       "MythicalId": 0,
       "ItemType": 3,
       "ItemStaticAffixList": [],
@@ -159,7 +161,7 @@
           "OverrideDesc": {
             "TarKey": "valenna.Item.885214.ConfigData.0.OverrideDesc",
             "SheetKey": "",
-            "InputText": "满装⁣3支⁤。\n<color=#55D8EF>[使用时]</color> 消耗⁣1点充能⁤，恢复⁣4点精神值⁤。战斗中也可使用。",
+            "InputText": "满装3支，战斗中可用。\n<color=#55D8EF>[使用时]</color> 消耗1点充能，恢复4点理智值。",
             "Characteristic": null
           },
           "IgnoreInfoDesc": false
@@ -242,7 +244,7 @@
         "OverrideDesc": {
           "TarKey": "valenna.Item.885214.EquipmentConfigData.OverrideDesc",
           "SheetKey": "",
-          "InputText": "「<color=#EABA6D>家族肃清者</color>」套装。\n<color=#55D8EF>[装备时]</color> 探索每回合恢复⁣1点精神值⁤。",
+          "InputText": "<color=#55D8EF>[家族肃清者套装]</color>\n<color=#55D8EF>[装备时]</color> 每个探索回合恢复1点理智值。",
           "Characteristic": null
         },
         "Arrts": [],

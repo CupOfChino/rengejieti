@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$GameTables = 'E:/SteamLibrary/steamapps/common/Depersonalization/Depersonalization-Release_Data/StreamingAssets/Game'
 )
 
@@ -54,12 +54,8 @@ function Trait-Effects($Changes, $Extra = @()) {
 }
 
 $moves = [ValennaBattle.StrikeProfiles]::Shows
-$statusLinks = @{
-    885121 = @(885131, 885132)
-    885127 = @(885137)
-    885128 = @(885132, 885134, [ValennaBattle.StrikeProfiles]::BurnId)
-    885129 = @(885139)
-}
+. (Join-Path $PSScriptRoot 'format_rules.ps1')
+$ruleBook = New-ValennaRuleBook
 
 $partner = Read-Table 'PartnerData/6'
 $partner.PartnerId = 885101
@@ -201,14 +197,14 @@ function New-TraitCheck([int]$Id) {
 $traitCheck = New-TraitCheck $traitId
 
 foreach ($weapon in @(
-    @{ Id = 885111; Key = 'valenna_stage_blade'; Icon = 'valenna_gunblade_icon'; Name = '巴勒莫——铳剑'; Damage = '1D6'; Lore = '瓦伦希娜斜挎在背后的铳剑。伯纳特利家族的定制加速弹用在贴身出剑的一瞬。'; Extra = (@(
+    @{ Id = 885111; Key = 'valenna_stage_blade'; Icon = 'valenna_gunblade_icon'; Name = '巴勒莫——铳剑'; Damage = '1D6'; Lore = '曾贯穿过无数老兵、校尉，乃至旧G公司决战兵器「苍蝇之王」的铳剑。'; Extra = (@(
         '[装备时] 闪避+5，运动+5。'
         '[战斗开始时] 加速弹补至10发。'
         '[命中时] 若本段消耗了加速弹且射击检定成功，施加1层燃烧和1层震颤。'
         '[引爆时] 下回合开始时获得1层伤害强化，每行动轮最多为下回合累积3层。'
         '[回合结束时] 清除伤害强化。'
     ) -join "`n"); Buffs = @(885137); Stats = @((Attr-Change 'RoleExAttr' 118 '5'), (Attr-Change 'RoleSkill' 201 '5')) },
-    @{ Id = 885113; Key = 'valenna_cutlass'; Icon = 'valenna_cutlass_icon'; Name = '巴勒莫——切斩刀'; Damage = '2D4'; Lore = '巴勒莫的另一把刀，刀鞘系在瓦伦希娜腰侧。她以这把单手刀使出切割攻击。'; Extra = (@(
+    @{ Id = 885113; Key = 'valenna_cutlass'; Icon = 'valenna_cutlass_icon'; Name = '巴勒莫——切斩刀'; Damage = '2D4'; Lore = '巴勒莫剑术的副刃，专用于解体猎物。'; Extra = (@(
         '[装备时] 斗殴+5，力量+5。'
         '[攻击时] 合计目标的燃烧与震颤层数。'
         '每层使伤害+5%，上限100%。'
@@ -226,9 +222,11 @@ foreach ($weapon in @(
     $item.ItemDynamicAffixList = @()
     $item.ItemStaticAffixList = @()
     $item.BuffsLink = @($weapon.Buffs)
+    $item.ItemAttrValue = @(6)
     $item.Price = 0
     $item.ThrowConfigData = $null
     $item.EquipmentConfigData.Arrts = $weapon.Stats
+    if ($weapon.Id -eq 885113) { $item.EquipmentConfigData.WeaponTypes = @(1, 2) }
     $item.EquipmentConfigData.Damage.Value = $weapon.Damage
     $item.EquipmentConfigData.Damage.DB_Bonus = 0
     $item.EquipmentConfigData.Damage.AddAttrs = @()
@@ -238,8 +236,8 @@ foreach ($weapon in @(
 }
 
 foreach ($supply in @(
-    @{ Id = 885114; Key = 'valenna_cigars'; Name = '上等雪茄'; Count = 3; Restore = '4'; Source = 10640; Lore = '烟鬼的最爱。「这个烟鬼哪里的钱用定制的子弹和名贵雪茄？」'; Equip = '[装备时] 探索每回合恢复1点精神值。'; Use = ('满装3支。', '[使用时] 消耗1点充能，恢复4点精神值。战斗中也可使用。' -join "`n") },
-    @{ Id = 885115; Key = 'valenna_vodka'; Name = '高浓度伏特加'; Count = 1; Restore = '1D4'; Source = 10410; Lore = '酒鬼的最爱。瓦伦希娜总会为自己留上一瓶。'; Equip = ('瓦伦希娜喝大了。', '[装备时] 造成的伤害-90%。' -join "`n"); Use = ('携带1瓶。', '[饮用时] 恢复全部生命值和1D4点精神值，进入醉酒。战斗中也可使用。', '醉酒持续8个回合，战斗轮和探索回合均计入。期间行动检定获得1颗惩罚骰。' -join "`n") }
+    @{ Id = 885114; Key = 'valenna_cigars'; Name = '上等雪茄'; Count = 3; Restore = '4'; Source = 10640; Lore = '价格足以让普通人在1年里衣食无忧。'; Equip = '[装备时] 探索每回合恢复1点精神值。'; Use = ('满装3支。', '[使用时] 消耗1点充能，恢复4点精神值。战斗中也可使用。' -join "`n") },
+    @{ Id = 885115; Key = 'valenna_vodka'; Name = '高浓度伏特加'; Count = 1; Restore = '1D4'; Source = 10410; Lore = '说是珍贵的老伯威士忌。其实是把几种烈酒胡乱混在了一起，喝完只会头疼。'; Equip = ('瓦伦希娜喝大了。', '[装备时] 造成的伤害-90%。' -join "`n"); Use = ('携带1瓶。', '[饮用时] 恢复全部生命值和1D4点精神值，进入醉酒。战斗中也可使用。', '醉酒持续8个回合，战斗轮和探索回合均计入。期间行动检定获得1颗惩罚骰。' -join "`n") }
 )) {
     $item = Read-Table "Item/$($supply.Source)"
     $template = (Read-Table 'Item/10410').ConfigData[0]
@@ -276,6 +274,7 @@ foreach ($supply in @(
     $item.EndingOpts = @()
     $item.Terms = @()
     $item.BuffsLink = @(if ($supply.Id -eq 885115) { 885150 })
+    $item.ItemAttrValue = @(6)
     $item.ItemType = 3
     $item.EquipmentConfigData = (Read-Table 'Item/10135').EquipmentConfigData
     $item.EquipmentConfigData.EquipType = 0
@@ -305,7 +304,7 @@ $cap = Read-Table 'Item/10640'
 $cap.ItemId = 885116
 $cap.UniqueKey = 'valenna_captain_hat'
 $cap.ItemName = Text-Data '指挥官的帽子'
-$cap.ItemDes = Text-Data '深红宽檐，帽身和帽檐镶着金色饰带。家族二级指挥官的标配。'
+$cap.ItemDes = Text-Data '拇指指挥官的制式礼帽。'
 $capRules = '[装备时] 交涉+5，护甲+1，最大生命值+4。'
 $cap.ItemEffectDes = Text-Data $capRules
 $cap.IconPath = 'UI/Textures/Icon/Item/valenna_cap_icon'
@@ -320,7 +319,7 @@ $cap.EndingOpts = @()
 $cap.ChargingCount = 0
 $cap.AutoDestruct = $false
 $cap.ItemType = 3
-$cap.ItemAttrValue = @()
+$cap.ItemAttrValue = @(6)
 $cap.EquipmentConfigData = (Read-Table 'Item/10135').EquipmentConfigData
 $cap.EquipmentConfigData.EquipType = 0
 $cap.EquipmentConfigData.Arrts = @((Attr-Change 'RoleSkill' 403 '5'), (Attr-Change 'RoleExAttr' 112 '1'))
@@ -465,133 +464,17 @@ function Set-ValennaSkillIcon($Skill) {
     $Skill.CustomSkillElementIconReference = [ordered]@{ ReferenceType = 1006; Key = $key }
 }
 
-$hitTremor = '[命中时] 施加1层震颤。'
-$hitBurnTremor = '[命中时] 施加1层燃烧和1层震颤。'
-$spentRoundBurn = '[消耗加速弹并命中时] 施加1层燃烧。'
-$skillRules = @{
-    885121 = @(
-        '斗殴检定｜2 段'
-        '【I】 1d4'
-        '[命中时] 施加 1 层燃烧。'
-        '【II】 1d4'
-        '[命中时] 立即按原版规则结算目标的燃烧 1 次，每层 1d3 火焰伤害。'
-        '[暴击命中时] 对目标施加 1 层震颤。'
-    )
-    885124 = @(
-        '斗殴＋射击联合检定｜2 段'
-        '【I】 1d3'
-        '有弹时消耗 1 发加速弹。'
-        $hitTremor
-        $spentRoundBurn
-        '【II】 1d4'
-        '有弹时消耗 1 发加速弹。'
-        $hitTremor
-        $spentRoundBurn
-    )
-    885125 = @(
-        '斗殴检定｜2 段'
-        '【I】 1d3'
-        '[命中时] 施加 2 层震颤。'
-        '【II】 1d4'
-        '[命中时] 将震颤转为震颤·灼热。'
-        '[命中时] 引爆震颤 1 次。'
-    )
-    885126 = @(
-        '斗殴＋敏捷联合检定｜3 段'
-        '[使用时] 目标燃烧与震颤每合计 6 层，每段伤害+1，至多+2。'
-        '[使用时] 获得 4 层呼吸法。'
-        $gainFocus
-        $clashLoss
-        '【I】 1d6'
-        $hitBurnTremor
-        '【II】 1d6'
-        '[命中时] 施加 2 层震颤。'
-        '【III】 1d6'
-        '消耗「望」时，本段基础伤害+2。'
-        '[命中时] 将震颤转为震颤·灼热。'
-        '[命中时] 引爆震颤 2 次。'
-    )
-    885127 = @(
-        '斗殴＋射击联合检定｜3 段'
-        '[使用时] 目标燃烧与震颤合计至少 6 层时，每段伤害+1。'
-        '[使用时] 获得 2 层呼吸法。'
-        '【I】 1d4'
-        '有弹时消耗 1 发加速弹。'
-        $hitTremor
-        $spentRoundBurn
-        '【II】 1d4'
-        '有弹时消耗 1 发加速弹。'
-        $hitTremor
-        $spentRoundBurn
-        '【III】 1d6'
-        '[命中时] 引爆震颤 1 次。'
-    )
-    885128 = @(
-        '斗殴＋敏捷联合检定｜4 段'
-        '[使用时] 目标燃烧与震颤每合计 6 层，每段伤害+1，至多+2。'
-        '[使用时] 获得 3 层呼吸法。'
-        $clashLoss
-        '【I】 1d4'
-        '有弹时消耗 1 发加速弹。'
-        '[命中时] 施加 1 层燃烧。'
-        '[命中时] 施加 2 层震颤。'
-        $spentRoundBurn
-        '【II】 1d4'
-        '有弹时消耗 1 发加速弹。'
-        '[命中时] 施加 1 层燃烧。'
-        '[命中时] 施加 2 层震颤。'
-        $spentRoundBurn
-        '【III】 1d6'
-        '有弹时消耗 1 发加速弹。'
-        $spentRoundBurn
-        '[命中时] 将震颤转为震颤·灼热。'
-        '【IV】 1d6'
-        '[命中时] 引爆震颤 2 次。'
-        '[暴击命中时] 额外引爆 2 次。'
-    )
-    885129 = @(
-        '斗殴检定，结果至少为成功｜5 段'
-        '自动锁定狩猎目标。此技能必中且无法取消。跳过所有对抗与闪避（含预知），队友无法代挡。'
-        '每段基础伤害为 1。预知眼不足 10 层时没有额外伤害骰。'
-        '预知眼达到 10 层掷 1d2，20 层掷 1d4，30 层掷 1d6。'
-        '[使用时] 目标燃烧与震颤每合计 6 层，每段伤害+1，至多+2。'
-        '[使用时] 目标的震颤与燃烧每合计1层，造成的伤害+10%，最高+100%。若目标有护甲，此增伤效果翻倍。'
-        '[使用时] 目标生命值不高于一半时，该段伤害翻倍。'
-        '[使用时] 获得 3 层呼吸法。'
-        $gainFocus
-        '[攻击后] 加速弹补至 10 发。'
-        '[攻击后] 移除目标的狩猎目标印记。'
-        '[击杀时] 下回合标记另一名敌人。'
-        '【I】 1＋预知眼伤害骰'
-        $hitBurnTremor
-        '【II】 1＋预知眼伤害骰'
-        $hitBurnTremor
-        '【III】 1＋预知眼伤害骰'
-        $hitBurnTremor
-        '【IV】 1＋预知眼伤害骰'
-        $hitBurnTremor
-        '[命中时] 将震颤转为震颤·灼热。'
-        '【V】 1＋预知眼伤害骰'
-        '消耗至多 5 发加速弹。'
-        '消耗「望」时，本段基础伤害+2。'
-        $hitBurnTremor
-        '[命中时] 引爆震颤 3 次。'
-        '[暴击命中时] 额外引爆 2 次。'
-    )
-}
 for ($index = 0; $index -lt $moves.Length; $index++) {
     $move = $moves[$index]
-    $rules = $skillRules[[int]$move.Id]
-    $description = (@($rules[0], '[使用时] 自身呼吸法达到 6 层时，每段伤害+1（最多+1）。') + $rules[1..($rules.Length - 1)]) -join "`n"
     $skill = Read-Table 'BattleSkill/3'
     $skill.Id = $move.Id
     $skill.Name = Text-Data $move.Name
     Set-ValennaSkillIcon $skill
-    $skill.Description = Text-Data $description
+    $skill.Description = Text-Data $ruleBook["BattleSkill/$($skill.Id)"].Zh
     $skill.EffectDesc = Text-Data ''
     $skill.ShowPriority = $moves.Length - $index
     $skill.IsMachiningSkill = $true
-    $skill.BuffsLink = @(if ($statusLinks.ContainsKey($move.Id)) { $statusLinks[$move.Id] })
+    $skill.BuffsLink = $ruleBook["BattleSkill/$($skill.Id)"].Links
     $skill.Terms = @()
     $skill.ShowCheck = @($traitCheck)
     $skill.HideInSkillSelectList = $false
@@ -604,7 +487,6 @@ for ($index = 0; $index -lt $moves.Length; $index++) {
     if ($move.Id -eq [ValennaBattle.StrikeProfiles]::ExecutionId) {
         $skill.CannotBeCancelled = $true
     }
-    if ($move.Id -in 885126,885129) { $skill.BuffsLink += [ValennaBattle.StrikeProfiles]::FocusId }
     $skill.UseWeaponSelectCount = $false
     $skill.NeedDice = $true
     $skill.IgnoreSelfDice = $false
@@ -636,20 +518,20 @@ for ($index = 0; $index -lt $moves.Length; $index++) {
 }
 
 foreach ($technique in @(
-    @{ Id = 885151; Name = '装填子弹、切换背景'; Description = '[使用时] 补满加速弹，切换战斗背景和音乐。'; Priority = 10000 },
-    @{ Id = 885152; Name = '预知'; Description = (@('使用预知闪避时，每层预知眼使本次检定成功区间额外+1，与预知眼本身的加成叠加。', '可以闪避投掷物品、法术及自身攻击被敌人成功闪避后受到的回击等原本不可闪避的攻击。成功时，避开自己受到的该次效果。', '这些特殊闪避不会触发[解兔]。成功闪避敌方一次普通攻击的全部段数后，仍可用[解兔]反击。', '[使用时] 补满加速弹，每行动轮限 1 次。', '[闪避成功时] 获得 1 层呼吸法，每行动轮最多 2 次。', '[闪避成功时] 恢复 1 点精神值，每场战斗最多 2 次。') -join "`n"); Priority = 9999 }
+    @{ Id = 885151; Name = '装填子弹、切换背景'; Priority = 10000 },
+    @{ Id = 885152; Name = '预知'; Priority = 9999 }
 )) {
     $skill = Read-Table 'BattleSkill/3'
     $skill.Id = $technique.Id
     $skill.Name = Text-Data $technique.Name
     Set-ValennaSkillIcon $skill
-    $skill.Description = Text-Data $technique.Description
+    $skill.Description = Text-Data $ruleBook["BattleSkill/$($skill.Id)"].Zh
     $skill.EffectDesc = Text-Data ''
     $skill.ShowPriority = $technique.Priority
     $skill.ActionType = 2
     $skill.SkillType = 2
     $skill.IsMachiningSkill = $true
-    $skill.BuffsLink = @(885137)
+    $skill.BuffsLink = $ruleBook["BattleSkill/$($skill.Id)"].Links
     $skill.Terms = @()
     $skill.ShowCheck = @()
     if ($skill.Id -eq 885151) {
@@ -817,11 +699,10 @@ Add-Table "Buff/$([ValennaBattle.StrikeProfiles]::FocusId)" 'BaseSheetData' ([or
 . (Join-Path $PSScriptRoot 'boss_data.ps1')
 . (Join-Path $mod 'tools/english.ps1')
 . (Join-Path $mod 'tools/vergilius_data.ps1')
-. (Join-Path $mod 'tools/format_rules.ps1')
-$ruleFormatting = Format-ValennaRules $tables
+$lexicon = Add-ValennaTableLocalization $tables
+$ruleFormatting = Format-ValennaRules $tables $lexicon $ruleBook
 Write-Output ("规则说明 {0} 条，已格式化 {1} 条，补齐状态链接 {2} 个" -f $ruleFormatting.RuleFields, $ruleFormatting.StyledFields, $ruleFormatting.BuffLinks)
 
-$lexicon = Add-ValennaTableLocalization $tables
 . (Join-Path $PSScriptRoot 'flavor.ps1')
 $localizationPath = Join-Path $mod 'resource/localization.json'
 $localizationBody = ($lexicon | ConvertTo-Json -Depth 4) + [Environment]::NewLine

@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$WikiRoot
 )
 
@@ -247,7 +247,9 @@ $partner.AI.CommonActions = @()
 . (Join-Path $PSScriptRoot 'guard_data.ps1')
 Stage-Table "PartnerData/$companionId" $partnerRecord
 
+. (Join-Path $PSScriptRoot 'format_rules.ps1')
 . (Join-Path $PSScriptRoot 'lucio_skill_text.ps1')
+$ruleBook = New-ValennaRuleBook
 $skillText = @(
     'Sword of Palermo', 'Vertical Slash', 'Hunter', 'Sezionatura di Cervo', 'Measure with the Blade', 'I Will Protect'
 )
@@ -274,7 +276,7 @@ for ($index = 0; $index -lt $definition.shows.Count; $index++) {
     if ($isGuard) { $skill.HideInSkillSelectList = $true }
     $textKey = "BattleSkill.$($show.id)"
     $skill.Name = Lucio-Text "$textKey.Name" $show.name $skillText[$index]
-    $rules = Get-LucioSkillRules $show
+    $rules = Get-LucioSkillRules $show $ruleBook
     $skill.Description = Lucio-Text "$textKey.Description" $rules.Zh $rules.En $true
     $skill.EffectDesc = Text-Data ''
     $skill.ShowPriority = 13 - $index
@@ -309,22 +311,16 @@ for ($index = 0; $index -lt $definition.shows.Count; $index++) {
     Stage-Table "BattleSkill/$($show.id)" $record
 }
 
-if (-not ('ValennaBattle.StrikeProfiles' -as [type])) {
-    Add-Type -Path (Join-Path $mod 'src/StrikeProfiles.cs')
-}
-. (Join-Path $PSScriptRoot 'format_rules.ps1')
-. (Join-Path $PSScriptRoot 'english.ps1')
-$null = Format-ValennaRules $tables
 $lexiconPath = Join-Path $mod 'resource/localization.json'
 $lexicon = Get-Content -LiteralPath $lexiconPath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
-foreach ($id in 885310..885313) { [void]$lexicon.Remove("valenna.lucio.Item.$id.Description") }
 foreach ($entry in $lucioWords.GetEnumerator()) {
     $word = $entry.Value
     $zh = $word.Field.InputText
-    $en = if ($word.Rules) { Format-ValennaEnglishRule $word.English } else { $word.English }
+    $en = $word.English
     $word.Field.InputText = $zh
     $lexicon[$entry.Key] = [ordered]@{ zh = $zh; en = $en }
 }
+$null = Format-ValennaRules $tables $lexicon $ruleBook
 foreach ($entry in $tables.GetEnumerator()) { Stage-Json $entry.Key $entry.Value }
 $stagedLexicon = Join-Path $stage 'localization.json'
 [IO.File]::WriteAllText($stagedLexicon, ($lexicon | ConvertTo-Json -Depth 7) + [Environment]::NewLine, $utf8)

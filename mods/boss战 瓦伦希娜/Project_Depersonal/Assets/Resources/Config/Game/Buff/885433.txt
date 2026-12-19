@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "valenna.Buff.885433.Des",
         "SheetKey": "",
-        "InputText": "⁣速度+50⁤，造成的⁣伤害+50%⁤。",
+        "InputText": "速度+50，造成的伤害+50%。",
         "Characteristic": null
       },
       "IconPathReference": {

@@ -45,14 +45,17 @@
         },
         "AudioTriggers": []
       },
-      "Battlefield": null,
+      "Battlefield": {
+        "DefaultBattleScene": "VALENNAHALL",
+        "OverrideBattleScenes": []
+      },
       "NodeKeys": [],
       "NpcKeys": [],
       "DoorKeys": [],
       "WayKeys": [],
       "PerformaceStatusKeys": [],
-      "DefaultBattleScene": "教堂",
-      "OverrideBattleScenes": null
+      "DefaultBattleScene": "VALENNAHALL",
+      "OverrideBattleScenes": []
     }
   },
   "Art": {

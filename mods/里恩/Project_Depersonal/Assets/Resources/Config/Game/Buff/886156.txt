@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "rien.partner.886156.Des",
         "SheetKey": "",
-        "InputText": "每种武器首次抽到时获得1层。至多9层，可跨战斗保留。\n<color=#55D8EF>[回合开始时]</color> 达到9层时解锁<color=#F9CA75>Furioso</color>。\n<color=#A8E96D>[攻击后]</color> 若使用<color=#F9CA75>Furioso</color>，清空所有层数并重置武器记录。\n<color=#B48559><i>「遵从神之旨意。」</i></color>",
+        "InputText": "至多9层，可跨战斗保留。每种武器首次抽到时获得1层。\n<color=#55D8EF>[回合开始时]</color> 达到9层时解锁Furioso系列技能。\n<color=#A8E96D>[攻击后]</color> 使用Furioso系列技能后，清空层数并重置武器记录。\n\n<color=#B48559><i>「遵从神之旨意。」</i></color>",
         "Characteristic": null
       },
       "IconPathReference": {

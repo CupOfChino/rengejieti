@@ -50,6 +50,7 @@ namespace ValennaBattle
             [JsonIgnore] public AudioClip Clip;
             [JsonIgnore] public AudioKind Kind;
             [JsonIgnore] public bool LucioVoice;
+            [JsonIgnore] public bool Played;
         }
 
         private enum AudioKind { Effect, Utterance, Dialogue }
@@ -105,12 +106,30 @@ namespace ValennaBattle
                 Preparing = true;
                 try
                 {
-                    while (Pending.Count > 0)
+                    // 每帧至多启动一次预读，所有已排技能的首帧台词优先。预读不抽随机数。
+                    var opening = new Queue<Cue>();
+                    var later = new Queue<Cue>();
+                    while (Pending.Count + opening.Count + later.Count > 0)
                     {
                         await new WaitForEndOfFrame();
                         if (!Active()) break;
-                        using var audio = new StrikeAudio();
-                        await audio.Load(Pending.Dequeue(), Active, null, warm: true);
+                        if (Pending.Count > 0)
+                        {
+                            int id = Pending.Dequeue();
+                            try
+                            {
+                                foreach (var cue in ReadCues(id, true))
+                                    (cue.at <= .0001f ? opening : later).Enqueue(cue);
+                            }
+                            catch (Exception ex) { ValennaPlugin.Instance.Warn($"预读音轨 {id} 失败 {ex.Message}"); }
+                        }
+                        if (opening.Count + later.Count == 0) continue;
+                        var next = (opening.Count > 0 ? opening : later).Dequeue();
+                        long stamp = File.GetLastWriteTimeUtc(next.file).Ticks;
+                        var key = (next.file, stamp, 1f);
+                        if (Find(key) != null) continue;
+                        var clip = await ReadClip(next.file, Time.realtimeSinceStartup + 1.5f, Active);
+                        if (clip != null && !Store(key, clip)) UnityEngine.Object.Destroy(clip);
                     }
                 }
                 catch (Exception error)
@@ -156,82 +175,94 @@ namespace ValennaBattle
         private readonly CancellationTokenSource _cancel = new CancellationTokenSource();
         private BattleRole _speaker;
         private int _skillId;
-        private int _next;
+        private bool _deerPending, _deerDialogue;
+        private float _firstFrame = -1f;
         private bool _disposed;
         private double _tailEndsAt;
 
-        internal async Task Load(int skillId, Func<bool> canAnimate, BattleRole speaker, bool warm = false)
+        private static List<Cue> ReadCues(int skillId, bool warm)
+        {
+            string resource = Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(ValennaPlugin.Instance.Info.Location)), "resource");
+            string configPath = Path.Combine(resource, "skill-audio", skillId + ".json");
+            var info = new FileInfo(configPath);
+            if (!info.Exists) return new List<Cue>();
+            if (info.Length > 256 * 1024) throw new InvalidDataException("音效配置过大");
+            Config config = JsonConvert.DeserializeObject<Config>(File.ReadAllText(configPath));
+            if (config?.cues == null) return new List<Cue>();
+
+            string soundRoot = Path.Combine(resource, "sound");
+            var subtitles = warm ? null : ReadSubtitleDefaults(resource);
+            var candidates = new List<Cue>();
+            foreach (Cue cue in config.cues.Take(64))
+            {
+                if (cue == null || !(cue.at >= 0f && cue.at <= 60f) ||
+                    !(cue.volume > 0f && cue.volume <= 100f)) continue;
+                string file = GetSoundPath(soundRoot, cue.file);
+                if (file == null) continue;
+                string relative = cue.file.Replace('\\', '/');
+                if (!warm)
+                {
+                    cue.Kind = Classify(relative, subtitles.TryGetValue(relative, out var line));
+                    cue.LucioVoice = cue.Kind != AudioKind.Effect && ValennaEventAudio.IsLucioRecording(relative);
+                    if (line != null) cue.subtitle = line.ForLanguage(cue.subtitle);
+                }
+                cue.file = file;
+                if (!(cue.speed >= 0.5f && cue.speed <= 2f)) cue.speed = 1f;
+                // 字幕和说话人始终按原始路径识别，只有解码使用保音调成品。
+                if (cue.speed != 1f)
+                {
+                    int rate = (int)Math.Round(cue.speed * 1000);
+                    string prepared = Math.Abs(cue.speed * 1000 - rate) < .001f
+                        ? GetSoundPath(soundRoot, $"预调速/{rate}/{relative}") : null;
+                    if (prepared != null) { cue.file = prepared; cue.speed = 1f; }
+                }
+                if (cue.group < 0 || cue.group > 32) cue.group = 0;
+                cue.subtitle = cue.subtitle?.Trim();
+                if (cue.subtitle?.Length > 240)
+                    cue.subtitle = cue.subtitle.Substring(0, char.IsHighSurrogate(cue.subtitle[239]) ? 239 : 240);
+                candidates.Add(cue);
+            }
+
+            return candidates;
+        }
+
+        internal async Task Load(int skillId, Func<bool> canAnimate, BattleRole speaker)
         {
             _speaker = speaker;
             _skillId = skillId;
             try
             {
-                string resource = Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(ValennaPlugin.Instance.Info.Location)), "resource");
-                string configPath = Path.Combine(resource, "skill-audio", skillId + ".json");
-                var info = new FileInfo(configPath);
-                if (!info.Exists) return;
-                if (info.Length > 256 * 1024) throw new InvalidDataException("音效配置过大");
-                Config config = JsonConvert.DeserializeObject<Config>(File.ReadAllText(configPath));
-                if (config?.cues == null) return;
-
-                string soundRoot = Path.Combine(resource, "sound");
                 var bank = GetBank();
-                var subtitles = warm ? null : ReadSubtitleDefaults(resource);
-                var candidates = new List<Cue>();
-                foreach (Cue cue in config.cues.Take(64))
-                {
-                    if (cue == null || !(cue.at >= 0f && cue.at <= 60f) ||
-                        !(cue.volume > 0f && cue.volume <= 100f)) continue;
-                    if (warm && cue.group > 0 && cue.group <= 32) continue;
-                    string file = GetSoundPath(soundRoot, cue.file);
-                    if (file == null) continue;
-                    string relative = cue.file.Replace('\\', '/');
-                    if (!warm)
-                    {
-                        cue.Kind = Classify(relative, subtitles.TryGetValue(relative, out var line));
-                        cue.LucioVoice = cue.Kind != AudioKind.Effect && ValennaEventAudio.IsLucioRecording(relative);
-                        if (line != null) cue.subtitle = line.ForLanguage(cue.subtitle);
-                    }
-                    cue.file = file;
-                    if (!(cue.speed >= 0.5f && cue.speed <= 2f)) cue.speed = 1f;
-                    if (cue.group < 0 || cue.group > 32) cue.group = 0;
-                    cue.subtitle = cue.subtitle?.Trim();
-                    if (cue.subtitle?.Length > 240)
-                        cue.subtitle = cue.subtitle.Substring(0, char.IsHighSurrogate(cue.subtitle[239]) ? 239 : 240);
-                    candidates.Add(cue);
-                }
-
+                var candidates = ReadCues(skillId, false);
+                // 先登记时点。每轨就绪即能被 Advance 播放，未抽中的候选始终没有 Clip。
+                _cues.AddRange(candidates.OrderBy(cue => cue.at));
+                _deerPending = skillId == 885126 && candidates.Any(c => c.group == 1);
                 const float loadTimeout = 1.5f;
                 float deadline = Time.realtimeSinceStartup + loadTimeout;
                 _cancel.CancelAfter(TimeSpan.FromSeconds(loadTimeout));
                 var sources = new Dictionary<string, Task<AudioClip>>(StringComparer.OrdinalIgnoreCase);
                 var variants = new Dictionary<(string, float), Task<AudioClip>>();
-                if (warm)
-                {
-                    // 排招和发牌时串行预备固定音轨，不占用战斗随机数，也不让选招等待。
-                    foreach (var cue in candidates)
-                    {
-                        if (!canAnimate() || Time.realtimeSinceStartup >= deadline) break;
-                        await Resolve(cue);
-                        await new WaitForEndOfFrame();
-                    }
-                    return;
-                }
                 var loading = new List<Task>();
                 foreach (var group in candidates.GroupBy(cue => cue.group))
                 {
-                    if (group.Key == 0)
-                        loading.AddRange(group.Select(Resolve));
-                    else
-                        loading.Add(PickPlayable(group.ToArray(), Resolve));
+                    if (group.Key == 0) loading.AddRange(group.Select(Resolve));
+                    else loading.Add(PickGroup(group.Key, group.ToArray()));
                 }
+                // 仅供显式等待的防御演出及异常回收，正常出招不会等待整组。
                 await Task.WhenAll(loading);
-                if (_disposed || !canAnimate()) return;
-                bool deerDialogue = skillId == 885126 && candidates.Any(cue =>
-                    cue.Clip != null && cue.group == 1 && cue.Kind == AudioKind.Dialogue);
-                // 新台词单独播。抽到原版语气词时保留原有的呼吸和发力声。
-                _cues.AddRange(candidates.Where(cue => cue.Clip != null &&
-                    !(deerDialogue && cue.group == 0 && cue.Kind == AudioKind.Utterance)).OrderBy(cue => cue.at));
+
+                async Task PickGroup(int number, Cue[] group)
+                {
+                    try { await PickPlayable(group, Resolve); }
+                    finally
+                    {
+                        if (skillId == 885126 && number == 1)
+                        {
+                            _deerDialogue = group.Any(c => c.Clip != null && c.Kind == AudioKind.Dialogue);
+                            _deerPending = false;
+                        }
+                    }
+                }
 
                 async Task Resolve(Cue cue)
                 {
@@ -404,11 +435,15 @@ namespace ValennaBattle
 
         internal void Advance(float time)
         {
-            while (!_disposed && _next < _cues.Count && _cues[_next].at <= time + 0.0001f)
+            if (_disposed) return;
+            if (_firstFrame < 0f) _firstFrame = Time.realtimeSinceStartup;
+            foreach (var cue in _cues)
             {
-                Cue cue = _cues[_next++];
+                if (cue.at > time + .0001f) break;
+                if (cue.Played || cue.Clip == null) continue;
+                if (cue.group == 0 && cue.Kind == AudioKind.Utterance && (_deerPending || _deerDialogue)) continue;
+                cue.Played = true;
                 AudioClip clip = cue.Clip;
-                if (clip == null) continue;
                 try
                 {
                     if (!PrefabSingleton<AudioManager>.HasInstance) continue;
@@ -421,6 +456,8 @@ namespace ValennaBattle
                     };
                     if (handle == 0) continue;
                     _playing.Add((manager, handle));
+                    if (cue.at == 0f && cue.Kind == AudioKind.Dialogue)
+                        ValennaPlugin.Instance.Report($"起手语音 {_skillId} 距动作首帧 {(Time.realtimeSinceStartup - _firstFrame) * 1000f:F0} ms");
                     // 给最后一个混音缓冲留出时间，再释放本次动作的播放句柄。
                     double endsAt = AudioSettings.dspTime + clip.length;
                     _tailEndsAt = Math.Max(_tailEndsAt, endsAt + 0.05);

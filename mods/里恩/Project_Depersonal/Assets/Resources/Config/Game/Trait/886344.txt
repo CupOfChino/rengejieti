@@ -16,12 +16,12 @@
       "Localization_Des": {
         "TarKey": "rien.partner.roof.886344.desc",
         "SheetKey": "",
-        "InputText": "<color=#55D8EF>[回合结束时]</color> 根据[[buff:886154]]<color=#79DFFF>指令加护</color>层数或剩余体力解放。\n3层或体力不高于95%时获得[[buff:886163]]<color=#79DFFF>解放I</color>。\n6层或体力不高于85%时获得[[buff:886164]]<color=#79DFFF>解放II</color>。\n9层或体力不高于75%时获得[[buff:886165]]<color=#79DFFF>解放III</color>。\n第1、4回合结束时至少达到I、II阶段。\n因体力或回合数强制解放时补足加护，每补1层，下回合获得10层[[buff:97264019]]<color=#CBB1DD>业</color>。\n<color=#B48559><i>「只要遵从指令前进，封闭的东西自然就会被解开。」</i></color>",
+        "InputText": "<color=#55D8EF>[回合结束时]</color> 第1阶段达到条件时直接解放至对应阶段。\n[[buff:886163]]<color=#79DFFF>解放I</color>　[[buff:886154]]<color=#79DFFF>指令加护</color>达到3层、生命值不高于95%或第1回合结束。\n[[buff:886164]]<color=#79DFFF>解放II</color>　[[buff:886154]]<color=#79DFFF>指令加护</color>达到6层、生命值不高于85%或第4回合结束。\n[[buff:886165]]<color=#79DFFF>解放III</color>　[[buff:886154]]<color=#79DFFF>指令加护</color>达到9层或生命值不高于75%。\n因生命值或回合数解放时补足加护，下回合按补足的层数每层获得10层[[buff:97264019]]<color=#CBB1DD>业</color>。\n\n<color=#B48559><i>「只要遵从指令前进，封闭的东西自然就会被解开。」</i></color>",
         "Characteristic": null
       },
       "BuffsLink": [
-        886154,
         886163,
+        886154,
         886164,
         886165,
         97264019

@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "rien.partner.886153.Des",
         "SheetKey": "",
-        "InputText": "攻击属于食指的敌人时，伤害骰-1d2。受到来自食指敌人的伤害+10%。\n<color=#79CAD7>[对抗时]</color> 若对方属于食指，自身判定成功区间-10。\n<color=#55D8EF>[回合结束时]</color> 移除。",
+        "InputText": "攻击食指成员时，每段伤害骰点数-1d2。受到来自食指成员的伤害+10%。\n<color=#79CAD7>[对抗时]</color> 与食指成员对抗时，自身检定成功区间-10。\n<color=#55D8EF>[回合结束时]</color> 移除。",
         "Characteristic": null
       },
       "IconPathReference": {

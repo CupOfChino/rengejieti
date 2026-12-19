@@ -10,7 +10,7 @@ def table(folder,key,mod=root):
 def count(folder,expected):
  assert {int(p.stem) for p in (root/cfg/folder).glob('886*.txt')}==set(expected),folder
 for folder,keys in [('Item',range(886111,886120)),('Buff',[i for i in range(886151,886170) if i not in (886155,886159,886160,886161,886162)]+list(range(886171,886180))),('Trait',range(886141,886150)),('BattleSkill',range(886121,886134)),('MythicalItem',[886111])]:
- extra={'Item':[886361,886362,886364],'MythicalItem':[886361],'Buff':[886180,*range(886310,886320),*range(886350,886354),886356,886357],'Trait':[*range(886340,886350),886354,886355,886363],'BattleSkill':[886134,*range(886321,886334)]}
+ extra={'Item':[886361,886362,886364,886365],'MythicalItem':[886361],'Buff':[886180,*range(886310,886320),*range(886350,886354),886356,886357],'Trait':[*range(886340,886350),886354,886355,886363],'BattleSkill':[886134,*range(886321,886334)]}
  count(folder,[*keys,*extra.get(folder,[])])
 profile=read(root/'resource/伙伴.json')
 assert profile['text']['profession'][0]=='神谕代行者'
@@ -34,7 +34,9 @@ for lang in ('zh','en'):
  assert not any(re.match(r'^\s*[·•-]',line) for line in lines),lang
  assert len(lines)==5 and '1/4' in lines[1] and '1/3' in lines[2],lang
 texts='\n'.join(json.dumps(read(f),ensure_ascii=False) for mod in [root,bus] for f in (mod/cfg).rglob('*.txt'))
-assert not set(map(int,re.findall(r'\[\[buff:(\d+)\]\]',texts)))-registered-{103,104}
+assert not set(map(int,re.findall(r'\[\[buff:(\d+)\]\]',texts)))-registered-{101,103,104,128}
+from verify_text import verify as verify_text
+verify_text()
 for i,roman in enumerate(['I','II','III','IV']):
  b=table('Buff',886166+i)
  assert b['Name']['InputText']=='指令【终端】'+roman
@@ -88,7 +90,7 @@ assert heart['Localization_Name']['InputText']=='心——里恩'
 assert heart['BuffsLink']==[886152,886158] and heart['CreateEvent'] is None and heart['WakeEvent'] is None
 assert all(word in heart['Localization_Des']['InputText'] for word in ('[获得时]','[战斗开始时]','灼烧着的伤口','[攻击后]','首次','Furioso','[战斗结束时]'))
 assert {'食指','神谕代行者'}<=set(table('PartnerData',886101)['CustomTags'])
-assert all(w in table('Buff',886153)['Des']['InputText'] for w in ('伤害骰-1d2','受到来自食指敌人的伤害+10%。','[对抗时]','若对方属于食指','自身判定成功区间-10'))
+assert all(w in table('Buff',886153)['Des']['InputText'] for w in ('每段伤害骰点数-1d2','受到来自食指成员的伤害+10%。','[对抗时]','与食指成员对抗时','自身检定成功区间-10'))
 heart_buff=table('Buff',886158)
 assert heart_buff['MaxLayer']==1
 heart_desc=re.sub(r'\[\[buff:\d+\]\]|<[^>]+>', '', heart_buff['Des']['InputText'])
@@ -130,17 +132,17 @@ assert '[[buff:' not in effect and all(k in effect for k in ('斗殴+10','最大
 assert len(effect.splitlines())<=6 and all(len(re.sub(r'<[^>]+>','',line))<=17 for line in effect.splitlines())
 print(f'通过 9 项特质、{len(all_ids)} 种状态链接、心的获得提示、假面锁定、头身槽、原文配色和神话投影检查。')
 oracle=table('Trait',886144)['Localization_Des']['InputText']
-assert all(w in oracle for w in ('闪避成功','等权抽取1种','向攻击者发动1段攻击','与目标的闪避独立对抗','未命中也计入'))
-assert all(w in table('Buff',886179)['Des']['InputText'] for w in ('攻击骰照常投掷','至少成功','目标仍可闪避','必定暴击'))
+assert all(w in oracle for w in ('闪避成功','等概率抽取1种','向攻击者发动1段攻击','每段独立抽取武器','抽取权重+15%','未命中也计入'))
+assert all(w in table('Buff',886179)['Des']['InputText'] for w in ('[检定时]','至少成功','目标仍可闪避','必定暴击'))
 wound=re.sub('<[^>]+>|\\[\\[buff:\\d+\\]\\]','',table('Buff',886152)['Des']['InputText'])
 assert '获得6层攻击等级提升和6层防御等级降低' in wound and '所有伤害-40%' in wound
-assert '自身速度不会低于200' in table('Buff',886157)['Des']['InputText']
+assert '自身速度不低于200' in table('Buff',886157)['Des']['InputText']
 icons=set()
 for n in range(12):
  s=table('BattleSkill',886121+n)
  icons.add(s['BattleSkillIconReference']['Key'])
  desc=s['Description']['InputText']
- assert all(w in desc for w in ('与目标的闪避独立对抗','胜利才投伤害骰' if n<9 else '命中后投伤害骰','继续下一段')),n
+ assert not any(w in desc for w in ('独立对抗','投伤害骰','继续下一段','抽取权重','暗骰')),n
  assert s['NeedDice'] and not any(s[k] for k in ('NeedDamage','UseWeaponAttackEffectType','UseWeaponDiceConfig','UseCustomAttackEffectType','IgnoreSelfDice','IgnoreTargetDice')),n
  assert s['DiceType']==s['DiceCheckType']==1 and s['ActionType']==1,n
  attack,dodge=(s['DiceConfig'][side+'DiceData'] for side in ('Self','Target'))
@@ -148,25 +150,28 @@ for n in range(12):
  assert (dodge['CheckType'],dodge['ExtraAttr'],dodge['TargetType'],dodge['TargetResult'])==(3,118,1,4),n
  # 同一段的不同条件与效果单列，分行后不能重画硬币。
  plain=re.sub('<[^>]*>','',desc)
- assert all(row.count('。')<=1 and row.count('时]')<=1 for row in plain.splitlines()),n
+ assert all(row.count('。')<=1 and row.count('时]')<=1 for row in plain[plain.index('[[stage:'):].splitlines()),n
  if n<9:
     assert '仍然命中' not in plain
-    assert plain.count('[攻击前]')==2 and plain.count('[使用时]')==(3 if n>=6 else 2)
+    pct=(10,15,25)[n//3]
+    assert plain.count('[攻击前]')==1 and plain.count('[使用时]')==(2 if n>=6 else 1)
+    assert f'本段伤害+{pct}%，否则本段伤害-{pct}%' in plain
     assert plain.count('[[stage:')==n//3+2
     second=plain.split('[[stage:II]]')[1].split('[[stage:')[0]
     assert second.count('[命中时]')==2,n
  if n>=9:
     assert '首段锁定' in plain and '首段必定命中' not in plain and '其余各段' in plain
-    assert plain.count('[攻击后]')==4 and plain.count('[使用时]')==2
+    assert plain.count('[攻击后]')==1 and plain.count('[使用时]')==2
+    assert '燃烧、流血、束缚和易损各3层' in re.sub(r'\[\[buff:\d+\]\]','',plain)
     assert s['MaxSelectCount']==1 and s['TargetSelectDatas'][0]['TargetType']==3
     assert not re.search(r'(?m)^\s*[-－]',plain) and '全体敌人' in plain
-    assert '每回合限装备1次' in plain
-    assert '[对抗失败] 仍然命中，本段造成的伤害-80%' in plain.split('[[stage:IX]]')[1]
+    assert '每回合至多装备1次' in plain
+    assert '[对抗失败] 仍然命中，本段伤害-80%' in plain.split('[[stage:IX]]')[1]
     assert '大成功' not in plain and '困难成功' not in plain
 counter=table('BattleSkill',886133)
 assert counter['ActionType']==2 and counter['TargetSelectDatas'][0]['TargetType']==1 and not counter['NeedDice']
 assert counter['ShowCheck'][0]['SelfTraitFilter']['TraitFilter'][0]['TraitId']==886141
-assert all(w in counter['Description']['InputText'] for w in ('反击','允许重复','-80%','-5%','-10%','[下令战斗时]','[[buff:97264005]]','10层','3层','无法与「处置」对抗','不消耗反击次数','与目标的闪避独立对抗'))
+assert all(w in counter['Description']['InputText'] for w in ('反击','允许重复','-80%','-5%','-10%','[下令战斗时]','[[buff:97264005]]','10层','3层','无法对抗的必中攻击','不消耗反击次数','以斗殴代替闪避'))
 icons.add(counter['BattleSkillIconReference']['Key'])
 assert len(icons)==13
 # 1347 戴面具，1348 摘面具。特别防止共用动作目录中的背身上抡被旧工程覆盖。

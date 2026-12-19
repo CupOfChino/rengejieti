@@ -150,7 +150,7 @@ async function poll() {
       list=info.presets;
       controls.preset.replaceChildren(...list.map(p=>option(p.label,p.id)));
       controls.preset.value=settings.preset;
-      notice(installed?'可读取已打开的游戏，也可以从这里启动。':'未找到本机测试插件。');
+      notice(installed?'可读取已打开的游戏，也可以从这里启动。':'未找到「可视化攻击目标」3801731500。请在工程设置中开启素材库扫描，并在游戏中启用插件。');
       fillFields();
     }
     const reply=info.reply;

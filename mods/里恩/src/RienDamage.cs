@@ -219,7 +219,7 @@ namespace RienPartner
             static void Prefix(BattleRole __instance,BattleRole __0,ref int __1,DamageData __2,DamageAdditionalData __3,out (DamageAdditionalData hit,bool marked) __state){
                 // 原生死亡清理可能在 OnHit 返回 Task 前移除标记，先记下受击时的状态。
                 bool marked=BattleHelper.IsInBattle&&__0!=null&&Alive(__instance)&&__0.IsAlly!=__instance.IsAlly&&
-                    Layers(__instance,Mark)>0&&Wears(__0,Terminal);
+                    Layers(__instance,Mark)>0&&(Wears(__0,Terminal)||Wears(__0,RoofTerminal));
                 __state=(ActiveHit.Value,marked);ActiveHit.Value=__3;
                 if(!Spent(__instance,__2,__3))__1=Incoming(__1,__0,__instance,true);
                 if(Dot.Value==__instance)__1=Math.Min(1,Math.Max(0,Hp(__instance)-1));

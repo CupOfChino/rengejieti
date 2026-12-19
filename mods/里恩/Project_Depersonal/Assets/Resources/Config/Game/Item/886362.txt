@@ -20,7 +20,7 @@
       "ItemEffectDes": {
         "TarKey": "rien.partner.886362.ItemEffectDes",
         "SheetKey": "",
-        "InputText": "神话装备。不可缴械或出售。\n<color=#55D8EF>[装备时]</color> 斗殴+10，最大生命值+5。\n<color=#FFA15E>[攻击前]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，造成的伤害+2.5%（至多+25%）。\n<color=#EE827B>[受到攻击时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与攻击者[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，受到的伤害-5%（至多-50%）。\n<color=#8CD6EB>[被闪避时]</color> 不触发普通闪避反击。预知的「解兔」仍可发动。\n其他角色仅可装备在「其他」栏。\n<color=#EBC556>[里恩专属]</color> 仅里恩可以将其作为双手武器装备。\n<color=#55D8EF>[战斗开始时]</color> 对所有敌人施加5层[[buff:97264016]]<color=#68ADFF>沉沦</color>，所有友方获得5层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#A8E96D>[攻击命中时]</color> 对目标施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>，自身获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。两项每回合各至多3层，不计开场效果。",
+        "InputText": "<color=#EBC556>[里恩专属]</color> 可作为双手武器装备。\n神话装备。不可缴械或出售。其他角色仅可装备在「其他」栏。\n<color=#55D8EF>[装备时]</color> 斗殴+10，最大生命值+5。\n<color=#55D8EF>[战斗开始时]</color> 向全体敌人施加5层[[buff:97264016]]<color=#68ADFF>沉沦</color>，全体友方获得5层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#FFA15E>[攻击前]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，造成的伤害+2.5%（至多+25%）。\n<color=#EE827B>[被闪避时]</color> 不触发普通闪避反击。\n<color=#EE827B>[受到攻击时]</color> 友方持有者的[[buff:97264010]]<color=#EBC556>呼吸法</color>与攻击者的[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，受到的伤害-5%（至多-50%）。\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>，自身获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>（每回合各至多3层）。",
         "Characteristic": null
       },
       "IconPathReference": {
@@ -51,8 +51,8 @@
       "ItemDynamicAffixList": [],
       "IsBindCharacter": false,
       "BuffsLink": [
-        97264010,
-        97264016
+        97264016,
+        97264010
       ],
       "Terms": [],
       "ConfigData": [],
@@ -138,7 +138,7 @@
         "OverrideDesc": {
           "TarKey": "rien.partner.886362.ItemEffectDes",
           "SheetKey": "",
-          "InputText": "神话装备。不可缴械或出售。\n<color=#55D8EF>[装备时]</color> 斗殴+10，最大生命值+5。\n<color=#FFA15E>[攻击前]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，造成的伤害+2.5%（至多+25%）。\n<color=#EE827B>[受到攻击时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与攻击者[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，受到的伤害-5%（至多-50%）。\n<color=#8CD6EB>[被闪避时]</color> 不触发普通闪避反击。预知的「解兔」仍可发动。\n其他角色仅可装备在「其他」栏。\n<color=#EBC556>[里恩专属]</color> 仅里恩可以将其作为双手武器装备。\n<color=#55D8EF>[战斗开始时]</color> 对所有敌人施加5层[[buff:97264016]]<color=#68ADFF>沉沦</color>，所有友方获得5层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#A8E96D>[攻击命中时]</color> 对目标施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>，自身获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。两项每回合各至多3层，不计开场效果。",
+          "InputText": "<color=#EBC556>[里恩专属]</color> 可作为双手武器装备。\n神话装备。不可缴械或出售。其他角色仅可装备在「其他」栏。\n<color=#55D8EF>[装备时]</color> 斗殴+10，最大生命值+5。\n<color=#55D8EF>[战斗开始时]</color> 向全体敌人施加5层[[buff:97264016]]<color=#68ADFF>沉沦</color>，全体友方获得5层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#FFA15E>[攻击前]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，造成的伤害+2.5%（至多+25%）。\n<color=#EE827B>[被闪避时]</color> 不触发普通闪避反击。\n<color=#EE827B>[受到攻击时]</color> 友方持有者的[[buff:97264010]]<color=#EBC556>呼吸法</color>与攻击者的[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计1层，受到的伤害-5%（至多-50%）。\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>，自身获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>（每回合各至多3层）。",
           "Characteristic": null
         },
         "Arrts": [

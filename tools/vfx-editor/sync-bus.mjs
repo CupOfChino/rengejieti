@@ -19,7 +19,7 @@ if (!script || !script.includes('function drawLayer(') || !script.includes('func
 new Script(script);
 const full = ['Agent自查指南.md','animation.mjs','app.mjs','audio.mjs','author.mjs','bridge.mjs','catalog.mjs',
   'check-scene.mjs','index.html','live.html','live.mjs','lucio-preview.mjs','lucio-projects.mjs',
-  'reviews.mjs','scene.mjs','server.mjs','skill-projects.mjs','style.css','zip.mjs','../打开特效编辑器.cmd'];
+  'reviews.mjs','scene.mjs','server.mjs','setup.mjs','setup-ui.mjs','skill-projects.mjs','style.css','zip.mjs','../打开特效编辑器.cmd'];
 const unknown=fs.readdirSync(root).filter(f=>/\.(mjs|css|html)$/.test(f)&&!full.includes(f)&&![template,'sync-bus.mjs'].includes(f));
 if(unknown.length)throw Error('请先核对并登记新模块 '+unknown.join('、'));
 const keys = [template,...full];

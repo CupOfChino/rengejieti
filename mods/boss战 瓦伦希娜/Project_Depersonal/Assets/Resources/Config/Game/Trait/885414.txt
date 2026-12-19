@@ -16,7 +16,7 @@
       "Localization_Des": {
         "TarKey": "valenna.Trait.885414.Localization_Des",
         "SheetKey": "",
-        "InputText": "<color=#55D8EF>[使用时]</color> 消耗相当于最大生命值⁣3%⁤的<color=#E76160>鲜血屏障</color>。不足时扣除差额的生命值，最低保留⁣1点⁤。\n<color=#A8E96D>[命中时]</color> 恢复造成的生命值伤害的⁣10%⁤。",
+        "InputText": "<color=#55D8EF>[使用时]</color> 消耗相当于生命值上限3%的[[buff:885431]]<color=#E76160>鲜血屏障</color>。不足时以生命值补足差额（生命值不低于1点）。\n<color=#A8E96D>[命中时]</color> 恢复相当于目标实际损失生命值10%的生命值。",
         "Characteristic": null
       },
       "BuffsLink": [

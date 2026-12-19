@@ -12,9 +12,9 @@
         "Characteristic": null
       },
       "ItemDes": {
-        "TarKey": "",
+        "TarKey": "rien.partner.886116.ItemDes",
         "SheetKey": "",
-        "InputText": "",
+        "InputText": "<color=#B48559><i>从撬锁针到修钟表的小钳子，一应俱全。他曾经很擅长用这些替家里修东西。</i></color>",
         "Characteristic": null
       },
       "ItemEffectDes": {
@@ -41,7 +41,9 @@
       "IsCantDisboard": false,
       "DesignTag": 1,
       "TagList": [],
-      "ItemAttrValue": [],
+      "ItemAttrValue": [
+        6
+      ],
       "MythicalId": 0,
       "ItemType": 3,
       "ItemStaticAffixList": [],

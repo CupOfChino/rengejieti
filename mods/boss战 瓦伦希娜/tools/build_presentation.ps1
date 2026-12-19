@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$GameTables = 'E:/SteamLibrary/steamapps/common/Depersonalization/Depersonalization-Release_Data/StreamingAssets/Game',
     [string]$PortraitPath,
     [string]$SpriteSource,
@@ -637,7 +637,7 @@ foreach ($group in ([ordered]@{ '1001' = 'HeadIcon'; '1004' = 'ItemIcon'; '1005'
             [ordered]@{ Key = $_.BaseName; Path = $path.Substring(0, $path.Length - 4); Ext = '.png' }
         })
 }
-foreach ($resourceType in '1009', '1013', '1019') {
+foreach ($resourceType in '1009', '1013', '1019', '1021') {
     $resourceMap[$resourceType] = @([ordered]@{ Key = 'valenna_thumb_hall'; Path = $hallArt; Ext = '.png' })
 }
 $mapEnvelope = [ordered]@{

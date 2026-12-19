@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "rien.partner.886175.Des",
         "SheetKey": "",
-        "InputText": "锤子｜力量＋斗殴联合检定｜1d4\n<color=#A8E96D>[命中时]</color> 使目标的混乱值前移5点。\n<color=#B48559><i>「虽然单纯，但是切实。不像手斧那样不上不下。可以切实地用于击碎。」</i></color>",
+        "InputText": "锤子｜力量＋斗殴联合检定｜1d4\n<color=#A8E96D>[命中时]</color> 使目标的混乱值前移5点。\n\n<color=#B48559><i>「虽然单纯，但是切实。不像手斧那样不上不下。可以切实地用于击碎。」</i></color>",
         "Characteristic": null
       },
       "IconPathReference": {

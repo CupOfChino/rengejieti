@@ -48,22 +48,26 @@ async function receive(request) {
   catch { throw invalid('参数格式无效'); }
 }
 
+export async function previewPlugin(workshop) {
+  for(const root of workshop){
+    const mod=path.join(root,'3801731500');
+    const has=file=>fs.stat(path.join(mod,file)).then(s=>s.isFile(),()=>false);
+    if(await has('Bus/BusEnable.AttackTargetVisualizer.dll') && await has('Bus/AttackTargetVisualizer.dll.bytes'))
+      return {mod,kind:'工坊版'};
+    if(await has('plugins/AttackTargetVisualizer.dll'))return {mod,kind:'旧版'};
+  }
+  return null;
+}
+
 export async function previewBridge(paths) {
   const session = randomBytes(16).toString('hex');
-  let mailbox;
+  const plugin=await previewPlugin(paths.workshop);
+  const mailbox=plugin && path.join(plugin.mod,'temp','VfxEditorBridge');
   let command = null;
   let revision = 0;
   let serial = Promise.resolve();
   let touchedAt = 0;
 
-  for (const root of paths.workshop) {
-    const mod = path.join(root,'3801731500');
-    const plugin = await fs.stat(path.join(mod,'plugins','AttackTargetVisualizer.dll')).catch(()=>null);
-    if (plugin?.isFile()) {
-      mailbox = path.join(mod,'temp','VfxEditorBridge');
-      break;
-    }
-  }
   const json = (res,data,code=200) => {
     res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});
     res.end(JSON.stringify(data));
@@ -110,7 +114,7 @@ export async function previewBridge(paths) {
         json(response,{installed:!!mailbox,revision:command?.revision??0, reply:await readReply(),
           presets:[...presets].map(([id,label])=>({id,label}))});
       } else if (route.pathname === '/live/command' && request.method === 'POST') {
-        if (!mailbox) { json(response,{error:'找不到本机的「可视化攻击目标」测试插件'},409); return; }
+        if (!mailbox) { json(response,{error:'请开启素材库扫描并启用「可视化攻击目标」3801731500'},409); return; }
         const body = buildCommand(await receive(request));
         json(response,await enqueue(()=>putCommand(body)));
       } else if (route.pathname === '/live/frame' && request.method === 'GET') {

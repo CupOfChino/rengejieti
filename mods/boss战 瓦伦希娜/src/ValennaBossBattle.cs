@@ -70,6 +70,7 @@ namespace ValennaBattle
             internal BattleRole OpeningOpponent, FatherSlotRecipient;
             internal int LucioBonusAtJoin, FatherBonusSlots;
             internal bool Joining;
+            internal bool Finishing;
 #if DEP_CURRENT
             internal BattleNpcRole ArrivingBoss;
 #endif
@@ -341,7 +342,11 @@ namespace ValennaBattle
                 ValennaEventAudio.PlayBossEntrance(role, alone: true);
             }
             await ValennaPrescience.InstallEye(role);
-            if (encounter?.Lucio == null) ValennaBattleScene.Play();
+            if (encounter?.Lucio == null)
+            {
+                if (encounter != null) ValennaBattleScene.PlayFullMusic();
+                else ValennaBattleScene.Play();
+            }
             if (encounter != null)
             {
                 await GrantReceptionSupport(encounter);

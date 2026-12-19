@@ -1,4 +1,4 @@
-function Lucio-Attr([string]$Field, [int]$Type, [string]$Amount) {
+﻿function Lucio-Attr([string]$Field, [int]$Type, [string]$Amount) {
     $attr = (Read-Table 'Item/885111').Data.value.EquipmentConfigData.Arrts[0]
     foreach ($key in 'RoleAttr','RoleSkill','RoleExAttr') {
         $attr[$key].Type = 0
@@ -108,20 +108,25 @@ $burst = '[引爆时] 下回合获得2层攻击等级提升，每回合最多触
 $burstEn = '[On Burst] Gain 2 Offense Level Up stacks next turn, up to 3 times per turn.'
 $gearSpecs = @(
     @{ Id = 885310; Template = 885111; Name = '巴勒莫剑'; En = 'Palermo Sword'; Key = 'lucio_sword_icon';
+        Lore = '剑脊上留着无数次被硬生生格开、又被勒令重练的磕痕。'; LoreEn = 'Its spine bears countless nicks from being batted aside and ordered to start the drill again.';
         Stats = @((Lucio-Attr 'RoleSkill' 101 '5'),(Lucio-Attr 'RoleExAttr' 112 '1')); Links = @(885132,885333);
         Text = ('[装备时] 斗殴+5，护甲+1。', '[命中时] 对目标施加1层震颤，每回合限2次。', $burst -join "`n");
         RuleEn = "[While Equipped] Brawl +5, Armor +1.`n[On Hit] Inflict 1 Tremor stack, up to twice per turn.`n$burstEn" },
     @{ Id = 885311; Template = 885113; Name = '切斩刀'; En = 'Slashing Blade'; Key = 'lucio_cutlass_icon';
+        Lore = '拇指子辈的副刀，用于切实的切斩目标。'; LoreEn = 'The off-hand blade of a Thumb apprentice, built for cutting targets down cleanly.';
         Stats = @((Lucio-Attr 'RoleAttr' 1 '5')); Links = @(885132,885333);
         Text = ('[装备时] 力量+5。','[攻击时] 目标每有1层震颤，对其造成的伤害+2%，上限20%。', $burst -join "`n");
         RuleEn = "[While Equipped] Strength +5.`n[On Attack] Deal 2% more damage per Tremor stack on the enemy, up to 20%.`n$burstEn" },
     @{ Id = 885312; Template = 885116; Name = '胸章——拇指'; En = 'Thumb Badge'; Key = 'lucio_badge_icon';
+        Lore = '拇指的阶级徽章。'; LoreEn = 'A rank badge of the Thumb.';
         Stats = @((Lucio-Attr 'RoleSkill' 403 '5')); Links = @(); Text = '[装备时] 最大生命值+4，交涉+5。';
         RuleEn = '[While Equipped] Maximum HP +4, Persuasion +5.' },
     @{ Id = 885313; Template = 885116; Name = '红领带'; En = 'Red Tie'; Key = 'lucio_tie_icon';
+        Lore = '系得一丝不苟的红领带。'; LoreEn = 'A neatly knotted red tie.';
         Stats = @((Lucio-Attr 'RoleExAttr' 112 '1'),(Lucio-Attr 'RoleSkill' 403 '5')); Links = @(); Text = '[装备时] 护甲+1，交涉+5。';
         RuleEn = '[While Equipped] Armor +1, Persuasion +5.' },
     @{ Id = 885316; Template = 885116; Name = '骰子'; En = 'Die'; Key = 'partner_die_icon';
+        Lore = '决定你的命运。'; LoreEn = 'Decide your fate.';
         Stats = @(); Links = @(); Text = '[装备时] 伙伴瓦伦希娜或卢西奥使用完整的攻击技能组。卸下后恢复抽取攻击技能。';
         RuleEn = '[While Equipped] Valencina or Lucio can choose from their full attack skill list. Unequip to resume drawing attack skills.' }
 )
@@ -132,11 +137,12 @@ foreach ($spec in $gearSpecs) {
     $item.UniqueKey = $spec.Key -replace '_icon$',''
     $key = "Item.$($spec.Id)"
     $item.ItemName = Lucio-Text "$key.Name" $spec.Name $spec.En
-    $item.ItemDes = Text-Data ''
+    $item.ItemDes = Lucio-Text "$key.ItemDes" $spec.Lore $spec.LoreEn
     $item.ItemEffectDes = Lucio-Text "$key.Effects" $spec.Text $spec.RuleEn $true
     $item.IconPath = "UI/Textures/Icon/Item/$($spec.Key)"
     $item.IconPathReference = Ref 1004 $spec.Key
     $item.BuffsLink = $spec.Links
+    $item.ItemAttrValue = @(6)
     $item.Terms = @()
     $gear = $item.EquipmentConfigData
     $gear.Arrts = $spec.Stats
@@ -144,6 +150,7 @@ foreach ($spec in $gearSpecs) {
         $gear.Damage.Value = '1D8'
         $gear.Damage.DB_Bonus = 0
         $gear.Damage.AddAttrs = @()
+        if ($spec.Id -eq 885311) { $gear.WeaponTypes = @(1, 2) }
     }
     if ($spec.Id -ne 885312) { $gear.InfoDatas = @() }
     $line = if ($spec.Id -le 885311) { "武器面板伤害1D8。`n" + $spec.Text } else { $spec.Text }

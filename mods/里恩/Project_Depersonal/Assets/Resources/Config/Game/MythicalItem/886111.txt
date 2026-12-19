@@ -15,7 +15,7 @@
       "Index": 886111,
       "ItemId": 886111,
       "Localization_Name": {
-        "TarKey": "",
+        "TarKey": "rien.partner.886111.Name",
         "SheetKey": "",
         "InputText": "神谕终端-双蛇杖",
         "Characteristic": null
@@ -29,7 +29,7 @@
       "Localization_Effct": {
         "TarKey": "rien.partner.886111.MythEffect",
         "SheetKey": "",
-        "InputText": "斗殴+10，最大生命值+5。\n自身<color=#EBC556FF>呼吸法</color>与对方<color=#68ADFFFF>沉沦</color>每合计1层，\n增伤2.5%，至多25%。\n减伤5%，至多50%。\n被闪避时不触发普通反击。\n里恩不可卸下，他人装「其他」栏。",
+        "InputText": "斗殴+10，最大生命值+5。\n自身<color=#EBC556>呼吸法</color>与对方<color=#68ADFF>沉沦</color>每合计1层，\n增伤2.5%，至多25%。\n减伤5%，至多50%。\n被闪避时不触发普通反击。\n里恩不可卸下，他人装「其他」栏。",
         "Characteristic": null
       },
       "TriggerEven": {

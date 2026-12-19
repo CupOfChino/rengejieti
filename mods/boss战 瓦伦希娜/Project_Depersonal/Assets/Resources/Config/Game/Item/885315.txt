@@ -12,15 +12,15 @@
         "Characteristic": null
       },
       "ItemDes": {
-        "TarKey": "",
+        "TarKey": "valenna.lucio.Item.885315.ItemDes",
         "SheetKey": "",
-        "InputText": "",
+        "InputText": "给「教材」的剑术范本。",
         "Characteristic": null
       },
       "ItemEffectDes": {
         "TarKey": "valenna.lucio.Item.885315.Effects",
         "SheetKey": "",
-        "InputText": "所有对抗获得⁣1颗奖励骰⁤。对抗成功时，恢复⁣1点精神值⁤。\n每⁣2点⁤斗殴，使自身受到的所有⁣伤害-1%⁤，最多⁣50%⁤。优先于<color=#AAC4D2>护甲</color>等减伤结算，对法术和持续伤害同样生效。",
+        "InputText": "<color=#55D8EF>[装备时]</color> 每2点斗殴使受到的所有伤害-1%（至多-50%）。减伤先于<color=#AAC4D2>护甲</color>生效，也适用于法术和持续伤害。\n<color=#79CAD7>[对抗时]</color> 获得1颗奖励骰。\n<color=#A8E96D>[对抗胜利]</color> 恢复1点理智值。",
         "Characteristic": null
       },
       "IconPathReference": {
@@ -68,7 +68,7 @@
         "OverrideDesc": {
           "TarKey": "valenna.lucio.Item.885315.Equipment",
           "SheetKey": "",
-          "InputText": "所有对抗获得⁣1颗奖励骰⁤。对抗成功时，恢复⁣1点精神值⁤。\n每⁣2点⁤斗殴，使自身受到的所有⁣伤害-1%⁤，最多⁣50%⁤。优先于<color=#AAC4D2>护甲</color>等减伤结算，对法术和持续伤害同样生效。",
+          "InputText": "<color=#55D8EF>[装备时]</color> 每2点斗殴使受到的所有伤害-1%（至多-50%）。减伤先于<color=#AAC4D2>护甲</color>生效，也适用于法术和持续伤害。\n<color=#79CAD7>[对抗时]</color> 获得1颗奖励骰。\n<color=#A8E96D>[对抗胜利]</color> 恢复1点理智值。",
           "Characteristic": null
         },
         "Arrts": [],

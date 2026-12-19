@@ -16,6 +16,7 @@ internal static class BuildCallSites
     const string Hooks = "BusCombat.Gameplay.CallSites";
     const string DamageStep = "System.Void CoreHelper/<CalculationDamage>d__478::MoveNext()";
     const string DamageStep88 = "System.Void CoreHelper/<CalculationDamage>d__479::MoveNext()";
+    const string DamageStep154 = "System.Void CoreHelper/<CalculationDamage>d__480::MoveNext()";
 
     // 从仓库源文件定位允许的输出范围。拒绝已有目录、链接、目录联接和备用数据流。
     static string NewDirectory(string destination, [CallerFilePath] string source = "")
@@ -111,8 +112,9 @@ internal static class BuildCallSites
         foreach (string expected in Extra[module.Name])
         {
             // 编译器为状态机生成的编号会随热更改变，仍须核对完整 MoveNext 签名与两个角色字段。
-            string signature = expected == DamageStep && module.GetType("CoreHelper/<CalculationDamage>d__479") != null
-                ? DamageStep88 : expected;
+            string signature = expected != DamageStep ? expected
+                : module.GetType("CoreHelper/<CalculationDamage>d__480") != null ? DamageStep154
+                : module.GetType("CoreHelper/<CalculationDamage>d__479") != null ? DamageStep88 : expected;
             if (traits338 && signature.Contains("<CheckCrazyTraitState>"))
                 signature = signature.Replace("337_0", "338_0");
             string owner = signature[(signature.IndexOf(' ') + 1)..signature.IndexOf("::", StringComparison.Ordinal)];
@@ -269,7 +271,7 @@ internal static class BuildCallSites
             m.CallingConvention != MethodCallingConvention.Default) return "无普通托管方法体";
         if (m.HasGenericParameters || m.DeclaringType.HasGenericParameters)
             return "泛型或值类型声明";
-        if (m.DeclaringType.IsValueType && (m.Module.Name != Runtime || (m.FullName != DamageStep && m.FullName != DamageStep88) ||
+        if (m.DeclaringType.IsValueType && (m.Module.Name != Runtime || (m.FullName != DamageStep && m.FullName != DamageStep88 && m.FullName != DamageStep154) ||
             m.IsStatic || !new[] { "source", "target" }.All(name => m.DeclaringType.Fields.Any(f =>
                 !f.IsStatic && f.Name == name && f.FieldType.FullName == "Game.BattleRole"))))
             return "不支持此值类型或伤害结算字段已变化";

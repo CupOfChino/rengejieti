@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "valenna.Buff.885204.Des",
         "SheetKey": "",
-        "InputText": "<color=#AAC4D2>护甲</color>⁣+1⁤。\n<color=#55D8EF>[瓦伦希娜登场时]</color> 单人获得⁣300层⁤。\n直接接待中，双人每人⁣200层⁤，三人每人⁣150层⁤。\n层数大于0时，扣除相应层数代替扣除生命值。\n<color=#55D8EF>[回合开始时]</color> 恢复⁣5层⁤。\n<color=#A8E96D>[命中时]</color> 下回合对目标施加⁣1层<color=#8CD6EB>束缚</color>⁤。\n\n<color=#B48559><i>虽然维吉尔不在，但是维吉尔还是给你套上了一次性的盾</i></color>",
+        "InputText": "<color=#AAC4D2>护甲</color>+1。每层可代替1点生命值承受伤害（至多300层）。\n<color=#55D8EF>[战斗开始时]</color> 队员为1名、2名、3名及以上时，每人分别获得300层、200层、150层（不含召唤物）。\n<color=#55D8EF>[回合开始时]</color> 恢复5层。\n<color=#A8E96D>[命中时]</color> 下回合对目标施加1层[[buff:97264008]]<color=#8CD6EB>束缚</color>。\n\n<color=#B48559><i>虽然维吉尔不在，但是维吉尔还是给你套上了一次性的盾</i></color>",
         "Characteristic": null
       },
       "IconPathReference": {

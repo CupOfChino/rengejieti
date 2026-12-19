@@ -16,7 +16,7 @@
       "Localization_Des": {
         "TarKey": "rien.partner.roof.886347.desc",
         "SheetKey": "",
-        "InputText": "速度高于里恩且不是[[buff:886153]]<color=#62B9FF>食指的指令对象</color>时，每个攻击行动可引走1个普通攻击槽。\n单体攻击可点亮起的行动槽指定拆火。同槽速度快者优先，同速先选者优先。\n点里恩则从左往右分配剩余槽，良秀优先，其余按速度降序。\n被<color=#FFDE2D>「女儿」</color>锁定时，良秀无法拦截其他攻击。群攻不能指定槽。",
+        "InputText": "速度高于里恩且未被指定为[[buff:886153]]<color=#62B9FF>食指的指令对象</color>时，每次攻击可使里恩的1个普通攻击改以自身为目标。\n单体攻击可指定行动槽，群攻无法指定。同槽速度快者优先，同速时先选者优先。\n被<color=#FFDE2D>「女儿，还记得吗？这一招应该只有你能接下了」</color>锁定时，良秀无法拦截其他攻击。",
         "Characteristic": null
       },
       "BuffsLink": [

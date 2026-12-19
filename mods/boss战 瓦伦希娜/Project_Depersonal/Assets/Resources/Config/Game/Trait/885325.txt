@@ -16,11 +16,10 @@
       "Localization_Des": {
         "TarKey": "valenna.lucio.Trait.885325.Description",
         "SheetKey": "",
-        "InputText": "⁣意志-10⁤。\n<color=#A8E96D>[攻击后]</color> 友方瓦伦希娜攻击后，立即对同一目标使用⁣1次⁤「巴勒莫之剑」，每回合限⁣1次⁤。\n「解鹿」攻击结束后获得⁣1层<color=#EBC556>逐渐完备的教材</color>⁤，每击杀一个目标再获得⁣1层⁤。",
+        "InputText": "意志-10。\n<color=#A8E96D>[攻击后]</color> 友方瓦伦希娜攻击后，立即对同一目标使用「巴勒莫之剑」（每回合至多1次）。\n<color=#A8E96D>[攻击后]</color> 「解鹿」结束时获得1层[[buff:885334]]<color=#EBC556>逐渐完备的教材</color>，每击杀1名敌人额外获得1层。",
         "Characteristic": null
       },
       "BuffsLink": [
-        885331,
         885334
       ],
       "Terms": [],

@@ -12,9 +12,9 @@
         "Characteristic": null
       },
       "ItemDes": {
-        "TarKey": "",
+        "TarKey": "rien.partner.886114.ItemDes",
         "SheetKey": "",
-        "InputText": "",
+        "InputText": "<color=#B48559><i>剪裁考究的黑色西装，内衬织入了高密度防割纤维。样式莫名眼熟。</i></color>",
         "Characteristic": null
       },
       "ItemEffectDes": {
@@ -41,7 +41,9 @@
       "IsCantDisboard": false,
       "DesignTag": 1,
       "TagList": [],
-      "ItemAttrValue": [],
+      "ItemAttrValue": [
+        6
+      ],
       "MythicalId": 0,
       "ItemType": 3,
       "ItemStaticAffixList": [],

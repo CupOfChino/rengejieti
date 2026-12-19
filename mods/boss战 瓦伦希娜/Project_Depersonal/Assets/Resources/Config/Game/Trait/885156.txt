@@ -16,12 +16,12 @@
       "Localization_Des": {
         "TarKey": "valenna.Trait.885156.Localization_Des",
         "SheetKey": "",
-        "InputText": "<color=#55D8EF>战斗中进行对抗时</color>，获得⁣1层<color=#77D1DC>加速的未来</color>⁤。\n<color=#EE827B>对抗失败时</color>，移除所有层数。\n<color=#8CD6EB>预知眼</color>未过热时可获得层数，单独闪避成功也可获得⁣1层⁤。\n每层使所有检定的⁣成功区间+2⁤，对抗时每层额外⁣+3⁤。\n\n<color=#B48559><i>「每一次相互碰撞，这把剑就越灼热，并将我所预见的未来的到达不断加速。」</i></color>",
+        "InputText": "[[buff:885135]]<color=#8CD6EB>预知眼</color>未过热时，可积累[[buff:885138]]<color=#77D1DC>加速的未来</color>（至多5层）。\n<color=#79CAD7>[对抗时]</color> 获得1层[[buff:885138]]<color=#77D1DC>加速的未来</color>。\n<color=#EE827B>[对抗失败]</color> 移除全部[[buff:885138]]<color=#77D1DC>加速的未来</color>。\n<color=#A8E96D>[闪避成功时]</color> 若本次闪避未参与对抗，获得1层[[buff:885138]]<color=#77D1DC>加速的未来</color>。\n\n<color=#B48559><i>「每一次相互碰撞，这把剑就越灼热，并将我所预见的未来的到达不断加速。」</i></color>",
         "Characteristic": null
       },
       "BuffsLink": [
-        885138,
-        885135
+        885135,
+        885138
       ],
       "Terms": [],
       "CreateEvent": null,

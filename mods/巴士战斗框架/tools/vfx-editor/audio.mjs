@@ -257,6 +257,7 @@ export function audioTrack({byId,currentTime,preciseTime,onEdit:notifyEdit,onJum
     skillStatus.textContent=apply?'正在保存…':'正在载入…';
     try{
       const request=apply?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cues})}:undefined;
+      if(apply && skill.dataset.session)request.headers['X-Editor-Session']=skill.dataset.session;
       const response=await fetch('/skill-audio/'+skill.value,request);
       const data=await response.json();
       if(!response.ok)throw new Error(data.error);

@@ -505,6 +505,10 @@ function openProject(data){
 }
 
 const legacySkills=!byId('sound-skill').dataset.author;
+if(!legacySkills){
+  const {setupDialog}=await import('./setup-ui.mjs');
+  setupDialog(()=>dirty);
+}
 const previewSkill=byId('preview-skill'),showSkill=byId('show-skill');
 byId('lucio-group').onchange=event=>{
   if(project.lucio?.formation)project.lucio.previewGroup=lucioGroupLayout(event.target.value);

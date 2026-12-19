@@ -37,7 +37,8 @@ $files=foreach($line in Get-Content "$Pc/runtime.txt"){
     if((Get-FileHash "$code/$name").Hash -ne $source){throw "游戏版本不匹配 $name"}
     "game|$name|$source"
 }
-if($files.Count -ne 5){throw '热更清单异常'}
+# 4.0.1 代码 154 起热更多出 Project.ModPatcher.Runtime 与 Mono.Cecil 两个库，全部记入 Catalog。
+if($files.Count -lt 5){throw '热更清单异常'}
 foreach($file in 'rules.bytes','applied.tsv','bind.tsv','transformed.tsv','transforms.tsv'){
     Copy-Item -LiteralPath "$Rules/$file" -Destination $bus
     $files+="bus|$file|"+(Get-FileHash -LiteralPath "$bus/$file").Hash

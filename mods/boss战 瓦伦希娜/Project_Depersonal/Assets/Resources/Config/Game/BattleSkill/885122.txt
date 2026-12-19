@@ -16,7 +16,7 @@
       "Description": {
         "TarKey": "valenna.BattleSkill.885122.Description",
         "SheetKey": "",
-        "InputText": "近身挑斩后顺势回斩。 命中⁣2次⁤，每次基础伤害1。",
+        "InputText": "近身挑斩后回斩｜2段\n[[stage:I]] 1\n[[stage:II]] 1",
         "Characteristic": null
       },
       "EffectDesc": {
@@ -36,12 +36,7 @@
       "CannotBeCancelled": false,
       "HideInSkillSelectList": true,
       "CanShowInUnselectSkillList": true,
-      "BuffsLink": [
-        885133,
-        885134,
-        885135,
-        885136
-      ],
+      "BuffsLink": [],
       "Terms": [],
       "UseCustomIcon": false,
       "BattleSkillIcon": "",

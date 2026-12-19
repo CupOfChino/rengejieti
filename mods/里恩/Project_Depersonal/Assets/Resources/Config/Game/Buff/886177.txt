@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "rien.partner.886177.Des",
         "SheetKey": "",
-        "InputText": "长枪｜斗殴检定｜1d8\n<color=#FFA15E>[攻击前]</color> 伤害+10%。\n<color=#A8E96D>[命中时]</color> 移除目标2点<color=#AAC4D2>护甲</color>。\n<color=#B48559><i>「是中奖般的武器。这把长枪还有自我加速功能，可以从远处将墙和阻挡者全部贯穿，并将目标穿透。」</i></color>",
+        "InputText": "长枪｜斗殴检定｜1d8\n<color=#FFA15E>[攻击前]</color> 本段伤害+10%。\n<color=#A8E96D>[命中时]</color> 移除目标2点<color=#AAC4D2>护甲</color>。\n\n<color=#B48559><i>「是中奖般的武器。这把长枪还有自我加速功能，可以从远处将墙和阻挡者全部贯穿，并将目标穿透。」</i></color>",
         "Characteristic": null
       },
       "IconPathReference": {

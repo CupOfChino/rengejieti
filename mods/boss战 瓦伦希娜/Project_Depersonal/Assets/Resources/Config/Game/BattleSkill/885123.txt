@@ -16,7 +16,7 @@
       "Description": {
         "TarKey": "valenna.BattleSkill.885123.Description",
         "SheetKey": "",
-        "InputText": "交叉双斩后，以枪刃闪光收招。 命中⁣3次⁤，每次基础伤害1。",
+        "InputText": "交叉双斩后以枪刃收招｜3段\n[[stage:I]] 1\n[[stage:II]] 1\n[[stage:III]] 1",
         "Characteristic": null
       },
       "EffectDesc": {
@@ -36,12 +36,7 @@
       "CannotBeCancelled": false,
       "HideInSkillSelectList": true,
       "CanShowInUnselectSkillList": true,
-      "BuffsLink": [
-        885137,
-        885138,
-        885139,
-        885140
-      ],
+      "BuffsLink": [],
       "Terms": [],
       "UseCustomIcon": false,
       "BattleSkillIcon": "",

@@ -63,8 +63,10 @@ namespace RienPartner
                     front.flipX=back.flipX=flip;
                     front.color=back.color=new Color(1,1,1,opacity);
                     front.transform.rotation=back.transform.rotation=ScreenRotation();
-                    front.sortingOrder=body.sortingOrder+1;
-                    back.sortingOrder=body.sortingOrder-1;
+                    // 两层都在人物层级之外，按阵位最外层的排序组夹住人物。
+                    var depth=Depth(body);
+                    Sort(front,depth,1);
+                    Sort(back,depth,-1);
                     front.transform.position=back.transform.position=foot;
                     front.transform.localScale=back.transform.localScale=Vector3.one*(h*Zoom);
                 }

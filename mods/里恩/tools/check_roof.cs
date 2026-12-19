@@ -12,6 +12,17 @@ namespace RienPartner
             }
             Check(Rules.CounterDamage(10)==2&&Rules.CounterDamage(25)==5&&Rules.CounterDamage(0)==0,"对抗失败仍反击且减伤80%");
             Check(RoofRules.HermesCap(1)==8&&RoofRules.HermesCap(2)==8&&RoofRules.HermesCap(3)==9,"代行封顶");
+            int waiting=0;
+            Check(Rules.PartnerCharge(ref waiting,8,false)==(false,false)&&waiting==1,"伙伴摘面未满，计数1");
+            Check(Rules.PartnerCharge(ref waiting,9,false)==(false,true)&&waiting==0,"自然攒满提前获得成瘾，计数归零");
+            Check(Rules.PartnerCharge(ref waiting,0,false)==(false,false)&&waiting==1,"开大后不沿用摘面时的保底进度");
+            Check(Rules.PartnerCharge(ref waiting,5,false)==(false,false)&&waiting==2,"无大招连续计数2");
+            Check(Rules.PartnerCharge(ref waiting,8,false)==(true,true)&&waiting==0,"连续第三回合补满并获得成瘾");
+            for(int i=0;i<6;i++)
+                Check(Rules.PartnerCharge(ref waiting,9,true)==(false,false)&&waiting==0,"留牌不重复获得成瘾和业");
+            Check(Rules.PartnerCharge(ref waiting,0,false)==(false,false)&&waiting==1,"留牌后出手，从下一轮重新计数");
+            waiting=2;
+            Check(Rules.PartnerCharge(ref waiting,9,false)==(false,true)&&waiting==0,"第三回合自然满层只发一次奖励");
             Check(RoofRules.DuelDamage(11,1)==1&&RoofRules.DuelDamage(11,999)==1,"恰好到 10 与溢出伤害");
             Check(RoofRules.DuelDamage(10,999)==0&&RoofRules.DuelDamage(240,5)==5,"锁血不影响此前的伤害");
             Check(!RoofRules.DuelDue(false,10,-1,1)&&!RoofRules.DuelDue(true,11,-1,7),"只在二阶段终局触发");

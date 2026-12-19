@@ -24,7 +24,7 @@ namespace RienPartner
     internal static partial class Rien
     {
         internal const int Staff=886111, Mask=886112, Terminal=886113, Suit=886114, Shield=886115, Tool=886116, Die=886117, Limit=886118;
-        internal const int LostOracle=886361,OracleHand=886362,Reunion=886363,RoofSuit=886364;
+        internal const int LostOracle=886361,OracleHand=886362,Reunion=886363,RoofSuit=886364,RoofTerminal=886365;
         internal const int First=886121, Replica=886130, Last=886132, Counter=886133, Father=886141, Oracle=886144;
         internal const int Concealed=886151, Wound=886152, Mark=886153, Blessing=886154, Karma=B.KarmaId, Hermes=886156,
             Addiction=886157, Heart=886158, Strong=B.StrongId, Sinking=B.SinkingId, Vulnerable=B.VulnerableId, Shin=B.ShinId, Unlock=886163, Order=886166;
@@ -238,12 +238,16 @@ namespace RienPartner
                 RetireLegacyTraits(d);
                 for(int id=Father;id<=Father+5;id++)if(!Has(x,id))await TraitHelper.AddTrait(d,id,false,false,false,false);
                 if(d.BattleSkills!=null&&!d.BattleSkills.Exists(k=>k.Id==Counter))
+                {
 #if DEP_CURRENT
-                    // 886133 是伙伴配置自带的技能。沿用 FreshBattleSkill 的空来源，避免大厅刷新时写入剧本记录。
-                    await d.AddBattleSkill(Counter,false,new List<string>());
+                    // 4.0.1 只在 BattleSkills 为空时调用 FreshBattleSkill。进本前先补 886133 会让它跳过
+                    // 整张技能表，只剩一张 ActionType=技能的技能，攻击菜单因此为空。
+                    // 该技能已在伙伴配置的 CharacterSkillList 中，等 4.0.1 初始化后再兜底。
+                    if(d.BattleSkills.Count>0)await d.AddBattleSkill(Counter,false,new List<string>());
 #else
                     await x.AddBattleSkill(Counter,false,"rien.counter");
 #endif
+                }
                 if(!Has(x,886149))await TraitHelper.AddTrait(d,886149,false,false,false,false);
                 d.RoleMythicalItemDatas??=new List<MythicalGradeData>();
                 var grade=d.RoleMythicalItemDatas.Find(o=>o?.Grade==EMythicalItemPriceGrade.First);

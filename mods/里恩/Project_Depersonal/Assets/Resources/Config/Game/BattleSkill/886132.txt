@@ -16,7 +16,7 @@
       "Description": {
         "TarKey": "rien.partner.886132.Description",
         "SheetKey": "",
-        "InputText": "<color=#F9CA75>广域乱射｜9段｜全体敌人</color>\n首段锁定[[buff:886153]]<color=#62B9FF>食指的指令对象</color>，其余各段从范围内随机选择1名敌人。\n出招时确定各段目标并掷完对抗骰，每名敌人只展示首次对抗。\n若某段目标已阵亡，轮到该段时另选存活敌人并暗骰对抗。\n每回合限装备1次。\n每段以抽到的武器与目标的闪避独立对抗，命中后投伤害骰。\n失败仍计入抽取次数，继续下一段。\n前8段从9种武器中等权抽取，可以重复。\n<color=#79DFFF>[指令的印记]</color> 造成的伤害+10%。\n<color=#55D8EF>[战斗开始时]</color> 本回合无法获得[[buff:886156]]<color=#79DFFF>代行【赫尔墨斯】</color>。\n<color=#A8E96D>[命中时]</color> 随机触发以下一种效果。\n对目标施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n自身获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#8CD6EB>[使用前]</color> 理智值不为0且未陷入精神衰竭时，消耗9点理智值，生成3层[[buff:97264018]]<color=#F9CA75>望</color>。\n生成[[buff:97264018]]<color=#F9CA75>望</color>后，对抗时获得3颗奖励骰。\n生成[[buff:97264018]]<color=#F9CA75>望</color>后，武器伤害骰+3。\n<color=#79CAD7>[对抗时]</color> 对抗成功区间+30。\n每20层[[buff:97264019]]<color=#CBB1DD>业</color>使该加成减少3点。\n<color=#55D8EF>[使用时]</color> 获得9层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#55D8EF>[使用时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与目标[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计6层，武器伤害骰+1（至多+3）。\n<color=#A8E96D>[攻击后]</color> 下回合对范围内所有敌人施加3层[[buff:104]]<color=#F35D50>燃烧</color>。\n<color=#A8E96D>[攻击后]</color> 下回合对范围内所有敌人施加3层[[buff:103]]<color=#E76160>流血</color>。\n<color=#A8E96D>[攻击后]</color> 下回合对范围内所有敌人施加3层[[buff:97264008]]<color=#8CD6EB>束缚</color>。\n<color=#A8E96D>[攻击后]</color> 下回合对范围内所有敌人施加3层[[buff:97264017]]<color=#EE827B>易损</color>。\n[[stage:IX]]　固定抽取镰刀。\n<color=#EE827B>[对抗失败]</color> 仍然命中，本段造成的伤害-80%。\n<color=#A8E96D>[命中时]</color> 额外施加3层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 伤害+180%。",
+        "InputText": "<color=#F9CA75>广域乱射｜9段｜全体敌人</color>\n首段锁定[[buff:886153]]<color=#62B9FF>食指的指令对象</color>，其余各段随机攻击1名敌人。目标阵亡时重新选取。\n前8段各从9种武器中等概率抽取1种，允许重复。\n每回合至多装备1次。\n<color=#79DFFF>[指令的印记]</color> 本技能造成的伤害+10%。\n<color=#55D8EF>[使用前]</color> 理智值大于0且未陷入精神衰竭或崩溃时，消耗9点理智值，获得3层[[buff:97264018]]<color=#F9CA75>望</color>（对抗时获得3颗奖励骰，每段伤害骰点数+3）。\n<color=#79CAD7>[对抗时]</color> 成功区间+30，每20层[[buff:97264019]]<color=#CBB1DD>业</color>使加成减少3点（至多减少15点）。\n<color=#55D8EF>[使用时]</color> 获得9层[[buff:97264010]]<color=#EBC556>呼吸法</color>，本回合无法获得[[buff:886156]]<color=#79DFFF>代行【赫尔墨斯】</color>。\n<color=#55D8EF>[使用时]</color> 自身[[buff:97264010]]<color=#EBC556>呼吸法</color>与首个目标的[[buff:97264016]]<color=#68ADFF>沉沦</color>每合计6层，每段伤害骰点数+1（至多+3）。\n<color=#A8E96D>[命中时]</color> 随机施加1层[[buff:97264016]]<color=#68ADFF>沉沦</color>或获得1层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#A8E96D>[攻击后]</color> 下回合对全体敌人施加[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>、[[buff:97264008]]<color=#8CD6EB>束缚</color>和[[buff:97264017]]<color=#EE827B>易损</color>各3层。\n[[stage:IX]]　固定抽取镰刀。\n<color=#EE827B>[对抗失败]</color> 仍然命中，本段伤害-80%。\n<color=#A8E96D>[命中时]</color> 额外施加3层[[buff:97264016]]<color=#68ADFF>沉沦</color>。\n<color=#B3F26E>[暴击命中时]</color> 本段伤害+180%。",
         "Characteristic": null
       },
       "EffectDesc": {
@@ -38,11 +38,11 @@
       "CanShowInUnselectSkillList": true,
       "BuffsLink": [
         886153,
-        886156,
-        97264016,
-        97264010,
         97264018,
         97264019,
+        97264010,
+        886156,
+        97264016,
         104,
         103,
         97264008,

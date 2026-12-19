@@ -11,6 +11,7 @@ namespace ValennaBattle
     internal static partial class ValennaBossBattle
     {
         private const string HalfHealthKey = "valenna.reception.hardfight";
+        private const string FinalLockKey = "valenna.reception.lastbreath";
         private static readonly int[][] Disciple = {
             new[] { 885304, 885302, 885305 }, new[] { 885303, 885303, 885305 },
             new[] { 885302, 885302, 885305 }, new[] { 885303, 885302, 885301 }
@@ -291,6 +292,18 @@ namespace ValennaBattle
                 state.SlotTargets.Clear();
                 if (state.Joined)
                 {
+                    if (state.Finishing)
+                    {
+                        __result = Task.CompletedTask;
+                        return false;
+                    }
+                    if (FinaleDue(__instance, state))
+                    {
+                        ValennaPlugin.Instance.Report("终局：瓦伦希娜生命降至 1，回合结束后进入片尾。");
+                        state.Finishing = true;
+                        __result = FinishReception(__instance, state);
+                        return false;
+                    }
                     if (state.Fallen && !state.HuntActive && __instance.Round >= state.HuntRound &&
                         !__instance.IsFightOver && IsActiveFoe(state.Boss))
                         ValennaEventAudio.PlayTransition(true, () => state.Boss);
@@ -309,6 +322,43 @@ namespace ValennaBattle
                 state.Joining = true;
                 __result = state.JoinTask = JoinAndPrepare(__instance, state);
                 return false;
+            }
+
+            private static bool FinaleDue(BattleFightContent fight, Encounter state) =>
+                !state.Classic && state.Fallen && IsCurrent(fight, state) &&
+                fight.CurrentResult == EFightResult.None && IsActiveFoe(state.Boss) &&
+                state.Boss.Data.GetRoleExtraAttrValue(ERoleExtraAttribute.CurrentHp) <= 1;
+
+            private static async Task FinishReception(BattleFightContent fight, Encounter state)
+            {
+                try
+                {
+#if DEP_CURRENT
+                    BattleFightContent.ServerSetBattleCurrentPhase(fight.Key, EFightPhase.ResultStage);
+                    BattleFightContent.ServerSetBattleCurrentResult(fight.Key, EFightResult.HeroWin);
+#else
+                    fight.CurrentPhase = EFightPhase.ResultStage;
+                    fight.CurrentResult = EFightResult.HeroWin;
+#endif
+                    await fight.CheckFightOver();
+#if DEP_CURRENT
+                    var record = BattleHelper.Record;
+                    if (fight.IsFightOver && fight.CurrentResult == EFightResult.HeroWin &&
+                        !BattleHelper.GameOptionIsBreak && record != null &&
+                        ValennaRuntime.ModuleKey(record) == ValennaBossEncounter.ModuleKey)
+                    {
+                        ValennaPlugin.Instance.Report("终局片尾前移到退出战斗前。");
+                        ValennaBossEncounter.MarkFinalePlayed(record);
+                        await ReceptionCinema.Show("finale",
+                            () => ReferenceEquals(BattleHelper.Record, record));
+                    }
+#endif
+                }
+                catch (Exception error)
+                {
+                    state.Finishing = false;
+                    ValennaPlugin.Instance.Warn($"拇指父辈终局触发失败：{error}");
+                }
             }
 
             private static bool IsCurrent(BattleFightContent fight, Encounter state) =>
@@ -427,6 +477,11 @@ namespace ValennaBattle
 #endif
                 state.Boss = boss;
                 state.Joined = true;
+#if DEP_CURRENT
+                if (!state.Classic) await boss.Data.AddHpBottomLimit(1, FinalLockKey);
+#else
+                if (!state.Classic) boss.Data.AddHpBottomLimit(1);
+#endif
                 CaptureFatherSlots(fight, state, atEntry: true);
                 ValennaReceptionMusic.Join(fight);
 #if DEP_CURRENT

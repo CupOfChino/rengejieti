@@ -12,15 +12,15 @@
         "Characteristic": null
       },
       "ItemDes": {
-        "TarKey": "",
+        "TarKey": "rien.partner.886114.ItemDes",
         "SheetKey": "",
-        "InputText": "",
+        "InputText": "<color=#B48559><i>剪裁考究的黑色西装，内衬织入了高密度防割纤维。样式莫名眼熟。</i></color>",
         "Characteristic": null
       },
       "ItemEffectDes": {
         "TarKey": "rien.partner.886364.ItemEffectDes",
         "SheetKey": "",
-        "InputText": "<color=#55D8EF>[战斗开始时]</color> 本场战斗中，其他伤害计算完成后，受到的伤害-5%。\n若此时伤害<color=#F9CA75>≥10</color>，改为-20%。与反击槽的减伤相加。",
+        "InputText": "<color=#55D8EF>[战斗开始时]</color> 本场战斗受到的伤害-5%，单次伤害不低于10点时改为-20%（与反击槽减伤叠加）。",
         "Characteristic": null
       },
       "IconPathReference": {
@@ -41,7 +41,9 @@
       "IsCantDisboard": true,
       "DesignTag": 1,
       "TagList": [],
-      "ItemAttrValue": [],
+      "ItemAttrValue": [
+        6
+      ],
       "MythicalId": 0,
       "ItemType": 3,
       "ItemStaticAffixList": [],
@@ -65,7 +67,7 @@
         "OverrideDesc": {
           "TarKey": "rien.partner.886364.ItemEffectDes",
           "SheetKey": "",
-          "InputText": "<color=#55D8EF>[战斗开始时]</color> 本场战斗中，其他伤害计算完成后，受到的伤害-5%。\n若此时伤害<color=#F9CA75>≥10</color>，改为-20%。与反击槽的减伤相加。",
+          "InputText": "<color=#55D8EF>[战斗开始时]</color> 本场战斗受到的伤害-5%，单次伤害不低于10点时改为-20%（与反击槽减伤叠加）。",
           "Characteristic": null
         },
         "Arrts": [],

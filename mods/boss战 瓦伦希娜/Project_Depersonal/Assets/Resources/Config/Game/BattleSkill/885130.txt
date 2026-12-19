@@ -16,7 +16,7 @@
       "Description": {
         "TarKey": "valenna.BattleSkill.885130.Description",
         "SheetKey": "",
-        "InputText": "准备预知。完整闪避敌方一次攻击行动后，对攻击者发动一次<color=#FFA15E>解兔</color>。",
+        "InputText": "<color=#A8E96D>[闪避成功时]</color> 若闪避了本次攻击的所有段，以「解兔」反击。",
         "Characteristic": null
       },
       "EffectDesc": {
@@ -36,9 +36,7 @@
       "CannotBeCancelled": false,
       "HideInSkillSelectList": true,
       "CanShowInUnselectSkillList": true,
-      "BuffsLink": [
-        885135
-      ],
+      "BuffsLink": [],
       "Terms": [],
       "UseCustomIcon": false,
       "BattleSkillIcon": "",

@@ -116,11 +116,13 @@ def build(dest,parts,partner,read,save,text,root):
     register(sources/'ryoshu.png','BuffIcon','rien_ryoshu',1007)
     buff=read(dest/'Game/Buff/886153.txt')
     buff['Data']['value'].update(Id=SEAT,Name=text('良秀位','seat.name','Ryōshū'),
-        Des=text('<color=#FF5353>良秀位死亡，接待失败</color>\n良秀使用了调查员的人格卡进行了投影......\n'
-                          '<color=#B48559><i>人格对应着镜中世界下罪人们所属不同势力的可能性，但丁从引擎中抽取人格卡和E.G.O并装备在终端上，进入战斗时，被插入凹槽的人格卡和E.G.O就会反映到罪人们身上。提取的范围为罪人们从过去到未来的3年之内，但这一范围会在瓦尔普吉斯之夜发生时变为10年。说不定范围还会扩大到比这更大的区间。</i></color>',
+        Des=text('<color=#FF5353>良秀位死亡时，接待失败。</color>\n\n'
+                          '<color=#B48559><i>良秀使用了调查员的人格卡进行了投影......\n'
+                          '人格对应着镜中世界下罪人们所属不同势力的可能性，但丁从引擎中抽取人格卡和E.G.O并装备在终端上，进入战斗时，被插入凹槽的人格卡和E.G.O就会反映到罪人们身上。提取的范围为罪人们从过去到未来的3年之内，但这一范围会在瓦尔普吉斯之夜发生时变为10年。说不定范围还会扩大到比这更大的区间。</i></color>',
                           'seat.desc',
-                          '<color=#FF5353>If the Investigator in Ryōshū’s place dies, the reception fails.</color>\nRyōshū projected herself using the Investigator’s Identity card......\n'
-                          '<color=#B48559><i>Identities reflect the possibility that Sinners belong to different factions in Mirror Worlds. Dante extracts Identity cards and E.G.O from the Engine and equips them on the terminal. When battle begins, the cards and E.G.O slotted into the terminal are reflected onto the Sinners. Extraction normally reaches three years into their past or future. During Walpurgis Night, the range extends to ten years. Perhaps it will stretch even further.</i></color>'),
+                          '<color=#FF5353>If the Investigator in Ryōshū’s place dies, the reception fails.</color>\n\n'
+                          '<color=#B48559><i>Ryōshū projected herself using the Investigator’s Identity card......\n'
+                          'Identities reflect the possibility that Sinners belong to different factions in Mirror Worlds. Dante extracts Identity cards and E.G.O from the Engine and equips them on the terminal. When battle begins, the cards and E.G.O slotted into the terminal are reflected onto the Sinners. Extraction normally reaches three years into their past or future. During Walpurgis Night, the range extends to ten years. Perhaps it will stretch even further.</i></color>'),
         IconPathReference=asset(1007,'rien_ryoshu'),
         IconPath='UI/Textures/Icon/Buff/rien_ryoshu',BuffEffectType=0,IsDeathClear=False,Events=[],Arrts=[])
     save(dest/f'Game/Buff/{SEAT}.txt',buff)
@@ -133,7 +135,7 @@ def build(dest,parts,partner,read,save,text,root):
         moves.append(dict(partner['AI']['CommonActions'][0],Name=name,Id=i,Priority=0))
     boss.update(CharacterId=BOSS,CharacterType=0,CanControlInBattle=False,HP_Extra=partner['HP_Extra']+80,
                 ItemWeaponBindList=dict(Type=7,Ids=[886111]),BaseWeapon=886111,
-                ItemEquipmentBindList=dict(Type=7,Ids=[886116,886113,886364]),
+                ItemEquipmentBindList=dict(Type=7,Ids=[886116,886365,886364]),
                 AI=dict(CommonActions=moves,FixedOrderAction=False,RandomAction=True,ReserveAfterSelect=False,Strategys=[]))
     from roof_content import install
     install(dest,boss,read,save,text,register,sources)

@@ -16,7 +16,7 @@
       "Localization_Des": {
         "TarKey": "valenna.Trait.885222.Localization_Des",
         "SheetKey": "",
-        "InputText": "<color=#A8E96D>[对抗后]</color> 对目标施加⁣1层<color=#E76160>决斗高潮</color>⁤。\n<color=#A8E96D>[命中时]</color> 对目标施加⁣1层<color=#E76160>决斗高潮</color>⁤，每次技能对同一目标限⁣1次⁤。<color=#E76160>决斗高潮</color>为负面状态，最多⁣5层⁤。\n<color=#55D8EF>[回合开始时]</color> 若有敌人带有⁣5层<color=#E76160>决斗高潮</color>⁤，使用范围解鹿行动模式。使用此模式后，下一回合跳过所有含解鹿的行动模式。",
+        "InputText": "<color=#55D8EF>[回合开始时]</color> 若有敌人的[[buff:885338]]<color=#E76160>决斗高潮</color>达到5层，本回合使用范围「解鹿」，下回合不使用「解鹿」。\n<color=#A8E96D>[对抗结束时]</color> 对参与对抗的敌人施加1层[[buff:885338]]<color=#E76160>决斗高潮</color>。\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:885338]]<color=#E76160>决斗高潮</color>（每次使用技能对同一目标至多1次）。",
         "Characteristic": null
       },
       "BuffsLink": [

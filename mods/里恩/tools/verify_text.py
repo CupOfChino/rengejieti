@@ -98,6 +98,10 @@ def verify(project=None):
     assert '[[buff:97264010]]<color=#EBC556>呼吸法' in data['886121.Description'][0]
     addiction=plain(data['886146.Localization_Des'][0])
     assert all(s in addiction for s in ('尚未就绪，计数+1','计数达到3时','补至9层','就绪时，计数归0','若未持有指令成瘾','5层业'))
+    boss_zh,boss_en=map(plain,data['roof.886318.desc'])
+    assert 'Furioso系列技能造成的伤害+30%。' in boss_zh and '沉沦层数+1' in boss_zh and '额外施加2层' not in boss_zh
+    assert 'Furioso skills deal +30% damage.' in boss_en and '2 additional' not in boss_en
+    assert '额外施加2层' in data['886157.Des'][0] and '2 additional' in data['886157.Des'][1]
     print(f'里恩文案通过，{len(data)} 个双语键，{len(ids)} 个 BuffsLink 编号。')
     print('BuffsLink',','.join(map(str,sorted(ids))))
 

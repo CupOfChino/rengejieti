@@ -30,7 +30,23 @@ namespace RienPartner
             Addiction=886157, Heart=886158, Strong=B.StrongId, Sinking=B.SinkingId, Vulnerable=B.VulnerableId, Shin=B.ShinId, Unlock=886163, Order=886166;
         static bool Alive(BattleRole x)=>x?.Data!=null&&!x.IsDeath&&!x.IsEscape&&!x.IsRemoved;
         static bool IsRienPartner(RoleData d)=>d?.ConfigId==Plugin.Partner && (d is PartnerRoleData || d.ConfigData is PartnerData);
-        static bool Mine(BattleRole x)=>IsRienPartner(x?.Data)||IsRoofBoss(x);
+        // 只向配套建卡包声明已成功注册。独立模型从不依赖接待战的程序集。
+        public static bool InvestigatorAvailable=>registration!=null;
+        const string InvestigatorModel="rien_investigator_v1";
+        const int InvestigatorCareer=886502;
+        internal static bool IsRienInvestigator(RoleData d){
+#if DEP_CURRENT
+            return d is HeroRoleData and not PartnerRoleData &&
+                d.Custom_ProfessionId==InvestigatorCareer &&
+                (d.Custom_RoleModelName==InvestigatorModel ||
+                    string.IsNullOrEmpty(d.Custom_RoleModelName)&&d.Custom_ModelReference?.Key==InvestigatorModel) &&
+                d.Traits?.Exists(t=>t?.Id==Father)==true&&d.Traits.Exists(t=>t?.Id==886149)&&
+                ProjectX.Modding.RuntimeModLoader.LoadedMods.Any(mod=>mod.Instance?.GetType().FullName=="RienInvestigator");
+#else
+            return false;
+#endif
+        }
+        static bool Mine(BattleRole x)=>IsRienPartner(x?.Data)||IsRienInvestigator(x?.Data)||IsRoofBoss(x);
         // 技能版本、累计回合和左右脸均不决定面具。锁血当回合仍有假面。
         static bool Unmasked(BattleRole x)=>Layers(x,Wound)>0;
         static bool IsAddicted(BattleRole x)=>Mine(x)&&Unmasked(x)&&Layers(x,Addiction)>0;
@@ -135,6 +151,9 @@ namespace RienPartner
                 deck.Variants.Add(id,new[]{id,id+1,id+2});
             }
             p.Hands.Add(Plugin.Partner,deck);
+#if DEP_CURRENT
+            p.BindHand(Plugin.Partner, actor => IsRienInvestigator(actor.Data));
+#endif
             registration=BusApi.Register("ttrpg.rien.partner",p);
             BusApi.ActionIconChanged+=Seal.Selected;
 #if !DEP_CURRENT
@@ -150,7 +169,7 @@ namespace RienPartner
             }
             static async Task After(Task prior,BattleRole role){
                 await prior;
-                await Prepare(role,true);
+                await Prepare(role,true,entering:true);
             }
         }
 
@@ -160,8 +179,8 @@ namespace RienPartner
             static async Task After(Task prior){
                 await prior;
                 foreach(var role in BattleHelper.GetAllTeamRoleList(containsHero:true).Distinct()){
-                    if(!IsRienPartner(role?.Data))continue;
-                    try{await Prepare(role,true);}
+                    if(!IsRienPartner(role?.Data)&&!IsRienInvestigator(role?.Data))continue;
+                    try{await Prepare(role,true,entering:true);}
                     catch(Exception error){Plugin.Warn("里恩装备恢复失败 "+error);}
                 }
             }
@@ -225,7 +244,59 @@ namespace RienPartner
                 return true;
             })>0;
         }
-        static async Task Prepare(BattleRole x,bool equip){
+#if DEP_CURRENT
+        // 调查员不继承伙伴的神话物品槽、奖励、整套行装或伙伴身份。只在副本物品表就绪后换装。
+        static async Task EquipInvestigator(BattleRole x){
+            var d=x.Data;
+            var inventory=CoreHelper.RoleItems;
+            if(string.IsNullOrEmpty(d.Key)||inventory==null||!inventory.TryGetValue(d.Key,out var items)||
+               items?.BagItems==null||items.Weapons==null||items.Equips==null)return;
+            var staff=d.Weapons.Find(IsStaff)??d.Equips.Find(IsStaff)??d.BagItems.Find(IsStaff);
+            if(staff==null){
+                var template=StaffTemplate(Staff);
+                if(template!=null){
+                    var config=Singleton<ResManager>.Instance.ItemFactory.GetData(template);
+                    if(config!=null)await d.AddItem(config,showAddItemTip:false,triggerAutoEquip:false);
+                    staff=d.BagItems.Find(IsStaff);
+                }
+            }
+            var mask=d.Equips.Find(o=>Id(o,Mask))??d.BagItems.Find(o=>Id(o,Mask));
+            if(mask==null){
+                await d.AddItem(Mask,showAddItemTip:false,triggerAutoEquip:false);
+                mask=d.BagItems.Find(o=>Id(o,Mask));
+            }
+            if(staff!=null&&!d.Weapons.Contains(staff)&&Configure(staff,x)){
+                var old=d.Weapons.Where(o=>o!=null&&o.Id!=0&&!IsStaff(o)).Distinct().ToArray();
+                if(d.Equips.Contains(staff))await staff.UnEquipItem(x,true);
+                try{
+                    foreach(var weapon in old)if(d.Weapons.Contains(weapon))await weapon.UnEquipWeapon(x,true);
+                    if(!d.Equips.Contains(staff)&&d.BagItems.Contains(staff))await staff.EquipWeapon(x,0,false);
+                }finally{
+                    if(!d.Weapons.Exists(IsStaff)){
+                        for(int i=0;i<old.Length;i++)
+                            if(d.BagItems.Contains(old[i])&&!d.Weapons.Contains(old[i]))await old[i].EquipWeapon(x,i,false);
+                    }
+                }
+            }
+            if(mask!=null){
+                await RestoreSlot(x,mask,Mask);
+                if(!d.Equips.Contains(mask)){
+                    var old=d.Equips.Where(o=>o!=null&&o.Id!=0&&mask.EquipType!=EEquipType.None&&o.EquipType==mask.EquipType).ToArray();
+                    try{
+                        foreach(var prior in old)await prior.UnEquipItem(x,true);
+                        if(d.BagItems.Contains(mask))await mask.EquipItem(x,false);
+                    }finally{
+                        if(!d.Equips.Contains(mask))
+                            foreach(var prior in old)if(d.BagItems.Contains(prior))await prior.EquipItem(x,false);
+                    }
+                }
+            }
+            if(!Wears(x,Mask)||!Wears(x,Staff))Plugin.Warn("里恩调查员入本装备未全部穿戴，请核对武器和假面栏。");
+            if(Wears(x,Mask)&&Layers(x,Wound)==0&&Layers(x,Concealed)==0)await Set(x,x,Concealed,1);
+            RefreshMask(x);
+        }
+#endif
+        static async Task Prepare(BattleRole x,bool equip,bool entering=false){
             if(!Mine(x)||x.IsDeath)return;
             if(IsRoofBoss(x)){
                 if(!Unmasked(x)&&Layers(x,Concealed)==0)await Set(x,x,Concealed,1);
@@ -235,6 +306,15 @@ namespace RienPartner
             var gate=Gates.GetValue(d,_=>new SemaphoreSlim(1));
             await gate.WaitAsync();
             try{
+#if DEP_CURRENT
+                if(IsRienInvestigator(d)){
+                    if(d.BattleSkills?.Count>0)
+                        for(int id=First;id<=Counter;id++)
+                            if(!d.BattleSkills.Exists(k=>k.Id==id))await d.AddBattleSkill(id,false,new List<string>());
+                    if(entering&&equip&&Flags()!=null)await EquipInvestigator(x);
+                    return;
+                }
+#endif
                 RetireLegacyTraits(d);
                 for(int id=Father;id<=Father+5;id++)if(!Has(x,id))await TraitHelper.AddTrait(d,id,false,false,false,false);
                 if(d.BattleSkills!=null&&!d.BattleSkills.Exists(k=>k.Id==Counter))

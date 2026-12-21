@@ -451,7 +451,10 @@ namespace RienPartner
             Sound.Channel track=null;
             var rolls=new List<WeaponRoll>(a.Weapons.Length);
             try{
-                Aura.BeginSequence(x);
+                int opening=a.Finale?(Unmasked(x)?11:12):
+                    a.Weapons.Length>0?RienMoves.Opening(a.Weapons[0],a.Weapons.Length):-1;
+                var prefix=RienMoves.LeadIn(opening,-1,a.Finale);
+                Aura.BeginSequence(x,prefix.Length==0?opening:prefix[0]);
                 // 判定动画和先前的受击都可能改变原生精灵包围盒，整招按入场时的地面选侧。
                 if(a.Scope!=null)foreach(var t in a.Scope)Aura.PinTarget(x,t);
                 Aura.PinTarget(x,a.CounterTarget);
@@ -508,14 +511,15 @@ namespace RienPartner
                             int current=Aura.FaceTarget(x,y);
                             int side=chain?current:RienMoves.Entry(current,previousTarget==y,crossed||Aura.Crosses(first));
                             if(i!=0&&!chain)await Aura.Show(x,y,9,0,side,null,motion,first);
-                            if(i==0&&a.Finale)await Aura.Show(x,y,open?11:12,0,side,null,motion);
+                            if(i==0&&a.Finale)await Aura.Show(x,y,open?11:12,0,side,null,motion,first);
                             if(!CanPlay(a)||!Enemy(x,y))return;
                             if(!started&&!a.DodgeCounter)track=Sound.Track(x,a.Id,true);
                             started=true;
                             // 同一把武器从上个落脚点接下一式，前导只给受击反馈。
-                            foreach(int lead in leads){
+                            for(int j=0;j<leads.Length;j++){
                                 if(!CanPlay(a)||!Enemy(x,y))return;
-                                await Aura.Show(x,y,lead,a.Rings,side,land?Aura.RecoilOnly:null,motion,chain:chain);
+                                int upcoming=j+1<leads.Length?leads[j+1]:clip;
+                                await Aura.Show(x,y,leads[j],a.Rings,side,land?Aura.RecoilOnly:null,motion,upcoming,chain);
                                 chain=true;
                             }
                             if(!CanPlay(a)||!Enemy(x,y))return;
@@ -598,7 +602,7 @@ namespace RienPartner
             bool crit=extra.IsCritical;
             Plugin.RecordSegment(trace+$" 命中 基础{extra.BaseDamage} 合计增伤{extra.BonusUnits/10m}% 计算后{computed} 送入受击{n} 末刀保底{a.WeakFinish} 反击削弱{(a.Weakened?(s.Roof!=null?95:80):0)}% "+
                 $"暴击{crit} HP {hp}→{(y.Data==null?"离场":Hp(y).ToString())}");
-            Task Sink(int count)=>Give(x,y,Sinking,count+(a.Finale&&a.Addicted?2:0));
+            Task Sink(int count)=>Give(x,y,Sinking,count+Rules.ExtraSinking(s.Roof!=null,a.Finale,a.Addicted));
             switch(w){
                 case 0:await Breath(x,2);break;
                 case 1:await Sink(2);break;

@@ -19,6 +19,33 @@ namespace RienPartner
                 last=f;
             }
             if(last<0)return;
+            Require(RienTiming.MissBeat(id)==(id==15?1:RienTiming.Beats(id).Length),"落空提示时点 "+id);
+            Require(RienTiming.LanceRings(id)==(id==6?1:id is 20 or 36?2:0),"长枪环数 "+id);
+            if(RienTiming.LanceRings(id)>0){
+                foreach(int hit in RienTiming.Beats(id)){
+                    var wind=RienTiming.LanceWind(id,hit);
+                    Require(wind.alpha==1,"贯刺时气层未到峰值 "+id);
+                    var main=RienTiming.LanceRing(id,0,wind.flow,wind.alpha);
+                    Require(main.radius>=320&&main.x>0&&main.x<506,"长枪主环未展开 "+id);
+                    if(id!=6){
+                        var tail=RienTiming.LanceRing(id,1,wind.flow,wind.alpha);
+                        Require(tail.radius<main.radius&&tail.x>main.x&&tail.x<506,"副环顺序 "+id);
+                    }
+                    Require(RienTiming.Pose(id,hit)==(id==6?23:id==36?9:hit==11?1:38),"命中时未伸枪 "+id);
+                }
+                int windows=0;
+                float previous=-1;
+                for(float t=0;t<duration;t+=.25f){
+                    var (flow,alpha)=RienTiming.LanceWind(id,t);
+                    if(alpha<=0){previous=-1;continue;}
+                    if(previous<0)windows++;
+                    Require(flow>=previous&&flow<=1&&alpha<=1,"气环中途回滑 "+id);
+                    previous=flow;
+                    int pose=RienTiming.Pose(id,(int)t);
+                    Require(id==6?pose is 7 or 23:id==20?pose is 0 or 1 or 36 or 38:pose==9,"收枪时仍有气环 "+id);
+                }
+                Require(windows==RienTiming.Beats(id).Length,"气环次数 "+id);
+            }
             float stamp=id==43?32f/30f+.5f:id>=40||id==37?.5f:.3f;
             Require(Math.Abs(RienTiming.AudioTime(id,20,9)-stamp)<.0001f,"音轨时钟 "+id);
             int ready=RienTiming.Placement(id);
@@ -50,6 +77,8 @@ namespace RienPartner
             if(RienTiming.Pierce(id)){
                 Require((RienTiming.Lift(id)>0)==(id==15),"只有刺剑仰身挑刺可挑起目标 "+id);
                 if(id==15){
+                    int miss=RienTiming.Beats(id)[RienTiming.MissBeat(id)-1];
+                    Require(RienTiming.UpperLift(miss)>=.6f,"闪避挑刺的 MISS 必须在空中");
                     foreach(int hit in RienTiming.Beats(id)){
                         float gap=RienTiming.Position(id,path,x,hit);
                         Require(gap>=85&&gap<=100&&RienTiming.UpperLift(hit)>=.6f,"挑刺距离或空中打点 "+hit);
@@ -169,6 +198,11 @@ namespace RienPartner
                         if(age>0&&age<12)Require(amount>previous&&amount<1,"展开曲线 "+id);
                         if(age>=12&&age<=24)Require(amount==1,"未完整停留 0.3 秒 "+id);
                         if(age>24&&age<48)Require(amount>0&&amount<previous&&amount==RienTiming.Remaining(age),"复原曲线 "+id);
+                        var top=RienTiming.CutShift(1,1,amount);
+                        var bottom=RienTiming.CutShift(1,-1,amount);
+                        var mirror=RienTiming.CutShift(-1,1,amount);
+                        Require(top.slide==.46f*amount&&top.gap==.065f*amount&&bottom==(-top.slide,-top.gap)
+                            &&mirror==(-top.slide,top.gap),"断空两侧偏移或反向出刀错误 "+id);
                         float ink=RienTiming.InkTime(travel.Frame(cursor),last);
                         Require(ink<path.Length&&(RienTiming.Remaining(age)>0)==(age<48),"墨水时序 "+id);
                         previous=amount;
@@ -188,6 +222,10 @@ namespace RienPartner
                 &&Rules.HeartLayers(1,200)==(5,4)&&Rules.HeartLayers(91,101)==(0,0)
                 &&Rules.HeartLayers(90,101)==(1,0)&&Rules.HeartLayers(1,int.MaxValue)==(5,4),"心的上限与非整数档位");
             Require(Rules.StaffBonus(1)==25&&Rules.StaffBonus(10)==250&&Rules.StaffBonus(30)==250,"双蛇杖进攻");
+            foreach(int id in new[]{886130,886131,886132})
+                Require(Rules.Bonus(id,0,false,false,true)-Rules.Bonus(id,0,false,false,false)==30,"成瘾大招增伤 "+id);
+            Require(Rules.ExtraSinking(false,true,true)==2&&Rules.ExtraSinking(true,true,true)==0&&
+                Rules.ExtraSinking(false,false,true)==0&&Rules.ExtraSinking(false,true,false)==0,"成瘾额外沉沦仅限伙伴大招");
             Require(Rules.IndexBonus(true,0,0)==100&&Rules.IndexBonus(true,1,3)==135
                 &&Rules.IndexBonus(true,9,80)==700&&Rules.IndexBonus(false,9,-20)==300
                 &&Rules.IndexBonus(false,8,1)==0,"指令对象、加护和理智差");
@@ -210,13 +248,13 @@ namespace RienPartner
                     Require(menu[tracks.Count]==RienMoves.AudioId(id)&&tracks.Add(RienMoves.AudioId(id)),"菜单与实战音轨不一致 "+id);
                     row.Add(id);
                 }
-                Require(moves.Pick(w,0,1)==row[count-1],"单段反击收尾 "+w);
+                Require(moves.Pick(w,0,1)==row[count-1]&&RienMoves.Opening(w,1)==row[count-1],"单段反击收尾 "+w);
                 for(int n=2;n<=9;n++){
                     int prev=-1;
                     for(int i=0;i<n;i++){
                         int id=moves.Pick(w,i,n);
                         Require(row.Contains(id)&&id!=prev,"抽到旧版或连发重复动作 "+id);
-                        if(i==0)Require(id==row[0],"起手错配");
+                        if(i==0)Require(id==row[0]&&RienMoves.Opening(w,n)==id,"起手错配");
                         Require((id==row[count-1])==(i==n-1),"末段错配");
                         Require(RienTiming.SpaceCut(id)==(w==8&&i==n-1),"断空资格");
                         prev=id;draws++;
@@ -268,7 +306,7 @@ namespace RienPartner
                 }
             }
             Require(RienMoves.StartFrame(11)==36&&RienMoves.StartFrame(12)==124,"冲步起点");
-            Require(RienMoves.LoopFrames(true)==27&&RienMoves.LoopFrames(false)==109,"准备循环长度");
+            Require(RienMoves.LoopFrames==109&&RienMoves.LoopFrames<RienMoves.StartFrame(12),"共用墨焰循环与冲步分离");
             return $"出招检查通过，{draws} 次段位选择，覆盖 {seen.Count} 个独立动作，含重复中段和大招收尾。";
         }
     }

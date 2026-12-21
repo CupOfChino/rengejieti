@@ -90,6 +90,7 @@ $v.IconPathReference.Key = "icon_item_moli_fushoujian"
 
 # ---- 物品属性：神话物品(3) + 不可出售(6)，和葬花一致 ----
 $v.ItemAttrValue = @(3, 6)
+$v.TagList = @('Bus.NoMythicalSettlement')
 $v.MythicalId = 26
 $v.IsBindCharacter = $true
 $v.ChargingCount = 0

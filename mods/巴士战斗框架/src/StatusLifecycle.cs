@@ -56,6 +56,7 @@ namespace BusCombat
             private static void Prefix(BuffData __instance, BattleRole __0)
             {
                 if (__instance.Id == StatusSet.Find(__instance.Id)?.Bind) __0?.Data?.ExtraSpeed?.Remove(__instance.SourceKey);
+                if (__instance.Id == SteadfastId) Steadfast.Forget(__instance);
             }
         }
 
@@ -127,6 +128,7 @@ namespace BusCombat
                     foreach (var status in role.Data.BuffList)
                     {
                         if (status == null) continue;
+                        if (status.Id == SteadfastId) Steadfast.Forget(status);
                         var set = StatusSet.Find(status.Id);
                         if (status.Id == set?.AttackUp) role.Data.CauseDamageChangePercentData?.Remove(status.SourceKey);
                         if (status.Id == set?.Protection) role.Data.BeDamageChangePercentData?.Remove(status.SourceKey);
@@ -136,7 +138,7 @@ namespace BusCombat
             }
         }
 
-        private static readonly int[] Temporary = { SupportDefenseId, ClashPowerUpId, ClashPowerDownId, WeakId, EnduranceId, DisarmId,
+        private static readonly int[] Temporary = { SteadfastId, SupportDefenseId, ClashPowerUpId, ClashPowerDownId, WeakId, EnduranceId, DisarmId,
             StrongId, VulnerableId, ShinId, PowerUpId, DefenceLevelId, DefenceLevelDownId, AttackLevelDownId };
         [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.TriggerBuffs), new[] { typeof(EBuffTriggerType), typeof(object[]) })]
         private static class Tick

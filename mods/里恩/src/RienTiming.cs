@@ -14,6 +14,25 @@ namespace RienPartner
             new[]{12},new[]{21},new[]{4},new[]{10,22},new[]{13},new[]{13},new[]{16},new[]{12}
         };
         internal static int[] Beats(int index)=>Peaks[index];
+        internal static int MissBeat(int id)=>id==15?1:Peaks[id].Length;
+        internal static int LanceRings(int id)=>id==6?1:id is 20 or 36?2:0;
+        // 枪身出现后才起风，双刺收枪期间完全熄灭。进度跟随人物时钟，穿身停顿也保持贴枪。
+        internal static (float flow,float alpha) LanceWind(int id,float t){
+            bool first=id==20&&t<20;
+            float start=id==20?(first?8:25):id==36?10:9;
+            float peak=Peaks[id][id==20&&!first?1:0];
+            float end=first?16:peak+8;
+            if(t<start||t>=end)return (0,0);
+            float alpha=Ease((t-start+1)/(peak-start+1))*(1-Ease((t-peak-1)/(end-peak-1)));
+            return (Ease((t-start)/(end-start)),alpha);
+        }
+        // 本地原片 3224–3229 单刺一圈，796、835 和 2555 帧前大后小。压身切图高约 350。
+        internal static (float x,float radius,float light) LanceRing(int id,int i,float flow,float alpha){
+            float open=Ease((alpha-.08f*i)/.9f);
+            float x=(id==6?284:214)+flow*194+i*162;
+            float radius=(id==6?368:i==0?330:209)*(.21f+.79f*Math.Max(open,flow));
+            return (x,radius,alpha*(i==0?1:.84f));
+        }
         internal static bool Through(int id)=>id is 3 or 24 or 32 or 34 or 36;
         // 戴面具断空 37 滑步后的脚点，距靶心 365 个工程像素。
         internal const float ThroughReach=365;
@@ -33,6 +52,10 @@ namespace RienPartner
         // 从停顿结束、再次前冲的瞬间计时。刀光、错位和余墨同帧结束。
         internal static float Remaining(float age)=>1-Ease((age-Opening-Hold)/Closing);
         internal static float Separation(float age)=>Ease(age/Opening)*Remaining(age);
+        // 刀口两边反向滑开，左右出刀只镜像沿刃方向。间隙留给原有的银白刃光。
+        internal const float CutSlide=.46f;
+        internal static (float slide,float gap) CutShift(int attackSide,int bank,float amount)
+            =>((attackSide>0?1:-1)*bank*CutSlide*amount,bank*.065f*amount);
         internal static float InkTime(float sample,int hit)=>sample<=hit?sample:hit+(sample-hit)*.5f;
 
         // 只在命中穿身时增加局部停顿。场景、UI、其余角色和战斗时钟继续走。
@@ -147,7 +170,8 @@ namespace RienPartner
         internal static int Pose(int id,int f)=>id switch {
             1 or 42=>f<4?0:f<13?6:f<30?13:30,
             3=>f<9?0:f<15?12:f<19?15:f<21?27:f<29?28:27,
-            6=>f<9?1:f<23?7:23,
+            // 单刺在命中前伸直手臂，让枪尖实际抵靶。
+            6=>f<9?1:f<12?7:23,
             // 长柄保留真正发力的举落。跳过一两帧的空手、重复高举和收招前的待机闪回。
             7=>f<2?0:f<6?2:f<18?6:18,
             8=>f<Blink(id)?2:22,

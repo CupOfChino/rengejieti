@@ -40,7 +40,9 @@
       },
       "IsCantDisboard": false,
       "DesignTag": 1,
-      "TagList": [],
+      "TagList": [
+        "Bus.NoMythicalSettlement"
+      ],
       "ItemAttrValue": [
         3,
         6

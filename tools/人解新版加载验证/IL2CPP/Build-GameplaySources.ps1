@@ -146,7 +146,30 @@ function Convert-GameplayResourceCalls([string]$leaf,[string]$text){
     return $text
 }
 
+function Get-RienShowAssets([string]$output){
+    # 与里恩 build_partner.ps1 共用分镜校验和分块规则。旧 DLL 不含新版底片及新增光效。
+    $rien="$repo/mods/里恩"
+    $source="$rien/resource/战斗/演出"
+    & py -3.11 -B -X utf8 "$rien/tools/pack_film.py" $output | Out-Host
+    if($LASTEXITCODE){throw '里恩高清分镜校验或分块失败'}
+    foreach($slot in 8,9,10,11,13,14){
+        if(!(Test-Path -LiteralPath "$source/light-$slot.png" -PathType Leaf)){throw "里恩缺少光效 light-$slot.png"}
+    }
+    foreach($file in Get-ChildItem -LiteralPath $source -File | Sort-Object Name){
+        if($file.Name -cnotmatch '^(\d+\.bin|ready-(open|mask)\.frames|sequence\.json|[\w-]+\.png)$'){throw "演出目录出现未识别文件 $file"}
+        $path=Join-Path $output $file.Name
+        if(!(Test-Path -LiteralPath $path -PathType Leaf)){$path=$file.FullName}
+        @{Name="Rien.Show.$($file.Name)";ResourceType='Embedded';Path=$path}
+    }
+    foreach($chunk in Get-ChildItem -LiteralPath $output -File -Filter '*.part' | Sort-Object Name){
+        @{Name="Rien.Show.$($chunk.Name)";ResourceType='Embedded';Path=$chunk.FullName}
+    }
+}
 function Open-GameplayAsset($id,$asset){
+    if($asset -is [hashtable]){return [IO.File]::OpenRead($asset.Path)}
+    if($id -eq 'BusCombat' -and $asset.Name -ceq 'BusCombat.localization.json'){
+        return [IO.File]::OpenRead("$repo/mods/巴士战斗框架/resource/status/localization.json")
+    }
     # 正式版从当前工程打包终局，旧插件只提供资源名和其他未改动的原料。
     if($id -eq 'ValennaBattle'){
         $folder="$repo/mods/boss战 瓦伦希娜"
@@ -180,6 +203,13 @@ function Copy-GameplayAssets($module,[string]$original,[string]$outFile){
         $id=$module.Name.Name
         if($source.Name.Name -cne $id){throw "$original 与目标程序集名称不匹配"}
         $assets=$source.MainModule.Resources
+        if($id -eq 'RienPartner'){
+            # 保留独立人物、心焰和解锁图标。主分镜及其旧分块必须整组替换。
+            $assets=@($assets | Where-Object {
+                $_.Name -cnotmatch '^Rien\.Show\.' -or $_.Name -cmatch '^Rien\.Show\.(poses\.|heart\d+\.png$|unlock\d+\.png$)'
+            }) + @(Get-RienShowAssets (Join-Path (Split-Path $outFile) 'rien-film'))
+        }
+        if($id -eq 'BusCombat' -and 'BusCombat.localization.json' -cnotin $assets.Name){throw '框架缺少公共状态词库入口'}
         if($module.MainModule.Resources.Count){throw "待写入的程序集已包含资源 $outFile"}
         if($id -eq 'RienPartner' -and 'Rien.ItemKeys.json' -notin $assets.Name){throw '里恩缺少道具索引'}
         $pack=[IO.Path]::ChangeExtension($outFile,'.assets')

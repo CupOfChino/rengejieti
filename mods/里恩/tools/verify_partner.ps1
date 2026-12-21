@@ -598,23 +598,55 @@ foreach($index in 0..43){
     [RienPartner.MoveChecks]::CheckTrack($index,[int[][]]$clip.track,[float]$clip.x)
 }
 $packed=0
-foreach($index in 1,3,6,8,9,15,20,23,24,29,32,34,36,37){
-    $clip=$sequence[$index]
-    $reader=[IO.BinaryReader]::new($library.GetManifestResourceStream("Rien.Show.$index.bin"))
+foreach($index in 0..40){
+    if($index -lt 40){$clip=$sequence[$index]}
+    $filename=if($index -eq 40){'ready-mask.frames'}else{"$index.bin"}
+    $expected=if($index -eq 40){133}else{$clip.count+$clip.inkFrames}
+    $reader=[IO.BinaryReader]::new($library.GetManifestResourceStream("Rien.Show.$filename"))
     try {
-        if ($reader.ReadUInt32() -ne 0x31464952) {throw "分镜未打包 $index"}
-        for($f=0;$f -lt ($clip.count+$clip.inkFrames);$f++){
+        $magic=$reader.ReadUInt32()
+        if ($magic -notin 0x32464952,0x32584952) {throw "分镜未打包 $filename"}
+        $width=[int]$reader.ReadUInt16();$height=[int]$reader.ReadUInt16()
+        $rows=[int]$reader.ReadUInt16()
+        $expectedWidth=360
+        $expectedRows=2
+        if($index -lt 40){
+            $zoom=if($clip.zoom){[double]$clip.zoom}else{1.0}
+            if($index -in 1,6,24,34,36){$zoom*=1.16}
+            $masterWidth=20*[math]::Ceiling(56*$zoom)
+            $expectedWidth=5*[math]::Round($masterWidth*2/15)
+            if($index -in 0,4){$expectedRows=3}elseif($index -in 11,12){$expectedRows=1}
+        }
+        if($width -ne $expectedWidth -or $height*5 -ne $width*3 -or $rows -ne $expectedRows -or $reader.ReadUInt16() -ne $expected){throw "分镜规格不符 $filename"}
+        $previousPart=-1;$end=0;$partSize=0
+        for($f=0;$f -lt $expected;$f++){
+            if($magic -eq 0x32584952){
+                $part=$reader.ReadUInt16()
+                $offset=$reader.ReadInt32()
+                if($part -ne $previousPart){
+                    if($part -ne $previousPart+1 -or $end -ne $partSize){throw "分镜块顺序错误 $filename $part"}
+                    $chunk=$library.GetManifestResourceStream("Rien.Show.$filename.$part.part")
+                    if(!$chunk){throw "分镜块缺失 $filename $part"}
+                    try{$partSize=$chunk.Length}finally{$chunk.Dispose()}
+                    $previousPart=$part;$end=0
+                }
+                if($offset -ne $end){throw "分镜帧偏移错误 $filename $f"}
+            }
             $size=$reader.ReadInt32()
-            if ($size -lt 0 -or $size -gt 480*576*5) {throw "分镜块异常 $index $f"}
-            [void]$reader.BaseStream.Seek($size,[IO.SeekOrigin]::Current)
+            if ($size -lt 8*$rows+24 -or $size -gt $width*$height*$rows*5) {throw "分镜块异常 $index $f"}
+            if($magic -eq 0x32584952){$end+=$size}
+            else{[void]$reader.BaseStream.Seek($size,[IO.SeekOrigin]::Current)}
             $packed++
         }
-        if ($reader.BaseStream.Position -ne $reader.BaseStream.Length) {throw "高速分镜长度异常 $index"}
+        if ($end -ne $partSize -or $reader.BaseStream.Position -ne $reader.BaseStream.Length) {throw "高清分镜长度异常 $index"}
     } finally {$reader.Dispose()}
 }
-Write-Output "高速分镜 $packed 帧，含余墨。"
-foreach ($name in 'ready-open.frames','ready-mask.frames','addiction.png','charge.png','thrust-charge.png') {
+Write-Output "高清分镜 $packed 帧，含余墨与待机墨焰。"
+foreach ($name in 'ready-mask.frames','addiction.png','charge.png','thrust-charge.png') {
     if ("Rien.Show.$name" -notin $embedded) {throw "缺少就绪或成瘾资源 $name"}
+}
+foreach($slot in 8,9,10,11,13,14){
+    if("Rien.Show.light-$slot.png" -notin $embedded){throw "缺少高清武器光效 $slot"}
 }
 $used=[Collections.Generic.HashSet[string]]::new()
 foreach($i in 1..3) {

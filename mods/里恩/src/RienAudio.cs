@@ -208,6 +208,14 @@ namespace RienPartner
                         Pending.Enqueue((actor,cue,-1,Load(cue.file,1)));
                 }catch(Exception ex){Plugin.Warn("里恩技能语音 "+id+" "+ex.Message);}
             }
+            internal static Channel MaskTrack(BattleRole actor,CinemaTrack track){
+                if(root==null||!Begin())return null;
+                QuietForCinema();
+                return new Channel(actor,MaskSounds.Select(c=>new Cue{
+                    at=track.ShortElapsed(c.time),volume=83,
+                    file="04 战斗音效/演出 sq2/indexfather_sq2_"+c.num+".ogg"
+                }).ToArray());
+            }
             internal static Channel Track(BattleRole actor,int id,bool skill,float startAt=0){
                 try{
                     if(root==null||!Begin())return null;

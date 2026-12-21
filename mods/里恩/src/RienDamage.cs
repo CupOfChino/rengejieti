@@ -47,6 +47,10 @@ namespace RienPartner
             if(n==1)v.Remove((x,d));else v[(x,d)]=n-1;return true;
         }
         static bool IndexRole(RoleData data){
+#if DEP_CURRENT
+            // 新职业仅作建卡标记，其余模组的同名职业仍按原规则处理。
+            if(data?.Custom_ProfessionId==InvestigatorCareer)return IsRienInvestigator(data);
+#endif
             var tags=data?.ConfigData?.CustomTags;
             if(tags!=null&&(tags.Contains("食指")||tags.Exists(Rules.IndexProfession)))return true;
             var name=data?.ProfessionName;

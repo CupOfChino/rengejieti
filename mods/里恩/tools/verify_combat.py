@@ -25,7 +25,7 @@ for mod in [bus,root]:
     assert b['Id']==int(p.stem) and b['Id'] not in registered
     registered.add(b['Id'])
     assert b['IconPathReference']['Key'] in {i['Key']for i in icons},p
-assert set(range(97264001,97264028))<=registered
+assert set(range(97264001,97264029))<=registered
 sinking=table('Buff',97264016,bus)['Des']
 locales=read(bus/'resource/status/localization.json')[sinking['TarKey']]
 assert locales['zh']==sinking['InputText']
@@ -189,15 +189,14 @@ for prefix in ('b2','b9'):
 directory=root/'resource/战斗/演出'
 sequence=read(directory/'sequence.json')
 assert len(sequence)==40
-for form,n in [('mask',133),('open',36)]:
- with (directory/('ready-'+form+'.frames')).open('rb') as f:
-    for j in range(n):
-        size=int.from_bytes(f.read(4),'little')
-        assert size>24 and f.read(8)==b'\x89PNG\r\n\x1a\n'
-        f.seek(8,1)
-        assert [int.from_bytes(f.read(4),'big') for _ in range(2)]==[360,432]
-        f.seek(size-24,1)
-    assert f.tell()==f.seek(0,2)
+import pack_film
+for name,spec,count_frames in pack_film.films(directory):
+ pack_film.verify(directory/name,spec,count_frames)
+for slot,dimensions in {8:(768,256),9:(768,256),10:(2304,768),11:(768,288),13:(224,512),14:(224,512)}.items():
+ with (directory/f'light-{slot}.png').open('rb') as f:
+    assert f.read(8)==b'\x89PNG\r\n\x1a\n'
+    f.seek(16)
+    assert tuple(int.from_bytes(f.read(4),'big') for _ in range(2))==dimensions,slot
 frames=0
 poses={'mask':set(),'open':set()}
 wide=set()
@@ -220,16 +219,7 @@ for i,a in enumerate(sequence):
  if attack:
     assert all(len(t)>=2 for t in a['track']) and a['track'][0][0]!=a['x'],i
  assert a.get('inkFrames',0)==(8 if attack else 0),i
- with (directory/a['filename']).open('rb') as f:
-    for j in range(a['count']+a.get('inkFrames',0)):
-        size=int.from_bytes(f.read(4),'little')
-        assert size>24 and f.read(8)==b'\x89PNG\r\n\x1a\n'
-        f.seek(8,1)
-        assert int.from_bytes(f.read(4),'big')==480
-        assert int.from_bytes(f.read(4),'big')==(864 if i in (0,4) else 576 if split else 288),i
-        f.seek(size-24,1)
-        frames+=1
-    assert f.tell()==f.seek(0,2)
+ frames+=a['count']+a.get('inkFrames',0)
 assert not poses['mask'].intersection(poses['open']), '面具形态共用了人物'
 files=poses['mask']|poses['open']
 assert files=={p.name for p in (directory/'poses').glob('*.png')}
@@ -307,6 +297,6 @@ for key in sorted(tracks):
  for cue in sheet['cues']:
     assert (root/'resource/sound'/cue['file']).is_file(),(key,cue['file'])
 print(f"音频 {len(audio)} 个，自动播报 17 个触发编号，编辑器 {len(profile['skills'])} 条音轨入口。")
-print('数据核对通过，27 项公共状态，24 项原有里恩状态和 16 项屋顶专属状态，13 个独立技能图标，4 条期限，全部已收录风味，28 个武器动作，%d 份底片，%d 帧，%d 张独立人物。'%(len(sequence),frames,len(files)))
+print('数据核对通过，28 项公共状态，24 项原有里恩状态和 16 项屋顶专属状态，13 个独立技能图标，4 条期限，全部已收录风味，28 个武器动作，%d 份底片，%d 帧，%d 张独立人物。'%(len(sequence),frames,len(files)))
 from verify_roof import verify
 verify(root,cfg,read,table)

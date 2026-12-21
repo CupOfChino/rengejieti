@@ -78,6 +78,7 @@ $v.IconPathReference.Key = "icon_item_moli_jian"
 
 # ---- 物品属性：神话物品(3) + 不可出售(6)。去掉 8（法术伤害），这是物理武器 ----
 $v.ItemAttrValue = @(3, 6)
+$v.TagList = @('Bus.NoMythicalSettlement')
 $v.MythicalId = 26
 
 # ---- 绑定角色（不可转移）。不可卸下不设（那是 IsCantDisboard，用户只要求不可转移）----

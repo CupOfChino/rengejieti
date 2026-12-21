@@ -197,6 +197,41 @@ namespace BusCombat
         private static string Plain(string source) => StyledWord.Replace(Owned(source), "");
         private static readonly Regex StyledWord = new Regex(
             @"\[\[(?:buff:(?<id>[0-9]{1,10})|stage:(?<stage>I|II|III|IV|V|IX))\]\]", RegexOptions.Compiled);
+
+        // 对象模组来源显示会在 LateUpdate 独立增删末行。只识别完整尾注，不能把正文的任意追加当成同一条规则。
+        private static readonly Regex SourceLine = new Regex(
+            @"(?:\r?\n){1,2}<b></b><color=#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?><i>[^<>\r\n]+</i></color>\z",
+            RegexOptions.Compiled);
+
+        private readonly struct RuleText
+        {
+            internal readonly string Body, Footer, Full;
+
+            internal RuleText(string text)
+            {
+                Full = Body = text;
+                Footer = "";
+                if (string.IsNullOrEmpty(text) || !text.EndsWith("</i></color>", StringComparison.Ordinal)) return;
+                var match = SourceLine.Match(text);
+                if (!match.Success) return;
+                Body = text.Substring(0, match.Index);
+                Footer = match.Value;
+            }
+
+            internal RuleText(string body, string footer)
+            {
+                Body = body;
+                Footer = footer;
+                Full = body + footer;
+            }
+        }
+
+        // 首次排版、异步载图、换行和关闭可能以不同顺序遇到尾注。正文不变时复用图标和加载任务。
+        private bool ReadCurrent(string text, out RuleText current)
+        {
+            current = text == _rendered.Full ? _rendered : new RuleText(text);
+            return _source != null && (current.Body == _source || current.Body == _rendered.Body);
+        }
 #if DEP_CURRENT
         internal static void StyleTip(Text label,bool buff)
         {
@@ -209,7 +244,7 @@ namespace BusCombat
             {
                 // 先撤掉上一条状态的行内图标，否则它会在帧末还原旧富文本开关。
                 var old=label.GetComponent<BusInlineRules>();
-                if(old!=null && old.enabled && text!=old._rendered && !StyledWord.IsMatch(text))
+                if(old!=null && old.enabled && !old.ReadCurrent(text, out _) && !StyledWord.IsMatch(text))
                     old.Set(label,false,false);
                 label.supportRichText=true;
             }
@@ -238,7 +273,7 @@ namespace BusCombat
         private bool _richText;
         private string _source;
         private string _withIcons;
-        private string _rendered;
+        private RuleText _rendered;
         private string _naturalText;
         private TextGenerationSettings _settings;
         private Vector2 _size;
@@ -247,7 +282,7 @@ namespace BusCombat
         private bool _needsLayout;
         // 自适应悬浮框按原文请求宽度，按排版后的正文请求高度。
         // 否则上帧插入的换行会缩窄父框，反过来再改写下一帧的正文。
-        public float preferredWidth => _naturalText != null && _label != null && _label.text == _rendered
+        public float preferredWidth => _naturalText != null && _label != null && _label.text == _rendered.Full
             ? _label.cachedTextGeneratorForLayout.GetPreferredWidth(_naturalText,
                 _label.GetGenerationSettings(Vector2.zero)) / _label.pixelsPerUnit : -1f;
         public int layoutPriority => 0;
@@ -284,50 +319,50 @@ namespace BusCombat
         {
             if (_label == null || !_label.isActiveAndEnabled) return;
 
-            string text = _label.text;
-            if (text != _source && text != _rendered)
+            if (!ReadCurrent(_label.text, out var current))
             {
                 // 同一个 Text 会被原版菜单池复用。原文换掉时清理上次的图标。
-                if (string.IsNullOrEmpty(text) || !StyledWord.IsMatch(text))
+                if (string.IsNullOrEmpty(current.Body) || !StyledWord.IsMatch(current.Body))
                 {
                     Set(_label, false, false);
                     return;
                 }
-                _source = text;
-                _withIcons = _rendered = Plain(text);
-                _label.text = _rendered;
+                _source = current.Body;
+                _withIcons = Plain(_source);
+                _rendered = new RuleText(_withIcons, current.Footer);
+                _label.text = _rendered.Full;
                 _needsLayout = true;
                 _run.Clear();
                 HideFrom(0);
-                if (!string.IsNullOrEmpty(text) && StyledWord.IsMatch(text) &&
-                    _label.font != null && _label.font.HasCharacter('M'))
-                    _ = SetIcons(text, ++_revision);
-                else ++_revision;
+                ++_revision;
+                if (_label.font != null && _label.font.HasCharacter('M'))
+                    _ = SetIcons(_source, _revision);
             }
 
             _size = _label.rectTransform.rect.size;
             _pixels = _label.pixelsPerUnit;
             TextGenerationSettings settings = _label.GetGenerationSettings(_size);
-            if (_needsLayout || !_settings.Equals(settings) || text != _rendered)
+            if (_needsLayout || !_settings.Equals(settings) || current.Full != _rendered.Full)
             {
                 _needsLayout = false;
                 _settings = settings;
-                RenderRules();
+                RenderRules(current.Footer);
                 LayoutIcons();
             }
         }
 
-        private void RenderRules()
+        private void RenderRules(string footer)
         {
             if (_withIcons == null) return;
             string display = StatusText.IsEnglish ? Wrapping.MarkEnglish(_withIcons) : _withIcons;
             _naturalText = null;
             if (BusRuleWrapping.IsMarked(display))
             {
-                _naturalText = BusRuleWrapping.Unmark(display);
+                string natural = BusRuleWrapping.Unmark(display);
+                _naturalText = natural + footer;
                 var settings = _settings;
                 if (settings.font == null || _size.x <= 0 || settings.horizontalOverflow != HorizontalWrapMode.Wrap)
-                    display = _naturalText;
+                    display = natural;
                 else
                 {
                     // 按宽度预留整组数字。上帧排出的高度不参与本次断行选择。
@@ -341,9 +376,9 @@ namespace BusCombat
                         _generator.Populate(probe, settings) ? _generator.lineCount : 0);
                 }
             }
-            _rendered = display;
-            if (_label.text == display) return;
-            _label.text = display;
+            _rendered = new RuleText(display, footer);
+            if (_label.text == _rendered.Full) return;
+            _label.text = _rendered.Full;
             LayoutRebuilder.MarkLayoutForRebuild(_label.rectTransform);
         }
 
@@ -370,7 +405,7 @@ namespace BusCombat
                     if (this == null || revision != _revision) return;
                 }
                 if (this == null || _label == null || revision != _revision ||
-                    !isActiveAndEnabled || (_label.text != _source && _label.text != _rendered)) return;
+                    !isActiveAndEnabled || !ReadCurrent(_label.text, out _)) return;
 
                 _run.Clear();
                 _withIcons = StyledWord.Replace(Owned(text), match =>
@@ -436,7 +471,7 @@ namespace BusCombat
                 // 某些字体或旧渲染器不产生透明字槽的顶点。还原正文，避免空位。
                 _run.Clear();
                 _withIcons = Plain(_source);
-                RenderRules();
+                RenderRules(_rendered.Footer);
                 index = 0;
             }
             HideFrom(index);
@@ -465,9 +500,10 @@ namespace BusCombat
         private void OnDisable()
         {
             ++_revision;
-            if (_label != null && _source != null && _label.text == _rendered && _rendered != _source)
-                _label.text = _source;
-            _source = _withIcons = _rendered = _naturalText = null;
+            if (_label != null && ReadCurrent(_label.text, out var current) && current.Body != _source)
+                _label.text = _source + current.Footer;
+            _source = _withIcons = _naturalText = null;
+            _rendered = default;
             _run.Clear();
             HideFrom(0);
         }

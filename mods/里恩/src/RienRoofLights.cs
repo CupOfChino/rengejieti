@@ -12,6 +12,7 @@ namespace RienPartner
             sealed class RoofLights : IDisposable
             {
                 static readonly Sprite[] art=new Sprite[4];
+                internal static Sprite Mist=>Image(1);
                 readonly SpriteRenderer[] layers=new SpriteRenderer[8];
                 static Sprite Image(int id){
                     if(art[id]!=null)return art[id];

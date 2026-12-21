@@ -20,6 +20,11 @@ namespace RienPartner
                 internal Vector3 LastFoot;
                 SpriteRenderer held;
                 Texture2D texture;
+                internal ReadAhead Next;
+                internal void Prepare(int clip){
+                    Next?.Dispose();
+                    Next=new ReadAhead(Meta(clip).filename,RienMoves.StartFrame(clip));
+                }
                 internal Stage(BattleRole x,SpriteRenderer body){
                     actor=body;hidden=body.forceRenderingOff;
                     LastFoot=Foot(body);
@@ -45,15 +50,17 @@ namespace RienPartner
                 }
                 internal bool Hidden=>hidden;
                 internal void Close(){
+                    Next?.Dispose();Next=null;
                     Release();
                     if(actor!=null)actor.forceRenderingOff=hidden;
                 }
             }
-            internal static void BeginSequence(BattleRole x){
+            internal static void BeginSequence(BattleRole x,int opening){
                 var body=Body(x);
                 if(body==null||body.sprite==null||body.bounds.size.y<.01f)return;
                 var view=Get(x);
                 view.Stage?.Close();view.Stage=new Stage(x,body);
+                if(opening>=0)view.Stage.Prepare(opening);
             }
             internal static void PinTarget(BattleRole x,BattleRole y){
                 var target=Body(y);

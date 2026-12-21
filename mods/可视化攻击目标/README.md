@@ -45,7 +45,7 @@
 
 ## 依赖
 
-需要 BepInEx 框架 mod（创意工坊 `2925170762`）。
+《人格解体》4.0.1 Windows 单机版使用官方加载器。订阅并启用[巴士战斗框架](https://steamcommunity.com/sharedfiles/filedetails/?id=3854908953)和[可视化攻击目标](https://steamcommunity.com/sharedfiles/filedetails/?id=3801731500)，重启游戏。框架与可视化需要配套使用，框架因热更停用时，白名单拦截和清理也会暂停。
 
 ## 这一包还带着什么（2026-09-22 起）
 
@@ -53,6 +53,18 @@
 原来这些是「自定义心」的插件实现的（借住在 `XinEditor.dll` 里），2026-09-22 拆到这边的插件。
 
 **4 个特质**：百合花（880021）、白毛少女（880022）、灰暗孤影（880023）、记忆的双剑（880030）。
+
+### 茉莉特质白名单
+
+这四个特质保留疯狂外框。默认没有调查员获准持有。启用配套框架和本模组后，进入大厅会清除名单外调查员和伙伴持有的这四项特质，包括已激活和休眠的记录。其余特质与装备不受影响。直接添加会被拦截，绕过添加入口写进存档的记录也会在下次加载时清除。
+
+如需给自己的调查员添加，请先退出游戏，在 `%USERPROFILE%\AppData\LocalLow\MeowNature\Depersonalization-Release\AttackTargetVisualizer\TraitAllowlist.cfg` 填写角色库编号。没有文件时可自行创建。
+
+- 每行填写一张调查员卡的 32 位十六进制编号，去掉连字符。可在大厅存档 `GameHallData` 的 `HallLibrary → LibraryRoles` 中找到对应卡片，复制与 `BaseData` 同级的 `Key`。无需修改存档。
+- 空行和以 `#` 开头的行可用于排版和备注。编号格式有误时，本次暂停清理并禁止新增。文件为空或不存在时按空名单处理。
+- 保存后重启游戏。白名单只允许手动添加，不会自动授予。改名不影响资格，同名新建的调查员需要单独登记。
+
+### 专属装备
 
 **6 件专属装备**：
 
@@ -65,23 +77,13 @@
 | 百合花戒指（880004） | 回魔 + 施法后按消耗的魔法值追加全体法术伤害 + 习得 4 个法术 |
 | 百合花环（880005） | 中毒 / 流血 / 燃烧 / 骨折"能挂上但不生效" + 每轮解一个负面并叠【花香】 |
 
-- **逻辑**：`plugins\AttackTargetVisualizer.dll`（源码 `src\SecretTraits.cs`、`src\ZangHua.cs`、`src\JingJi.cs`、`src\SecretRuntime.cs`、`src\SecretText.cs`）；
-- **数据**：`Project_Depersonal\Assets\Resources\Config\Game\`（编号见 `docs\模组清单.md`，细节见 `temp\私货特质_进度备忘.md`，那份不进 git）；
-- 两个 mod 现在**互不依赖**：只装这一包，私货也照样生效；「自定义心」那边只管心。
+- 工坊运行文件位于 `Bus/`，对应源码见 `src/SecretTraits.cs`、`src/ZangHua.cs`、`src/JingJi.cs` 和 `src/SecretRuntime.cs`。
+- 数据位于 `Project_Depersonal/Assets/Resources/Config/Game/`，编号见[模组清单](../../docs/模组清单.md)。无需安装「自定义心」。
 
 ## 源码
 
-`src\` 是插件源码，`tools\build.ps1` 是编译脚本——用 SDK 里的 Roslyn 直接编译，
-不联网、不需要 csproj。
-
-```powershell
-powershell -File "tools\build.ps1"                              # 只编译
-powershell -File "tools\build.ps1" -InstallHost 3801085814      # 编完挂到某个已启用 mod 上做本地测试
-powershell -File "tools\build.ps1" -UninstallHost 3801085814    # 测完撤掉
-```
-
 ### 2026-12-17 正式版单机适配
 
-先用仓库根目录的 `tools/Test-CurrentMod.ps1` 编译 `DEP_CURRENT` 临时副本，再运行 `tools/Test-CurrentHooks.ps1 -Mod 可视化攻击目标` 核对声明式补丁。临时 DLL 仅供接口检查，发布时仍需原构建脚本中的嵌入资源。
+先用仓库根目录的 `tools/Test-CurrentMod.ps1` 编译 `DEP_CURRENT` 临时副本，再运行 `tools/Test-CurrentHooks.ps1 -Mod 可视化攻击目标` 核对声明式补丁。临时 DLL 仅供接口检查，工坊运行件由[框架配套构建](../巴士战斗框架/IL2CPP/Workshop/README.md)生成。白名单测试见[维护手册](AI协作文档.md#构建与验证)。
 
 菜单和技能目标查 `src/ArrowLayer.cs` 及多行动槽的 `PatchArrowCompat.cs`。新版异步伤害改动查 `src/CurrentDamage.cs`，荆棘仅修改本次结算的附加伤害及百分比读取，跳字要对照 `SetDamageCore` 内实际扣血的 `GameNetRoleTrigger.Attr`。复查动态补丁时还要匹配闪避反击的两处调用、精神值读取及疯狂特质筛选。

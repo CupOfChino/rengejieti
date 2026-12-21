@@ -358,7 +358,7 @@ namespace CustomBattleBg
                 }
                 if (DomainEffects.HasActiveDomain && ReferenceEquals(DomainEffects.Current, registered.Profile))
                 {
-                    DomainBattle.StopPlayback("外部领域注销");
+                    DomainBattle.StopPlayback("外部领域注销", requester, unregister: true);
                 }
                 DomainBuffBuilder.Unregister(registered.Profile);
                 CustomBattleBgPlugin.LogInfo("已注销外部领域：「" + requester + "/" + id + "」");
@@ -511,7 +511,7 @@ namespace CustomBattleBg
         public static bool StopPlayback(string requester, string reason = "")
         {
             CustomBattleBgPlugin.LogInfo("领域停止请求来自「" + Clean(requester) + "」");
-            return DomainBattle.StopPlayback(SafeReason(reason, "外部 API 停止播放"));
+            return DomainBattle.StopPlayback(SafeReason(reason, "外部 API 停止播放"), Clean(requester));
         }
 
         /// <summary>当前有没有领域正在生效（包括玩家配置和外部定义）。</summary>

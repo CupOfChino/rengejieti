@@ -7,29 +7,42 @@ namespace RienPartner
     {
         static partial class Aura
         {
+            // 大纹理由 tools/bake_lights.ps1 预先绘制，避免在第一次出招时逐像素计算。
+            // 旧素材包仍能使用下方同一套轮廓函数。
+            static Texture2D LightTexture(int slot){
+                using var stream=typeof(Rien).Assembly.GetManifestResourceStream("Rien.Show.light-"+slot+".png");
+                if(stream==null)return null;
+                using var input=new System.IO.BinaryReader(stream);
+                var tex=ShowTexture();
+                if(ImageConversion.LoadImage(tex,input.ReadBytes((int)stream.Length),true))return tex;
+                Drop(tex);
+                return null;
+            }
             // 连刺的锋线逐次前伸，鞭梢由高弧向下压。所有光都沿固定的攻击平面推进。
             sealed class StrikeLight:IDisposable
             {
-                readonly SpriteRenderer beam,glint,charge;
+                readonly SpriteRenderer beam,glint,charge,cross;
+                internal readonly LanceAir Lance;
                 readonly int id;
                 readonly int[] hits;
                 static bool Lash(int n)=>n is 7 or 23 or 29;
                 internal static bool Supports(int n)=>Lash(n)||RienTiming.SpaceCut(n)||RienTiming.Pierce(n);
                 const int w=384,h=128;
-                static Color32[] TracePixels(int slot){
-                    var rgba=new Color32[w*h];
+                static Color32[] TracePixels(int slot,int scale=1){
+                    int width=w*scale,height=h*scale;
+                    var rgba=new Color32[width*height];
                     bool lash=slot==9,cut=slot==10;
-                    for(int i=0;i<w;i++){
-                        float x=i*2f/(w-1)-1,e=1-x*x;
+                    for(int i=0;i<width;i++){
+                        float x=i*2f/(width-1)-1,e=1-x*x;
                         float middle=lash?19+83*e:64;
                         float edge=(cut?6.1f:lash?4.6f:3f)*e+.35f;
                         float steel=cut?Mathf.Pow(.5f+.5f*Mathf.Cos(14*x+2*Mathf.Sin(6*x)),5):0;
-                        for(int j=0;j<h;j++){
-                            float y=j-middle,d=Mathf.Abs(y);
+                        for(int j=0;j<height;j++){
+                            float y=(j+.5f)/scale-.5f-middle,d=Mathf.Abs(y);
                             float strength=Mathf.Clamp01(1-d/(edge*(cut?8:6)));
                             Color c=new Color(.16f,.5f,1,.72f*strength*strength);
                             if(d<edge*2.2f)c=Color.Lerp(new Color(.12f,.36f,1,.52f),new Color(.69f,.94f,1),1-d/(edge*2.2f));
-                            if(lash&&y< -edge*1.8f&&y> -edge*(3.3f+.6f*Mathf.Sin(i*.33f)))c=new Color(.018f,.025f,.086f,.87f);
+                            if(lash&&y< -edge*1.8f&&y> -edge*(3.3f+.6f*Mathf.Sin(i*.33f/scale)))c=new Color(.018f,.025f,.086f,.87f);
                             if(d<edge)c=Color.white;
                             if(d>edge*2&&Math.Abs(y-edge*(3+.35f*Mathf.Cos(x*16)))<.76f)c=new Color(.78f,.97f,1,.86f);
                             // 白热刃芯两侧留一明一暗的斜面，外缘是冷银色反光。
@@ -39,33 +52,41 @@ namespace RienPartner
                                 if(d<edge*(.84f+.27f*steel)||Math.Abs(d-edge*1.8f)<.64f)c=Color.white;
                             }
                             c.a*=Mathf.Clamp01(e*6);
-                            rgba[j*w+i]=c;
+                            rgba[j*width+i]=c;
                         }
                     }
                     return rgba;
                 }
                 internal static Sprite Trace(int slot){
                     if(Arts[slot]!=null)return Arts[slot];
-                    var tex=new Texture2D(w,h,TextureFormat.RGBA32,false){wrapMode=TextureWrapMode.Clamp};
-                    tex.SetPixels32(TracePixels(slot));tex.Apply(false,true);
-                    return Arts[slot]=SpriteOf(tex,new Vector2(.5f,.5f),w);
+                    var tex=LightTexture(slot);
+                    if(tex==null){
+                        tex=new Texture2D(w,h,TextureFormat.RGBA32,false){wrapMode=TextureWrapMode.Clamp};
+                        tex.SetPixels32(TracePixels(slot));tex.Apply(false,true);
+                    }
+                    return Arts[slot]=SpriteOf(tex,new Vector2(.5f,.5f),tex.width);
                 }
-                static Sprite ChargeArt(bool scythe){
-                    int slot=scythe?11:12;
+                static Sprite ThrustCharge(){
+                    const int slot=12;
                     if(Arts[slot]!=null)return Arts[slot];
-                    using var file=Open(scythe?"charge.png":"thrust-charge.png");
+                    using var file=Open("thrust-charge.png");
                     using var input=new System.IO.BinaryReader(file);
                     var tex=new Texture2D(2,2,TextureFormat.RGBA32,false){wrapMode=TextureWrapMode.Clamp};
                     ImageConversion.LoadImage(tex,input.ReadBytes((int)file.Length),true);
-                    // 镰刀原工程的聚光，亮芯位于图中 (155,154)。
+                    // 突刺预闪的亮芯位于图中 (155,154)。
                     return Arts[slot]=SpriteOf(tex,new Vector2(155f/338,1-154f/270),338);
                 }
                 internal StrikeLight(SpriteRenderer actor,int index){
                     id=index;hits=RienTiming.Beats(id);
                     if(!Lash(id)){
                         charge=Layer(actor,"charge",5);
-                        charge.sprite=ChargeArt(RienTiming.SpaceCut(id));charge.enabled=false;
+                        charge.enabled=false;
+                        if(RienTiming.SpaceCut(id)){
+                            cross=Layer(actor,"grip-cross",5);cross.enabled=false;
+                            charge.sprite=cross.sprite=Trace(8);
+                        }else charge.sprite=ThrustCharge();
                     }
+                    if(RienTiming.LanceRings(id)>0){Lance=new LanceAir(actor,id);return;}
                     if(id==15)return;
                     // 突刺的锋线压在穿身停顿白闪（第 6 层）上，避免亮芯被盖住。
                     int edgeOrder=RienTiming.Pierce(id)?7:4;
@@ -78,15 +99,29 @@ namespace RienPartner
                     if(charge==null)return;
                     float age=1+(t-RienTiming.WindupEnd(id,t))/RienTiming.WindupFrames;
                     charge.enabled=age>=0&&age<1;
+                    if(cross!=null)cross.enabled=charge.enabled;
                     if(!charge.enabled)return;
-                    // 按切图的眼部锚点量到握柄。折腕的刺剑上移到护手，举镰时在两手之间。
-                    bool scythe=RienTiming.SpaceCut(id),foil=id is 24 or 32||id==3&&t>=21;
-                    float x=scythe?3:foil?40:id==15?7:28;
-                    float y=scythe?18:foil?-61:id==15?-25:-46;
+                    if(cross!=null){
+                        // 举镰切图的金色握柄。两道窄锋先后拉开，交点固定，到瞬移帧一同熄灭。
+                        var grip=eye+view*new Vector3((id==37?23:20)*horizontal,18*unit,0);
+                        var q=view*Quaternion.Euler(0,0,-8*Mathf.Sign(horizontal));
+                        float longRay=RienTiming.Ease(age/.63f),shortRay=RienTiming.Ease((age-.10f)/.55f);
+                        float light=1-.32f*RienTiming.Ease((age-.72f)/.28f);
+                        charge.transform.SetPositionAndRotation(grip,q);
+                        cross.transform.SetPositionAndRotation(grip,q*Quaternion.Euler(0,0,90));
+                        charge.transform.localScale=unit*new Vector3(46+232*longRay,190*light,1);
+                        cross.transform.localScale=unit*new Vector3(24+158*shortRay,162*light,1);
+                        charge.color=new Color(1,1,1,(.28f+.72f*RienTiming.Ease(age/.32f))*light);
+                        cross.color=new Color(1,1,1,RienTiming.Ease(age/.38f)*light);
+                        return;
+                    }
+                    bool foil=id is 24 or 32||id==3&&t>=21;
+                    float x=foil?40:id==15?7:28;
+                    float y=foil?-61:id==15?-25:-46;
                     float power=RienTiming.Ease(age);
                     charge.transform.position=eye+view*new Vector3(x*horizontal,y*unit,0);
-                    charge.transform.rotation=scythe?view*Quaternion.Euler(0,0,Mathf.Sign(horizontal)*(age*38-19)):view;
-                    charge.transform.localScale=Vector3.one*(unit*(scythe?152:142)*(.35f+.65f*power));
+                    charge.transform.rotation=view;
+                    charge.transform.localScale=Vector3.one*(unit*142*(.35f+.65f*power));
                     charge.color=new Color(1,1,1,.35f+.65f*power);
                 }
                 void PaintSpace(float flashAge,int side,Vector3 chest,Quaternion view,float h){
@@ -127,7 +162,7 @@ namespace RienPartner
                     var up=view*Vector3.up;
                     if(lash)chest+=up*h*(.72f*(1-p)+.25f*fade-.22f);
                     bool single=RienTiming.SingleThrust(id,k);
-                    float length=(lash?2.28f:id is 6 or 20 or 36?2.7f:2.05f)*(single?1.28f:1);
+                    float length=(lash?2.28f:2.05f)*(single?1.28f:1);
                     float size=length*(.18f+.82f*p);
                     float slide=lash?-.66f:-.38f+.68f*(1-fade);
                     beam.transform.position=chest+forward*h*(slide-(length-size)*.5f);
@@ -143,7 +178,9 @@ namespace RienPartner
                     glint.color=new Color(.86f,.98f,1,exposure*fade);
                 }
                 public void Dispose(){
+                    Lance?.Dispose();
                     if(charge!=null){charge.gameObject.SetActive(false);Drop(charge.gameObject);}
+                    if(cross!=null){cross.gameObject.SetActive(false);Drop(cross.gameObject);}
                     if(beam!=null){beam.gameObject.SetActive(false);Drop(beam.gameObject);}
                     if(glint!=null){glint.gameObject.SetActive(false);Drop(glint.gameObject);}
                 }

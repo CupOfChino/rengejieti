@@ -13,6 +13,8 @@ using System;
 using System.Collections;
 using System.Reflection;
 using System.IO;
+using BusCombat;
+using Game;
 using UnityEngine;
 using MOD;
 
@@ -34,6 +36,25 @@ namespace CustomBattleBg
         private float _customStartTime; // 开始播放的时刻（给单次播放的检测留点宽限）
         private int _token;             // 每次切换 +1，旧回调/监控看到对不上就放弃
         private Coroutine _loadCo;
+        private string _pendingOwner;
+        private string _playingOwner;
+
+        internal static void OnProtected(BattleFightContent fight)
+        {
+            var inst = _instance;
+            if (inst == null) return;
+            if (!BattleMedia.Allows(fight, inst._pendingOwner)) inst.InvalidateLoad();
+            // 保留接管时正在播放的声音，禁止旧单次播放监视器在演出停顿时发起复原。
+            if (!BattleMedia.Allows(fight, inst._playingOwner)) inst._customActive = false;
+        }
+
+        private void InvalidateLoad()
+        {
+            // 已启动的解码自行收尾并销毁结果，不能让旧协程清掉新协程的句柄。
+            _token++;
+            _pendingOwner = null;
+            _loadCo = null;
+        }
 
         internal static BattleBgm Instance
         {
@@ -51,18 +72,21 @@ namespace CustomBattleBg
             return _instance;
         }
 
-        /// <summary>战斗开始：清空旧记录，记下当前的战斗 BGM。</summary>
+        /// <summary>只记录游戏能复原的曲目。重开时音源可能还挂着上一场的临时键。</summary>
         internal static void RecordOrigin()
         {
             BattleBgm inst = Ensure();
-            inst._hasOrigin = false;
-            inst._originKey = "";
-            inst._originType = EAudioReferenceType.None;
             inst._customActive = false;
-            inst._token++;
+            inst.InvalidateLoad();
             try
             {
                 AudioManager mgr = GetManager();
+                string key = mgr?.CurrentBgm?.Key ?? "";
+                if (key == DomainConstants.VideoMuteKey ||
+                    key.StartsWith(DomainConstants.CustomBgmKeyPrefix, StringComparison.Ordinal)) return;
+                inst._hasOrigin = false;
+                inst._originKey = "";
+                inst._originType = EAudioReferenceType.None;
                 if (mgr == null)
                 {
                     return;
@@ -83,8 +107,9 @@ namespace CustomBattleBg
         }
 
         /// <summary>把 BGM 切成某个文件；loop=是否循环。</summary>
-        internal static void SwitchTo(string filePath, bool loop)
+        internal static void SwitchTo(string filePath, bool loop, string owner)
         {
+            if (!BattleMedia.Allows(BattleHelper.FightContent, owner)) return;
             BattleBgm inst = Ensure();
             if (string.IsNullOrEmpty(filePath) || !File.Exists(filePath))
             {
@@ -101,7 +126,8 @@ namespace CustomBattleBg
                 inst.StopCoroutine(inst._loadCo);
                 inst._loadCo = null;
             }
-            inst._loadCo = inst.StartCoroutine(inst.LoadAndPlay(filePath, loop, token));
+            inst._pendingOwner = owner;
+            inst._loadCo = inst.StartCoroutine(inst.LoadAndPlay(filePath, loop, token, owner));
         }
 
         /// <summary>
@@ -119,6 +145,7 @@ namespace CustomBattleBg
                     return;
                 }
                 BattleBgm inst = Ensure();
+                inst.InvalidateLoad();
                 KillBgmTween(mgr);
                 mgr.BgmSource.Stop();
                 mgr.BgmSource.clip = null;
@@ -136,12 +163,16 @@ namespace CustomBattleBg
             }
         }
 
-        private IEnumerator LoadAndPlay(string filePath, bool loop, int token)
+        private IEnumerator LoadAndPlay(string filePath, bool loop, int token, string owner)
         {
             AudioClip clip = null;
             yield return MediaLoader.LoadAudioClip(filePath, delegate(AudioClip c) { clip = c; });
-            _loadCo = null;
-            if (token != _token)
+            if (token == _token)
+            {
+                _loadCo = null;
+                _pendingOwner = null;
+            }
+            if (token != _token || !BattleMedia.Allows(BattleHelper.FightContent, owner))
             {
                 // 期间又切换过一次，这次的结果作废
                 if (clip != null) { UnityEngine.Object.Destroy(clip); }
@@ -189,6 +220,7 @@ namespace CustomBattleBg
                     ReferenceType = EAudioReferenceType.Bgm,
                     Key = DomainConstants.CustomBgmKeyPrefix + Path.GetFileName(filePath)
                 };
+                _playingOwner = owner;
                 _customActive = true;
                 _customStartTime = Time.realtimeSinceStartup;
 
@@ -257,20 +289,25 @@ namespace CustomBattleBg
             }
         }
 
-        /// <summary>战斗完全结束后清掉记录，等待下一场。</summary>
-        internal static void ClearRecord()
+        /// <summary>重开先取消旧媒体，等新一场拿到真实曲目再替换原曲记录。</summary>
+        internal static void ClearRecord(bool restarting = false)
         {
             BattleBgm inst = _instance;
             if (inst == null)
             {
                 return;
             }
-            inst._hasOrigin = false;
-            inst._originKey = "";
-            inst._originType = EAudioReferenceType.None;
+            if (!restarting)
+            {
+                inst._hasOrigin = false;
+                inst._originKey = "";
+                inst._originType = EAudioReferenceType.None;
+            }
             inst._customActive = false;
             inst._customLoop = false;
-            inst._token++;
+            inst._playingOwner = null;
+            inst.InvalidateLoad();
+            inst.ClearCustom();
         }
 
         private bool IsCurrentDifferentFromOrigin()
@@ -327,6 +364,11 @@ namespace CustomBattleBg
                 {
                     return;
                 }
+                if (!BattleMedia.Allows(BattleHelper.FightContent, _playingOwner))
+                {
+                    _customActive = false;
+                    return;
+                }
                 if (Time.realtimeSinceStartup - _customStartTime < 0.5f)
                 {
                     return;   // 刚播上，给 AudioSource 一点时间
@@ -334,6 +376,12 @@ namespace CustomBattleBg
                 AudioManager mgr = GetManager();
                 if (mgr == null || mgr.BgmSource == null)
                 {
+                    return;
+                }
+                // 原生场景或演出方已经接管音源时，不再尝试恢复旧歌。
+                if (mgr.BgmSource.clip != _customClip)
+                {
+                    _customActive = false;
                     return;
                 }
                 // 单次播完 → 回到原有的战斗 BGM

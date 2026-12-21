@@ -167,6 +167,9 @@ foreach($media in Get-ChildItem -LiteralPath "$root/resource/战斗/演出" -Fil
     if (!(Test-Path -LiteralPath $file)) {$file=$media.FullName}
     $compilerArgs+="-resource:$file,Rien.Show.$($media.Name)"
 }
+foreach($chunk in Get-ChildItem -LiteralPath "$build/film" -File -Filter '*.part' | Sort-Object Name){
+    $compilerArgs+="-resource:$($chunk.FullName),Rien.Show.$($chunk.Name)"
+}
 foreach($poseFile in Get-ChildItem -LiteralPath "$root/resource/战斗/演出/poses" -File -Filter '*.png' | Sort-Object Name){
     $compilerArgs+="-resource:$($poseFile.FullName),Rien.Show.poses.$($poseFile.Name)"
 }

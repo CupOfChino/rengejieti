@@ -32,9 +32,10 @@ namespace RienPartner
                     lastLocal=role.Model.transform.localPosition;
                 }
                 bool Owns=>body.IsCurrent&&role.Model.transform.localPosition==lastLocal;
-                internal void Touch(int side){
+                internal void Touch(int side,bool missed){
                     if(!Owns||!Alive(role)){active=false;return;}
-                    directions[passed++]=-side;
+                    // 闪避挑刺时只升降。即使跨过起跳帧，也在首个打点进入悬空段。
+                    if(!missed)directions[passed++]=-side;
                     active=true;
                 }
                 internal void Restore(){
@@ -43,7 +44,7 @@ namespace RienPartner
                 }
                 internal static float Reach(float age)=>1-Mathf.Pow(1-Mathf.Clamp01(age/4.5f),3);
                 internal void Step(float frame,float push){
-                    // 只有确定命中的动作会创建 Response。挑刺从压身末段托起，首个亮峰已在空中。
+                    // 挑刺从压身末段托起，首个亮峰已在空中。
                     bool upper=index==15;
                     if(upper&&passed==0&&frame>first-2&&frame<first)active=true;
                     if(!active)return;
@@ -75,15 +76,15 @@ namespace RienPartner
             // 细白刃芯、蓝色锋面和断开的墨边共用一张小纹理，随越身前后推进、收尖。
             static Sprite CutArt(){
                 if(Arts[7]!=null)return Arts[7];
-                const int w=256,h=56;
+                const int w=512,h=112;
                 var texture=new Texture2D(w,h,TextureFormat.RGBA32,false){wrapMode=TextureWrapMode.Clamp};
                 var pixels=new Color32[w*h];
                 for(int i=0;i<w;i++){
                     float x=2f*i/(w-1)-1,e=1-x*x;
                     float mid=23+9*x*x,edge=5*e;
                     for(int j=0;j<h;j++){
-                        float y=j-mid,d=Math.Abs(y);
-                        float noise=Mathf.PerlinNoise(i*.061f,j*.27f);
+                        float y=(j+.5f)*.5f-.5f-mid,d=Math.Abs(y);
+                        float noise=Mathf.PerlinNoise(i*.0305f,j*.135f);
                         Color color=new Color(.06f,.26f,1,.45f*e*Mathf.Exp(-.009f*y*y));
                         if(y<-edge&&y>-edge*(1+noise*3.2f))color=new Color(.016f,.02f,.063f,.91f*e);
                         if(d<edge+1)color=Color.Lerp(new Color(.025f,.16f,.83f,.94f),new Color(.5f,.89f,1,1),.52f+y/(edge*2+2));

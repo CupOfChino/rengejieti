@@ -10,6 +10,46 @@ using HarmonyLib;
 namespace BusCombat
 {
     [HarmonyPatch]
+    internal static class SettlementItemTags
+    {
+        internal const string NoSettlement = "Bus.NoMythicalSettlement";
+
+        internal static bool Excluded(MOD.ItemData config) => config?.TagList?.Contains(NoSettlement) == true;
+
+        // 去重前跳过，避免装备先占用同编号战利品的名额。只影响本局生成的神话结算清单。
+        internal static bool TryCollect(HashSet<int> seen, MOD.ItemData config) =>
+            !Excluded(config) && seen.Add(config.MythicalId);
+
+        static MethodBase TargetMethod() => AccessTools.Method(AccessTools.Method(typeof(GameRecordManager),
+            "GenerateClearData", new[] { typeof(string) }).GetCustomAttribute<AsyncStateMachineAttribute>().StateMachineType,
+            "MoveNext");
+
+        static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+        {
+            var code = instructions.ToList();
+            var myth = AccessTools.Field(typeof(MOD.ItemData), nameof(MOD.ItemData.MythicalId));
+            var add = AccessTools.Method(typeof(HashSet<int>), nameof(HashSet<int>.Add), new[] { typeof(int) });
+            var list = AccessTools.Field(typeof(GameRecord.ModuleClearData), nameof(GameRecord.ModuleClearData.MythicalItemList));
+            int match = -1;
+            for (int i = 0; i + 4 < code.Count; ++i)
+            {
+                if (!code[i].LoadsField(myth) || !code[i + 1].Calls(add) ||
+                    (code[i + 2].opcode != OpCodes.Brfalse && code[i + 2].opcode != OpCodes.Brfalse_S) ||
+                    !code[i + 4].LoadsField(list)) continue;
+                if (match >= 0 || code[i + 1].labels.Count != 0 || code[i + 1].blocks.Count != 0)
+                    throw new InvalidOperationException("结算神话去重入口不唯一或有额外分支");
+                match = i;
+            }
+            if (match < 0) throw new InvalidOperationException("生成结算清单时未找到神话物品去重入口");
+            // 保留原版神话属性、NPC 锁定、队伍来源和 Item.Id 写入逻辑。栈上已有 seen 与 config。
+            code[match] = new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(SettlementItemTags), nameof(TryCollect)))
+                .MoveLabelsFrom(code[match]).MoveBlocksFrom(code[match]);
+            code.RemoveAt(match + 1);
+            return code;
+        }
+    }
+
+    [HarmonyPatch]
     internal static class SettlementMythicals
     {
         // GenerateClearData 已按 MythicalId 合并。只从本次结算快照识别投影，不把大厅所有权当成来源。
@@ -19,26 +59,28 @@ namespace BusCombat
             if (original == null || original.Count == 0 || items == null || items.Count == 0) return original;
             try
             {
-                var projected = new Dictionary<int, int>();
+                var hidden = new Dictionary<int, (int Myth, bool CountNew)>();
                 var earned = new Dictionary<int, int>();
                 foreach (var item in items)
                 {
                     if (item == null || item.IsLockedOnNpc) continue;
                     var config = item.Config;
                     if (config?.ItemAttrValue?.Contains(EItemAttr.Mythical) != true) continue;
-                    if (item.IsMythicalProjection()) projected[item.Id] = config.MythicalId;
+                    // 队伍快照仍保留所有装备，禁计物品也不能顶替同编号投影成为实物。
+                    if (SettlementItemTags.Excluded(config)) hidden[item.Id] = (config.MythicalId, false);
+                    else if (item.IsMythicalProjection()) hidden[item.Id] = (config.MythicalId, true);
                     else if (!earned.ContainsKey(config.MythicalId)) earned.Add(config.MythicalId, item.Id);
                 }
-                if (projected.Count == 0) return original;
+                if (hidden.Count == 0) return original;
 
                 var visible = new List<int>(original.Count);
                 foreach (int id in original)
                 {
-                    if (!projected.TryGetValue(id, out int myth)) visible.Add(id);
+                    if (!hidden.TryGetValue(id, out var entry)) visible.Add(id);
                     // 同一神话条目同时有投影和实物时，展示实物，即使原版先记录了投影。
-                    else if (earned.TryGetValue(myth, out int actual)) visible.Add(actual);
+                    else if (earned.TryGetValue(entry.Myth, out int actual)) visible.Add(actual);
                     // 原版在创建图标时累计首次解锁数。被隐藏的条目也要沿用原判定。
-                    else if (!Singleton<HallWorld>.Instance.CheckMythicalItem(myth)) hiddenNew++;
+                    else if (entry.CountNew && !Singleton<HallWorld>.Instance.CheckMythicalItem(entry.Myth)) hiddenNew++;
                 }
                 return visible;
             }

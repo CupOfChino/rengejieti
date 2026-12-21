@@ -29,7 +29,7 @@ def status(i,zh,en,color='79DFFF'):
 
 public=json.loads((root.parent/'巴士战斗框架/resource/status/localization.json').read_text('utf-8-sig'))
 for color,keys in {
-    'FFA15E':(1,3),'F35D50':(2,),'EABA6D':(4,6,14,15,21),'8CD6EB':(5,7,8,12,24,26,27),
+    'FFA15E':(1,3),'F35D50':(2,),'EABA6D':(4,6,14,15,21),'8CD6EB':(5,7,8,12,24,26,27,28),
     'EE827B':(9,11,13,17,22,23,25),'EBC556':(10,),'68ADFF':(16,),'F9CA75':(18,),
     'CBB1DD':(19,),'92D76B':(20,)
 }.items():

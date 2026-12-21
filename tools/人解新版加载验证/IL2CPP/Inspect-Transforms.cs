@@ -91,12 +91,13 @@ internal static partial class InspectTransforms
                 "BC71E1B8F123E33F91F4A08DAB5E3BBBCABA41F85005938900400B5AD2ABF957" => 144,
                 "5F85022CE5851AAEA657FDE39BD2B0FF6180E3ED39C1F27F98EEF723CA7E381B" => 149,
                 "A3CE90BC5DD7EB7F117B96BD35E889C4E04D278693ADB326C42DFA523EA50B3B" => 154,
+                "9B152D8A85AF6BE516EB5E10E1BFFD136405CEE50212B900DBCCBA05138F3A28" => 270,
                 "41152DEC7284983953061D33709A5AA36DF831ED441CC12ECBB9E41B7DCF412E" => Steam401,
-                _ => throw new InvalidDataException("不是核对过的 #78、#88、#103、#144、#149、#154 或 4.0.1 安装基线，停止复核")
+                _ => throw new InvalidDataException("不是核对过的 #78、#88、#103、#144、#149、#154、#270 或 4.0.1 安装基线，停止复核")
             };
-            void Verify(string name, string hash78, string hash88, string hash103, string hash144, string hash149, string hash154, string hash401)
+            void Verify(string name, string hash78, string hash88, string hash103, string hash144, string hash149, string hash154, string hash270, string hash401)
             {
-                if (Hash(name) != (Version switch { 78 => hash78, 88 => hash88, 103 => hash103, 144 => hash144, 149 => hash149, 154 => hash154, Steam401 => hash401, _ => throw new InvalidDataException() }))
+                if (Hash(name) != (Version switch { 78 => hash78, 88 => hash88, 103 => hash103, 144 => hash144, 149 => hash149, 154 => hash154, 270 => hash270, Steam401 => hash401, _ => throw new InvalidDataException() }))
                     throw new InvalidDataException($"#{Version} 引用不符，拒绝混用 {name}");
             }
             Verify("Assembly-CSharp", "2AE31DF884947F3CE8E26E7C5E724FEED6F9AD02D69609173209602DE5EA43DE",
@@ -105,6 +106,7 @@ internal static partial class InspectTransforms
                 "ED0B4C574A2CBCBFF527781595762AF77A8A196FA169BD3DA039ED605F655ECC",
                 "955903F4898AAE573CFF5B30137329FC16038A06230BF023D4ACD166BC87C052",
                 "158D44B05D042142991EFE79D64C68B4572B33B8F1954FAC81A212D60F63AECA",
+                "5FD7DDA811B4AE0041BA14E800E7925A011D49D8530406EA42DBB794FE664C49",
                 "8FBF6044E7D5B0DB333B1B5238FD658DB9D4109362917790C0F69981F1CD710B");
             Verify("Project.Data.Runtime", "ADDE1CFFCF970E4A58BCFEE95C40D44347114089F9E138335AD3EA1ABEDB12D2",
                 "EE2337D4552B156927A23C1C1D12CAC1EC0BB46D205036A17E1A8EED67A9DB68",
@@ -112,6 +114,7 @@ internal static partial class InspectTransforms
                 "6479C6EF02982BC3E9953BA7620692CB87AA8BD7D36E80AAB7B4BFD5636AD119",
                 "A0AC301FCC04C2F7077F2498BD1CF8C81B6108E6BC00EC8954A234C0D6C97DCA",
                 "F8E82DF0ACF65DD08F9D249E4A8495B1381816DE80E28B67FC130AC809F462C1",
+                "45584BF7F1E6D39D780B5D3891849E4944E842998D60A11647D2C555746BCD1F",
                 "B3BC2AE20CBD0735D3BDCB481BB0F7AA24DE2EAC1EA078ADC86885F341D9F988");
             Verify("Project.ES3.Generated", "A47D32DC463137921FB78B14B10557026720EF4DF45415B9F40D9EF08FE29679",
                 "3B2496D3881C5299707959C901501887D8D68F48B5FA78B202AD330581221237",
@@ -119,9 +122,18 @@ internal static partial class InspectTransforms
                 "285C9196E82E166F4738718D144B65E114663C0FD620ACFC3373E553B5099FBB",
                 "F793B3F2724125FCFA2D3167702E635207BD94E0450E5B5B0E73C8E108EF07F9",
                 "1928E8010AF7654E17F228A8FEAEFE0AA1DD3EA36E0703A1059B35487E73443D",
+                "34603744DCDBDFC7417F8F9DB4908CD3CD7D60D0DDA7BF733C786828F6D30D7B",
                 "99C3E087563AD352461867A8B3156470329FFA3FA797311FF5673994DE9DF0AF");
             if (Hash("RTSLTypeModel") != "649B835E5F6AA7993A0C0820E4B23E5D905D26BE854B664E2D958D1BDD9FE6F0")
                 throw new InvalidDataException($"#{Version} RTSLTypeModel 不符");
+            if (Version == 270)
+            {
+                foreach (var name in new[] { "Project.ModPatcher.Runtime", "Mono.Cecil" })
+                    Add(name, Path.Combine(args[2], name + ".dll.bytes"));
+                if (Hash("Project.ModPatcher.Runtime") != "77889971B9C1A1AF9DFD097F6FD63F23871FBCED2D0CCCEAB798095D93D38DA0" ||
+                    Hash("Mono.Cecil") != "C07648367D29E366B89588AA743CF7606F00EBADDCD4717A449B0D9CE3EC3385")
+                    throw new InvalidDataException("#270 补丁库与游戏代码不匹配");
+            }
         }
         void Add(string name, string file)
         {
@@ -172,23 +184,31 @@ internal static partial class InspectTransforms
         internal Reader(LocalInputs context)
         {
             this.context = context;
-            // 保留 #78 日志的原名。两个状态机按各版 AsyncStateMachineAttribute 核对。
+            game = context.Read("Project.Scripts.Runtime");
+            string AsyncState(string type, string method, Type parameter)
+            {
+                var entry = game.GetType(type, true).GetMethod(method, Flags | BindingFlags.Instance,
+                    null, new[] { parameter }, null);
+                return entry?.GetCustomAttribute<AsyncStateMachineAttribute>()?.StateMachineType.FullName
+                    ?? throw new MissingMethodException(type, method);
+            }
+            // 保留 #78 日志的原名，按当前库中精确重载的异步状态机定位回合与结算。
             Checks = Known.Select(c => c.Target switch
             {
-                Damage when context.Version is 154 => c with { Target = Damage154 },
+                Damage when context.Version is 154 or 270 => c with { Target = Damage154 },
                 Damage when context.Version is 88 or 103 or 144 or 149 or LocalInputs.Steam401 => c with { Target = Damage88 },
-                Hp when context.Version is 103 or 144 or 149 or 154 or LocalInputs.Steam401 => c with { Target = Hp103 },
+                Hp when context.Version is 103 or 144 or 149 or 154 or 270 or LocalInputs.Steam401 => c with { Target = Hp103 },
+                _ when context.Version is 154 or 270 && c.Class == "NextRoundBuffs+RoundStart" =>
+                    c with { Target = AsyncState("Game.BattleFightContent", "ServerEnterPhase", game.GetType("Game.EFightPhase", true)) },
                 _ => c
             }).ToArray();
-            game = context.Read("Project.Scripts.Runtime");
-            // 新增的结算展示转换独立于 #78 的历史日志，跟随当前渲染方法的异步状态机。
-            if (context.Version == 154)
+            // 结算生成和展示独立于 #78 的历史日志，跟随当前版本的两个异步状态机。
+            if (context.Version is 154 or 270)
             {
-                var render = game.GetType("UIModuleClearPanel", true).GetMethod("RenderDetailedInformation",
-                    Flags | BindingFlags.Instance, null, new[] { typeof(bool) }, null);
-                var state = render?.GetCustomAttribute<AsyncStateMachineAttribute>()?.StateMachineType
-                    ?? throw new MissingMethodException("UIModuleClearPanel.RenderDetailedInformation(bool)");
-                Checks = Checks.Append(new Check(Bus, "SettlementMythicals", state.FullName)).ToArray();
+                Checks = Checks.Append(new Check(Bus, "SettlementMythicals",
+                    AsyncState("UIModuleClearPanel", "RenderDetailedInformation", typeof(bool))))
+                    .Append(new Check(Bus, "SettlementItemTags",
+                    AsyncState("GameRecordManager", "GenerateClearData", typeof(string)))).ToArray();
             }
             var bridge = context.Read("BusCombat.GameEvents");
             read = bridge.GetType("HarmonyLib.PatchProcessor", true).GetMethod("GetOriginalInstructions", Flags | BindingFlags.Static);

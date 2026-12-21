@@ -87,8 +87,6 @@ namespace RienPartner
             }
             static Sprite SpriteOf(Texture2D t,Vector2 pivot,float ppu=100f)=>
                 Sprite.Create(t,new Rect(0,0,t.width,t.height),pivot,ppu,0,SpriteMeshType.FullRect);
-            static Sprite StageLayer(Texture2D tex,int row,Vector2 pivot,float ppu)=>
-                Sprite.Create(tex,new Rect(0,row*288,480,288),pivot,ppu,0,SpriteMeshType.FullRect);
             static Texture2D ShowTexture()=>new Texture2D(2,2,TextureFormat.RGBA32,false){
                 filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp
             };
@@ -136,7 +134,7 @@ namespace RienPartner
                 using var track=Sound.Track(x,RienMoves.AudioId(index),false,RienMoves.StartFrame(index)/30f);
                 // 盘镰与补刀共享一次随机组选取。前半只反馈，补刀才结算本段。
                 if(index==19){
-                    await PlayPart(x,y,19,rings,side,contact==null?null:RecoilOnly,motion,following,chain,track);
+                    await PlayPart(x,y,19,rings,side,contact==null?null:RecoilOnly,motion,43,chain,track);
                     if(!Alive(x)||!Alive(y)||BattleHelper.GameOptionIsBreak||!BattleHelper.IsInBattle||
                         motion!=null&&!motion.IsCurrent)return;
                     index=43;
@@ -172,7 +170,9 @@ namespace RienPartner
                 bool space=crossing!=null&&RienTiming.SpaceCut(index);
                 var beats=RienTiming.Beats(index);
                 int beat=0,first=beats.Length==0?-1:beats[0];
-                var reaction=target!=null&&contact!=null&&first>=0?new Response(y,index,duration,height,right,up):null;
+                // 挑刺落空也沿用空中轨迹。伤害和命中附效仍只由 contact 结算。
+                var reaction=target!=null&&first>=0&&(contact!=null||index==15&&missed)
+                    ?new Response(y,index,duration,height,right,up):null;
                 float reach=RienTiming.Push(index);
                 // 只取一次镜头原点。被击退的目标不能把整张分镜、攻击者一起拖走。
                 var origin=stage?.LastFoot??Foot(actor);
@@ -210,7 +210,7 @@ namespace RienPartner
                     }
                     bool flip=launch?side<0:handoff||side==0?currentSide>0:RienMoves.Flip(RienMoves.Side(StartX(index,clip),1),side);
                     if(StrikeLight.Supports(index))light=new StrikeLight(anchor,index);
-                    if(space)rift=RienRift.Create();
+                    if(space)rift=RienRift.Create(target);
                     else if(crossing!=null)flash=new ContactFlash(anchor,RienTiming.Pierce(index));
                     if(launch)fx.Launching=true;
                     movie.flipX=flip;
@@ -250,7 +250,11 @@ namespace RienPartner
                         spark.transform.rotation=rotation;
                         spark.transform.position=aim;
                     }
-                    reader=new Film(Open(clip.filename),split,sweep);
+                    reader=new Film(clip.filename,clip.count+clip.inkFrames,fxPivot,fxPpu,movie,rear,spark,warm:stage?.Next);
+                    if(stage!=null){
+                        stage.Next=null; // 本段接管读流，收墨时也能独立播放。
+                        if(following>=0)stage.Prepare(following);
+                    }
                     if(reader.Packed)tex.Reinitialize(480,576);
                     int frame=-1,effectFrame=-1;
                     int start=RienMoves.StartFrame(index);
@@ -292,13 +296,6 @@ namespace RienPartner
                             reader.Draw(tex,effect,synced?original-effect:0);
                             previousSample=original;
                             effectFrame=effect;
-                            if(movie.sprite==null){
-                                // PNG 上半为后景，Unity 的纹理坐标由下向上。
-                                int row=sweep?1:0;
-                                movie.sprite=StageLayer(tex,row,fxPivot,fxPpu);
-                                if(split)rear.sprite=StageLayer(tex,row+1,fxPivot,fxPpu);
-                                if(sweep)spark.sprite=StageLayer(tex,0,fxPivot,fxPpu);
-                            }
                         }
                         // 收刀后减慢墨尾，和刀光一起退尽。连刺收腕时收走上一刺残留的亮线。
                         if(space||index==3){
@@ -380,6 +377,7 @@ namespace RienPartner
                             float dy=frameOrigin.y-(trim[1]+bodyTex.height*.5f)/resolution;
                             person.transform.position=(clip.wide?fx.Eye:feet-right*(sourceX*horizontal))
                                 +(right*(flip?-dx:dx)+up*dy)/ppu;
+                            light?.Lance?.Paint(local,person);
                         }
                         if(cut!=null)PaintCut(cut,index,local,facing,mark+up*(height*.52f),rotation,height);
                         var chest=aim+up*(height*.52f);
@@ -389,9 +387,9 @@ namespace RienPartner
                         if(rift!=null)rift.Paint(BattleHelper.BattleCam??Camera.main,chest,feet+up*(height*.52f),rotation,height,side,cutAge,flashAge);
                         if(launch){
                             float alpha=1f-Mathf.SmoothStep(0,1,(frame-start)/5f);
-                            if(alpha>0)fx.Ready?.Show(actor,origin,height,index==11,flip,opacity:alpha);
+                            if(alpha>0)fx.Ready?.Show(actor,origin,height,flip,opacity:alpha);
                             else fx.Ready?.Hide();
-                            prep?.Show(movie,origin,height,false,flip,frame);
+                            prep?.Show(movie,origin,height,flip,frame);
                         }
                         fx.Moving=true;
                         for(int j=0;j<rings;j++){
@@ -403,18 +401,19 @@ namespace RienPartner
                             ring[j].transform.rotation=rotation*Quaternion.Euler(0,0,angle-18);
                             ring[j].transform.localScale=Vector3.one*height*.245f;
                         }
+                        bool showMiss=false;
                         if(beat<beats.Length&&frame==beats[beat]){
                             beat++;
-                            if(reaction!=null&&Enemy(x,y))reaction.Touch(hitSide);
-                            // 一把武器只提示一次。连刺、盘镰前导不重复提示，落空也不触发受击反馈。
-                            if(beat==beats.Length&&missed&&Enemy(x,y)&&y.Model!=null)
-                                y.Model.Hud?.ShowMissTip(y.Model.transform);
+                            if(reaction!=null&&Enemy(x,y))reaction.Touch(hitSide,missed);
+                            showMiss=missed&&RienTiming.MissBeat(index)==beat;
                             if(beat==beats.Length&&contact!=null){
                                 played=true;
                                 impact=contact();
                             }
                         }
                         reaction?.Step(local,reach/184f);
+                        // 挑刺先移动模型再取飘字位置。低帧率下即使跳过起跳帧也能在空中显示。
+                        if(showMiss&&Enemy(x,y)&&y.Model!=null)y.Model.Hud?.ShowMissTip(y.Model.transform);
                         await Task.Yield();
                         float dt=Time.deltaTime;
                         if(!(space&&played||crossing!=null&&cursor>=crossing.PauseAt&&cursor<crossing.Resume))dt=Mathf.Clamp(dt,0,.05f);

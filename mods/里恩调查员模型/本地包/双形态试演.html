@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>里恩 · 双形态试演</title>
+<style>
+*{box-sizing:border-box}body{background:#19191a;color:#e9e4d9;margin:0;font:15px/1.5 "Microsoft YaHei",sans-serif}
+main{max-width:1380px;margin:auto;padding:clamp(16px,3vw,40px)}
+header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #464440;padding:0 0 18px}h1{font-size:28px;font-weight:550;letter-spacing:3px;margin:0}small{color:#d2b782;letter-spacing:2px}
+button{background:none;color:inherit;font:inherit;border:1px solid #57544d;border-radius:4px;padding:7px 16px;cursor:pointer}
+button:hover,button:focus-visible{border-color:#edd099}
+button[aria-pressed=true]{background:#dbc18c;color:#201d1c;border-color:#dbc18c}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+figure{position:relative;background:#bdb6b1;margin:0;border-radius:6px;overflow:hidden}
+figcaption{position:absolute;top:14px;left:16px;font-size:13px;letter-spacing:2px;color:#362e2a;border-left:3px solid;padding-left:9px}
+figure+figure figcaption{color:#761d1a}canvas{display:block;width:100%;height:auto}
+nav{margin-top:20px}footer{margin-top:18px;color:#c9c4b9}input{flex:1;accent-color:#d8bb7b;min-width:106px}output{font-variant-numeric:tabular-nums;min-width:125px;text-align:right}p{color:#a59f96;font-size:13px}
+@media(max-width:760px){section{grid-template-columns:1fr}button{padding:5px 9px}figure{max-width:520px;width:100%;justify-self:center}figcaption{font-size:11px}}
+</style>
+<main>
+<header><h1>里恩 <small>调查员模型</small></h1><small>动作试演　/　30 FPS</small></header>
+<nav id="actions" aria-label="选择动作"></nav>
+<section><figure><figcaption>戴面具 · 建卡默认</figcaption><canvas width="1000" height="636"></canvas></figure>
+<figure><figcaption>摘面具 · 隐藏形态</figcaption><canvas width="1000" height="636"></canvas></figure></section>
+<footer><button id="toggle">暂停</button><button id="slow" aria-pressed="false">半速</button><button id="flip" aria-pressed="false">转身</button><input type="range" aria-label="逐帧查看" id="bar" min="0" value="0"><output></output></footer>
+<p>两侧使用同一时刻的包内原帧。拖动进度条可停在任意一帧，方向键逐帧查看，空格暂停或继续。试演中战斗动作循环播放。</p>
+</main>
+<script type="text/plain" id="frames">idle|1|idle_0,79,447,5|idle_5,79,448,5|idle_10,79,448,5|idle_15,79,449,5|idle_20,79,450,5|idle_25,79,451,5|idle_30,79,451,5|idle_35,79,452,5|idle_40,79,453,5|idle_45,79,453,5|idle_40,79,453,5|idle_35,79,452,5|idle_30,79,451,5|idle_25,79,451,5|idle_20,79,450,5|idle_15,79,449,5|idle_10,79,448,5|idle_5,79,448,5
+walk|1|walk_0,79,444,1|walk_1,79,443,1|walk_2,79,442,1|walk_3,78,441,1|walk_4,78,441,1|walk_5,78,442,1|walk_6,78,443,1|walk_7,78,445,1|walk_8,78,447,1|walk_9,78,448,1|walk_10,79,449,1|walk_11,79,449,1|walk_12,79,448,1|walk_13,79,446,1|walk_14,79,444,1|walk_15,83,443,1|walk_16,88,442,1|walk_17,91,441,1|walk_18,89,441,1|walk_19,80,442,1|walk_20,78,443,1|walk_21,78,445,1|walk_22,78,447,1|walk_23,78,448,1|walk_24,79,449,1|walk_25,79,449,1|walk_26,79,448,1|walk_27,79,446,1
+run|1|run_0,198,341,1|run_1,195,345,1|run_2,193,348,1|run_3,192,349,1|run_2,193,348,1|run_5,195,346,1|run_6,133,342,1|run_7,138,337,1|run_8,85,332,1|run_9,88,332,1|run_10,118,336,1|run_11,114,336,1|run_12,189,341,1|run_13,186,345,1|run_14,184,348,1|run_15,183,349,1|run_14,184,348,1|run_17,186,346,1|run_18,133,342,1|run_19,138,337,1|run_20,85,332,1|run_21,88,332,1|run_22,118,336,1|run_23,114,336,1
+walk_start|0|idle_0,79,447,1|walk_start_1,79,448,1|walk_start_2,79,448,1|walk_start_3,79,448,1|walk_start_4,79,448,1|walk_start_5,79,448,1|walk_start_6,79,447,1|walk_start_7,79,447,1|walk_start_8,79,446,1|walk_start_9,79,446,1|walk_start_10,79,445,1
+walk_end|0|walk_14,79,444,1|walk_end_1,83,444,1|walk_end_2,87,444,1|walk_end_3,85,443,1|walk_end_4,79,443,1|walk_end_5,79,444,1|walk_end_6,79,446,1|walk_end_7,79,448,1|walk_end_8,79,449,1|walk_end_9,79,450,1|walk_end_10,79,450,1|walk_end_11,79,449,1|walk_end_12,79,448,1
+run_start|0|walk_0,79,444,1|run_start_1,79,442,1|run_start_2,82,438,1|run_start_3,86,434,1|run_start_4,90,428,1|run_start_5,90,423,1|run_start_6,83,421,1|run_start_7,106,420,1|run_start_8,131,417,1|run_9,88,332,1|run_10,118,336,1|run_11,114,336,1
+run_end|0|run_12,189,341,1|run_13,186,345,1|run_14,184,348,1|run_end_3,123,371,1|run_end_4,114,380,1|run_end_5,98,409,1|run_end_6,85,422,1|run_end_7,85,432,1|run_end_8,85,439,1|run_end_9,83,445,1|run_end_10,81,447,1|run_end_11,80,446,1
+battle_idle|1|idle_0,79,447,5|idle_5,79,448,5|idle_10,79,448,5|idle_15,79,449,5|idle_20,79,450,5|idle_25,79,451,5|idle_30,79,451,5|idle_35,79,452,5|idle_40,79,453,5|idle_45,79,453,5|idle_40,79,453,5|idle_35,79,452,5|idle_30,79,451,5|idle_25,79,451,5|idle_20,79,450,5|idle_15,79,449,5|idle_10,79,448,5|idle_5,79,448,5
+sp_idle|1|idle_0,79,447,5|idle_5,79,448,5|idle_10,79,448,5|idle_15,79,449,5|idle_20,79,450,5|idle_25,79,451,5|idle_30,79,451,5|idle_35,79,452,5|idle_40,79,453,5|idle_45,79,453,5|idle_40,79,453,5|idle_35,79,452,5|idle_30,79,451,5|idle_25,79,451,5|idle_20,79,450,5|idle_15,79,449,5|idle_10,79,448,5|idle_5,79,448,5
+move|1|walk_0,79,444,1|walk_1,79,443,1|walk_2,79,442,1|walk_3,78,441,1|walk_4,78,441,1|walk_5,78,442,1|walk_6,78,443,1|walk_7,78,445,1|walk_8,78,447,1|walk_9,78,448,1|walk_10,79,449,1|walk_11,79,449,1|walk_12,79,448,1|walk_13,79,446,1|walk_14,79,444,1|walk_15,83,443,1|walk_16,88,442,1|walk_17,91,441,1|walk_18,89,441,1|walk_19,80,442,1|walk_20,78,443,1|walk_21,78,445,1|walk_22,78,447,1|walk_23,78,448,1|walk_24,79,449,1|walk_25,79,449,1|walk_26,79,448,1|walk_27,79,446,1
+attack|0|blade_0,70,435,1|blade_7,67,434,3|blade_25,620,472,5|blade_32,106,423,7|idle_0,79,447,2
+shoot|0|blade_0,70,435,1|blade_7,67,434,3|blade_25,620,472,5|blade_32,106,423,7|idle_0,79,447,2
+gethit|0|hit,209,453,6|idle_0,79,447,1
+hurt|0|hit,209,453,6|idle_0,79,447,1
+hit|0|hit,209,453,6|idle_0,79,447,1
+dodge|0|evade,136,442,6|idle_0,79,447,1
+guard|0|guard,208,480,9|idle_0,79,447,1
+cast|0|evade,136,442,8|idle_0,79,447,2
+death|0|hit,209,453,9
+coma|0|hit,209,453,9
+open_idle|1|open_idle_0,79,447,5|open_idle_5,79,448,5|open_idle_10,79,448,5|open_idle_15,79,449,5|open_idle_20,79,450,5|open_idle_25,79,451,5|open_idle_30,79,451,5|open_idle_35,79,452,5|open_idle_40,79,453,5|open_idle_45,79,453,5|open_idle_40,79,453,5|open_idle_35,79,452,5|open_idle_30,79,451,5|open_idle_25,79,451,5|open_idle_20,79,450,5|open_idle_15,79,449,5|open_idle_10,79,448,5|open_idle_5,79,448,5
+open_walk|1|open_walk_0,79,444,1|open_walk_1,79,443,1|open_walk_2,79,442,1|open_walk_3,78,441,1|open_walk_4,78,441,1|open_walk_5,78,442,1|open_walk_6,78,443,1|open_walk_7,78,445,1|open_walk_8,78,447,1|open_walk_9,78,448,1|open_walk_10,79,449,1|open_walk_11,79,448,1|open_walk_12,79,448,1|open_walk_13,79,446,1|open_walk_14,79,444,1|open_walk_15,83,443,1|open_walk_16,88,442,1|open_walk_17,91,441,1|open_walk_18,89,441,1|open_walk_19,80,442,1|open_walk_20,78,443,1|open_walk_21,78,445,1|open_walk_22,78,447,1|open_walk_23,78,448,1|open_walk_24,79,449,1|open_walk_25,79,448,1|open_walk_26,79,448,1|open_walk_27,79,446,1
+open_run|1|open_run_0,198,341,1|open_run_1,195,345,1|open_run_2,193,348,1|open_run_3,192,349,1|open_run_2,193,348,1|open_run_5,195,346,1|open_run_6,133,342,1|open_run_7,138,337,1|open_run_8,85,332,1|open_run_9,88,332,1|open_run_10,118,336,1|open_run_11,114,336,1|open_run_12,189,341,1|open_run_13,186,345,1|open_run_14,184,348,1|open_run_15,183,349,1|open_run_14,184,348,1|open_run_17,186,346,1|open_run_18,133,342,1|open_run_19,138,337,1|open_run_20,85,332,1|open_run_21,88,332,1|open_run_22,118,336,1|open_run_23,114,336,1
+open_walk_start|0|open_idle_0,79,447,1|open_walk_start_1,79,448,1|open_walk_start_2,79,448,1|open_walk_start_3,79,448,1|open_walk_start_4,79,448,1|open_walk_start_5,79,448,1|open_walk_start_6,79,447,1|open_walk_start_7,79,447,1|open_walk_start_8,79,446,1|open_walk_start_9,79,446,1|open_walk_start_10,79,445,1
+open_walk_end|0|open_walk_14,79,444,1|open_walk_end_1,83,444,1|open_walk_end_2,87,444,1|open_walk_end_3,85,443,1|open_walk_end_4,79,443,1|open_walk_end_5,79,444,1|open_walk_end_6,79,446,1|open_walk_end_7,79,448,1|open_walk_end_8,79,449,1|open_walk_end_9,79,450,1|open_walk_end_10,79,450,1|open_walk_end_11,79,449,1|open_walk_end_12,79,448,1
+open_run_start|0|open_walk_0,79,444,1|open_run_start_1,79,442,1|open_run_start_2,82,438,1|open_run_start_3,86,433,1|open_run_start_4,90,428,1|open_run_start_5,90,423,1|open_run_start_6,83,420,1|open_run_start_7,106,419,1|open_run_start_8,131,416,1|open_run_9,88,332,1|open_run_10,118,336,1|open_run_11,114,336,1
+open_run_end|0|open_run_12,189,341,1|open_run_13,186,345,1|open_run_14,184,348,1|open_run_end_3,123,371,1|open_run_end_4,114,380,1|open_run_end_5,98,409,1|open_run_end_6,85,422,1|open_run_end_7,85,431,1|open_run_end_8,85,439,1|open_run_end_9,83,445,1|open_run_end_10,81,447,1|open_run_end_11,80,446,1
+open_battle_idle|1|open_idle_0,79,447,5|open_idle_5,79,448,5|open_idle_10,79,448,5|open_idle_15,79,449,5|open_idle_20,79,450,5|open_idle_25,79,451,5|open_idle_30,79,451,5|open_idle_35,79,452,5|open_idle_40,79,453,5|open_idle_45,79,453,5|open_idle_40,79,453,5|open_idle_35,79,452,5|open_idle_30,79,451,5|open_idle_25,79,451,5|open_idle_20,79,450,5|open_idle_15,79,449,5|open_idle_10,79,448,5|open_idle_5,79,448,5
+open_sp_idle|1|open_idle_0,79,447,5|open_idle_5,79,448,5|open_idle_10,79,448,5|open_idle_15,79,449,5|open_idle_20,79,450,5|open_idle_25,79,451,5|open_idle_30,79,451,5|open_idle_35,79,452,5|open_idle_40,79,453,5|open_idle_45,79,453,5|open_idle_40,79,453,5|open_idle_35,79,452,5|open_idle_30,79,451,5|open_idle_25,79,451,5|open_idle_20,79,450,5|open_idle_15,79,449,5|open_idle_10,79,448,5|open_idle_5,79,448,5
+open_move|1|open_walk_0,79,444,1|open_walk_1,79,443,1|open_walk_2,79,442,1|open_walk_3,78,441,1|open_walk_4,78,441,1|open_walk_5,78,442,1|open_walk_6,78,443,1|open_walk_7,78,445,1|open_walk_8,78,447,1|open_walk_9,78,448,1|open_walk_10,79,449,1|open_walk_11,79,448,1|open_walk_12,79,448,1|open_walk_13,79,446,1|open_walk_14,79,444,1|open_walk_15,83,443,1|open_walk_16,88,442,1|open_walk_17,91,441,1|open_walk_18,89,441,1|open_walk_19,80,442,1|open_walk_20,78,443,1|open_walk_21,78,445,1|open_walk_22,78,447,1|open_walk_23,78,448,1|open_walk_24,79,449,1|open_walk_25,79,448,1|open_walk_26,79,448,1|open_walk_27,79,446,1
+open_attack|0|open_blade_0,71,436,1|open_blade_7,68,434,3|open_blade_25,621,472,5|open_blade_32,106,423,7|open_idle_0,79,447,2
+open_shoot|0|open_blade_0,71,436,1|open_blade_7,68,434,3|open_blade_25,621,472,5|open_blade_32,106,423,7|open_idle_0,79,447,2
+open_gethit|0|open_hit,209,453,6|open_idle_0,79,447,1
+open_hurt|0|open_hit,209,453,6|open_idle_0,79,447,1
+open_hit|0|open_hit,209,453,6|open_idle_0,79,447,1
+open_dodge|0|open_evade,137,442,6|open_idle_0,79,447,1
+open_guard|0|open_guard,208,481,9|open_idle_0,79,447,1
+open_cast|0|open_evade,137,442,8|open_idle_0,79,447,2
+open_death|0|open_hit,209,453,9
+open_coma|0|open_hit,209,453,9
+</script>
+<script>
+const $=q=>document.querySelector(q),clips={},images=new Map(),canvases=[...document.querySelectorAll('canvas')];
+const names={demo:'连续试演',idle:'待机',walk:'行走',run:'冲刺',dodge:'闪避',gethit:'受击',guard:'防御',attack:'大剑下劈'};
+for(const line of $('#frames').textContent.trim().split(/\r?\n/)){
+ let [id,loop,...frames]=line.split('|');clips[id]=[];
+ for(const rec of frames){
+  const [key,x,y,ticks]=rec.split(',');
+  if(!images.has(key)){const im=new Image();im.src='%E9%87%8C%E6%81%A9%E8%B0%83%E6%9F%A5%E5%91%98%E6%A8%A1%E5%9E%8B/frames/'+key+'.png';images.set(key,im)}
+  for(let i=0;i<+ticks;i++)clips[id].push([images.get(key),+x,+y]);
+ }
+}
+const shows={demo:['idle','walk_start','walk','walk','walk_end','run_start','run','run','run_end','idle','dodge','idle','gethit','idle','attack','idle']};
+const bar=$('#bar'),toggle=$('#toggle');
+let key='demo',list=[],tick=0,slow=false,flip=false,playing=true,last=0;
+function select(id){
+ key=id;tick=0;last=0;list=[];
+ for(const name of shows[id]||[id]){
+  const n=name==='idle'&&id==='demo'?30:clips[name].length;
+  for(let f=0;f<n;f++)list.push([name,f]);
+ }
+ bar.max=list.length-1;
+ for(const b of $('#actions').children)b.setAttribute('aria-pressed',b.dataset.key===id);
+ play(true);
+}
+function play(flag){playing=flag;toggle.textContent=playing?'暂停':'播放';draw()}
+function seek(n){tick=(+n+list.length)%list.length;play(false)}
+function draw(){
+ const f=Math.floor(tick),[name,i]=list[f];bar.value=f;
+ $('output').textContent=(names[name]||({walk_start:'起步',walk_end:'收步',run_start:'起跑',run_end:'停跑'})[name])+'　'+(f+1)+' / '+list.length;
+ canvases.forEach((c,k)=>{
+  const g=c.getContext('2d'),[im,x,y]=clips[(k?'open_':'')+name][i];
+  g.clearRect(0,0,c.width,c.height);g.save();
+  if(flip){g.translate(c.width,0);g.scale(-1,1)}
+  g.fillStyle='#857976';g.fillRect(0,554,c.width,1.5);
+  g.translate(key==='attack'||key==='demo'?386:500,554);g.scale(.92,.92);
+  if(im.complete&&im.naturalWidth)g.drawImage(im,-x,-y);
+  g.restore();
+ });
+}
+for(const [id,title] of Object.entries(names)){
+ const b=document.createElement('button');b.dataset.key=id;b.textContent=title;b.onclick=()=>select(id);$('#actions').append(b)
+}
+bar.oninput=()=>seek(bar.value);toggle.onclick=()=>play(!playing);
+$('#slow').onclick=e=>e.currentTarget.setAttribute('aria-pressed',slow=!slow);
+$('#flip').onclick=e=>{e.currentTarget.setAttribute('aria-pressed',flip=!flip);draw()};
+document.onkeydown=e=>{
+ if(e.code==='Space'){e.preventDefault();play(!playing)}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(Math.floor(tick)+(e.key==='ArrowRight'?1:-1))}
+};
+function frame(t){
+ if(playing){const prev=Math.floor(tick);tick=(tick+(last?Math.min(90,t-last):0)*(slow?.015:.03))%list.length;if(prev!==Math.floor(tick))draw()}
+ last=t;requestAnimationFrame(frame)
+}
+select('demo');Promise.all([...images.values()].map(im=>im.decode())).then(draw,()=>{$('p').textContent='未能读取动作。请保留同目录下的模型包与 frames 文件夹。'});requestAnimationFrame(frame)
+</script></html>

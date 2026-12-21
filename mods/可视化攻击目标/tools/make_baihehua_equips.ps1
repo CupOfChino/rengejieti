@@ -200,6 +200,7 @@ foreach ($e in $equips) {
   $v.IsCantDisboard = $true
   $v.DesignTag = 1
   $v.ItemAttrValue = @(3, 6)
+  $v.TagList = @('Bus.NoMythicalSettlement')
   $v.MythicalId = 0
   $v.ItemType = 3
   $v.IsBindCharacter = $true

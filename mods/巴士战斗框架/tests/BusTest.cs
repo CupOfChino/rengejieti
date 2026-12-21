@@ -41,6 +41,9 @@ public class BusTest : BaseUnityPlugin
                 string rel="Game/Buff/"+i+".txt";
                 var data=GameHelper.ESLoad<BaseSheetData>("Data",Path.Combine(path,rel)) as BuffTableData;
                 Assert(data?.Id==i,"重复或丢失 "+i);
+                if (i == BattleStatus.SteadfastId)
+                    Assert(data.Name.InputText == "坚守" && data.MaxLayer == 1 &&
+                        data.IconPathReference.Key == "bus97264_protection", "坚守表或守护图标引用异常");
                 Note(i+" "+data.Name.InputText+" "+data.IconPathReference.Key);
 
                 var icon=map.Single(t=>t.Key==data.IconPathReference.Key);

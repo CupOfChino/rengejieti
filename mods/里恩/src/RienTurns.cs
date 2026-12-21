@@ -232,9 +232,11 @@ namespace RienPartner
             if(!Unmasked(x))return;
             UpdateVersion(x,s);
             var fight=BattleHelper.FightContent;
-            // 普通调查员也可装备假面。只共享无对白运镜，不把持有人当成里恩计算被动。
+            // 伙伴只在原地换姿势。普通调查员装备假面时仍播放无对白短片。
             bool investigator=x.IsAlly&&x.Data is HeroRoleData and not PartnerRoleData;
-            if(!(Mine(x)||investigator)||!await PlayCinema(x,false)){
+            bool shown=IsRienPartner(x.Data)?await Aura.PartnerUnmask(x,s):
+                (Mine(x)||investigator)&&await PlayCinema(x,false);
+            if(!shown){
                 if(fight!=BattleHelper.FightContent||StateFor(x)!=s||BattleHelper.GameOptionIsBreak)return;
                 await Aura.Unmask(x);
             }
@@ -293,7 +295,8 @@ namespace RienPartner
             !(x.IsAlly?f.AllEnemies.Cast<BattleRole>():f.AllAllies).Any(e=>e!=null&&!e.IsDeath&&!e.IsRemoved);
         static async Task EndBattle(BattleRole x,State s){
             if(s?.Introduced==true){
-                ReleaseCinema();
+                // BattleEnd 清战斗层，保留本场保护直到胜利终幕播完并卸载战斗。
+                ReleaseCinema(releaseMedia:false);
                 await ClearRoof(s);
             }
             if(s!=null&&Mine(x)&&Alive(x)&&Cleared(x))await EndRound(x,s,true);
@@ -318,6 +321,10 @@ namespace RienPartner
         static class Triggers{
             // 混乱使用原生独立状态 101，CurLayer 可以为零。加入时记下，回合末结算前也检查一次。
             static void Prefix(BattleRole __instance,EBuffTriggerType __0,object[] __1){
+                // 生命消耗和直接改血也走 HpChange。先记录实值，避免后续被动治疗抵消这次扣血。
+                if(__0==EBuffTriggerType.HpChange&&BattleHelper.IsInBattle&&IsRoofBoss(__instance)&&
+                    StateFor(__instance)?.Roof is {} roof)
+                    roof.FatherLoss.Observe(BattleHelper.FightContent.Round,Hp(__instance));
                 if(__0!=EBuffTriggerType.RoundEnd&&
                     !(__0==EBuffTriggerType.BuffChanged&&__1?.Length>=2&&__1[0] is B.StunnedId&&__1[1] is true))return;
                 var x=__instance;
@@ -366,7 +373,11 @@ namespace RienPartner
                     foreach(int id in transient)await Clear(x,id);
                 }
                 if(!Alive(x))return;
-                if(trigger==EBuffTriggerType.HpChange){CheckLock(x);return;}
+                if(trigger==EBuffTriggerType.HpChange){
+                    CheckLock(x);
+                    if(IsRoofBoss(x)&&StateFor(x)?.Roof is {DamageDepth:0} roof)await GrantSteadfast(x,roof);
+                    return;
+                }
                 if(trigger==EBuffTriggerType.BattleStart){
                     if(Mine(x)){
                         await Prepare(x,true);

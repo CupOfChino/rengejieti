@@ -52,6 +52,13 @@ namespace AttackTargetVisualizer
             PatchOne(harmony, typeof(Patch_CheckCrazyTraitWakeAchievements));
             PatchOne(harmony, typeof(SecretTraitAvailability));
             PatchOne(harmony, typeof(HideDefaultSecretTraits));
+#if DEP_CURRENT
+            SecretTraitAccess.Load(UnityEngine.Application.persistentDataPath);
+            PatchOne(harmony, typeof(SecretTraitAccess.RefreshLibrary));
+            PatchOne(harmony, typeof(SecretTraitAccess.RebuildRole));
+            PatchOne(harmony, typeof(SecretTraitAccess.Add));
+            PatchOne(harmony, typeof(SecretTraitAccess.Create));
+#endif
             PatchOne(harmony, typeof(Patch_BuffDiceCheck_GetDiceResultList)); // 百合花：被魅惑时意志检定 +1 惩罚骰
             PatchOne(harmony, typeof(Patch_GetDiceData));                     // 同上（面板投骰那条路）
             PatchOne(harmony, typeof(Patch_Item_IsNeedBoth));                 // 记忆的双剑：双手近战武器只占 1 个槽
@@ -117,6 +124,11 @@ namespace AttackTargetVisualizer
                 }
                 _slowStarted = true;
                 _timer = 0f;
+#if DEP_CURRENT
+                // 启用工坊插件时大厅可能已完成第一次刷新。
+                if (Singleton<HallWorld>.HasInstance && !CoreHelper.IsInNetworkWorld)
+                    SecretTraitAccess.CheckLibrary(Singleton<HallWorld>.Instance);
+#endif
                 SecretText.ApplyDataOverlay();
                 SecretTraits.TickSlow();
                 return;

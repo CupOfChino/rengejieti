@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>里恩 · 双形态试演</title>
+<style>
+*{box-sizing:border-box}body{background:#19191a;color:#e9e4d9;margin:0;font:15px/1.5 "Microsoft YaHei",sans-serif}
+main{max-width:1380px;margin:auto;padding:clamp(16px,3vw,40px)}
+header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #464440;padding:0 0 18px}h1{font-size:28px;font-weight:550;letter-spacing:3px;margin:0}small{color:#d2b782;letter-spacing:2px}
+button{background:none;color:inherit;font:inherit;border:1px solid #57544d;border-radius:4px;padding:7px 16px;cursor:pointer}
+button:hover,button:focus-visible{border-color:#edd099}
+button[aria-pressed=true]{background:#dbc18c;color:#201d1c;border-color:#dbc18c}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+figure{position:relative;background:#bdb6b1;margin:0;border-radius:6px;overflow:hidden}
+figcaption{position:absolute;top:14px;left:16px;font-size:13px;letter-spacing:2px;color:#362e2a;border-left:3px solid;padding-left:9px}
+figure+figure figcaption{color:#761d1a}canvas{display:block;width:100%;height:auto}
+nav{margin-top:20px}footer{margin-top:18px;color:#c9c4b9}input{flex:1;accent-color:#d8bb7b;min-width:106px}output{font-variant-numeric:tabular-nums;min-width:125px;text-align:right}p{color:#a59f96;font-size:13px}
+@media(max-width:760px){section{grid-template-columns:1fr}button{padding:5px 9px}figure{max-width:520px;width:100%;justify-self:center}figcaption{font-size:11px}}
+</style>
+<main>
+<header><h1>里恩 <small>调查员模型</small></h1><small>动作试演　/　30 FPS</small></header>
+<nav id="actions" aria-label="选择动作"></nav>
+<section><figure><figcaption>戴面具 · 建卡默认</figcaption><canvas width="1000" height="636"></canvas></figure>
+<figure><figcaption>摘面具 · 隐藏形态</figcaption><canvas width="1000" height="636"></canvas></figure></section>
+<footer><button id="toggle">暂停</button><button id="slow" aria-pressed="false">半速</button><button id="flip" aria-pressed="false">转身</button><input type="range" aria-label="逐帧查看" id="bar" min="0" value="0"><output></output></footer>
+<p>两侧使用同一时刻的包内原帧。拖动进度条可停在任意一帧，方向键逐帧查看，空格暂停或继续。试演中战斗动作循环播放。</p>
+</main>
+<script type="text/plain" id="frames">__CLIPS__</script>
+<script>
+const $=q=>document.querySelector(q),clips={},images=new Map(),canvases=[...document.querySelectorAll('canvas')];
+const names={demo:'连续试演',idle:'待机',walk:'行走',run:'冲刺',dodge:'闪避',gethit:'受击',guard:'防御',attack:'大剑下劈'};
+for(const line of $('#frames').textContent.trim().split(/\r?\n/)){
+ let [id,loop,...frames]=line.split('|');clips[id]=[];
+ for(const rec of frames){
+  const [key,x,y,ticks]=rec.split(',');
+  if(!images.has(key)){const im=new Image();im.src='__BASE__/frames/'+key+'.png';images.set(key,im)}
+  for(let i=0;i<+ticks;i++)clips[id].push([images.get(key),+x,+y]);
+ }
+}
+const shows={demo:['idle','walk_start','walk','walk','walk_end','run_start','run','run','run_end','idle','dodge','idle','gethit','idle','attack','idle']};
+const bar=$('#bar'),toggle=$('#toggle');
+let key='demo',list=[],tick=0,slow=false,flip=false,playing=true,last=0;
+function select(id){
+ key=id;tick=0;last=0;list=[];
+ for(const name of shows[id]||[id]){
+  const n=name==='idle'&&id==='demo'?30:clips[name].length;
+  for(let f=0;f<n;f++)list.push([name,f]);
+ }
+ bar.max=list.length-1;
+ for(const b of $('#actions').children)b.setAttribute('aria-pressed',b.dataset.key===id);
+ play(true);
+}
+function play(flag){playing=flag;toggle.textContent=playing?'暂停':'播放';draw()}
+function seek(n){tick=(+n+list.length)%list.length;play(false)}
+function draw(){
+ const f=Math.floor(tick),[name,i]=list[f];bar.value=f;
+ $('output').textContent=(names[name]||({walk_start:'起步',walk_end:'收步',run_start:'起跑',run_end:'停跑'})[name])+'　'+(f+1)+' / '+list.length;
+ canvases.forEach((c,k)=>{
+  const g=c.getContext('2d'),[im,x,y]=clips[(k?'open_':'')+name][i];
+  g.clearRect(0,0,c.width,c.height);g.save();
+  if(flip){g.translate(c.width,0);g.scale(-1,1)}
+  g.fillStyle='#857976';g.fillRect(0,554,c.width,1.5);
+  g.translate(key==='attack'||key==='demo'?386:500,554);g.scale(.92,.92);
+  if(im.complete&&im.naturalWidth)g.drawImage(im,-x,-y);
+  g.restore();
+ });
+}
+for(const [id,title] of Object.entries(names)){
+ const b=document.createElement('button');b.dataset.key=id;b.textContent=title;b.onclick=()=>select(id);$('#actions').append(b)
+}
+bar.oninput=()=>seek(bar.value);toggle.onclick=()=>play(!playing);
+$('#slow').onclick=e=>e.currentTarget.setAttribute('aria-pressed',slow=!slow);
+$('#flip').onclick=e=>{e.currentTarget.setAttribute('aria-pressed',flip=!flip);draw()};
+document.onkeydown=e=>{
+ if(e.code==='Space'){e.preventDefault();play(!playing)}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(Math.floor(tick)+(e.key==='ArrowRight'?1:-1))}
+};
+function frame(t){
+ if(playing){const prev=Math.floor(tick);tick=(tick+(last?Math.min(90,t-last):0)*(slow?.015:.03))%list.length;if(prev!==Math.floor(tick))draw()}
+ last=t;requestAnimationFrame(frame)
+}
+select('demo');Promise.all([...images.values()].map(im=>im.decode())).then(draw,()=>{$('p').textContent='未能读取动作。请保留同目录下的模型包与 frames 文件夹。'});requestAnimationFrame(frame)
+</script></html>

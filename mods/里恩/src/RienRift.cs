@@ -5,22 +5,38 @@ using UnityEngine.UI;
 
 namespace RienPartner
 {
-    // 参考本地葬花的 BladeScreenRift。只在穿身前取一帧，在刀线两侧沿刃反向采样。
+    // 穿身前只取一帧。刀口两边各自平移，人物和背景共用同一块画面。
     internal sealed class RienRift:RawImage
     {
         internal const float Slope=RienTiming.CutAngle;
         const int Segments=28;
-        // 以一个角色的屏幕身高为单位。两侧各滑开 0.46，裂口延伸到敌人身后的场景。
-        const float Slide=.46f,Spread=.065f;
-        static readonly float[] Width={.074f,.106f,.35f,.66f,1f,1.40f};
-        static readonly float[] Mask={0,1,1,.92f,.55f,0};
+        const float Reach=3.05f,FullOpacity=.12f;
+        static readonly float[] Width={0,.032f,.35f,.66f,1f,1.40f};
+        static readonly float[] Mask={0,1,1,1,.55f,0};
         Canvas overlay;
-        RenderTexture scene;
-        bool sampled,requested;
-        float height,amount;
-        Vector2 origin,tangent,entry,exit;
-        int slideDirection=1;
-        internal static RienRift Create(){
+        Texture2D scene;
+        SpriteRenderer targetBody;
+        bool requested,canCover,covered;
+        float amount;
+        Vector2 screen,crop,entry,exit;
+        CutFrame snapshot,current;
+        int attackSide;
+
+        // 以靶心为原点，沿刀线、垂直刀线各一身高。取景与显示各投影一次，避免震屏或推镜把靶心带偏。
+        readonly struct CutFrame
+        {
+            internal readonly Vector2 center,along,across;
+            internal readonly float height;
+            internal CutFrame(Camera camera,Vector3 target,Vector3 blade){
+                var p=camera.WorldToScreenPoint(target);
+                center=p;
+                along=camera.WorldToScreenPoint(target+blade)-p;
+                across=new Vector2(-along.y,along.x);
+                height=p.z>0?along.magnitude:0;
+            }
+            internal Vector2 Point(float u,float v)=>center+along*u+across*v;
+        }
+        internal static RienRift Create(SpriteRenderer target){
             var root=new GameObject("Rien.space",typeof(RectTransform),typeof(Canvas));
             var canvas=root.GetComponent<Canvas>();
             canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.enabled=false;
@@ -28,74 +44,100 @@ namespace RienPartner
             cut.transform.SetParent(root.transform,false);
             cut.rectTransform.anchorMin=Vector2.zero;cut.rectTransform.anchorMax=Vector2.one;
             cut.rectTransform.offsetMin=cut.rectTransform.offsetMax=Vector2.zero;
-            cut.raycastTarget=false;cut.overlay=canvas;
+            cut.raycastTarget=false;cut.overlay=canvas;cut.targetBody=target;
             return cut;
         }
-        IEnumerator Capture(){
+        IEnumerator Capture(Camera camera,Vector3 target,Vector3 blade,Vector3 start,float bodyHeight){
             yield return new WaitForEndOfFrame();
-            if(overlay==null||Screen.width<2||Screen.height<2)yield break;
+            if(overlay==null||camera==null||Screen.width<2||Screen.height<2)yield break;
+            snapshot=new CutFrame(camera,target,blade);
+            if(snapshot.height<2)yield break;
+            // 仅在取到完整人物时接管显示。大体型、出屏、原先已隐藏的目标保留原生显示。
+            if(targetBody!=null&&targetBody.isVisible&&!targetBody.forceRenderingOff){
+                var bounds=targetBody.bounds;
+                Vector2 p=camera.WorldToScreenPoint(bounds.center);
+                float margin=snapshot.height*.72f;
+                canCover=bounds.size.y<=bodyHeight*1.3f&&bounds.size.x<=bodyHeight&&
+                    (p-snapshot.center).magnitude<snapshot.height*.3f&&p.x>=margin&&p.y>=margin&&
+                    p.x<=Screen.width-margin&&p.y<=Screen.height-margin;
+            }
+            entry=camera.WorldToScreenPoint(start);
+            screen=new Vector2(Screen.width,Screen.height);
+            // 只取两片实际覆盖的矩形。ReadPixels 与 WorldToScreenPoint 都以屏幕左下为原点。
+            float Extent(float x,float y)=>Mathf.Abs(x)*(Reach+RienTiming.CutSlide)+Mathf.Abs(y)*Width[Width.Length-1]+2;
+            var extent=new Vector2(Extent(snapshot.along.x,snapshot.across.x),Extent(snapshot.along.y,snapshot.across.y));
+            var min=Vector2.Max(Vector2.zero,snapshot.center-extent);
+            var max=Vector2.Min(screen,snapshot.center+extent);
+            int x=Mathf.FloorToInt(min.x),y=Mathf.FloorToInt(min.y);
+            int w=Mathf.CeilToInt(max.x)-x,h=Mathf.CeilToInt(max.y)-y;
+            if(w<2||h<2)yield break;
+            crop=new Vector2(x,y);
+            var previous=RenderTexture.active;
             try{
-                scene=new RenderTexture(Screen.width,Screen.height,0,RenderTextureFormat.ARGB32){
+                RenderTexture.active=null;
+                scene=new Texture2D(w,h,TextureFormat.RGB24,false){
                     name="Rien.cut-frame",filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp
                 };
-                ScreenCapture.CaptureScreenshotIntoRenderTexture(scene);
-                texture=scene;sampled=scene.IsCreated();
-            }catch(Exception ex){Plugin.Warn("空间斩取景失败 "+ex.Message);}
+                scene.ReadPixels(new Rect(x,y,w,h),0,0,false);
+                scene.Apply(false,true);
+                texture=scene;
+            }catch(Exception ex){Release();Plugin.Warn("空间斩取景失败 "+ex.Message);}
+            finally{RenderTexture.active=previous;}
+        }
+        // 画面完全接替原位精灵后，遮住裂缝和起手避让区下的原身。只恢复自己隐藏的精灵。
+        void Cover(bool active){
+            if(!canCover||targetBody==null||covered==active)return;
+            if(active&&targetBody.forceRenderingOff)return;
+            targetBody.forceRenderingOff=covered=active;
         }
         internal void Paint(Camera camera,Vector3 center,Vector3 actor,Quaternion view,float h,int side,float age,float flashAge){
-            // side 为出手侧，Bank 的 side 为刀线两岸。镜像时既要翻转斜率，也要翻转沿刃采样的方向。
-            slideDirection=side>0?-1:1;
+            var blade=view*Quaternion.Euler(0,0,side*Slope)*Vector3.right*h;
             if(!requested&&flashAge>=-13&&flashAge< -8&&camera!=null&&SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null){
-                // 取整幅战斗画面，保留背景、目标与周围景物的相对位置。
-                entry=camera.WorldToScreenPoint(actor+view*Vector3.up*(h*.22f));
-                requested=true;StartCoroutine(Capture());
+                requested=true;attackSide=side;
+                StartCoroutine(Capture(camera,center,blade,actor+view*Vector3.up*(h*.22f),h));
             }
             float previous=amount;
             amount=RienTiming.Separation(age);
-            if(camera==null||!sampled||amount<=0||scene==null||scene.width!=Screen.width||scene.height!=Screen.height){
-                overlay.enabled=false;return;
+            if(camera==null||amount<=0||scene==null||screen.x!=Screen.width||screen.y!=Screen.height){
+                overlay.enabled=false;Cover(false);return;
             }
-            var c=camera.WorldToScreenPoint(center);
-            if(c.z<=0){overlay.enabled=false;return;}
-            var end=camera.WorldToScreenPoint(center+view*Quaternion.Euler(0,0,side*Slope)*Vector3.right*h);
+            var next=new CutFrame(camera,center,blade);
+            if(next.height<2){overlay.enabled=false;Cover(false);return;}
             Vector2 held=camera.WorldToScreenPoint(actor);
-            if(overlay.enabled&&previous==amount&&exit==held&&origin==(Vector2)c&&tangent==((Vector2)(end-c)).normalized&&Mathf.Approximately(height,(end-c).magnitude))return;
-            exit=held;
-            origin=c;tangent=((Vector2)(end-c)).normalized;
-            height=(end-c).magnitude;
-            if(height<2){overlay.enabled=false;return;}
-            overlay.enabled=true;SetVerticesDirty();
+            if(overlay.enabled&&previous==amount&&exit==held&&current.center==next.center&&current.along==next.along)return;
+            exit=held;current=next;
+            overlay.enabled=true;SetVerticesDirty();Cover(amount>=FullOpacity);
         }
         protected override void OnPopulateMesh(VertexHelper mesh){
             mesh.Clear();
-            if(amount<=0||height<2)return;
-            var screen=new Vector2(Screen.width,Screen.height);
-            Bank(mesh,screen,-1);Bank(mesh,screen,1);
+            if(amount<=0||current.height<2||scene==null)return;
+            var size=new Vector2(scene.width,scene.height);
+            Bank(mesh,size,-1);Bank(mesh,size,1);
         }
         // 在旧画面中避开起手姿势，在当前画面中保留穿出后的里恩。
         static float ClearBody(Vector2 delta,float w,float h){
             float x=delta.x/w,y=delta.y/h;
             return Mathf.Clamp01((x*x+y*y-.8f)*1.55f);
         }
-        void Bank(VertexHelper mesh,Vector2 screen,int side){
-            var normal=new Vector2(-tangent.y,tangent.x)*side;
+        void Bank(VertexHelper mesh,Vector2 size,int side){
+            var shift=RienTiming.CutShift(attackSide,side,amount);
             int start=mesh.currentVertCount,rows=Width.Length;
             // 位移负责复原。只在两幅画面接近重合时过渡透明度，避免半程看见两个敌人。
-            float opacity=RienTiming.Ease(amount/.12f);
+            float opacity=RienTiming.Ease(amount/FullOpacity);
             for(int i=0;i<=Segments;i++){
                 float u=2f*i/Segments-1;
                 float taper=1-RienTiming.Ease((Mathf.Abs(u)-.56f)/.44f);
-                Vector2 line=origin+tangent*(slideDirection*u*height*3.05f);
+                float along=u*Reach;
                 for(int j=0;j<rows;j++){
-                    float weight=Mask[j]*taper;
-                    // 刃中给银白高光留出宽度，向刀尖收窄，避免截面盖住刃脊。
-                    float width=j<2?Width[j]*Mathf.Max(.1f,1-1.15f*u*u):Width[j]*(1-.42f*u*u);
-                    Vector2 p=line+normal*(height*width);
-                    Vector2 uv=p+(tangent*(slideDirection*side*Slide)+normal*Spread)*(height*weight*amount);
-                    float bounds=Mathf.Min(Mathf.Min(uv.x,screen.x-uv.x),Mathf.Min(uv.y,screen.y-uv.y));
-                    float alpha=weight*opacity*Mathf.Clamp01(bounds/16f);
-                    alpha*=ClearBody((uv-entry)/height,.80f,1.64f)*ClearBody((p-exit)/height,.57f,.77f);
-                    mesh.AddVert(p-screen*.5f,new Color(1,1,1,alpha),uv/screen);
+                    // 透明度只做边缘过渡。每一岸从原切线取到外缘，绝不按透明度拉伸或跨线取样。
+                    float across=side*Width[j]*(1-.42f*u*u);
+                    var source=snapshot.Point(along-shift.slide,across);
+                    var p=current.Point(along,across+shift.gap);
+                    var uv=source-crop;
+                    float bounds=Mathf.Min(Mathf.Min(uv.x,size.x-uv.x),Mathf.Min(uv.y,size.y-uv.y));
+                    float alpha=Mask[j]*taper*opacity*Mathf.Clamp01(bounds/16f);
+                    alpha*=ClearBody((source-entry)/snapshot.height,.95f,1.64f)*ClearBody((p-exit)/current.height,.57f,.77f);
+                    mesh.AddVert(p-screen*.5f,new Color(1,1,1,alpha),uv/size);
                     if(i==0||j==0)continue;
                     int k=start+i*rows+j;
                     mesh.AddTriangle(k-rows-1,k-rows,k);mesh.AddTriangle(k-rows-1,k,k-1);
@@ -108,9 +150,11 @@ namespace RienPartner
             Release();
         }
         void Release(){
+            Cover(false);
             if(scene==null)return;
-            texture=null;scene.Release();Destroy(scene);scene=null;
+            texture=null;Destroy(scene);scene=null;
         }
+        protected override void OnDisable(){Cover(false);base.OnDisable();}
         protected override void OnDestroy(){Release();base.OnDestroy();}
     }
 }

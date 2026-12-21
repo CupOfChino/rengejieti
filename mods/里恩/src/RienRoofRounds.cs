@@ -20,6 +20,8 @@ namespace RienPartner
         const int Blood=886310,Linked=886311,Crown=886312,Blade=886313,Fortune=886314,Alert=886315,
             BossHeart=886357,BossMask=886316,BossWound=886317,BossAddiction=886318,BossHermes=886319,BossOrder=886350,Daughter=RoofRules.Daughter;
         internal sealed class RoofBattle {
+            public readonly RoofRules.FatherLoss FatherLoss=new();
+            public int DamageDepth;
             public int Issued,Round,PhaseRound,LastFurioso,SecondSlots,SkillBits,Weapons,Hits,Debt,Stock,LinkBonus,StartClash=-1;
             public bool Open,Special,Addicted,HitMark,Kill,KillMark,Settling;
             public int FinalRound=-1;
@@ -89,6 +91,7 @@ namespace RienPartner
             // 装备事件只加上限，战斗初始的 433 点还需补齐双蛇杖的 5 点。
             if(MaxHp(x)==433)await x.Data.ChangeMaxValue(true,"5","rien.roof.staff",extraAttr:ERoleExtraAttribute.CurrentHp);
             if(MaxHp(x)==438&&Hp(x)==433)await Change(x,ERoleExtraAttribute.CurrentHp,5);
+            r.FatherLoss.Observe(BattleHelper.FightContent.Round,Hp(x));
 #if DEP_CURRENT
             await ReleaseLock(x);await x.Data.AddHpBottomLimit(Math.Min(Hp(x),MaskFloor(x)),LockKey);
 #else
@@ -183,6 +186,7 @@ namespace RienPartner
         static async Task RoofStart(BattleRole x,State s){
             var r=s.Roof;
             if(r==null)return;
+            r.FatherLoss.Observe(s.Round,Hp(x));
             r.Round++;r.Hits=0;r.HitMark=r.Kill=r.KillMark=false;
             r.Drain.Clear();r.Plans.Clear();r.Picks.Clear();r.PickOrder=0;s.Tagged=Array.Empty<int>();
             foreach(var y in r.Saved.ToArray())if(Alive(y))await Change(y,ERoleExtraAttribute.CurrentHp,MaxHp(y)-Hp(y));

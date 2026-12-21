@@ -17,11 +17,13 @@ namespace RienPartner
         static IDisposable border;
         static SceneLyrics roofLyrics;
         static Dictionary<string,CinemaTrack> tracks;
-        static void ReleaseCinema(){
-            var old=playing;playing=null;
-            Cancel(old);border?.Dispose();border=null;
-            if(roofLyrics!=null)roofLyrics.Dispose();
-            roofLyrics=null;
+        static void ReleaseCinema(bool releaseMedia=true){
+            try{
+                var old=playing;playing=null;
+                Cancel(old);border?.Dispose();border=null;
+                if(roofLyrics!=null)roofLyrics.Dispose();
+                roofLyrics=null;
+            }finally{if(releaseMedia)RoofMedia.End();}
         }
         static byte[] CinemaImage(string id){
             string name=id=="grip"?id:"skill_"+id;
@@ -56,6 +58,10 @@ namespace RienPartner
                 }
             }catch(Exception e){Plugin.Warn("开场音效配置无法读取 "+e.Message);}
         }
+        // 同一组源时间供屋顶、假面调查员和原地换姿共用。短版只换算一次播放时间。
+        static readonly (float time,string num)[] MaskSounds={
+            (23.16f,"2"),(23.76f,"3"),(25.70f,"4"),(29.98f,"5")
+        };
         static void Dubbing(BattleReel reel,bool opening,bool boss,CinemaTrack track){
             if(string.IsNullOrEmpty(Sound.ResourceRoot))return;
             string audio=Path.Combine(Sound.ResourceRoot,"sound");
@@ -86,8 +92,98 @@ namespace RienPartner
                     float[] at={.72f,5.03f,10.34f,0,22.37f,29.97f};
                     for(int i=0;i<at.Length;i++)if(at[i]>0)Voice(at[i],"摘面具","9SV-BAT17-26-"+(i+1));
                 }
-                Fx(23.16f,"sq2","2");Fx(23.76f,"sq2","3");Fx(25.70f,"sq2","4");
-                Fx(29.98f,"sq2","5");
+                foreach(var cue in MaskSounds)Fx(cue.time,"sq2",cue.num);
+            }
+        }
+        static partial class Aura
+        {
+            // 短版只取原画和脚点。左脸素材朝左，原生待机已翻成朝右，落地的面具也要随人物镜像。
+            internal static async Task<bool> PartnerUnmask(BattleRole actor,State state){
+                var fight=BattleHelper.FightContent;
+                var body=Body(actor);
+                if(fight==null||body==null||body.sprite==null||body.bounds.size.y<.01f)return false;
+                var view=Get(actor);
+                var feet=Foot(body);
+                float unit=body.bounds.size.y/469f;
+                bool hidden=body.forceRenderingOff,moving=view.Moving,started=false;
+                var oldFeet=view.MovingFeet;var oldEye=view.Eye;
+                SpriteRenderer pose=null;
+                Texture2D texture=null;
+                try{
+                    var track=CameraTrack(false);
+                    pose=Layer(body,"partner-mask",0);
+                    pose.sharedMaterial=body.sharedMaterial;
+                    texture=ShowTexture();
+                    var mist=new SpriteRenderer[6];
+                    var drops=new SpriteRenderer[9];
+                    var flash=MaskLight(body,pose);
+                    for(int i=0;i<mist.Length;i++)mist[i]=MaskLight(body,pose);
+                    for(int i=0;i<drops.Length;i++)drops[i]=MaskLight(body,pose);
+                    using var audio=Sound.MaskTrack(actor,track);
+                    string last=null;
+                    float start=Time.unscaledTime;
+                    while(body!=null&&pose!=null&&Body(actor)==body&&Alive(actor)&&BattleHelper.IsInBattle&&
+                        BattleHelper.FightContent==fight&&!BattleHelper.GameOptionIsBreak&&StateFor(actor)==state){
+                        float elapsed=Time.unscaledTime-start;
+                        if(elapsed>=track.ShortLength||elapsed>.25f&&Input.GetKeyDown(KeyCode.Space))break;
+                        float t=track.ShortTime(elapsed);
+                        var frame=track.Sample(t,1);
+                        if(frame.Pose!=last){
+                            var data=CinemaImage(frame.Pose);
+                            Drop(pose.sprite);
+                            if(data==null||!texture.LoadImage(data,false))throw new InvalidDataException(frame.Pose);
+                            // 面具落地后画布加宽、加高，最后一姿的脚点也有偏移，不能靠图框居中。
+                            pose.sprite=SpriteOf(texture,new Vector2(frame.Anchor/texture.width,1-450f/texture.height),1/unit);
+                            last=frame.Pose;
+                        }
+                        var rotation=ScreenRotation();
+                        pose.transform.SetPositionAndRotation(feet,rotation);
+                        pose.flipX=PositionSide(body,null,rotation*Vector3.right)<0;
+                        pose.color=body.color;
+                        view.MovingFeet=feet;view.Eye=feet+rotation*Vector3.up*(unit*380);
+                        view.Moving=body.forceRenderingOff=started=true;
+                        MaskEffects(t,unit,pose.flipX,flash,mist,drops);
+                        audio?.Step(elapsed);
+                        await Task.Yield();
+                    }
+                    return true;
+                }catch(Exception ex){Plugin.Warn("伙伴摘面具中断 "+ex);return started;}
+                finally{
+                    view.Moving=moving;view.MovingFeet=oldFeet;view.Eye=oldEye;
+                    if(body!=null)body.forceRenderingOff=hidden;
+                    if(pose!=null){pose.gameObject.SetActive(false);Drop(pose.sprite);Drop(pose.gameObject);}
+                    Drop(texture);
+                }
+            }
+            static SpriteRenderer MaskLight(SpriteRenderer body,SpriteRenderer pose){
+                var light=Layer(body,"mask-light",1);
+                light.transform.SetParent(pose.transform,false);
+                light.sprite=RoofLights.Mist;
+                return light;
+            }
+            static void MaskEffects(float t,float unit,bool flip,SpriteRenderer flash,SpriteRenderer[] mist,SpriteRenderer[] drops){
+                // flipX 只翻人物贴图，烟、面具落地闪光和血丝的局部坐标另行翻转。
+                float sign=flip?-1:1;
+                void Place(SpriteRenderer r,float x,float y,float w,float h,Color color){
+                    r.transform.localPosition=new Vector3(sign*x,y,0)*unit;
+                    r.transform.localScale=new Vector3(w*unit,h*unit,1);
+                    r.color=color;
+                }
+                for(int i=0;i<mist.Length;i++){
+                    float p=Mathf.Repeat((float)i/mist.Length+t*.57f,1),w=9+37*p;
+                    Place(mist[i],11+13*p+Mathf.Sin(5*p+i*.2f)*5,384+121*p,w,w*1.48f,
+                        new Color(.93f,.94f,.93f,.32f*(1-p)));
+                }
+                flash.enabled=t>=24&&t<24.25f;
+                if(flash.enabled)Place(flash,104,2,170,8,new Color(1,1,1,1-Ease(24,24.25f,t)));
+                float age=(t-29.98f)/.86f;
+                for(int i=0;i<drops.Length;i++){
+                    var r=drops[i];r.enabled=age>=0&&age<1;
+                    if(!r.enabled)continue;
+                    float u=age*(93+37*Mathf.Sin(i*52));
+                    Place(r,11+u,367-u*Mathf.Sin(i*8.5f)*.42f-age*age*53,18*(1-age),5,new Color(.73f,.01f,.014f,1-age));
+                    r.transform.localRotation=Quaternion.Euler(0,0,-sign*(Mathf.Sin(i*8.5f)*24+45*age));
+                }
             }
         }
         static async Task<bool> PlayCinema(BattleRole actor,bool opening){
@@ -95,6 +191,7 @@ namespace RienPartner
             var state=StateFor(actor);
             if(fight==null||state==null||playing!=null)return false;
             bool boss=IsRoofBoss(actor);
+            if(boss&&!RoofMedia.CanPlay(fight))return false;
             var reel=new BattleReel();
             try{
                 var track=CameraTrack(opening);

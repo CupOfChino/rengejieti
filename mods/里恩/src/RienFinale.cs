@@ -49,7 +49,7 @@ namespace RienPartner
             }
             static async Task WaitForEnding(Task original,BattleFightContent fight,FinaleState state){
                 await original;
-                if(!fight.IsFightOver||fight.CurrentResult!=EFightResult.HeroWin||!Current(fight,state))return;
+                if(!fight.IsFightOver||fight.CurrentResult!=EFightResult.HeroWin||!Current(fight,state)||!RoofMedia.CanPlay(fight))return;
                 if(state.Gate!=null){await state.Gate.Task;return;}
                 state.Gate=new TaskCompletionSource<bool>();
                 try{
@@ -94,7 +94,9 @@ namespace RienPartner
             if(roofLyrics!=null)roofLyrics.Dispose();
             roofLyrics=null;
             var data=await LoadEnding();
-            var reel=new BattleReel{Duration=data.board.duration,WaitForAudio=true,Current=()=>Current(fight,state),Load=EndingImage};
+            if(!Current(fight,state)||!RoofMedia.CanPlay(fight))return;
+            var reel=new BattleReel{Duration=data.board.duration,WaitForAudio=true,
+                Current=()=>Current(fight,state)&&RoofMedia.CanPlay(fight),Load=EndingImage};
             using var take=data.music.BindEnding(reel.Events,RoofMusic);
             var captions=new CinemaTrack{dialogue=data.dialogue};
             var actor=state.Lead;

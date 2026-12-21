@@ -18,6 +18,8 @@
 | 终局与奖励 | [RienDuel](src/RienDuel.cs)、[RienForestCard](src/RienForestCard.cs)、[RienFinale](src/RienFinale.cs)、[RienRewards](src/RienRewards.cs)。森罗炎象 886335 是临时技能。 |
 | 中英文、状态链接与投影 | [里恩描述规范](技能描述规范.md)、[生成器](tools/combat_data.py)、[正式版双语表](resource/屋顶/战斗文本.json)、[特质阅读器](src/RienTraitReader.cs)、[装备文字](src/RienGearText.cs)。 |
 | 人物和武器演出 | [武器分镜索引](里恩武器分镜索引.md)、[认片记录](参考视频武器动作盘点.md)、[动作索引](resource/weapon-actions.json)、[姿势配对](tools/pose-forms.json)、[烘焙](tools/bake.mjs)。 |
+| 探索步态小样 | [试走与第四版对照](特效预览/里恩步态-第五版/里恩试走.html)、[八张跑姿](特效预览/里恩步态-第五版/八张跑姿.png)、[Spine 3.8.75 工程](特效预览/里恩步态-第五版/源工程/Rien.spine)、[骨架生成脚本](特效预览/里恩步态-第五版/源工程/步态骨架.cjs)。源工程是戴面具版，正式伙伴移动沿用原实现。 |
+| 调查员联动 | [独立模型包](../里恩调查员模型/AI协作文档.md) 使用第五版步态。建卡同时选择里恩、食指父辈、神谕代行者才补正式特质与技能。模型包的 SupplyKit 入本和读档时核对八件行装，RienGear.IsRienInvestigator 识别身份，EquipInvestigator 负责穿戴双蛇杖与假面。保留调查员编号与神话槽。RienDamage.IndexRole 排除只选职业的角色。修改接待战运行件需统一重建候选。 |
 | 语音和字幕 | [配音时间表](里恩配音时间表.md)、[RienAudio](src/RienAudio.cs)、[播报条件](src/Announcements.cs)、[战前对白](resource/屋顶/战前/S950B.json)。 |
 
 ## 高频构建与验证流程
@@ -51,7 +53,7 @@ $env:DEP_UNITY_API = (Resolve-Path '../../tools-external/Depersonalization/Unity
 
 ### 逐段攻闪与两种反击
 
-- WeaponChecks 在实际 DiceCheckProcess 准备并播放。普通技分别为 2、3、4 段，Furioso 为 9 段。未命中也登记抽取。各段独立保留闪避、防守与援护结果。闪避仍播动作，接触时只显示一次 MISS。用实际日志核对连续 1/9 至 9/9，终局下令画面不参与这项验证。
+- WeaponChecks 在实际 DiceCheckProcess 准备并播放。普通技分别为 2、3、4 段，Furioso 为 9 段。未命中也登记抽取。各段独立保留闪避、防守与援护结果。闪避仍播动作，每段只显示一次 MISS。刺剑 15 在首个打点先用 [Response](src/RienContact.cs) 托起模型，再显示空中 MISS，无受击震动和命中附效。核对日志 1/9 至 9/9，终局下令画面不参与验证。
 - 普通攻击和反击不换目标。Furioso 显示全体箭头，首段优先指令对象，其余逐段随机。目标阵亡只重选失效段。三版额外的攻击成功区间 +30、大成功和困难成功各 +20 为隐藏加成，不上卡。第九段失败时保留原骰面，按正常伤害的 20% 命中。
 - 普通闪避反击等概率抽一把。伙伴「不足之处填补3次」从反击开始时的缺口抽三次，允许重复。屋顶「不足之处填补1次」共两段，只有第一段补缺。装备减伤在西装与反击共用的 10 点门槛上判定，实际扣血只走一次。
 - 双蛇杖削闪只认 886144、886343、886355。PrescriptRange 与 DodgeRoof 关联当前攻闪骰，基础削减 10，目标每层沉沦再减 2，至多额外减 10。不要改常驻闪避。镰刀暴击交给框架 Poise，避免重复乘倍率。
@@ -60,15 +62,26 @@ $env:DEP_UNITY_API = (Resolve-Path '../../tools-external/Depersonalization/Unity
 
 ### 屋顶战与奖励
 
+- 两阶段父辈的 [FatherLoss](src/RoofRules.cs) 按实际生命值变化累加，受伤、直扣和消耗合计 20 点发一次坚守。伤害路径等 [FatherDamage](src/RienRoofDefence.cs) 后置再发，避免触发段进入坚守自身的进度。需使用提供 SteadfastId（97264028）的巴士框架。
 - 以[屋顶战机制](里恩Boss战机制.md)为准。首名调查员是良秀位，伙伴及召唤物不占此位。单人固定 6 层 Malkuth，仅带召唤物仍算单人。组队由其他调查员和伙伴共享 12 减入场调查员数。耗尽后保留状态、金光和生命值上限，胜利只给持有者恢复 50 点理智值。
 - 直接伤害由 Direct 在减伤后记录锁血前数值。RoofChanges 合并刃、血缘、Malkuth、SaiKai 和原生下限。HideHudNumbers 控制专属数字。部分扣血用 ReplaceNext 校验目标和实扣值，全部挡住只补一条。吸血与击杀仍看实际生命值变化。
 - 拦截沿用速度、指令对象和锁定限制。手选只接受单体攻击，同槽先比速度，同速先选者优先。检查多行动槽撤销与重新指向。终局临时牌和行动槽由 DuelBoard 恢复，不能写进存档。
 - 森罗炎象 886335 装备后由 [ForestSlot](src/RienForestCard.cs) 单独替换良秀第 0 槽的外观。4.0.1 的原版外框在 `Anim_EditorAction/BG` 和 `Anim_SkillShow/BG`。两处共用「森罗炎象行动.png」，保留点击、先攻和箭头锚点。复测选敌、确认、撤销重选与退场恢复，注意多槽克隆和原生 HUD 交接时不能叠框。
-- 对面里恩由 DuelBoard.Charging 标记等待下令的时段。[RenderCharge](src/RienAura.cs) 循环播放 [ReadyFlame](src/RienReady.cs) 的摘面版前后墨焰，朝向良秀。选招和撤销不中断，进入终局影片前隐藏。不要用上一轮的行动状态判断终局蓄力。
+- 对面里恩由 DuelBoard.Charging 标记等待下令的时段。[RenderCharge](src/RienAura.cs) 循环播放[共用墨焰](src/RienReady.cs)，人物摘面并朝向良秀。选招和撤销不中断，进入终局影片前隐藏。不要用上一轮的行动状态判断终局蓄力。
 - SaiKai 的通用奖励骰、每战一次保命与触发后的战后解除重伤适用于两态。苏醒在探索、战斗每回合各恢复 1 点生命值和理智值。沉睡只额外增加 20 点理智值上限。
 
 ### 编辑器分镜与原片索引
 
+- 探索步态使用 `resource/sd/左脸` 原图。待机上下呼吸，起步放手，单手插兜行走，收步站稳再抚胸。行走收短步幅，承重腿接近伸直。跑步扶面具。`run` 以 `waist` 插槽切换 8 张整身图，`dashLeft` 是原始 `基础动作/move.png`。`beats` 每步 12 格，蹬伸、回收、换脚、发力分别占 6、2、2、2 格。换脚时脚跟抬起，前掌向前折平贴地。改腿形看 `parts`，改重心看 `dashArc`、`dashPose`。腾空时髋部平移连续插值，接地时用阶梯曲线让鞋形与高度同时切换。`showcase` 是 30 fps 合成演示，独立动作从 `idle`、`walk`、`run` 和走跑的 `_start`、`_end` 选取。工程保留同级 `images/`。原生 PNG 导出遇首段发白时先留 45 帧待机作预滚。Node 加载 `@napi-rs/canvas` 后运行生成脚本会另建 `temp/RienRig-*`，不会自动刷新已保存的工程或内嵌数据的试走页。
 - [逐帧核对表](里恩武器分镜索引.md#编辑器分镜与原片索引)按 30 fps、从零计数。左右脸按角色自身判断，戴面具和摘面具单独配对。待机只做上下呼吸，脚点对齐靶心，穿身换边单独验证。人物动作、光效和伤害段数分别校验。
-- 戴面具准备使用 Spine 05 脚边墨焰，核对预滚与实接动作。烘焙后同步 sequence、底片和切图，不覆盖其他武器目录。每次改招检查两种形态、左右方向、同武器连抽、移动和受击中断。编辑器入口见[自查指南](../../tools/vfx-editor/Agent自查指南.md)。
+- 伙伴摘面具由 [PartnerUnmask](src/RienCinema.cs) 读取 4.1 秒短版，左脸原图按 PositionSide 翻转。脚点用每姿 Anchor 和距顶 450 像素，面具落地后不能按图高重算。假面调查员保留短片，Boss 保留长片。
+- 镰刀 8、37 的握柄十字光在 [StrikeLight](src/RienStrikeLight.cs)。长枪 [LanceAir](src/RienLance.cs) 对齐枪尖，单刺一环、二次贯刺和越靶两环。原片参照 796、835、2555、3226 帧。改轮廓后运行 [bake_lights.ps1](tools/bake_lights.ps1) 的 `-OutputDir` 输出到新目录，核对后同步六张 light 图。运行时仅读入成图，旧包缺图才走低密度轮廓函数。
+- 断空 [RienRift](src/RienRift.cs) 在穿身前帧末按屏幕左下原点局部取景一次。取景与显示各用对应的靶心和刃线，透明度不参与位移。Cover 只在切片完全显现且目标完整入镜时暂时隐藏原身。复测 Boss 连段换边、震屏、出屏和中断后模型恢复。
+- 武器保留高采样原稿，按各招近景倍率绘制，单层宽 1120 到 2600。导出时对每个完整图层按预乘透明度做 Lanczos 缩放，宽高取约三分之二，保持 5∶3，成品宽 745 到 1735。RGB 各通道就近取 5 的倍数，减色不改透明度。独立四倍人物和光效贴图维持原样。比较画质时用同一帧、同一身高，不能改变靶心、位移或时钟。
+- 只重绘武器特效用 `node tools/bake.mjs --fx-only`，可加 `--clips=6,20,36`。只重做就绪墨焰用 `node tools/bake.mjs --smoke`。导出后运行 `py -3.11 -B tools/pack_film.py <新成品目录> <原始分镜目录>`。比对 sequence 未变后，仅同步成品目录的 RIF2 到 `resource/战斗/演出`。不要用未裁边 PNG 流覆盖。整套为 40 段和一条 ready 墨焰。
+- 两种形态只换人物，墨焰共用 `ready-mask.frames`。由分镜 12 的 Spine 05 六轨分别错开接缝，前后层各 360×216，保留原 PNG。30 fps 正放 0..108，背烟消散不混回待机，124..132 只用于戴面冲步。墨焰锚点始终为 (426,369)，分镜 11 的人物仍用横坐标 520。核对连续三圈、换边、终局等待和两种冲步。
+- [pack_film](tools/pack_film.py) 构建时按完整帧分块，目标每块 2 MiB。RIX2 索引、.part 和里恩代码必须一起更新。[舞台](src/RienStage.cs) 在判定和换手期间预读起手，[Film](src/RienFilm.cs) 只提前读下一块。后台只取独立字节流，跳帧或预读未完成时按实际帧号直接读，贴图仍在主线程更新。待机只缓存已播过的压缩帧，失去就绪或离场时释放。验收需覆盖预读失败、中断、收墨与下一招重叠。
+- [RoofMedia](src/RienRoofMedia.cs) 只在 RIENBOSS 的 Install 前缀申请一次保护，跨阶段保留到终幕结束、卸载或重开。占用冲突时跳过媒体接管，旧框架无接口时沿用原流程。联调时一起检查框架和自定义背景版本。
+- 改招时同步对应的 sequence、底片和切图，不覆盖其他武器目录。检查两种形态、左右方向、同武器连抽、移动和受击中断。编辑器入口见[自查指南](../../tools/vfx-editor/Agent自查指南.md)。
 - 战前对白按 S950B 实际编号匹配。开场沿用房间音乐，转战斗换 SAIKAI。音轨受技能起手和武器接触分别驱动，盘点用 [里恩配音时间表](里恩配音时间表.md)。
+- [屋顶开场](src/RienRoof.cs) 在 4.0.1 通过五参 `BattleFightContent.InstallAsync` 的 `NoteRetry` 申请[演出保护](src/RienRoofMedia.cs)。首次入战和重开均直接走异步入口。仅在未登记时由 `OpenRoof` 补登记，已有其他演出时让行。换包要重采回调，检查 `bind.tsv` 的 `InstallAsync`。日志应从“命定之战预载完成”走到“镜头已接入屋顶图层”和“命定之战接管”，再核对摘面与终局。

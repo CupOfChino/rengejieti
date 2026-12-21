@@ -215,6 +215,14 @@
     "zh": "队友即将被单体攻击命中时，消耗1层代其承受该招，并使用绑定的援护技能。每招限一次。无法援护群攻、法术和标有不可援护的技能或行动。最多3层。\n<color=#55D8EF>[回合结束时]</color> 移除全部层数。",
     "en": "Before an ally is hit by a single-target attack, spend 1 stack to intercept it and use the bound support skill. Once per action. Excludes area attacks, spells and unguardable actions. Up to 3 stacks.\n[Turn End] Remove all stacks."
   },
+  "bus97264.Buff.97264028.Name": {
+    "zh": "坚守",
+    "en": "Steadfast"
+  },
+  "bus97264.Buff.97264028.Des": {
+    "zh": "受到的所有伤害-40%（不会因此低于1点）。\n获得本状态后，累计因伤害损失20点生命值时，减伤改为80%。\n<color=#EE827B>[受到攻击时]</color> 若已累计因伤害损失至少40点生命值，攻击自身的敌人每颗伤害骰的点数上限减半（向下取整，不低于1点）。\n<color=#55D8EF>[回合结束时]</color> 移除。",
+    "en": "Take 40% less damage. This cannot reduce damage below 1.\nAfter losing a total of 20 HP to damage since gaining this status, reduce damage taken by 80% instead.\n<color=#EE827B>[When Attacked]</color> After losing a total of at least 40 HP to damage, halve the maximum roll of each enemy damage die against you (round down, minimum 1).\n<color=#55D8EF>[Turn End]</color> Remove this status."
+  },
   "bus97264.buff.nextRound": {
     "zh": "下回合开始时生效。",
     "en": "Activates at the start of the next turn."

@@ -58,13 +58,13 @@ namespace RienPartner
                 public float Start,Size,Phase;
             }
             static readonly Dictionary<BattleRole,View> Views=new();
-            static readonly Sprite[] Arts=new Sprite[13];
+            static readonly Sprite[] Arts=new Sprite[15];
             static Quaternion ScreenRotation(){
                 var camera=BattleHelper.BattleCam;
                 if(camera==null)camera=Camera.main;
                 return camera!=null?camera.transform.rotation:Quaternion.identity;
             }
-            // 原生待机图经 partner_frames 翻成朝右，分镜 11、12 和两套待机墨焰的原图朝左。
+            // 原生待机图经 partner_frames 翻成朝右，分镜 11、12 和共用墨焰的原图朝左。
             // 用相机的右轴量方向，并把阵位父节点的翻转算入原生精灵的 flipX。
             static int PositionSide(SpriteRenderer body,SpriteRenderer target,Vector3 right){
                 bool positive=Vector3.Dot(body.transform.TransformVector(Vector3.right),right)>0f;
@@ -188,7 +188,7 @@ namespace RienPartner
                     if(duel!=null&&duel.Boss==x&&duel.Charging&&Alive(duel.Lead)&&
                         body.enabled&&body.gameObject.activeInHierarchy&&!BusCinema.Playing){
                         bool faceLeft=FaceTarget(x,duel.Lead)<0;
-                        (v.Ready??=new ReadyFlame()).Show(body,foot,h,true,faceLeft);
+                        (v.Ready??=new ReadyFlame()).Show(body,foot,h,faceLeft);
                     }else v.Ready?.Hide();
                     return;
                 }
@@ -200,7 +200,7 @@ namespace RienPartner
                     FaceTarget(x,focus);
                 if(idle&&state.Ready&&!state.Running&&(actionId==0||actionId is >=Replica and <=Last)){
                     bool flip=PositionSide(body,Body(focus),ScreenRotation()*Vector3.right)<0;
-                    (v.Ready??=new ReadyFlame()).Show(body,foot,h,Unmasked(x),flip);
+                    (v.Ready??=new ReadyFlame()).Show(body,foot,h,flip);
                 }else if(v.Ready!=null&&!v.Launching){
                     if(state?.Ready==true)v.Ready.Hide();
                     else {v.Ready.Dispose();v.Ready=null;}

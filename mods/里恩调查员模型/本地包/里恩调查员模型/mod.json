@@ -1,0 +1,7 @@
+{
+  "id": "cupofchino.RienInvestigator",
+  "name": "里恩 · 调查员模型",
+  "enabled": true,
+  "entryAssembly": "RienInvestigator.dll",
+  "entryType": "RienInvestigator"
+}

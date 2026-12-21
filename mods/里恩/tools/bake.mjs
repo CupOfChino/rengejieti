@@ -16,7 +16,10 @@ const feet=await read(path.join(dir,'pose-pivots.json'));
 const forms=await read(path.join(root,'tools/pose-forms.json'));
 await fs.mkdir(path.join(root,'temp'),{recursive:true});
 const posesOnly=process.argv.includes('--poses');
-const readyOnly=process.argv.includes('--ready');
+const smokeOnly=process.argv.includes('--smoke');
+const readyOnly=smokeOnly||process.argv.includes('--ready');
+const fxOnly=process.argv.includes('--fx-only');
+if(fxOnly&&(posesOnly||readyOnly||process.argv.includes('--long-poses')))throw Error('--fx-only 单独使用或配合 --clips');
 const parent=path.join(root,'temp',...(posesOnly?['可直接删除']:[]),...(readyOnly?['Furioso就绪核对']:[]));
 await fs.mkdir(parent,{recursive:true});
 const out=await fs.mkdtemp(path.join(parent,'里恩分层-'));
@@ -50,14 +53,19 @@ const wideIds=new Set([7,8,17,18,19,21,23,27,29,37,38,39]);
 if(wideOnly&&(readyOnly||selected||rebuild))throw Error('单独使用 --long-poses');
 if(selected?.some(i=>!pick[i])||selected&&readyOnly)throw Error('分镜编号错误');
 const js=(await fs.readFile(path.join(editor,'animation.mjs'),'utf8')).replace(/^export /gm,'');
-async function bake(data,frames,side,count,other,images,paired,primary,ready=false,attack=null,wide=false,originalPose=primary){
+// 高采样原稿按战斗身高约 258 像素制作。pack_film.py 只在导出成品时按层缩到 2/3。
+function filmWidth(id,zoom=1){
+ const thrust=[1,6,24,34,36].includes(id);
+ return 20*Math.ceil(56*zoom*(thrust?1.16:1));
+}
+async function bake(data,frames,side,count,other,images,paired,primary,ready=false,attack=null,wide=false,originalPose=primary,width=360,effectsOnly=false){
  const cache=new Map(),drawing=document.createElement('canvas');
  // 同一张透明帧上下分别存后景和前景。人物按姿势单独导出，两套共用同一条特效时间轴。
  // 横扫的第三排是独立靶闪。主弧连同墨迹随人移动，靶闪仍钉在命中处。
  const separate=attack?.sweep;
- drawing.width=ready?360:480;drawing.height=separate?864:paired?drawing.width*1.2:288;
+ drawing.width=width;drawing.height=width*3/5*(separate?3:paired?2:1);
  const body=document.createElement('canvas'),people=[];
- // 人物按接近待机原图的采样率绘制，特效仍走原画布。只保存可见矩形，保留裁剪前的脚点。
+ // 人物和特效分别采样。更换特效分辨率不能移动人物和脚点。
  const resolution=4;
  body.width=(wide?672:480)*resolution;body.height=(wide?336:288)*resolution;
  const tile=document.createElement('canvas');
@@ -135,6 +143,41 @@ async function bake(data,frames,side,count,other,images,paired,primary,ready=fal
  const extra=attack?.inkFrames??0;
  const settle=attack?Math.max(attack.lastHit+1,count-14):count;
  const ink=/(?:ink(?:-|$)|wet$|drops$|-web$|-spray$|-rain$|-drips$|-gravity-|-charcoal$|-brush-streaks$|-polish-break$)/;
+ // 两种形态共用 Spine 05。六条轨各自正放，分散接缝，避免整团烟在同一刻换回首帧。
+ // 仅在烘焙时做预乘混合。背烟的 121..123 已在为冲步消散，不能混回待机。
+ const loop=109,smoke=[];
+ if(ready){
+  const delays={mist:33,floor:87,rear:57,back:3,front:71,dust:16};
+  for(const [id,delay] of Object.entries(delays)){
+   const parts=layers.filter(l=>l.asset.includes('-'+id+'-'));
+   if(parts.length!==2)throw Error('墨焰分轨缺失 '+id);
+   smoke.push({parts,delay,span:id==='back'?12:15});
+  }
+ }
+ const blend=ready?document.createElement('canvas'):null;
+ if(ready){blend.width=drawing.width;blend.height=drawing.width*3/5;}
+ async function drawSmoke(frame,back){
+  for(const {parts,delay,span} of smoke){
+   if(parts[0].behind!==back)continue;
+   const i=(frame+loop-delay)%loop;
+   const paint=async (g,sample,weight)=>{
+    const t=sample/30,l=parts.find(part=>pose(part,t,pos[part.side]));
+    if(!l)throw Error('墨焰缺帧 '+sample);
+    const a=imported.get(l.asset);
+    await img(frameAt(a,(t-l.start)*(l.playbackRate??1)));
+    drawLayer(g,{...l,opacity:l.opacity*weight},t,a,key=>cache.get(key),pos[l.side]);
+   };
+   if(i>=span){await paint(ctx,i,1);continue;}
+   const g=blend.getContext('2d');
+   g.resetTransform();g.clearRect(0,0,blend.width,blend.height);
+   g.scale(blend.width/800,blend.height/480);
+   g.globalCompositeOperation='lighter';
+   const w=.5-.5*Math.cos(Math.PI*(i+.5)/span);
+   await paint(g,loop+i,1-w);
+   await paint(g,i,w);
+   ctx.drawImage(blend,0,0,800,480);
+  }
+ }
  // 原分镜已把脚影、换手聚墨和握柄烘在前后景。它们要留在演员身上。
  const attached=/(?:-shadow-|-feet$|-foot$|-gather|-waist|-coil-|-winding-|-guard(?:-|$)|-reload(?:-|$)|-double_lance-first(?:-front|-peel)?$|-haft$|-handle$|-chain$|-polish-link-|-sc-wheel-|-sc-charge$)/;
  for(let f=0;f<count+extra;f++){
@@ -144,7 +187,7 @@ async function bake(data,frames,side,count,other,images,paired,primary,ready=fal
   const scale=actor?.scale||1;
   if(sprite)for(const [key,v] of Object.entries(actor.pivot))if(v?.x!=null)p[key]={x:foot.x+(v.x-actor.pivot.x)*scale*actor.face,y:foot.y+(v.y-actor.pivot.y)*scale};
   // 从原姿势的 alpha 轮廓取握柄外侧最长的连续细线。只读像素，避免把墨迹识别为武器。
-  if(sprite && p.eye && !spots.has(actor.name+actor.face)){
+  if(!effectsOnly&&sprite && p.eye && !spots.has(actor.name+actor.face)){
    const test=document.createElement('canvas');test.width=600;test.height=500;
    const view=test.getContext('2d');
    view.translate(300,200);view.scale(actor.face*scale,scale);
@@ -176,7 +219,9 @@ async function bake(data,frames,side,count,other,images,paired,primary,ready=fal
    track.push(actor?.turn&&path.length===5?[path[0],path[1],2*path[0]-path[2],path[3],(540-path[4])%360]:path);
   }
   const begin=(g,h)=>{
-   g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,g.canvas.width,h);g.scale(ready ? .45 : .6,ready ? .45 : .6);
+   g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,g.canvas.width,h);
+   const ratio=g===ctx?drawing.width/800:.6;
+   g.scale(ratio,ratio);
   };
   if(primary)begin(ctx,drawing.height);
   if(paired){begin(person,body.height);person.scale(resolution,resolution);}
@@ -213,7 +258,9 @@ async function bake(data,frames,side,count,other,images,paired,primary,ready=fal
     g.globalAlpha=actor.opacity??1;
     g.drawImage(sprite,-actor.pivot.x,-actor.pivot.y);g.restore();
    }
-   for(const l of layers){
+   // 从前后层都在平稳上升的画面起播。
+   if(ready&&f<loop)await drawSmoke(f+8,back);
+   else for(const l of layers){
     if(/-backcut-(echo|fade)$|-crossing_cleave-ghost$/.test(l.asset))continue;
     // 刺剑的残像包含角色，归到人物轨。另一套也从自身前两帧和前四帧取影。
     const echo=l.asset==='import-rien-b4-cross_thrust-echo';
@@ -269,22 +316,8 @@ async function bake(data,frames,side,count,other,images,paired,primary,ready=fal
    ctx.restore();
   }
   if(primary)show.push(drawing.toDataURL().split(',')[1]);
-  if(f<count&&paired&&!ready)people.push(trim());
+  if(f<count&&paired&&!ready&&!effectsOnly)people.push(trim());
   cache.clear();
- }
- // 只给循环用的透明墨焰做首尾过渡，人物不参与。预乘透明度混合，运行时仍只读一张纹理。
- if(ready){
-  const end=count===36?36:124,overlap=count===36?9:15;
-  for(let i=0;i<overlap;i++){
-   const t=i/(overlap-1),w=t*t*(3-2*t);
-   const a=await img('data:image/png;base64,'+show[end-overlap+i]);
-   const b=await img('data:image/png;base64,'+show[i]);
-   ctx.save();ctx.resetTransform();ctx.clearRect(0,0,drawing.width,drawing.height);
-   ctx.globalCompositeOperation='lighter';
-   ctx.globalAlpha=1-w;ctx.drawImage(a,0,0);
-   ctx.globalAlpha=w;ctx.drawImage(b,0,0);
-   ctx.restore();show[i]=drawing.toDataURL().split(',')[1];cache.clear();
-  }
  }
  return {show,track,people};
 }
@@ -325,7 +358,7 @@ async function connect(url){
   });
   const call=(method,params={})=>new Promise((resolve,reject)=>{
     const id=++next;
-    const timer=setTimeout(()=>{pending.delete(id);reject(new Error(method+' 超时'));},90000);
+    const timer=setTimeout(()=>{pending.delete(id);reject(new Error(method+' 超时'));},360000);
     pending.set(id,{resolve,reject,timer});
     socket.send(JSON.stringify({id,method,params}));
   });
@@ -350,14 +383,24 @@ async function exportFrames(args){
  const input=JSON.stringify(args);
  await client.evaluate("window.payload=''");
  for(let i=0;i<input.length;i+=900000)await client.evaluate('window.payload+='+JSON.stringify(input.slice(i,i+900000))+';0');
- return client.evaluate('(async()=>{'+js+'\nconst args=JSON.parse(window.payload);window.payload="";for(const item of args[1])if(item)item.src=args[5][item.name];return ('+bake.toString()+')(...args)})()');
+  // 大分镜分批回传，避免一次把整段图片和 JSON 复制到两个进程里。
+  const result=await client.evaluate('(async()=>{'+js+'\nconst args=JSON.parse(window.payload);window.payload="";for(const item of args[1])if(item)item.src=args[5][item.name];const {show,track,people}=await ('+bake.toString()+')(...args);window.film=show;return {count:show.length,track,people}})()');
+  result.show=[];
+  while(result.show.length<result.count)result.show.push(...await client.evaluate('window.film.splice(0,4)'));
+  return result;
 }
 async function writeFrames(filename,frames){
- const chunks=[];
- for(const frame of frames){const b=Buffer.from(frame,'base64'),size=Buffer.alloc(4);size.writeInt32LE(b.length);chunks.push(size,b);}
- const binary=Buffer.concat(chunks);
- await fs.writeFile(path.join(out,filename),binary,{flag:'wx'});
- console.log(filename,frames.length,binary.length);
+ const file=await fs.open(path.join(out,filename),'wx');
+ let bytes=0;
+ try{
+  for(const frame of frames){
+   const b=Buffer.from(frame,'base64'),size=Buffer.alloc(4);
+   size.writeInt32LE(b.length);
+   await file.writeFile(size);await file.writeFile(b);
+   bytes+=size.length+b.length;
+  }
+ }finally{await file.close();}
+ console.log(filename,frames.length,bytes);
 }
 const profile=await fs.mkdtemp(path.join(out,'chrome-'));
 let client,chrome;
@@ -374,6 +417,7 @@ try{
   if(wideOnly&&!wide){manifest.push(previous[ix]);continue;}
   if(posesOnly&&(ix===11||ix===12)){manifest.push(previous[ix]);continue;}
   if(readyOnly&&ix!==11&&ix!==12)continue;
+  if(smokeOnly&&ix!==12)continue;
   if(selected&&!selected.includes(ix)){
    if(previous[ix]?.key!==key)throw Error('未生成 '+key);
    manifest.push(previous[ix]);continue;
@@ -396,7 +440,13 @@ try{
     else if(!l.asset.includes('-coil-'))l.y-=32;
    }
   }
-  // 踏步平刺 42 与短刺 1 共用底片。只压低靶闪，保留刀锋、枪轨和挑刺本身的尺度。
+  // 长枪气层和前后半环由 RienLance 按实际枪尖绘制。底片只留聚墨、飞滴和独立靶闪。
+  if([6,20,36].includes(ix)){
+   const oldTrail=/^import-(?:ln-(?:charcoal|steel|ocean|edge-point|ring|edge-pressure|edge-after)|rien-b4-double_lance-(?:first|second)-(?:fan|ink|blue|light|pressure[01])|b7-(?:lance-(?:ink|blue|light)|pressure[01]))$/;
+   d.layers=d.layers.filter(l=>!oldTrail.test(l.asset));
+   for(const l of d.layers)if(/-(?:ink|lance)-wake$/.test(l.asset))l.opacity*=.35;
+  }
+  // 踏步平刺 42 与短刺 1 共用底片。只压低靶闪，保留刀锋和挑刺本身的尺度。
   if([1,3,6,15,20,24,32,34,36].includes(ix)){
    const impact=/-(?:film-\d+-(?:aura|rays|chips)|impacts?|hit\d*(?:-\w+)?|ray\d*|scatter|foil-chips\d+|rp-splinters)$/;
    const sparks=d.layers.filter(l=>impact.test(l.asset));
@@ -444,8 +494,12 @@ try{
    const length=ix===11?36:count;
    const layers=d.layers.filter(l=>l.start<length/30&&!/(?:-feet|-target|-stand|-step)$/.test(l.asset)&&l.asset.startsWith('import-'));
    const imported=d.imported.filter(a=>layers.some(l=>l.asset===a.id));
-   const output=await exportFrames([{actors:d.actors,layers,imported},[],side,length,other,{},true,true,true]);
-   await writeFrames(ix===11?'ready-open.frames':'ready-mask.frames',output.show);
+   // 两个准备动作都剔除待机墨焰。共用底片只从 12 导出，保留原版 360×216 双层画幅。
+   if(ix===12){
+    const output=await exportFrames([{actors:d.actors,layers,imported},[],side,length,other,{},true,true,true]);
+    await writeFrames('ready-mask.frames',output.show);
+    if(smokeOnly)continue;
+   }
    d.layers=d.layers.filter(l=>!layers.includes(l));
    d.imported=d.imported.filter(a=>!imported.includes(a));
   }
@@ -461,7 +515,7 @@ try{
    meta.inkFrames=8; // 40 帧/秒，额外 0.2 秒留给墨迹
   }
   // 换面只有一条从戴到摘的角色轨，另存前后景，避免人物换成特效材质。
-  const reuse=transition&&!rebuild&&prev?.key===key&&prev.count===count&&prev.mask?.length===count&&prev.track?.length===count;
+  const reuse=transition&&!fxOnly&&!rebuild&&prev?.key===key&&prev.count===count&&prev.mask?.length===count&&prev.track?.length===count;
   if(reuse){
    meta.mask=prev.mask;meta.maskOffset=prev.maskOffset;
    meta.track=prev.track;
@@ -473,7 +527,7 @@ try{
    }
    await fs.copyFile(path.join(installed,filename),path.join(out,filename));
   }
-  for(const variant of (paired?[original,alt]:[original])){
+  for(const variant of (paired&&!fxOnly?[original,alt]:[original])){
   const primary=variant===original;
   if(primary&&reuse)continue;
   const frames=[],images={};
@@ -514,7 +568,14 @@ try{
   const bladeHits={1:[16],2:[15],3:[17,19,24],5:[33],6:[14],7:[11,19],15:[5,10,14],16:[17],17:[9,18],19:[11,15,18],20:[2,43],21:[15],23:[7,18],24:[19],27:[13,16],29:[7,35],32:[17,32],34:[14],36:[10],39:[10,22]};
   const attack=primary&&meta.hit>=0?{sweep:ix===0||ix===4,zoom:meta.zoom,inkFrames:meta.inkFrames,lastHit:a.contacts.at(-1)?.frame??meta.hit,bladeHits:bladeHits[ix]}:null;
   const output=await exportFrames([wideOnly?{actors:d.actors,layers:[],imported:[]}:project,
-    frames,side,count,other,images,paired||transition,primary&&!wideOnly&&!posesOnly,false,wideOnly||posesOnly?null:attack,wide,primary]);
+    frames,side,count,other,images,paired||transition,primary&&!wideOnly&&!posesOnly,false,wideOnly||posesOnly?null:attack,wide,primary,filmWidth(ix,meta.zoom),fxOnly]);
+  if(fxOnly){
+   if(Object.keys(meta).some(k=>meta[k]!==prev[k])||output.show.length!==count+(prev.inkFrames??0))
+    throw Error('动作或时序有变，请核对 '+key);
+   manifest[ix]=prev;
+   await writeFrames(filename,output.show);
+   continue;
+  }
   if(paired||transition){
     meta[variant]=[];
     const offsets=meta[variant+'Offset']=[];
@@ -539,7 +600,7 @@ try{
   await writeFrames(filename,output.show);
   }
  }
- if(!readyOnly)await fs.writeFile(path.join(out,'sequence.json'),JSON.stringify(manifest));
+ await fs.writeFile(path.join(out,'sequence.json'),JSON.stringify(readyOnly?previous:manifest));
 }finally{
  if(client){await client.call('Browser.close').catch(()=>{});client.socket.close();}
  await stop(chrome);

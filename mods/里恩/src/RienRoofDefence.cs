@@ -350,15 +350,51 @@ namespace RienPartner
                 foreach(var y in r.Shared)await SetCrown(x,r,y);
             }
         }
+        static Task GrantSteadfast(BattleRole x,RoofBattle roof){
+            if(!BattleHelper.IsInBattle||BattleHelper.GameOptionIsBreak||!Alive(x)||
+                BattleHelper.FightContent is not {} fight||fight.IsFightOver||
+                StateFor(x) is not {} state||state.Roof!=roof||state.End==fight.Round)return Task.CompletedTask;
+            // 若这次扣血没派发 HpChange，按落地后的生命值补记。同一个血量重复读不会多算。
+            roof.FatherLoss.Observe(fight.Round,Hp(x));
+            if(!roof.FatherLoss.Claim(fight.Round)||
+                (x.GetTraitData(886342)==null&&x.GetTraitData(886354)==null))return Task.CompletedTask;
+            return Give(x,x,B.SteadfastId,1);
+        }
+#if DEP_CURRENT
+        // 原生伤害先触发 HpChange，之后框架在此入口的前置统计已有坚守的受伤量。
+        // 到后置才发新状态，跨过 20 点的这一击不会同时推进坚守自身的档位。
+        [HarmonyPatch(typeof(BattleRuntimeRuleDispatcher),nameof(BattleRuntimeRuleDispatcher.NotifyActualHpDamage))]
+        static class FatherDamage {
+            static void Postfix(BattleRole __1,int __2,ref Task __result){
+                if(__2>0&&IsRoofBoss(__1)&&StateFor(__1)?.Roof is {} roof)
+                    __result=After(__result,__1,roof);
+            }
+            static async Task After(Task original,BattleRole x,RoofBattle roof){
+                await original;
+                await GrantSteadfast(x,roof);
+            }
+        }
+#endif
         static readonly AsyncLocal<BattleRole> RoofDamager=new(),HurtTarget=new();
         [HarmonyPatch(typeof(BattleRole),nameof(BattleRole.SetDamage))]
         static class RoofPayment {
-            static void Prefix(BattleRole __instance,uint __0,RoleHitData __3,out (BattleRole source,BattleRole victim) __state){
-                __state=(RoofDamager.Value,HurtTarget.Value);
+            static void Prefix(BattleRole __instance,uint __0,RoleHitData __3,out (BattleRole source,BattleRole victim,RoofBattle roof) __state){
+                var roof=IsRoofBoss(__instance)?StateFor(__instance)?.Roof:null;
+                __state=(RoofDamager.Value,HurtTarget.Value,roof);
+                if(roof!=null)roof.DamageDepth++;
                 RoofDamager.Value=__3?.Attacker;
                 HurtTarget.Value=__0>0?__instance:null;
             }
-            static void Finalizer((BattleRole source,BattleRole victim) __state){
+            static void Postfix(BattleRole __instance,(BattleRole source,BattleRole victim,RoofBattle roof) __state,ref Task __result){
+                if(__state.roof!=null)__result=Finish(__result,__instance,__state.roof);
+            }
+            static async Task Finish(Task original,BattleRole x,RoofBattle roof){
+                try{await original;}
+                finally{roof.DamageDepth--;}
+                // 没有净伤害通知时仍可能有独立耗血，例如受击时同步回血。
+                if(roof.DamageDepth==0)await GrantSteadfast(x,roof);
+            }
+            static void Finalizer((BattleRole source,BattleRole victim,RoofBattle roof) __state){
                 RoofDamager.Value=__state.source;HurtTarget.Value=__state.victim;
             }
         }

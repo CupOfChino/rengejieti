@@ -81,9 +81,14 @@ namespace AttackTargetVisualizer
 
         private static List<MOD_Dynamic_Trait> VisibleTraits(RoleData role)
         {
-            // Older versions could seed dormant, non-initial entries. Keep the saved data intact.
+#if DEP_CURRENT
+            bool allow = SecretTraitAccess.Permitted(role);
+            return role.Traits.Where(trait => trait != null &&
+                (allow || !SecretTraits.IsOurSecretTrait(trait.Id))).ToList();
+#else
             return role.Traits.Where(trait => trait != null &&
                 (trait.IsInitGet || trait.CurrentState != ETraitState.Sleepy || !SecretTraits.IsOurSecretTrait(trait.Id))).ToList();
+#endif
         }
     }
 }

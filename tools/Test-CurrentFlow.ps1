@@ -110,9 +110,19 @@ namespace BattleSkillEvent {public class ParamTransmitionData{}}
 namespace UnityEngine { public static class Debug {public static string Latest; public static void Log(string text)=>Latest=text;} }
 public enum ERoleType { Hero,Partner }
 public class RoleData {
+ public int ConfigId,Custom_ProfessionId; public string Custom_RoleModelName;
+ public ModelRef Custom_ModelReference; public List<Trait> Traits=new();
  public ERoleType RoleType; public List<Weapon> Weapons=new(); public List<BattleSkillData> BattleSkills=new();
 }
-public class PartnerRoleData:RoleData {}
+public class Trait {public int Id;}
+public class ModelRef {public string Key;}
+public class HeroRoleData:RoleData {}
+public class PartnerRoleData:HeroRoleData {}
+public class RienInvestigator {}
+namespace ProjectX.Modding {
+ public class Loaded {public object Instance;}
+ public static class RuntimeModLoader {public static readonly List<Loaded> LoadedMods=new();}
+}
 public class Weapon {public int Id;}
 public class SkillConfig {public EBattleActionType ActionType;}
 namespace Game.SkillData {
@@ -175,8 +185,18 @@ public class CoreHelper{
  public static bool IsInBattle=true,IsInNetworkWorld=false;
 }
 namespace BusCombat {
- public class BusPlugin{public static void LogError(string s)=>throw new Exception(s);}
- public class BusApi{public static Deck D=new Deck(3).Add(10,3);public static Deck For(BattleRole r)=>D;}
+ public class BusPlugin{
+  public static string Expected;
+  public static void LogError(string s){if(Expected==null||!s.Contains(Expected))throw new Exception(s);Expected=null;}
+ }
+ public class Sprite{} public class Color32{} public class Image{}
+ public sealed partial class BusProfile {
+  public object DamageBonus,BeforeReduction,SkillFrameVisible;public bool SkillFramesOnly;
+ }
+ public static partial class BusApi {
+  internal static IEnumerable<BusProfile> Profiles=>All.Values.Select(r=>r.Profile);
+  static void CopyRules(BusProfile a,BusProfile b){}
+ }
  public class BusActionWarning{public static Func<BattleRole,int> GetSlotCount=r=>Sim.State.SlotCount;public static Func<BattleRole,int,BattleActiveBehaviorData> GetSlotData=(r,i)=>Sim.State.GetData(i);}
 }
 namespace DuoActionSlot {
@@ -199,6 +219,12 @@ namespace HarmonyLib{
  }
 }
 public class Sim{
+ // 强制出现内容相等的两个对象，检查牌堆是否真正按引用分开。
+ sealed class SameRole:BattleRole {
+  public override int GetHashCode()=>1;
+  public override bool Equals(object other)=>other is SameRole;
+ }
+ // RIEN_IDENTITY
  public static BattleFightContent Fight=new(); public static BattleRole Role=new();
  internal static SlotState State;static int Tests;
  static BattleSkillData Canon=new(){Id=10,RoleKey="actor",SourceKey="skill10"};
@@ -221,7 +247,6 @@ public class Sim{
  object[] p={Fight,Role,null,null};Assert(!(bool)Call(typeof(Patch_OnCalculationResult),"Prefix",p),"take control");await (Task<bool>)p[3];}
  public static async Task<string> Run(){
  Init();
- var deck=BusApi.D; BusApi.D=null;
  Role.Data.Weapons.Add(new(){Id=885111});Role.Data.Weapons.Add(new(){Id=885113});
  var ordinary=new List<SkillInfoElementData>{new(),new(),new(),new()};
  var beforeMenu=ordinary.ToArray();
@@ -233,7 +258,41 @@ public class Sim{
  Assert(ordinary.All(AttackHand.MayCollapse)&&ordinary.SequenceEqual(beforeMenu),"masked batch kept for native collapse");
  menu[6]=true;Call(C("BindAttackMenu"),"Prefix",menu);
  Assert(!ordinary.Any(AttackHand.MayCollapse),"Tab shows unavailable skills");
- BusApi.D=deck;
+ const int partnerId=886101;
+ var config=new BusProfile();
+ var deck=config.Hands[partnerId]=new Deck(3).Add(10,3);
+ deck.Eligible=x=>!x.IsEscape;
+ config.BindHand(partnerId,x=>IsRienInvestigator(x.Data));
+ using var reg=BusApi.Register("test.hand",config);
+ config.Hands.Clear(); deck.Cards.Clear();
+ var partner=new SameRole{Data=new PartnerRoleData{ConfigId=partnerId}};
+ var hero=new HeroRoleData{Custom_RoleModelName=InvestigatorModel,Custom_ProfessionId=InvestigatorCareer};
+ Role=new SameRole{Data=hero};Init();
+ var mods=ProjectX.Modding.RuntimeModLoader.LoadedMods;
+ mods.Add(new(){Instance=new RienInvestigator()});
+ Assert(AttackHand.Get(new BattleRole{Data=new HeroRoleData()})==null,"ordinary hero stays native");
+ Assert(AttackHand.Get(Role)==null,"no trait");
+ hero.Traits.Add(new(){Id=Father});hero.Traits.Add(new(){Id=886149});
+ mods.Clear();Assert(AttackHand.Get(Role)==null,"model unloaded");
+ mods.Add(new(){Instance=new RienInvestigator()});
+ hero.Custom_ProfessionId=0;Assert(AttackHand.Get(Role)==null,"wrong profession");
+ hero.Custom_ProfessionId=InvestigatorCareer;hero.Custom_RoleModelName="other";
+ Assert(AttackHand.Get(Role)==null,"wrong model");
+ hero.Custom_RoleModelName=null;hero.Custom_ModelReference=new(){Key=InvestigatorModel};
+ Role.IsEscape=true;Assert(AttackHand.Get(Role)==null,"eligibility also applies to bindings");Role.IsEscape=false;
+ Role.IsAlly=false;Assert(AttackHand.Get(Role)==null,"hostile role");Role.IsAlly=true;
+ var bad=new BusProfile();bad.BindHand(partnerId,x=>true);
+ try{BusApi.Register("test.other",bad);throw new Exception("foreign deck");}catch(ArgumentException){}
+ try{bad.BindHand(0,x=>true);throw new Exception("zero deck");}catch(ArgumentOutOfRangeException){}
+ var other=new BusProfile();other.Hands[9]=new Deck(1).Add(11);other.BindHand(9,x=>true);
+ using(BusApi.Register("test.other",other)){
+  BusPlugin.Expected="多套手牌";
+  Assert(AttackHand.Get(Role)==null && BusPlugin.Expected==null,"ambiguous fallback");
+  Assert(AttackHand.Get(partner).Count==3,"fixed role first");
+ }
+ var mate=AttackHand.Get(partner);
+ var second=AttackHand.Get(new SameRole{Data=hero});
+ Assert(mate.Count==3 && second.Count==3 && mate!=second && hero.ConfigId==0,"independent hands without ID change");
  var rows=new List<SkillInfoElementData>{new()};Assert(AttackHand.ShowCards(rows,Role)&&rows.Count==3,"3 cards");
  var hand=AttackHand.Get(Role);var button=new BattleSkillSelectElement();
  var card=Bind(button,rows[1]); Assert(hand.SlotOf(card)==1&&card!=rows[0].Skill&&card!=Canon,"distinct");
@@ -253,10 +312,14 @@ public class Sim{
  Call(C("PlayCard"),"Prefix",changed,EBattleSkillTrigger.ActionStart);
  Call(C("ActionEntry"),"Finalizer",EBattleSkillTrigger.ActionStart);
  Assert(hand.IsSpent(1)&&!hand.IsSpent(0)&&!hand.IsSpent(2),"spend only second copy");
+ Assert(hand!=second && hand!=mate && !mate.IsSpent(1) && !second.IsSpent(1),"no cross-actor spend");
+ Assert(mate.ResolveSlot(0,card)<0 && mate.Spend(2) && !hand.IsSpent(2),"no cross-actor binding");
+ var held=mate.Slots[1];var used=mate.Slots[2];
  hand.BindSlot(1,hand.Slots[0].Skill);
  Call(C("CancelCard"),"Prefix",State.GetData(1));
  Assert(hand.ResolveSlot(1,changed.BattleSkillData)<0 && !hand.IsSpent(0),"cancel clears only association");
  Fight.Round++;AttackHand.Get(Role);Assert(hand.SlotOf(card)==-1&&!hand.IsSpent(1)&&hand.SlotOf(rows[0].Skill)==0,"replace only spent");
+ Assert(AttackHand.Get(partner)==mate && mate.Slots[1]==held && mate.Slots[2]!=used,"partner redraw independent");
  Init(); object[] before={Role,null};Call(typeof(Patch_RoleEnterActionStage),"Prefix",before);
  Role.CurrentBehaviourData.Chosen=true;
  object[] after={Role,before[1],Task.FromResult(true)};Call(typeof(Patch_RoleEnterActionStage),"Postfix",after);
@@ -265,13 +328,21 @@ public class Sim{
  Fight.Log.Clear();Init();Fight.Extra=()=>Role.IsDeath=true;await RunSlots();Assert(Fight.Log.SequenceEqual(new[]{0})&&!State.Executing,"stop death");
  Role.IsDeath=false;Fight.Log.Clear();Init();Fight.Extra=()=>Fight.IsRestartBattleBreak=true;await RunSlots();Assert(Fight.Log.SequenceEqual(new[]{0})&&!State.Executing,"stop restart");
  Fight.IsRestartBattleBreak=false;CoreHelper.IsInNetworkWorld=true;Assert(!CurrentSlots.IsLocal(Fight)&&AttackHand.Get(Role)==null,"network untouched");
+ CoreHelper.IsInNetworkWorld=false;
+ Assert(AttackHand.Get(Role)==hand && AttackHand.Get(partner)==mate,"local hand identity preserved");
+ reg.Dispose();Assert(AttackHand.Get(Role)==null && AttackHand.Get(partner)==null,"unregister instance and fixed hands");
  return "passed "+Tests;
  }
 }
 '@
-$deck=[regex]::Match([io.file]::ReadAllText("$bus/src/BusApi.cs"),'(?ms)^([ \t]*)public sealed class Deck\b.*?^\1\}').Value
-if(!$deck){throw '未找到牌堆定义'}
-$src+="`nnamespace BusCombat {`n"+$deck+"`n}`n"
+$api=[io.file]::ReadAllText("$bus/src/BusApi.cs")
+$start=$api.IndexOf('public sealed partial class BusProfile')
+$end=$api.IndexOf('public static string Buff(',$start)
+$src+="`nnamespace BusCombat {`n"+$api.Substring($start,$end-$start)+"`n}}`n"
+$gear=[IO.File]::ReadAllText("$root/mods/里恩/src/RienGear.cs")
+$start=$gear.IndexOf('const string InvestigatorModel=')
+$end=$gear.IndexOf('static bool Mine(BattleRole',$start)
+$src=$src.Replace('// RIEN_IDENTITY', "const int Father=886141;`n"+$gear.Substring($start,$end-$start))
 foreach($file in "$bus/src/AttackHand.cs","$a/src/SlotState.cs","$a/src/CurrentFlow.cs"){$txt=[io.file]::ReadAllText($file);$src+="`n"+($txt -replace '(?m)^using .*;\r?$','' -creplace '\bBattleHelper\b','CoreHelper')}
 $src="#define DEP_CURRENT`nusing HarmonyLib;using BattleSkillEvent;using System.Threading;using System.Runtime.CompilerServices;`n"+$src
 $mutex=[Threading.Mutex]::new($false,'Local\Depersonalization_Current_API_Check');$owned=$false;try{try{$owned=$mutex.WaitOne(600000)}catch [Threading.AbandonedMutexException]{$owned=$true};if(!$owned){throw '其他模组编译中'};Add-Type -TypeDefinition $src -CompilerOptions @('/warn:0','/parallel-');[Sim]::Run().GetAwaiter().GetResult()}finally{if($owned){$mutex.ReleaseMutex()};$mutex.Dispose()}

@@ -10,12 +10,13 @@ namespace RienPartner
     internal static partial class Rien
     {
         static AudioSource RoofMusic(){
-            if(!PrefabSingleton<AudioManager>.HasInstance)return null;
+            if(!RoofMedia.CanPlay(BattleHelper.FightContent)||!PrefabSingleton<AudioManager>.HasInstance)return null;
             var manager=PrefabSingleton<AudioManager>.Instance;
             if(manager==null||manager.CurrentBgm?.Key!="rien_roof_saikai")return null;
             return manager.BgmSource;
         }
         static void StartRoofLyrics(BattleFightContent fight,BattleRole boss,BattleScore score){
+            if(!RoofMedia.CanPlay(fight))return;
             if(roofLyrics!=null)roofLyrics.Dispose();
             try{
                 var asm=typeof(Plugin).Assembly;

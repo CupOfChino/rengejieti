@@ -123,6 +123,7 @@ namespace BusCombat
             static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, ILGenerator generator, MethodBase __originalMethod)
             {
                 var code = instructions.ToList();
+                Steadfast.PrepareDice(code, __originalMethod.DeclaringType);
                 int armor = code.FindIndex(i => i.operand is MethodInfo { Name: "CalculateReducDamage" });
                 int cause = code.FindIndex(i => i.operand is MethodInfo { Name: "GetDamageChangeElements" });
                 if (armor < 0 || cause <= armor) throw new InvalidOperationException("共享状态：护甲或增伤入口已变更");

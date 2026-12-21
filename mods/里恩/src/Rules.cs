@@ -71,6 +71,8 @@ namespace RienPartner
             grantedRound=round;
             return slots;
         }
+        // 成瘾的通用沉沦 +1 由 Give 结算。只有伙伴的 Furioso 另加 2 层。
+        internal static int ExtraSinking(bool boss,bool finale,bool addicted)=>!boss&&finale&&addicted?2:0;
         internal static int Bonus(int id,int w,bool marked,bool final,bool addict){
             int tier=Tier(id);
             int add=Power[w];

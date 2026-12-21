@@ -6,15 +6,15 @@
 
 ## 一、当前唯一生效基线
 
-- **游戏版本**：《人格解体》Windows 单机 **4.0.1 · 本机资源 156 / 代码 154**。资源和代码可独立更新，以 `HotfixUpdate/hotfix_state.json` 的 `buildId` 和 `codeAssetBuildId` 为准。
+- **游戏版本**　《人格解体》Windows 单机 **4.0.1 · 工坊资源 261 / 代码 270**。两项编号以 `HotfixUpdate/hotfix_state.json` 的 `buildId` 和 `codeAssetBuildId` 为准。框架、里恩接待战、可视化攻击目标配套发布，独立调查员 SD 模型可单装。工坊订阅后的整局联动仍需实机复核。
 - **加载机制**：游戏官方内置加载器 `ProjectX.Modding.RuntimeModLoader` 读取各条目根目录 `mod.json`（`IProjectXMod`）。
   - 框架（`3854908953`）入口：`Bus/BusCombat.Loader.dll` → 校验并加载 `Bus/BusCombat.GameEvents.dll.bytes`（`BusGameHost`）。
   - 其余已发布子模组入口：`Bus/BusEnable.<Id>.dll`（空标记），由框架在 `OnModsLoaded` 收齐后按 `LoadedMods.SourcePath` 定位并统一校验、加载。
-  - **排错日志**：查本次 `Player.log` 的 `[BusWorkshop]`、`[BusInterlude]`、`[BusFlow]`、`[BusHand]`；旧 `DepMods` / `BusPlayer.log` 仅作历史对照。
-- **程序集与规则规模（代码 154）**：
+  - **排错日志**　按 `Player.log` 里热更初始化、入口加载、更新应用的先后顺序判断运行版本。查 `[BusWorkshop]`、`[BusInterlude]`、`[BusFlow]`、`[BusHand]`。若堆栈为 `DepModEntry+WaitForBoot`，对照游戏根目录的 `DepMods/DepModLoader.log` 查旧入口。旧入口与官方 `BusNativeEntry` 使用不同的宿主校验值，不能把旧入口的报错当成新包损坏。
+- **程序集与规则规模（代码 270）**
   - 校验引擎 `GameAssembly.dll` + **7 个官方热更库**（原 5 库 + 代码 154 新增 `Project.ModPatcher.Runtime` 与 `Mono.Cecil`）。
-  - 当前工坊版有 289 个目标，23 处 IL 转换涉及 14 个方法体和 25 个回调，包含结算页带入投影过滤。七项构建统一使用 `-PublishedOnly`（跑团伙伴不发布，严禁碰第三方 `2919360679`）。
-- **业务层版本**：`src/BusApi.cs` 标注 `0.3.2`，支持 27 个独立状态（`97264001–97264027`、`bus97264_`、`bus97264.`）。
+  - 工坊版有 294 个绑定目标，24 处 IL 转换涉及 15 个方法体和 27 个回调。带入投影按队伍快照隐藏。带 `Bus.NoMythicalSettlement` 的装备在神话编号去重前排除，同编号的正常战利品照算。七项构建统一使用 `-PublishedOnly`（跑团伙伴不发布，严禁碰第三方 `2919360679`）。
+- **业务层版本**　`src/BusApi.cs` 标注 `0.3.2`。工坊版支持 28 个独立状态（`97264001–97264028`、`bus97264_`、`bus97264.`），包括坚守。战斗演出保护由框架和自定义背景共同提供。
 
 ---
 
@@ -26,9 +26,9 @@
 | `IL2CPP/Gameplay/` | **4.0.1 共用底层底座**：`HookRegistry.cs`、`Build-CallSites.cs`、`LocalTransforms.cs`、`InterludeWork.cs`、`LegacyHost.cs` 等 |
 | `IL2CPP/Workshop/` | **4.0.1 工坊正式入口与打包链路**：`Bootstrap.cs`、`WorkshopPlugins.cs`、`BattleRules.cs`、`Build-Rules.cs`、`Build-Workshop.ps1`、`New-Workshop.ps1`、`Test-Workshop.ps1`、`StoryBank.cs`。详细命令与七项表见 [IL2CPP/Workshop/README.md](IL2CPP/Workshop/README.md) |
 | `IL2CPP/`（根目录与 `compat/`） | `GameEvents.cs` / `BattleContacts.cs` / `Build-GameEvents.ps1` 为现行共用桥接；其余 `New-BusRuntime.ps1` / `BusContracts.cs` / `ModuleHost.cs` 为**旧 BepInEx 6 单机对照环境**（见 [IL2CPP/README.md](IL2CPP/README.md)） |
-| `Project_Depersonal/` 与 `resource/` | 27 种状态配置表（`Config/Game/Buff/97264001–97264027.txt`）、`InternalConfigure.txt`、双语文案 `resource/status/localization.json`、纹章图与 `resource/ui/cinema_motion.js` |
+| `Project_Depersonal/` 与 `resource/` | 28 种状态配置表（`Config/Game/Buff/97264001–97264028.txt`）、`InternalConfigure.txt`、双语文案 `resource/status/localization.json`、纹章图与 `resource/ui/cinema_motion.js` |
 | `tools/` | 离线/完整版特效编辑器副本（由仓库根 `tools/vfx-editor` 同步）、纹章/歌词/雾带/碎镜生成脚本、旧版 Mono 编译脚本 `build.ps1` |
-| `tests/` | 离线回归测试：`Test-Interlude.ps1`、`Test-SharedHooks.ps1`、`Test-EditorSetup.mjs`、`RuleChecks.cs`、`BusMechanics.cs`、`BusTest.cs`（探针严禁进发布包） |
+| `tests/` | 离线回归测试：[Test-InlineRules.ps1](tests/Test-InlineRules.ps1)、`Test-Interlude.ps1`、`Test-SharedHooks.ps1`、`Test-EditorSetup.mjs`、`RuleChecks.cs`、`BusMechanics.cs`、`BusTest.cs`（探针严禁进发布包） |
 | `examples/` | 面向作者的可编译示例（`ExamplePartner.cs`、`SupportExample.cs`、`AdvancedRules.cs`、`CinemaExample.cs`、`cross.vfx.json`） |
 
 ---
@@ -40,7 +40,8 @@
 1. 先核对 `GameAssembly.dll` 与当前生效热更程序集哈希（`Resolve-GameCode.ps1`）。本机若无法自动定位 Unity 引用，在仓库根目录执行 `$env:DEP_UNITY_API=(Resolve-Path -LiteralPath 'tools-external/Depersonalization/UnityApi').Path`。
 2. 检查仓库 `tools/人解新版加载验证/IL2CPP/Inspect-Transforms.cs` 与 `IL2CPP/Gameplay/Build-CallSites.cs`：
    - 确认 7 个热更库白名单（`New-Workshop.ps1` 的 `runtime.txt` 校验）；
-   - 核对 `Reader.Checks` 的全部转换目标。保留 #78 历史日志的 22 项，新版另核对 `RenderDetailedInformation(bool)` 的异步状态机与神话清单、计数初值两个入口。
+   - **270 适配**　`Inspect-Transforms.cs` 校验七库，保留 #78 历史日志的 22 项。154 和 270 按 `AsyncStateMachineAttribute` 定位 `ServerEnterPhase`（270 为 `d__525`）、`RenderDetailedInformation(bool)`（`d__143`）、`GenerateClearData(string)`（`d__37`）。保留伤害 `d__480` 和属性变化 `d__283` 的映射。
+   - 154 的 291 个绑定目标在 270 均可定位，286 个方法编号变化。重新采集并生成回调、规则和 `Catalog`，不能只换校验值。重点复查伤害与命中的诊断分支、幕间角色列表回收、结算详情的快照与计数入口。
 3. IL2CPP 登记统一用声明类型的 `Module`，避免 `Assembly.ManifestModule`。
 4. 全量跑仓库 `tools/Test-CurrentSuite.ps1`（8 项 0 错误、IL/反射、行为检查），再跑 `IL2CPP/Workshop/Build-Workshop.ps1 -Overlay $overlay -PublishedOnly` 与 `Test-Workshop.ps1`；同时跑 `tests/Test-Interlude.ps1`、`tests/Test-SharedHooks.ps1`。
 5. 注意：**任何子模组 DLL 改动都会改变 [WorkshopPlugins.cs](IL2CPP/Workshop/WorkshopPlugins.cs) / `Catalog` 中的哈希**，必须用 `-PublishedOnly` 统一重建并核对新旧组合，不可跳过校验。
@@ -61,21 +62,31 @@ node mods/巴士战斗框架/tests/Test-EditorSetup.mjs
 
 - 新增状态须同步：`Project_Depersonal/.../Buff/`、`InternalConfigure.txt`、`resource/status/localization.json`、`src/BattleStatus.cs`（常量、`LastId`、`Grant` 上限）、`src/StatusLifecycle.cs`（清除时机）、[接口手册.md](接口手册.md) 与 `tests/BusTest.cs`。
 - 修改框架接口后，先构建框架，再重建并回归调用方模组（里恩、瓦伦希娜等）。
+- **调查员手牌**　[接待战](../里恩/src/RienGear.cs) 通过 [BusProfile.BindHand](接口手册.md#调查员与伙伴复用牌组) 将 `IsRienInvestigator` 绑定到同一配置的伙伴牌组。固定编号优先，沿用 `Deck.Eligible`。无编号匹配时才查条件，不注册通用零编号，不改角色 ID。多个条件同时命中时保留原菜单并报告冲突。
+  - [AttackHand](src/AttackHand.cs) 按战斗和角色引用隔离 `HandState`，只共用牌组定义。[Test-CurrentFlow.ps1](../../tools/Test-CurrentFlow.ps1) 覆盖同队各三张、普通调查员不受影响、同名牌分槽标记、撤销保留和消耗后补牌。框架与里恩配套构建，独立[调查员模型](../里恩调查员模型/AI协作文档.md)不进框架清单。
+- [坚守](src/Steadfast.cs) 通过 `SetDamage` 减伤，按 `NotifyActualHpDamage` 的实际扣血累计。复用守护图标，勿在 `InternalConfigure.txt` 重复注册。原生伤害骰由 `StatusDamage` 逐目标处理，自行预掷用 [手动接口](接口手册.md#坚守接入)。运行 `tests/Test-Steadfast.ps1 -Package <框架候选目录>` 核对词库与机制。工坊的 `BusCombat.localization.json` 由 `Build-GameplaySources.ps1` 读取当前源码目录词库。
+- **瓦伦希娜联调**　统一构建须重采 `SetDamage` 与 `StrickBackProcess` 的作用范围、`NotifyActualHpDamage` 的 Task 后缀、三参 `TriggeOptionEffect` 前缀。完整及直接接待均测同回合 12+8 后才获得坚守，触发当击不计入新状态。卢西奥仍需单击超过 20。向导遭多段或反击时只在判定前施加一次虚弱。复核 MISS、安瓿、4 份特质表、2 份安瓿表、双语词库、opening/duel 和 `885404.vfx.json`。
+- **演出保护**　[BattleMedia.cs](src/BattleMedia.cs) 按战斗与演出方标识保护里恩屋顶及瓦伦希娜两条接待。[自定义背景](../自定义播放战斗背景和BGM/AI协作文档.md) 拦截媒体请求，保留领域机制。四项须配套检查。离线验证见 [Test-BattleMedia.ps1](tests/Test-BattleMedia.ps1) 和 [接待媒体检查](../boss战%20瓦伦希娜/tools/test_reception_media.ps1)。
+- **里恩高清分镜**　[Build-GameplaySources.ps1](../../tools/人解新版加载验证/IL2CPP/Build-GameplaySources.ps1) 调用 [pack_film.py](../里恩/tools/pack_film.py)，从当前演出目录写入已压缩的底片、索引及光效。准备 Python 3.11 和 Pillow。构建只校验、分块，不重复缩放或减色。验收时逐字节核对小底片，超过 8 MiB 的底片按 `Rien.Show.` 的 RIX2 索引逐帧比对 `.part` 与源 RIF2，覆盖两段待机墨焰。旧插件的嵌入资源数量不能作为高清包验收依据。
 - 面向外部作者的工坊交付文档包括：`README.md`、`接口手册.md`、`完整版接入指南.md`、`巴士风技能描述.md`、`Agent制作特效.md`（清单在 `IL2CPP/Workshop/New-Workshop.ps1`）。
 
 ---
 
 ## 四、各模块关键避坑点
 
-- **伤害计算与 4.0.1 状态机**：新版 `CalculationDamage` 为异步状态机（154 为 `d__480`），在护甲前合并加值，去除已计入的攻击强化时只改列表副本。保持 `StatusDamage.AdjustDamage` 内对 `Combine` 的调用及 `Flat`/`Outgoing` 字段。
+- **伤害计算与 4.0.1 状态机**　`CalculationDamage` 在 154 和 270 均为 `d__480`。在护甲前合并加值，去除已计入的攻击强化时只改列表副本。保持 `StatusDamage.AdjustDamage` 内对 `Combine` 的调用及 `Flat`/`Outgoing` 字段。
 - **4.0.1 结算图标与伙伴菜单**：
-  - [SettlementMythicals.cs](src/SettlementMythicals.cs) 仅筛选结算页的局部展示清单。按 `TeamItems` 的 `IsMythicalProjection()` 排除带入投影，同一 `MythicalId` 有本局实物时保留实物。大厅所有权只用于补回隐藏项的原版积分计数。禁止改写结局和奖励共用的 `ModuleClearData.MythicalItemList`。离线回归见 [Test-SettlementMythicals.ps1](tests/Test-SettlementMythicals.ps1)。
+  - [结算生成与展示](src/SettlementMythicals.cs) 分两步。`SettlementItemTags.TryCollect` 在神话编号进入去重集合之前跳过 [Bus.NoMythicalSettlement](接口手册.md#排除特定装备的神话结算)，不占清单名额、计分或解锁。可视化模组物品 880001 至 880006 使用该标签。禁止按共享的神话编号 0、26 一刀切，也不要事后改写奖励清单。
+  - `SettlementMythicals.Visible` 只筛选显示。按队伍快照区分带入投影与实物，带标签装备不能作为同编号实物替补。只有隐藏的普通投影保留原版积分判定。离线跑 [Test-SettlementMythicals.ps1](tests/Test-SettlementMythicals.ps1)，加 `-Visualizer` 指向条目 3801731500 可直接核对候选表。
   - 结算页通过 `ItemResFactory.TryFindQuiet(int)` 加载神话物品图标（不走 `Find/FindAsync`），给 UGC 物品加索引的子模组须同步补该入口，否则出现蓝色占位图。
   - 154 的 `BattleFightContent` 仅在 `Data.BattleSkills.Count == 0` 时调用 `FreshBattleSkill`（详见里恩协作文档）。
 - **伙伴神话物品锁定（`PartnerMythicalLock.cs`）**：按格子当前绑定编辑页与实际投影判断；下拉选择会直接改槽数据并绕过 `RoleData.SetMythicalItem`。核查新版时对照 `UICharacterMythicalItemInfoPage.InitGradeElements` 与格子点击/左右箭头事件。
 - **幕间优化与共享钩子**：详查 [IL2CPP/Workshop/README.md#幕间与行动回调联调](IL2CPP/Workshop/README.md#幕间与行动回调联调)。旧日志读表总时长包含分帧等待，不能据此估算卡顿。
 - **援护与分段连招（`SupportDefense.cs` / `LucioCompatibility.cs`）**：普通单体每招消耗 1 层；多段独立投骰连招在第二段起调用 `BeginSegment`，延迟附效用 `Target` 取实际受击者；旧卢西奥已接招时框架不重复接走。
 - **排版与旧模组兼容（`InlineRules.cs` / `RuleWrapping.cs`）**：保留六位颜色原写法，排版时才展开为八位并保留已有链接透明度，图标占位色必须与旧瓦伦希娜明显区分；切换技能/装备复用同一 `Text` 时重点查残留与错位。
+  - **悬停框来源兼容**　对象模组来源显示（`3858035315` v1.5.1）会在 `LateUpdate` 增删 `Text_NameContent` 末尾的 `<b></b><color=…><i>来源</i></color>`。整串比较会误关图标，留下透明字槽。[BusInlineRules](src/InlineRules.cs) 的 `ReadCurrent` 只拆完整来源末行，比较原文或已排版正文。`StyleTip`、`LateUpdate`、异步 `SetIcons` 和禁用还原共用判断。重排保留来源原色与换行，换正文时清图并丢弃过期回调。
+  - **离线复测**　在框架目录运行 `pwsh -NoProfile -File tests/Test-InlineRules.ps1 -Catalog` 查源工程。换用 `-Items 'E:/SteamLibrary/steamapps/workshop/content/1477070'` 查订阅及包内词库。游戏不在默认位置时加 `-Game` 指定根目录。[资源检查](tests/check_inline_catalog.py) 需 Python 3.11 和 Pillow，检查表、双语标记、实际图标提供方和 PNG。排版测试模拟 Unity 顶点和载图，无法证明游戏内可见。作者写法见[接口手册](接口手册.md#描述中加入行内图标)。
+  - **实机待定位**　里恩屋顶「指令【终端】I」`886350` 的 `886153`、`886154` 曾只留空位。用同一角色的「指令加护」`886154` 引用公共「攻击等级提升」`97264006` 作对照，特质「指令执行」`886341` 同时引用自有状态和公共「业」。瓦伦希娜侧查「纵斩」`885302` 的 3 枚段号与 5 枚状态图标、「逐渐完备的教材」`885334` 的震颤和燃烧。来源显示开关各测一次，记录首次与复用后的差异。若只剩空位，查实际 `Sprite`、子 `Image` 启用与裁剪、重排后的坐标和正文变化，不能仅凭标记消失判成功。
 - **沉沦、破裂与飘字（`Sinking.cs` / `Tremor.cs` / `CriticalDamageNumbers.cs`）**：沉沦与破裂均按受击前层数计算（10 层损 3 耗 1，11 层损 4 耗 3），`BusProfile.StatusImpact` 只调影响量不改消耗；中文描述避免行首圆点带空格被单独折行。
 - **大演出与场景音画（`BusCinema.cs` / `CinemaPlates.cs` / `CinemaBoard.cs` / `SceneMotion.cs` / `BattleArrangement.cs`）**：
   - 纹章预热 `EmblemWarmup` 须在主线程逐帧 `Step()`，未交接前由持有方 `Dispose()`；纹章从第 0 秒起播，限步持续到纹章结束。

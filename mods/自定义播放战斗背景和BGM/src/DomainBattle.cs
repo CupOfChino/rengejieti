@@ -9,6 +9,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using BusCombat;
 using Game;
 using UnityEngine;
 
@@ -19,6 +20,33 @@ namespace CustomBattleBg
         private static bool _sessionActive;     // 本场战斗的会话是否已经开始
         private static bool _originRecorded;    // 本场是否已经记录过原始 BGM
         private static string _domainOwnerKey = "";   // 当前领域的归属（角色标识；同一个角色不重复展开）
+        private static BattleFightContent _originFight;
+        private static string _layerOwner;
+        private static bool _mediaSkipped;
+
+        static DomainBattle() => BattleMedia.ProtectionStarted += OnProtected;
+
+        private static bool CanPlay(DomainProfile profile) =>
+            BattleMedia.Allows(BattleHelper.FightContent, profile?.ExternalOwner);
+
+        private static void OnProtected(BattleFightContent fight)
+        {
+            if (!ReferenceEquals(fight, BattleHelper.FightContent)) return;
+            BattleBgm.OnProtected(fight);
+            if (!BattleMedia.Allows(fight, _layerOwner))
+            {
+                // 同时取消尚未准备完的视频和揭幕协程，不让旧图层在演出中迟到。
+                BattleBgLayer.Hide();
+                _layerOwner = null;
+            }
+            if (!string.IsNullOrEmpty(_domainOwnerKey) && !CanPlay(DomainEffects.Current)) _mediaSkipped = true;
+        }
+
+        private static void ReplayIfAllowed(DomainProfile profile, string reason)
+        {
+            // 解除保护不自动切歌。下一次主动展开同一领域时只补画面、音乐，不重复发放状态。
+            if (_mediaSkipped && CanPlay(profile)) ApplyProfile(profile, reason);
+        }
 
         /// <summary>战斗侧的统一入口（由 Harmony 在 BattleRole.TriggerBuffs 上转发）。</summary>
         internal static void OnBattleTrigger(BattleRole role, EBuffTriggerType trigger)
@@ -35,7 +63,6 @@ namespace CustomBattleBg
                     if (IsAllyRole(role) && !_sessionActive)
                     {
                         _sessionActive = true;
-                        _originRecorded = false;
                         ApplySlowestDomain();
                     }
                 }
@@ -170,18 +197,14 @@ namespace CustomBattleBg
         /// <summary>保证"原始 BGM"已经记录（一场战斗只记一次，记在第一次切换之前）。</summary>
         internal static void EnsureOriginRecorded()
         {
-            // 只有确实在战斗里才开启/复用"本场战斗会话"。
-            // 外部模组在非战斗场景只切 BGM 时，不能把会话标记弄脏，
-            // 否则下一场战斗开始时不会重新记录、不会自动展开。
-            if (IsBattleActive() && !_sessionActive)
-            {
-                _sessionActive = true;
-                _originRecorded = false;
-            }
-            if (!_originRecorded)
+            // 演出方可能早于首个 BattleStart 播歌，记录原曲不能吞掉玩家领域的开战效果。
+            var fight = BattleHelper.FightContent;
+            if (IsBattleActive() && BattleMedia.Allows(fight, null)) _sessionActive = true;
+            if (!_originRecorded || !ReferenceEquals(_originFight, fight))
             {
                 BattleBgm.RecordOrigin();
                 _originRecorded = true;
+                _originFight = fight;
             }
         }
 
@@ -224,12 +247,12 @@ namespace CustomBattleBg
                              GetRoleKey(self.Data);
                 if (!force && key == _domainOwnerKey)
                 {
+                    ReplayIfAllowed(profile, reason);
                     CustomBattleBgPlugin.LogInfo("（" + reason + "）「" + profile.DisplayName +
                         "」已经是当前领域，跳过重复展开");
                     return true;
                 }
 
-                EnsureOriginRecorded();
                 _sessionActive = true;
                 _domainOwnerKey = key;
                 CustomBattleBgPlugin.LogInfo("（" + reason + "）外部领域展开：「" + profile.DisplayName +
@@ -250,7 +273,7 @@ namespace CustomBattleBg
         {
             try
             {
-                if (profile == null || !profile.HasAnything)
+                if (profile == null || !profile.HasAnything || !CanPlay(profile))
                 {
                     return false;
                 }
@@ -278,7 +301,7 @@ namespace CustomBattleBg
         {
             try
             {
-                if (profile == null || !profile.HasBackground)
+                if (profile == null || !profile.HasBackground || !CanPlay(profile))
                 {
                     return false;
                 }
@@ -305,7 +328,7 @@ namespace CustomBattleBg
         {
             try
             {
-                if (profile == null || !profile.HasBgm)
+                if (profile == null || !profile.HasBgm || !CanPlay(profile))
                 {
                     return false;
                 }
@@ -316,7 +339,7 @@ namespace CustomBattleBg
                     return false;
                 }
                 EnsureOriginRecorded();
-                BattleBgm.SwitchTo(path, profile.BgmLoop);
+                BattleBgm.SwitchTo(path, profile.BgmLoop, profile.ExternalOwner);
                 CustomBattleBgPlugin.LogInfo("（" + reason + "）播放外部 BGM：" + profile.BgmFile);
                 return true;
             }
@@ -328,16 +351,36 @@ namespace CustomBattleBg
         }
 
         /// <summary>停止当前领域：移除效果、隐藏背景层、BGM 复原。</summary>
-        internal static bool StopPlayback(string reason)
+        internal static bool StopPlayback(string reason, string requester, bool unregister = false)
         {
             try
             {
-                DomainEffects.RemoveCurrent(reason);
+                var fight = BattleHelper.FightContent;
+                bool ownsDomain = !string.IsNullOrEmpty(requester) && DomainEffects.Current?.ExternalOwner == requester;
+                if (!BattleMedia.Allows(fight, requester))
+                {
+                    // 注销被拦截的外部领域仍须撤回它自己的效果，不得停止演出方的媒体。
+                    if (unregister && ownsDomain)
+                    {
+                        DomainEffects.RemoveCurrent(reason);
+                        _domainOwnerKey = "";
+                        _mediaSkipped = false;
+                    }
+                    return false;
+                }
+                // 演出可能只借用了背景和音乐，不拥有玩家正在结算的领域。
+                if (BattleMedia.Allows(fight, null) || ownsDomain)
+                {
+                    DomainEffects.RemoveCurrent(reason);
+                    _domainOwnerKey = "";
+                    _mediaSkipped = false;
+                }
                 BattleBgLayer.Hide();
                 BattleBgm.RestoreOrigin(reason);
-                _domainOwnerKey = "";
+                _layerOwner = null;
                 BattleBgm.ClearRecord();
                 _originRecorded = false;
+                _originFight = null;
                 if (!IsBattleActive())
                 {
                     _sessionActive = false;
@@ -355,6 +398,7 @@ namespace CustomBattleBg
         /// <summary>把某个调查员的配置应用上去（背景 + BGM）。</summary>
         internal static bool ApplyProfile(DomainProfile profile, string reason)
         {
+            _mediaSkipped = false;
             if (profile == null)
             {
                 CustomBattleBgPlugin.LogInfo("（" + reason + "）没有配置，跳过");
@@ -363,6 +407,11 @@ namespace CustomBattleBg
             if (!profile.HasAnyContent)
             {
                 CustomBattleBgPlugin.LogInfo("（" + reason + "）" + profile.DisplayName + " 没有配任何背景/BGM/效果，跳过");
+                return false;
+            }
+            if (!CanPlay(profile))
+            {
+                _mediaSkipped = true;
                 return false;
             }
             EnsureOriginRecorded();
@@ -410,6 +459,7 @@ namespace CustomBattleBg
                     CustomBattleBgPlugin.LogError("（" + reason + "）战斗背景层没有成功显示，跳过表现层");
                     return false;
                 }
+                _layerOwner = profile.ExternalOwner;
                 backgroundApplied = true;
                 CustomBattleBgPlugin.LogInfo("（" + reason + "）切换战斗背景：" + profile.BgFile +
                     (isVideo ? "（视频）" : "（图片）") + (useHalfScreen ? "（只占上半屏）" : ""));
@@ -424,6 +474,7 @@ namespace CustomBattleBg
 
         private static void ApplyBgm(DomainProfile profile, string reason, bool videoShown)
         {
+            if (!CanPlay(profile)) return;
             try
             {
                 string path = profile.HasBgm
@@ -431,7 +482,7 @@ namespace CustomBattleBg
                     : null;
                 if (path != null && File.Exists(path))
                 {
-                    BattleBgm.SwitchTo(path, profile.BgmLoop);
+                    BattleBgm.SwitchTo(path, profile.BgmLoop, profile.ExternalOwner);
                     CustomBattleBgPlugin.LogInfo("（" + reason + "）切换战斗BGM：" + profile.BgmFile +
                         (profile.BgmLoop ? "（循环）" : "（单次）"));
                     return;
@@ -497,6 +548,9 @@ namespace CustomBattleBg
             {
                 _sessionActive = false;
                 _originRecorded = false;
+                _originFight = null;
+                _layerOwner = null;
+                _mediaSkipped = false;
                 _domainOwnerKey = "";
                 BattleBgm.ClearRecord();
             }
@@ -519,7 +573,11 @@ namespace CustomBattleBg
             }
             _sessionActive = false;
             _originRecorded = false;
+            _originFight = null;
+            _layerOwner = null;
+            _mediaSkipped = false;
             _domainOwnerKey = "";
+            BattleBgm.ClearRecord(restarting: true);
         }
 
         /// <summary>战斗内的手动展开（【领域展开】技艺）。</summary>
@@ -548,6 +606,7 @@ namespace CustomBattleBg
                 string key = GetRoleKey(roleData);
                 if (!string.IsNullOrEmpty(key) && key == _domainOwnerKey)
                 {
+                    ReplayIfAllowed(profile, reason);
                     CustomBattleBgPlugin.LogInfo("（" + reason + "）领域现在就是「" + name + "」的，跳过重复展开");
                     return;
                 }

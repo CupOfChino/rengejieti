@@ -58,6 +58,7 @@ roof_buffs={
         at('受到攻击时','受到施加@104或@103的技能伤害+10%，同时施加两者时改为+15%。',
            'Take +10% damage from skills that inflict @104 or @103, or +15% if they inflict both.')),lore('状态.灼烧着的伤口')),
     886318:quote(lines(pair('速度+25。每次施加的@97264016层数+1。','Speed +25. Inflict 1 more @97264016 with each application.'),
+        pair('Furioso系列技能造成的伤害+30%。','Furioso skills deal +30% damage.'),
         at('回合开始时',f'若@886319未满，使用{child[0]}。',f'If @886319 is not full, use {child[1]}.'),
         at('暴击命中时','本段伤害+25%。','This hit deals +25% damage.'),turn_end),lore('状态.指令成瘾')),
     886319:quote(lines(pair('至多9层，前2回合至多8层。','Up to 9 stacks, limited to 8 for the first 2 turns.'),
@@ -83,7 +84,9 @@ def resist(percent):
     return lines(pair(f'受到的伤害及@97264001、@97264020、@97264016的影响-{percent}%。<color=#79DFFF>法术伤害</color>额外减半。',
                       f'Reduce damage taken and the effects of @97264001, @97264020 and @97264016 by {percent}%. Halve incoming <color=#79DFFF>magic damage</color> again.'),
         pair('基础属性和全部技能值不会因外界效果降低。闪避、速度、生命值和对抗区间仍可降低。',
-             'Base attributes and skill values cannot be reduced by outside effects. Evade, Speed, HP and clash ranges can still be reduced.'))
+             'Base attributes and skill values cannot be reduced by outside effects. Evade, Speed, HP and clash ranges can still be reduced.'),
+        pair('每回合累计损失的生命值首次达到20点时，获得@97264028。治疗不抵消累计损失。',
+             'The first time each turn you lose a total of 20 HP or more, gain @97264028. Healing does not reduce this total.'))
 
 def aim(second):
     return lines(

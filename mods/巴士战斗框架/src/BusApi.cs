@@ -197,6 +197,13 @@ namespace BusCombat
         // 图标由提供方持有，注册期间保持有效。警告等级仍决定是否显示警戒带。
         public readonly Dictionary<int, (Color32 color, Sprite icon)> TraitBadges = new();
         public readonly Dictionary<int, Deck> Hands = new();
+        internal readonly Dictionary<int, Func<BattleRole, bool>> HandBindings = new();
+        /// 让符合条件的其他友方实例复用本配置中的牌组。已有编号牌组优先。
+        public void BindHand(int deckRoleId, Func<BattleRole, bool> matches)
+        {
+            if (deckRoleId <= 0) throw new ArgumentOutOfRangeException(nameof(deckRoleId));
+            HandBindings.Add(deckRoleId, matches ?? throw new ArgumentNullException(nameof(matches)));
+        }
         public readonly HashSet<int> MeterActors = new();
         // 参数依次为承受者、状态 ID、当前结算量。只改本次效果，不改变层数及消耗。
         public Func<BattleRole,int,int,int> StatusImpact;
@@ -314,6 +321,12 @@ namespace BusCombat
                 Check(pair.Key, Decks.ContainsKey(pair.Key), "牌组角色");
                 profile.Hands.Add(pair.Key, pair.Value?.Copy() ?? throw new ArgumentException("牌组为空"));
             }
+            foreach (var pair in config.HandBindings)
+            {
+                if (!profile.Hands.ContainsKey(pair.Key))
+                    throw new ArgumentException($"{owner} 的实例绑定需要本配置的牌组 {pair.Key}");
+                profile.BindHand(pair.Key, pair.Value);
+            }
             foreach (var id in config.MeterActors)
             {
                 Check(id, Meters.Contains(id), "混乱条角色");
@@ -357,9 +370,27 @@ namespace BusCombat
         internal static bool ShowMeter(BattleRole actor) => actor?.Data != null && Meters.Contains(actor.Data.ConfigId);
         internal static Deck For(BattleRole actor)
         {
-            if (actor?.Data == null || !Decks.TryGetValue(actor.Data.ConfigId, out var deck)) return null;
-            try { return deck.Eligible?.Invoke(actor) == false ? null : deck; }
-            catch (Exception ex) { BusPlugin.LogError(ex.Message); return null; }
+            if (actor?.Data == null) return null;
+            try
+            {
+                if (!Decks.TryGetValue(actor.Data.ConfigId, out var deck))
+                {
+                    // 只复用注册时复制的牌组，避免每次打开菜单时重新发牌。
+                    foreach (var entry in All.Values)
+                    foreach (var binding in entry.Profile.HandBindings)
+                    {
+                        if (!binding.Value(actor)) continue;
+                        if (deck != null)
+                        {
+                            BusPlugin.LogError("多套手牌同时匹配同一角色，保留原攻击菜单");
+                            return null;
+                        }
+                        deck = entry.Profile.Hands[binding.Key];
+                    }
+                }
+                return deck?.Eligible?.Invoke(actor) == false ? null : deck;
+            }
+            catch (Exception ex) { BusPlugin.LogError("手牌条件 " + ex); return null; }
         }
         public static string Buff(int id, string label)
         {

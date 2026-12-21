@@ -45,7 +45,12 @@ namespace BusCombat
         public const int RuptureId = 97264020, ClashPowerUpId = 97264021, ClashPowerDownId = 97264022;
         public const int WeakId = 97264023, EnduranceId = 97264024, DisarmId = 97264025;
         public const int ChargeId = 97264026, SupportDefenseId = 97264027;
-        public const int LastId = SupportDefenseId;
+        public const int SteadfastId = 97264028;
+        public const int LastId = SteadfastId;
+
+        // 仅供绕过原生伤害骰、由作者自行预掷的攻击使用。原生骰已在 CalculationDamage 内处理。
+        public static int DamageDieSides(BattleRole source, BattleRole target, int sides) =>
+            Steadfast.LimitSides(source, target, sides);
         // 流血、烧伤复用原生流血与燃烧，按原生叠层规则添加。
         public const int BleedId = 103, BurnId = 104, StunnedId = 101;
 

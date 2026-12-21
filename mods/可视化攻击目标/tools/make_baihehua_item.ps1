@@ -57,6 +57,7 @@ $v.AutoDestruct = $false
 $v.IsCantDisboard = $true              # 装备后不可卸下
 $v.DesignTag = 1
 $v.ItemAttrValue = @(3, 6)             # 3 = 神话物品，6 = 不可出售
+$v.TagList = @('Bus.NoMythicalSettlement')
 $v.MythicalId = 0                      # 不关联神话投影（0/-1 都是"无投影"的合法值）
 $v.ItemType = 3                        # EItemType.Equipe
 $v.IsBindCharacter = $true             # 绑定角色：不能被偷窃/赠与

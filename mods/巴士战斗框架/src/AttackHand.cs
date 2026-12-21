@@ -95,7 +95,8 @@ namespace BusCombat
 
     public static class AttackHand
     {
-        private static readonly ConditionalWeakTable<BattleFightContent, Dictionary<BattleRole, Entry>> Battles = new();
+        // BattleRole 实现了按内容比较的 IEquatable。两名同配置角色也必须按实例分开记牌。
+        private static readonly ConditionalWeakTable<BattleFightContent, ConditionalWeakTable<BattleRole, Entry>> Battles = new();
         private sealed class Entry { internal Deck Deck; internal HandState Hand; }
         public static HandState Get(BattleRole role)
         {
@@ -103,13 +104,18 @@ namespace BusCombat
             if (role == null || CoreHelper.IsInNetworkWorld || CurrentGame.FightContent?.IsSpecialBattleActive == true)
                 return null;
 #endif
-            var deck = BusApi.For(role);
             var fight = BattleHelper.FightContent;
-            if (deck == null || role.IsAlly != true || !BattleHelper.IsInBattle || fight == null ||
+            if (role?.IsAlly != true || !BattleHelper.IsInBattle || fight == null ||
                 fight.IsRestartBattleBreak || fight.IsGiveUpBattleBreak) return null;
+            var deck = BusApi.For(role);
+            if (deck == null) return null;
             var hands = Battles.GetOrCreateValue(fight);
-            if (!hands.TryGetValue(role, out var entry) || entry.Deck != deck)
-                hands[role] = entry = new Entry { Deck = deck, Hand = new HandState(deck) };
+            var entry = hands.GetOrCreateValue(role);
+            if (entry.Deck != deck)
+            {
+                entry.Hand = new HandState(deck);
+                entry.Deck = deck;
+            }
             entry.Hand.BeginRound(fight.Round);
             return entry.Hand;
         }

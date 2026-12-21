@@ -15,11 +15,18 @@ namespace RienPartner
         bool spinNext;
         internal static int Source(int clip)=>clip switch {40=>0,41=>4,42=>1,43=>18,_=>clip};
         internal static int AudioId(int clip)=>clip is 19 or 43?886245:886201+clip;
+        // 判定期间可以提前读取确定的起手，不推进中间段的轮换。
+        internal static int Opening(int weapon,int count){
+            var row=Pool[weapon];
+            return row[count==1?row.Length-1:0];
+        }
         internal int Pick(int weapon,int segment,int count){
-            if(segment==0)Array.Clear(middle,0,middle.Length);
+            if(segment==0){
+                Array.Clear(middle,0,middle.Length);
+                return Opening(weapon,count);
+            }
             var row=Pool[weapon];
             if(segment==count-1)return row[row.Length-1];
-            if(segment==0)return row[0];
             // 长连招中同武器重复占用中间段时轮换，始终把收尾留给末段。
             if(weapon!=8)return row[1-middle[weapon]++%2];
             // 同一招两次抽到中途镰刀就顺接。只有一个中间段的技能也能轮到盘镰。
@@ -42,6 +49,6 @@ namespace RienPartner
         internal static bool Flip(int source,int entry)=>source!=entry;
         internal static bool BodyFlip(int side,bool localRightInView)=>(side>0)==localRightInView;
         internal static int StartFrame(int clip)=>clip==12?124:clip==11?36:0;
-        internal static int LoopFrames(bool open)=>open?36-9:124-15;
+        internal const int LoopFrames=109;
     }
 }

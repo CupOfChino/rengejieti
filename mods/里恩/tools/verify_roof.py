@@ -215,7 +215,13 @@ def verify(root,cfg,read,table):
     assert all(word in quick for word in ('行动槽最少的队员再获得1槽','调查员或伙伴','均不计召唤物','保留开场加槽','此后固定','邪眼术','恐惧注入术'))
     assert '造成的伤害-15%' in table('Buff',886316)['Des']['InputText']
     assert '造成的伤害-25%' in table('Buff',886317)['Des']['InputText']
-    for n in (886342,886354):assert '法术伤害</color>额外减半' in table('Trait',n)['Localization_Des']['InputText']
+    for n,pct in ((886342,50),(886354,75)):
+        trait=table('Trait',n)
+        text=trait['Localization_Des']['InputText']
+        assert f'-{pct}%' in text and '法术伤害</color>额外减半' in text
+        assert '累计损失的生命值首次达到20点时，获得[[buff:97264028]]<color=#8CD6EB>坚守</color>' in text
+        assert trait['BuffsLink'].count(97264028)==1
+    assert 97264028 not in table('Trait',886141)['BuffsLink']
     for n in (886343,886355):assert '改在4回合后补满' in table('Trait',n)['Localization_Des']['InputText']
     assert '本回合内命中[[buff:886153]]' in table('Buff',886350)['Des']['InputText']
     assert '[[buff:886314]]<color=#CBB1DD>' in table('Trait',886355)['Localization_Des']['InputText']

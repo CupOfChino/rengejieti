@@ -14,6 +14,21 @@ namespace RienPartner
         internal static bool DuelDue(bool open,int hp,int locked,int round)=>
             open&&hp>0&&(locked>=0?round>locked:hp<=DuelHp);
         internal static int DuelDamage(int hp,int damage)=>Math.Min(damage,Math.Max(0,hp-DuelHp));
+        // 父辈只统计本回合获得坚守前的实扣，状态自身的两档进度由框架单独维护。
+        internal sealed class FatherLoss {
+            int round=-1,hp=-1,loss;
+            bool claimed;
+            internal void Observe(int turn,int current){
+                if(turn!=round){round=turn;loss=0;claimed=false;}
+                if(hp>current)loss=Math.Min(20,loss+hp-current);
+                hp=current;
+            }
+            internal bool Claim(int turn){
+                if(turn!=round||claimed||loss<20)return false;
+                claimed=true;
+                return true;
+            }
+        }
         internal static int HermesCap(int round)=>round<=2?8:9;
         internal static int Floor(int max)=>(int)(((long)max*55+50)/100);
         internal static int Version(bool open,int hp,int max)=>!open?0:(long)hp*4<=max?2:1;

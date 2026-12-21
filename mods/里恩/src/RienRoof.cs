@@ -285,19 +285,31 @@ namespace RienPartner
         }
         // 原生手动重开不传 fullState。只在屋顶重开时打开原生增益页，不修改回满状态和次数限制。
         static BattleFightContent retryRoof;
+#if DEP_CURRENT
+        // 4.0.1 的 EnterBattle 和 RestartBattle 直接调用五参 InstallAsync，均不经过 Install。
+        [HarmonyPatch(typeof(BattleFightContent),nameof(BattleFightContent.InstallAsync),
+            new[]{typeof(string),typeof(bool),typeof(bool),typeof(bool),typeof(bool)})]
+#else
         [HarmonyPatch(typeof(BattleFightContent),nameof(BattleFightContent.Install))]
+#endif
         static class NoteRetry {
             static void Prefix(BattleFightContent __instance,bool __1){
 #if DEP_CURRENT
-                retryRoof=__1&&BattleHelper.Record?.ModuleInfo?.ModuleKey==RoofModule?__instance:null;
+                bool roof=BattleHelper.Record?.ModuleInfo?.ModuleKey==RoofModule;
 #else
-                retryRoof=__1&&BattleHelper.Record?.ModuleKey==RoofModule?__instance:null;
+                bool roof=BattleHelper.Record?.ModuleKey==RoofModule;
 #endif
-#if DEP_CURRENT
-                if(BattleHelper.Record?.ModuleInfo?.ModuleKey==RoofModule)PrepareOpening(BattleHelper.Record);
-#else
-                if(BattleHelper.Record?.ModuleKey==RoofModule)PrepareOpening(BattleHelper.Record);
-#endif
+                retryRoof=__1&&roof?__instance:null;
+                if(!roof)return;
+                // 必须在首位友方 BattleStart 与原生战斗配乐之前申请，重开时重新领取。
+                RoofMedia.Begin(__instance);
+                PrepareOpening(BattleHelper.Record);
+            }
+        }
+        [HarmonyPatch(typeof(BattleFightContent),nameof(BattleFightContent.UnInstall))]
+        static class CloseRoofMedia {
+            static void Prefix(BattleFightContent __instance){
+                if(RoofMedia.Active(__instance))ReleaseCinema();
             }
         }
         [HarmonyPatch(typeof(UIBattlePanel),nameof(UIBattlePanel.Open),new[]{typeof(bool)})]
@@ -344,6 +356,12 @@ namespace RienPartner
             Plugin.RoofLog($"良秀位 {state.Mistaken?.Data?.ConfigId}，入场调查员 {investigators.Length} 人，Malkuth {state.Roof.Shared.Count} 人共用 {state.Roof.Stock} 层");
             if(state.Mistaken!=null)await Set(x,state.Mistaken,Seat,1);
             if(fight!=BattleHelper.FightContent||BattleHelper.GameOptionIsBreak)return;
+            // 非标准入战路径可能没有触发安装回调。已申请过的战斗（含被拒绝的）不重复申请。
+            if(!RoofMedia.Active(fight)){
+                Plugin.RoofLog("屋顶入战未登记演出保护，开场前补登记");
+                RoofMedia.Begin(fight);
+            }
+            if(!RoofMedia.CanPlay(fight)){DropOpening();return;}
             // 正常在准备房间已完成解析。快速接待时让出主线程，避免把长帧计入标题。
             try{
                 var data=await LoadEnding();

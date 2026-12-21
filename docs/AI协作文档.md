@@ -1202,7 +1202,7 @@ num += OffHandWeapon.ExtraContinuousAttackCount.Value + OffHandWeapon.ExtraConti
 - 特效编辑器 `tools/vfx-editor` 取第一张待机帧的不透明像素范围，将可见高度和脚底对齐到标尺。同一角色共享一个等比缩放，角色 PNG 的透明留白和帧间动作偏移继续保留在源素材。
 - 编辑器从 `RoleModel` 读取待机的 `IntervalTime × ShowCount`，匹配时保留旧素材 ID，避免已保存项目丢失角色。人物预览用独立时钟，短特效循环回到起点时待机继续。空项目时间尺覆盖选中人物完整的一轮待机。
 - 生命树的待机在工坊 3253405563 的 `plugins/XluaMod/main.lua` 定义为 22 张、每张 0.1 秒。可可和多洛莉丝沿用这一采样间隔，按原呼吸周期生成 32 帧。新增像素帧存放在角色的 `drape` 目录，原 `idle` 目录继续用于已保存的编辑器素材 ID。两人共用 `partner_standing_idle.ps1` 的帧序列，`build_partners.ps1 -StandingIdleOnly` 更新三个待机片段。
-- 茉莉的四个专属特质保留疯狂外框与程序加点方式。`mods/可视化攻击目标/src/SecretTraitAvailability.cs` 排除原版 `RoleData.CheckCrazyTraitState` 自动补齐和 `TraitHelper.WakeCrazyTrait` 随机苏醒。旧档中未标为初始取得的休眠副本在角色特质面板隐藏，原始记录保留。
+- 茉莉的四个专属特质保留疯狂外框，排除自动补齐与随机苏醒。手动添加须先按调查员角色库编号配置本机白名单。进入大厅清理名单外调查员和伙伴的四项记录，详见[可视化攻击目标维护手册](../mods/可视化攻击目标/AI协作文档.md#兼容注意)。
 - 洁黛蒂和夜柳取自第 1、7 张角色卡。茉莉使用本机现有的生命树模型。两位新伙伴的素材入口为 `tools/prepare_doctor_and_yeliu_art.ps1`，窄范围配置生成用 `build_partners.ps1 -DoctorAndYeliuOnly`。护身符走原版免死表，充能跟装备存档。镇痛从掷骰明细里去掉重伤骨折来源；瞄准和战场评估的奖励由实际行动掷骰消耗。角色剧情前提以及和原卡的行动差异见模组适配文档。
 - 夜柳的头部偏扁来自导出时横向放大过多。修改图集导出宽度后，先运行 `prepare_doctor_and_yeliu_art.ps1 -YeliuModelOnly`，再用 `prepare_partner_hit_art.ps1 -PaintedOnly -Character table_yeliu` 复用新头部生成受击和收势。
 - 行走和跑步参考本机原版 `StreamingAssets/Game/RoleModel/Model_Custom_004.txt` 到 `Model_Custom_007.txt`，以及工坊 3253405563 的 `plugins/XluaMod/main.lua`。原版这四个模型和生命树的 `walk`、`run` 都是 0.1 秒一拍、8 拍一轮。将伙伴的行走配成 4 张图各占两拍，奔跑用 `prepare_partner_run_art.ps1` 出 8 帧各占一拍。用 `build_partners.ps1 -MovementOnly` 更新 `RoleModel` 和资源注册。重新导出站姿或走路帧后，也要重出对应角色的跑步帧。

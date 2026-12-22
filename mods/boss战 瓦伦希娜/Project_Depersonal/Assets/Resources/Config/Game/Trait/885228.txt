@@ -16,13 +16,14 @@
       "Localization_Des": {
         "TarKey": "valenna.Trait.885228.Localization_Des",
         "SheetKey": "",
-        "InputText": "意志和意志上限各+100。\n攻击无法被取消。免疫[[buff:101]]<color=#D196C7>昏迷</color>、[[buff:113]]<color=#D196C7>魅惑</color>、[[buff:128]]<color=#D196C7>恐惧</color>和骨折。\n闪避检定获得1颗奖励骰。\n<color=#55D8EF>[战斗开始时]</color> 自身行动槽+1，每有1名敌人再获得1个行动槽。敌方最先行动的角色本场战斗行动槽+1。\n<color=#55D8EF>[回合开始时]</color> 若[[buff:885135]]<color=#8CD6EB>预知眼</color>未过热，恢复10层充能。\n<color=#EE827B>[受到攻击时]</color> [[buff:885135]]<color=#8CD6EB>预知眼</color>失去5层充能。\n<color=#79CAD7>[辅助闪避]</color> 在场敌人为1名、2名、3名及以上时，分别消耗5层、3层、1层充能。",
+        "InputText": "意志和意志上限各+100。\n攻击无法被取消。免疫[[buff:101]]<color=#D196C7>昏迷</color>、[[buff:113]]<color=#D196C7>魅惑</color>、[[buff:128]]<color=#D196C7>恐惧</color>和骨折。\n闪避检定获得1颗奖励骰。\n同一回合内累计损失的生命值达到20点时，获得[[buff:97264028]]<color=#8CD6EB>坚守</color>（每回合1次）。\n<color=#55D8EF>[战斗开始时]</color> 自身行动槽+1，每有1名敌人再获得1个行动槽。敌方最先行动的角色本场战斗行动槽+1。\n<color=#55D8EF>[回合开始时]</color> 若[[buff:885135]]<color=#8CD6EB>预知眼</color>未过热，恢复10层充能。\n<color=#EE827B>[受到攻击时]</color> [[buff:885135]]<color=#8CD6EB>预知眼</color>失去5层充能。\n<color=#79CAD7>[辅助闪避]</color> 在场敌人为1名、2名、3名及以上时，分别消耗5层、3层、1层充能。",
         "Characteristic": null
       },
       "BuffsLink": [
         101,
         113,
         128,
+        97264028,
         885135
       ],
       "Terms": [],

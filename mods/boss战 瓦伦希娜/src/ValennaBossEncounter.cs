@@ -299,6 +299,7 @@ namespace ValennaBattle
                     }
                     ReceptionCinema.Prepare(record);
                 }
+                using var media = ValennaBattleScene.OpenReception();
                 var completion = await fight.EnterAndCaptureCompletion(BattleHelper.MapHero);
                 if (!ReferenceEquals(BattleHelper.Record, record)) return;
 #if DEP_CURRENT

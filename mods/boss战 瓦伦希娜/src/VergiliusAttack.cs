@@ -147,6 +147,7 @@ namespace ValennaBattle
             private static void Postfix(BattleActiveBehaviorData __instance,EBattleSkillTrigger __0,ref Task __result)
             {
                 var a=__instance;
+                __result=BeforeEnemyRoll(__result,a,__0);
                 if(__0==EBattleSkillTrigger.ActionStart)
                 {
                     Active.Remove(a);
@@ -155,11 +156,6 @@ namespace ValennaBattle
                         var use=new VergiliusAttack(a);
                         Active.Add(a,use);
                         __result=use.Start(__result);
-                    }
-                    else if(a.Self?.IsAlly==false && ValennaPrescience.IsHostileAction(a))
-                    {
-                        var guide=a.Targets?.Find(ValennaBossBattle.IsGuide);
-                        if(guide!=null) __result=Threaten(__result,a.Self,guide);
                     }
                 }
                 else if(__0==EBattleSkillTrigger.BeforeDiceCheck && !Active.TryGetValue(a,out _) &&
@@ -312,10 +308,99 @@ namespace ValennaBattle
             }
         }
 
-        internal static async Task Threaten(Task previous,BattleRole attacker,BattleRole target)
+        private static readonly ConditionalWeakTable<BattleActiveBehaviorData,R.GazeUse> GazeActions = new();
+        internal static void EndGaze(BattleActiveBehaviorData action) => GazeActions.Remove(action);
+
+        // 等待虚弱实际入表才放行技能的使用事件。已完成的同招任务直接放行，不再调度。
+        [HarmonyPatch(typeof(BattleActiveBehaviorData),nameof(BattleActiveBehaviorData.TriggeOptionEffect),
+            new[]{typeof(EBattleSkillTrigger),typeof(ParamTransmitionData),typeof(DiceResultData)})]
+        private static class GazeStart
+        {
+            [HarmonyPriority(Priority.First)]
+            private static bool Prefix(BattleActiveBehaviorData __instance,EBattleSkillTrigger __0,
+                ParamTransmitionData __1,DiceResultData __2,ref Task __result)
+            {
+                var ready=BeforeEnemyRoll(Task.CompletedTask,__instance,__0);
+                if(ready.Status==TaskStatus.RanToCompletion)return true;
+                __result=Resume(ready,__instance,__0,__1,__2,BattleHelper.FightContent);
+                return false;
+            }
+
+            private static async Task Resume(Task ready,BattleActiveBehaviorData action,EBattleSkillTrigger trigger,
+                ParamTransmitionData data,DiceResultData dice,BattleFightContent fight)
+            {
+                await ready;
+                if(!ReferenceEquals(fight,BattleHelper.FightContent) || BattleHelper.GameOptionIsBreak ||
+                    !LucioBattle.IsPresent(action.Self))return;
+                await action.TriggeOptionEffect(trigger,data,dice);
+            }
+        }
+
+        // 正式版通过三参入口开始行动，掷骰和个别脚本招式直接进入五参入口。
+        // 只在实际行动中判断。里恩会在同一 action 上反复换目标、掷骰和重投。
+        private static Task BeforeEnemyRoll(Task prior,BattleActiveBehaviorData action,EBattleSkillTrigger trigger)
+        {
+            if(trigger==EBattleSkillTrigger.ActionEnd) { EndGaze(action); return prior; }
+            if(trigger is not (EBattleSkillTrigger.ActionStart or EBattleSkillTrigger.Attack or EBattleSkillTrigger.BeforeDiceCheck)
+                || !BattleHelper.IsInBattle || BattleHelper.GameOptionIsBreak ||
+                action.Self is not { IsAlly:false } actor) return prior;
+            bool rolling=trigger==EBattleSkillTrigger.BeforeDiceCheck;
+            if(rolling && !action.IsRunning)return prior;
+            var targets=rolling && action.CurDiceCheckTargets?.Count>0 ? action.CurDiceCheckTargets : action.Targets;
+            var guide=targets?.Find(ValennaBossBattle.IsGuide);
+            if(guide==null || !LucioBattle.IsPresent(guide) || !LucioBattle.IsPresent(actor)) return prior;
+            if(!rolling && !ValennaPrescience.IsHostileAction(action) &&
+                action.TargetSelectType is not (ETargetSelect.Enemy_Single or ETargetSelect.Enemy_All or ETargetSelect.Enemy_Random))
+                return prior;
+            var counter=Reprisal.Value;
+            var use=GazeActions.GetValue(action,_=>counter?.Actor==actor && counter.Target==guide ? counter.Use : new R.GazeUse());
+            return AwaitGaze(prior,use,actor,guide);
+        }
+
+        // 只记录原生反击的真实双方。被黑手套或其它规则取消的反击不会进入 StrickBackStart。
+        private sealed class CounterScope
+        {
+            internal BattleRole Actor,Target;
+            internal readonly R.GazeUse Use=new();
+        }
+        private static readonly System.Threading.AsyncLocal<CounterScope> Reprisal=new();
+        [HarmonyPatch(typeof(BattleHelper),nameof(BattleHelper.StrickBackProcess))]
+        private static class CounterTarget
+        {
+            [HarmonyPriority(Priority.First+1)]
+            private static void Prefix(BattleRole __0,BattleRole __1,out CounterScope __state)
+            {
+                __state=Reprisal.Value;
+                Reprisal.Value=__0?.IsAlly==false && ValennaBossBattle.IsGuide(__1)
+                    ? new CounterScope{Actor=__0,Target=__1} : null;
+            }
+            private static void Finalizer(CounterScope __state) => Reprisal.Value=__state;
+        }
+
+        internal static Task BeforeCounter(Task prior,BattleRole actor)
+        {
+            var counter=Reprisal.Value;
+            return counter?.Actor==actor ? AwaitGaze(prior,counter.Use,actor,counter.Target) : prior;
+        }
+
+        private static async Task AwaitGaze(Task previous,R.GazeUse use,BattleRole actor,BattleRole target)
         {
             await previous;
-            if(ValennaBossBattle.IsGuide(target) && LucioBattle.IsPresent(target) && LucioBattle.IsPresent(attacker) &&
+            await use.Once(()=>ApplyWeak(actor,target));
+        }
+
+        // 脚本反击可能由原生反击改写。共用其发放任务，独立发动的解兔和测量各算一次。
+        internal static Task CounterGaze(BattleRole attacker,BattleRole target)
+        {
+            var counter=Reprisal.Value;
+            return counter?.Actor==attacker && counter.Target==target
+                ? counter.Use.Once(()=>ApplyWeak(attacker,target)) : ApplyWeak(attacker,target);
+        }
+
+        private static async Task ApplyWeak(BattleRole attacker,BattleRole target)
+        {
+            if(BattleHelper.IsInBattle && !BattleHelper.GameOptionIsBreak && ValennaBossBattle.IsGuide(target) &&
+                target.GetTraitData(885413)!=null && LucioBattle.IsPresent(target) && LucioBattle.IsPresent(attacker) &&
                 attacker.IsAlly!=target.IsAlly) await B.Grant(target,attacker,B.WeakId);
         }
     }

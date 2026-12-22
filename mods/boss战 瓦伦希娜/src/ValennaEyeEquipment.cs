@@ -23,8 +23,8 @@ namespace ValennaBattle
         private static bool IsEye(MOD_Dynamic_Item item) => ValennaKit.IsItem(item, StrikeProfiles.EyeItemId);
         private static bool IsImperfectEye(MOD_Dynamic_Item item) => ValennaKit.IsItem(item, StrikeProfiles.ImperfectEyeItemId);
 
-        private static bool IsOwner(RoleData data) => data?.ConfigId == ValennaPlugin.PartnerId &&
-            (data is PartnerRoleData || data.ConfigData is PartnerData);
+        private static bool IsOwner(RoleData data) => ValennaPlugin.IsValennaInvestigator(data) ||
+            data?.ConfigId == ValennaPlugin.PartnerId && (data is PartnerRoleData || data.ConfigData is PartnerData);
 
         internal static bool IsWorn(BattleRole role) =>
             ValennaBossEncounter.IsBoss(role) || (IsOwner(role?.Data) && role.Data.Equips?.Exists(IsEye) == true);
@@ -201,6 +201,14 @@ namespace ValennaBattle
 
             try
             {
+#if DEP_CURRENT
+                if (ValennaPlugin.IsValennaInvestigator(data))
+                {
+                    await ValennaKit.EquipInvestigatorItem(role, StrikeProfiles.EyeItemId, false);
+                    if (IsWorn(role)) await ValennaPrescience.InstallEye(role);
+                    return;
+                }
+#endif
                 MOD_Dynamic_Item eye = await ValennaKit.KeepOneEquipment(role, StrikeProfiles.EyeItemId);
                 // 已招募的旧版瓦伦娜补齐新增的初始特质。
                 if (eye == null && !HasPrescience(role))

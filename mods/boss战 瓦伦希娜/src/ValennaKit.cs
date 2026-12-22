@@ -89,6 +89,19 @@ namespace ValennaBattle
             try
             {
                 var data = role.Data;
+#if DEP_CURRENT
+                // 自建卡已用初始特质结算属性。旧伙伴的改名、基础数值迁移不能再套一次。
+                if (ValennaPlugin.IsValennaInvestigator(data))
+                {
+                    if (equipStartingGear && HasInventory(data))
+                    {
+                        foreach (int id in InitialWeapons) await EquipInvestigatorItem(role, id, true);
+                        await EquipInvestigatorItem(role, StrikeProfiles.HatId, false);
+                    }
+                    ValennaHeart.RefreshSpeed(data, role.GetTraitData(StrikeProfiles.HeartTraitId));
+                    return;
+                }
+#endif
                 bool changed = await RepairExistingTraits(data);
 #if DEP_CURRENT
                 bool inventory = HasInventory(data);
@@ -397,6 +410,71 @@ namespace ValennaBattle
             return changed;
         }
 
+#if DEP_CURRENT
+        // 玩家背包允许有自己的同名道具。优先用已装备实例，空槽不足时先卸到背包，穿戴失败则回穿。
+        internal static async Task EquipInvestigatorItem(BattleRole role, int id, bool weapon)
+        {
+            var data = role.Data;
+            bool Match(MOD_Dynamic_Item item) => IsItem(item, id);
+            List<MOD_Dynamic_Item> Slots() => weapon ? data.Weapons : data.Equips;
+            var item = Slots().Find(Match);
+            if (item != null)
+            {
+                await RefreshEquippedBonuses(data, item);
+                return;
+            }
+            item = data.BagItems.Find(Match);
+            if (item == null)
+            {
+                var factory = Singleton<ResManager>.Instance.ItemFactory;
+                var template = factory.UGC?.Find(i => i?.ItemId == id) ?? factory.Find(id);
+                if (template == null) return;
+                var instance = factory.GetData(template);
+                if (instance == null) return;
+                await data.AddItem(instance, showAddItemTip: false, triggerAutoEquip: false);
+                item = data.BagItems.Find(Match);
+                if (item == null) return;
+            }
+            int slot = 0;
+            MOD_Dynamic_Item old = null;
+            if (weapon)
+            {
+                slot = data.Weapons.FindIndex(i => i?.IsNeedBoth == true);
+                if (slot < 0) slot = data.Weapons.FindIndex(EmptySlot);
+                if (slot < 0) slot = data.Weapons.Count;
+                if (slot >= 2) slot = data.Weapons.FindIndex(i => !InitialWeapons.Any(initial => IsItem(i, initial)));
+                if (slot < 0 || slot >= 2) return;
+                old = data.Weapons.ElementAtOrDefault(slot);
+            }
+            else if (item.EquipType != EEquipType.None)
+                old = data.Equips.Find(i => !EmptySlot(i) && i.EquipType == item.EquipType);
+            else
+            {
+                var accessories = data.Equips.Where(i => i?.Config?.Equip != null && i.EquipType == EEquipType.None).ToList();
+                if (accessories.Count >= 4) old = accessories.LastOrDefault(i => !i.IsLockedOnNpc);
+            }
+            try
+            {
+                if (!EmptySlot(old))
+                {
+                    if (weapon) await old.UnEquipWeapon(role, true);
+                    else await old.UnEquipItem(role, true);
+                }
+                if (!EmptySlot(old) && Slots().Contains(old)) return;
+                if (weapon) await item.EquipWeapon(role, slot, false);
+                else await item.EquipItem(role, false);
+            }
+            finally
+            {
+                if (!Slots().Exists(Match) && !EmptySlot(old) && data.BagItems.Contains(old))
+                {
+                    if (weapon) await old.EquipWeapon(role, slot, false);
+                    else await old.EquipItem(role, false);
+                }
+            }
+        }
+#endif
+
         private static async Task GiveStartingWeapon(BattleRole role, int id, bool equip)
         {
             RoleData data = role.Data;
@@ -591,6 +669,8 @@ namespace ValennaBattle
 
             ModuleRecordData record = BattleHelper.Record;
             bool firstEntry = record != null && ModuleStarts.GetOrCreateValue(record).Add(role.Data);
+            // 原生事件和调查员建卡包的入本兜底会先后到达同一份记录。
+            if (record != null && !firstEntry && ValennaPlugin.IsValennaInvestigator(role.Data)) return;
 #if DEP_CURRENT
             if (isPurger) await EnsurePurgerKit(role);
 #else

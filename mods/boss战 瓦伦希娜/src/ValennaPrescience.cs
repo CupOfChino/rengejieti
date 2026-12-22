@@ -73,8 +73,34 @@ namespace ValennaBattle
             internal BattleActiveBehaviorData Action;
             internal List<BattleRole> Targets;
             internal readonly HashSet<BattleRole> Dodged = new();
+            internal BattleRole MissTarget(EDiceResult result) => Targets.Find(t =>
+                LucioBattle.IsPresent(t) && t.IsAlly != Action.Self.IsAlly &&
+                (result.GetLevel() < EDiceResult.Success.GetLevel() || Dodged.Contains(t)));
         }
         private static readonly AsyncLocal<AttackRoll> Resolving = new();
+
+        // 解鹿和解象保留败北追击，处置保留必中。
+        private static bool CanMiss(BattleActiveBehaviorData action) =>
+            action.BattleSkillData?.Id is 885121 or 885124 or StrikeProfiles.RabbitId or 885127 &&
+            ValennaPlugin.HasPalermo(action.Self);
+
+        internal static BattleRole MissTarget(BattleActiveBehaviorData action, EDiceResult result) =>
+            Resolving.Value is AttackRoll roll && roll.Action == action && CanMiss(action)
+                ? roll.MissTarget(result) : null;
+
+        internal static void ShowStrikeMiss(BattleRole target)
+        {
+            var model = target.Model;
+            if (model == null) return;
+            var current = Resolving.Value;
+            Resolving.Value = null;
+            try
+            {
+                model.PlayModelAnim("Dodge");
+                model.Hud?.ShowMissTip(model.transform);
+            }
+            finally { Resolving.Value = current; }
+        }
 
         [HarmonyPatch(typeof(BattleActiveBehaviorData), "ResolveForcedDodgesBeforeAttackEffect")]
         private static class ForcedMiss
@@ -112,8 +138,11 @@ namespace ValennaBattle
                 if (__5 || __0 == EDiceResult.None || __1 == null || __1.Count == 0) return;
                 int id = __instance.BattleSkillData?.Id ?? 0;
                 if (!(VergiliusRules.IsMove(id) && ValennaBossBattle.IsGuide(__instance.Self)) &&
-                    !(LucioShows.IsAttackSkill(id) && LucioShows.IsFighter(__instance.Self))) return;
-                Resolving.Value = new AttackRoll { Action = __instance, Targets = new List<BattleRole>(__1) };
+                    !(LucioShows.IsAttackSkill(id) && LucioShows.IsFighter(__instance.Self)) && !CanMiss(__instance)) return;
+                var roll = new AttackRoll { Action = __instance, Targets = new List<BattleRole>(__1) };
+                if (SpecialEffects.Value?.Action == __instance)
+                    roll.Dodged.UnionWith(SpecialEffects.Value.Evaded);
+                Resolving.Value = roll;
             }
 
             private static void Postfix(BattleActiveBehaviorData __instance, EDiceResult __0, bool __runOriginal, ref Task __result)
@@ -127,7 +156,13 @@ namespace ValennaBattle
             {
                 await prior;
                 if (BattleHelper.GameOptionIsBreak || !BattleHelper.IsInBattle) return;
-                if (VergiliusRules.IsMove(roll.Action.BattleSkillData?.Id ?? 0))
+                // 部分原生失败路径跳过 DiceFail 事件。与事件内出招共用同一 Played 标记。
+                if (CanMiss(roll.Action))
+                {
+                    if (roll.MissTarget(result) is BattleRole target)
+                        await ValennaPlugin.PlayMiss(roll.Action, target, result);
+                }
+                else if (VergiliusRules.IsMove(roll.Action.BattleSkillData?.Id ?? 0))
                     await VergiliusAttack.Resolve(roll.Action, result, roll.Targets, roll.Dodged);
                 else
                     await LucioAttack.Resolve(roll.Action, result, roll.Targets, roll.Dodged);
@@ -462,7 +497,7 @@ namespace ValennaBattle
 
                         ValennaPlugin.Instance.Report("预知完整闪避，反击解兔");
 #if DEP_CURRENT
-                        await VergiliusAttack.Threaten(Task.CompletedTask,defender,attacker);
+                        await VergiliusAttack.CounterGaze(defender,attacker);
 #endif
                         ValennaHunt.BeginAttack(defender);
                         await StrikeSequence.Play(defender, attacker, skill, StrikeSequence.Clips[StrikeProfiles.RabbitId]);

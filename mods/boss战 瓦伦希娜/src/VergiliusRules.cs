@@ -6,6 +6,28 @@ namespace ValennaBattle
     internal static class VergiliusRules
     {
         internal const int Guide = 885400, Sword = 885410, Screen = 885431, Heat = 885432, Heart = 885433;
+        // 只在实际指向向导后占用。多段、转火重投及内外两层回调共享同一个发放任务。
+        internal sealed class GazeUse
+        {
+            private System.Threading.Tasks.Task _grant;
+            internal System.Threading.Tasks.Task Once(Func<System.Threading.Tasks.Task> grant) =>
+                _grant ??= grant();
+        }
+
+        // 只记录当回合实际失去的生命。跨线的这一击不算作获得坚守后的损失。
+        internal sealed class ReceptionLoss
+        {
+            private int _round = -1, _lost;
+            internal bool Crossed(int round, int loss)
+            {
+                if (loss <= 0) return false;
+                if (_round != round) { _round = round; _lost = 0; }
+                if (_lost >= 20) return false;
+                _lost += Math.Min(loss, 20 - _lost);
+                return _lost == 20;
+            }
+        }
+
         private static readonly int[,] Pairs = {{1,2},{2,1},{1,3},{2,3},{1,4},{2,4},{1,5},{2,5},{3,4}};
         internal static int Move(int round, int slot) => Guide + Pairs[Math.Max(0,round)%9,Math.Min(1,Math.Max(0,slot))];
         // 卢西奥退场的当回合保留已排好的槽，下一轮从第五组开始。

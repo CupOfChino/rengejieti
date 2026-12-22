@@ -155,6 +155,9 @@ namespace ValennaBattle
 
         internal static void EndBattle(BattleFightContent fight)
         {
+#if DEP_CURRENT
+            ValennaBattleScene.ReleaseReception(fight);
+#endif
             PartnerAttackHand.Clear(fight);
             Hunts.Remove(fight);
             BattleDialogue.Clear(fight);

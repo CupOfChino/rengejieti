@@ -19,11 +19,25 @@ namespace ValennaBattle
         private static readonly Dictionary<string, ValennaPose> Poses = ValennaPoses.All
             .Concat(ValennaPoses.IdleCycle.Skip(1)).ToDictionary(pose => pose.Key);
 
+        // 调查员包已横翻本地待机和闪避。独立映射挂点，避免 ApplyAllyFacing 又将整个人翻回去。
+        private const string InvestigatorPrefix = "va_inv_886511_";
+        private static readonly Dictionary<string, ValennaPose> MirroredPoses = InvestigatorPoses();
+
+        private static Dictionary<string, ValennaPose> InvestigatorPoses()
+        {
+            var map = new Dictionary<string, ValennaPose>();
+            for (int i = 0; i < ValennaPoses.IdleCycle.Length; ++i)
+                map[InvestigatorPrefix + "rest_" + i] = ValennaPoses.IdleCycle[i];
+            map[InvestigatorPrefix + "evade"] = Poses["valenna_pose_dodge"];
+            return map;
+        }
+
         internal static Vector3? LightPoint(SpriteRenderer body, bool eye) =>
             PosePoint(body, eye ? (pose => pose.Eye) : (pose => pose.Sheath));
 
         internal static float ScreenFacing(SpriteRenderer body, Vector3 cameraRight, bool nativeSprite = false) =>
-            ScreenFacing(Vector3.Dot(body.transform.TransformVector(Vector3.right), cameraRight), body.flipX, nativeSprite);
+            ScreenFacing(Vector3.Dot(body.transform.TransformVector(Vector3.right), cameraRight), body.flipX,
+                nativeSprite || body.sprite != null && body.sprite.name.StartsWith(InvestigatorPrefix, System.StringComparison.Ordinal));
 
         private static float ScreenFacing(float modelRight, bool flipX, bool nativeSprite)
         {
@@ -49,10 +63,13 @@ namespace ValennaBattle
         private static Vector3? PosePoint(SpriteRenderer body, System.Func<ValennaPose, ValennaPoint?> select)
         {
             Sprite sprite = body.sprite;
-            if (sprite == null || !Poses.TryGetValue(sprite.name, out ValennaPose pose)) return null;
+            if (sprite == null) return null;
+            bool mirrored = MirroredPoses.TryGetValue(sprite.name, out ValennaPose pose);
+            if (!mirrored && !Poses.TryGetValue(sprite.name, out pose)) return null;
             ValennaPoint? point = select(pose);
             if (!point.HasValue) return null;
-            Vector2 position = new Vector2(point.Value.X, sprite.rect.height - point.Value.Y) - sprite.pivot;
+            float x = mirrored ? sprite.rect.width - point.Value.X : point.Value.X;
+            Vector2 position = new Vector2(x, sprite.rect.height - point.Value.Y) - sprite.pivot;
             return WorldPoint(body, position / sprite.pixelsPerUnit);
         }
 

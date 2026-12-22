@@ -52,6 +52,9 @@ namespace ValennaBattle
                 Icons[key]=sprite=Read(Path.Combine(Root,key+".png"));
             return sprite;
         }
+        // 过场与实战共用原帧。贴图生命周期只由 Bank 管理，远景另建居中轴点。
+        internal static Texture2D StageFrame(string name) => Get(name).texture;
+
         private static Sprite Get(string name)
         {
             if(Bank.TryGetValue(name,out var s))return s;

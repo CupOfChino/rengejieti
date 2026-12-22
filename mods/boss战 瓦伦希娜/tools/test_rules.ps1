@@ -40,7 +40,7 @@ foreach ($pair in $tables.GetEnumerator()) {
     }
     foreach ($id in $row.BuffsLink) {
         if ($id -in 101,103,104,113,128) { continue }
-        $dir = if ($id -in 97264001..97264027) { "$mod/../巴士战斗框架/Project_Depersonal/Assets/Resources/Config/Game" } else { $game }
+        $dir = if ($id -in 97264001..97264028) { "$mod/../巴士战斗框架/Project_Depersonal/Assets/Resources/Config/Game" } else { $game }
         if (!(Test-Path -LiteralPath "$dir/Buff/$id.txt")) { throw "关联状态缺失 $($pair.Key) $id" }
     }
 }

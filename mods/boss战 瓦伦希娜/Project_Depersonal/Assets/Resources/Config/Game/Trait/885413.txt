@@ -16,7 +16,7 @@
       "Localization_Des": {
         "TarKey": "valenna.Trait.885413.Localization_Des",
         "SheetKey": "",
-        "InputText": "斗殴检定获得1颗奖励骰，困难成功和大成功区间各+10。\n<color=#EE827B>[受到攻击时]</color> 立即对攻击者施加1层[[buff:97264023]]<color=#EE827B>虚弱</color>。\n<color=#A8E96D>[闪避成功时]</color> 以「灼热切割」反击，反击伤害-50%。\n<color=#55D8EF>[回合结束时]</color> 对生命值不低于上限50%的敌人，下回合施加3层[[buff:97264008]]<color=#8CD6EB>束缚</color>。",
+        "InputText": "斗殴检定获得1颗奖励骰，困难成功和大成功区间各+10。\n敌方对自身使用技能或反击时，在首次判定前对其施加1层[[buff:97264023]]<color=#EE827B>虚弱</color>（每次行动至多1次）。\n<color=#A8E96D>[闪避成功时]</color> 以「灼热切割」反击，反击伤害-50%。\n<color=#55D8EF>[回合结束时]</color> 对生命值不低于上限50%的敌人，下回合施加3层[[buff:97264008]]<color=#8CD6EB>束缚</color>。",
         "Characteristic": null
       },
       "BuffsLink": [

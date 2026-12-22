@@ -66,6 +66,33 @@ foreach($i in 0..8){
 }
 Assert-Guide ($r::HeatCost(320,2) -eq 4 -and $r::HeatCost(200,1) -eq 1) '高温'
 Assert-Guide ($r::Reduced(21,$false) -eq 21 -and $r::Reduced(21,$true) -eq 6) '后续减伤'
+$loss=[ValennaBattle.VergiliusRules+ReceptionLoss]::new()
+Assert-Guide (!$loss.Crossed(1,12) -and !$loss.Crossed(1,-5) -and !$loss.Crossed(1,7)) '治疗不抵扣，累计19点不触发'
+Assert-Guide ($loss.Crossed(1,1) -and !$loss.Crossed(1,45)) '恰好20点触发，同回合不重复'
+Assert-Guide (!$loss.Crossed(2,19) -and !$loss.Crossed(3,1) -and $loss.Crossed(3,20)) '跨回合清零，单段可跨线'
+foreach($trait in 885202,885228,885224){
+    $links=(Read-GuideData "Trait/$trait").BuffsLink
+    Assert-Guide (($links -contains 97264028) -eq ($trait -ne 885224)) "仅两版瓦伦希娜首领关联坚守 $trait"
+}
+foreach($ampule in 885207,885229){
+    $spec=Read-GuideData "Buff/$ampule"
+    Assert-Guide ($spec.IsShowUI -and $spec.OverlayType -eq 1 -and !$spec.Duration -and
+      $spec.InitLayer -eq $(if($ampule -eq 885207){6}else{3}) -and $spec.Des.InputText.Contains('生命值上限+10')) "安瓿共享层与生命上限 $ampule"
+}
+# 三参、五参、九段改目标、重投都等待原任务。另开一槽或独立反击重新计数。
+$countGaze=[int[]]@(0)
+$pending=[System.Threading.Tasks.TaskCompletionSource[bool]]::new()
+$give=[Func[System.Threading.Tasks.Task]]{ $countGaze[0]++; return $pending.Task }
+$oneUse=[ValennaBattle.VergiliusRules+GazeUse]::new()
+foreach($i in 1..13){
+    if($i -eq 3){$pending.SetResult($true)}
+    Assert-Guide ([object]::ReferenceEquals($pending.Task,$oneUse.Once($give)) -and $countGaze[0] -eq 1) "虚弱按整招去重 $i"
+}
+foreach($i in 2,3){
+    $nextUse=[ValennaBattle.VergiliusRules+GazeUse]::new()
+    [void]$nextUse.Once($give)
+    Assert-Guide ($countGaze[0] -eq $i) '独立技能和独立反击分开触发'
+}
 Assert-Guide ($r::Tears(1,330) -eq 0 -and $r::Tears(330,330) -eq 10) '血泪'
 foreach($round in 5..32){
     $cursor=$r::RotationRound($round,5,15)
@@ -180,6 +207,26 @@ foreach($id in 885401..885405){
     Assert-Guide ($sk.MaxSelectCount -eq $r::Capacity($id)) "容量 $id"
     Assert-Guide ($r::Power($id,2,6) -eq 2+$r::Shin($id)) "威力上限 $id"
     $v=Read-GuideFile "$mod/resource/vfx/$id.vfx.json"
+    # 只检查出招侧的脚点。停稳后允许原地转向，受击侧照常击飞、弹地和回位。
+    $ranges=@()
+    $span=(556+$v.actors.right.offsetX)-(244+$v.actors.left.offsetX)
+    for($k=1;$k -lt $v.steps.Count;$k++){
+        $a,$b=$v.steps[$k-1],$v.steps[$k]
+        if($a.x -eq $b.x -and $a.reach -eq $b.reach -and $a.y -eq $b.y){continue}
+        $dx=$b.x-$a.x+($b.reach-$a.reach)*$span
+        $frames=[math]::Round(($b.at-$a.at)*30)
+        Assert-Guide ($frames -ge 2 -and $frames -le 4 -and [math]::Abs($dx) -ge 80) "$id 第 $k 个位移拖步"
+        $ranges+=[math]::Round($b.at*30)
+    }
+    $landings=@('4','4','7,19,36,68','8,18,27,75','8,18,33,60,94')
+    Assert-Guide (($ranges -join ',') -ceq $landings[$id-885401]) "$id 滑步落点时序"
+    if($id -eq 885404){
+        $pin=@($v.steps|Where-Object {$_.at -ge 1 -and $_.at -le 2.4})
+        $tremble=@($v.targetSteps|Where-Object {$_.at -gt 1 -and $_.at -lt 2.4})
+        $changes=@($v.actors.left.cues|Where-Object {$_.at -ge 1 -and $_.at -le 2.4})
+        Assert-Guide ($pin.Count -ge 2 -and !@($pin|Where-Object {$_.x -ne -127 -or $_.y -ne 0 -or $_.reach -ne 1}).Count -and !$changes.Count) '持续穿刺时向导固定姿势与落脚点'
+        Assert-Guide (@($tremble|Where-Object x -ge 9).Count -ge 5 -and @($tremble|Where-Object x -lt 0).Count -ge 5) '持续穿刺只震动受击目标'
+    }
     Assert-Guide ($v.hits.Count -eq $r::Segments($id)) "命中数 $id"
     $sound=Read-GuideFile "$mod/resource/skill-audio/$id.json"
     $br=$id-885400

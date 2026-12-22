@@ -183,7 +183,7 @@ namespace ValennaBattle
             }
             var fight = BattleHelper.FightContent;
             #if DEP_CURRENT
-            await VergiliusAttack.Threaten(Task.CompletedTask,actor,target);
+            await VergiliusAttack.CounterGaze(actor,target);
 #endif
             await actor.TriggerBuffs(EBuffTriggerType.StrickBackStart);
             try

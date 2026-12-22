@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Reflection;
 using Game;
+using MOD;
 using CustomBattleBg;
 using HarmonyLib;
 using UnityEngine;
@@ -49,23 +50,111 @@ namespace ValennaBattle
             });
         }
 
-        internal static void PlayOpening(BattleFightContent fight) =>
+#if DEP_CURRENT
+        // 两条接待均在进入战斗前建立作用域。只在拿到本场对象后申请，不依赖敌方出场顺序。
+        private static ReceptionMedia _media;
+
+        private sealed class ReceptionMedia : IDisposable
+        {
+            internal readonly ModuleRecordData Record = BattleHelper.Record;
+            internal BattleFightContent Fight;
+            internal IDisposable Lease;
+            internal bool Denied, Waiting = true;
+
+            internal void Release()
+            {
+                Waiting = false;
+                var lease = Lease;
+                var fight = Fight;
+                Lease = null;
+                Fight = null;
+                if (lease == null) return;
+                try { ValennaReceptionMusic.EndFor(fight); }
+                finally { lease.Dispose(); }
+            }
+
+            public void Dispose()
+            {
+                if (ReferenceEquals(this, _media)) _media = null;
+                Release();
+            }
+        }
+
+        internal static IDisposable OpenReception()
+        {
+            _media?.Dispose();
+            return _media = new ReceptionMedia();
+        }
+
+        internal static void ProtectReception(bool starting = false)
+        {
+            var media = _media;
+            if (media == null || (!starting && !media.Waiting) ||
+                !ReferenceEquals(media.Record, BattleHelper.Record)) return;
+            var fight = BattleHelper.FightContent;
+            if (fight == null || ReferenceEquals(media.Fight, fight) || fight.IsFightOver ||
+                fight.IsRestartBattleBreak || fight.IsGiveUpBattleBreak) return;
+            media.Release();
+            media.Fight = fight;
+            var lease = BusCombat.BattleMedia.Protect(fight, Owner);
+            if (!ReferenceEquals(media.Fight, fight)) { lease?.Dispose(); return; }
+            media.Lease = lease;
+            media.Denied = lease == null;
+        }
+
+        // 重开可复用同一个 fight。卸载后不在 Update 中重抢，等下一场的战前回调。
+        internal static void ReleaseReception(BattleFightContent fight)
+        {
+            if (_media != null && ReferenceEquals(_media.Fight, fight)) _media.Release();
+        }
+
+        internal static void CloseReception() => _media?.Dispose();
+        internal static bool MediaDenied => _media?.Denied == true;
+
+        private static bool CanPlay(BattleFightContent fight)
+        {
+            ProtectReception();
+            return _media?.Lease != null && ReferenceEquals(_media.Fight, fight) &&
+                ReferenceEquals(fight, BattleHelper.FightContent) && ReferenceEquals(_media.Record, BattleHelper.Record);
+        }
+#endif
+
+        internal static void PlayOpening(BattleFightContent fight)
+        {
+#if DEP_CURRENT
+            if (!CanPlay(fight)) return;
+#endif
             ValennaReceptionMusic.Begin(fight, Path.Combine(_assets, FullTrack));
+        }
 
         // 接待战已改为独立世界场景 VALENNAHALL，此处仅接管短版 BGM，不再叠加相机绑定背景板。
-        internal static bool PlayIntroVisual() =>
-            DomainApi.PlayBgm(Owner, IntroScene, "卢西奥接待");
+        internal static bool PlayIntroVisual()
+        {
+#if DEP_CURRENT
+            if (!CanPlay(BattleHelper.FightContent)) return false;
+#endif
+            return DomainApi.PlayBgm(Owner, IntroScene, "卢西奥接待");
+        }
 
         // 伙伴瓦伦希娜在其他副本手动装填/切背景时仍沿用自定义背景板。
         internal static void Play()
         {
+#if DEP_CURRENT
+            if (_media != null) return;
+#endif
             bool applied = ValennaReceptionMusic.Active
                 ? DomainApi.PlayBackground(Owner, Scene, Action)
                 : DomainApi.PlayVisual(Owner, Scene, Action);
             if (applied) AttachBackground();
         }
 
-        internal static void PlayFullMusic() => DomainApi.PlayBgm(Owner, Scene, "瓦伦希娜登场");
+        internal static void PlayFullMusic()
+        {
+#if DEP_CURRENT
+            if (!CanPlay(BattleHelper.FightContent)) return;
+#endif
+            DomainApi.PlayBgm(Owner, Scene, "瓦伦希娜登场");
+        }
 
 #if DEP_CURRENT
         internal static void ClearReceptionWindow()

@@ -110,6 +110,7 @@ namespace ValennaBattle
                     var art = layer.art;
                     if (string.IsNullOrEmpty(art) || art[0] == '#' || art[0] == '@' ||
                         layer.sheet != null || layer.silhouette) continue;
+                    if (id == "duel") art = WindowArt(art);
                     if (!Images.ContainsKey(art) && !Pending.Contains(art)) Pending.Enqueue(art);
                     if (id != "duel") layer.art = "@stage/" + art;
                 }
@@ -127,7 +128,7 @@ namespace ValennaBattle
                     {
                         string art = layer.art;
                         if (string.IsNullOrEmpty(art) || art[0] == '#') continue;
-                        needed.Add(art.StartsWith("@stage/", StringComparison.Ordinal) ? art.Substring(7) : art);
+                        needed.Add(art.StartsWith("@stage/", StringComparison.Ordinal) ? art.Substring(7) : WindowArt(art));
                     }
             for (int n = Pending.Count; n > 0; n--)
             {
@@ -142,8 +143,14 @@ namespace ValennaBattle
             }
         }
 
+        internal static string WindowArt(string id) =>
+            id.StartsWith("mirror-", StringComparison.Ordinal) ? id.Substring(7) : id;
+
         internal static Texture2D Image(string id)
         {
+            // 引用技能素材时不要复制到过场缓存，避免重复解码和过早销毁。
+            if (id.StartsWith("vgp-", StringComparison.Ordinal)) return VergiliusFilm.StageFrame("poses/" + id.Substring(4));
+            if (id.StartsWith("vgf-", StringComparison.Ordinal)) return VergiliusFilm.StageFrame("fx/" + id.Substring(4));
             if (Images.TryGetValue(id, out var cached) && cached != null) return cached;
             var data = Art(id);
             var image = new Texture2D(2, 2, TextureFormat.RGBA32, false);
@@ -230,12 +237,22 @@ namespace ValennaBattle
         {
             if (id == null || id.Contains("/") || id.Contains("\\") || id.Contains(":"))
                 throw new InvalidDataException(id);
+            // 远景突刺和横劈直接复用角色表与「尖端打击」的原帧，按分镜需求逐帧预读。
+            if (id.StartsWith("vap-", StringComparison.Ordinal) || id.StartsWith("vat-", StringComparison.Ordinal))
+            {
+                string texture = Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(ValennaBattleScene.Assets)),
+                    "Project_Depersonal", "Assets", "Resources", "Texture");
+                string path = id.StartsWith("vap-", StringComparison.Ordinal)
+                    ? Path.Combine(texture, "Charator", "valenna_test_model", "valenna_pose_" + id.Substring(4) + ".png")
+                    : Path.Combine(texture, "Effect", "valenna_twin_thrust", "idle", "valenna_twin_thrust_frame_" + id.Substring(4) + ".png");
+                return File.ReadAllBytes(path);
+            }
             return File.ReadAllBytes(Path.Combine(Root, id + ".png"));
         }
 
         internal static async Task Show(string id, Func<bool> current)
         {
-            if (_playing != null || !current()) return;
+            if (_playing != null || !current() || ValennaBattleScene.MediaDenied) return;
             var reel = new BattleReel();
             AudioSource ambient = null, music = null;
             AudioClip clip = null;

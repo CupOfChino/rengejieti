@@ -2602,7 +2602,7 @@
               "Sprite": null,
               "AnimSprite": {
                 "ReferenceType": 1018,
-                "Key": "valenna_pose_cut_lower"
+                "Key": "valenna_pose_rise_end"
               },
               "ShowCount": 1,
               "ActiveChild": false,

@@ -48,7 +48,8 @@ namespace ValennaBattle
 
         private void Paint(string id, Rect rect, float angle, float alpha, Vector3 center, float pxX, float pxY)
         {
-            Texture2D texture = ReceptionCinema.Image(id);
+            string art = ReceptionCinema.WindowArt(id);
+            Texture2D texture = ReceptionCinema.Image(art);
             Sprite sprite = SpriteFor(texture);
             if (sprite == null) return;
             if (_used == _slots.Count)
@@ -64,6 +65,7 @@ namespace ValennaBattle
             slot.sortingLayerID = _hall.sortingLayerID;
             slot.sortingOrder = _hall.sortingOrder + 1 + index;
             slot.sprite = sprite;
+            slot.flipX = art != id;
             slot.color = new Color(1f, 1f, 1f, alpha);
             Vector2 natural = sprite.bounds.size;
             Transform tr = slot.transform;
@@ -92,7 +94,8 @@ namespace ValennaBattle
             _used = 0;
             float t = (now - _start) % _duel.duration;
             foreach (var layer in _duel.layers)
-                if (layer.Sample(t, 2000f, out Rect rect, out float angle, out float opacity))
+                if (t < layer.keys[layer.keys.Length - 1][0] &&
+                    layer.Sample(t, 2000f, out Rect rect, out float angle, out float opacity))
                     Paint(layer.art, rect, angle, opacity, bounds.center, pxX, pxY);
             for (int i = _used; i < previous; i++) _slots[i].enabled = false;
         }

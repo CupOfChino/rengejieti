@@ -100,6 +100,7 @@ namespace ValennaBattle
         public static readonly ValennaPose[] IdleCycle = BuildIdleCycle();
 
         internal static bool IsIdleFrame(string key) => key == Idle.Key ||
+            key.StartsWith("va_inv_886511_rest_", StringComparison.Ordinal) ||
             key.StartsWith("valenna_pose_" + IdleBreathPrefix, StringComparison.Ordinal);
 
         internal static (float X, float Y) IdleBreathShift(int index)

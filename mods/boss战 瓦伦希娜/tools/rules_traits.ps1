@@ -42,11 +42,13 @@ $resist = '受到的负面状态伤害-80%，受到的法术伤害-50%。~Take 8
 $dodge = '闪避检定获得1颗奖励骰。~Gain 1 bonus die on Dodge checks.'
 $refresh = '回合开始时~若{预知眼}未过热，恢复10层充能。~If {预知眼} is not overheated, recover 10 charge.'
 $assist = '辅助闪避~在场敌人为1名、2名、3名及以上时，分别消耗5层、3层、1层充能。~Spend 5, 3 or 1 charge against 1, 2 or at least 3 enemies respectively.'
+$steadfast = '同一回合内累计损失的生命值达到20点时，获得{坚守}（每回合1次）。~Gain {坚守} after losing a total of 20 HP in a turn (once per turn).'
 $rules['Trait/885202'] = @"
 生命值上限为320点，意志和意志上限各+100。~Maximum HP is 320. Willpower and its maximum both increase by 100.
 $immunity
 $dodge
 $resist
+$steadfast
 登场时~自身行动槽+2，敌方行动槽最少的角色本场战斗行动槽+1。若友方行动槽总数仍少于敌方，自身额外获得1个行动槽。~Gain 2 action slots. The enemy with the fewest slots gains 1 for this battle. If allies still have fewer slots in total, gain 1 extra slot.
 卢西奥阵亡时~若友方行动槽总数较少，额外槽数改为卢西奥阵亡前槽数的一半（向上取整），否则移除额外槽。~If allies have fewer slots in total, replace the extra slot bonus with half of Lucio’s last slot count (rounded up). Otherwise remove the bonus.
 $refresh
@@ -79,6 +81,7 @@ $rules['Trait/885224'] = @"
 生命值上限为160点，意志和意志上限各+100。~Maximum HP is 160. Willpower and its maximum both increase by 100.
 $immunity
 $resist
+单次损失超过20点生命值时，本回合后续受到的伤害-75%。~After losing more than 20 HP in a single hit, take 75% less damage for the rest of the turn.
 战斗开始时~自身行动槽+1，每有1名敌人再获得1个行动槽（不含召唤物）。敌方最先行动的角色本场战斗行动槽+1。~Gain 1 action slot and another per enemy (excluding summons). The first enemy to act gains 1 action slot for this battle.
 "@
 $rules['Trait/885225'] = @'
@@ -90,6 +93,7 @@ $rules['Trait/885228'] = @"
 意志和意志上限各+100。~Willpower and its maximum both increase by 100.
 $immunity
 $dodge
+$steadfast
 战斗开始时~自身行动槽+1，每有1名敌人再获得1个行动槽。敌方最先行动的角色本场战斗行动槽+1。~Gain 1 action slot and another per enemy. The first enemy to act gains 1 action slot for this battle.
 $refresh
 受到攻击时~{预知眼}失去5层充能。~{预知眼} loses 5 charge.
@@ -118,7 +122,7 @@ $rules['Trait/885411'] = '自身阵亡或调查员全部阵亡时，战斗失败
 $rules['Trait/885412'] = '响应指挥，改变自身技能的目标。~Change skill targets in response to orders.'
 $rules['Trait/885413'] = @'
 斗殴检定获得1颗奖励骰，困难成功和大成功区间各+10。~Gain 1 bonus die on Brawl checks and +10 to both Hard Success and Critical Success ranges.
-受到攻击时~立即对攻击者施加1层{虚弱}。~Immediately inflict 1 {虚弱} on the attacker.
+敌方对自身使用技能或反击时，在首次判定前对其施加1层{虚弱}（每次行动至多1次）。~Before the first check of an enemy skill or counterattack targeting this unit, inflict 1 {虚弱} on the enemy (once per action).
 闪避成功时~以「灼热切割」反击，反击伤害-50%。~Counter with Scorching Slash for -50% damage.
 回合结束时~对生命值不低于上限50%的敌人，下回合施加3层{束缚}。~Inflict 3 {束缚} next turn on each enemy at or above 50% of maximum HP.
 '@
@@ -200,10 +204,12 @@ $rules['Buff/885206'] = @'
 '@
 $rules['Buff/885207'] = @'
 调查员与随队伙伴共用6层安瓿（不含召唤物）。~Investigators and companions share 6 ampules (excluding summons).
+生命值上限+10，不随层数叠加。安瓿耗尽后保留此加成，直至战斗结束。~Max HP +10 regardless of stack count. This bonus lasts until battle ends, even after all ampules are spent.
 受到致命伤害时~消耗1层安瓿，免于阵亡并恢复全部生命值。~Spend 1 ampule to survive and restore all HP.
 '@
 $rules['Buff/885229'] = @'
 调查员与随队伙伴共用3层安瓿（不含召唤物）。~Investigators and companions share 3 ampules (excluding summons).
+生命值上限+10，不随层数叠加。安瓿耗尽后保留此加成，直至战斗结束。~Max HP +10 regardless of stack count. This bonus lasts until battle ends, even after all ampules are spent.
 受到致命伤害时~消耗1层安瓿，免于阵亡并恢复全部生命值，将{鲜血护盾}恢复至开战时的层数。~Spend 1 ampule to survive, fully restore HP and reset {鲜血护盾} to its starting value.
 '@
 $rules['Buff/885331'] = '每层强化卢西奥的「巴勒莫剑术」（至多5层）。达到3层时，速度-10。~Each stack strengthens Lucio''s Palermo Swordsmanship (up to 5 stacks). At 3 or more stacks, Speed -10.'

@@ -95,7 +95,7 @@ Assert-Rien ((Read-Value active) -and (Read-Value hooks)) '单装或联动注册
 $model=Read-Value model
 $choice=Read-Value choice
 Assert-Rien ($model.AnimationList.Count -eq 40 -and $model.MoveStates.Count -eq 2 -and $choice.Index -eq 886501) '动作或建卡入口数异常'
-foreach($key in 'idle','run','walk','dodge','gethit','attack'){
+foreach($key in 'idle','run','walk','dodge','gethit','attack','brawl'){
     foreach($prefix in '','open_'){
         $clip=$model.AnimationList|Where-Object Key -CEQ ($prefix+$key)
         $sum=($clip.SpriteDatas|Measure-Object -Property ShowCount -Sum).Sum
@@ -103,6 +103,21 @@ foreach($key in 'idle','run','walk','dodge','gethit','attack'){
         "$prefix$key $([math]::Round(.1*$sum,3)) 秒"
     }
 }
+# 直接用本版游戏的精灵动作查找，避免只检查动作数量而漏掉键名错配。
+$animType=$runtime.GetType('PlaySpriteAnimation',$true)
+$anim=[LocalLoader]::Blank($animType)
+$animType.GetField('AnimationList',$inst).SetValue($anim,$model.AnimationList)
+$findClip=$animType.GetMethod('FindAnimationData',$inst)
+foreach($prefix in '','open_'){
+    $strike=$findClip.Invoke($anim,@($prefix+'attack'))
+    $brawl=$findClip.Invoke($anim,@($prefix+'brawl'))
+    Assert-Rien ($null -ne $strike -and $null -ne $brawl -and !$brawl.IsLoop) "缺少近战或徒手下劈 $prefix"
+    Assert-Rien ($null -eq $findClip.Invoke($anim,@($prefix+'shoot'))) "射击仍有自定义动作 $prefix"
+    $frames=$brawl.SpriteDatas.AnimSprite.Key -join ','
+    Assert-Rien ($frames.Contains($prefix+'blade_') -and $frames -ceq ($strike.SpriteDatas.AnimSprite.Key -join ',') -and
+        ($brawl.SpriteDatas.ShowCount -join ',') -ceq ($strike.SpriteDatas.ShowCount -join ',')) "徒手帧或时值与近战不一致 $prefix"
+}
+'两种形态的徒手和近战均匹配同一套大剑，射击未绑定。'
 Assert-Rien (!(Invoke-Check Available @())) '单装误开联动'
 $hooks=$dat.GetType('ProjectX.Modding.ModHooks')
 # 热更会重排原生钩子编号。按当前库的方法入口读回 ldci4 + ModHooks.HasHook。

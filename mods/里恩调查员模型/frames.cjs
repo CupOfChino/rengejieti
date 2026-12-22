@@ -79,7 +79,8 @@ async function main(){
       attack.push([save(c,pre+'blade_'+f,Math.round(seq.track[f][0]*2.4-offset[0]),Math.min(im.height,889-offset[1])),t]);
    }
    attack.push([still,2]);
-   add('attack',false,attack);add('shoot',false,attack);
+   // 原版徒手单独请求 brawl。射击不使用近战大剑。
+   add('attack',false,attack);add('brawl',false,attack);
    const impact=await pose('hit',open?'dmg':'dmg_#3941',174);
    const dodge=await pose('evade',open?'miss_#9338':'miss_#4351',113);
    const defend=await pose('guard',open?'gud_#6990':'gud',210);

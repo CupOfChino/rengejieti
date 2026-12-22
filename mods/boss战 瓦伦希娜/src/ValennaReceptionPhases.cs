@@ -219,16 +219,54 @@ namespace ValennaBattle
             }
         }
 
+#if DEP_CURRENT
+        // 直接失去生命走 _ChangeAttr，原生伤害交给锁血和护盾结算后的实际扣血通知。
+        // 两条路径互斥，且在框架记录本次伤害之后才获得坚守。
+        private static readonly System.Threading.AsyncLocal<RoleData> DamageRecipient = new();
+
+        [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.SetDamage))]
+        private static class FatherDamageScope
+        {
+            private static void Prefix(BattleRole __instance, out RoleData __state)
+            {
+                __state = DamageRecipient.Value;
+                if (ValennaBossEncounter.IsValencinaId(__instance.Data?.ConfigId))
+                    DamageRecipient.Value = __instance.Data;
+            }
+            private static void Finalizer(RoleData __state) => DamageRecipient.Value = __state;
+        }
+
+        [HarmonyPatch(typeof(BattleRuntimeRuleDispatcher), nameof(BattleRuntimeRuleDispatcher.NotifyActualHpDamage))]
+        private static class FatherDamage
+        {
+            private static void Postfix(BattleRole __1, int __2, ref Task __result)
+            {
+                if (__2 > 0 && ValennaBossEncounter.IsValencinaId(__1?.Data?.ConfigId))
+                    __result = TrackLoss(__result, __1.Data, __2);
+            }
+        }
+
+        private static async Task TrackLoss(Task previous, RoleData data, int loss)
+        {
+            await previous;
+            if (loss <= 0 || !BattleHelper.IsInBattle || BattleHelper.GameOptionIsBreak ||
+                FindEncounter() is not Encounter state || state.InitialWound || state.Boss?.Data != data ||
+                data.Hp.Value <= 0 || state.Boss.GetTraitData(state.Classic ? 885228 : 885202) == null ||
+                !state.FatherLoss.Crossed(BattleHelper.FightContent.Round, loss)) return;
+            await BusCombat.BattleStatus.Grant(state.Boss, state.Boss, BusCombat.BattleStatus.SteadfastId);
+        }
+#endif
+
         // 原版 HpBottomLimit 在生命值写入时生效，涵盖护甲结算后的伤害、持续伤害和直接扣血。
         [HarmonyPatch(typeof(RoleData), nameof(RoleData._ChangeAttr))]
         private static class HalfHealth
         {
             private static void Prefix(RoleData __instance, out int __state) =>
-                __state = __instance.ConfigId is ValennaBossEncounter.LucioBossId or ValennaBossEncounter.BossId
+                __state = __instance.ConfigId is ValennaBossEncounter.LucioBossId or ValennaBossEncounter.BossId or ValennaBossEncounter.ClassicBossId
                     ? __instance.Hp?.Value ?? 0 : 0;
             private static void Postfix(RoleData __instance, ChangeAttrData __1, int __state, ref Task __result)
             {
-                if (__instance.ConfigId is not (ValennaBossEncounter.LucioBossId or ValennaBossEncounter.BossId) || __1 == null) return;
+                if (__instance.ConfigId is not (ValennaBossEncounter.LucioBossId or ValennaBossEncounter.BossId or ValennaBossEncounter.ClassicBossId) || __1 == null) return;
                 // 正式版构造单条扣血时也写入 RoleExAttrs，单数字段可能保持默认值。
                 bool hpChanged = __1.RoleExAttr?.Type == ERoleExtraAttribute.CurrentHp;
 #if DEP_CURRENT
@@ -240,8 +278,13 @@ namespace ValennaBattle
             {
                 await original;
                 var state = FindEncounter();
-                if (state != null && !state.InitialWound && (state.Boss?.Data == data || state.Lucio?.Data == data)
-                    && before - data.Hp.Value > 20) state.Hardened[data] = BattleHelper.FightContent.Round;
+                int loss = before - data.Hp.Value;
+#if DEP_CURRENT
+                if (state?.Boss?.Data == data && loss > 0 && DamageRecipient.Value != data)
+                    await TrackLoss(Task.CompletedTask, data, loss);
+#endif
+                if (state?.Lucio?.Data == data && !state.InitialWound && loss > 20)
+                    state.LucioGuardRound = BattleHelper.FightContent.Round;
                 if (state?.Lucio?.Data == data && !state.Joined && state.PendingRound < 0 &&
                     ReachedHalfHealth(data))
                 {

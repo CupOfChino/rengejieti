@@ -264,11 +264,11 @@ namespace ValennaBattle
         private static float SlashSpread(StrikeBeat beat) => beat == StrikeBeat.Rising ? 1.10f : 1.20f;
 
         internal void Impact(StrikeCue cue, Vector3 origin, Vector3 contact, float startAngle, float endAngle,
-            Vector3? sweepCenter, Vector3 direction, bool leaveScar)
+            Vector3? sweepCenter, Vector3 direction, bool leaveScar, bool miss = false)
         {
             if (HasTextured)
             {
-                TexturedImpact(cue, origin, contact, direction, leaveScar);
+                TexturedImpact(cue, origin, contact, direction, leaveScar, miss);
                 return;
             }
             if (_strokeMaterial == null) return;
@@ -277,6 +277,7 @@ namespace ValennaBattle
             {
                 Streak("枪刃闪光", origin + direction * (_height * 0.18f), contact + direction * (_height * 0.32f),
                     _height * 0.16f, Core, 0.14f, 5);
+                if (miss) return;
                 Shockwave(contact + direction * (_height * 0.14f), Heat, 0.31f, 1.16f);
                 Shockwave(contact, Echo, 0.24f, 0.81f, delay: 0.048f);
             }
@@ -304,6 +305,7 @@ namespace ValennaBattle
                     endAngle + 8f, spread * 1.12f, Heat, 0.041f, 0.33f, 0.096f, 1);
             }
 
+            if (miss) return;
             int count = beat == StrikeBeat.Muzzle ? 8 : 5;
             for (int i = 0; i < count; i++)
             {
@@ -552,14 +554,14 @@ namespace ValennaBattle
                 FiringLine(origin, hit, direction, scale, -age, cue.Beat != StrikeBeat.Thrust);
         }
 
-        private void TexturedImpact(StrikeCue cue, Vector3 origin, Vector3 hit, Vector3 direction, bool leaveScar)
+        private void TexturedImpact(StrikeCue cue, Vector3 origin, Vector3 hit, Vector3 direction, bool leaveScar, bool miss)
         {
             float scale = cue.Scale;
             float speed = cue.SweepStyle?.Speed ?? 1f;
             bool straight = IsStraight(cue.Beat);
             if (straight)
             {
-                if (cue.SplitThrust)
+                if (!miss && cue.SplitThrust)
                     Flash("突刺亮点", StrikeArt.Flare, hit, Vector3.zero, Core,
                         1.13f * scale, 0.60f * scale, 0f, 0.18f, 0.013f, 8);
                 if (leaveScar) FiringLine(origin, hit, direction, scale, 0f, true);
@@ -584,6 +586,7 @@ namespace ValennaBattle
                 }
             }
 
+            if (miss) return;
             if (cue.TwinThrust || cue.Pose == "valenna_point_pass")
             {
                 PointImpact(hit, scale, cue.LongThrust);

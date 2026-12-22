@@ -190,6 +190,11 @@ namespace ValennaBattle
             _bridge = null;
         }
 
+        internal static void EndFor(BattleFightContent fight)
+        {
+            if (_current != null && ReferenceEquals(_current._fight, fight)) End();
+        }
+
         internal static void End()
         {
             var music = _current;

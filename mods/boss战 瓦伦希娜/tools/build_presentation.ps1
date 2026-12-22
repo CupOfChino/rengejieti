@@ -292,7 +292,7 @@ $model.AnimationList = @(
     (Model-Clip 'valenna_dive_recover' $false 0.11 @('cross_out2','draw','idle'))
     (Model-Clip 'valenna_elephant_hold' $false ([ValennaBattle.StrikeProfiles]::ReturnTime +
         [ValennaBattle.StrikeProfiles]::ReturnAfterglow) @('cross_out2'))
-    (Model-Clip 'valenna_deer_recover' $false 0.09 @('cross_out2','cut_lower','draw','idle') @(1, 1, 1, 2))
+    (Model-Clip 'valenna_deer_recover' $false 0.09 @('cross_out2','rise_end','draw','idle') @(1, 1, 1, 2))
     (Model-Clip 'valenna_finish_recover' $false 0.08 @('finish_fire','draw','idle') @(1, 2, 2))
     (Model-Clip 'valenna_cut_recover' $false 0.16 @('rise','idle'))
     (Model-Clip 'valenna_finish_turn' $false $finishInterval @('finish_cut','finish_low','finish_turn','dash2','rise') @(2, 1, 2, 4, 12))

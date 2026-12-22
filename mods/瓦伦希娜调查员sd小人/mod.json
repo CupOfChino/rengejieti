@@ -1,0 +1,7 @@
+{
+  "id": "cupofchino.ValennaInvestigator",
+  "name": "瓦伦希娜调查员sd小人",
+  "enabled": true,
+  "entryAssembly": "ValennaInvestigator.dll",
+  "entryType": "ValennaInvestigator"
+}

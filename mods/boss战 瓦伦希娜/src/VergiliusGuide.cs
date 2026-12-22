@@ -21,7 +21,7 @@ namespace ValennaBattle
             role.Data.RoleType == ERoleType.Investigator || role.Data is HeroRoleData);
         private static bool Guarded(BattleRole target) =>
             target?.Data != null && BattleHelper.FightContent is BattleFightContent fight &&
-            Encounters.TryGetValue(fight,out var e) && e.Hardened.TryGetValue(target.Data,out int round) && round == fight.Round;
+            Encounters.TryGetValue(fight,out var e) && e.Lucio == target && e.LucioGuardRound == fight.Round;
 
 #if DEP_CURRENT
         private static async Task PlaceGuide(BattleFightContent fight, Encounter e)

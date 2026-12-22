@@ -424,12 +424,12 @@ namespace ValennaBattle
             float recoil = _size * (shot ? 0.28f : 0.18f);
             float push = cue.Damage ? (elephantFinisher ? _size * StrikeProfiles.ElephantKnockback : recoil) : 0f;
             Vector3 origin = shot ? ShotOrigin(contact, default) : Grip(_forward);
-            _effects.Impact(cue, origin, contact, fromAngle, impactAngle, sweepCenter, _forward, leaveScar: false);
+            _effects.Impact(cue, origin, contact, fromAngle, impactAngle, sweepCenter, _forward, leaveScar: false, miss: _resolution.Miss);
             if (_show.Id == 885126 && next == null && _resolution.HasFocus)
                 _effects.ReleaseWeaponRing(() => ValennaAppearance.DeerWeaponPoint(_source.Model.SpriteRender),
                     cue.Scale, cue.Hold);
             if (elephantFinisher) _effects.ElephantFinishWind(_source.Center, contact, cue.Scale);
-            Task fallback = !_effects.HasTextured && !_effects.HasStrokeMaterial && !shot
+            Task fallback = !_resolution.Miss && !_effects.HasTextured && !_effects.HasStrokeMaterial && !shot
                 ? _target.Model.PlayFx("valenna_arc_preview", "idle", false, ERolePointType.Center)
                 : Task.CompletedTask;
             if (cue.BurstPeak > 0f)
@@ -463,7 +463,7 @@ namespace ValennaBattle
                     float recoilPhase = Mathf.Clamp01(elapsed / recoilTime);
                     float progress = 1f - (1f - recoilPhase) * (1f - recoilPhase) * (1f - recoilPhase);
                     Vector3 lift = _up * (_size * 0.05f * Mathf.Sin(Mathf.PI * recoilPhase));
-                    _target.Move(targetBeforeHit + _forward * (push * progress) + lift);
+                    if (!_resolution.Miss) _target.Move(targetBeforeHit + _forward * (push * progress) + lift);
                     if (!passing && !poseSteps)
                         _source.Move(sourceBeforeHit + _forward * (recoil * progress * (shot ? -0.38f : 0.30f)));
                 }
@@ -543,7 +543,7 @@ namespace ValennaBattle
             _finalImpactStarted = true;
             Task damage = _resolution.Hit(feedback);
             _pendingImpact = Task.WhenAll(damage, fallback);
-            while (!feedback.Complete && !damage.IsCompleted && CanAnimate()) await new WaitForEndOfFrame();
+            while (feedback != null && !feedback.Complete && !damage.IsCompleted && CanAnimate()) await new WaitForEndOfFrame();
             if (CanContinueBattle(_fight) && _target.Role.IsDeath) await new WaitForEndOfFrame();
             return CanAnimate();
         }

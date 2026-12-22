@@ -19,9 +19,8 @@ namespace ValennaBattle
             {
                 if(!BattleHelper.IsInBattle || BattleHelper.FightContent is not BattleFightContent f ||
                     !Encounters.TryGetValue(f,out var e) || e.Classic || e.Guide==null) return;
-                if(__0==EBuffTriggerType.StrickBackStart && f.CurActionRole==e.Guide && !__instance.IsAlly &&
-                    !LucioShows.IsFighter(__instance))
-                    __result=VergiliusAttack.Threaten(__result,__instance,e.Guide);
+                if(__0==EBuffTriggerType.StrickBackStart && !__instance.IsAlly)
+                    __result=VergiliusAttack.BeforeCounter(__result,__instance);
                 else if(__0==EBuffTriggerType.BeforeRoundStart && __instance==e.Guide)
                     __result=Start(__result,f,e);
                 else if(__0==EBuffTriggerType.RoundEnd && StatusOf(__instance,R.Heat)!=null)

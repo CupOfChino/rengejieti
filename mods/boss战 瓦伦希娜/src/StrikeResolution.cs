@@ -48,6 +48,7 @@ namespace ValennaBattle
         private BattleRole _target;
         private readonly BattleSkillData _skill;
         internal EDiceResult Result { get; set; }
+        internal bool Miss { get; set; }
         internal bool HitResolved { get; private set; }
         private int _segment;
         internal bool HasFocus { get; private set; }
@@ -91,13 +92,33 @@ namespace ValennaBattle
         internal void SetTarget(BattleRole target) => _target = target;
 
         internal Tremor.BurstFeedback CreateBurstFeedback() =>
-            new Tremor.BurstFeedback(_actor, new[] { _target }, synchronizeDamage: true);
+            Miss ? null : new Tremor.BurstFeedback(_actor, new[] { _target }, synchronizeDamage: true);
 
         internal async Task Hit(Tremor.BurstFeedback feedback = null)
         {
             int segment = _segment++;
+            if (Miss)
+            {
+#if DEP_CURRENT
+                if (segment == 0) ValennaPrescience.ShowStrikeMiss(_target);
+#endif
+                await Fire(segment);
+                return;
+            }
             try { await ResolveHit(segment, feedback); }
             finally { feedback?.FinishTarget(_target); }
+        }
+
+        private async Task<(bool consumed, bool fired)> Fire(int segment)
+        {
+            int ammo = _skill.Id switch {
+                885124 or 885127 when segment < 2 => 1,
+                885128 when segment < 3 => 1,
+                885129 when segment == 4 => Math.Min(5, Layers(_actor, StrikeProfiles.AccelBulletId)),
+                _ => 0
+            };
+            bool consumed = ammo > 0 && Layers(_actor, StrikeProfiles.AccelBulletId) >= ammo;
+            return (consumed, consumed && await ValennaKit.SpendShot(_actor, ammo));
         }
 
         private async Task ResolveHit(int segment, Tremor.BurstFeedback feedback)
@@ -107,14 +128,7 @@ namespace ValennaBattle
             bool execution = _skill.Id == StrikeProfiles.ExecutionId;
             if (execution) sides = Layers(_actor, StrikeProfiles.EyeChargeId) / 10 * 2;
 
-            int ammo = _skill.Id switch {
-                885124 or 885127 when segment < 2 => 1,
-                885128 when segment < 3 => 1,
-                885129 when segment == 4 => Math.Min(5, Layers(_actor, StrikeProfiles.AccelBulletId)),
-                _ => 0
-            };
-            bool consumed = ammo > 0 && Layers(_actor, StrikeProfiles.AccelBulletId) >= ammo;
-            bool fired = consumed && await ValennaKit.SpendShot(_actor, ammo);
+            var (consumed, fired) = await Fire(segment);
             int amount = sides > 0 ? UnityEngine.Random.Range(1, sides + 1) : 0;
             if (execution) amount++;
             if (Layers(_actor, StrikeProfiles.BreathId) >= 6) amount++;

@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "valenna.Buff.885207.Des",
         "SheetKey": "",
-        "InputText": "调查员与随队伙伴共用6层安瓿（不含召唤物）。\n<color=#EE827B>[受到致命伤害时]</color> 消耗1层安瓿，免于阵亡并恢复全部生命值。",
+        "InputText": "调查员与随队伙伴共用6层安瓿（不含召唤物）。\n生命值上限+10，不随层数叠加。安瓿耗尽后保留此加成，直至战斗结束。\n<color=#EE827B>[受到致命伤害时]</color> 消耗1层安瓿，免于阵亡并恢复全部生命值。",
         "Characteristic": null
       },
       "IconPathReference": {

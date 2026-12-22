@@ -56,6 +56,7 @@ BFA4EB 战斗结束时 Battle End
 97264017 EE827B 易损 Fragile
 97264018 F9CA75 望 Mang
 97264023 EE827B 虚弱 Feeble
+97264028 8CD6EB 坚守 Steadfast
 0 AAC4D2 护甲 Armor
 101 D196C7 昏迷 Stun
 113 D196C7 魅惑 Charm

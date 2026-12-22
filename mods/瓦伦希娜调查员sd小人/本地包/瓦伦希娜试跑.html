@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>瓦伦希娜 · 试跑</title>
+<style>
+:root{color-scheme:dark;--wine:#78283b;--gold:#d8b17d;--ivory:#f5e9d5;--edge:#6e514a}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:#1b1619;color:var(--ivory);font:14px/1.4 "Microsoft YaHei",sans-serif}
+main{width:min(1010px,95vw);margin:18px auto}header,.bar,nav,.group,footer{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header,footer{justify-content:space-between;gap:12px}
+small{font:12px Georgia,serif;letter-spacing:.24em;color:var(--gold)}
+h1{font:600 27px SimSun,serif;letter-spacing:.12em;margin:3px 0}
+button{border:1px solid var(--edge);border-radius:4px;background:transparent;color:inherit;font:inherit;cursor:pointer;padding:8px 13px}
+button:hover{background:#3a2a2c}button.on{background:var(--ivory);border-color:var(--ivory);color:#29191f}
+.stage{position:relative;margin-top:12px;border:1px solid #a88968;border-radius:6px 6px 0 0;background:radial-gradient(ellipse at 50% 44%,#ede4d6,#dacdc1 55%,#c3ada7);overflow:hidden}
+.stage span{position:absolute;top:15px;color:#5b3638;letter-spacing:.1em;font-size:13px}
+#phase{left:18px}#phase:before{content:'◆';margin-right:8px;color:var(--wine)}#frame{right:16px;font:13px Consolas,monospace}
+canvas{display:block;width:100%;height:min(56svh,594px);min-height:302px}
+.bar{padding:12px 15px;background:#2e2226;border:1px solid var(--edge);border-top:none;flex-wrap:nowrap;border-radius:0 0 6px 6px}
+#play{background:var(--wine);border-color:#ad716d;min-width:70px}
+#seek{flex:1;min-width:32px;width:50px;accent-color:var(--gold);cursor:pointer}
+#count{min-width:65px;text-align:center;color:#f0c98e;font:14px Consolas,monospace}
+#keys{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:12px 0}
+#keys[hidden]{display:none}#keys button{padding:7px 0;font-size:13px}
+#keys i{font:italic 13px Georgia;color:var(--gold);display:inline-block;margin-right:7px}
+#keys .on i{color:var(--wine)}
+footer{margin-top:12px}footer aside{font-size:12px;color:#ccbab0}
+@media(max-width:690px){header{gap:7px}button{font-size:12px;padding:7px 9px}.bar{padding:10px 8px}#keys{grid-template-columns:repeat(4,1fr)}h1{font-size:21px}.stage span{top:8px;font-size:11px}footer aside{display:none}#play{min-width:48px}}
+</style>
+<main>
+<header><div><small>VALENCINA</small><h1>瓦伦希娜 · 试跑</h1></div>
+<nav id="modes"><button data-mode="run" class="on">连续冲刺</button><button data-mode="start">起跑与收步</button><button data-mode="walk">行走</button><button data-mode="battle">战斗动作</button></nav></header>
+<div class="stage"><canvas id="stage" aria-label="瓦伦希娜调查员动作"></canvas><span id="phase">加载中</span><span id="frame"></span></div>
+<div class="bar"><button id="play">暂停</button><button id="prev" aria-label="上一帧">◀</button><button id="next" aria-label="下一帧">▶</button>
+<input id="seek" type="range" min="0" value="0" aria-label="动作进度"><output id="count"></output></div>
+<div id="keys"></div>
+<footer><div id="speed" class="group"><button data-s=".25">¼ 倍</button><button data-s=".5">半速</button><button data-s="1" class="on">原速</button></div>
+<aside>空格暂停　← → 逐帧　点击姿势可定格</aside>
+<div class="group"><button id="turn">转身</button><button id="size">小人尺寸</button></div></footer>
+</main>
+<script>
+const clips={"idle":[["rest_0",236,500,30],["rest_1",236,500,30],["rest_2",236,500,30],["rest_3",236,500,30],["rest_4",236,500,30],["rest_3",236,500,30],["rest_2",236,500,30],["rest_1",236,500,30]],"battle_idle":[["rest_0",236,500,30],["rest_1",236,500,30],["rest_2",236,500,30],["rest_3",236,500,30],["rest_4",236,500,30],["rest_3",236,500,30],["rest_2",236,500,30],["rest_1",236,500,30]],"sp_idle":[["rest_0",236,500,30],["rest_1",236,500,30],["rest_2",236,500,30],["rest_3",236,500,30],["rest_4",236,500,30],["rest_3",236,500,30],["rest_2",236,500,30],["rest_1",236,500,30]],"walk":[["walk_0",236,500,4],["walk_1",236,500,4],["walk_2",236,500,4],["walk_3",236,500,4],["walk_4",236,500,4],["walk_5",236,500,4],["walk_6",236,500,4],["walk_7",236,500,4],["walk_8",236,500,4],["walk_9",236,500,4],["walk_10",236,500,4],["walk_11",236,500,4],["walk_12",236,500,4],["walk_13",236,500,4],["walk_14",236,500,4],["walk_15",236,500,4],["walk_16",236,500,4],["walk_17",236,500,4],["walk_18",236,500,4],["walk_19",236,500,4],["walk_20",236,500,4],["walk_21",236,500,4],["walk_22",236,500,4],["walk_23",236,500,4],["walk_24",236,500,4],["walk_25",236,500,4],["walk_26",236,500,4],["walk_27",236,500,4],["walk_28",236,500,4],["walk_29",236,500,4],["walk_30",236,500,4],["walk_31",236,500,4],["walk_32",236,500,4],["walk_33",236,500,4]],"move":[["walk_0",236,500,4],["walk_1",236,500,4],["walk_2",236,500,4],["walk_3",236,500,4],["walk_4",236,500,4],["walk_5",236,500,4],["walk_6",236,500,4],["walk_7",236,500,4],["walk_8",236,500,4],["walk_9",236,500,4],["walk_10",236,500,4],["walk_11",236,500,4],["walk_12",236,500,4],["walk_13",236,500,4],["walk_14",236,500,4],["walk_15",236,500,4],["walk_16",236,500,4],["walk_17",236,500,4],["walk_18",236,500,4],["walk_19",236,500,4],["walk_20",236,500,4],["walk_21",236,500,4],["walk_22",236,500,4],["walk_23",236,500,4],["walk_24",236,500,4],["walk_25",236,500,4],["walk_26",236,500,4],["walk_27",236,500,4],["walk_28",236,500,4],["walk_29",236,500,4],["walk_30",236,500,4],["walk_31",236,500,4],["walk_32",236,500,4],["walk_33",236,500,4]],"walk_start":[["walk_start_0",236,500,4],["walk_start_1",236,500,4],["walk_start_2",236,500,4],["walk_start_3",236,500,4],["walk_start_4",236,500,4],["walk_start_5",236,500,4],["walk_start_6",236,500,4],["walk_start_7",236,500,4],["walk_start_8",236,500,4],["walk_start_9",236,500,4],["walk_start_10",236,500,4],["walk_start_11",236,500,4],["walk_start_12",236,500,4],["walk_start_13",236,500,4],["walk_start_14",236,500,4],["walk_start_15",236,500,4]],"walk_end":[["walk_stop_alt_0",236,500,4],["walk_stop_alt_1",236,500,4],["walk_stop_alt_2",236,500,4],["walk_stop_alt_3",236,500,4],["walk_stop_alt_4",236,500,4],["walk_stop_alt_5",236,500,4],["walk_stop_alt_6",236,500,4],["walk_stop_alt_7",236,500,4],["walk_stop_alt_8",236,500,4],["walk_stop_alt_9",236,500,4],["walk_stop_alt_10",236,500,4],["walk_stop_alt_11",236,500,4],["walk_stop_alt_12",236,500,4],["walk_stop_alt_13",236,500,4],["walk_stop_alt_14",236,500,4],["walk_stop_alt_15",236,500,4],["walk_stop_alt_16",236,500,4],["walk_stop_alt_17",236,500,4],["walk_stop_alt_18",236,500,4]],"run":[["run_0",248,416,5],["run_1",248,416,5],["run_2",248,416,5],["run_3",248,416,5],["run_4",248,416,5],["run_5",248,416,5],["run_6",248,416,5],["run_7",248,416,5],["run_8",248,416,5],["run_9",248,416,5],["run_10",248,416,5],["run_11",248,416,5],["run_12",248,416,5],["run_13",248,416,5],["run_14",248,416,5],["run_15",248,416,5],["run_16",248,416,5],["run_17",248,416,5],["run_18",248,416,5],["run_19",248,416,5],["run_20",248,416,5],["run_21",248,416,5],["run_22",248,416,5],["run_23",248,416,5]],"run_start":[["lean_0",236,500,4],["lean_1",236,500,4],["lean_2",236,500,4],["lean_3",236,500,4],["run_20",248,416,5],["run_21",248,416,5],["run_22",248,416,5],["run_23",248,416,5]],"run_end":[["run_8",248,416,5],["run_9",248,416,5],["lean_3",236,500,7],["lean_2",236,500,7],["lean_1",236,500,7],["lean_0",236,500,7],["rest_0",236,500,4]],"attack":[["rise",383,660,36],["rest_0",236,500,4]],"brawl":[["rise",383,660,36],["rest_0",236,500,4]],"gethit":[["impact",202,471,24],["rest_0",236,500,4]],"hit":[["impact",202,471,24],["rest_0",236,500,4]],"hurt":[["impact",202,471,24],["rest_0",236,500,4]],"guard":[["guard",172,568,36],["rest_0",236,500,4]],"dodge":[["evade",216,484,24],["rest_0",236,500,4]],"cast":[["draw",187,475,24],["guard",172,568,16],["rest_0",236,500,4]],"death":[["fallen",166,409,48]],"coma":[["fallen",166,409,48]]},url="%E7%93%A6%E4%BC%A6%E5%B8%8C%E5%A8%9C%E8%B0%83%E6%9F%A5%E5%91%98sd%E5%B0%8F%E4%BA%BA",beats=[[0,"蹬伸 Ⅰ"],[6,"回收 Ⅰ"],[8,"换脚 Ⅰ"],[10,"发力 Ⅰ"],[12,"蹬伸 Ⅱ"],[18,"回收 Ⅱ"],[20,"换脚 Ⅱ"],[22,"发力 Ⅱ"]];
+const $=id=>document.getElementById(id),can=$('stage'),ctx=can.getContext('2d'),images=new Map();
+const captions={idle:'待机',run_start:'起跑',run_end:'收势',walk_start:'起步',walk_end:'收步',walk:'行走',dodge:'闪避',gethit:'受击',guard:'防守',attack:'近战与空手'};
+let mode='run',side=1,small=false,playing=true,speed=1,pos=0,idx=0,last=0,list=[],total=0;
+const keyAt=i=>beats.findLastIndex(b=>b[0]<=i);
+for(const [at,name] of beats){
+ const b=document.createElement('button');b.innerHTML='<i>'+String(at).padStart(2,'0')+'</i>'+name;b.onclick=()=>seek(at);$('keys').append(b);
+}
+function select(k){
+ mode=k;pos=0;idx=0;total=0;list=[];
+ for(const b of $('modes').children)b.classList.toggle('on',b.dataset.mode===k);
+ $('keys').hidden=k!=='run';
+ const sequence={run:['run'],start:['idle','run_start','run','run','run_end','idle'],walk:['idle','walk_start','walk','walk','walk_end','idle'],battle:['idle','attack','idle','guard','idle','dodge','idle','gethit','idle']}[k];
+ for(const n of sequence)for(const [i,[id,x,y,t]] of clips[n].entries()){
+  if(n==='idle'&&i>1)break;
+  list.push({id,x,y,i,n,start:total});total+=t;
+ }
+ $('seek').max=list.length-1;play(true);paint();
+}
+function paint(){
+ const f=list[idx];if(!f)return;
+ const w=can.width,h=can.height,base=h*.93,room=mode==='battle'?804:486,tall=mode==='battle'?790:mode==='run'?500:578;
+ const z=Math.min(w/room,h/tall)*(small?.59:1),cx=w/2+(mode==='battle'?0:14)*z*side;
+ ctx.clearRect(0,0,w,h);ctx.save();ctx.translate(cx,base);ctx.scale(z,z);
+ ctx.fillStyle='#63464b16';ctx.fillRect(-w/z,0,2*w/z,h/z);ctx.fillStyle='#643e4059';ctx.fillRect(-w/z,0,2*w/z,1.25);
+ const phase=mode==='run'?idx*40:0;
+ if(mode==='run')for(let x=(side*phase)%96-w/z;x<w/z;x+=96)ctx.fillRect(x,1,1.4,5);
+ ctx.save();ctx.translate(0,0);ctx.scale(1,.087);
+ const shade=ctx.createRadialGradient(0,0,1,0,0,135);shade.addColorStop(0,'#44222870');shade.addColorStop(1,'#44222800');
+ ctx.fillStyle=shade;ctx.fillRect(-140,-140,280,280);ctx.restore();
+ const pic=images.get(f.id);ctx.scale(-side,1);if(pic?.naturalWidth)ctx.drawImage(pic,-f.x,-f.y);
+ ctx.restore();const j=keyAt(f.i);
+ $('phase').textContent=f.n==='run'?beats[j][1]:captions[f.n];
+ $('frame').textContent=f.n+' · '+String(f.i).padStart(2,'0');
+ $('count').textContent=(idx+1)+' / '+list.length;$('seek').value=idx;
+ [...$('keys').children].forEach((b,i)=>b.classList.toggle('on',i===j));
+}
+function resize(){const r=can.getBoundingClientRect(),z=Math.min(2,devicePixelRatio||1);can.width=Math.round(r.width*z);can.height=Math.round(r.height*z);paint()}
+function play(v){playing=v;$('play').textContent=v?'暂停':'播放'}
+function seek(i){play(false);idx=(i+list.length)%list.length;pos=list[idx].start;paint()}
+function tick(t){
+ if(playing&&last){
+   pos=(pos+Math.min(90,t-last)*speed*.12)%total;
+   const n=list.findLastIndex(f=>f.start<=pos);if(n!==idx){idx=n;paint()}
+ }
+ last=t;requestAnimationFrame(tick);
+}
+$('play').onclick=()=>play(!playing);$('prev').onclick=()=>seek(idx-1);$('next').onclick=()=>seek(idx+1);
+$('seek').oninput=e=>seek(+e.target.value);$('turn').onclick=()=>{side=-side;paint()};
+$('size').onclick=()=>{small=!small;$('size').textContent=small?'放大查看':'小人尺寸';paint()};
+for(const b of $('modes').children)b.onclick=()=>select(b.dataset.mode);
+for(const b of $('speed').children)b.onclick=()=>{speed=+b.dataset.s;for(const a of $('speed').children)a.classList.toggle('on',a===b)};
+document.onkeydown=e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.code==='Space'){e.preventDefault();play(!playing)}
+ if(['ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();seek(idx+(e.code==='ArrowLeft'?-1:1))}};
+for(const states of Object.values(clips))for(const [id] of states)if(!images.has(id)){
+ const p=new Image();p.src=url+'/frames/'+id+'.png';images.set(id,p);
+}
+addEventListener('resize',resize);resize();select('run');
+Promise.all([...images.values()].map(p=>p.decode())).then(()=>{paint();requestAnimationFrame(tick)}).catch(()=>{$('phase').textContent='请将试跑页与模型包放在同一目录'});
+</script>
+</html>

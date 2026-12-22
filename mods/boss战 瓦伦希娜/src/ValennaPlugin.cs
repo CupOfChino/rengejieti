@@ -83,6 +83,7 @@ namespace ValennaBattle
             StrikeAudio.CheckBattle();
             ValennaEventAudio.Update();
 #if DEP_CURRENT
+            ValennaBattleScene.ProtectReception();
             ReceptionCinema.TryEnter();
             VergiliusFilm.Update();
             ValennaPrologue.Mix();
@@ -121,6 +122,7 @@ namespace ValennaBattle
             StatusHooks.Bonus = null;
             StatusHooks.FinalDamage = null;
 #if DEP_CURRENT
+            ValennaBattleScene.CloseReception();
             ReceptionCinema.Stop();
 #endif
             ValennaReceptionMusic.End();
@@ -138,7 +140,46 @@ namespace ValennaBattle
         internal void Report(string message) => Logger.LogInfo(message);
         internal void Warn(string message) => Logger.LogWarning(message);
 
-        internal static bool IsValennaPartner(BattleRole role) => ValennaHeart.IsPreset(role?.Data);
+        // 接待战只认完成建卡转换的调查员。保留原来的英雄类型、姓名、数值和底卡。
+        internal static bool IsValennaInvestigator(RoleData data)
+        {
+#if DEP_CURRENT
+            const string model = "valenna_investigator_v1";
+            return data is HeroRoleData and not PartnerRoleData && data.Custom_ProfessionId == 886512 &&
+                (data.Custom_RoleModelName == model ||
+                    string.IsNullOrEmpty(data.Custom_RoleModelName) && data.Custom_ModelReference?.Key == model) &&
+                data.Traits?.Exists(t => t?.Id == StrikeProfiles.TraitId && t.IsInitGet) == true &&
+                data.Traits.Exists(t => t?.Id == StrikeProfiles.AcceleratedFutureTraitId && t.IsInitGet) &&
+                InvestigatorAvailable && ProjectX.Modding.RuntimeModLoader.LoadedMods.Any(
+                    mod => mod.Instance?.GetType().FullName == "ValennaInvestigator");
+#else
+            return false;
+#endif
+        }
+
+        internal static bool IsValennaPartner(BattleRole role) =>
+            ValennaHeart.IsPreset(role?.Data) || IsValennaInvestigator(role?.Data);
+
+#if DEP_CURRENT
+        public static bool InvestigatorAvailable => Instance != null && Instance._warningRegistration != null;
+
+        // 独立模型在建卡特质补齐之后调用。普通入本和读档也可能由原生事件先处理。
+        public static async Task PrepareInvestigator(BattleRole role, bool entering)
+        {
+            var data = role?.Data;
+            if (!IsValennaInvestigator(data) || role.IsDeath || CoreHelper.IsInNetworkWorld ||
+                string.IsNullOrEmpty(data.Key) || CoreHelper.World is HallWorldInstance || CoreHelper.RoleItems == null) return;
+            if (!CoreHelper.RoleItems.ContainsKey(data.Key)) RoleData.AddItemRecord(data.Key);
+            if (!ValennaKit.HasInventory(data)) return;
+            if (entering) await ValennaKit.EnterModule(role);
+            else
+            {
+                await ValennaKit.UpgradePartner(role, equipStartingGear: true);
+                await PartnerAttackHand.GiveDie(role);
+            }
+            await ValennaEyeEquipment.EnsureEquipped(role);
+        }
+#endif
 
         internal static bool HasPalermo(BattleRole role) =>
             role?.Data != null && role.GetTraitData(StrikeProfiles.TraitId)?.Config != null;
@@ -226,6 +267,16 @@ namespace ValennaBattle
         [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.TriggerBuffs), new[] { typeof(EBuffTriggerType), typeof(object[]) })]
         internal static class BattleSetup
         {
+#if DEP_CURRENT
+            // 领域在 TriggerBuffs 的前置回调就可能换歌，不能等到卢西奥自己的后置回调。
+            [HarmonyPriority(Priority.First), HarmonyBefore("codex.depersonal.custombattlebg")]
+            private static void Prefix(EBuffTriggerType __0)
+            {
+                if (__0 == EBuffTriggerType.BeforeBattleStart || __0 == EBuffTriggerType.BattleStart)
+                    ValennaBattleScene.ProtectReception(starting: true);
+            }
+#endif
+
             private static void Postfix(BattleRole __instance, EBuffTriggerType __0, ref Task __result)
             {
                 if (__0 == EBuffTriggerType.BattleStart)
@@ -330,7 +381,7 @@ namespace ValennaBattle
                         await LucioKit.RefreshTraits(role);
                         await LucioShows.BindSkills(role);
                     }
-                    await ValennaKit.UpgradePartner(role);
+                    await ValennaKit.UpgradePartner(role, equipStartingGear: IsValennaInvestigator(role.Data));
                     if (IsValennaPartner(role))
                     {
                         if (HasPalermo(role))
@@ -388,6 +439,10 @@ namespace ValennaBattle
             }
         }
 
+        internal static Task PlayMiss(BattleActiveBehaviorData action, BattleRole target, EDiceResult result) =>
+            StrikePlayback.Play(Task.CompletedTask, action, null, StrikeSequence.Clips[action.BattleSkillData.Id],
+                result, target, miss: true);
+
         // 结算与掷骰直接调用此方法，只有行动开始、结束等仍经过 TriggeOptionEffect。
         [HarmonyPatch(typeof(BattleActiveBehaviorData), "TriggerHandOptionEffect")]
 #else
@@ -431,6 +486,9 @@ namespace ValennaBattle
             {
                 private static void Postfix(BattleActiveBehaviorData __instance, ref Task __result)
                 {
+#if DEP_CURRENT
+                    VergiliusAttack.EndGaze(__instance);
+#endif
                     if (!Prepared.TryGetValue(__instance, out ActionStrike strike)) return;
                     Prepared.Remove(__instance);
                     if (strike.Resolution != null)
@@ -456,6 +514,10 @@ namespace ValennaBattle
                     var failed = ValennaPrescience.GetClashFollowThrough(__instance);
                     if (failed.Target != null)
                         __result = Play(__result, __instance, __1, show, failed.Result, failed.Target);
+#if DEP_CURRENT
+                    else if (ValennaPrescience.MissTarget(__instance, EDiceResult.Fail) is BattleRole evaded)
+                        __result = Play(__result, __instance, __1, show, EDiceResult.Fail, evaded, miss: true);
+#endif
                     return;
                 }
                 if (__0 != EBattleSkillTrigger.DiceSuccess && __0 != EBattleSkillTrigger.DiceDiffSuccess &&
@@ -467,6 +529,13 @@ namespace ValennaBattle
                     EBattleSkillTrigger.DiceGreatSuccess => EDiceResult.GreatSuccess,
                     _ => EDiceResult.Success
                 };
+#if DEP_CURRENT
+                if (ValennaPrescience.MissTarget(__instance, result) is BattleRole avoided)
+                {
+                    __result = Play(__result, __instance, __1, show, result, avoided, miss: true);
+                    return;
+                }
+#endif
                 __result = Play(__result, __instance, __1, show, result);
             }
 
@@ -491,8 +560,8 @@ namespace ValennaBattle
                 await resolution.Finish();
             }
 
-            private static async Task Play(Task original, BattleActiveBehaviorData data,
-                ParamTransmitionData param, StrikeShow show, EDiceResult result, BattleRole lostClashTarget = null)
+            internal static async Task Play(Task original, BattleActiveBehaviorData data,
+                ParamTransmitionData param, StrikeShow show, EDiceResult result, BattleRole explicitTarget = null, bool miss = false)
             {
                 await original;
                 try
@@ -503,7 +572,7 @@ namespace ValennaBattle
                         : null;
                     if (targets == null)
                         targets = data.CurDiceCheckTargets?.Count > 0 ? data.CurDiceCheckTargets : data.Targets;
-                    BattleRole target = lostClashTarget ?? targets?.FirstOrDefault(role => role != data.Self &&
+                    BattleRole target = explicitTarget ?? targets?.FirstOrDefault(role => role != data.Self &&
                         StrikeSequence.CanHit(role) && !role.IsRemoved &&
                         (show.Id != StrikeProfiles.ExecutionId || ValennaHunt.CanExecute(data.Self, role)));
                     if (target == null)
@@ -516,14 +585,15 @@ namespace ValennaBattle
                     strike.Played = true;
                     Instance.Report($"瓦伦希娜动作 {show.Id}「{show.Name}」开始播片，共 {show.Cues.Length} 段");
                     StrikeResolution resolution = strike.Resolution;
-                    if (lostClashTarget != null)
+                    if (explicitTarget != null)
                     {
                         if (resolution == null)
                         {
                             resolution = new StrikeResolution(data.Self, target, data.BattleSkillData, result);
                             await resolution.Begin();
                         }
-                        resolution.LostClash = new LostClashHit();
+                        if (miss) resolution.Miss = true;
+                        else resolution.LostClash = new LostClashHit();
                     }
                     if (resolution != null && resolution.Result != EDiceResult.None) result = resolution.Result;
                     await StrikeSequence.Play(data.Self, target, data.BattleSkillData, show, result, resolution);

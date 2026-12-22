@@ -46,7 +46,8 @@ namespace ValennaBattle
             internal BattleRole Guide;
             internal int EntryInvestigators, JoinRound, ShieldRound = -1, GazeRound = -1, ReleaseCount;
             internal bool GuideFell, InitialWound;
-            internal readonly Dictionary<RoleData,int> Hardened = new();
+            internal int LucioGuardRound = -1;
+            internal readonly VergiliusRules.ReceptionLoss FatherLoss = new();
             internal readonly HashSet<BattleActiveBehaviorData> Released = new();
             internal readonly Dictionary<BattleActiveBehaviorData,BattleRole> Pulled = new();
             internal readonly HashSet<BattleActiveBehaviorData> SeenPlayerActions = new();
@@ -232,6 +233,10 @@ namespace ValennaBattle
             ValennaPlugin.Instance.Report($"接待鲜血护盾：{shielded.Count} 名队员各 {encounter.ShieldLayers} 层（{string.Join("、", shielded)}）。");
         }
 
+        private const string AmpuleHpKey = "valenna.reception.ampule.hp";
+        private static bool HasAmpuleHp(BattleRole role) =>
+            role?.Data?.Hp?._maxSources?.Exists(entry => entry?.Key == AmpuleHpKey) == true;
+
         private static async Task GrantAmpules(Encounter encounter)
         {
             int ampuleId = encounter.AmpuleBuffId;
@@ -260,9 +265,12 @@ namespace ValennaBattle
             {
                 if (BattleHelper.GameOptionIsBreak || !ReferenceEquals(FindEncounter(), encounter)) return;
                 if (!IsActiveFoe(ally)) continue;
-                await AddSupport(ally, ampuleId, encounter.Ampules);
+                // 读回耗尽的队伍时也要保留图标。救援次数只取共享计数。
+                await AddSupport(ally, ampuleId, Math.Max(1, encounter.Ampules));
                 if (StatusOf(ally, ampuleId) is not BuffData ampule) continue;
                 ampule.CurLayer = encounter.Ampules;
+                if (!HasAmpuleHp(ally))
+                    await ally.Data.ChangeMaxValue(true, "10", AmpuleHpKey, extraAttr: ERoleExtraAttribute.CurrentHp);
                 RefreshSupportHud(ally);
                 count++;
             }
@@ -277,7 +285,8 @@ namespace ValennaBattle
 
         private static async Task RemoveSupport(BattleRole role)
         {
-            if (role.Data?.BuffList == null) return;
+            if (HasAmpuleHp(role)) role.Data.Hp.RemoveMax(AmpuleHpKey);
+            if (role?.Data?.BuffList == null) return;
             if (role.GetBuff(VergiliusRules.Screen) != null) await role.RemoveBuff(VergiliusRules.Screen, showChangeTip: false);
             if (role.GetBuff(ShieldId) != null) await role.RemoveBuff(ShieldId, showChangeTip: false);
             if (role.GetBuff(AmpuleId) != null) await role.RemoveBuff(AmpuleId, showChangeTip: false);
@@ -424,8 +433,14 @@ namespace ValennaBattle
                 int before = role.Data.GetRoleExtraAttrValue(ERoleExtraAttribute.CurrentHp);
                 if (before <= 1) return;
                 int after = Math.Max(1, (int)(before * 4L / 5));
-                await role.Data.ChangeAttr(true, new ChangeAttrData(ERoleExtraAttribute.CurrentHp,
-                    (after - before).ToString()), playAnim: false, showChangeTip: false);
+                var encounter = FindEncounter();
+                if (encounter != null) encounter.InitialWound = true;
+                try
+                {
+                    await role.Data.ChangeAttr(true, new ChangeAttrData(ERoleExtraAttribute.CurrentHp,
+                        (after - before).ToString()), playAnim: false, showChangeTip: false);
+                }
+                finally { if (encounter != null) encounter.InitialWound = false; }
                 ValennaPlugin.Instance.Report($"接待继续：生命值 {before}→{after}");
             }
         }
@@ -442,7 +457,7 @@ namespace ValennaBattle
                     StatusOf(__instance, ShieldId) is BuffData shield)
                     __result = RecoverShield(__result, __instance, shield);
                 else if (__0 == EBuffTriggerType.BattleEnd &&
-                    (StatusOf(__instance, VergiliusRules.Screen) != null || StatusOf(__instance, ShieldId) != null || StatusOf(__instance, AmpuleId) != null || StatusOf(__instance, ClassicAmpuleId) != null))
+                    (HasAmpuleHp(__instance) || StatusOf(__instance, VergiliusRules.Screen) != null || StatusOf(__instance, ShieldId) != null || StatusOf(__instance, AmpuleId) != null || StatusOf(__instance, ClassicAmpuleId) != null))
                     __result = EndSupport(__result, __instance);
                 else if (__0 == EBuffTriggerType.BattleEnd && __instance.Data?.BuffList != null &&
                     __instance.GetBuff(ContinueId) != null)
@@ -486,9 +501,10 @@ namespace ValennaBattle
             private static void Postfix(BattleFightContent __instance, ref Task __result)
 #endif
             {
-                if (!Encounters.TryGetValue(__instance, out _)) return;
+                if (!Encounters.TryGetValue(__instance, out var encounter)) return;
                 Encounters.Remove(__instance);
-                __result = Clear(__result, __instance.Allies.ToArray());
+                // 阵亡或离队后可能已不在 Allies 内，也要清掉入场时的上限加成。
+                __result = Clear(__result, __instance.Allies.Union(encounter.SupportedAllies ?? Array.Empty<BattleRole>()).ToArray());
             }
 
 #if DEP_CURRENT

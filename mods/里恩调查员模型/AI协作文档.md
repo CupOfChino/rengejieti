@@ -4,11 +4,11 @@
 
 - 《人格解体》4.0.1 单机。[里恩调查员 SD 小人 3860441371](https://steamcommunity.com/sharedfiles/filedetails/?id=3860441371) 可独立订阅，单装无需巴士框架或接待战。与[里恩接待战 3856165907](https://steamcommunity.com/sharedfiles/filedetails/?id=3856165907) 双向链接，保留可选联动。
 - [开发包](本地包/里恩调查员模型) 使用 `animation.txt`。工坊包采用 `animation.bytes`、对应读取路径的 `RienInvestigator.dll`、`mod.json`、`frames/` 和 `Uploader`。工坊封面选 `frames/guard.png`。不要打入工作区源文件、试演页或本机回退目录。
-- 在创建调查员的模型列表选择「里恩」。只提供一个戴面具入口，存档使用 `rien_investigator_v1`。摘面具共用模型键，接待战根据伤口切换 `open_` 组。单装使用戴面具动作，普通攻击为大剑下劈。
+- 在创建调查员的模型列表选择「里恩」。只提供一个戴面具入口，存档使用 `rien_investigator_v1`。摘面具共用模型键，接待战根据伤口切换 `open_` 组。单装使用戴面具动作。两种形态均将近战 `attack` 和徒手 `brawl` 映射到同一套 0.60 秒大剑下劈。射击 `shoot` 不登记，不影响接待战的专属演出。
 - 配套接待战成功注册后，所有模型可见职业「神谕代行者」，仅将建卡时每项调查技能的可分配上限设为 90。只有里恩模型可见遭遇「食指父辈」。两项在建卡列表置顶，按钮以 ◆ 标示。旧接待战没有就绪属性，按单装处理。
 - 里恩模型、神谕代行者和食指父辈同时选中，确认建卡时将遭遇标记换成伙伴的正式食指父辈，再补齐另外六项。七项都是初始永久特质。满足条件的旧卡在组装角色时补齐，入本和读档再查漏。副本中发放八件行装，自动穿戴假面、双蛇杖，攻击使用伙伴的手牌选择。
 - 接待战仍需它原有的巴士战斗框架。改动接待战源码后，由框架负责人统一更新配套候选与清单。独立包不捆绑接待战 DLL，不覆盖原订阅或存档。
-- 本机使用工坊订阅版。游戏根目录 `Mods/RienInvestigator` 的开发版与工坊版共用 `cupofchino.RienInvestigator`，实测时避免同时加载两份，检查日志中的来源路径。接待战和框架使用配套的代码 270 版本。
+- 本机使用工坊订阅版。游戏根目录 `Mods/RienInvestigator` 的开发版与工坊版共用 `cupofchino.RienInvestigator`，实测时避免同时加载两份，检查日志中的来源路径。接待战和框架按[现行工坊基线](../巴士战斗框架/IL2CPP/Workshop/README.md)配套。
 
 ## 目录与入口地图
 
@@ -38,7 +38,7 @@ pwsh -NoProfile -File .\verify-equipment.ps1
 
 ## 关键避坑点
 
-- 游戏会把工坊中的 `.txt` 收入建卡候选。发布时在隔离副本同步修改读取路径和动作表文件名，内容保持原样。用 `verify.ps1 -Package` 对最终工坊目录复验，勿将读取 `animation.txt` 的开发 DLL 与 `animation.bytes` 混装。
+- 游戏会把工坊中的 `.txt` 收入建卡候选。发布时在隔离副本同步修改读取路径和动作表文件名，内容保持原样。只改动作表时，保留工坊 DLL，把开发包的动作表内容同步到工坊包的 `animation.bytes`。用 `verify.ps1 -Package` 对最终工坊目录复验，勿将读取 `animation.txt` 的开发 DLL 与 `animation.bytes` 混装。
 
 - 角色库的 UINewRoleCardElement.FreshMessageInfo 先查 ResourceLibraryHelper.HasRes。只有 1001 类型的 ri_inv_886501_portrait 由 HasPortrait 确认存在，再经 ResourceReferenceRuntimeBridge.GetRes 读取包内 frames/portrait.png。详情能显示头像时，仍要单独检查卡片预检和读档后的卡片显示。
 - 帧时值按 30 fps 写入。游戏 Play 会重置间隔为 0.1 秒，ShowCount 需除以 3。左脸原片在 frames.cjs 的 save 中翻成游戏所需的朝右帧，裁切后的支点为 (r-x, y-t)。头像保持原图。剑刃允许低于脚底。修改骨架后要重新导出。

@@ -14,12 +14,13 @@ namespace AttackTargetVisualizer
         private static IEnumerable<MethodBase> TargetMethods()
         {
 #if BUS_GAMEPLAY
-            // #103 的两处 CheckCrazyTraitState 编译编号一起从 337 变为 338。
-            // 构建时核过条件，运行时没有 GetILAsByteArray。两处必须选同一组。
+            // 工坊运行时不能读 IL。与 Build-CallSites 一起更新已核验的编号，两处必须选同一组。
             // WakeCrazyTrait 的另一个同型谓词只判断 CurrentState，不能一并排除。
             const BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic;
-            var index = typeof(RoleData).GetNestedType("<>c", flags)?.GetMethod("<CheckCrazyTraitState>b__338_0",
-                flags | BindingFlags.Static | BindingFlags.Instance, null, new[] { typeof(MOD_Dynamic_Trait) }, null) != null ? "338" : "337";
+            var closure = typeof(RoleData).GetNestedType("<>c", flags);
+            var index = new[] { "340", "338", "337" }.Single(i =>
+                closure?.GetMethod("<CheckCrazyTraitState>b__" + i + "_0", flags | BindingFlags.Static | BindingFlags.Instance,
+                    null, new[] { typeof(MOD_Dynamic_Trait) }, null)?.ReturnType == typeof(bool));
             yield return Predicate(typeof(RoleData), "<>c__DisplayClass" + index + "_0", "<CheckCrazyTraitState>b__2", typeof(TraitData));
             yield return Predicate(typeof(RoleData), "<>c", "<CheckCrazyTraitState>b__" + index + "_0", typeof(MOD_Dynamic_Trait));
             yield return Predicate(typeof(TraitHelper), "<>c", "<WakeCrazyTrait>b__28_0", typeof(MOD_Dynamic_Trait));

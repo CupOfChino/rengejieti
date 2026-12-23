@@ -411,8 +411,16 @@ namespace ValennaBattle
         }
 
 #if DEP_CURRENT
+        // 满槽时从武器首位、饰品末位找可替换的实例，不顶掉已穿上的同套装备。
+        private static int ReplacementSlot(List<MOD_Dynamic_Item> slots, bool weapon, int[] keep)
+        {
+            bool Replaceable(MOD_Dynamic_Item item) =>
+                (weapon || !item.IsLockedOnNpc) && keep?.Any(id => IsItem(item, id)) != true;
+            return weapon ? slots.FindIndex(Replaceable) : slots.FindLastIndex(Replaceable);
+        }
+
         // 玩家背包允许有自己的同名道具。优先用已装备实例，空槽不足时先卸到背包，穿戴失败则回穿。
-        internal static async Task EquipInvestigatorItem(BattleRole role, int id, bool weapon)
+        internal static async Task EquipInvestigatorItem(BattleRole role, int id, bool weapon, int[] keep = null)
         {
             var data = role.Data;
             bool Match(MOD_Dynamic_Item item) => IsItem(item, id);
@@ -442,7 +450,7 @@ namespace ValennaBattle
                 slot = data.Weapons.FindIndex(i => i?.IsNeedBoth == true);
                 if (slot < 0) slot = data.Weapons.FindIndex(EmptySlot);
                 if (slot < 0) slot = data.Weapons.Count;
-                if (slot >= 2) slot = data.Weapons.FindIndex(i => !InitialWeapons.Any(initial => IsItem(i, initial)));
+                if (slot >= 2) slot = ReplacementSlot(data.Weapons, true, keep ?? InitialWeapons);
                 if (slot < 0 || slot >= 2) return;
                 old = data.Weapons.ElementAtOrDefault(slot);
             }
@@ -451,7 +459,12 @@ namespace ValennaBattle
             else
             {
                 var accessories = data.Equips.Where(i => i?.Config?.Equip != null && i.EquipType == EEquipType.None).ToList();
-                if (accessories.Count >= 4) old = accessories.LastOrDefault(i => !i.IsLockedOnNpc);
+                if (accessories.Count >= 4)
+                {
+                    int index = ReplacementSlot(accessories, false, keep);
+                    if (index < 0) return;
+                    old = accessories[index];
+                }
             }
             try
             {

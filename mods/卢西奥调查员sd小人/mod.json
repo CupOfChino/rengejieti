@@ -1,0 +1,7 @@
+{
+  "id": "cupofchino.LucioInvestigator",
+  "name": "卢西奥调查员sd小人",
+  "enabled": true,
+  "entryAssembly": "LucioInvestigator.dll",
+  "entryType": "LucioInvestigator"
+}

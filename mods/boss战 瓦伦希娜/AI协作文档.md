@@ -7,6 +7,7 @@
 ## 目录与入口地图
 
 - [独立调查员模型](../瓦伦希娜调查员sd小人/AI协作文档.md) 通过 [Reception.cs](../瓦伦希娜调查员sd小人/Reception.cs) 处理模型和两个「拇指父辈」的建卡判定。伙伴表 885101 的 Specialist.Ids 是初始特质依据。[ValennaPlugin](src/ValennaPlugin.cs) 的 IsValennaPartner 同时识别预设伙伴与完成转换的调查员，手牌、技能、语音和预知眼共用战斗身份。ValennaHeart.IsPreset 仍仅认预设伙伴。
+- [卢西奥调查员模型](../卢西奥调查员sd小人/AI协作文档.md) 的 [建卡联动](../卢西奥调查员sd小人/Reception.cs) 使用伙伴表 885300。ValennaPlugin.LucioInvestigatorAvailable 单独控制职业与遭遇开放。[LucioShows.IsPartner](src/LucioShows.cs) 统一手牌、战斗技能与语音识别。[LucioKit.EnterModule](src/LucioKit.cs) 给自建卡按套装保护双武器和饰品，巴勒莫教材走书槽，跳过旧伙伴的意志和神话栏迁移。
 - [ValennaKit](src/ValennaKit.cs) 给调查员单独处理双武器和帽子，[预知眼](src/ValennaEyeEquipment.cs) 复用换装方法。入本兜底与原生事件共用 ModuleStarts，读档不发开局金币。禁止对自建卡执行旧伙伴的姓名、基础属性迁移。
 
 - [瓦伦希娜试走](分镜工程/瓦伦希娜步态/瓦伦希娜试走.html) 为独立小样，未改游戏移动。可编辑的 [Spine 3.8.75 工程](分镜工程/瓦伦希娜步态/源工程/Valencina.spine) 和 images 同放。动作见 [步态.cjs](分镜工程/瓦伦希娜步态/步态.cjs)，使用 [1379 图集](valencina_ref/spine_import/thumb_father)，保留帽檐和下巴角度，靠剑手随步伐摆动，另一手叉腰。起步接 walk 第 17 帧，循环共 34 帧，按第 0 或 17 帧分别接 walk_stop 或 walk_stop_alt。

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>卢西奥 · 试走</title>
+<style>
+:root{color-scheme:dark;--paper:#f4e6cd;--ink:#291d21;--wine:#602534;--brass:#d8b783}
+*{box-sizing:border-box}
+body{margin:0;background:#191519;color:var(--paper);font:14px 'Microsoft YaHei',sans-serif;display:grid;min-height:100svh;place-items:center}
+main{width:min(1050px,95vw);padding:18px 0}
+header,section,.panel,.group{display:flex;align-items:center;gap:8px}
+header,section{justify-content:space-between;flex-wrap:wrap}
+h1{font:600 26px 'Songti SC','SimSun',serif;letter-spacing:.13em;margin:0 0 3px}
+small{font:11px Georgia;letter-spacing:.26em;color:var(--brass)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:1px solid #705958;padding:8px 14px;border-radius:4px;transition:background .15s}
+button:hover{background:#39292d}
+button.on{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.hero{position:relative;margin-top:16px;border:1px solid #a78962;border-radius:6px 6px 0 0;overflow:hidden}
+canvas{display:block;width:100%;height:min(61svh,635px);min-height:340px;background:#d4c7bb}
+.tag,#info{position:absolute;top:16px;color:#50373b;font-size:13px;letter-spacing:.12em}
+.tag{left:19px;display:flex;align-items:center;gap:10px}
+.tag:before{content:'';width:7px;height:7px;transform:rotate(45deg);background:#7f3344}
+#info{right:18px;font:13px Consolas,monospace;letter-spacing:.03em}
+.panel{background:#291f23;padding:14px 16px;border:1px solid #674746;border-radius:0 0 6px 6px;border-top:0}
+#play{background:var(--wine);border-color:#aa6371;min-width:78px}
+#seek{flex:1;min-width:60px;height:24px;accent-color:#e1b57f;cursor:pointer}
+#counter{font:14px Consolas,monospace;white-space:nowrap;min-width:74px;text-align:center;color:#efcea0}
+#prev,#next{padding:8px;width:39px;font-family:Consolas}
+section{margin:14px 0}
+p{margin:0;color:#bea9a2;font-size:12px;letter-spacing:.05em}
+#speed button{padding:6px 11px;font:14px Georgia}
+@media(max-width:665px){main{width:94vw;padding:15px 0}h1{font-size:23px}button{padding:8px;font-size:13px}header{gap:16px}.group{gap:5px}.panel{padding:10px 6px;gap:4px}#play{min-width:54px}#prev,#next{width:31px}#counter{font-size:12px;min-width:62px}p{display:none}canvas{height:54svh}.tag,#info{top:10px;font-size:12px}.tag{left:12px}#info{right:10px}}
+</style>
+<main>
+<header>
+<div><h1>卢西奥</h1><small>LUCIO &nbsp; / &nbsp; 01</small></div>
+<div class="group" id="modes"><button data-mode="show" class="on">起步与收步</button><button data-mode="loop">连续行走</button><button data-mode="travel">横向试走</button></div>
+</header>
+<div class="hero"><canvas id="stage" aria-label="卢西奥行走动画"></canvas><div class="tag" id="phase">待机</div><div id="info">30 FPS</div></div>
+<div class="panel"><button id="play">暂停</button><button id="prev" title="上一帧" aria-label="上一帧">|◀</button><button id="next" title="下一帧" aria-label="下一帧">▶|</button><input id="seek" type="range" aria-label="当前帧" value="0" min="0" step="1"><span id="counter"></span></div>
+<section><div class="group" id="speed"><button data-speed=".25">0.25×</button><button data-speed=".5">0.5×</button><button data-speed="1" class="on">1×</button></div><p>空格 暂停或继续　← → 逐帧查看</p><div class="group"><button id="turn">转身</button><button id="stance">换脚收步</button></div></section>
+</main>
+<script>
+const DATA=__DATA__;
+const $=id=>document.getElementById(id),c=$('stage'),g=c.getContext('2d'),pics=DATA.src.map(s=>{let i=new Image;i.src=s;return i});
+let mode='show',side=1,playing=true,speed=1,pos=0,last=0,alt=0,list=[],previous=-1;
+const names={idle:'待机',walk_start:'起步',walk:'行走',walk_stop:'收步 · 远脚在前',walk_stop_alt:'收步 · 近脚在前'};
+function select(){
+ list=mode==='loop'?DATA.loop:DATA.show[alt];pos=0;previous=-1;$('seek').max=list.length-1;
+ $('stance').style.visibility=mode==='loop'?'hidden':'visible';$('stance').textContent=alt?'换远脚收步':'换近脚收步';
+ for(const b of $('modes').children)b.classList.toggle('on',b.dataset.mode===mode);
+ draw();
+}
+function draw(){
+ if(!list.length)return;
+ const index=Math.floor(pos)%list.length,fr=list[index],w=c.width,h=c.height,travel=mode==='travel',length=list.at(-1).x;
+ const s=Math.min(h/(travel?594:556),w/(travel?length+480:472));
+ const base=(h+446*s)*.5,x=w*.5+side*(-68+(travel?length*.5-fr.x:0))*s;
+ const bg=g.createRadialGradient(w/2,h*.36,5,w/2,h*.46,.77*Math.max(w,h));
+ bg.addColorStop(0,'#efe5d7');bg.addColorStop(.68,'#d4c3b9');bg.addColorStop(1,'#bba6a1');
+ g.fillStyle=bg;g.fillRect(0,0,w,h);
+ g.fillStyle='rgba(93,55,50,.09)';g.fillRect(0,base+2*s,w,h-base);
+ g.lineWidth=Math.max(1,w/1200);g.strokeStyle='rgba(73,38,36,.38)';g.beginPath();g.moveTo(0,base+2*s);g.lineTo(w,base+2*s);g.stroke();
+ const spacing=(mode==='loop'?101.5:length/7)*s,delta=travel?0:(fr.x*side*s)%spacing;
+ g.fillStyle='#795b5442';
+ for(let i=delta-spacing;i<w;i+=spacing)g.fillRect(i,base+2*s,1.3*s,6*s);
+ g.save();g.translate(x,base);g.scale(s*side,s);
+ g.save();g.translate(-4,1);g.scale(1,.095);const grad=g.createRadialGradient(0,0,1,0,0,115);grad.addColorStop(0,'#32172165');grad.addColorStop(1,'#32172100');
+ g.fillStyle=grad;g.fillRect(-115,-115,230,230);g.restore();
+ g.imageSmoothingQuality="high";if(pics[fr.pic].naturalWidth)g.drawImage(pics[fr.pic],-156,-482,464,504);
+ g.restore();
+ $('phase').textContent=names[fr.name];$('counter').textContent=String(index+1).padStart(2,'0')+' / '+list.length;$('seek').value=index;
+ $('info').textContent=fr.name+' · '+String(fr.i).padStart(2,'0');
+ previous=index;
+}
+function size(){let r=c.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);c.width=Math.round(r.width*d);c.height=Math.round(r.height*d);draw()}
+function play(p){playing=p;$('play').textContent=p?'暂停':'播放'}
+function step(d){play(false);pos=(Math.floor(pos)+list.length+d)%list.length;draw()}
+function tick(now){
+ if(playing&&last)pos=(pos+Math.min(now-last,90)*speed*.03)%list.length;
+ if(Math.floor(pos)!==previous)draw();last=now;requestAnimationFrame(tick);
+}
+$('seek').oninput=e=>{play(false);pos=Number(e.target.value);draw()};
+$('play').onclick=()=>play(!playing);$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('turn').onclick=()=>{side=-side;draw()};$('stance').onclick=()=>{alt=1-alt;select();pos=list.findIndex(f=>f.name.startsWith('walk_stop'))-7;play(true);draw()};
+for(const b of $('modes').children)b.onclick=()=>{mode=b.dataset.mode;select();play(true)};
+for(const b of $('speed').children)b.onclick=()=>{speed=Number(b.dataset.speed);for(let el of $('speed').children)el.classList.toggle('on',b===el)};
+document.onkeydown=e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.code==='Space'){e.preventDefault();play(!playing)}
+ if(e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();step(e.code==='ArrowLeft'?-1:1)}
+};
+window.addEventListener('resize',size);size();select();
+Promise.all(pics.map(i=>i.decode())).then(()=>{draw();requestAnimationFrame(tick)}).catch(()=>{$("info").textContent="请用新版浏览器打开";});
+</script>
+</html>

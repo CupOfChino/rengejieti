@@ -162,6 +162,32 @@ namespace ValennaBattle
 
 #if DEP_CURRENT
         public static bool InvestigatorAvailable => Instance != null && Instance._warningRegistration != null;
+        // 单独提供握手，避免只支持瓦伦希娜的旧接待战放出卢西奥的建卡选项。
+        public static bool LucioInvestigatorAvailable => InvestigatorAvailable;
+
+        internal static bool UsesLucioModel(RoleData data)
+        {
+            const string model = "lucio_investigator_v1";
+            return data is HeroRoleData and not PartnerRoleData &&
+                (data.Custom_RoleModelName == model ||
+                    string.IsNullOrEmpty(data.Custom_RoleModelName) && data.Custom_ModelReference?.Key == model);
+        }
+
+        internal static bool IsLucioInvestigator(RoleData data) =>
+            UsesLucioModel(data) && data.Custom_ProfessionId == 886522 &&
+            data.Traits?.Exists(t => t?.Id == LucioKit.DiscipleTrait && t.IsInitGet) == true &&
+            data.Traits.Exists(t => t?.Id == LucioKit.ManualTrait && t.IsInitGet) &&
+            LucioInvestigatorAvailable && ProjectX.Modding.RuntimeModLoader.LoadedMods.Any(
+                mod => mod.Instance?.GetType().FullName == "LucioInvestigator");
+
+        public static async Task PrepareLucioInvestigator(BattleRole role, bool entering)
+        {
+            var data = role?.Data;
+            if (!IsLucioInvestigator(data) || role.IsDeath || CoreHelper.IsInNetworkWorld ||
+                string.IsNullOrEmpty(data.Key) || CoreHelper.World is HallWorldInstance || CoreHelper.RoleItems == null) return;
+            if (!CoreHelper.RoleItems.ContainsKey(data.Key)) RoleData.AddItemRecord(data.Key);
+            await LucioKit.EnterModule(role, entering);
+        }
 
         // 独立模型在建卡特质补齐之后调用。普通入本和读档也可能由原生事件先处理。
         public static async Task PrepareInvestigator(BattleRole role, bool entering)
@@ -294,7 +320,7 @@ namespace ValennaBattle
 #if DEP_CURRENT
                     if (__instance.IsAlly) __result = ValennaKit.EnsurePurgerKit(__instance, __result);
 #endif
-                    if (IsValennaPartner(__instance) || HasPalermo(__instance) ||
+                    if (IsValennaPartner(__instance) || LucioShows.IsPartner(__instance) || HasPalermo(__instance) ||
                         ValennaKit.HasStartingAmmo(__instance) ||
                         ValennaEyeEquipment.HasPrescience(__instance) || ValennaEyeEquipment.IsWorn(__instance))
                     {

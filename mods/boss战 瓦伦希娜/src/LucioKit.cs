@@ -17,6 +17,9 @@ namespace ValennaBattle
         internal const int CutlassId = 885311;
         internal const int BadgeId = 885312;
         internal const int TieId = 885313;
+#if DEP_CURRENT
+        private static readonly int[] InvestigatorGear = { SwordId, CutlassId, BadgeId, TieId, LucioBooks.ManualId };
+#endif
         internal const int DiscipleTrait = 885321;
         internal const int DuelTrait = 885322;
         internal const int SwordsmanshipTrait = 885323;
@@ -51,6 +54,20 @@ namespace ValennaBattle
             await gate.WaitAsync();
             try
             {
+#if DEP_CURRENT
+                // 自建卡只补永久特质。旧伙伴的意志迁移、神话栏修复都不能套到玩家底卡上。
+                if (ValennaPlugin.IsLucioInvestigator(data))
+                {
+                    for (int id = DiscipleTrait; id <= ManualTrait; id++)
+                    {
+                        if (!data.Traits.Exists(t => t?.Id == id))
+                            await TraitHelper.AddTrait(data, id, false, false, false, true, true);
+                        var trait = data.Traits.Find(t => t?.Id == id);
+                        if (trait != null) trait.IsInitGet = true;
+                    }
+                    return;
+                }
+#endif
                 // 预览版的旧伙伴已保存意志 50。补回原始基数，再让教本按原生特质扣 10。
                 if (data.Traits.All(item => item?.Id != ManualTrait) && data.Attribute?.AttrDict != null &&
                     data.Attribute.AttrDict.TryGetValue(EHeroAttribute.POW, out var will) && will._baseValue == 50)
@@ -76,6 +93,8 @@ namespace ValennaBattle
         {
 #if DEP_CURRENT
             if (!ValennaKit.HasInventory(role?.Data)) return;
+            bool investigator = ValennaPlugin.IsLucioInvestigator(role.Data);
+            if (ValennaPlugin.UsesLucioModel(role.Data) && (!investigator || CoreHelper.IsInNetworkWorld)) return;
 #endif
             await RefreshTraits(role);
             if (!Has(role, DiscipleTrait) || role.IsDeath) return;
@@ -83,6 +102,17 @@ namespace ValennaBattle
             await gate.WaitAsync();
             try
             {
+#if DEP_CURRENT
+                if (investigator)
+                {
+                    // 满槽时保护刚穿上的另一把刀和另一件饰品。书只进当前副本装备栏。
+                    foreach (int id in InvestigatorGear)
+                        await ValennaKit.EquipInvestigatorItem(role, id, id == SwordId || id == CutlassId, InvestigatorGear);
+                    await LucioBooks.IssueTextbook(role, entering);
+                    await PartnerAttackHand.GiveDie(role);
+                    return;
+                }
+#endif
                 await EquipWeapon(role, SwordId, 0, entering);
                 await EquipWeapon(role, CutlassId, 1, entering);
                 await EquipAccessory(role, BadgeId, entering);

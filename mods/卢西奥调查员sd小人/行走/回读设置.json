@@ -1,0 +1,8 @@
+{
+  "class": "export-json",
+  "extension": ".json",
+  "prettyPrint": true,
+  "nonessential": true,
+  "scale": 1,
+  "packAtlas": null
+}

@@ -44,7 +44,7 @@ namespace ValennaBattle
 
         internal static bool IsPartner(BattleRole role) => role?.Data is RoleData data &&
 #if DEP_CURRENT
-            (data is PartnerRoleData partner && partner.ConfigId == PartnerId ||
+            (ValennaPlugin.IsLucioInvestigator(data) || data is PartnerRoleData partner && partner.ConfigId == PartnerId ||
 #else
             (data is PartnerRoleData partner && partner.PartnerId == PartnerId ||
 #endif

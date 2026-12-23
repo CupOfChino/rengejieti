@@ -1,0 +1,33 @@
+[b]If you only want Lucio’s SD model, this is the only mod you need.[/b]
+
+Enable the mod, restart the game, and select Lucio (卢西奥) when creating an investigator. Choose any occupation and traits you like. Lucio’s braid sways as he walks and runs. Melee and unarmed attacks use a thrust. Shooting keeps its own animation.
+
+[h2]How to get Lucio’s companion abilities[/h2]
+Subscribe to and enable [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3845388588]Reception of the Thumb Master and Disciple[/url] and its prerequisites, [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854908953]Bus Combat Framework[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3801085814]Custom Heart[/url], and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3810876729]Custom Battle Background and BGM[/url]. Restart and make all three choices on the same investigator.
+
+[list]
+[*]Model — 卢西奥 (Lucio)
+[*]Occupation — 拇指子辈
+[*]Encounter trait — 拇指子辈
+[/list]
+
+Choose the model first to reveal the encounter trait. The occupation sets the skill allocation cap to 90 during creation. Confirm all three choices to receive Lucio’s five permanent starting traits. When you enter a scenario, you automatically equip his sword, cutlass, badge, red tie, and Palermo manual. In combat, you use Lucio’s hand of skill cards. You can create this investigator before clearing the reception.
+
+Depersonalization 4.0.1 · Windows single player.
+[i]The character and related Limbus Company assets belong to Project Moon.[/i]
+
+[h1]⚠ Official hotfixes may break mods. Please report the issue once and allow time for a fix.[/h1]
+Lucio's SD model works on its own without the Bus Combat Framework. If a hotfix changes character creation or model loading, I may need to update this mod separately. Please report character creation and model issues here.
+
+If the model works but the 拇指子辈 identity, equipment, skills, or reception battle do not, please report it on the Thumb reception mod's page. Several of my combat mods share the Bus Combat Framework to make them easier to maintain. Updating and repacking the framework usually fixes issues after a hotfix. Changes to the underlying combat logic can take longer to address.
+
+[b]I can't control which parts of the game the developers change, and I can't promise an immediate fix after every update.[/b]
+
+[h1]Reporting issues[/h1]
+I have a day job, so I work on these mods in my spare time in the evenings. If you follow the update history, you've probably noticed that most of my updates go live after 10 p.m. my time.
+
+Please report an issue once on the relevant mod's page. If someone has already reported the same issue, please give me time to fix it.
+
+[b]There's no need to post the same issue on every mod page or keep asking for updates. It won't get me off work any earlier or speed up the fix. It just adds to the pressure.[/b]
+
+I make these mods as a hobby, and maintaining them takes time and effort. Thanks for your patience and support.

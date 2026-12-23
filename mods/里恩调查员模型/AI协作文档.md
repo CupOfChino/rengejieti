@@ -38,6 +38,7 @@ pwsh -NoProfile -File .\verify-equipment.ps1
 
 ## 关键避坑点
 
+- 原生加载器的内部测试参数会随热更变化。代码 369 的 CollectModPackageDirectory 增加 preview，ActivateLoadedAssemblies 增加 stopOnPatchFailure。单机工坊离线验收两者均传 false。参数数量异常时先核对 verify.ps1 与本机签名，独立模型本身仍走 IProjectXMod。
 - 游戏会把工坊中的 `.txt` 收入建卡候选。发布时在隔离副本同步修改读取路径和动作表文件名，内容保持原样。只改动作表时，保留工坊 DLL，把开发包的动作表内容同步到工坊包的 `animation.bytes`。用 `verify.ps1 -Package` 对最终工坊目录复验，勿将读取 `animation.txt` 的开发 DLL 与 `animation.bytes` 混装。
 
 - 角色库的 UINewRoleCardElement.FreshMessageInfo 先查 ResourceLibraryHelper.HasRes。只有 1001 类型的 ri_inv_886501_portrait 由 HasPortrait 确认存在，再经 ResourceReferenceRuntimeBridge.GetRes 读取包内 frames/portrait.png。详情能显示头像时，仍要单独检查卡片预检和读档后的卡片显示。

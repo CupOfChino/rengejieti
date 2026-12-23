@@ -28,6 +28,7 @@
 
 ## 关键避坑点
 
+- 战前剧情由 [ProloguePlayback](src/ValennaPrologue.cs) 保留玩家自动播放偏好。代码 369 移除了 SetPlotAutoPlay。用 PlayerPlotAutoPlay 记录原选项，退出自身节点时仅在偏好改变后调用一次 TogglePlayerPlotAutoPlay。IsPlotAutoPlay 包含强制播放与暂停状态，不能用作偏好。
 - 向导常态和二阶段共用一张素材表。`D:/codexmcp` 下的 `valenna_vergil_fx.py` 会重写整表，`valenna_vergil_shows.py` 只认识常态姿势。重做常态时在隔离目录生成再合并，保留 `ego-` 项和待机配置。常态五招的动作与位移以 `resource/vfx/885401.vfx.json` 到 `885405.vfx.json` 为准，旧脚本会恢复留刃抖动和滑步回摆。
 - [维吉里乌斯滑步](tools/vergilius-ego/boards.mjs)用 `slides` 排出发帧、落点和朝向。30 帧下通常用 2 到 3 帧，常态跨场的滑铲用 4 帧。停稳后直到下次冲刺，`reach/x/y` 固定，允许原地转身。连刺颤动和击飞用 `targetSteps`。常态复测见 [test_guide.ps1](tools/test_guide.ps1)，二阶段用 [check.mjs](tools/vergilius-ego/check.mjs) 采样脚点。
 - 对照片源时跳过带叮响的拼点。「内出血」近身右刺、换侧反刺、暗月离刃。「葬礼」从铺血洼起，末段落枪后右、左、右三次换位，末击只结算一次。片尾淡出后的归位单独排除。`high/raise` 是举剑，`palm/cast-b/cast` 只给「葬礼」召雨。「望血斩」持剑牵血。`vg-ego-stars` 留作蟑螂皇帝的「攻击害虫」，维吉里乌斯的技能不挂这组素材。

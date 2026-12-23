@@ -18,7 +18,7 @@ namespace AttackTargetVisualizer
             // WakeCrazyTrait 的另一个同型谓词只判断 CurrentState，不能一并排除。
             const BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic;
             var closure = typeof(RoleData).GetNestedType("<>c", flags);
-            var index = new[] { "340", "338", "337" }.Single(i =>
+            var index = new[] { "341", "340", "338", "337" }.Single(i =>
                 closure?.GetMethod("<CheckCrazyTraitState>b__" + i + "_0", flags | BindingFlags.Static | BindingFlags.Instance,
                     null, new[] { typeof(MOD_Dynamic_Trait) }, null)?.ReturnType == typeof(bool));
             yield return Predicate(typeof(RoleData), "<>c__DisplayClass" + index + "_0", "<CheckCrazyTraitState>b__2", typeof(TraitData));

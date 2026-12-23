@@ -6,12 +6,12 @@
 
 ## 一、当前唯一生效基线
 
-- **游戏版本**　《人格解体》Windows 单机 **4.0.1 · 工坊资源 283 / 代码 292**。两项编号以 `HotfixUpdate/hotfix_state.json` 的 `buildId` 和 `codeAssetBuildId` 为准。框架与可视化攻击目标须配套更新，其余五项沿用已发布运行件，独立调查员 SD 模型可单装。工坊订阅后的整局联动仍需实机复核。
+- **游戏版本**　《人格解体》Windows 单机 **4.0.1 · 工坊资源 347 / 代码 369**。两项编号以 `HotfixUpdate/hotfix_state.json` 的 `buildId` 和 `codeAssetBuildId` 为准。框架、可视化攻击目标和两项接待战须配套更新。独立调查员 SD 模型可单装。工坊订阅后的整局联动仍需实机复核。
 - **加载机制**：游戏官方内置加载器 `ProjectX.Modding.RuntimeModLoader` 读取各条目根目录 `mod.json`（`IProjectXMod`）。
   - 框架（`3854908953`）入口：`Bus/BusCombat.Loader.dll` → 校验并加载 `Bus/BusCombat.GameEvents.dll.bytes`（`BusGameHost`）。
   - 其余已发布子模组入口：`Bus/BusEnable.<Id>.dll`（空标记），由框架在 `OnModsLoaded` 收齐后按 `LoadedMods.SourcePath` 定位并统一校验、加载。
   - **排错日志**　按 `Player.log` 里热更初始化、入口加载、更新应用的先后顺序判断运行版本。查 `[BusWorkshop]`、`[BusInterlude]`、`[BusFlow]`、`[BusHand]`。若堆栈为 `DepModEntry+WaitForBoot`，对照游戏根目录的 `DepMods/DepModLoader.log` 查旧入口。旧入口与官方 `BusNativeEntry` 使用不同的宿主校验值，不能把旧入口的报错当成新包损坏。
-- **程序集与规则规模（代码 292）**
+- **程序集与规则规模（代码 369）**
   - 校验引擎 `GameAssembly.dll` + **7 个官方热更库**（原 5 库 + 代码 154 新增 `Project.ModPatcher.Runtime` 与 `Mono.Cecil`）。
   - 工坊版有 294 个绑定目标、310 种规则组合，24 处 IL 转换涉及 15 个方法体和 27 个回调。带入投影按队伍快照隐藏。带 `Bus.NoMythicalSettlement` 的装备在神话编号去重前排除，同编号的正常战利品照算。七项构建统一使用 `-PublishedOnly`（跑团伙伴不发布，严禁碰第三方 `2919360679`）。
 - **业务层版本**　`src/BusApi.cs` 标注 `0.3.2`。工坊版支持 28 个独立状态（`97264001–97264028`、`bus97264_`、`bus97264.`），包括坚守。战斗演出保护由框架和自定义背景共同提供。
@@ -40,7 +40,7 @@
 1. 先核对 `GameAssembly.dll` 与当前生效热更程序集哈希（`Resolve-GameCode.ps1`）。本机若无法自动定位 Unity 引用，在仓库根目录执行 `$env:DEP_UNITY_API=(Resolve-Path -LiteralPath 'tools-external/Depersonalization/UnityApi').Path`。
 2. 检查仓库 `tools/人解新版加载验证/IL2CPP/Inspect-Transforms.cs` 与 `IL2CPP/Gameplay/Build-CallSites.cs`：
    - 确认 7 个热更库白名单（`New-Workshop.ps1` 的 `runtime.txt` 校验）；
-   - **292 适配**　`Inspect-Transforms.cs` 校验七库。通过 `AsyncStateMachineAttribute` 定位回合开始、HUD 状态展示与结算生成和展示。伤害和属性变化的目标须按实际程序集复核。原始 #78 日志保留作历史转换输入。
+   - **369 适配**　`Inspect-Transforms.cs` 校验七库。通过 `AsyncStateMachineAttribute` 定位回合开始、HUD 状态展示与结算生成和展示。伤害、属性变化、骰子结算及目标确认后的状态机须按实际程序集复核。HUDBuffElement.UpdateBuffLayerShow 新增两参重载，NextRoundBuffs.ShadePending 只接无参入口。原始 #78 日志保留作历史转换输入。
    - 重新采集回调并生成规则及 `Catalog`。用已发布组合的完整签名、转换回调和 `bind.tsv` 逐条比对。可视化的疯狂特质筛选须同步检查 `Build-CallSites.cs` 与 `SecretTraitAvailability.cs` 两个入口，确认条件成员仍为 `Type` 和 `IsCrazyTrait`。
 3. IL2CPP 登记统一用声明类型的 `Module`，避免 `Assembly.ManifestModule`。
 4. 全量跑仓库 `tools/Test-CurrentSuite.ps1`（8 项 0 错误、IL/反射、行为检查），再跑 `IL2CPP/Workshop/Build-Workshop.ps1 -Overlay $overlay -PublishedOnly` 与 `Test-Workshop.ps1`；同时跑 `tests/Test-Interlude.ps1`、`tests/Test-SharedHooks.ps1`。

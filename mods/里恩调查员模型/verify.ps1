@@ -80,10 +80,16 @@ $collect=$type.GetMethod('CollectModPackageDirectory',$static)
 $load=$type.GetMethod('LoadPackageAssemblies',$static)
 $list=[Activator]::CreateInstance($collect.GetParameters()[3].ParameterType)
 $pending=[Activator]::CreateInstance($load.GetParameters()[1].ParameterType)
-$collect.Invoke($null,@($pkg,'RienInvestigator',$false,$list,[Collections.Generic.HashSet[string]]::new()))
+$collectArgs=@($pkg,'RienInvestigator',$true,$list,[Collections.Generic.HashSet[string]]::new())
+if($collect.GetParameters().Count -eq 6 -and $collect.GetParameters()[5].Name -eq 'preview'){$collectArgs+=$false}
+$collect.Invoke($null,$collectArgs)
 Assert-Rien ($list.Count -eq 1) '清单发现失败'
 $load.Invoke($null,@($list[0],$pending,[Collections.Generic.HashSet[string]]::new()))
-$type.GetMethod('ActivateLoadedAssemblies',$static).Invoke($null,@(,$pending))
+$activate=$type.GetMethod('ActivateLoadedAssemblies',$static)
+$activateArgs=@(,$pending)
+if($activate.GetParameters().Count -eq 2 -and $activate.GetParameters()[1].Name -eq 'stopOnPatchFailure'){$activateArgs+=$false}
+$failedPackage=$activate.Invoke($null,$activateArgs)
+if($null -ne $failedPackage){throw '原生加载器未能激活模型'}
 $type.GetMethod('InvokeLoadedEventSafe',$static).Invoke($null,$null)
 $mods=$type.GetProperty('LoadedMods',$static).GetValue($null)
 Assert-Rien ($mods.Count -eq 1) '入口激活失败'

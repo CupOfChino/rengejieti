@@ -239,7 +239,7 @@ namespace BusCombat
             }
         }
 
-        [HarmonyPatch(typeof(HUDBuffElement), nameof(HUDBuffElement.UpdateBuffLayerShow))]
+        [HarmonyPatch(typeof(HUDBuffElement), nameof(HUDBuffElement.UpdateBuffLayerShow), new Type[0])]
         private static class ShadePending
         {
             private static void Postfix(HUDBuffElement __instance)

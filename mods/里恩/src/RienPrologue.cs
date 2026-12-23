@@ -158,12 +158,14 @@ namespace RienPartner
                 Pace=AccessTools.Method(typeof(GamePlayStateManager),"PaceSkippedDialogueAsync"),
                 Sequence=AccessTools.PropertyGetter(typeof(GamePlayStateManager),"PlotSkipSequence"),
                 EventId=AccessTools.PropertyGetter(typeof(GamePlayStateManager),"PlotSkipEventId"),
+                PlayerAuto=AccessTools.PropertyGetter(typeof(GamePlayStateManager),"PlayerPlotAutoPlay"),
+                ToggleAuto=AccessTools.Method(typeof(GamePlayStateManager),"TogglePlayerPlotAutoPlay",Type.EmptyTypes),
                 Allowed=AccessTools.PropertyGetter(typeof(GamePlayStateManager),"CanSkipCurrentPlot");
             BaseWorldInstance world;
             GamePlayStateManager manager;
             string key;
             int? sequence;
-            bool autoPlay;
+            bool? autoPlay;
             bool Current=>world==CoreHelper.World&&!CoreHelper.IsInNetworkWorld&&
                 Singleton<GamePlayStateManager>.HasInstance&&manager==Singleton<GamePlayStateManager>.Instance;
             bool OwnsNode=>sequence.HasValue&&Current&&sequence.Value==(int)Sequence.Invoke(manager,null);
@@ -177,7 +179,9 @@ namespace RienPartner
                 // 不覆盖外部事件或已在播放的原生剧情。
                 if(world.PlotState==BaseWorldInstance.EPlotState.Play||EventId.Invoke(manager,null)!=null)return;
                 var allow=Enum.Parse(Begin.GetParameters()[1].ParameterType,"Allow");
-                autoPlay=manager.IsPlotAutoPlay;
+                // 只记录玩家自己的选项。强制自动、临时暂停和联机托管都不能反写为偏好。
+                if(PlayerAuto?.ReturnType==typeof(bool)&&ToggleAuto?.ReturnType==typeof(bool))
+                    autoPlay=(bool)PlayerAuto.Invoke(manager,null);
                 var plotKey=StoryPrefix+Guid.NewGuid().ToString("N");
                 await world.AddPlotKey(plotKey);
                 key=plotKey;
@@ -200,7 +204,8 @@ namespace RienPartner
                 }finally{
                     // 面板关闭时原版通常已清节点，不二次清除，也不清后继事件的节点。
                     if(OwnsNode)Clear.Invoke(manager,new object[]{null});
-                    if(manager.IsPlotAutoPlay!=autoPlay)manager.SetPlotAutoPlay(autoPlay);
+                    if(autoPlay.HasValue&&Current&&(bool)PlayerAuto.Invoke(manager,null)!=autoPlay.Value)
+                        ToggleAuto.Invoke(manager,null);
                 }
             }
 

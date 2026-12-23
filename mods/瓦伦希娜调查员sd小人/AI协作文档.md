@@ -36,6 +36,7 @@ node 跑步/生成试跑.cjs '.\temp\自查\瓦伦希娜调查员sd小人'
 
 ## 关键避坑点
 
+- 原生加载器的内部测试参数会随热更变化。代码 369 的 CollectModPackageDirectory 增加 preview，ActivateLoadedAssemblies 增加 stopOnPatchFailure。单机工坊离线验收两者均传 false。参数数量异常时先核对 verify.ps1 与本机签名，独立模型本身仍走 IProjectXMod。
 - 待机、战斗待机和特殊待机都采用伙伴的 24 帧呼吸，3 秒一轮。首帧为原画/idle_#596.png，其余在原画/待机。预知眼闪避沿用伙伴的循环时序，改用调查员朝右的 evade。接待战 ValennaAppearance.MirroredPoses 负责眼睛和剑鞘的镜像挂点，不能再翻转整个人物。
 - 本机的 `本地包/瓦伦希娜调查员sd小人` 保留旧试测版，不入 Git。发布时核对工坊成品的 24 张 `rest_*.png` 和动作表，再以 `verify.ps1 -Package` 复验。勿直接上传旧试测目录。
 - 原生 OnAttack 可能共用 attack。按当前行动和检定武器分流，空手技能与 brawl 允许刀姿，射击、施法及未知动作不触发。联动角色由接待战的技能演出接管。

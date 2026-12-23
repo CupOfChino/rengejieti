@@ -44,6 +44,7 @@ $env:DEP_UNITY_API = (Resolve-Path '../../tools-external/Depersonalization/Unity
 
 ## 关键避坑点
 
+- 战前剧情由 [ProloguePlayback](src/RienPrologue.cs) 保留玩家自动播放偏好。代码 369 移除了 SetPlotAutoPlay。用 PlayerPlotAutoPlay 记录原选项，退出自身节点时仅在偏好改变后调用一次 TogglePlayerPlotAutoPlay。IsPlotAutoPlay 包含强制播放与暂停状态，不能用作偏好。
 ### 伙伴和装备
 
 - 4.0.1 只在技能列表为空时初始化整张技能表。Prepare 只在已有技能时补反击，切勿提前往空表塞 886133。反击留在技艺栏，隐藏原生攻击。普通牌按阶组成 4／3／2 张牌库，通常持有 3 张，变体和印记跟随手牌位置。装「骰子」才显示全部 9 招。

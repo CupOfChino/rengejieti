@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>群攻选槽 · 维吉尔</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffcd79;--dim:#b6aaa2;--line:#4d3f39;--side:#e99182}
+body{margin:0;background:radial-gradient(ellipse at 20% 30%,#321d1d,transparent 60%),#100f12;color:#f6eada;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(960px,96%);margin:3vh auto}
+h1{font-size:clamp(22px,4vw,30px);margin:4px 0 14px;letter-spacing:.07em}
+header,.row,nav,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+a,small,.legend{font-size:13px;color:var(--dim)}
+a:hover,b{color:var(--gold)}
+button{font:inherit;cursor:pointer;border:1px solid #635249;color:#f2e2d0;background:#231f20;padding:7px 14px;border-radius:4px}
+button:hover:enabled,button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:#473021}
+button:disabled{opacity:.55;cursor:default}
+fieldset{display:flex;gap:12px;align-items:center;border:0;margin:0;padding:0}
+[hidden]{display:none!important}
+label{cursor:pointer}input{accent-color:var(--gold);vertical-align:middle}
+section{margin:14px 0;padding:16px;border:1px solid var(--line);background:#161417e6;border-radius:7px}
+#hint{margin:8px 0;color:#d0c4bd}
+#stage{position:relative;display:grid;grid-template-columns:32% 43%;justify-content:space-between;align-items:center;min-height:310px;padding:10px 0}
+#origin,.unit{background:#221d20;border:1px solid #554641;padding:12px;border-radius:5px;position:relative;z-index:1}
+#origin{border-left:3px solid #cf544b}
+#origin strong,#origin small,.name small{display:block}
+#origin strong{font-size:clamp(16px,2vw,21px);margin:6px 0}
+#roster{display:grid;gap:8px}
+.unit{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:9px 10px;flex-wrap:wrap}
+.unit.main{border-color:var(--gold);background:#30251c}
+.unit.side{border-color:#a56056}
+.side .name small{color:var(--side)}
+.main .name small{color:var(--gold)}
+.actions{display:grid;gap:5px}
+.actions:not(:empty){order:-1}
+.unit.main .actions button[aria-pressed=true]{opacity:1}
+.actions button{font-size:14px;padding:5px 8px}
+svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.legend i{display:inline-block;width:40px;border-top:3px solid var(--gold)}
+.legend i+i,.legend i.sub{border-top:2px dashed var(--side)}
+#outcome{border-top:1px solid var(--line);padding-top:14px}
+#result{margin:8px 0 0}
+#why{color:#c5b7b1;margin:6px 0 0}
+@media(max-width:620px){body{font-size:14px}section{padding:10px}nav{gap:6px}button{padding:6px 9px}#stage{grid-template-columns:33% 49%}#origin,.unit{padding:7px}.actions button{font-size:13px;padding:4px 6px}.name{width:100%}}
+</style>
+<main>
+<header><small>维吉尔　/　战斗规则演示</small><a href="决胜对拼.html#heart">查看决胜承伤试算 ↗</a></header>
+<h1>群攻由谁接招？</h1>
+<nav aria-label="场景">
+<button data-scene="road">维导群攻</button><button data-scene="heart">锁定葬礼</button>
+<button data-scene="cut">拉走截除</button><button data-scene="area">无主目标</button>
+</nav>
+<section>
+<div class="row">
+<fieldset><label><input type="checkbox" id="clash" checked> 开启拼点</label><small id="mode"></small></fieldset>
+<button id="undo">撤销选定</button>
+</div>
+<p id="hint"></p>
+<div id="stage">
+<svg aria-hidden="true"><defs>
+<marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path fill="#ffcd79" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="tail" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#e99182" d="M0 0L10 5L0 10Z"/></marker>
+</defs><g id="lines"></g></svg>
+<div id="origin"></div><div id="roster"></div>
+</div>
+<div class="row"><div class="legend"><i></i>主目标 / 接招者 <i class="sub"></i>副目标 / 范围</div><small id="count"></small></div>
+</section>
+<div id="outcome" aria-live="polite">
+<fieldset id="verdict"><b>假设拼点结果</b>
+<label><input type="radio" name="winner" id="block" checked> 接招方赢</label>
+<label><input type="radio" name="winner" id="pass"> 群攻方赢</label></fieldset>
+<label id="exception" hidden><input type="checkbox" id="onlyMain"> 假设技能另写了「被摧毁后仅攻击主目标」（两招原设均无此条）</label>
+<p id="result"></p><p id="why"></p>
+</div>
+</main>
+<script src="生死局拼点.js"></script>
+<script>
+// 确认时一次性排定。同速只在同一速度组内抽取，重绘不重抽。
+function selectTargets(roles,cap,primary,rng=Math.random){
+ const pool=roles.map((_,i)=>i).filter(i=>i!==primary);
+ const chosen=[primary];
+ while(pool.length&&chosen.length<cap){
+  const slow=Math.min(...pool.map(i=>roles[i].speed));
+  const tied=pool.filter(i=>roles[i].speed===slow);
+  const next=tied.length===1?tied[0]:tied[Math.floor(rng()*tied.length)];
+  chosen.push(next);
+  pool.splice(pool.indexOf(next),1);
+ }
+ return chosen;
+}
+function fastest(roles,ready){
+ return ready.reduce((best,i)=>best<0||roles[i].speed>roles[best].speed?i:best,-1);
+}
+function affected(ids,receiver,remains,broken=false,onlyMain=false){
+ if(!remains)return [];
+ return onlyMain&&broken&&receiver>=0?[receiver]:ids;
+}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const scenes=[...document.querySelectorAll('[data-scene]')];
+const foes=['敌人甲','敌人乙','敌人丙','敌人丁'].map((name,i)=>({name,speed:[6,2,4,4][i]}));
+const team=['维导','调查员甲','调查员乙','伙伴'].map((name,i)=>({name,speed:[6,8,4,2][i]}));
+let scene,roles,cap,ids,primary,ready,slot,receiver;
+function reset(next=scene){
+ scene=next;
+ $('onlyMain').checked=false;
+ const boss=scene==='heart'||scene==='cut';
+ $('clash').disabled=boss;
+ if(boss)$('clash').checked=true;
+ roles=boss?team:foes;
+ cap=boss?7:scene==='area'?roles.length:Battle945.moves[3][5];
+ ready=scene==='area'?[1,0]:[];slot=0;primary=-1;ids=[];
+ if(boss)pick(0,scene==='heart'?3:1);
+ else {
+  if(scene==='area')ids=roles.map((_,i)=>i);
+  render();
+ }
+}
+function pick(i,s){
+ if(primary!==i)ids=selectTargets(roles,cap,i);
+ primary=i;slot=s;render();
+}
+function render(){
+ const on=$('clash').checked,heart=scene==='heart',cut=scene==='cut',area=scene==='area';
+ const name=heart?'瞄准心脏':cut?'皇帝的截除':area?'全体攻击':Battle945.moves[3][0];
+ receiver=!on?-1:area?fastest(roles,ready):slot?primary:-1;
+ scenes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===scene)));
+ $('mode').textContent=heart||cut?'生死局固定开启':on?'按行动槽配对':'按角色各自结算';
+ $('undo').disabled=heart||(area?!on:cut?primary===0:primary<0);
+ $('undo').textContent=area||cut?'恢复初始分配':'撤销选定';
+ $('hint').textContent=heart?'「瞄准心脏」无法改变拼点目标。调查员甲更快，也无法替维导接下决胜。':
+  cut?'点击行动槽抢主目标，再点一次撤回。速度须高于皇帝，多人争抢时最快者优先，同速先选者优先。':
+  area?on?'点击右侧切换哪些行动指向这招。只有能接招的槽参与比速。':'沿用全体攻击范围，所有目标独立判定。':
+  on?'点一个行动槽确认主目标。Ⅰ 可对拼，Ⅱ 正在做其他事。其余名额优先给慢速敌人，同速随机。':
+  '点一个角色确认主目标。其余名额优先给慢速敌人，同速随机。';
+ $('origin').innerHTML='<small>'+(heart||cut?'蜚蠊皇帝 · 速度 2':area?'普通范围技能':'维导')+'</small><strong>'+name+'</strong><small>攻击容量 '+cap+'</small>';
+ $('roster').replaceChildren();
+ roles.forEach(({name,speed},i)=>{
+  const main=i===primary||i===receiver,hit=ids.includes(i);
+  const row=document.createElement('div');row.id='r'+i;
+  row.className='unit '+(main?'main':hit?'side':'');
+  row.innerHTML='<div class="name">'+name+'<small>速度 '+speed+(main?area?' · 接招':' · 主目标':hit?area?' · 范围':' · 副目标':'')+'</small></div>';
+  const actions=document.createElement('div');actions.className='actions';
+  function button(label,selected,fn){
+   const b=document.createElement('button');b.textContent=label;b.disabled=!fn;
+   b.setAttribute('aria-pressed',String(selected));
+   b.setAttribute('aria-label',name+' '+label);
+   if(fn)b.onclick=fn;actions.append(b);
+  }
+  if(heart){if(i===0)button('Ⅲ 葬礼 · 锁定',true)}
+  else if(cut){
+   if(!i)button('原主目标',main);
+   else if(speed<=2)button('速度不足',false);
+   else button(ready.includes(i)?'撤回接招':'Ⅰ 接招',ready.includes(i),()=>{
+    ready=ready.includes(i)?ready.filter(j=>j!==i):[...ready,i];
+    pick(ready.length?fastest(roles,ready):0,1);
+   });
+  }else if(area){
+   if(on)button(ready.includes(i)?'已指向':'未指向',ready.includes(i),()=>{
+    ready=ready.includes(i)?ready.filter(j=>j!==i):[...ready,i];render();
+   });
+  }else if(on){
+   button('Ⅰ 对拼',main&&slot===1,()=>pick(i,1));
+   button('Ⅱ 其他',main&&slot===0,()=>pick(i,0));
+  }else button('选中',main,()=>pick(i,0));
+  row.append(actions);$('roster').append(row);
+ });
+ $('count').textContent='已选 '+ids.length+' / '+cap+' 人';
+ $('verdict').hidden=receiver<0;
+ const block=receiver>=0&&$('block').checked;
+ const remains=!block||heart||cut;
+ $('exception').hidden=!(block&&remains);
+ const hit=affected(ids,receiver,remains,block,$('onlyMain').checked);
+ const names=hit.map(i=>roles[i].name).join('、');
+ $('result').innerHTML=!ids.length?'等待选择主目标。':(receiver<0?on?'无人接招，单方攻击。':'常规战斗。':
+  '<b>'+roles[receiver].name+'</b> 接招，'+(block?'拼点获胜。':'拼点失败。'))+
+  (hit.length?'进入命中结算的有 '+names+'。':'这次群攻没有命中目标。');
+ $('why').textContent=block&&remains&&$('onlyMain').checked?'仅因勾选了技能特例，本次追击才限于主目标。':
+  heart?block?'皇帝拼输后仍以四枚红币攻击全范围，伤害降低 80%。已碎的硬币不破盾，也不追加真伤。':'四段逐人结算，只有未碎的红币命中才追加真伤。':
+  cut?'克制加成只读取接招者的红币。截除拼输后仍以绿币攻击全范围，伤害降低 80%。':
+  !on?'各自判定闪避。一人闪避成功不会替其他人挡下这次攻击。':
+  area?'同速时先确认者接招。其余人的行动槽仍可正常出手。':
+  '副目标不会额外消耗行动槽。改变拼点结果不会重新抽选。';
+ draw();
+}
+function draw(){
+ const stage=$('stage').getBoundingClientRect(),from=$('origin').getBoundingClientRect();
+ const x=from.right-stage.left,y=from.top+from.height/2-stage.top;
+ $('lines').innerHTML=ids.map(i=>{
+  const main=i===primary||i===receiver,row=$('r'+i);
+  const button=main&&$('clash').checked&&row.querySelector('button[aria-pressed=true]');
+  const to=(button||row).getBoundingClientRect();
+  const a=to.left-stage.left-2,b=to.top+to.height/2-stage.top,m=(x+a)/2;
+  return '<path d="M'+x+' '+y+' C'+m+' '+y+' '+m+' '+b+' '+a+' '+b+'" fill="none" '+(main?
+   'stroke="#ffcd79" stroke-width="3" marker-end="url(#tip)"':'stroke="#e99182" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#tail)"')+'/>';
+ }).reverse().join('');
+}
+scenes.forEach(b=>b.onclick=()=>reset(b.dataset.scene));
+$('undo').onclick=$('clash').onchange=()=>reset();
+$('block').onchange=$('pass').onchange=$('onlyMain').onchange=render;
+reset('road');
+new ResizeObserver(draw).observe($('stage'));
+</script>
+</html>

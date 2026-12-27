@@ -1,0 +1,220 @@
+{
+  "Data": {
+    "__type": "MOD.CharacterData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.CharacterData,Assembly-CSharp",
+      "CharacterId": 887480,
+      "UseNamePool": false,
+      "CharacterName": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "蜚蠊皇帝 · 试战",
+        "Characteristic": null
+      },
+      "CharacterNamePool": [],
+      "CharacterDes": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "拼点演练用对手",
+        "Characteristic": null
+      },
+      "CharacterIconReference": {
+        "ReferenceType": 1001,
+        "Key": "vg945_portrait"
+      },
+      "ModelPathReference": {
+        "ReferenceType": 10002,
+        "Key": "vg945_spar"
+      },
+      "RoleModeName": "vg945_spar",
+      "BattleTips": [],
+      "PresetData": {
+        "StrengthAttrs": [
+          3,
+          2
+        ],
+        "WeaknesseAttrs": [],
+        "StrengthSkills": [
+          403,
+          502,
+          102,
+          201,
+          203
+        ],
+        "WeaknesseSkills": [
+          405,
+          502,
+          501,
+          603
+        ],
+        "PositiveProfiles": [
+          7,
+          7,
+          10,
+          8,
+          9,
+          9,
+          9
+        ],
+        "NegativeProfiles": []
+      },
+      "Strength": 85,
+      "Dexterity": 85,
+      "Intelligence": 75,
+      "WillPower": 90,
+      "Constitution": 90,
+      "HP_Extra": 1982,
+      "MP_Extra": 0,
+      "DB_Extra": null,
+      "WalkSpeed": 1,
+      "Dodge_Extra": -22,
+      "Speed_Extra": 0,
+      "SV_Extra": 0,
+      "Armor": 0,
+      "AutoRecoverHp": 0,
+      "AutoRecoverMp": 0,
+      "Gold": 0,
+      "Bullets": 0,
+      "MoonLightStone": 0,
+      "Components": 0,
+      "Luck": 50,
+      "SkillSets": [
+        {
+          "Id": 101,
+          "Value": 80
+        },
+        {
+          "Id": 102,
+          "Value": 60
+        },
+        {
+          "Id": 201,
+          "Value": 80
+        },
+        {
+          "Id": 203,
+          "Value": 55
+        },
+        {
+          "Id": 301,
+          "Value": 85
+        },
+        {
+          "Id": 302,
+          "Value": 85
+        },
+        {
+          "Id": 403,
+          "Value": 55
+        },
+        {
+          "Id": 405,
+          "Value": 75
+        },
+        {
+          "Id": 501,
+          "Value": 60
+        },
+        {
+          "Id": 502,
+          "Value": 40
+        },
+        {
+          "Id": 601,
+          "Value": 40
+        },
+        {
+          "Id": 603,
+          "Value": 45
+        }
+      ],
+      "ItemBagList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemEquipmentList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemWeaponList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemBagBindList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemEquipmentBindList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemWeaponBindList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "BaseWeapon": 0,
+      "ItemPoolList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "MinItemCount": 0,
+      "MaxItemCount": 0,
+      "Magiclist": {
+        "Type": 6,
+        "Ids": []
+      },
+      "Bufflist": {
+        "Type": 5,
+        "Ids": []
+      },
+      "Specialist": {
+        "Type": 2,
+        "Ids": []
+      },
+      "CharacterSkillList": {
+        "Type": 8,
+        "Ids": [
+          887481
+        ]
+      },
+      "MonsterSkillList": {
+        "Type": 9,
+        "Ids": []
+      },
+      "Career": {
+        "Type": 0,
+        "Id": 0
+      },
+      "AlarmDistance": 3,
+      "CharacterType": 0,
+      "CharacterTags": [],
+      "CustomTags": [],
+      "BattleClueOption": null,
+      "CanControlInBattle": false,
+      "AI": {
+        "CommonActions": [
+          {
+            "IsMonster": false,
+            "IsMagic": false,
+            "IsItemUsage": false,
+            "IsThrowItem": false,
+            "Name": "皇帝的拳",
+            "Id": 887481,
+            "Priority": 0,
+            "RandomUseItem": false,
+            "ItemId": 0,
+            "ItemConfigIndex": -1,
+            "PreferData": null
+          }
+        ],
+        "FixedOrderAction": true,
+        "RandomAction": false,
+        "ReserveAfterSelect": false,
+        "Strategys": []
+      },
+      "IsTempDiscarded": false,
+      "IsMobile": false,
+      "EditorSheetKey": null
+    }
+  }
+}

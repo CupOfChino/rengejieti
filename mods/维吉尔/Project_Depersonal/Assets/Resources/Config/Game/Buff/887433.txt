@@ -1,0 +1,45 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 887433,
+      "Name": {
+        "TarKey": "vg945.Buff.887433.Name",
+        "SheetKey": "",
+        "InputText": "心——猩红视线",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "vg945.Buff.887433.Des",
+        "SheetKey": "",
+        "InputText": "速度+50，造成的伤害+50%（至多1层）。\n技能对目标施加[[buff:104]]<color=#F35D50>燃烧</color>或[[buff:103]]<color=#E76160>流血</color>时，对应状态的施加层数+1。\n<color=#BFA4EB>[战斗结束时]</color> 移除本效果。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "vg945_heart"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 1,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "InitLayer": 1,
+      "OverrideInitLayer": false,
+      "LayerCount": {
+        "Value": "1"
+      },
+      "MaxLayer": 1,
+      "Duration": 0,
+      "PlayFxInBattle": false,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": []
+    }
+  }
+}

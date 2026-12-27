@@ -75,6 +75,7 @@ namespace RienPartner
                 BinaryReader chunk;
                 ReadAhead ahead;
                 readonly byte[][] loopPng;
+                byte[] previousPng;
                 bool geometryChanged;
                 internal bool Packed=>pixels!=null;
                 internal bool Indexed=>index!=null;
@@ -112,6 +113,7 @@ namespace RienPartner
                 }
                 protected override void Dispose(bool disposing){
                     if(disposing){ahead?.Dispose();ahead=null;chunk?.Dispose();chunk=null;}
+                    previousPng=null;
                     if(pixels!=null&&Pool.Count<2)Pool.Push(pixels);
                     pixels=null;
                     base.Dispose(disposing);
@@ -169,10 +171,14 @@ namespace RienPartner
                         }
                     }
                     var png=input.ReadBytes(bytes);
+                    // 重复采样的墨尾只需继续淡出。与当前纹理的实际内容比较，跳帧时不能假定播过前一帧。
+                    if(!geometryChanged&&previousPng!=null&&previousPng.Length==png.Length&&
+                       png.AsSpan().SequenceEqual(previousPng))return;
                     if(!ImageConversion.LoadImage(tex,png,false)||
                         (tiles!=null?(tex.width!=w||tex.height!=h):tex.height*5!=tex.width*3*rows))
                         throw new InvalidDataException("分镜帧 "+frame);
                     if(cache)loopPng[frame]=png;
+                    else if(loopPng==null&&tiles!=null)previousPng=png;
                 }
                 void Assign(Texture2D tex){
                     int fullWidth=tiles!=null?width:tex.width;

@@ -1,0 +1,60 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 887413,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "vg945.Trait.887413.Localization_Name",
+        "SheetKey": "",
+        "InputText": "猩红视线",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "vg945.Trait.887413.Localization_Des",
+        "SheetKey": "",
+        "InputText": "斗殴检定获得1颗奖励骰，困难成功和大成功区间各+10。\n<color=#EE827B>[受到攻击时]</color> 敌方对自身使用技能或反击时，在首次检定前对其施加1层[[buff:97264023]]<color=#EE827B>虚弱</color>（每次行动至多1次）。\n<color=#A8E96D>[闪避成功时]</color> 以「灼热切割」反击。绽放后改用血刃反击1次（1d6＋DB），命中时固定施加1层[[buff:103]]<color=#E76160>流血</color>。两种反击造成的伤害均-50%。\n<color=#55D8EF>[回合结束时]</color> 对生命值不低于上限50%的敌人，下回合施加3层[[buff:97264008]]<color=#8CD6EB>束缚</color>。",
+        "Characteristic": null
+      },
+      "BuffsLink": [
+        97264023,
+        103,
+        97264008
+      ],
+      "Terms": [],
+      "CreateEvent": {
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "Inherent": [
+          {
+            "__type": "MOD.TraitEvent.ChangeRoleValueDataOption,Assembly-CSharp",
+            "TargetType": 1,
+            "Datas": [
+              {
+                "IsTrackSource": true,
+                "ExDiceData": {
+                  "ExploreSkill": {
+                    "Type": 101,
+                    "ChangeAll": false,
+                    "IsTemp": false,
+                    "Value": 1
+                  }
+                }
+              }
+            ],
+            "IsRemove": false
+          }
+        ],
+        "Triggers": []
+      },
+      "WakeEvent": null
+    }
+  }
+}

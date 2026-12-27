@@ -16,6 +16,8 @@ internal static class BuildCallSites
     const string Hooks = "BusCombat.Gameplay.CallSites";
     const string DamageStep = "System.Void CoreHelper/<CalculationDamage>d__478::MoveNext()";
     const string DamageStep88 = "System.Void CoreHelper/<CalculationDamage>d__479::MoveNext()";
+    const string DamageStep391 = "System.Void CoreHelper/<CalculationDamage>d__483::MoveNext()";
+    const string DamageStep510 = "System.Void CoreHelper/<CalculationDamage>d__485::MoveNext()";
     const string DamageStep369 = "System.Void CoreHelper/<CalculationDamage>d__482::MoveNext()";
     const string DamageStep292 = "System.Void CoreHelper/<CalculationDamage>d__481::MoveNext()";
     const string DamageStep154 = "System.Void CoreHelper/<CalculationDamage>d__480::MoveNext()";
@@ -110,13 +112,15 @@ internal static class BuildCallSites
     static IEnumerable<string> DynamicRows(ModuleDefinition module, List<string> skipped)
     {
         // 只有同一批已验证的两个筛选谓词可以成对登记。下方还会检查筛选条件。
-        var index = module.Name != Runtime ? null : new[] { "341", "340", "338", "337" }.Single(i =>
+        var index = module.Name != Runtime ? null : new[] { "351", "350", "341", "340", "338", "337" }.Single(i =>
             module.GetType("RoleData/<>c")?.Methods.Any(m =>
                 m.FullName == $"System.Boolean RoleData/<>c::<CheckCrazyTraitState>b__{i}_0(MOD_Dynamic_Trait)") == true);
         foreach (string expected in Extra[module.Name])
         {
             // 编译器为状态机生成的编号会随热更改变，仍须核对完整 MoveNext 签名与两个角色字段。
             string signature = expected != DamageStep ? expected
+                : module.GetType("CoreHelper/<CalculationDamage>d__485") != null ? DamageStep510
+                : module.GetType("CoreHelper/<CalculationDamage>d__483") != null ? DamageStep391
                 : module.GetType("CoreHelper/<CalculationDamage>d__482") != null ? DamageStep369
                 : module.GetType("CoreHelper/<CalculationDamage>d__481") != null ? DamageStep292
                 : module.GetType("CoreHelper/<CalculationDamage>d__480") != null ? DamageStep154
@@ -162,6 +166,8 @@ internal static class BuildCallSites
         resolver.Include(args[0]);
         Directory.CreateDirectory(modOutput);
         skipped.Clear();
+        // 模组之间的声明式补丁也来自本批清单。没有订阅该模块时，不添加它专用的调用点。
+        var declared = File.ReadLines(args[1]).ToLookup(row => row.Split('\t')[0], StringComparer.Ordinal);
         foreach (string name in Extra.Keys.Where(n => n != Runtime))
         {
             string path = Path.Combine(mods, name);
@@ -171,11 +177,29 @@ internal static class BuildCallSites
                     skipped.Add(name + "\t\t\t\t\t\t\t" + signature + "\t缺少游戏侧产物");
                 continue;
             }
-            WriteCopy(resolver, path, name, Array.Empty<string>(), modOutput, skipped);
+            WriteCopy(resolver, path, name, declared[name], modOutput, skipped);
         }
         Report(Path.Combine(modOutput, "skipped.tsv"), skipped);
         if (skipped.Count != 0) Console.WriteLine($"未接入模组目标 {skipped.Count}，详见 {modOutput}/skipped.tsv");
         return 0;
+    }
+
+    // 接口库与游戏侧模组的条件编译不同。仅为模组声明按完整签名取得本批编号，
+    // 其余各列留给 WriteCopy 逐一验证。游戏运行库始终保留原编号校验。
+    static IEnumerable<string> BindModRows(ModuleDefinition module, IEnumerable<string> rows)
+    {
+        foreach (var row in rows)
+        {
+            var c = row.Split('\t');
+            if (c.Length != 8 || !int.TryParse(c[6], NumberStyles.None, CultureInfo.InvariantCulture, out int token) ||
+                (token >> 24) != 6 || (token & 0xffffff) == 0)
+                throw new InvalidDataException("无效的模组回调声明 " + row);
+            var target = module.GetTypes().Where(t => t.Namespace == c[1] && t.Name == c[2])
+                .SelectMany(t => t.Methods).SingleOrDefault(m => m.FullName == c[7]);
+            if (target == null) throw new InvalidDataException("未匹配模组回调签名 " + row);
+            c[6] = target.MetadataToken.ToInt32().ToString(CultureInfo.InvariantCulture);
+            yield return string.Join("\t", c);
+        }
     }
 
     static void WriteCopy(GameResolver resolver, string input, string name, IEnumerable<string> rows,
@@ -191,7 +215,10 @@ internal static class BuildCallSites
             (!game && !module.AssemblyReferences.Any(x => x.Name == "BusCombat.GameEvents")))
             throw new InvalidDataException("只接受未添加测试回调的游戏或游戏侧模组程序集 " + name);
         var selected = new Dictionary<int, (MethodDefinition Method, string Row)>();
-        foreach (var row in rows.Concat(DynamicRows(module, skipped)))
+        // 在本批编号下只合并与既有动态登记完全相同的行。
+        if (!game) rows = BindModRows(module, rows).ToArray();
+        var dynamicRows = DynamicRows(module, skipped);
+        foreach (var row in rows.Concat(game ? dynamicRows : dynamicRows.Except(rows, StringComparer.Ordinal)))
         {
             var c = row.Split('\t');
             if (c[0] != name) continue;
@@ -277,7 +304,7 @@ internal static class BuildCallSites
             m.CallingConvention != MethodCallingConvention.Default) return "无普通托管方法体";
         if (m.HasGenericParameters || m.DeclaringType.HasGenericParameters)
             return "泛型或值类型声明";
-        if (m.DeclaringType.IsValueType && (m.Module.Name != Runtime || (m.FullName != DamageStep && m.FullName != DamageStep88 && m.FullName != DamageStep154 && m.FullName != DamageStep292 && m.FullName != DamageStep369) ||
+        if (m.DeclaringType.IsValueType && (m.Module.Name != Runtime || (m.FullName != DamageStep && m.FullName != DamageStep88 && m.FullName != DamageStep154 && m.FullName != DamageStep292 && m.FullName != DamageStep369 && m.FullName != DamageStep391 && m.FullName != DamageStep510) ||
             m.IsStatic || !new[] { "source", "target" }.All(name => m.DeclaringType.Fields.Any(f =>
                 !f.IsStatic && f.Name == name && f.FieldType.FullName == "Game.BattleRole"))))
             return "不支持此值类型或伤害结算字段已变化";

@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "bus97264.Buff.97264018.Des",
         "SheetKey": "",
-        "InputText": "每层使本次技能对抗获得1颗奖励骰、武器伤害骰+1。技能结束时移除。",
+        "InputText": "至多3层。每层使本次技能对抗获得1颗奖励骰，每段武器伤害骰点数+1。技能结束时移除。",
         "Characteristic": null
       },
       "IconPathReference": {

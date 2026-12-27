@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自定义心 · 原版心光试演</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--gold:#edc483;--line:#383637;--soft:#b3afa7}
+body{margin:0;background:#121317;color:#f5eee0;font:14px/1.55 "Microsoft YaHei UI",sans-serif}
+main{max-width:1160px;margin:auto;padding:clamp(10px,2.3vw,32px)}
+header,.row,.tools,.time,footer{display:flex;align-items:center;gap:12px}
+header{margin-bottom:18px}header div{flex:1}
+h1{margin:0;font:600 27px "SimSun",serif;letter-spacing:.09em}header small{color:var(--gold);font:11px monospace;letter-spacing:.19em}
+svg{width:39px;fill:none;stroke:var(--gold);stroke-width:1.4}
+button,select{font:inherit;background:#222327;border:1px solid #464447;color:inherit;border-radius:6px;padding:7px 12px;cursor:pointer}
+button:hover,select:hover{border-color:#ccad76}a{color:var(--gold);text-underline-offset:5px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
+article,aside{min-width:0;background:#1b1c20;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+article{display:flex;flex-direction:column}.screen{position:relative;flex:1;display:flex;align-items:center;justify-content:center;background:#090a0b}
+#stage{display:block;width:100%;cursor:pointer}
+#status,.tag{position:absolute;color:#f4ddae;pointer-events:none;background:#141414d9;border-radius:5px;padding:4px 9px;font-size:12px}
+.tag{top:14px;left:14px}#status:empty{display:none}
+.transport{padding:14px 17px;border-top:1px solid var(--line)}
+input{accent-color:var(--gold);cursor:pointer}
+.time input{min-width:30px;flex:1}.time{font:13px Consolas,monospace;color:var(--gold);margin-bottom:12px}
+.tools{gap:7px;flex-wrap:wrap}.tools label{margin-left:auto;color:var(--soft)}
+#play{background:var(--gold);color:#211e1a;border-color:transparent;font-weight:bold;min-width:67px}
+aside{padding:2px 18px}.group{padding:14px 0;border-bottom:1px solid var(--line)}.group:last-child{border:0}
+.row{justify-content:space-between;margin-bottom:9px}.row:last-child{margin-bottom:0}
+.row select{min-width:154px}h2{font-weight:500;font-size:13px;color:var(--gold);letter-spacing:.12em;margin:0 0 10px}
+.row label{display:flex;gap:6px;align-items:center;cursor:pointer}.row small,footer{color:var(--soft);font-size:12px}
+.sliders label{display:grid;grid-template-columns:45px 1fr 42px;gap:6px;align-items:center;margin:6px 0}
+.sliders input{width:100%;min-width:0}.sliders output{text-align:right;font:13px Consolas,monospace}
+#reset{font-size:12px;padding:3px 9px}.lens{display:flex;align-items:center;gap:14px;color:var(--soft);font-size:12px}
+#detail{width:94px;height:94px;border:1px solid #635644;border-radius:7px;image-rendering:pixelated}
+.lens b{color:#ffe0a8;font-size:14px;display:block;margin-bottom:4px;font-weight:500}
+footer{margin:15px 0 0;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:860px){.layout{grid-template-columns:1fr}header a{font-size:12px}aside{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}}
+@media(max-width:600px){aside{display:block}.tools label{margin:0}header a{display:none}h1{font-size:21px}header small{font-size:9px}.time{font-size:12px}.tools{font-size:12px}button,select{padding:6px 9px}}
+</style>
+<main>
+ <header><svg viewBox="0 0 40 48"><path d="M20 1Q23 17 38 22Q22 26 20 47Q17 27 2 22Q17 19 20 1ZM20 12L25 22L20 32L15 22Z"/></svg>
+ <div><small>SHIN &nbsp; / &nbsp; 30 FPS &nbsp; · &nbsp; 180 FRAMES</small><h1>自定义心 · 原版心光</h1></div>
+ <a href="file:///E:/lim/战斗特效试点/Shin/原版提取/Unity实测/index.html" target="_blank" rel="noopener">原版采样对照 ↗</a></header>
+ <div class="layout">
+  <article>
+   <div class="screen"><canvas width="760" height="540" id="stage" title="单击播放或暂停"></canvas><span class="tag" id="tag"></span><span id="status">正在读取本机双层帧…</span></div>
+   <div class="transport">
+    <div class="time"><span id="number">0000</span><input id="seek" aria-label="原版帧号" type="range" min="0" max="179" value="0"><span id="time">0.00 / 6.00 s</span></div>
+    <div class="tools">
+     <button id="play">暂停</button><button id="restart">重播</button>
+     <button id="prev" title="上一帧">◀</button><button id="next" title="下一帧">▶</button>
+     <select id="speed" aria-label="速度"><option value="1">1 ×</option><option value=".5">0.5 ×</option><option value=".25">0.25 ×</option></select>
+     <label title="最后 10 帧平滑过渡到中段，取消勾选可查看原始 180 帧"><input type="checkbox" id="loop" checked> 持续心光</label>
+    </div>
+   </div>
+  </article>
+  <aside>
+   <div class="group">
+    <div class="row"><label for="role">调查员</label><select id="role"><option value="rien">里恩</option><option value="val">瓦伦希娜</option></select></div>
+    <div class="row"><label for="scene">背景</label><select id="scene"><option value="roof">屋顶</option><option value="black">纯黑</option><option value="light">亮灰</option><option value="grid">透明棋盘</option></select></div>
+    <div class="row"><label for="mode">心焰</label><select id="mode"><option value="hdr">原生 · 浮点高光</option><option value="png">透明 PNG 模拟</option><option value="old">现用 · 旧版心焰</option></select></div>
+   </div>
+   <div class="group">
+    <h2>遮挡顺序</h2>
+    <div class="row"><label><input type="checkbox" id="front" checked>前景微粒</label><small>＋2</small></div>
+    <div class="row"><label><input type="checkbox" id="body" checked>角色待机</label><small>0</small></div>
+    <div class="row"><label><input type="checkbox" id="back" checked>身后底光</label><small>−1</small></div>
+   </div>
+   <div class="group sliders">
+    <div class="row"><h2 style="margin:0">心外观参数</h2><button id="reset">恢复默认</button></div>
+    <label>水平<input id="x" type="range" min="-.40" max=".40" step=".01" value="0"><output></output></label>
+    <label>垂直<input id="y" type="range" min="-.40" max=".40" step=".01" value="0"><output></output></label>
+    <label>宽度<input id="sx" type="range" min=".10" max=".62" step=".01" value=".30"><output></output></label>
+    <label>高度<input id="sy" type="range" min=".10" max=".62" step=".01" value=".30"><output></output></label>
+   </div>
+   <div class="group lens"><canvas id="detail" width="34" height="34"></canvas>
+    <div><b id="detailTitle">微粒放大</b><span id="info"></span><br><button id="focus" title="恢复默认位置和缩放并停在 0084 帧" style="margin-top:6px;font-size:12px;padding:3px 9px">查看遮挡帧</button></div>
+   </div>
+  </aside>
+ </div>
+ <footer><span>空格播放或暂停　← → 逐帧　·　取消「持续心光」可重看完整起势</span><span>本机试演　/　不写入角色配置</span></footer>
+</main>
+<script src="本机数据.js"></script>
+<script src="preview.js"></script>
+</html>

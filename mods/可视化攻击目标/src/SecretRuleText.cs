@@ -11,16 +11,16 @@ namespace AttackTargetVisualizer
             ("剑痕", "Blade Mark", "85CCFF", ZangHua.MarkBuffId),
             ("荆棘", "Thorns", "F4A07F", JingJi.ThornBuffId),
             ("目标锁定", "Target Lock", "F4A07F", JingJi.TargetLockBuffId),
-            ("束缚", "Bind", "8DD9E7", JingJi.ShufuBuffId),
+            ("束缚", "Bind", "8CD6EB", JingJi.ShufuBuffId),
             ("百合未谢", "The Lily Unwithered", "AEE9D0", SecretIds.UndyingBuff),
             ("伤害免疫", "Damage Immunity", "AEE9D0", SecretIds.DamageImmuneBuff),
             ("百合花芳香", "Lily Aroma", "AEE9D0", SecretIds.LilyAromaBuff),
             ("花香", "Floral Scent", "D5A8FF", SecretIds.FlowerScentBuff),
-            ("流血", "Bleed", "FF818C", ZangHua.BleedBuffId),
+            ("流血", "Bleed", "E76160", ZangHua.BleedBuffId),
             ("中毒", "Poison", "9CDA71", 102),
-            ("燃烧", "Burn", "FF9F62", 104),
+            ("燃烧", "Burn", "F35D50", 104),
             ("骨折", "Fracture", "DCB5A1", 105),
-            ("昏迷", "Coma", "A3B8ED", 101),
+            ("昏迷", "Coma", "D196C7", 101),
             ("混乱", "Confusion", "CE93EC", 108),
             ("恐惧", "Fear", "F1AECD", 128),
             ("弱点暴露", "Exposed Weakness", "FFCB81", SecretIds.VanillaWeakPointBuff),
@@ -33,15 +33,21 @@ namespace AttackTargetVisualizer
             ("粉尘爆炸", "Dust Explosion", "AEE9D0", 0),
             ("戒中法术", "Ring Spells", "AEE9D0", 0),
             ("花环守护", "Wreath's Protection", "AEE9D0", 0),
-            ("战斗开始时", "Battle Start", "55C7D8", 0),
-            ("回合开始时", "Turn Start", "55C7D8", 0),
-            ("回合结束时", "Turn End", "55C7D8", 0),
-            ("行动轮开始时", "Action Round Start", "55C7D8", 0),
-            ("下个行动轮开始时", "Next Action Round Start", "55C7D8", 0),
-            ("攻击前", "Before Attacking", "55C7D8", 0),
-            ("施法后", "After Casting", "55C7D8", 0),
-            ("命中时", "On Hit", "9DD860", 0),
-            ("击杀时", "On Kill", "9DD860", 0),
+            ("装备时", "While Equipped", "55D8EF", 0),
+            ("受到近战攻击后", "After a Melee Attack", "EE827B", 0),
+            ("生命值减少时", "On HP Loss", "EE827B", 0),
+            ("解除负面状态时", "On Debuff Removal", "55D8EF", 0),
+            ("层数减少时", "On Stack Loss", "55D8EF", 0),
+            ("进出副本时", "Entering or Leaving a Module", "BFA4EB", 0),
+            ("战斗开始时", "Battle Start", "55D8EF", 0),
+            ("回合开始时", "Turn Start", "55D8EF", 0),
+            ("回合结束时", "Turn End", "55D8EF", 0),
+            ("行动轮开始时", "Action Round Start", "55D8EF", 0),
+            ("下个行动轮开始时", "Next Action Round Start", "55D8EF", 0),
+            ("攻击前", "Before Attacking", "FFA15E", 0),
+            ("施法后", "After Casting", "A8E96D", 0),
+            ("命中时", "On Hit", "A8E96D", 0),
+            ("击杀时", "On Kill", "A8E96D", 0),
         };
 
         private static readonly Regex Token = new Regex(@"【(?<word>[^】]+)】|\[(?<word>[^\]]+)\]", RegexOptions.Compiled);
@@ -81,14 +87,13 @@ namespace AttackTargetVisualizer
         }
 
         private const string BladeMark =
-            "每层使受到的伤害+2%、闪避与运动各-5。每2层护甲-1。\n" +
-            "受到一套完整的近战攻击后，受到（层数+1）÷3点固定法术伤害，向下取整，可被法术减免。\n" +
-            "【回合结束时】 层数向下减半，失去的层数转为等量【流血】。\n上限10层，不可驱散。";
+            "每层使受到的伤害+2%，闪避、运动各-5。每2层使护甲-1。至多10层，不可驱散。\n" +
+            "[受到近战攻击后] 2～4层受到1点固定法术伤害，5～7层受到2点，8层及以上受到3点。整次攻击仅触发1次，可被法术减免。\n" +
+            "[回合结束时] 层数减半（向下取整），失去的层数转为等量【流血】。";
         private const string BladeMarkEn =
-            "Per stack: damage taken +2%, Dodge and Athletics -5. Armor -1 per 2 stacks.\n" +
-            "After a full melee attack, take (stacks + 1) ÷ 3 flat spell damage, rounded down and subject to spell damage reduction.\n" +
-            "[Turn End] Halve stacks, rounding down, and gain [Bleed] equal to the stacks lost.\nMax 10 stacks. Cannot be dispelled.";
-
+            "Damage taken +2%, Dodge and Athletics -5 per stack. Armor -1 per 2 stacks. Up to 10 stacks. Cannot be dispelled.\n" +
+            "[After a Melee Attack] Once per full attack, take 1 flat spell damage at 2–4 stacks, 2 at 5–7, or 3 at 8 or more. Spell damage reduction applies.\n" +
+            "[Turn End] Halve stacks (round down) and gain 1 stack of [Bleed] per stack lost.";
         private const string Aroma =
             "【行动轮开始时】 不足5层时，每满2层失去1点生命。达到5层时，移除此效果，" +
             "失去「层数×1%最大生命值＋层数」点生命。\n" +
@@ -98,21 +103,27 @@ namespace AttackTargetVisualizer
             "Taking fire damage triggers [Dust Explosion] and clears the stacks. Each unit on the same side takes 2 explosion damage per stack.";
 
         private const string Scent =
-            "解除负面状态时获得，取被解除状态的层数（至少1层，至多5层，无上限的状态按5层算）。\n" +
-            "每层使意志检定成功区间+5。生命减少时消耗1层，战斗或探索回合结束时层数向下减半。\n" +
-            "每次因上述效果减少层数，回复生命与精神各1点。进出副本时清空。";
+            "每层使意志检定成功区间+5。至多5层。\n" +
+            "[解除负面状态时] 「百合花环」每解除1层负面状态，获得1层花香（每次至少1层）。解除无层数上限的状态时，直接获得5层。\n" +
+            "[生命值减少时] 消耗1层。\n" +
+            "[回合结束时] 战斗或探索中，层数减半（向下取整）。\n" +
+            "[层数减少时] 以上两种效果每次使层数减少时，恢复1点生命值与1点精神值。\n" +
+            "[进出副本时] 移除全部层数。";
         private const string ScentEn =
-            "When a debuff is removed, gain its stack count (at least 1, at most 5, or 5 for uncapped effects).\n" +
-            "Willpower check success range +5 per stack. Lose 1 stack when HP decreases, and halve stacks at the end of a battle or exploration turn, rounding down.\n" +
-            "Recover 1 HP and 1 Sanity each time either effect reduces stacks. Clear upon entering or leaving a module.";
+            "Willpower check success range +5 per stack. Up to 5 stacks.\n" +
+            "[On Debuff Removal] Gain 1 stack per debuff stack removed by the Lily Wreath (at least 1). Removing an uncapped debuff grants 5 stacks.\n" +
+            "[On HP Loss] Spend 1 stack.\n" +
+            "[Turn End] In combat or exploration, halve stacks (round down).\n" +
+            "[On Stack Loss] Recover 1 HP and 1 Sanity each time either effect removes stacks.\n" +
+            "[Entering or Leaving a Module] Clear all stacks.";
 
         private static readonly (int Id, string Chinese, string English, string Text, string TextEn)[] BuffTexts =
         {
             (ZangHua.MarkBuffId, "剑痕", "Blade Mark", BladeMark, BladeMarkEn),
             (SecretIds.LilyAromaBuff, "百合花芳香", "Lily Aroma", "一朵百合的香气。\n" + Aroma, "The fragrance of a lily.\n" + AromaEn),
-            (SecretIds.FlowerScentBuff, "花香", "Floral Scent", "沾在身上的花香。\n" + Scent, "The scent of flowers lingers.\n" + ScentEn),
+            (SecretIds.FlowerScentBuff, "花香", "Floral Scent", Scent + "\n\n<color=#B48559><i>沾在身上的花香。</i></color>", ScentEn + "\n\n<color=#B48559><i>The scent of flowers lingers.</i></color>"),
             (JingJi.ShufuBuffId, "束缚", "Bind",
-                "每层速度-10，不会令速度低于10。\n【回合结束时】 清除全部层数。",
+                "每层使速度-10，速度不会因此低于10。\n[回合结束时] 移除全部层数。",
                 "Speed -10 per stack, to a minimum of 10.\n[Turn End] Clear all stacks."),
             (JingJi.ThornBuffId, "荆棘", "Thorns",
                 "缠上伤口的尖刺无声收紧，越是挣扎，扎得越深。\n【行动轮开始时】 移除此效果，并对自身施加等量【束缚】。",
@@ -134,37 +145,45 @@ namespace AttackTargetVisualizer
                 "Automatically obtained and equipped upon entering a module. Cannot be removed.\nMax MP +8.\n[Turn Start] Recover 2 MP.\n[After Casting] Deal additional spell damage equal to the MP spent to all enemies. See [Ring Spells]."),
             (880005, "进入副本自动获得并装备，装备后无法卸下。\n体质+10、意志+10。\n【花环守护】压制指定负面状态的效果，每轮开始解除1项并获得【花香】。",
                 "Automatically obtained and equipped upon entering a module. Cannot be removed.\nConstitution +10, Willpower +10.\n[Wreath's Protection] suppresses certain debuffs. At round start, remove one and gain [Floral Scent]."),
-            (880006, "【命中时】 斗殴命中后触发【三段刺击】，以隐藏敏捷检定决定是否施加【荆棘】。\n装备时，敏捷+5、斗殴+5、速度+20。见【持握·荆棘】。",
-                "[On Hit] A successful Brawl attack triggers [Triple Thrust]. A hidden Dexterity check determines whether it applies [Thorns].\nWhile equipped: Dexterity +5, Brawl +5, Speed +20. See [Grip: Thorns]."),
+            (880006, "[装备时] 敏捷+5、斗殴+5、速度+20。持握效果见【持握·荆棘】。\n" +
+                "[命中时] 斗殴命中后发动【三段刺击】。敏捷检定成功时，施加【荆棘】。",
+                "[While Equipped] Dexterity +5, Brawl +5, Speed +20. See [Grip: Thorns].\n" +
+                "[On Hit] A Brawl hit triggers [Triple Thrust]. Pass a Dexterity check to apply [Thorns]."),
         };
 
         private static readonly (int Id, string NameEn, string Chinese, string English)[] TermTexts =
         {
             (880001, "Blade Mark", BladeMark, BladeMarkEn),
             (880002, "First Strike",
-                "【战斗开始时】 副手持荆棘（含双手）才获得资格。失去条件则本场失效，中途换上也不补发。\n" +
-                "每个行动轮先随机给1名敌人施加【目标锁定】，回合开始时对其打1次。此击无需检定、无法闪避（按普通成功）。\n" +
-                "只结算武器基础伤害及护甲、减伤和易伤等。命中仍以隐藏敏捷检定决定是否施加【荆棘】。\n" +
-                "标记在回合结束、目标死亡或战斗结束时解除。",
-                "[Battle Start] Requires Thorns in the off hand, including a two-handed grip. Losing the grip ends eligibility for this battle.\n" +
-                "Each action round, apply [Target Lock] to one random enemy and attack them once at turn start. The attack counts as a regular success and cannot be dodged.\n" +
-                "Only base weapon damage and modifiers such as armor, reduction, and vulnerability apply. A hidden Dexterity check can still apply [Thorns].\n" +
-                "The mark is removed at turn end, on the target's death, or at battle end."),
+                "[战斗开始时] 副手或双手持有「荆棘」时获得先发。改为仅主手持有或卸下后，本场战斗不再生效。\n" +
+                "[行动轮开始时] 对随机1名敌人施加【目标锁定】。\n" +
+                "[回合开始时] 攻击锁定的敌人1次，视为普通成功，无法闪避。仅计算武器基础伤害与目标的护甲、减伤、易伤等效果。\n" +
+                "[命中时] 敏捷检定成功时，施加【荆棘】。\n" +
+                "回合结束、目标死亡或战斗结束时，解除标记。",
+                "[Battle Start] Gain First Strike if holding Thorns in your off hand or both hands. Unequipping it or switching to main hand only ends this effect for the battle.\n" +
+                "[Action Round Start] Apply [Target Lock] to 1 random enemy.\n" +
+                "[Turn Start] Attack the marked enemy once. This counts as a regular success and cannot be dodged. Only base weapon damage and target modifiers such as armor, damage reduction and vulnerability apply.\n" +
+                "[On Hit] Pass a Dexterity check to apply [Thorns].\n" +
+                "The mark expires at turn end, when the target dies, or at battle end."),
             (880003, "Grip: Burial Flower",
                 "主手时，此武器伤害+1，可用二连斩与横扫。副手时，护甲+2，受到的魔法伤害-1。\n" +
                 "另一手空着时视为双手，两侧效果同时生效，此武器施加的负面状态+1层。",
                 "Main hand: Weapon damage +1 and access to Double Slash and Sweep. Off hand: Armor +2 and magic damage taken -1.\n" +
                 "With the other hand empty, both effects apply and this weapon applies 1 additional debuff stack."),
             (880004, "Grip: Thorns",
-                "主手时，此武器伤害+2。副手时，可获得【先发】资格。另一手空着时视为双手，两侧效果同时生效。\n" +
-                "速度每高于目标100点，武器伤害+5%。双手每50点一档。",
-                "Main hand: Weapon damage +2. Off hand: Eligible for [First Strike]. With the other hand empty, both effects apply.\n" +
-                "Weapon damage +5% per 100 Speed above the target, or per 50 Speed with a two-handed grip."),
+                "主手持有时，此武器伤害+2。战斗开始时副手持有，获得【先发】。\n" +
+                "另一只手空闲时视为双手持有，同时获得两种效果。\n" +
+                "速度每高于目标100点，此武器伤害+5%。双手持有时改为每高出50点。",
+                "In your main hand, this weapon deals +2 damage. In your off hand at battle start, it grants [First Strike].\n" +
+                "An empty second hand counts as a two-handed grip and grants both effects.\n" +
+                "Weapon damage +5% for every 100 Speed above the target, or every 50 with a two-handed grip."),
             (880005, "Thorns",
-                "【命中时】 掷1次隐藏敏捷检定。主动攻击成功施加3层，【先发】成功施加1层，大成功额外施加1层。\n" +
-                "【下个行动轮开始时】 所有层数转为等量【束缚】。每层速度-10，不会令速度低于10，回合结束时清除。",
-                "[On Hit] Roll a hidden Dexterity check. Success applies 3 stacks on an active attack or 1 stack on [First Strike]. A critical success adds 1 stack.\n" +
-                "[Next Action Round Start] Convert all stacks to an equal number of [Bind] stacks. Speed -10 per stack, to a minimum of 10. Clears at turn end."),
+                "[命中时] 进行1次敏捷检定。成功时，主动攻击施加3层，【先发】施加1层。大成功时额外施加1层。\n" +
+                "[下个行动轮开始时] 全部转为等量【束缚】。每层使速度-10，速度不会因此低于10。\n" +
+                "[回合结束时] 移除全部【束缚】。",
+                "[On Hit] Make 1 Dexterity check. On success, apply 3 stacks on an active attack or 1 stack on [First Strike]. A critical success adds 1 stack.\n" +
+                "[Next Action Round Start] Convert all stacks to an equal number of [Bind] stacks. Speed -10 per stack, to a minimum of 10.\n" +
+                "[Turn End] Remove all stacks of [Bind]."),
             (880006, "Target Lock",
                 "【先发】的标记。回合开始对目标打1次，回合结束、目标死亡或战斗结束时解除。",
                 "The mark applied by [First Strike]. Attack the target once at turn start. The mark clears at turn end, on the target's death, or at battle end."),
@@ -176,8 +195,10 @@ namespace AttackTargetVisualizer
                 "1 charge is reserved to keep the weapon equipped.\n[On Kill] Recover 1 charge.\n" +
                 "[Turn Start] If charge is below 5 and Sanity is above 1, spend 1 Sanity to recover 1 charge."),
             (880008, "Triple Thrust",
-                "斗殴命中后结算一次总伤害。总伤害尽量均分为3个整数，同时跳出。\n普通、困难、大成功的伤害倍率依次为×0.5、×0.75、×1。",
-                "A Brawl hit applies one total damage value displayed as three numbers split as evenly as possible.\nRegular, hard, and critical success deal ×0.5, ×0.75, and ×1 damage respectively."),
+                "[命中时] 连刺3次，视为1次命中。\n" +
+                "斗殴检定普通成功、困难成功、大成功时，总伤害分别为原伤害的50%、75%、100%。",
+                "[On Hit] Strike 3 times as a single hit.\n" +
+                "Regular, hard and critical Brawl successes deal 50%, 75% and 100% of normal damage in total, respectively."),
             (880009, "The Lily Unwithered",
                 "每个副本限1次。战斗中免除一次死亡，生命值变为50%，并获得1回合【伤害免疫】。",
                 "Once per module, prevent death in combat, set HP to 50%, and gain [Damage Immunity] for 1 turn."),

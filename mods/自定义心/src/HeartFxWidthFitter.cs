@@ -12,7 +12,7 @@ namespace XinEditor
     {
         private static void Postfix(RoleModel __instance, string effectName, bool isLoop)
         {
-            if (!XinEditorPlugin.EnableHeartVisuals || !isLoop || __instance == null ||
+            if ((!XinEditorPlugin.EnableHeartVisuals && effectName != "xin_glow") || !isLoop || __instance == null ||
                 (effectName != "xin_glow" && effectName != XinEditorPlugin.FrameEffectName)) return;
             try
             {
@@ -22,7 +22,7 @@ namespace XinEditor
                     if (fx == null || fx.GetComponent<HeartVisualPlacement>() != null) continue;
                     RTECustomAnimConfig anim = fx.GetComponent<RTECustomAnimConfig>();
                     if (anim == null || anim.ConfigData == null || anim.ConfigData.EffectName != effectName) continue;
-                    fx.AddComponent<HeartVisualPlacement>().Install(__instance);
+                    fx.AddComponent<HeartVisualPlacement>().Install(__instance, effectName);
                 }
             }
             catch (Exception e) { XinEditorPlugin.LogError("挂载心外观参数失败：" + e.Message); }
@@ -36,7 +36,16 @@ namespace XinEditor
         private string _roleKey;
         private int _revision = -1;
 
-        internal void Install(RoleModel model) { _model = model; }
+        private ShinAttachment _shin;
+
+        internal void Install(RoleModel model, string effectName)
+        {
+            _model = model;
+            if (effectName == "xin_glow") _shin = new ShinAttachment(transform);
+        }
+
+        private void OnDisable() { _shin?.Dispose(); }
+        private void OnDestroy() { _shin?.Dispose(); }
 
         private void LateUpdate()
         {
@@ -45,7 +54,7 @@ namespace XinEditor
             {
                 HeroRoleData hero = _model.Role != null ? _model.Role.Data as HeroRoleData : null;
                 string key = HeartVisualRoleKey.Resolve(hero);
-                HeartVisualStore store = XinEditorPlugin.VisualStore;
+                HeartVisualStore store = XinEditorPlugin.EnableHeartVisuals ? XinEditorPlugin.VisualStore : null;
                 int revision = store != null ? store.Revision : 0;
                 if (_settings == null || key != _roleKey || revision != _revision)
                 {
@@ -61,9 +70,11 @@ namespace XinEditor
                 // 预览与战斗均使用挂点局部坐标，不再自动拟合体型或移动坐标原点。
                 transform.localPosition = new Vector3(_settings.X, _settings.Y, 0f);
                 transform.localScale = new Vector3(_settings.ScaleX, _settings.ScaleY, 1f);
+                _shin?.Tick(_model, Time.deltaTime);
             }
             catch (Exception e)
             {
+                _shin?.Dispose();
                 enabled = false;
                 XinEditorPlugin.LogError("心外观参数应用已停止：" + e.Message);
             }

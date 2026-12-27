@@ -120,7 +120,11 @@ namespace BusCombat
             private static async Task AfterBinding(Task binding, UISpecialityInfoElement row, MOD_Dynamic_Trait trait)
             {
                 await binding;
-                if (row != null && row.Data?.Id == trait?.Id) Apply(row, trait);
+                if (row != null && ReferenceEquals(row.Data, trait))
+                {
+                    Apply(row, trait);
+                    BetterTraitPage.BindDetail(row, trait);
+                }
             }
 
             private static void Apply(UISpecialityInfoElement __instance, MOD_Dynamic_Trait __0)
@@ -198,9 +202,10 @@ namespace BusCombat
         private static readonly Regex StyledWord = new Regex(
             @"\[\[(?:buff:(?<id>[0-9]{1,10})|stage:(?<stage>I|II|III|IV|V|IX))\]\]", RegexOptions.Compiled);
 
-        // 对象模组来源显示会在 LateUpdate 独立增删末行。只识别完整尾注，不能把正文的任意追加当成同一条规则。
+        // 来源显示 v1.6.4 可用 F3 追加 ID。标题也可能被原版断行，只接受完整的尾注和固定样式的 ID 行。
         private static readonly Regex SourceLine = new Regex(
-            @"(?:\r?\n){1,2}<b></b><color=#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?><i>[^<>\r\n]+</i></color>\z",
+            @"(?:\r?\n){1,2}<b></b><color=#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?><i>[^<>]+</i></color>" +
+            @"(?:\r?\n<color=#9A9486><i>ID: [^<>\r\n]+</i></color>)?\z",
             RegexOptions.Compiled);
 
         private readonly struct RuleText
@@ -226,11 +231,26 @@ namespace BusCombat
             }
         }
 
-        // 首次排版、异步载图、换行和关闭可能以不同顺序遇到尾注。正文不变时复用图标和加载任务。
+        // UITextSymbolWrap 在布局完成后会为标点再插入换行。以框架排出的正文为基准，
+        // 宽度改变时允许原版移动这些软换行，但不允许删原有段落、换字、换标签或换图标。
+        private static bool MatchesLayout(string body, string layout)
+        {
+            if (body == layout) return true;
+            if (string.IsNullOrEmpty(layout) || body == null || body.Length <= layout.Length) return false;
+            int i = 0;
+            foreach (char c in body)
+            {
+                if (i < layout.Length && c == layout[i]) i++;
+                else if (c != '\n') return false;
+            }
+            return i == layout.Length;
+        }
+
         private bool ReadCurrent(string text, out RuleText current)
         {
             current = text == _rendered.Full ? _rendered : new RuleText(text);
-            return _source != null && (current.Body == _source || current.Body == _rendered.Body);
+            return _source != null && (current.Body == _source || current.Body == _rendered.Body ||
+                MatchesLayout(current.Body, _layoutBody));
         }
 #if DEP_CURRENT
         internal static void StyleTip(Text label,bool buff)
@@ -273,6 +293,7 @@ namespace BusCombat
         private bool _richText;
         private string _source;
         private string _withIcons;
+        private string _layoutBody;
         private RuleText _rendered;
         private string _naturalText;
         private TextGenerationSettings _settings;
@@ -328,7 +349,7 @@ namespace BusCombat
                     return;
                 }
                 _source = current.Body;
-                _withIcons = Plain(_source);
+                _layoutBody = _withIcons = Plain(_source);
                 _rendered = new RuleText(_withIcons, current.Footer);
                 _label.text = _rendered.Full;
                 _needsLayout = true;
@@ -346,12 +367,12 @@ namespace BusCombat
             {
                 _needsLayout = false;
                 _settings = settings;
-                RenderRules(current.Footer);
+                RenderRules(current.Footer, current.Body);
                 LayoutIcons();
             }
         }
 
-        private void RenderRules(string footer)
+        private void RenderRules(string footer, string currentBody = null)
         {
             if (_withIcons == null) return;
             string display = StatusText.IsEnglish ? Wrapping.MarkEnglish(_withIcons) : _withIcons;
@@ -376,7 +397,9 @@ namespace BusCombat
                         _generator.Populate(probe, settings) ? _generator.lineCount : 0);
                 }
             }
-            _rendered = new RuleText(display, footer);
+            // 沿用原版的实际字形坐标，避免每帧互相覆盖。异步载图后字槽发生变化，必须改用新正文。
+            _layoutBody = display;
+            _rendered = new RuleText(MatchesLayout(currentBody, display) ? currentBody : display, footer);
             if (_label.text == _rendered.Full) return;
             _label.text = _rendered.Full;
             LayoutRebuilder.MarkLayoutForRebuild(_label.rectTransform);
@@ -502,7 +525,7 @@ namespace BusCombat
             ++_revision;
             if (_label != null && ReadCurrent(_label.text, out var current) && current.Body != _source)
                 _label.text = _source + current.Footer;
-            _source = _withIcons = _naturalText = null;
+            _source = _withIcons = _layoutBody = _naturalText = null;
             _rendered = default;
             _run.Clear();
             HideFrom(0);

@@ -1,0 +1,145 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BattleSkillTableData,Assembly-CSharp",
+      "Id": 887453,
+      "IsCover": false,
+      "Name": {
+        "TarKey": "vg945.BattleSkill.887453.Name",
+        "SheetKey": "",
+        "InputText": "皇帝的捕食",
+        "Characteristic": null
+      },
+      "IsOverrideName": false,
+      "OverrideNames": [],
+      "Description": {
+        "TarKey": "vg945.BattleSkill.887453.Description",
+        "SheetKey": "",
+        "InputText": "威力13＋13×1｜截除硬币｜攻击容量1\n<color=#79CAD7>[拼点时]</color> 对方技能每有1枚不可摧毁硬币，本技能基础威力+10。\n<color=#EE827B>[拼点失败]</color> 本技能造成的伤害-80%，无法造成混乱。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 目标的[[buff:887436]]<color=#F49250>攻击害虫【蜚蠊】</color>层数减半，吸收其余负面状态。\n<color=#A8E96D>[命中时]</color> 若自身没有[[buff:887434]]<color=#DBC08B>防御害虫【蜚蠊】</color>，下回合获得2层[[buff:97264009]]<color=#EE827B>威力降低</color>。\n<color=#A8E96D>[命中时]</color> 若本枚硬币未被摧毁，额外吸收目标可被夺取的增益。",
+        "Characteristic": null
+      },
+      "EffectDesc": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "",
+        "Characteristic": null
+      },
+      "Comment": null,
+      "IsMonster": false,
+      "ShowPriority": 13,
+      "SkillType": 1,
+      "ActionType": 1,
+      "TriggerWeaponType": 0,
+      "IsMachiningSkill": true,
+      "IsUseItem": false,
+      "CannotBeCancelled": false,
+      "HideInSkillSelectList": false,
+      "CanShowInUnselectSkillList": false,
+      "BuffsLink": [
+        887436,
+        887434,
+        97264009
+      ],
+      "Terms": [],
+      "UseCustomIcon": true,
+      "BattleSkillIcon": "UI/Textures/Icon/Skill/vg945_ke_3",
+      "BattleSkillIconReference": {
+        "ReferenceType": 1006,
+        "Key": "vg945_ke_3"
+      },
+      "MonsterSkillIcon": null,
+      "MonsterSkillIconReference": {
+        "ReferenceType": 0,
+        "Key": null
+      },
+      "UseCustomSkillElementIcon": true,
+      "CustomSkillElementIconPath": "UI/Textures/Icon/Skill/vg945_ke_3",
+      "CustomSkillElementIconReference": {
+        "ReferenceType": 1006,
+        "Key": "vg945_ke_3"
+      },
+      "ShowCheck": [],
+      "AnyCheckReach": false,
+      "UseItemTargetType": false,
+      "TargetSelectDatas": [
+        {
+          "Checks": [],
+          "TargetType": 2,
+          "TargetId": 0,
+          "UseWeaponTargetType": false,
+          "RandomSelectTarget": false,
+          "CanChooseDeathRole": false
+        }
+      ],
+      "UseWeaponSelectCount": false,
+      "MaxSelectCount": 1,
+      "NeedDice": true,
+      "UseWeaponDiceConfig": false,
+      "DiceType": 1,
+      "DiceCheckType": 1,
+      "ResultCheckType": 1,
+      "UseWeaponAttackEffectType": false,
+      "UseCustomAttackEffectType": false,
+      "UseThrowItemEffectType": false,
+      "AttackEffectType": 0,
+      "IgnoreSelfDice": false,
+      "IgnoreTargetDice": false,
+      "DiceConfig": {
+        "SelfDiceData": {
+          "CheckType": 1,
+          "Attr": 0,
+          "ExtraAttr": 0,
+          "Skill": 101,
+          "UniteSkill": 0,
+          "TargetResult": 2,
+          "IsOverrideCheck": false,
+          "OverrideCheckValue": 0,
+          "OverrideCheckString": null,
+          "CheckValueRatio": 1,
+          "TargetType": 0
+        },
+        "TargetDiceData": {
+          "CheckType": 3,
+          "Attr": 0,
+          "ExtraAttr": 118,
+          "Skill": 0,
+          "UniteSkill": 0,
+          "TargetResult": 4,
+          "IsOverrideCheck": false,
+          "OverrideCheckValue": 0,
+          "OverrideCheckString": null,
+          "CheckValueRatio": 1,
+          "TargetType": 1
+        }
+      },
+      "SkillValue": 0,
+      "NeedDamage": false,
+      "DirectDamage": false,
+      "UseWeaponDamage": false,
+      "CustomDamage": {
+        "DamageType": 0,
+        "AttackType": 0,
+        "AddAttrs": [],
+        "Value": "13",
+        "DB_Bonus": 0,
+        "UseCommonEffect": false,
+        "EffectShow": {
+          "Duration": 0,
+          "EffectShows": []
+        }
+      },
+      "DamageValueType": 1,
+      "IsCritical": false,
+      "DamageRatio": 1,
+      "DisableOffhandWeapon": true,
+      "EffectList": [],
+      "BindingCharacter": false,
+      "BindingHero": false,
+      "BindingCharacterId": 0,
+      "BindingCharacters": false,
+      "BindingDataList": [],
+      "EditorSheetKey": null
+    }
+  }
+}

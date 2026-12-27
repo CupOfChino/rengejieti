@@ -9,11 +9,11 @@
 			},
 			"DecTxt" : {
 				"TarKey" : "",
-				"InputText" : "移除这个调查员的「心」buff 与【心】特质，他自己那颗自定义心也会一起删掉。"
+				"InputText" : "移除这名调查员的「心」特质与对应状态，并删除专属「心」的设置。"
 			},
 			"EffectTxt" : {
 				"TarKey" : "",
-				"InputText" : "移除「心」buff 与特质"
+				"InputText" : "移除「心」特质与对应状态"
 			},
 			"Consume" : {
 				"Gold" : 0,

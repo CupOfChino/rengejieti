@@ -7,7 +7,8 @@ param(
     [string]$Core = 'E:/SteamLibrary/steamapps/workshop/content/1477070/2925170762/BepInEx/core',
     [switch]$SummaryOnly,
     [string]$HotfixRoot,
-    [string]$UnityApi=$env:DEP_UNITY_API
+    [string]$UnityApi=$env:DEP_UNITY_API,
+    [string]$VergilGameplay
 )
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = $OutputEncoding = [Text.UTF8Encoding]::new($false)
@@ -20,6 +21,13 @@ $mods = [ordered]@{
     '跑团伙伴'='TableCompanions'; '自定义播放战斗背景和BGM'='CustomBattleBg'
 }
 if (!$Mod) { $Mod = @($mods.Keys) }
+if ($VergilGameplay) {
+    if ($Mod.Count -ne 1 -or $Mod[0] -cne '维吉尔') { throw '游戏侧维吉尔检查须单独指定 -Mod 维吉尔' }
+    $VergilGameplay=(Get-Item -LiteralPath $VergilGameplay).FullName
+    $base=(Get-Item -LiteralPath "$root/mods/巴士战斗框架/temp").FullName
+    if (!$VergilGameplay.StartsWith("$base\",[StringComparison]::OrdinalIgnoreCase)) { throw '只检查框架 temp 内的游戏侧候选' }
+    $mods['维吉尔']='Vergil945'
+}
 # 实验插件只在显式指定时核查，不能混入正式模组依赖。
 if ('可视化攻击目标/experiments/斩击粒子' -in $Mod) { $mods['可视化攻击目标/experiments/斩击粒子']='LimbusSlashFx' }
 [void][Reflection.Assembly]::LoadFrom("$Core/Mono.Cecil.dll")
@@ -38,6 +46,12 @@ foreach ($file in Get-ChildItem -LiteralPath $hot -Filter '*.dll.bytes' -File) {
 }
 foreach ($name in $mods.Keys) {
     $paths[$mods[$name]] = "$root/mods/$name/temp/可直接删除/正式版接口检查/$($mods[$name]).dll"
+}
+if ($VergilGameplay) {
+    # HarmonyLib 在游戏侧由同次构建的 GameEvents 提供。读取同版 BusCombat 的方法签名。
+    $resolver.AddSearchDirectory($VergilGameplay)
+    $resolver.AddSearchDirectory((Get-Item "$VergilGameplay/../api").FullName)
+    foreach ($id in 'Vergil945','BusCombat') { $paths[$id] = "$VergilGameplay/$id.dll" }
 }
 
 function Get-HookType($reference) {
@@ -236,7 +250,7 @@ try {
         $rows = @(Get-HookRows $modules[$mods[$name]].MainModule)
         $errors = @($rows | Where-Object Status -eq '错误')
         $dynamicCount = @($rows | Where-Object Status -eq '动态').Count
-        $report = "$folder/补丁检查.json"
+        $report = if ($VergilGameplay) { "$folder/Vergil945.hooks.json" } else { "$folder/补丁检查.json" }
         [IO.File]::WriteAllText($report, (ConvertTo-Json -InputObject $rows -Depth 5), [Text.UTF8Encoding]::new($false))
         "$name 声明式补丁方法 $($rows.Count-$dynamicCount)，错误 $($errors.Count)，动态目标类 $dynamicCount"
         if ($errors.Count) {

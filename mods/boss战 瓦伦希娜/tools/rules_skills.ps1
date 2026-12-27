@@ -26,41 +26,41 @@ $double = '命中时~{引爆震颤}2次。~Trigger {震颤引爆} twice.'
 $critical = '暴击命中时~额外{引爆震颤}2次。~Trigger {震颤引爆} 2 more times.'
 $round = '有弹时消耗1发{加速弹}。~Spend 1 {加速弹} if available.'
 $fire = '消耗加速弹并命中时~施加1层{燃烧}。~Inflict 1 {燃烧}.'
-$poise = '自身{呼吸法}达到6层时，本段伤害骰点数+1。~At 6 or more {呼吸法}, add 1 to the damage roll for this hit.'
-$build = '目标的{燃烧}与{震颤}每合计6层，本段伤害骰点数+1（至多+2）。~Add 1 to the damage roll for this hit per 6 combined {燃烧} and {震颤} on the target (up to +2).'
+# StrikeResolution.ResolveHit 每段重读当前层数，和卢西奥在使用时确定的 $flat 分开。
+$poise = '攻击前~自身{呼吸法}达到6层时，每段伤害骰点数+1。~With 6 or more {呼吸法}, add 1 to the damage roll of each hit.'
+$build = '攻击前~目标当前的{燃烧}与{震颤}每合计6层，每段伤害骰点数+1（至多+2）。~Add 1 to the damage roll of each hit per 6 combined stacks of {燃烧} and {震颤} currently on the target (up to +2).'
 $gain = '使用时~理智值不低于2点且未陷入精神衰弱或精神枯竭时，消耗2点理智值，获得1层{末段望}。~If you have at least 2 Sanity and are neither Weakened nor Exhausted, spend 2 Sanity to gain 1 {末段望}.'
 $spend = '消耗1层{末段望}时，本段伤害骰点数+2。~Spend 1 {末段望} if available to add 2 to the damage roll for this hit.'
 $lose = '对抗失败~仍会命中该目标，造成的伤害-90%，对其至多触发1次{震颤引爆}。~Still hit that target for -90% attack damage and trigger {震颤引爆} at most once against them.'
 $flat = '使用时~目标的{燃烧}与{震颤}每合计6层，每段伤害骰点数+1（至多+2）。~Add 1 to the damage roll of each hit per 6 combined {燃烧} and {震颤} on the target (up to +2).'
 
-Set-AttackText 885121 斗殴检定 'Brawl check' '' @(
-    "1d4`n$poise`n$burn"
-    "1d4`n$poise`n命中时~立即触发目标的{燃烧}1次，每层造成1d3点火焰伤害。~Trigger the target’s {燃烧} once, dealing 1d3 fire damage per stack.`n暴击命中时~施加1层{震颤}。~Inflict 1 {震颤}."
+Set-AttackText 885121 斗殴检定 'Brawl check' $poise @(
+    "1d4`n$burn"
+    "1d4`n命中时~立即触发目标的{燃烧}1次，每层造成1d3点火焰伤害。~Trigger the target’s {燃烧} once, dealing 1d3 fire damage per stack.`n暴击命中时~施加1层{震颤}。~Inflict 1 {震颤}."
 )
-$shot = "$round`n$poise`n$tremor`n$fire"
-Set-AttackText 885124 斗殴＋射击联合检定 'Brawl + Shooting check' '' @("1d3`n$shot", "1d4`n$shot")
-Set-AttackText 885125 斗殴检定 'Brawl check' '' @("1d3`n$poise`n$two", "1d4`n$poise`n$convert`n$burst")
+$shot = "$round`n$tremor`n$fire"
+Set-AttackText 885124 斗殴＋射击联合检定 'Brawl + Shooting check' $poise @("1d3`n$shot", "1d4`n$shot")
+Set-AttackText 885125 斗殴检定 'Brawl check' $poise @("1d3`n$two", "1d4`n$convert`n$burst")
 $power = "$poise`n$build"
 Set-AttackText 885126 斗殴＋敏捷联合检定 'Brawl + Agility check' @"
 使用时~获得4层{呼吸法}。~Gain 4 {呼吸法}.
 $gain
 $lose
-"@ @("1d6`n$power`n$burn`n$tremor", "1d6`n$power`n$two", "1d6`n$power`n$spend`n$convert`n$double")
-$bonus = "$poise`n目标的{燃烧}与{震颤}合计达到6层时，本段伤害骰点数+1。~If the target has 6 or more combined {燃烧} and {震颤}, add 1 to the damage roll for this hit."
-$gun = "1d4`n$round`n$bonus`n$tremor`n$fire"
-Set-AttackText 885127 斗殴＋射击联合检定 'Brawl + Shooting check' '使用时~获得2层{呼吸法}。~Gain 2 {呼吸法}.' @(
-    $gun, $gun, "1d6`n$bonus`n$burst"
-)
-$elephant = "1d4`n$round`n$power`n$burn`n$two`n$fire"
+$power
+"@ @("1d6`n$burn`n$tremor", "1d6`n$two", "1d6`n$spend`n$convert`n$double")
+$gun = "1d4`n$round`n$tremor`n$fire"
+Set-AttackText 885127 斗殴＋射击联合检定 'Brawl + Shooting check' @"
+使用时~获得2层{呼吸法}。~Gain 2 {呼吸法}.
+$poise
+攻击前~目标当前的{燃烧}与{震颤}合计达到6层时，每段伤害骰点数+1。~If the target currently has 6 or more combined {燃烧} and {震颤}, add 1 to each hit’s damage roll.
+"@ @($gun, $gun, "1d6`n$burst")
+$elephant = "1d4`n$round`n$burn`n$two`n$fire"
 Set-AttackText 885128 斗殴＋敏捷联合检定 'Brawl + Agility check' @"
 使用时~获得3层{呼吸法}。~Gain 3 {呼吸法}.
 $lose
-"@ @($elephant, $elephant, "1d6`n$round`n$power`n$fire`n$convert", "1d6`n$power`n$double`n$critical")
-$execution = @"
-1＋预知眼伤害骰~1 + Eye of Precognition die
 $power
-目标生命值不高于上限的50%时，本段伤害翻倍。~Double this hit’s damage if the target is at or below 50% of maximum HP.
-"@
+"@ @($elephant, $elephant, "1d6`n$round`n$fire`n$convert", "1d6`n$double`n$critical")
+$execution = '1＋预知眼伤害骰~1 + Eye of Precognition die'
 $hit = "$execution`n$burn`n$tremor"
 Set-AttackText 885129 斗殴检定 'Brawl check' @"
 自动锁定{狩猎目标}，检定结果不低于成功。~Automatically target the {狩猎目标}. The check always succeeds or better.
@@ -69,6 +69,8 @@ Set-AttackText 885129 斗殴检定 'Brawl check' @"
 使用时~目标的{燃烧}与{震颤}每合计1层，本技能造成的伤害+10%（至多+100%）。若目标有{护甲}，此加成翻倍。~Deal +10% damage per combined stack of {燃烧} and {震颤} on the target (up to +100%). Double this bonus if the target has {护甲}.
 使用时~获得3层{呼吸法}。~Gain 3 {呼吸法}.
 $gain
+$power
+攻击前~若目标当前生命值不高于上限的50%，该段基础伤害翻倍。~Double the base damage of each hit if the target is at or below 50% of maximum HP when it lands.
 攻击后~将{加速弹}补至10发，移除目标的狩猎标记。~Refill {加速弹}s to 10 and remove the hunting mark.
 击杀时~下回合标记另一名敌人。~Mark another enemy next turn.
 "@ @($hit, $hit, $hit, "$hit`n$convert", @"
@@ -81,8 +83,17 @@ $tremor
 $critical
 "@)
 # 旧存档保留的三项技能，仍与当前可用的预知分开。
-$rules['BattleSkill/885122'] = '近身挑斩后回斩｜2段~Rising slash and backswing | 2 hits' + "`n[[stage:I]] 1~[[stage:I]] 1`n[[stage:II]] 1~[[stage:II]] 1"
-$rules['BattleSkill/885123'] = '交叉双斩后以枪刃收招｜3段~Cross slash and gunblade finisher | 3 hits' + "`n[[stage:I]] 1~[[stage:I]] 1`n[[stage:II]] 1~[[stage:II]] 1`n[[stage:III]] 1~[[stage:III]] 1"
+$rules['BattleSkill/885122'] = @'
+近身斩击｜2段~Close-range slash | 2 hits
+[[stage:I]]　挑斩。~[[stage:I]]　Rising slash.
+[[stage:II]]　回斩。~[[stage:II]]　Backswing.
+'@
+$rules['BattleSkill/885123'] = @'
+交叉双斩与枪刃追击｜3段~Cross slash and gunblade finisher | 3 hits
+[[stage:I]]　斜斩。~[[stage:I]]　Diagonal slash.
+[[stage:II]]　交叉斩击。~[[stage:II]]　Cross slash.
+[[stage:III]]　枪刃追击。~[[stage:III]]　Gunblade follow-up.
+'@
 $rules['BattleSkill/885130'] = '闪避成功时~若闪避了本次攻击的所有段，以「解兔」反击。~After dodging all hits of an attack, counter with Sezionatura di Coniglio.'
 $rules['BattleSkill/885151'] = '使用时~补满{加速弹}，切换战斗背景和音乐。~Refill {加速弹}s and change the battle background and music.'
 $rules['BattleSkill/885152'] = @'
@@ -147,7 +158,7 @@ foreach ($id in 885401..885405) {
     $whole = @()
     if ($mang) {
         $whole += "使用前~未陷入精神衰弱或精神枯竭时，消耗${mang}点理智值，获得${mang}层{望}。~If neither Weakened nor Exhausted, spend $mang Sanity to gain $mang {望}."
-        $whole += "本技能获得{望}时，每段伤害骰点数+$mang，造成的伤害+$($mang*15)%，对抗成功区间+$($mang*5)。~With this {望}, gain +$mang to each hit’s damage roll, +$($mang*15)% damage and +$($mang*5) to the clash success range."
+        $whole += "本技能获得${mang}层{望}时，每段伤害骰点数+$mang，造成的伤害+$($mang*15)%，对抗成功区间+$($mang*5)。~With $mang {望} from this skill, gain +$mang to each hit’s damage roll, +$($mang*15)% damage and +$($mang*5) to the clash success range."
     }
     $whole += "对抗时~目标的{燃烧}与{流血}每合计1层，成功区间+10（至多+$($limit*10)）。~Gain +10 to the clash success range per combined stack of {燃烧} and {流血} on the target (up to +$($limit*10))."
     $whole += "使用时~目标的{燃烧}与{流血}每合计1层，每段伤害骰点数+1（至多+$limit）。~Add 1 to each hit’s damage roll per combined stack of {燃烧} and {流血} on the target (up to +$limit)."
@@ -155,7 +166,7 @@ foreach ($id in 885401..885405) {
     $second = if ($id -in 885403,885404) { '命中时~施加1层{易损}。~Inflict 1 {易损}.' } else { $burn }
     if ($id -eq 885404) { $second += "`n命中时~下回合获得3层{攻击等级提升}。~Gain 3 {攻击等级提升} next turn." }
     if ($id -eq 885405) { $second += "`n命中时~下回合对目标施加3层{防御等级降低}。~Inflict 3 {防御等级降低} on the target next turn." }
-    $heat = "1d6`n命中时~目标每有1层{燃烧}，追加1点火焰伤害，随后使其燃烧减少1层。~Deal 1 extra fire damage per stack of {燃烧} on the target, then reduce it by 1."
+    $heat = "1d6`n命中时~目标每有1层{燃烧}，追加1点火焰伤害，随后使其{燃烧}减少1层。~Deal 1 extra fire damage per stack of {燃烧} on the target, then reduce their {燃烧} by 1."
     $hits = @("1d6`n$burn", "1d6`n$second", $heat)
     if ($id -eq 885405) { $hits += $heat }
     Set-AttackText $id 斗殴检定 'Brawl check' ($whole -join "`n") $hits $(if ($weight -gt 1) { $weight } else { 0 })

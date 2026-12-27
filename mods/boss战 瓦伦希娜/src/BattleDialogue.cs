@@ -17,8 +17,7 @@ namespace ValennaBattle
             internal bool RecoveredSpoken, HeartPending, GuideHeart, GuideLoss;
             internal int ClashAt = -1, StaggerAt = -1;
             internal int LastReadyCheck = -1;
-            internal int RecoverAt = -1, FallenAt = -1;
-            internal BattleRole Killer;
+            internal int RecoverAt = -1;
         }
 
         private static readonly ConditionalWeakTable<BattleFightContent, ConditionalWeakTable<BattleRole, RoleEvents>>
@@ -60,7 +59,15 @@ namespace ValennaBattle
             return side.FirstOrDefault(role => role.IsAlly == lucio.IsAlly && IsValencina(role) && LucioBattle.IsPresent(role));
         }
 
-        internal static void Clear(BattleFightContent fight) => Battles.Remove(fight);
+        // 复仇随阵营，只由下一轮仍在场的一名师傅接手。
+        private static readonly ConditionalWeakTable<BattleFightContent, Dictionary<bool, (int Round, BattleRole Killer)>>
+            FallenBySide = new();
+
+        internal static void Clear(BattleFightContent fight)
+        {
+            Battles.Remove(fight);
+            FallenBySide.Remove(fight);
+        }
 
         [HarmonyPatch(typeof(BattleRole), nameof(BattleRole.TriggerBuffs), new[] { typeof(EBuffTriggerType), typeof(object[]) })]
         private static class DeerReadyAtRoundStart
@@ -135,11 +142,11 @@ namespace ValennaBattle
             var fight = BattleHelper.FightContent;
             if (!IsValencina(teacher) || !StrikeSequence.CanContinueBattle(fight) || !LucioBattle.IsPresent(teacher)) return;
             var events = Events(fight, teacher);
-            if (events.FallenAt >= 0 && events.FallenAt <= fight.Round)
+            if (FallenBySide.TryGetValue(fight, out var pending) &&
+                pending.TryGetValue(teacher.IsAlly, out var loss) && loss.Round <= fight.Round)
             {
-                BattleRole killer = events.Killer;
-                events.FallenAt = -1;
-                events.Killer = null;
+                BattleRole killer = loss.Killer;
+                pending.Remove(teacher.IsAlly);
                 ValennaEventAudio.Announce("lucioFallen", teacher);
                 await ValennaHunt.Avenge(teacher, killer);
             }
@@ -205,9 +212,7 @@ namespace ValennaBattle
                     !Battles.TryGetValue(fight, out var current) || !ReferenceEquals(current, fightEvents)) return;
                 BattleRole teacher = Teacher(fight, victim);
                 if (teacher == null) return;
-                var events = Events(fight, teacher);
-                events.FallenAt = round + 1;
-                events.Killer = killer;
+                FallenBySide.GetOrCreateValue(fight)[teacher.IsAlly] = (round + 1, killer);
             }
         }
 

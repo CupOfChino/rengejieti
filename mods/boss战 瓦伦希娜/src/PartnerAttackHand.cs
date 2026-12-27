@@ -126,6 +126,21 @@ namespace ValennaBattle
         private static readonly ConditionalWeakTable<BattleSkillSelectElement, Card> Buttons = new();
         private static readonly ConditionalWeakTable<BattleActiveBehaviorData, Card> Reservations = new();
 
+        internal static bool? RepeatCard(BattleRole actor, int id, bool bind)
+        {
+            var hand = Get(actor);
+            // ShowCards 接管整个攻击菜单，反击专用的解兔也不能从重复按钮选出。
+            if (hand == null) return null;
+            var card = Array.Find(hand._hand, c => c.Id == id && !c.Spent && !InSlot(actor, c, true));
+            if (card == null) return false;
+            if (bind && actor.CurrentBehaviourData is {} slot)
+            {
+                Reservations.Remove(slot);
+                Reservations.Add(slot, card);
+            }
+            return true;
+        }
+
         [HarmonyPatch(typeof(BattleSkillSelectElement), nameof(BattleSkillSelectElement.SetSkillElement))]
         private static class BindOption
         {
@@ -351,7 +366,8 @@ namespace ValennaBattle
                     __instance.BattleSkillData == null || BattleHelper.FightContent is not BattleFightContent fight ||
                     !Battles.TryGetValue(fight, out var hands) || !hands.TryGetValue(__instance.Self, out var hand)) return;
 #if DEP_CURRENT
-                if (!WearingDie(__instance.Self)) hand.Spend(__instance);
+                if (!BusCombat.AttackHand.IsAutomaticRepeat(__instance) && !WearingDie(__instance.Self))
+                    hand.Spend(__instance);
 #else
                 if (!WearingDie(__instance.Self)) hand.Spend(__instance.BattleSkillData);
 #endif

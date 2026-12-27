@@ -22,8 +22,11 @@ namespace BusCombat
         private void Update()=>BattleInspection.Update();
         private void LateUpdate()=>BattleInspection.LateUpdate();
         private void OnDisable()=>BattleInspection.Reset();
+        private void OnDestroy()=>NextRoundBuffs.DisconnectHudMark();
         private void Start()
         {
+            try { NextRoundBuffs.ConnectHudMark(); }
+            catch (Exception ex) { LogError("战斗标记显示接口未接入 " + ex); }
 #if DEP_CURRENT
             try { BusActionWarning.Connect(); }
             catch (Exception ex) { LogError("多槽警示接口未接入 " + ex); }
@@ -207,6 +210,8 @@ namespace BusCombat
         public readonly HashSet<int> MeterActors = new();
         // 参数依次为承受者、状态 ID、当前结算量。只改本次效果，不改变层数及消耗。
         public Func<BattleRole,int,int,int> StatusImpact;
+        /// 独立牌组手动重复。参数为角色、技能编号、是否绑定选牌。未接管返回 null。
+        public Func<BattleRole,int,bool,bool?> RepeatCard;
         internal static int Impact(BattleRole target,int id,int value){
             foreach(var p in BusApi.Profiles){
                 if(p.StatusImpact==null)continue;
@@ -251,6 +256,7 @@ namespace BusCombat
 
     public static partial class BusApi
     {
+        static partial void CopyClash(BusProfile config, BusProfile profile);
         private sealed class Registration : IDisposable
         {
             internal readonly string Owner;
@@ -261,7 +267,7 @@ namespace BusCombat
                 if (!All.TryGetValue(Owner, out var current) || current != this) return;
                 All.Remove(Owner);
                 foreach (var id in Profile.Hands.Keys) Decks.Remove(id);
-                foreach (var id in Profile.Skills.Keys) { Skills.Remove(id); Colors.Remove(id); }
+                foreach (var id in Profile.SkillColors.Keys) SkillOwners.Remove(id);
                 foreach (var id in Profile.Traits.Keys) Traits.Remove(id);
                 foreach (var id in Profile.MeterActors) Meters.Remove(id);
             }
@@ -269,10 +275,10 @@ namespace BusCombat
 
         private static readonly Dictionary<string, Registration> All = new(StringComparer.OrdinalIgnoreCase);
         private static readonly Dictionary<int, Deck> Decks = new();
-        private static readonly Dictionary<int, int> Skills = new(), Traits = new();
+        // 每个登记的技能都有一套完整显示配置，只有显式填写 Skills 的编号参与攻击判定。
+        private static readonly Dictionary<int, BusProfile> SkillOwners = new();
+        private static readonly Dictionary<int, int> Traits = new();
         private static readonly HashSet<int> Meters = new();
-        private static readonly Dictionary<int, Color32> Colors = new();
-        internal static bool TrySkillColor(int id, out Color32 color) => Colors.TryGetValue(id, out color);
 
         // 原生行动格和多行动槽走同一个回调。清空或复用图标时 skill 可为空。
         public static event Action<Image, BattleRole, BattleSkillData> ActionIconChanged;
@@ -293,28 +299,30 @@ namespace BusCombat
             {
                 if (id <= 0 || duplicate) throw new ArgumentException($"{owner} 的{category}编号 {id} 非法或已被注册。");
             }
-            void Copy(Dictionary<int,int> values, Dictionary<int,int> existing, Dictionary<int,int> target, string kind)
+            int CheckedLevel(int level)
             {
-                foreach (var item in values)
-                {
-                    Check(item.Key, existing.ContainsKey(item.Key), kind);
-                    if (item.Value < 0 || item.Value > 3)
-                        throw new ArgumentException("警告等级须为 0、1、2 或 3。");
-                    target.Add(item.Key, item.Value);
-                }
+                if (level < 0 || level > 3) throw new ArgumentException("警告等级须为 0、1、2 或 3。");
+                return level;
             }
-            Copy(config.Skills, Skills, profile.Skills, "技能");
-            Copy(config.Traits, Traits, profile.Traits, "特质");
+            var skillIds = new HashSet<int>(config.Skills.Keys);
+            skillIds.UnionWith(config.SkillSins.Keys);
+            skillIds.UnionWith(config.SkillColors.Keys);
+            foreach (var id in skillIds)
+            {
+                Check(id, SkillOwners.ContainsKey(id), "技能");
+                if (config.Skills.TryGetValue(id, out int level)) profile.Skills.Add(id, CheckedLevel(level));
+                CopySkillStyle(config, profile, id);
+            }
+            foreach (var pair in config.Traits)
+            {
+                Check(pair.Key, Traits.ContainsKey(pair.Key), "特质");
+                profile.Traits.Add(pair.Key, CheckedLevel(pair.Value));
+            }
             foreach (var pair in config.TraitBadges)
             {
                 if (!profile.Traits.TryGetValue(pair.Key, out int level) || level == 0)
                     throw new ArgumentException("请先登记对应的特质警告");
                 profile.TraitBadges.Add(pair.Key, pair.Value);
-            }
-            foreach (var pair in config.SkillColors)
-            {
-                if (!profile.Skills.ContainsKey(pair.Key)) throw new ArgumentException("请先登记对应的技能编号");
-                profile.SkillColors.Add(pair.Key, pair.Value);
             }
             foreach (var pair in config.Hands)
             {
@@ -335,7 +343,9 @@ namespace BusCombat
             profile.DamageBonus = config.DamageBonus;
             profile.BeforeReduction = config.BeforeReduction;
             profile.StatusImpact = config.StatusImpact;
+            profile.RepeatCard = config.RepeatCard;
 #if DEP_CURRENT
+            CopyClash(config, profile);
             profile.SkillFrameVisible = config.SkillFrameVisible;
             profile.SkillFramesOnly = config.SkillFramesOnly;
 #endif
@@ -343,14 +353,14 @@ namespace BusCombat
             var handle = new Registration(owner, profile);
             All.Add(owner, handle);
             foreach (var pair in profile.Hands) Decks.Add(pair.Key, pair.Value);
-            foreach (var pair in profile.Skills) Skills.Add(pair.Key, pair.Value);
-            foreach (var pair in profile.SkillColors) Colors.Add(pair.Key, pair.Value);
+            foreach (var id in profile.SkillColors.Keys) SkillOwners.Add(id, profile);
             foreach (var pair in profile.Traits) Traits.Add(pair.Key, pair.Value);
             Meters.UnionWith(profile.MeterActors);
             return handle;
         }
 
-        public static int SkillLevel(int id) => Skills.TryGetValue(id, out int level) ? level : 0;
+        public static int SkillLevel(int id) => SkillOwners.TryGetValue(id, out var profile) &&
+            profile.Skills.TryGetValue(id, out int level) ? level : 0;
         public static int TraitLevel(int id) => Traits.TryGetValue(id, out int level) ? level : 0;
         internal static (Color32 color, Sprite icon) TraitBadge(int id)
         {
@@ -360,10 +370,9 @@ namespace BusCombat
         }
         internal static bool AttackSkill(int id)
         {
-            if (!Skills.ContainsKey(id)) return false;
+            if (!SkillOwners.TryGetValue(id, out var profile) || !profile.Skills.ContainsKey(id)) return false;
 #if DEP_CURRENT
-            foreach (var handle in All.Values)
-                if (handle.Profile.SkillFramesOnly && handle.Profile.Skills.ContainsKey(id)) return false;
+            if (profile.SkillFramesOnly) return false;
 #endif
             return true;
         }

@@ -16,7 +16,7 @@
       "Localization_Des": {
         "TarKey": "valenna.Trait.885417.Localization_Des",
         "SheetKey": "",
-        "InputText": "拇指父辈获得[[buff:885140]]<color=#DCA56A>心——瓦伦希娜</color>时，立即获得[[buff:885433]]<color=#E76160>心——猩红视线</color>。",
+        "InputText": "拇指父辈获得[[buff:885140]]<color=#DCA56A>心——瓦伦希娜</color>时，立即获得[[buff:885433]]<color=#F9CA75>心——猩红视线</color>。",
         "Characteristic": null
       },
       "BuffsLink": [

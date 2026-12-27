@@ -160,7 +160,7 @@ foreach ($entry in $itemText.GetEnumerator()) {
         }
     }
     if ($id -in 885115, 885215) {
-        $fields['EquipmentConfigData.ConfirmEquipDesc'] = 'Equipping vodka reduces the damage you deal by 90%. This is for watching skill animations. Remember to unequip it before an important fight. Equip it anyway?'
+        $fields['EquipmentConfigData.ConfirmEquipDesc'] = 'This vodka packs a punch. While equipped, you deal 90% less damage. Equip it anyway?'
     }
     $ValennaEnglish["Item/$id"] = $fields
 }

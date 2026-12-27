@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>血之洗礼 · 维吉里乌斯 | 生死局</title>
+<style>
+:root{color-scheme:dark;--edge:#453538;--fg:#f5ece1;--dim:#bcaeac;--gold:#f0ca84;--red:#ff756e;font:15px/1.65 "Microsoft YaHei UI","Noto Sans SC",sans-serif;color:var(--fg)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 11% 4%,#301619,transparent 49%),#100f12;min-height:100vh}
+header,.layout,footer{width:min(1410px,95%);margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--edge);padding:17px 0;margin-bottom:18px}
+footer{padding:15px 0 24px;font-size:13px;color:var(--dim)}
+a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}button,select,input{font:inherit;color:inherit;cursor:pointer}
+button,select{border:1px solid #584143;background:#211c20;border-radius:4px;padding:5px 12px}
+button:hover,button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+header strong{letter-spacing:.15em;font-size:16px}header small,.section{letter-spacing:.1em;color:var(--gold);font-size:12px}
+.layout{display:grid;grid-template-columns:235px minmax(400px,1fr) 315px;gap:17px;align-items:start}
+aside,article,section{background:#1a171b;border:1px solid var(--edge);border-radius:6px;overflow:hidden}
+.portrait{height:225px;background:radial-gradient(ellipse 75% 80% at center,#8f3034 0,transparent 94%),linear-gradient(145deg,#351116,#1c1217);position:relative;overflow:hidden}
+.portrait img{height:99%;position:absolute;top:6px;left:48%;transform:translateX(-50%)}
+.portrait:after{position:absolute;inset:0;content:"";background:linear-gradient(transparent 55%,#1a171b)}
+aside h1,h2{font-family:"STZhongsong","Songti SC",serif;font-size:27px;line-height:1.36;margin:4px 0}
+aside h1,aside .label{position:relative;top:-22px;text-align:center}
+aside .label{font-size:13px;color:var(--dim);margin-bottom:-6px}
+nav{display:grid}
+nav button{display:flex;align-items:center;width:100%;gap:12px;padding:13px 12px;background:transparent;border:0;border-top:1px solid var(--edge);text-align:left;line-height:1.5;border-radius:0}
+nav button[aria-pressed=true]{background:linear-gradient(95deg,#79282a,#2d1d22);color:white;box-shadow:inset 3px 0 #ff7770}
+nav button small{font:15px Georgia;color:var(--gold)}
+.navnote{font-size:12px;padding:15px 13px;color:var(--dim);border-top:1px solid var(--edge)}
+article{background:linear-gradient(160deg,#2e2025,#1a171b 280px)}
+#head{border-bottom:1px solid #664448;padding:18px 22px 15px}
+h2{font-size:clamp(23px,2vw,31px);letter-spacing:.035em}
+#stats{color:#f2d6a4;font-size:14px;margin-top:6px}
+#whole{font-size:15px;padding:13px 22px 15px}
+p{margin:5px 0}b{font-weight:600}
+.hit{display:grid;grid-template-columns:65px auto;align-items:start;gap:12px;padding:11px 20px;border-top:1px solid var(--edge)}
+.hit>div:first-child{color:var(--gold);text-align:center;line-height:1.5;font:16px Georgia;padding-top:5px}
+.hit strong{color:#f5d8a4;display:block;font:600 19px/1.6 Georgia,serif}
+.hit em{font:11px/1.4 Consolas;color:#b59c98;display:block}
+.hit p{margin:1px 0}
+.actual{color:var(--gold);font-size:12px;display:block;margin-top:4px}
+#weapon{background:linear-gradient(115deg,#382122,#20191d);border-left:3px solid #cd6a4a}
+#weapon p:last-child{color:#ffda9e}
+#hp{font:inherit;background:#241c20;color:var(--fg);border:1px solid #61434c;width:94px;padding:3px 6px;border-radius:4px}
+.heatNote{color:var(--gold);font-size:12px}
+#side input[type=checkbox]{margin-left:0}
+.ico{width:16px;height:16px;vertical-align:-2px;margin:0 2px}
+#side{display:grid;gap:14px}
+.ground{background:radial-gradient(ellipse 51% 9% at 50% 89%,#5f141b,transparent),linear-gradient(#171318 88%,#49232b 89%,#21161b 90%);border-radius:5px;height:229px;display:grid;justify-items:center;overflow:hidden;margin:5px 0 8px}
+#spine{height:218px;margin-top:1px}#play{font-size:13px}
+section{padding:15px 16px}
+section h3{font-size:16px;color:#f3dbb3;margin:0 0 8px}
+.sub,summary,#explain{font-size:13px;color:var(--dim)}
+summary{cursor:pointer;color:var(--gold)}
+input[type=range]{width:100%;accent-color:#ed6a62;margin:6px 0 10px}
+input[type=checkbox]{accent-color:#eb6a64}
+label{font-size:14px}
+.num{font:600 17px Georgia;color:#ff8981}
+fieldset{padding:8px 0;border:0;margin:0}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.results div{padding:8px;background:#291e22;border:1px solid var(--edge);border-radius:4px}
+.results b{display:block;font-size:19px;color:#ff9992;font-family:Georgia,"Microsoft YaHei UI",sans-serif}
+#explain p{margin:7px 0}
+#explain b{color:var(--fg)}
+#extra{margin:4px 0 10px}
+#extra[open] summary{margin-bottom:8px}
+#foes{width:68px;padding:2px 6px}
+#cast{color:var(--gold);font-size:14px;margin:3px 0 9px}
+#stats strong{color:var(--gold);font-weight:600;white-space:nowrap}
+.results small{display:block;font-size:12px;color:var(--dim)}
+#explain{border-left:2px solid #96575b;padding-left:10px}
+#quick{padding:2px 8px;font-size:12px}
+#mode{padding:5px 6px;max-width:100%;font-size:13px}
+#note{padding:13px 22px;border-top:1px solid var(--edge);background:#151316}
+#note p{font-size:13px;color:var(--dim)}
+.item{border-top:1px solid var(--edge);padding:14px 22px}
+.item h3{font-size:17px;color:#efc47f;margin:0 0 5px}
+.item:first-child{border-top:0}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.tags small{background:#181417;padding:2px 5px;border:1px solid #44353b;font-size:12px}
+#links{font-size:12px;overflow-wrap:anywhere}
+@media(max-width:1070px){.layout{grid-template-columns:210px minmax(0,1fr)}#side{grid-column:1/-1;grid-template-columns:1fr 1fr}.portrait{height:185px}}
+@media(max-width:710px){.layout,#side{grid-template-columns:1fr}header{margin-bottom:12px}nav{grid-template-columns:1fr 1fr}nav button{font-size:14px;padding:10px}nav button:last-child{grid-column:1/-1}.portrait{height:136px}.navnote{display:none}aside h1{font-size:22px}.hit{padding:10px;grid-template-columns:51px auto;gap:9px}#whole,.item,#head,#note{padding:13px}aside .label{margin-bottom:-15px}}
+</style>
+<header>
+ <div><strong>生死局　／　维吉里乌斯</strong>　<small>9-45　助战技能定稿</small></div>
+ <div class="row"><a href="三人伤害对照.html">三人伤害对照 ↗</a><a href="转译草案.md">设计说明 ↗</a><button id="lang">English</button><button id="export">导出双语词条</button></div>
+</header>
+<main class="layout">
+ <aside>
+  <div class="portrait"><img alt="维吉里乌斯" src="../../resource/vfx/vergilius/poses/ego-idle.png"></div>
+  <h1>血之洗礼</h1><div class="label">绽放 E.G.O　·　猩红视线</div>
+  <nav id="menu" aria-label="技能与状态"></nav>
+  <div class="navnote">14 枚不可摧毁硬币<br>斗殴检定　·　沿用完整 DB<br><a href="../../video/维吉里乌斯-血之洗礼-定镜四招.mp4">本机四招连播 ↗</a><br><a href="../../video/维吉里乌斯-闪避反击-血刃.mp4">闪避反击 · 血刃 ↗</a></div>
+ </aside>
+ <article><div id="head"><div class="section" id="kind"></div><h2 id="title"></h2><div id="stats"></div></div>
+ <div id="whole"></div><div id="hits"></div><div id="note"></div></article>
+ <div id="side">
+  <section>
+   <div class="row"><h3>单目标试算</h3><button id="quick">望血斩 → 葬礼</button></div>
+   <div class="row"><label for="foes">使用时实际攻击目标数</label><select id="foes"><option>1</option></select></div>
+   <div id="cast"></div>
+   <div class="sub">以下按其中一名目标，填入出招前的层数。</div>
+   <fieldset>
+    <label class="row" for="self">维导的流血 <output class="num" id="sn"></output></label><input id="self" type="range" min="0" max="16" value="0">
+    <label class="row" for="target">目标的流血 <output class="num" id="tn"></output></label><input id="target" type="range" min="0" max="20" value="0">
+    <details id="extra"><summary id="extraLabel">目标已有的燃烧和盲血</summary>
+     <label class="row" for="burn">目标的燃烧 <output class="num" id="bn"></output></label><input id="burn" type="range" min="0" max="5" value="0">
+     <label class="row" for="existing">目标的盲血 <output class="num" id="en"></output></label><input id="existing" type="range" min="0" max="5" value="0">
+    </details>
+    <div class="row"><label for="mode">结算情形</label><select id="mode"><option value="hit">全部命中</option><option value="armor">虫甲挡下新增燃烧和流血</option><option value="lose">对抗失败</option><option value="miss">正常未命中</option><option value="cut">全部被截除</option></select></div>
+    <label><input type="checkbox" id="san" checked> 理智状态允许生成望</label><br>
+    <label><input type="checkbox" id="heart" checked> 心——猩红视线生效</label><br>
+    <label><input type="checkbox" id="sword" checked> 短剑转化溢出的燃烧</label>
+    <label class="row" style="margin-top:7px">目标生命上限 <input type="number" id="hp" min="1" max="2147483647" step="1" value="1000"></label>
+   </fieldset>
+   <div id="result" aria-live="polite"></div>
+  </section>
+  <section id="counterPanel" hidden>
+   <h3>闪避成功　·　血刃反击</h3>
+   <video id="counter" aria-label="维导撤身后横切一刀" style="display:block;width:100%;margin:10px 0;border-radius:6px" controls playsinline preload="metadata" src="../../video/维吉里乌斯-闪避反击-血刃.mp4"></video>
+   <div class="sub"><b id="counterStats"></b></div>
+   <p class="sub">常态仍用「灼热切割」。绽放后借「内出血」第三段回斩一刀，伤害减半后向上取整。命中施加1层流血，心不额外加层，虫甲可拦截。无燃烧和流血爆发，不消耗血泪或理智，不生成望。<a href="../../分镜工程/反击/血刃反击.vfx.json">独立分镜 ↗</a></p>
+  </section>
+  <section id="thorn" hidden>
+   <div class="row"><h3>盲血　·　回合结束</h3><button type="button" id="play">重播血刺</button></div>
+   <div class="ground"><img id="spine" src="../../resource/vfx/vergilius/fx/ego-spine-8.png" alt="自受术者脚下破地而出的血刺"></div>
+   <p class="sub">先结算盲血乘积，再触发一次流血。同一目标只冒出一组血刺。<a href="../../分镜工程/状态/01-盲血.vfx.json">独立分镜 ↗</a></p>
+  </section>
+  <section id="rule"></section>
+ </div>
+</main>
+<footer><span>按目标存活且状态未被净化试算，未扣抗性。选项不改变游戏。</span><a href="../../../../巴士本地wiki/主线战斗9-45 - 边狱公司中文维基 - 灰机wiki.html">本地 Wiki · 9-45 ↗</a></footer>
+<script>
+const $=id=>document.getElementById(id)
+const skills=[
+ {cn:'内出血',en:'Internal Bleeding',cap:3,b:1,max:20,m:0,dice:[6,6,6],layers:[[1,1],[1,1],[1,1]],frames:[13,37,78],burst:'bleed',use:'第三段先施加流血。若三段都叠上了流血，从零起手也能立即触发一次。虫甲挡住的新层数不计入。',raw:'26 + 2 × 3　·　自身流血 3 级 / 5 层'},
+ {cn:'望血斩',en:'Bloodseeking Slash',cap:4,b:1,max:20,m:0,dice:[6,6,6],layers:[[1,1],[0,2,1],[0,2]],frames:[37,133,154],burst:'burn',use:'第二段施加易损，第三段可引燃常态积下的燃烧。保留流血，方便下一招施加盲血。此招不生成望。',raw:'27 + 2 × 3　·　自身流血 3 级 / 5 层'},
+ {cn:'溺死于血中',en:'Drown in Blood',cap:5,b:2,max:30,m:2,dice:[6,6,8],layers:[[2,2],[2,2,0,3],[2,2]],frames:[16,27,66],use:'攻击容量最高。第二段已能施加盲血，第三段追加的流血参与回合末结算，不再增加盲血。',raw:'35 + 3 × 3　·　自身流血 6 级 / 5 层'},
+ {cn:'为死去的血魔举办的葬礼',en:'A Funeral for the Fallen Bloodfiends',cap:4,b:3,max:50,m:3,dice:[6,6,8,10,10],layers:[[1,1],[1,1],[1,2,0,5],[1,2],[1,2]],frames:[21,39,53,142,180],use:'第三段就决定盲血层数。先铺血再出招收益更高。落下的每根血刺共用已有命中点，最后一段只结算一次。',raw:'45 + 1 × 5　·　自身流血 10 级 / 5 层'}
+]
+const counterDie='1d'+skills[0].dice[2] // 只借「内出血」第三段的动作和骰面
+const words={
+ heat:['高温装置','High Temperature Device',97264029,'#EE827B'],bleed:['流血','Bleed',103,'#E76160','流血'],burn:['燃烧','Burn',104,'#F35D50','烧伤'],weak:['易损','Vulnerable',97264017,'#EE827B','易损'],
+ blind:['盲血','Blinding Blood',887432,'#ff8588','盲血'],mang:['望','Mang',97264018,'#F9CA75'],haste:['迅捷','Haste',97264007,'#8CD6EB'],bind:['束缚','Bind',97264008,'#8CD6EB','束缚'],
+ shin:['心——猩红视线','Shin — The Red Gaze',887433,'#F9CA75','心（通用）'],ego:['血之洗礼','Baptism of Blood',887431,'#FF8783']
+}
+const times={
+ evade:['闪避成功时','On Evade','#A8E96D'],
+ equip:['装备时','On Equip','#55D8EF'],attack:['攻击前','Before Attack','#FFA15E'],before:['使用前','Before Use','#55D8EF'],clash:['对抗时','On Clash','#79CAD7'],use:['使用时','On Use','#55D8EF'],fail:['对抗失败','On Clash Lose','#EE827B'],end:['攻击后','After Attack','#A8E96D'],hit:['命中时','On Hit','#A8E96D'],
+ start:['回合开始时','Turn Start','#55D8EF'],close:['回合结束时','Turn End','#55D8EF'],battle:['战斗开始时','Battle Start','#55D8EF'],exit:['战斗结束时','Battle End','#BFA4EB']
+}
+const nums=['I','II','III','IV','V']
+const icon=name=>'<img class="ico" alt="" src="../../../../巴士本地wiki/主线战斗9-45 - 边狱公司中文维基 - 灰机wiki_files/15px-'+name+'.png">'
+function writer(lang,raw=false){
+ const pick=(cn,en)=>lang?en:cn
+ const color=(text,c)=>raw?'<color='+c+'>'+text+'</color>':'<b style="color:'+c+'">'+text+'</b>'
+ const links=new Set(),pending=new Set()
+ function status(k){
+  const v=words[k],id=v[2]
+  if(id)links.add(id);else pending.add(v[0])
+  return (raw?(id?'[[buff:'+id+']]':''):(v[4]?icon(v[4]):''))+color(v[lang],v[3])
+ }
+ function line(key,cn,en){
+  let text=pick(cn,en).replace(/\{(\w+)\}/g,(_,k)=>status(k))
+  if(key)text=color('['+times[key][lang]+']',times[key][2])+' '+text
+  return raw?text:'<p>'+text+'</p>'
+ }
+ return {pick,line,links,pending}
+}
+function card(s,lang,raw=false){
+ const {pick,line,links,pending}=writer(lang,raw),w=[],m=s.m,b=s.b,n=s.layers.length
+ const header=pick('斗殴检定｜'+n+'段｜攻击容量'+s.cap,'Brawl check | '+n+' hits | Attack Weight '+s.cap)
+ if(m){
+  w.push(line('before','未陷入精神衰弱或精神枯竭时，消耗'+m+'点理智值，获得'+m+'层{mang}。','If neither Weakened nor Exhausted, spend '+m+' Sanity to gain '+m+' {mang}.'))
+  w.push(line('','本技能获得'+m+'层{mang}时，每段伤害骰点数+'+m+'，造成的伤害+'+15*m+'%，对抗成功区间+'+5*m+'。','With '+m+' {mang} from this skill, gain +'+m+' to each hit’s damage roll, +'+15*m+'% damage and +'+5*m+' to the clash success range.'))
+ }
+ w.push(line('clash','成功区间+15。自身的{bleed}与目标的{burn}、{bleed}每合计1层，成功区间额外+10（至多额外+40）。','Gain +15 to the clash success range. For every 1 combined stack of your {bleed} and the target’s {burn} and {bleed}, gain another +10 (up to +40 extra).'))
+ w.push(line('use','实际攻击目标数每比攻击容量少1人，本技能造成的伤害+10%。','Deal +10% damage with this skill for every 1 target below its Attack Weight.'))
+ w.push(line('use','自身获得'+b+'层{bleed}。','Gain '+b+' {bleed}.'))
+ w.push(line('use','自身与目标的{bleed}每合计1层，本技能对该目标造成的伤害+5%（至多+'+s.max+'%）。','Deal +5% damage to each target per combined stack of {bleed} on you and that target (up to +'+s.max+'%).'))
+ w.push(line('fail','仍会命中该目标，造成的伤害-90%。仅首段施加1层{bleed}，不触发其余命中效果。','Still hit that target for -90% damage. Only the first hit inflicts 1 {bleed}. No other hit effects apply.'))
+ if(m)w.push(line('end','移除本技能获得的{mang}。','Remove the {mang} gained from this skill.'))
+ const hits=s.layers.map(([fire,blood,vuln,blind],i)=>{
+  const a=[]
+  if(fire)a.push(line('hit','施加'+fire+'层{burn}。','Inflict '+fire+' {burn}.'))
+  a.push(line('hit','施加'+blood+'层{bleed}。','Inflict '+blood+' {bleed}.'))
+  if(vuln)a.push(line('hit','施加1层{weak}。','Inflict 1 {weak}.'))
+  if(blind)a.push(line('hit','自身与目标的{bleed}每合计3层，施加1层{blind}（至多'+blind+'层）。','Inflict 1 {blind} per 3 combined stacks of {bleed} on you and the target (up to '+blind+').'))
+  if(i===n-1 && s.burst==='bleed')a.push(line('hit','目标的{bleed}不低于3层时，立即触发其{bleed}1次。','If the target has at least 3 {bleed}, immediately trigger their {bleed} 1 time.'))
+  if(i===n-1 && s.burst==='burn')a.push(line('hit','目标的{burn}不低于3层时，每层{burn}追加1点火焰伤害，随后使其{burn}减少1层。','If the target has at least 3 {burn}, deal 1 extra fire damage per stack of {burn}, then reduce their {burn} by 1.'))
+  const die='1d'+s.dice[i]
+  if(!raw)a.push('<small class="actual" data-row="'+i+'"></small>')
+  return raw?'[[stage:'+nums[i]+']] '+die+'\n'+a.join('\n'):'<div class="hit"><div>'+icon('不可摧毁的硬币')+nums[i]+'<strong>'+die+'</strong><em>F '+s.frames[i]+'</em></div><div>'+a.join('')+'</div></div>'
+ })
+ return {header,whole:w.join(raw?'\n':''),hits:hits.join(raw?'\n':''),BuffsLink:[...links],pending:[...pending]}
+}
+function weaponCard(lang,raw=false){
+ const {pick,line,links,pending}=writer(lang,raw)
+ const name=pick('超高温罗马短剑','Superheated Gladius')
+ const body=[
+  line('','单手武器，占用2个武器槽。伤害1d8。','One-handed weapon. Occupies 2 weapon slots. Deals 1d8 damage.'),
+  line('equip','斗殴+10。','Brawl +10.'),
+  line('attack','目标闪避成功区间-10。目标的{burn}与{bleed}每合计1层，闪避成功区间额外-2（至多额外-10）。','Reduce the target’s Dodge success range by 10, plus 2 per 1 combined stack of {burn} and {bleed} on the target (up to 10 more).'),
+  line('hit','施加1层{heat}。每回合首次以短剑命中时，额外施加1层并触发目标的{burn}1次。','Inflict 1 {heat}. The first hit with this weapon each turn inflicts 1 more and triggers the target’s {burn} once.'),
+  line('','单次技能对同一目标施加的{burn}每超出上限2层，改为施加1层{heat}。','For every 2 stacks of {burn} a single skill would inflict beyond a target’s limit, inflict 1 {heat} instead.')
+ ].join(raw?'\n':'')
+ return {name,body,BuffsLink:[...links],pending:[...pending]}
+}
+function statusCards(lang,raw=false){
+ const items=[]
+ function item(cn,en,parts){
+  const {pick,line,links,pending}=writer(lang,raw)
+  items.push({name:pick(cn,en),body:parts.map(p=>line(...p)).join(raw?'\n':''),BuffsLink:[...links],pending:[...pending]})
+ }
+ item('特质　绽放E.G.O－血之洗礼','Trait · Manifest E.G.O — Baptism of Blood',[
+  ['start','作为助战时，第3回合获得{ego}。','As a story ally, gain {ego} on turn 3.'],
+  ['use','作为伙伴或调查员时，使用「绽放E.G.O－血之洗礼」获得{ego}。','As a partner or investigator, use Manifest E.G.O — Baptism of Blood to gain {ego}.'],
+  ['','绽放后，常态攻击技能替换为E.G.O展现技能。','After manifesting E.G.O, replace all normal attacks with E.G.O skills.']])
+ item('形态　血之洗礼','Form · Baptism of Blood',[
+  ['','可使用E.G.O展现技能。免疫{bleed}伤害（层数仍可增减）。','Unlock E.G.O skills. Immune to {bleed} damage. Stacks can still increase or decrease.'],
+  ['start','获得3层{haste}。','Gain 3 {haste}.'],
+  ['evade','以血刃反击1次（'+counterDie+'＋DB，伤害-50%），命中时固定施加1层{bleed}。','Counter once with a blood blade ('+counterDie+' + DB, −50% damage). Inflict exactly 1 {bleed} on hit.'],
+  ['exit','移除本效果。','Remove this effect.']])
+ item('负面状态　盲血','Debuff · Blinding Blood',[
+  ['','至多5层。','Stacks up to 5 times.'],
+  ['close','失去等同于自身{bleed}层数与盲血层数乘积的生命值（至多15点），随后额外触发1次{bleed}。','Lose HP equal to your {bleed} stacks multiplied by your Blinding Blood stacks (up to 15 HP), then trigger {bleed} 1 extra time.'],
+  ['start','每层盲血使自身获得1层{bind}和1层{bleed}，随后移除全部盲血。','Gain 1 {bind} and 1 {bleed} per stack of Blinding Blood, then remove all Blinding Blood.']])
+ item('特质　心——猩红视线','Trait · Shin — The Red Gaze',[
+  ['battle','获得{shin}。','Gain {shin}.']])
+ item('状态　心——猩红视线','Buff · Shin — The Red Gaze',[
+  ['','速度+50，造成的伤害+50%（至多1层）。','Speed +50. Deal +50% damage (up to 1 stack).'],
+  ['','技能对目标施加{burn}或{bleed}时，对应状态的施加层数+1。','When your skills inflict {burn} or {bleed} on a target, inflict 1 additional stack of that effect.'],
+  ['exit','移除本效果。','Remove this effect.']])
+ item('负面状态　高温装置','Debuff · High Temperature Device',[
+  ['close','每层失去相当于生命值上限0.5%的生命值（合并后向上取整），随后移除全部层数。','Lose 0.5% of Max HP per stack, rounded up after combining all stacks. Then remove all stacks.']])
+ return items
+}
+let current=0,lang=0
+let pulse=0,frames
+function thorns(){
+ const key=++pulse
+ if(!frames)frames=Array.from({length:24},(_,i)=>{const im=new Image();im.src='../../resource/vfx/vergilius/fx/ego-spine-'+i+'.png';return im})
+ Promise.all(frames.map(im=>im.decode())).then(()=>{
+  const start=performance.now()
+  function step(t){
+   if(key!==pulse||current!==4)return
+   const i=Math.max(0,Math.floor((t-start)*.03))
+   if(i<24){$('spine').src=frames[i].src;requestAnimationFrame(step)}
+   else setTimeout(()=>{if(key===pulse)$('spine').src=frames[8].src},400)
+  }
+  requestAnimationFrame(step)
+ }).catch(()=>{if(key===pulse)$('spine').alt='本地血刺帧缺失，请检查素材目录'})
+}
+$('play').onclick=thorns
+function choose(index){current=index;paint()}
+function paint(){
+ const s=skills[current]
+ $('menu').innerHTML=skills.map((s,i)=>'<button aria-pressed="'+(i===current)+'" data-i="'+i+'"><small>0'+Math.min(3,i+1)+'</small>'+(lang?s.en:s.cn)+'</button>').join('')+
+ '<button data-i="4" aria-pressed="'+(!s)+'"><small>◇</small>'+(lang?'Traits, statuses & weapon':'特质、状态与武器')+'</button>'
+ for(const btn of $('menu').querySelectorAll('button'))btn.onclick=()=>choose(+btn.dataset.i)
+ $('lang').textContent=lang?'中文':'English'
+ $('kind').textContent=s?'E.G.O　/　'+Math.min(3,current+1)+' 技能　　 '+(887406+current):'E.G.O　/　被动与状态'
+ $('title').textContent=s?(lang?s.en:s.cn):(lang?'Traits, statuses & weapon':'特质、状态与武器')
+ $('whole').hidden=!s
+ if(s){
+  const c=card(s,lang),count=reach(s,+$('foes').value)
+  $('foes').replaceChildren(...Array.from({length:s.cap},(_,i)=>new Option(i+1,i+1)))
+  $('foes').value=count
+  $('stats').innerHTML=c.header+'　<strong>'+(s.m?(lang?'Gain '+s.m+' Mang':'获得'+s.m+'层望'):(lang?'No Mang':'不生成望'))+'</strong>'
+  $('whole').innerHTML=c.whole
+  $('hits').innerHTML=c.hits
+  $('note').innerHTML='<div class="section">原作对照　'+s.raw+'</div><p>'+s.use+'</p><details><summary>状态引用及待登记项</summary><p id="links">BuffsLink　'+c.BuffsLink.join(' / ')+(c.pending.length?'　另待登记　'+c.pending.join('、'):'')+'</p></details>'
+ }else{
+  $('stats').textContent='9-45 助战版　·　保留血幕和血泪，绽放后以血刃反击'
+  const weapon=weaponCard(lang)
+  $('hits').innerHTML='<div class="item" id="weapon"><h3>'+weapon.name+'</h3>'+weapon.body+'</div>'+statusCards(lang).map(item=>'<div class="item"><h3>'+item.name+'</h3>'+item.body+'</div>').join('')
+  $('note').innerHTML='<p>助战维导330血，第3回合开始自动绽放。伙伴维导20血，执行「绽放E.G.O－血之洗礼」后更换手牌，该行动随后置灰。两个形态的攻击技互斥，溺死于血中和葬礼同为三技能。</p>'
+ }
+ $('side').firstElementChild.hidden=!s
+ $('counterPanel').hidden=!!s
+ if(!s)$('counterStats').textContent=counterDie+' + DB　·　单体半伤　·　命中施加1层流血'
+ if(s)$('counter').pause()
+ $('thorn').hidden=!!s
+ pulse++
+ if(!s&&!matchMedia('(prefers-reduced-motion: reduce)').matches)thorns()
+ $('rule').innerHTML=s?'<h3>这一招怎么算</h3><div class="sub"><p>容量增伤在使用时按实际目标数锁定。未命中、截除和中途阵亡不重算。心只增强对敌施加的燃烧与流血，燃烧最多保留5层。装备短剑时，溢出的燃烧每2层转为1层高温装置，同一目标跨段累计，收招清零。</p><p>对抗先看出招前的层数。再加自身流血，锁定整招流血增伤。盲血则在指定段施加流血后计算。</p><p>对抗只比技能给的成功区间，含本招的望。奖励骰、敌方加成和截除另算。</p><p>对抗失败仅首段留基础1层流血，心生效时为2层。普通未命中和被截除的段均无保底。</p></div>':
+ '<h3>血刃和短剑分开算</h3><div class="sub"><p>绽放不影响血泪和血幕。装备短剑时，血刃技能也能将溢出的燃烧转为高温装置。短剑命中自带的装置和每回合首次触发燃烧仍限短剑攻击。「望血斩」只按末段文字结算。</p><p>回合末的15点上限只限制乘积。随后额外触发的流血按每层1～3点计算，触发后减少1层。</p><p>先结算回合开始时原有的流血，再把盲血转成束缚和流血。新转出的流血当次不跳伤害。</p><p>伙伴的「向导」每回合开始为全体友方恢复2点精神值，包括本人。伙伴血幕给自身60层、其他友方10层。助战血幕给自身600层，其他友方100层，只有一名调查员入场时改为150层。</p></div>'
+ simulate()
+}
+// 只传本次技能实际通过拦截的燃烧。每次出招对每个目标单独新建记录。
+function heatLedger(initial,enabled=true){
+ const state={fire:Math.min(5,initial),excess:0,heat:0,steps:[]}
+ state.add=n=>{
+  const kept=Math.min(5-state.fire,n)
+  state.fire+=kept
+  const overflow=n-kept,previous=state.heat
+  state.excess+=overflow
+  if(enabled)state.heat=Math.floor(state.excess/2)
+  state.steps.push({kept,overflow,heat:state.heat-previous})
+ }
+ return state
+}
+function heatLoss(hp,layers){return Math.ceil(hp*layers/200)}
+function maxHealth(){return Math.min(2147483647,Math.max(1,Math.trunc(Number($('hp').value)||1000)))}
+function turnEnd(blood,held){
+ // 乘积和额外流血都只结算一次。下回合原有流血先自然触发，盲血后转换。
+ const active=held>0 && blood>0
+ const damage=Math.min(15,blood*held),tick=active?blood:0,after=blood-(active?1:0)
+ return {damage,tick,low:damage+tick,high:damage+3*tick,after,next:Math.max(0,after-1)+held}
+}
+function reach(s,count){return Math.max(1,Math.min(s.cap,count))}
+function applied(n,heart){return n>0?n+Number(heart):0}
+function calc(s,self,target,mode,ready,burn=0,existingBlind=0,people=1,heart=true,sword=true,hp=1000){
+ burn=Math.min(5,burn)
+ const capacity=10*(s.cap-reach(s,people))
+ const mang=ready?s.m:0
+ const clash=15+10*Math.min(4,self+target+burn)+5*mang
+ const normal=10*Math.min(4,target+burn)+(ready?10:0)
+ const own=self+s.b,boost=Math.min((own+target)*5,s.max)
+ const ledger=heatLedger(burn,sword)
+ let enemy=target,fire=burn,blind=0,total=0,when=-1,burstBlood=0,burstFire=0
+ for(const [i,row] of s.layers.entries()){
+  if(i===0&&mode==='lose')enemy+=applied(1,heart)
+  if(mode!=='hit'&&mode!=='armor')continue
+  if(mode==='hit'){ledger.add(applied(row[0],heart));fire=ledger.fire;enemy+=applied(row[1],heart)}
+  if(row[3]){
+   when=i;total=own+enemy
+   blind=Math.min(5-existingBlind,row[3],Math.floor(total/3))
+  }
+  if(i===s.layers.length-1){
+   if(s.burst==='bleed'&&enemy>=3){burstBlood=enemy;enemy--}
+   if(s.burst==='burn'&&fire>=3){burstFire=fire;fire--}
+  }
+ }
+ const held=existingBlind+blind
+ return {own,enemy,fire,excess:ledger.excess,heat:ledger.heat,heatDamage:heatLoss(hp,ledger.heat),steps:ledger.steps,clash,normal,boost,capacity,increase:(heart?50:0)+mang*15+capacity+boost,mang,blind,held,total,when,burstBlood,burstFire,...turnEnd(enemy,held)}
+}
+function simulate(){
+ const s=skills[current];if(!s)return
+ const me=+$('self').value,foe=+$('target').value,mode=$('mode').value
+ const burn=+$('burn').value,existing=+$('existing').value,people=reach(s,+$('foes').value)
+ $('sn').textContent=me;$('tn').textContent=foe;$('bn').textContent=burn;$('en').textContent=existing
+ $('extraLabel').textContent='目标已有燃烧 '+burn+' 层、盲血 '+existing+' 层'
+ const heart=$('heart').checked,sword=$('sword').checked,hp=maxHealth()
+ const r=calc(s,me,foe,mode,$('san').checked,burn,existing,people,heart,sword,hp)
+ $('cast').textContent='容量 '+s.cap+'，攻击 '+people+' 人，每人 '+s.layers.length+' 段。容量增伤 +'+r.capacity+'%。'
+ for(const el of document.querySelectorAll('.actual')){
+  const [f,b]=s.layers[+el.dataset.row]
+  el.textContent=!heart?'':lang?'With Shin, before caps · '+(f?(f+1)+' Burn / ':'')+(b+1)+' Bleed':'心生效时，拦截与上限前　'+(f?(f+1)+'燃烧、':'')+(b+1)+'流血'
+ }
+ const hit=!['miss','cut'].includes(mode),stats=[
+  ['对抗成功区间','+'+r.clash],['同条件「闭嘴」','+'+r.normal],
+  ['容量增伤','+'+r.capacity+'%'],['整招增伤合计',hit?'+'+r.increase+'%':'未命中'],
+  ['流血增伤',hit?'+'+r.boost+'%':'未命中'],['本招获得的望',r.mang+' 层'],
+  ['收招流血 · 我 / 敌',r.own+' / '+r.enemy],['盲血 · 新增 / 共计',r.blind+' / '+r.held],
+  ['溢出燃烧 → 高温装置',r.excess+' → '+r.heat],['高温装置 · 回合末',r.heatDamage+' 点']]
+ const note=['收招时目标有'+r.fire+'层燃烧（至多5层）。整招增伤合计含心、望、流血与容量，不含易损和对抗失败减伤。']
+ if(r.excess)note.unshift(sword?'<b>短剑转化</b>　各段溢出 '+r.steps.map(row=>row.overflow).join(' / ')+' 层燃烧，转为 '+r.heat+' 层高温装置。'+(r.excess%2?'余下1层在收招时清零。':''):'未启用短剑转化，溢出的燃烧直接舍去。')
+ if(r.mang)note.push('消耗'+r.mang+'点理智值，获得'+r.mang+'层望。每段伤害骰点数+'+r.mang+'，伤害+'+15*r.mang+'%，对抗+'+5*r.mang+'（已计入）。')
+ else if(s.m)note.push('本招未获得望，不消耗理智值。')
+ if(mode==='lose')note.push('伤害-90%，仅首段施加'+applied(1,heart)+'层流血。')
+ else if(!hit)note.push('本招未造成伤害，自身流血和出招费用保留。')
+ else{
+  if(mode==='armor')note.push('虫甲挡住新增燃烧和流血，已有层数保留。')
+  if(r.when>=0)note.push('第'+nums[r.when]+'段命中后双方合计'+r.total+'层流血，新增'+r.blind+'层盲血。')
+  if(s.burst==='bleed')note.push(r.burstBlood?'<b>第 III 段</b>　触发'+r.burstBlood+'层流血，失去'+r.burstBlood+'～'+3*r.burstBlood+'点生命，流血剩'+r.enemy+'层。':'第 III 段流血不足3层，未触发流血。')
+  if(s.burst==='burn')note.push(r.burstFire?'<b>第 III 段</b>　追加'+r.burstFire+'点火焰伤害，燃烧剩'+r.fire+'层。':'第 III 段燃烧不足3层，未追加火焰伤害。')
+ }
+ if(r.held){
+  stats.push(['盲血乘积 · 上限15',r.damage+' 点'],['额外流血 · 1次',r.tick?r.tick+'～'+3*r.tick+' 点':'无流血'])
+  note.push(r.tick?'<b>盲血结算</b>　'+r.enemy+' × '+r.held+(r.enemy*r.held>15?' 封顶为 ':' = ')+r.damage+' 点，再触发1次流血。合计 <b>'+r.low+'～'+r.high+' 点</b>，流血剩'+r.after+'层。':'回合结束时没有流血，盲血不造成伤害。')
+  note.push('<b>下回合</b>　'+(r.after?'原有流血自然结算后，':'')+'盲血转为'+r.held+'层束缚和'+r.held+'层流血。若均未被挡，最终有'+r.next+'层流血。')
+ }else note.push('目标没有盲血，回合末不额外触发流血。')
+ if(r.heat)note.push('<b>回合末合计</b>　按生命上限'+hp+'、无已有装置计算，盲血与高温装置共 '+(r.low+r.heatDamage)+(r.tick?'～'+(r.high+r.heatDamage):'')+' 点。')
+ $('result').innerHTML='<div class="results">'+stats.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div><div id="explain">'+note.map(x=>'<p>'+x+'</p>').join('')+'</div>'
+}
+for(const id of ['self','target','burn','existing','foes','mode','san','heart','sword','hp'])$(id).oninput=simulate
+$('hp').onchange=()=>{$('hp').value=maxHealth();simulate()}
+$('quick').onclick=()=>{
+ const first=calc(skills[1],0,0,'hit',true)
+ $('self').value=first.own;$('target').value=first.enemy;$('burn').value=first.fire;$('existing').value=first.held
+ $('mode').value='hit';$('san').checked=true;$('heart').checked=true;$('sword').checked=true;$('foes').value=1;choose(3)
+}
+$('lang').onclick=()=>{lang=1-lang;paint()}
+function draft(){
+ const zhSword=weaponCard(0,true),enSword=weaponCard(1,true)
+ const weapons=[{zh:zhSword.name,en:enSword.name,description:zhSword.body,descriptionEn:enSword.body,BuffsLink:zhSword.BuffsLink,pending:zhSword.pending}]
+ return {weapons,type:'生死局 · 维吉里乌斯绽放技能。助战与伙伴共用攻击词条。',skills:skills.map(s=>{
+  const c=card(s,0,true),e=card(s,1,true)
+  return {id:887406+skills.indexOf(s),tier:Math.min(3,skills.indexOf(s)+1),zh:s.cn,en:s.en,description:[c.header,c.whole,c.hits].join('\n'),descriptionEn:[e.header,e.whole,e.hits].join('\n'),BuffsLink:c.BuffsLink,pending:c.pending}
+ }),statuses:statusCards(0,true).map((zh,i)=>{const en=statusCards(1,true)[i];return {zh:zh.name,en:en.name,description:zh.body,descriptionEn:en.body,BuffsLink:zh.BuffsLink,pending:zh.pending}})}
+}
+$('export').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify(draft(),null,2)],{type:'application/json'})),a=document.createElement('a')
+ a.href=url;a.download='血之洗礼-中英词条.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+if(location.hash==='#weapon')current=4
+paint()
+</script>
+</html>

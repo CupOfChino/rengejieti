@@ -20,7 +20,7 @@
       "ItemEffectDes": {
         "TarKey": "rien.partner.886112.ItemEffectDes",
         "SheetKey": "",
-        "InputText": "<color=#EBC556>[里恩专属]</color> 自动装备，不可卸下。\n<color=#55D8EF>[装备时]</color> 获得[[buff:886151]]<color=#AAC4D2>遮盖伤口的假面</color>。\n战斗中生命值降至上限的60%时，本回合内不再损失生命值。\n<color=#55D8EF>[下回合开始时]</color> 假面转为[[buff:886152]]<color=#E76160>灼烧着的伤口</color>。\n<color=#BFA4EB>[战斗结束时]</color> 生命值高于上限的60%时，恢复为[[buff:886151]]<color=#AAC4D2>遮盖伤口的假面</color>。",
+        "InputText": "<color=#EBC556>[里恩专属]</color> 自动装备，不可卸下。\n<color=#55D8EF>[装备时]</color> 获得[[buff:886151]]<color=#AAC4D2>遮盖伤口的假面</color>。\n战斗中生命值降至上限的60%时，本回合内不再损失生命值。\n<color=#55D8EF>[回合开始时]</color> 若上回合触发假面的保护，假面转为[[buff:886152]]<color=#E76160>灼烧着的伤口</color>。\n<color=#BFA4EB>[战斗结束时]</color> 生命值高于上限的60%时，恢复为[[buff:886151]]<color=#AAC4D2>遮盖伤口的假面</color>。",
         "Characteristic": null
       },
       "IconPathReference": {
@@ -70,7 +70,7 @@
         "OverrideDesc": {
           "TarKey": "rien.partner.886112.ItemEffectDes",
           "SheetKey": "",
-          "InputText": "<color=#EBC556>[里恩专属]</color> 自动装备，不可卸下。\n<color=#55D8EF>[装备时]</color> 获得[[buff:886151]]<color=#AAC4D2>遮盖伤口的假面</color>。\n战斗中生命值降至上限的60%时，本回合内不再损失生命值。\n<color=#55D8EF>[下回合开始时]</color> 假面转为[[buff:886152]]<color=#E76160>灼烧着的伤口</color>。\n<color=#BFA4EB>[战斗结束时]</color> 生命值高于上限的60%时，恢复为[[buff:886151]]<color=#AAC4D2>遮盖伤口的假面</color>。",
+          "InputText": "<color=#EBC556>[里恩专属]</color> 自动装备，不可卸下。\n<color=#55D8EF>[装备时]</color> 获得[[buff:886151]]<color=#AAC4D2>遮盖伤口的假面</color>。\n战斗中生命值降至上限的60%时，本回合内不再损失生命值。\n<color=#55D8EF>[回合开始时]</color> 若上回合触发假面的保护，假面转为[[buff:886152]]<color=#E76160>灼烧着的伤口</color>。\n<color=#BFA4EB>[战斗结束时]</color> 生命值高于上限的60%时，恢复为[[buff:886151]]<color=#AAC4D2>遮盖伤口的假面</color>。",
           "Characteristic": null
         },
         "Arrts": [],

@@ -13,36 +13,35 @@ namespace ValennaBattle
             profile.SkillFrameVisible = (actor, id) => VergiliusRules.IsMove(id) ? ValennaBossBattle.IsGuide(actor) :
                 LucioShows.IsSkill(id) || ValennaPlugin.HasPalermo(actor);
 
-            var blue = new Color32(80, 176, 250, 255);
-            var yellow = new Color32(246, 216, 85, 255);
-            var orange = new Color32(255, 151, 58, 255);
-            var red = new Color32(249, 49, 64, 255);
-
-            void Skills(Color32 color, int level, params int[] ids)
+            void Skills(SkillSin sin, int level, params int[] ids)
             {
                 foreach (int id in ids)
                 {
                     profile.Skills.Add(id, level);
-                    profile.SkillColors.Add(id, color);
+                    profile.SkillSins.Add(id, sin);
                 }
             }
 
-            Skills(blue, 0, 885121, 885306);
-            Skills(red, 0, 885401, 885402, 885403);
-            Skills(red, 2, 885404);
-            Skills(red, 3, 885405);
+            // 9-42 的同名「解鹿」分属傲慢（师傅）和暴怒（徒弟）。预知为忧郁，保留三级警告。
+            Skills(SkillSin.Pride, 0, 885121);
+            Skills(SkillSin.Pride, 2, 885126);
+            Skills(SkillSin.Gloom, 0, 885306);
+            Skills(SkillSin.Gloom, 2, 885305);
+            Skills(SkillSin.Gloom, 3, ValennaKit.PrescienceSkillId);
+            Skills(SkillSin.Sloth, 0, 885124, 885127);
+            Skills(SkillSin.Sloth, 2, 885303);
+            Skills(SkillSin.Lust, 0, StrikeProfiles.RabbitId, 885301, 885302);
+            Skills(SkillSin.Lust, 2, 885128);
+            Skills(SkillSin.Wrath, 0, 885401, 885402, 885403);
+            Skills(SkillSin.Wrath, 2, 885404);
+            Skills(SkillSin.Wrath, 3, StrikeProfiles.ExecutionId, 885304, 885405);
+
             // 9-42 被动栏仅「向导」和「猩红视线」有友方危险等级，心是独立被动。
             var friendly = new Color32(104, 225, 142, 255);
             profile.Traits.Add(885412, 3);
             profile.TraitBadges.Add(885412, (friendly, VergiliusFilm.Icon("ally3")));
             profile.Traits.Add(885413, 1);
             profile.TraitBadges.Add(885413, (friendly, VergiliusFilm.Icon("ally")));
-            Skills(blue, 2, 885126, 885305);
-            Skills(yellow, 0, 885124, 885127);
-            Skills(yellow, 2, 885303);
-            Skills(orange, 0, StrikeProfiles.RabbitId, 885301, 885302);
-            Skills(orange, 2, 885128);
-            Skills(red, 3, StrikeProfiles.ExecutionId, ValennaKit.PrescienceSkillId, 885304);
 
             profile.Traits.Add(StrikeProfiles.PrescienceTraitId, 2);
             profile.Traits.Add(LucioKit.DuelTrait, 2);

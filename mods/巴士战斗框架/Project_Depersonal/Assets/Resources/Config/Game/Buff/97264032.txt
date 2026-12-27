@@ -1,0 +1,46 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 97264032,
+      "Name": {
+        "TarKey": "bus97264.Buff.97264032.Name",
+        "SheetKey": "",
+        "InputText": "紧急用K公司安瓿",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "bus97264.Buff.97264032.Des",
+        "SheetKey": "",
+        "InputText": "<color=#EE827B>[受到致命伤害时]</color> 满足救援条件时，消耗1层，免于阵亡并恢复全部生命值。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "bus97264_ampule"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 3,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "FxPlayType": 0,
+      "PlayFxInBattle": false,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": [],
+      "LayerCount": {
+        "Value": "1"
+      },
+      "OverrideInitLayer": false,
+      "InitLayer": 1,
+      "MaxLayer": 9999,
+      "IconPath": "UI/Textures/Icon/Buff/bus97264_ampule"
+    }
+  }
+}

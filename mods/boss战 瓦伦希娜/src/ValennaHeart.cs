@@ -96,8 +96,16 @@ namespace ValennaBattle
             private static MethodBase TargetMethod() => AccessTools.Method("XinEditor.HeartVisualPlacement:LateUpdate");
             private static void Postfix(MonoBehaviour __instance, RoleModel ____model)
             {
-                if (____model != null && IsPreset(____model.Role?.Data))
-                    __instance.transform.localPosition = Vector3.zero;
+                if (____model == null) return;
+                var role = ____model.Role?.Data;
+                if (!IsPreset(role) && !ValennaBossEncounter.IsValencinaId(role?.ConfigId)) return;
+                var fx = __instance.transform;
+                fx.localPosition = Vector3.zero;
+                fx.localScale = new Vector3(.35f, .35f, 1f);
+                // 自定义心已按原缩放换算过脚点，预设改宽高后按世界坐标重新贴脚。
+                var anchor = fx.Find("Shin.Foot");
+                if (anchor != null && ____model.Trans_Base != null)
+                    anchor.position = ____model.Trans_Base.position;
             }
         }
 

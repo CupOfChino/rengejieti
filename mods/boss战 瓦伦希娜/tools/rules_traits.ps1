@@ -41,7 +41,7 @@ $immunity = '攻击无法被取消。免疫{昏迷}、{魅惑}、{恐惧}和骨�
 $resist = '受到的负面状态伤害-80%，受到的法术伤害-50%。~Take 80% less damage from negative statuses and 50% less damage from spells.'
 $dodge = '闪避检定获得1颗奖励骰。~Gain 1 bonus die on Dodge checks.'
 $refresh = '回合开始时~若{预知眼}未过热，恢复10层充能。~If {预知眼} is not overheated, recover 10 charge.'
-$assist = '辅助闪避~在场敌人为1名、2名、3名及以上时，分别消耗5层、3层、1层充能。~Spend 5, 3 or 1 charge against 1, 2 or at least 3 enemies respectively.'
+$assist = '检定时~在场敌人为1名、2名、3名及以上时，辅助闪避分别消耗5层、3层、1层充能。~Assisted Dodge costs 5, 3 or 1 charge against 1, 2 or at least 3 enemies respectively.'
 $steadfast = '同一回合内累计损失的生命值达到20点时，获得{坚守}（每回合1次）。~Gain {坚守} after losing a total of 20 HP in a turn (once per turn).'
 $rules['Trait/885202'] = @"
 生命值上限为320点，意志和意志上限各+100。~Maximum HP is 320. Willpower and its maximum both increase by 100.
@@ -49,8 +49,8 @@ $immunity
 $dodge
 $resist
 $steadfast
-登场时~自身行动槽+2，敌方行动槽最少的角色本场战斗行动槽+1。若友方行动槽总数仍少于敌方，自身额外获得1个行动槽。~Gain 2 action slots. The enemy with the fewest slots gains 1 for this battle. If allies still have fewer slots in total, gain 1 extra slot.
-卢西奥阵亡时~若友方行动槽总数较少，额外槽数改为卢西奥阵亡前槽数的一半（向上取整），否则移除额外槽。~If allies have fewer slots in total, replace the extra slot bonus with half of Lucio’s last slot count (rounded up). Otherwise remove the bonus.
+登场时，自身行动槽+2，敌方行动槽最少的角色本场战斗行动槽+1。若我方行动槽较少，自身再获得1个行动槽（维吉里乌斯助战时至多2个）。~On entry, gain 2 action slots. The enemy with the fewest slots gains 1 for this battle. If your side has fewer slots, gain 1 extra slot (up to 2 if Vergilius joins the fight).
+卢西奥阵亡后，按双方行动槽总数之差调整自身的额外行动槽。~When Lucio dies, your extra action slots adjust to the difference in total slots between the two sides.
 $refresh
 受到攻击时~敌方队员为1名、2名、3名及以上时，{预知眼}分别失去3层、2层、1层充能（不含向导与召唤物）。~{预知眼} loses 3, 2 or 1 charge against 1, 2 or at least 3 opponents respectively (excluding the Guide and summons).
 $($assist.Replace('层充能。','层充能（不含向导）。').Replace('respectively.','respectively (excluding the Guide).'))
@@ -66,7 +66,7 @@ $rules['Trait/885221'] = @'
 回合结束时~首次降至生命值下限后，瓦伦希娜与维吉里乌斯于下回合开始时登场。~After HP first reaches its floor, Valencina and Vergilius enter at the start of the next turn.
 '@
 $duel = @'
-对抗结束时~对参与对抗的敌人施加1层{决斗高潮}。~Inflict 1 {决斗高潮} on the opposing enemy.
+对抗时~无论胜负，对抗结束后对敌人施加1层{决斗高潮}。~Win or lose, inflict 1 {决斗高潮} on the opponent after the clash.
 命中时~施加1层{决斗高潮}（每次使用技能对同一目标至多1次）。~Inflict 1 {决斗高潮} (once per target per skill use).
 '@
 $rules['Trait/885222'] = @"
@@ -74,7 +74,7 @@ $rules['Trait/885222'] = @"
 $($duel.Replace('{决斗高潮}','{首领决斗}'))
 "@
 $rules['Trait/885223'] = @'
-瓦伦希娜登场时~获得2层{守护}，行动槽变为3个，优先与维吉里乌斯的单体攻击对抗。~Gain 2 {守护} and set action slots to 3. Prioritize clashing with Vergilius’s single-target attacks.
+瓦伦希娜登场时，获得2层{守护}，行动槽变为3个，优先与维吉里乌斯的单体攻击对抗。~When Valencina enters, gain 2 {守护} and set action slots to 3. Prioritize clashing with Vergilius’s single-target attacks.
 回合开始时~瓦伦希娜登场后，每回合获得1层{援护防御}。~After Valencina arrives, gain 1 {援护防御} each turn.
 '@
 $rules['Trait/885224'] = @"
@@ -86,9 +86,9 @@ $resist
 "@
 $rules['Trait/885225'] = @'
 受到攻击时~获得{心——瓦伦希娜}。~Gain {心——瓦伦希娜}.
-卢西奥阵亡时~获得{心——瓦伦希娜}。~Gain {心——瓦伦希娜}.
+卢西奥阵亡时，获得{心——瓦伦希娜}。~When Lucio dies, gain {心——瓦伦希娜}.
 '@
-$rules['Trait/885226'] = '卢西奥阵亡时~下回合开始时激活「狩猎时刻」。~Activate Time to Hunt at the start of the next turn.'
+$rules['Trait/885226'] = '回合开始时~若卢西奥于上回合阵亡，激活「狩猎时刻」。~If Lucio died last turn, activate Time to Hunt.'
 $rules['Trait/885228'] = @"
 意志和意志上限各+100。~Willpower and its maximum both increase by 100.
 $immunity
@@ -141,8 +141,8 @@ $rules['Trait/885418'] = '尚未绽放。~Yet to bloom.'
 $eyeRound = '回合开始时~战斗与探索中均恢复10层充能。~Recover 10 charge in both battle and exploration.'
 $eyeHit = '受到攻击时~失去5层充能。~Lose 5 charge.'
 $eyeCheck = '对抗时~获得1颗奖励骰。~Gain 1 bonus die.'
-$eyeDodge = '辅助闪避~消耗5层充能，获得2颗奖励骰。~Spend 5 charge to gain 2 bonus dice.'
-$weakDodge = '辅助闪避~消耗5层充能，获得1颗奖励骰。消耗前充能不低于10层时，改为获得2颗。~Spend 5 charge to gain 1 bonus die, or 2 if you had at least 10 charge before spending.'
+$eyeDodge = '检定时~辅助闪避消耗5层充能，获得2颗奖励骰。~Assisted Dodge spends 5 charge to grant 2 bonus dice.'
+$weakDodge = '检定时~辅助闪避消耗5层充能，获得1颗奖励骰。消耗前充能不低于10层时，改为获得2颗。~Assisted Dodge spends 5 charge to grant 1 bonus die, or 2 if you had at least 10 charge before spending.'
 $eyeBase = '每层充能使所有检定的成功区间+1（至多30层）。~Each charge adds +1 to the success range of all checks (up to 30 charge).'
 $rules['Buff/885135'] = @"
 $eyeBase
@@ -226,7 +226,6 @@ $rules['Buff/885334'] = @'
 $rules['Buff/885335'] = @'
 每层使受到的所有伤害-1点（至多3层）。~Take 1 less damage from all sources per stack (up to 3 stacks).
 友方因对抗失败或混乱即将受到单体攻击时，消耗1层，使用「我将守护」替其迎击。~When an ally faces a single-target attack after losing a clash or while staggered, spend 1 stack to intercept with I Will Protect.
-优先由层数较多的友方援护，层数相同时由速度较快者援护。~The ally with the most stacks intercepts first. Higher Speed breaks ties.
 回合结束时~移除全部层数。~Remove all stacks.
 '@
 $rules['Buff/885431'] = '每层可代替1点生命值承受伤害，不会自然恢复（至多600层）。~Each stack absorbs 1 damage in place of HP. Does not regenerate naturally (up to 600 stacks).'

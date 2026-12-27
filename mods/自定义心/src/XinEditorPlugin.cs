@@ -33,7 +33,7 @@ namespace XinEditor
         /// <summary>心用的帧动画特效（数据包里 Game/ExtraAnim/&lt;名字&gt;.txt）。</summary>
         internal static string FrameEffectName = "xin_glow";
         internal static string FrameEffectAnim = "idle";
-        internal static int FrameEffectPoint = 2;   // 2 = 身体正中（图层由特效配置里的 SortOrder 压到角色下面）
+        internal static int FrameEffectPoint = 2;   // 原生状态挂点，双层心光另按 Trans_Base 定位。
         internal static bool EnableHeartVisuals = true;
 
         private ConfigEntry<bool> _debugAutoHeart;
@@ -46,6 +46,7 @@ namespace XinEditor
         private void Awake()
         {
             Log = Logger;
+            ShinPlayer.Locate(Info?.Location);
             Store = new HeartStore();
             try
             {

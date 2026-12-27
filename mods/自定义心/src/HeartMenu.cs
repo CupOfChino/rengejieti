@@ -84,12 +84,12 @@ namespace XinEditor
             try
             {
                 await role.AddTrait(HeartConstants.DefaultHeartTraitId, true);
-                Hint("「" + HeartStore.SafeRoleName(role) + "」获得了【心】特质。");
+                Hint("「" + HeartStore.SafeRoleName(role) + "」获得了「心」特质。");
             }
             catch (Exception e)
             {
                 XinEditorPlugin.LogError("添加【心】特质失败：" + e);
-                Hint("添加【心】特质失败，看日志。");
+                Hint("添加「心」特质失败，看日志。");
             }
         }
 
@@ -165,7 +165,7 @@ namespace XinEditor
                     }
                     if (HeartMenu.HasHeartTrait(tarRole))
                     {
-                        HeartMenu.Hint("「" + HeartStore.SafeRoleName(tarRole) + "」已经有【心】特质了。");
+                        HeartMenu.Hint("「" + HeartStore.SafeRoleName(tarRole) + "」已经有「心」特质了。");
                         return false;
                     }
                     HeartMenu.AddHeartTrait(tarRole);
@@ -179,7 +179,7 @@ namespace XinEditor
                     }
                     if (!HeartMenu.HasHeartTrait(tarRole))
                     {
-                        HeartMenu.Hint("「" + HeartStore.SafeRoleName(tarRole) + "」还没有【心】特质，先用「添加「心」」。");
+                        HeartMenu.Hint("「" + HeartStore.SafeRoleName(tarRole) + "」还没有「心」特质，请先添加「心」。");
                         return false;
                     }
                     HeartEditorWindow.Open(tarRole);
@@ -193,7 +193,7 @@ namespace XinEditor
                     }
                     if (!HeartMenu.HasHeartTrait(tarRole))
                     {
-                        HeartMenu.Hint("「" + HeartStore.SafeRoleName(tarRole) + "」没有【心】特质，不用移除。");
+                        HeartMenu.Hint("「" + HeartStore.SafeRoleName(tarRole) + "」没有「心」特质，不用移除。");
                         return false;
                     }
                     HeartMenu.RemoveHeartTrait(tarRole);

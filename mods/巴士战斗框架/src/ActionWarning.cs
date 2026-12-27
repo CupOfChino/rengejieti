@@ -1,5 +1,6 @@
 using System;
 using System.Reflection;
+using System.Threading.Tasks;
 using Game;
 using Game.SkillData;
 using HarmonyLib;
@@ -16,6 +17,80 @@ namespace BusCombat
             return null;
         }
 #if DEP_CURRENT
+        // 选目标时官方的 LocalSelectingHint 只有行动类型。确认前仅换本地画面，不提交行动。
+        [HarmonyPatch(typeof(UIBattlePanel), nameof(UIBattlePanel.ShowTargetSelectMenu))]
+        private static class TargetIcon
+        {
+            private static int revision;
+
+            private static void Postfix(UIBattlePanel __instance, BattleSkillData __7, bool ____selectItem,
+                Task __result, bool __runOriginal)
+            {
+                int token = ++revision;
+                if (!__runOriginal || ____selectItem || __7 == null || __result == null ||
+                    CoreHelper.IsInNetworkWorld || CurrentGame.FightContent?.IsSpecialBattleActive == true) return;
+                var actor = BattleHelper.BattleHeroInfo;
+                var action = actor?.CurrentBehaviourData;
+                var skill = action?.BattleSkillData;
+                if (skill == null || (!ReferenceEquals(skill, __7) &&
+                    (skill.Id != __7.Id || string.IsNullOrEmpty(skill.SourceKey) || skill.SourceKey != __7.SourceKey ||
+                     skill.RoleKey != __7.RoleKey))) return;
+                _ = Preview(__result, __instance, actor, action, skill, token);
+            }
+
+            private static async Task Preview(Task menu, UIBattlePanel panel, BattleRole actor,
+                BattleActiveBehaviorData action, BattleSkillData skill, int token)
+            {
+                bool Current() => token == revision && panel != null && panel.IsOpen &&
+                    panel.ShowType == UIBattlePanel.EShowType.TargetSelect && !CoreHelper.IsInNetworkWorld &&
+                    BattleHelper.IsInBattle && BattleHelper.BattleHeroInfo == actor &&
+                    ReferenceEquals(actor.CurrentBehaviourData, action) && ReferenceEquals(action.BattleSkillData, skill);
+                try
+                {
+                    await menu;
+                    if (!Current() || skill.Config?.UseCustomIcon != true) return;
+                    var hud = actor.Model?.Hud;
+                    if (hud == null) return;
+                    int index = -1;
+                    RectTransform frame = null;
+                    if (GetSlotCount != null && GetSlotData != null && GetSlotAnchor != null)
+                    {
+                        int count = GetSlotCount(actor);
+                        for (int i = 0; i < count; i++)
+                            if (ReferenceEquals(GetSlotData(actor, i), action))
+                            {
+                                frame = GetSlotAnchor(actor, i);
+                                if (frame != null) index = i;
+                                break;
+                            }
+                    }
+                    bool StillSelecting() => Current() && hud != null && actor.Model?.Hud == hud &&
+                        (index < 0 ? hud.IsSkillIconMarkerMode(EBattleHudSkillIconMarkerMode.LocalSelectingHint) :
+                         frame != null && ReferenceEquals(GetSlotData(actor, index), action) && GetSlotAnchor(actor, index) == frame);
+                    if (!StillSelecting()) return;
+                    var icon = index < 0 ? hud.Image_SkillIcon : frame.Find("Image_SkillIcon")?.GetComponent<UnityEngine.UI.Image>();
+                    if (icon == null) return;
+                    var previous = icon.sprite;
+                    Sprite actual = null;
+                    await skill.GetIcon(sprite => actual = sprite);
+                    if (actual == null || !StillSelecting() || icon == null || icon.sprite != previous) return;
+                    icon.sprite = actual;
+                    if (index >= 0) DrawSlot(frame, actor, action);
+                    else
+                    {
+                        if (hud.Anim_SkillShow != null && hud.Anim_SkillShow.transform is RectTransform native)
+                            BusWarningArt.SetSlot(native, WarningLevel(skill));
+                        BusSkillFrame.SetActionFrame(icon.transform, actor, skill);
+                    }
+                }
+                catch (OperationCanceledException) { }
+                catch (Exception ex)
+                {
+                    if (!menu.IsFaulted) Debug.LogWarning("[BusCombat] 技能图标预览失败 " + ex.Message);
+                }
+            }
+        }
+
         private static Type ExtraSlotView, ExtraSlotApi;
         internal static Func<BattleRole, int> GetSlotCount { get; private set; }
         internal static Func<BattleRole, int, BattleActiveBehaviorData> GetSlotData { get; private set; }

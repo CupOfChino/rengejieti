@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "bus97264.Buff.97264003.Des",
         "SheetKey": "",
-        "InputText": "引爆目标的<color=#FFA15E>震颤</color>，每次分别结算。若已转为<color=#F35D50>震颤·灼热</color>，同时结算其爆炸效果。",
+        "InputText": "引爆目标的[[buff:97264001]]<color=#FFA15E>震颤</color>。若已转为[[buff:97264002]]<color=#F35D50>震颤·灼热</color>，每次引爆还会造成爆炸伤害。",
         "Characteristic": null
       },
       "IconPathReference": {

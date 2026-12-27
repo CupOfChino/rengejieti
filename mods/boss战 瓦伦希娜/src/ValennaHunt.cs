@@ -21,7 +21,12 @@ namespace ValennaBattle
             internal bool IsBoss;
             internal BuffData BossMark;
             internal int RenewInRound;
-            internal int Remainder;
+            // 一个阵营只抽一个猎物。伤害的小数余量按出手人保存。
+            internal readonly Dictionary<BattleRole, int> Hunters = new();
+            internal BattleRole ConsumedPrey;
+            internal int ConsumedRound = -1;
+
+            internal bool Includes(BattleRole actor) => actor != null && Hunters.ContainsKey(actor);
         }
 
         private static Hunt ForSide(bool ally)
@@ -34,7 +39,7 @@ namespace ValennaBattle
         internal static bool IsMarkedBy(BattleRole owner, BattleRole target)
         {
             Hunt hunt = owner == null ? null : ForSide(owner.IsAlly);
-            return hunt != null && hunt.Owner == owner && hunt.Prey == target && FindMark(hunt) != null;
+            return hunt != null && hunt.Includes(owner) && hunt.Prey == target && FindMark(hunt) != null;
         }
 
         internal static bool IsExecution(BattleActiveBehaviorData action) =>
@@ -71,7 +76,8 @@ namespace ValennaBattle
 #endif
             {
                 if (!IsExecution(__instance)) return true;
-                var prey = TargetFor(__instance.Self);
+                // 先读已确认的行动，清标后不再从新猎物推断本次目标。
+                var prey = __instance.Targets?.Find(role => CanResolve(__instance, role));
 #if DEP_CURRENT
                 __instance.TargetsKey.Clear();
                 if (prey != null) __instance.TargetsKey.Add(prey.Key);
@@ -86,6 +92,19 @@ namespace ValennaBattle
 
         internal static bool CanExecute(BattleRole owner, BattleRole target) =>
             IsMarkedBy(owner, target) && target.CheckCanBeSelectedAsTarget(owner);
+
+        // 选牌和手动点选仍要求活标。只有本轮已指向同一猎物的处置能在清标后继续。
+        internal static bool CanResolve(BattleActiveBehaviorData action, BattleRole target)
+        {
+            if (!IsExecution(action) || !LucioBattle.IsPresent(target)) return false;
+            BattleRole actor = action.Self;
+            if (actor == null || actor.IsAlly == target.IsAlly) return false;
+            if (CanExecute(actor, target)) return true;
+            Hunt hunt = ForSide(actor.IsAlly);
+            return hunt != null && hunt.Includes(actor) && hunt.ConsumedPrey == target &&
+                hunt.ConsumedRound == BattleHelper.FightContent.Round && action.Targets.Contains(target) &&
+                target.CheckCanBeSelectedAsTarget(actor);
+        }
 
         private static BuffData FindMark(Hunt hunt)
         {
@@ -147,8 +166,13 @@ namespace ValennaBattle
             bool isBoss = ValennaBossEncounter.IsBoss(owner);
             if (isBoss && !ValennaBossBattle.CanBossMarkPrey(fight, owner)) return;
             var sides = Hunts.GetOrCreateValue(fight);
-            if (sides.ContainsKey(owner.IsAlly)) return;
+            if (sides.TryGetValue(owner.IsAlly, out var team))
+            {
+                if (team.IsBoss == isBoss && !team.Includes(owner)) team.Hunters.Add(owner, 0);
+                return;
+            }
             var hunt = new Hunt { Owner = owner, IsBoss = isBoss };
+            hunt.Hunters.Add(owner, 0);
             sides.Add(owner.IsAlly, hunt);
             await Assign(hunt);
         }
@@ -166,7 +190,8 @@ namespace ValennaBattle
         internal static async Task Avenge(BattleRole owner, BattleRole killer)
         {
             var hunt = ForSide(owner.IsAlly);
-            if (hunt?.Owner != owner) return;
+            if (hunt == null || !hunt.Includes(owner) || !LucioBattle.IsPresent(owner)) return;
+            hunt.Owner = owner;
             hunt.RenewInRound = 0;
             if (hunt.Prey != null) await ClearMark(hunt);
             if (ReferenceEquals(ForSide(owner.IsAlly), hunt)) await Assign(hunt, killer);
@@ -181,32 +206,35 @@ namespace ValennaBattle
         internal static async Task BeforeRound(BattleRole owner)
         {
             Hunt hunt = owner == null ? null : ForSide(owner.IsAlly);
-            if (hunt == null || hunt.Owner != owner || hunt.RenewInRound != BattleHelper.FightContent.Round) return;
+            if (hunt == null || !hunt.Includes(owner) || !LucioBattle.IsPresent(owner) ||
+                hunt.RenewInRound <= 0 || hunt.RenewInRound > BattleHelper.FightContent.Round) return;
+            // 先认领再等待，先登记的师傅退场后其他人也能接手。
             hunt.RenewInRound = 0;
-            if (FindMark(hunt) == null && StrikeSequence.CanHit(owner))
-                await Assign(hunt);
+            hunt.Owner = owner;
+            if (FindMark(hunt) == null) await Assign(hunt);
         }
 
         internal static void BeginAttack(BattleRole owner)
         {
             Hunt hunt = owner == null ? null : ForSide(owner.IsAlly);
-            if (hunt != null && hunt.Owner == owner) hunt.Remainder = 0;
+            if (hunt != null && hunt.Includes(owner)) hunt.Hunters[owner] = 0;
         }
 
         internal static int BoostDamage(BattleRole owner, BattleRole target, int damage)
         {
             Hunt hunt = owner == null ? null : ForSide(owner.IsAlly);
-            if (damage <= 0 || hunt?.Owner != owner || hunt.Prey != target || FindMark(hunt) == null) return damage;
+            if (damage <= 0 || hunt == null || !hunt.Includes(owner) ||
+                hunt.Prey != target || FindMark(hunt) == null) return damage;
 
-            long scaled = 20L * damage + hunt.Remainder;
-            hunt.Remainder = (int)(scaled % 100);
+            long scaled = 20L * damage + hunt.Hunters[owner];
+            hunt.Hunters[owner] = (int)(scaled % 100);
             return (int)Math.Min(int.MaxValue, damage + scaled / 100);
         }
 
         internal static async Task PreyDefeated(BattleRole owner, BattleRole victim, bool execution)
         {
             Hunt hunt = owner == null ? null : ForSide(owner.IsAlly);
-            if (hunt?.Owner != owner || hunt.Prey != victim || !victim.IsDeath) return;
+            if (hunt == null || !hunt.Includes(owner) || hunt.Prey != victim || !victim.IsDeath) return;
 
             if (!hunt.IsBoss || execution) await ClearMark(hunt);
             if (execution) hunt.RenewInRound = BattleHelper.FightContent.Round + 1;
@@ -216,21 +244,23 @@ namespace ValennaBattle
         internal static async Task FinishExecution(BattleRole owner, BattleRole target)
         {
             Hunt hunt = owner == null ? null : ForSide(owner.IsAlly);
-            if (hunt?.Owner != owner || hunt.Prey != target) return;
+            if (hunt == null || !hunt.Includes(owner) || hunt.Prey != target) return;
             if (target.IsDeath)
             {
                 await PreyDefeated(owner, target, execution: true);
                 return;
             }
-            await ClearMark(hunt);
             var fight = BattleHelper.FightContent;
             if (fight != null)
             {
-                // 处置清标后等 3 个完整行动轮结束再补标，不能让回合末的全局 %3 补标立刻接上。
+                hunt.ConsumedPrey = target;
+                hunt.ConsumedRound = fight.Round;
+                // 只由第一发清标，等三个完整行动轮再补标。
                 hunt.RenewInRound = fight.Round + 4;
                 ValennaPlugin.Instance.Report(
                     $"处置命中未击杀：狩猎印记已清除，补标推迟到第 {hunt.RenewInRound} 行动轮。");
             }
+            await ClearMark(hunt);
         }
 
         private static async Task ClearMark(Hunt hunt)
@@ -301,7 +331,9 @@ namespace ValennaBattle
                 ? preferred : candidates[UnityEngine.Random.Range(0, candidates.Count)];
             BattleRole previous = hunt.Prey;
             hunt.Prey = target;
-            hunt.Remainder = 0;
+            hunt.ConsumedPrey = null;
+            hunt.ConsumedRound = -1;
+            hunt.Hunters[owner] = 0;
             if (hunt.IsBoss)
             {
                 // 目标归战斗管理。状态栏直接读取标记，免疫或状态变更事件都接触不到它。

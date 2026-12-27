@@ -90,6 +90,12 @@ namespace BusCombat.Gameplay
             var enabled=Enabled();
             string workshop=Path.GetDirectoryName(enabled["BusCombat"]);
             string bus=Path.Combine(enabled["BusCombat"],"Bus");
+#if BUS_CLASH_TRIAL
+            // 仅供本机试战宿主。正式宿主只识别游戏实际启用的条目。
+            if(enabled.ContainsKey("Vergil945")||!Array.Exists(Catalog.Modules,x=>x.StartsWith("Vergil945|ttrpg.vergil945|",StringComparison.Ordinal)))
+                throw new InvalidDataException("拼点试战需要独立的维吉尔开发清单，不能重复装载");
+            enabled.Add("Vergil945",Path.Combine(bus,"ClashTrial"));
+#endif
             InterludeWork.Setup(workshop);
             string code=GameCode();
             Verify(Path.Combine(game,"GameAssembly.dll"),Catalog.Engine);

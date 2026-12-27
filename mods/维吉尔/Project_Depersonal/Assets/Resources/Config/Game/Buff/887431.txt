@@ -1,0 +1,45 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 887431,
+      "Name": {
+        "TarKey": "vg945.Buff.887431.Name",
+        "SheetKey": "",
+        "InputText": "血之洗礼",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "vg945.Buff.887431.Des",
+        "SheetKey": "",
+        "InputText": "可使用E.G.O展现技能。免疫[[buff:103]]<color=#E76160>流血</color>伤害（层数仍可增减）。\n<color=#55D8EF>[回合开始时]</color> 获得3层[[buff:97264007]]<color=#8CD6EB>迅捷</color>。\n<color=#A8E96D>[闪避成功时]</color> 以血刃反击1次（1d6＋DB，伤害-50%），命中时固定施加1层[[buff:103]]<color=#E76160>流血</color>。\n<color=#BFA4EB>[战斗结束时]</color> 移除本效果。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "vg945_baptism"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 1,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "InitLayer": 1,
+      "OverrideInitLayer": false,
+      "LayerCount": {
+        "Value": "1"
+      },
+      "MaxLayer": 1,
+      "Duration": 0,
+      "PlayFxInBattle": false,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": []
+    }
+  }
+}

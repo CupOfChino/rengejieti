@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "bus97264.Buff.97264020.Des",
         "SheetKey": "",
-        "InputText": "<color=#FFA15E>[被命中时]</color> 按命中前层数结算真实伤害，向上取整。\n1～10层时，受到层数1/4的真实伤害，消耗1层。\n超过10层时，受到层数1/3的真实伤害，消耗3层。\n<color=#BFA4EB>[战斗结束时]</color> 移除。",
+        "InputText": "<color=#EE827B>[受到攻击时]</color> 被敌人命中时，按受击前的层数受到真实伤害（向上取整）。\n1～10层时，伤害为层数的1/4，消耗1层。\n超过10层时，伤害为层数的1/3，消耗3层。\n<color=#BFA4EB>[战斗结束时]</color> 移除。",
         "Characteristic": null
       },
       "IconPathReference": {

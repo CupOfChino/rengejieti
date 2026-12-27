@@ -1,0 +1,26 @@
+// 读取离线页实际使用的选人、配对和受击过滤逻辑。
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const dir=path.join(__dirname,'../设计/血之洗礼');
+const page=fs.readFileSync(path.join(dir,'群攻选槽.html'),'utf8');
+const [logic,ui]=[...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+new Function(ui);
+const {selectTargets,fastest,affected}=new Function(logic+';return {selectTargets,fastest,affected}')();
+const actors=[6,2,4,4].map(speed=>({speed}));
+const low=()=>0,high=()=>.99;
+assert.deepEqual(selectTargets(actors,3,0,low),[0,1,2]);
+assert.deepEqual(selectTargets(actors,3,0,high),[0,1,3]);
+assert.deepEqual(selectTargets(actors,3,2,high),[2,1,3]);
+assert.deepEqual(selectTargets(actors.slice(0,1),4,0),[0]);
+assert.deepEqual(selectTargets(actors,7,1,high),[1,3,2,0]);
+assert.equal(fastest(actors,[2,3,1]),2);
+assert.equal(fastest(actors,[3,2,1]),3);
+assert.equal(fastest(actors,[1,3,0]),0);
+assert.equal(fastest(actors,[]),-1);
+const chosen=[0,1,3];
+assert.deepEqual(affected(chosen,0,false,true),[]);
+assert.deepEqual(affected(chosen,0,true,true),chosen);
+assert.deepEqual(affected(chosen,0,true,true,true),[0]);
+assert.deepEqual(affected(chosen,0,true,false,true),chosen);
+assert.deepEqual(affected(chosen,-1,true),chosen);
+assert.deepEqual(chosen,[0,1,3]);
+console.log('群攻试算通过，含慢速优先、同速抽选、人数不足、接招排序、无人接招及败退追击。');

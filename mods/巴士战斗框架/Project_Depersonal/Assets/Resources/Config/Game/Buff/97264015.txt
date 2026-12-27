@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "bus97264.Buff.97264015.Des",
         "SheetKey": "",
-        "InputText": "每层斗殴、力量及对抗判定成功区间+5，DB+1。同一判定只加一次。\n<color=#55D8EF>[回合结束时]</color> 移除。",
+        "InputText": "每层使斗殴、力量及对抗判定成功区间+5，使用伤害加值时DB+1。同一判定只生效1次。\n<color=#55D8EF>[回合结束时]</color> 移除全部层数。",
         "Characteristic": null
       },
       "IconPathReference": {

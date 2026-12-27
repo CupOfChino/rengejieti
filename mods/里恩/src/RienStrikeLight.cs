@@ -103,16 +103,7 @@ namespace RienPartner
                     if(!charge.enabled)return;
                     if(cross!=null){
                         // 举镰切图的金色握柄。两道窄锋先后拉开，交点固定，到瞬移帧一同熄灭。
-                        var grip=eye+view*new Vector3((id==37?23:20)*horizontal,18*unit,0);
-                        var q=view*Quaternion.Euler(0,0,-8*Mathf.Sign(horizontal));
-                        float longRay=RienTiming.Ease(age/.63f),shortRay=RienTiming.Ease((age-.10f)/.55f);
-                        float light=1-.32f*RienTiming.Ease((age-.72f)/.28f);
-                        charge.transform.SetPositionAndRotation(grip,q);
-                        cross.transform.SetPositionAndRotation(grip,q*Quaternion.Euler(0,0,90));
-                        charge.transform.localScale=unit*new Vector3(46+232*longRay,190*light,1);
-                        cross.transform.localScale=unit*new Vector3(24+158*shortRay,162*light,1);
-                        charge.color=new Color(1,1,1,(.28f+.72f*RienTiming.Ease(age/.32f))*light);
-                        cross.color=new Color(1,1,1,RienTiming.Ease(age/.38f)*light);
+                        PaintGrip(eye+view*new Vector3((id==37?23:20)*horizontal,18*unit,0),view,horizontal,unit,age);
                         return;
                     }
                     bool foil=id is 24 or 32||id==3&&t>=21;
@@ -124,9 +115,28 @@ namespace RienPartner
                     charge.transform.localScale=Vector3.one*(unit*142*(.35f+.65f*power));
                     charge.color=new Color(1,1,1,.35f+.65f*power);
                 }
-                void PaintSpace(float flashAge,int side,Vector3 chest,Quaternion view,float h){
-                    // 闪到背后即留下完整细线。滑步时刃光骤宽，银色高光沿同一条刀线扫过。
-                    float age=flashAge-RienTiming.StopFrames;
+                // 两形态举镰原图金柄中心 (438,547)，相对脚点约 (-42,408)，按人物朝向镜像。
+                internal void RaisedScythe(float frames,Vector3 feet,Quaternion view,int side,float unit){
+                    float age=1+frames/RienTiming.WindupFrames;
+                    charge.enabled=cross.enabled=age>=0&&age<1;
+                    if(!charge.enabled)return;
+                    var grip=feet+view*new Vector3(-side*42,408,0)*(unit/200);
+                    PaintGrip(grip,view,-side,unit/81,age);
+                }
+                void PaintGrip(Vector3 grip,Quaternion view,float horizontal,float unit,float age){
+                    var q=view*Quaternion.Euler(0,0,-8*Mathf.Sign(horizontal));
+                    float longRay=RienTiming.Ease(age/.63f),shortRay=RienTiming.Ease((age-.10f)/.55f);
+                    float light=1-.32f*RienTiming.Ease((age-.72f)/.28f);
+                    charge.transform.SetPositionAndRotation(grip,q);
+                    cross.transform.SetPositionAndRotation(grip,q*Quaternion.Euler(0,0,90));
+                    charge.transform.localScale=unit*new Vector3(46+232*longRay,190*light,1);
+                    cross.transform.localScale=unit*new Vector3(24+158*shortRay,162*light,1);
+                    charge.color=new Color(1,1,1,(.28f+.72f*RienTiming.Ease(age/.32f))*light);
+                    cross.color=new Color(1,1,1,RienTiming.Ease(age/.38f)*light);
+                }
+                internal void PaintSpace(float flashAge,int side,Vector3 chest,Quaternion view,float h,float available=float.MaxValue){
+                    // 原版斜光压在宽刃上方，宽度与预览同步。
+                    float age=RienTiming.CutClock(flashAge,available);
                     float fade=RienTiming.Remaining(age);
                     beam.enabled=flashAge>=0&&fade>0;
                     glint.enabled=age>0&&age<11;
@@ -134,16 +144,16 @@ namespace RienPartner
                     float burst=RienTiming.Ease(age/2);
                     float width=.78f+burst*(7.6f-2.65f*RienTiming.Ease((age-2)/8));
                     beam.transform.position=chest;
-                    beam.flipX=side>0;
+                    beam.flipX=side<0;
                     beam.transform.rotation=view*Quaternion.Euler(0,0,side*RienRift.Slope);
                     // 收束只减薄刃面和亮度，两端始终留在原切线上。
-                    beam.transform.localScale=h*new Vector3(5.4f,width*fade,1);
-                    beam.color=new Color(1,1,1,(.76f+.24f*burst)*fade);
+                    beam.transform.localScale=h*new Vector3(5.4f,width*fade*2/3,1);
+                    beam.color=new Color(1,1,1,(.59f+.21f*burst)*fade);
                     if(!glint.enabled)return;
                     float sweep=age/11;
                     glint.transform.rotation=beam.transform.rotation;
-                    glint.transform.position=chest+beam.transform.rotation*new Vector3(side*(1-2*sweep)*1.92f,.052f,0)*h;
-                    glint.transform.localScale=h*new Vector3(1.5f,3.7f,1);
+                    glint.transform.position=chest+beam.transform.rotation*new Vector3(-side*(1-2*sweep)*1.92f,.052f,0)*h;
+                    glint.transform.localScale=h*new Vector3(1.5f,3.7f*2/3,1);
                     glint.color=new Color(1,1,1,Mathf.Sin(sweep*Mathf.PI));
                 }
                 internal void Paint(float t,int side,Vector3 chest,Quaternion view,float h,float flashAge){

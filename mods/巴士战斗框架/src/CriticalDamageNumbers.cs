@@ -143,10 +143,26 @@ namespace BusCombat
                 return Task.CompletedTask;
             }
 
+            // 只改变本次 HP 分支的读取，原生锁血来源及其他角色不受影响。
+            private static AttributeBottomLimitData ReadLimit(RoleData data) =>
+                data.HpBottomLimit?.BottomValue == 1 && BattleSupport.BeforeLastHp(data.Role)
+                    ? null : data.HpBottomLimit;
+
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions,
                 MethodBase __originalMethod)
             {
                 var code = new List<CodeInstruction>(instructions);
+                var limit = AccessTools.Field(typeof(RoleData), nameof(RoleData.HpBottomLimit));
+                int guards = 0;
+                for (int i = 0; i + 1 < code.Count; i++)
+                {
+                    if (code[i].opcode != OpCodes.Ldfld || !Equals(code[i].operand, limit) ||
+                        (code[i+1].opcode != OpCodes.Brfalse && code[i+1].opcode != OpCodes.Brfalse_S)) continue;
+                    code[i].opcode = OpCodes.Call;
+                    code[i].operand = AccessTools.Method(typeof(HealthNumberWait), nameof(ReadLimit));
+                    guards++;
+                }
+                if (guards != 1) throw new InvalidOperationException("安瓿：原生生命下限分支已变化");
                 var wait = AccessTools.Method(typeof(EffectShowStageExecution),
                     nameof(EffectShowStageExecution.WaitForPresentation), new[] { typeof(float) });
                 var owner = AccessTools.Field(__originalMethod.DeclaringType, "<>4__this");

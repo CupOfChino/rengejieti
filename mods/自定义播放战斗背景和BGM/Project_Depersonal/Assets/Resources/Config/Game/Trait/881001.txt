@@ -18,7 +18,7 @@
 			"Localization_Des" : {
 				"TarKey" : "",
 				"SheetKey" : "",
-				"InputText" : "将只属于自己的战斗领域具象化。\n\n特质苏醒时，进入战斗自动展开：切换战斗背景并播放自定义战斗BGM。\n特质沉睡时不会在战斗开始自动播放，不影响挂载的行动。\n无论苏醒还是沉睡，都可以在幕间编辑领域。\n战斗中也可以使用技艺「领域展开」重新展开一次。\n\n战斗结束后，背景与BGM都会恢复原样。",
+				"InputText" : "<color=#55D8EF>[战斗开始时]</color> 苏醒时自动切换背景与战斗音乐。多人同时展开时，仅速度最慢者生效。\n幕间可编辑「领域」。无论苏醒或沉睡，战斗中均可反复使用「领域展开」。\n<color=#BFA4EB>[战斗结束时]</color> 恢复原有背景与音乐。",
 				"Characteristic" : null
 			},
 			"BuffsLink" : [
@@ -32,7 +32,7 @@
 				"Localization_Functin" : {
 					"TarKey" : "",
 					"SheetKey" : "",
-					"InputText" : "自动展开",
+					"InputText" : "战斗开始时自动展开「领域」。",
 					"Characteristic" : null
 				},
 				"Inherent" : [
@@ -46,7 +46,7 @@
 				"Localization_Functin" : {
 					"TarKey" : "",
 					"SheetKey" : "",
-					"InputText" : "不在战斗开始自动播放，不影响挂载的行动",
+					"InputText" : "仅可手动展开「领域」。",
 					"Characteristic" : null
 				},
 				"Inherent" : [

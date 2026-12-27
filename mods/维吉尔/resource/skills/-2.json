@@ -1,0 +1,115 @@
+{
+  "board": {
+    "version": 1,
+    "name": "维吉里乌斯 · 状态 · 盲血",
+    "model": "vergilius-editor-model",
+    "rightModel": "lucio-editor-target",
+    "stage": {
+      "grid": false,
+      "background": "#39373b",
+      "camera": {
+        "enabled": false,
+        "keys": []
+      }
+    },
+    "duration": 1.1,
+    "steps": [
+      {
+        "at": 0,
+        "x": 0,
+        "reach": 0,
+        "face": 1,
+        "y": 0
+      }
+    ],
+    "targetSteps": [
+      {
+        "at": 0,
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "actors": {
+      "left": {
+        "action": "vg_ego-idle",
+        "offsetX": -91,
+        "rise": 17,
+        "flip": false,
+        "at": 0,
+        "cues": []
+      },
+      "right": {
+        "action": "idle",
+        "offsetX": -69,
+        "rise": 17,
+        "flip": false,
+        "at": 0,
+        "cues": [
+          {
+            "at": 0.233333,
+            "action": "hurt",
+            "flip": false
+          },
+          {
+            "at": 0.5,
+            "action": "idle",
+            "flip": false
+          }
+        ]
+      }
+    },
+    "hits": [],
+    "layers": [
+      {
+        "asset": "vg-shadow",
+        "name": "靶点投影",
+        "side": "right",
+        "anchor": "feet",
+        "x": 0,
+        "y": 0,
+        "size": 167,
+        "angle": 0,
+        "opacity": 1,
+        "behind": true,
+        "flipX": false,
+        "flipY": false,
+        "start": 0,
+        "duration": 1.1,
+        "motion": "still",
+        "scaleX": 1,
+        "scaleY": 1,
+        "travelX": 0,
+        "travelY": 0,
+        "turn": 0,
+        "motionTime": 0,
+        "playbackRate": 1
+      },
+      {
+        "asset": "vg-ego-spine",
+        "name": "盲血 · 血刺破地",
+        "side": "right",
+        "anchor": "feet",
+        "x": 0,
+        "y": 105,
+        "size": 252,
+        "angle": 0,
+        "opacity": 1,
+        "behind": false,
+        "flipX": false,
+        "flipY": false,
+        "start": 0.1,
+        "duration": 0.8,
+        "motion": "still",
+        "scaleX": 1,
+        "scaleY": 1,
+        "travelX": 0,
+        "travelY": 0,
+        "turn": 0,
+        "motionTime": 0,
+        "playbackRate": 1
+      }
+    ],
+    "audioCues": []
+  },
+  "cues": []
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>维吉里乌斯 · 招式对照</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><i>V</i><div><small>绯红视线</small><h1>维吉里乌斯 · 招式对照</h1></div></div>
+  <nav id="roles" aria-label="形态"></nav>
+  <a id="source" target="_blank" rel="noopener">查看原版轨道 ↗</a>
+</header>
+<nav class="skills" id="skills" aria-label="招式"></nav>
+<section class="heading">
+ <h2 id="title">读取本地演出…</h2>
+ <select id="mode" aria-label="对照方式"><option value="try">动作试装 · 整招</option><option value="raw">原件分段</option><option value="film">游戏实录 · 整招</option></select>
+ <select id="match" aria-label="映射方法"><option value="pose">按姿势</option><option value="book">按原表</option></select>
+ <nav id="parts" aria-label="原版分段"></nav>
+ <select id="alt" aria-label="其他原件分段" hidden></select>
+ <select id="align" aria-label="对齐方式"><option value="hit">按动作对齐</option><option value="zero">从头同播</option></select>
+</section>
+<div id="status" role="status" hidden></div>
+<div id="error" role="alert" hidden></div>
+<section class="pair" id="pair">
+ <article class="original">
+  <div class="cap"><h3><b id="sideName">原版</b> <span id="num"></span></h3><code id="origID"></code><time id="origTime"></time></div>
+  <video id="clip" preload="metadata" playsinline muted src="../../video/维导参考视频.mp4" aria-label="原版实录"></video>
+  <canvas width="1440" height="864" id="original" aria-label="原版单段"></canvas>
+  <div class="track"><div id="dots1"></div><input type="range" id="seek1" min="0" step="any" value="0" aria-label="原版进度"></div>
+  <div class="points" id="marks1"></div>
+ </article>
+ <article class="current">
+  <div class="cap"><h3><b id="labelRight">现版</b> <span>整招分镜</span></h3><code id="nowID"></code><label class="mini"><input id="mirror" type="checkbox">镜像</label><select aria-label="缩放画面" id="zoom" class="mini"><option value=".75">75%</option><option value="1" selected>100%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="1.75">175%</option></select><time id="nowTime"></time></div>
+  <canvas width="1440" height="864" id="current" aria-label="现版整招"></canvas>
+  <div class="track"><div id="dots2"></div><input type="range" id="seek2" min="0" step="any" value="0" aria-label="现版进度"></div>
+  <div class="points" id="marks2"></div>
+ </article>
+</section>
+<div id="layerTools" hidden>
+ <strong>左侧原件</strong>
+ <select id="fxpick" aria-label="单看某层原件"></select>
+ <label><input type="checkbox" id="show-body" checked>人物</label>
+ <label><input type="checkbox" id="show-blade" checked>刃光与风</label>
+ <label><input type="checkbox" id="show-strike" checked>刺击与火星</label>
+ <label><input type="checkbox" id="show-blood" checked>血与剑气</label>
+ <label id="sizeBox">原件倍率<select id="size"><option value=".85">85%</option><option value="1" selected>100%</option><option value="1.2">120%</option><option value="1.35">135%</option><option value="1.5">150%</option></select></label>
+ <label title="只改变左侧特效的朝向，保持人物朝向"><input type="checkbox" id="flipFx">反转特效</label>
+ <button id="fxreset">恢复全部</button><small id="layerCount"></small>
+</div>
+<div class="controls">
+ <button id="restart">↻ 从头播</button><button id="play" class="lit">▶ 播放</button>
+ <button id="back" aria-label="前一帧">−1 帧</button><button id="next" aria-label="后一帧">+1 帧</button>
+ <select id="rate" aria-label="播放速度"><option value="1">原速</option><option value="0.75">0.75 倍</option><option value="0.5">半速</option><option value="0.25">0.25 倍</option></select>
+ <label><input type="checkbox" id="loop"> 循环</label>
+ <select id="sound" aria-label="声音"><option value="off">静音</option><option value="left">听原版</option><option value="right">听模组</option></select>
+ <span class="spacer"></span>
+ <button id="anchor">回到对照点</button>
+ <button id="solo">单看现版整招</button>
+</div>
+<section class="guide">
+ <div><b id="tag"></b><span id="note"></span></div>
+ <div class="meta" id="timing"></div>
+</section>
+<details><summary>原件来源与对齐方式　·　空格播放，← → 逐帧</summary>
+<p>「动作试装」沿用现版人物、受击靶和位移，左侧只挂原件。过长的起手和跨段事件按现版动作留出窗口，分段查看可听完整原声。切换「按姿势」与「按原表」比较两套对应关系。试挂只改变本页，未修改模组。特效保留采样时的挂点和方向，部分刃光会偏离受击靶。可选中单层，再勾选「反转特效」核对方向。声音分别取原件事件或现版音轨，互斥组取第一条。</p>
+<p>「原件分段」按助战 400012 的原始秒数、姿势与图层播放。每段独立看，绿色标记为可接续时刻。左侧下拉可查看该形态全部 17 段。原件缺少完整场上位移、镜头与受击目标。按原表查看会保留导出的槽位顺序，B、C 表示候选关系，不能据此确定实际选招。</p>
+<p>「游戏实录」来自本机 30 帧参考视频。常态按刀光和踢击近似对齐，血之洗礼按分镜的原片帧号定位。分段原件与实录都可改为从头同播。实录带运镜，在此模式下缩放只作用于右侧。分镜不含实战判定、动态心光和结算停顿。</p>
+<p>「血之洗礼」变身单独播放现版。提取表没有查到可独立配对的变身轨。9999 的独立 S4_2 仍按原表查阅。<a href="file:///E:/lim/五人战斗特效/Four/index.html#V9999E-U-1" target="_blank" rel="noopener">查看该轨 ↗</a></p>
+</details>
+</main>
+<script src="file:///E:/lim/五人战斗特效/Four/catalog.js"></script>
+<script src="../../temp/维导同屏缓存/renderer.js"></script>
+<script src="../../temp/维导同屏缓存/catalog.js"></script>
+<script src="动作映射.js"></script>
+<script src="原件图层.js"></script>
+<script src="compare.js"></script>
+</body></html>

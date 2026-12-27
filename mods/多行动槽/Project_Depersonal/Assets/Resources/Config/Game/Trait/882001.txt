@@ -32,7 +32,7 @@
 				"Localization_Functin" : {
 					"TarKey" : "",
 					"SheetKey" : "",
-					"InputText" : "进入战斗时与战斗每一幕开始时：\n速度 ≥ 100：获得 1 个额外行动槽\n速度 ≥ 300：再获得 1 个额外行动槽（最多 3 个）",
+					"InputText" : "进入战斗时与战斗每一幕开始时：\n速度 ≥ 100：获得 1 个额外行动槽\n速度 ≥ 300：再获得 1 个额外行动槽（至多3个）",
 					"Characteristic" : null
 				},
 				"Inherent" : [

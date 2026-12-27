@@ -1,0 +1,410 @@
+{
+  "vg945.Buff.887431.Name": [
+    "血之洗礼",
+    "Baptism of Blood"
+  ],
+  "vg945.Buff.887431.Des": [
+    "可使用E.G.O展现技能。免疫[[buff:103]]<color=#E76160>流血</color>伤害（层数仍可增减）。\n<color=#55D8EF>[回合开始时]</color> 获得3层[[buff:97264007]]<color=#8CD6EB>迅捷</color>。\n<color=#A8E96D>[闪避成功时]</color> 以血刃反击1次（1d6＋DB，伤害-50%），命中时固定施加1层[[buff:103]]<color=#E76160>流血</color>。\n<color=#BFA4EB>[战斗结束时]</color> 移除本效果。",
+    "Unlock E.G.O skills. Immune to [[buff:103]]<color=#E76160>Bleed</color> damage. Stacks can still increase or decrease.\n<color=#55D8EF>[Turn Start]</color> Gain 3 [[buff:97264007]]<color=#8CD6EB>Haste</color>.\n<color=#A8E96D>[On Evade]</color> Counter once with a blood blade (1d6 + DB, −50% damage). Inflict exactly 1 [[buff:103]]<color=#E76160>Bleed</color> on hit.\n<color=#BFA4EB>[Battle End]</color> Remove this effect."
+  ],
+  "vg945.Buff.887432.Name": [
+    "盲血",
+    "Blinding Blood"
+  ],
+  "vg945.Buff.887432.Des": [
+    "至多5层。\n<color=#55D8EF>[回合结束时]</color> 失去等同于自身[[buff:103]]<color=#E76160>流血</color>层数与盲血层数乘积的生命值（至多15点），随后额外触发1次[[buff:103]]<color=#E76160>流血</color>。\n<color=#55D8EF>[回合开始时]</color> 每层盲血使自身获得1层[[buff:97264008]]<color=#8CD6EB>束缚</color>和1层[[buff:103]]<color=#E76160>流血</color>，随后移除全部盲血。",
+    "Stacks up to 5 times.\n<color=#55D8EF>[Turn End]</color> Lose HP equal to your [[buff:103]]<color=#E76160>Bleed</color> stacks multiplied by your Blinding Blood stacks (up to 15 HP), then trigger [[buff:103]]<color=#E76160>Bleed</color> 1 extra time.\n<color=#55D8EF>[Turn Start]</color> Gain 1 [[buff:97264008]]<color=#8CD6EB>Bind</color> and 1 [[buff:103]]<color=#E76160>Bleed</color> per stack of Blinding Blood, then remove all Blinding Blood."
+  ],
+  "vg945.Buff.887433.Name": [
+    "心——猩红视线",
+    "Shin — The Red Gaze"
+  ],
+  "vg945.Buff.887433.Des": [
+    "速度+50，造成的伤害+50%（至多1层）。\n技能对目标施加[[buff:104]]<color=#F35D50>燃烧</color>或[[buff:103]]<color=#E76160>流血</color>时，对应状态的施加层数+1。\n<color=#BFA4EB>[战斗结束时]</color> 移除本效果。",
+    "Speed +50. Deal +50% damage (up to 1 stack).\nWhen your skills inflict [[buff:104]]<color=#F35D50>Burn</color> or [[buff:103]]<color=#E76160>Bleed</color> on a target, inflict 1 additional stack of that effect.\n<color=#BFA4EB>[Battle End]</color> Remove this effect."
+  ],
+  "vg945.Buff.887434.Name": [
+    "防御害虫【蜚蠊】",
+    "Defensive Pests [Cockroaches]"
+  ],
+  "vg945.Buff.887434.Des": [
+    "至多50层。每层抵消1层敌方施加的负面状态，特殊标记、[[buff:97264009]]<color=#EE827B>威力降低</color>和自身施加的状态除外。\n耗尽后，下回合不再获得本状态，改为获得10层[[buff:97264013]]<color=#EE827B>防御等级降低</color>。",
+    "Up to 50 stacks. Each stack blocks 1 stack of a negative effect from enemies. Special marks, [[buff:97264009]]<color=#EE827B>Power Down</color> and self-inflicted effects are unaffected.\nWhen depleted, gain 10 [[buff:97264013]]<color=#EE827B>Defense Level Down</color> instead of this effect next turn."
+  ],
+  "vg945.Buff.887435.Name": [
+    "皇帝的披风",
+    "The Emperor’s Cloak"
+  ],
+  "vg945.Buff.887435.Des": [
+    "每层抵消1点伤害（至多2000层）。\n<color=#55D8EF>[回合开始时]</color> 将护盾重置为[[buff:887434]]<color=#DBC08B>防御害虫【蜚蠊】</color>层数×40。",
+    "Each stack absorbs 1 damage (up to 2000 stacks).\n<color=#55D8EF>[Turn Start]</color> Reset the shield to 40 points per stack of [[buff:887434]]<color=#DBC08B>Defensive Pests [Cockroaches]</color>."
+  ],
+  "vg945.Item.887410.ItemName": [
+    "超高温罗马短剑",
+    "Superheated Gladius"
+  ],
+  "vg945.Item.887410.ItemDes": [
+    "猩红视线的佩剑。剑身烧至赤红时，切开血肉的同时便会顺手封死伤口。",
+    "The blade of the Red Gaze. Heated to crimson, it cauterizes flesh the instant it cuts."
+  ],
+  "vg945.Item.887410.ItemEffectDes": [
+    "单手武器，占用2个武器槽。伤害1d8。\n<color=#55D8EF>[装备时]</color> 斗殴+10。\n<color=#FFA15E>[攻击前]</color> 目标闪避成功区间-10。目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:103]]<color=#E76160>流血</color>每合计1层，闪避成功区间额外-2（至多额外-10）。\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264029]]<color=#EE827B>高温装置</color>。每回合首次以短剑命中时，额外施加1层并触发目标的[[buff:104]]<color=#F35D50>燃烧</color>1次。\n单次技能对同一目标施加的[[buff:104]]<color=#F35D50>燃烧</color>每超出上限2层，改为施加1层[[buff:97264029]]<color=#EE827B>高温装置</color>。\n神话武器，不可卸下。",
+    "One-handed weapon. Occupies 2 weapon slots. Deals 1d8 damage.\n<color=#55D8EF>[On Equip]</color> Brawl +10.\n<color=#FFA15E>[Before Attack]</color> Reduce the target’s Dodge success range by 10, plus 2 per 1 combined stack of [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color> on the target (up to 10 more).\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264029]]<color=#EE827B>High Temperature Device</color>. The first hit with this weapon each turn inflicts 1 more and triggers the target’s [[buff:104]]<color=#F35D50>Burn</color> once.\nFor every 2 stacks of [[buff:104]]<color=#F35D50>Burn</color> a single skill would inflict beyond a target’s limit, inflict 1 [[buff:97264029]]<color=#EE827B>High Temperature Device</color> instead.\nMythical weapon. Cannot be unequipped."
+  ],
+  "vg945.MythicalItem.887410.Localization_Name": [
+    "超高温罗马短剑",
+    "Superheated Gladius"
+  ],
+  "vg945.MythicalItem.887410.Localization_Des": [
+    "猩红视线的佩剑。剑身烧至赤红时，切开血肉的同时便会顺手封死伤口。",
+    "The blade of the Red Gaze. Heated to crimson, it cauterizes flesh the instant it cuts."
+  ],
+  "vg945.MythicalItem.887410.Localization_Effct": [
+    "斗殴+10，目标闪避成功区间-10至-20。\n命中施加1层高温装置。\n每回合首次命中额外施加1层，触发燃烧1次。\n每溢出2层燃烧，施加1层高温装置。\n不可卸下。",
+    "Brawl +10. Target Dodge range −10 to −20.\nOn hit, inflict 1 High Temperature Device. The first hit each turn inflicts 1 extra stack and triggers Burn.\nEvery 2 excess Burn inflict 1 High Temperature Device. Cannot be unequipped."
+  ],
+  "vg945.Trait.887411.Localization_Name": [
+    "偏离命运",
+    "Straying from Fate"
+  ],
+  "vg945.Trait.887411.Localization_Des": [
+    "自身阵亡或调查员全部阵亡时，战斗失败。",
+    "The battle is lost if you die or all investigators die."
+  ],
+  "vg945.Trait.887412.Localization_Name": [
+    "向导",
+    "Guide"
+  ],
+  "vg945.Trait.887412.Localization_Des": [
+    "仅攻击蜚蠊皇帝。免疫混乱与[[buff:97264003]]<color=#FFA15E>震颤引爆</color>引发的混乱。",
+    "Only attacks the Cockroach Emperor. Immune to Confusion and Stagger from [[buff:97264003]]<color=#FFA15E>Tremor Burst</color>."
+  ],
+  "vg945.Trait.887413.Localization_Name": [
+    "猩红视线",
+    "The Red Gaze"
+  ],
+  "vg945.Trait.887413.Localization_Des": [
+    "斗殴检定获得1颗奖励骰，困难成功和大成功区间各+10。\n<color=#EE827B>[受到攻击时]</color> 敌方对自身使用技能或反击时，在首次检定前对其施加1层[[buff:97264023]]<color=#EE827B>虚弱</color>（每次行动至多1次）。\n<color=#A8E96D>[闪避成功时]</color> 以「灼热切割」反击。绽放后改用血刃反击1次（1d6＋DB），命中时固定施加1层[[buff:103]]<color=#E76160>流血</color>。两种反击造成的伤害均-50%。\n<color=#55D8EF>[回合结束时]</color> 对生命值不低于上限50%的敌人，下回合施加3层[[buff:97264008]]<color=#8CD6EB>束缚</color>。",
+    "Gain 1 bonus die on Brawl checks and +10 to both Hard Success and Critical Success ranges.\n<color=#EE827B>[When Attacked]</color> Before the first check of an enemy skill or counter targeting you, inflict 1 [[buff:97264023]]<color=#EE827B>Feeble</color> on the attacker (once per action).\n<color=#A8E96D>[On Evade]</color> Counter with Scorching Slash. After manifesting E.G.O, counter with one blood blade strike (1d6 + DB) that inflicts exactly 1 [[buff:103]]<color=#E76160>Bleed</color> on hit. Both counters deal 50% less damage.\n<color=#55D8EF>[Turn End]</color> Inflict 3 [[buff:97264008]]<color=#8CD6EB>Bind</color> next turn on each enemy at or above 50% Max HP."
+  ],
+  "vg945.Trait.887414.Localization_Name": [
+    "血泪",
+    "Blood Tears"
+  ],
+  "vg945.Trait.887414.Localization_Des": [
+    "<color=#55D8EF>[使用时]</color> 消耗相当于生命值上限3%的[[buff:97264030]]<color=#8CD6EB>鲜血屏障</color>。不足时以生命值补足差额（生命值不低于1点）。\n<color=#A8E96D>[命中时]</color> 恢复相当于目标实际损失生命值10%的生命值。",
+    "<color=#55D8EF>[On Use]</color> Spend [[buff:97264030]]<color=#8CD6EB>Blood Barrier</color> equal to 3% of maximum HP. Pay any shortfall in HP, retaining at least 1 HP.\n<color=#A8E96D>[On Hit]</color> Recover 10% of the HP the target lost."
+  ],
+  "vg945.Trait.887415.Localization_Name": [
+    "血幕",
+    "Blood Curtain"
+  ],
+  "vg945.Trait.887415.Localization_Des": [
+    "<color=#55D8EF>[回合开始时]</color> 将全体友方的[[buff:97264030]]<color=#8CD6EB>鲜血屏障</color>重置为600层（含召唤物）。",
+    "<color=#55D8EF>[Turn Start]</color> Reset [[buff:97264030]]<color=#8CD6EB>Blood Barrier</color> to 600 stacks on all allies, including summons."
+  ],
+  "vg945.Trait.887416.Localization_Name": [
+    "■■■■的朋友之眼",
+    "Eyes of a Friend of ■■■■"
+  ],
+  "vg945.Trait.887416.Localization_Des": [
+    "可以使用「猩红视线」。",
+    "Can use The Red Gaze."
+  ],
+  "vg945.Trait.887417.Localization_Name": [
+    "心——猩红视线",
+    "Shin — The Red Gaze"
+  ],
+  "vg945.Trait.887417.Localization_Des": [
+    "<color=#55D8EF>[战斗开始时]</color> 获得[[buff:887433]]<color=#F9CA75>心——猩红视线</color>。",
+    "<color=#55D8EF>[Battle Start]</color> Gain [[buff:887433]]<color=#F9CA75>Shin — The Red Gaze</color>."
+  ],
+  "vg945.Trait.887418.Localization_Name": [
+    "绽放E.G.O－血之洗礼",
+    "Manifest E.G.O — Baptism of Blood"
+  ],
+  "vg945.Trait.887418.Localization_Des": [
+    "<color=#55D8EF>[回合开始时]</color> 作为助战时，第3回合获得[[buff:887431]]<color=#FF8783>血之洗礼</color>。\n<color=#55D8EF>[使用时]</color> 作为伙伴或调查员时，使用「绽放E.G.O－血之洗礼」获得[[buff:887431]]<color=#FF8783>血之洗礼</color>。\n绽放后，常态攻击技能替换为E.G.O展现技能。",
+    "<color=#55D8EF>[Turn Start]</color> As a story ally, gain [[buff:887431]]<color=#FF8783>Baptism of Blood</color> on turn 3.\n<color=#55D8EF>[On Use]</color> As a partner or investigator, use Manifest E.G.O — Baptism of Blood to gain [[buff:887431]]<color=#FF8783>Baptism of Blood</color>.\nAfter manifesting E.G.O, replace all normal attacks with E.G.O skills."
+  ],
+  "vg945.Trait.887421.Localization_Name": [
+    "向导",
+    "Guide"
+  ],
+  "vg945.Trait.887421.Localization_Des": [
+    "<color=#55D8EF>[回合开始时]</color> 全体友方恢复2点理智值。",
+    "<color=#55D8EF>[Turn Start]</color> All allies recover 2 Sanity."
+  ],
+  "vg945.Trait.887422.Localization_Name": [
+    "血幕",
+    "Blood Curtain"
+  ],
+  "vg945.Trait.887422.Localization_Des": [
+    "<color=#55D8EF>[回合开始时]</color> 将自身的[[buff:97264030]]<color=#8CD6EB>鲜血屏障</color>重置为60层，其他友方重置为10层（含召唤物）。",
+    "<color=#55D8EF>[Turn Start]</color> Reset [[buff:97264030]]<color=#8CD6EB>Blood Barrier</color> to 60 stacks on self and 10 on all other allies, including summons."
+  ],
+  "vg945.BattleSkill.887401.Name": [
+    "灼热穿刺",
+    "Scorching Piercing"
+  ],
+  "vg945.BattleSkill.887401.Description": [
+    "斗殴检定｜3段\n<color=#79CAD7>[对抗时]</color> 目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:103]]<color=#E76160>流血</color>每合计1层，成功区间+10（至多+20）。\n<color=#55D8EF>[使用时]</color> 目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:103]]<color=#E76160>流血</color>每合计1层，每段伤害骰点数+1（至多+2）。\n[[stage:I]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n[[stage:II]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n[[stage:III]] 1d6\n<color=#A8E96D>[命中时]</color> 目标每有1层[[buff:104]]<color=#F35D50>燃烧</color>，追加1点火焰伤害，随后使其[[buff:104]]<color=#F35D50>燃烧</color>减少1层。",
+    "Brawl check | 3 hits\n<color=#79CAD7>[On Clash]</color> Gain +10 to the clash success range per combined stack of [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color> on the target (up to +20).\n<color=#55D8EF>[On Use]</color> Add 1 to each hit’s damage roll per combined stack of [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color> on the target (up to +2).\n[[stage:I]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:104]]<color=#F35D50>Burn</color>.\n[[stage:II]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:104]]<color=#F35D50>Burn</color>.\n[[stage:III]] 1d6\n<color=#A8E96D>[On Hit]</color> Deal 1 extra fire damage per stack of [[buff:104]]<color=#F35D50>Burn</color> on the target, then reduce it by 1."
+  ],
+  "vg945.BattleSkill.887402.Name": [
+    "灼热切割",
+    "Scorching Slash"
+  ],
+  "vg945.BattleSkill.887402.Description": [
+    "斗殴检定｜3段\n<color=#79CAD7>[对抗时]</color> 目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:103]]<color=#E76160>流血</color>每合计1层，成功区间+10（至多+20）。\n<color=#55D8EF>[使用时]</color> 目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:103]]<color=#E76160>流血</color>每合计1层，每段伤害骰点数+1（至多+2）。\n[[stage:I]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n[[stage:II]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n[[stage:III]] 1d6\n<color=#A8E96D>[命中时]</color> 目标每有1层[[buff:104]]<color=#F35D50>燃烧</color>，追加1点火焰伤害，随后使其[[buff:104]]<color=#F35D50>燃烧</color>减少1层。",
+    "Brawl check | 3 hits\n<color=#79CAD7>[On Clash]</color> Gain +10 to the clash success range per combined stack of [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color> on the target (up to +20).\n<color=#55D8EF>[On Use]</color> Add 1 to each hit’s damage roll per combined stack of [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color> on the target (up to +2).\n[[stage:I]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:104]]<color=#F35D50>Burn</color>.\n[[stage:II]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:104]]<color=#F35D50>Burn</color>.\n[[stage:III]] 1d6\n<color=#A8E96D>[On Hit]</color> Deal 1 extra fire damage per stack of [[buff:104]]<color=#F35D50>Burn</color> on the target, then reduce it by 1."
+  ],
+  "vg945.BattleSkill.887403.Name": [
+    "追随流向",
+    "Follow the Flow"
+  ],
+  "vg945.BattleSkill.887403.Description": [
+    "斗殴检定｜3段｜攻击容量2\n<color=#79CAD7>[对抗时]</color> 目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:103]]<color=#E76160>流血</color>每合计1层，成功区间+10（至多+20）。\n<color=#55D8EF>[使用时]</color> 目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:103]]<color=#E76160>流血</color>每合计1层，每段伤害骰点数+1（至多+2）。\n[[stage:I]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n[[stage:II]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264017]]<color=#EE827B>易损</color>。\n[[stage:III]] 1d6\n<color=#A8E96D>[命中时]</color> 目标每有1层[[buff:104]]<color=#F35D50>燃烧</color>，追加1点火焰伤害，随后使其[[buff:104]]<color=#F35D50>燃烧</color>减少1层。",
+    "Brawl check | 3 hits | Attack Weight 2\n<color=#79CAD7>[On Clash]</color> Gain +10 to the clash success range per combined stack of [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color> on the target (up to +20).\n<color=#55D8EF>[On Use]</color> Add 1 to each hit’s damage roll per combined stack of [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color> on the target (up to +2).\n[[stage:I]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:104]]<color=#F35D50>Burn</color>.\n[[stage:II]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264017]]<color=#EE827B>Fragile</color>.\n[[stage:III]] 1d6\n<color=#A8E96D>[On Hit]</color> Deal 1 extra fire damage per stack of [[buff:104]]<color=#F35D50>Burn</color> on the target, then reduce it by 1."
+  ],
+  "vg945.BattleSkill.887404.Name": [
+    "我将开拓道路",
+    "I Shall Pave the Way"
+  ],
+  "vg945.BattleSkill.887404.Description": [
+    "斗殴检定｜3段｜攻击容量3\n<color=#55D8EF>[使用前]</color> 未陷入精神衰弱或精神枯竭时，消耗1点理智值，获得1层[[buff:97264018]]<color=#F9CA75>望</color>。\n本技能获得1层[[buff:97264018]]<color=#F9CA75>望</color>时，每段伤害骰点数+1，造成的伤害+15%，对抗成功区间+5。\n<color=#79CAD7>[对抗时]</color> 目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:103]]<color=#E76160>流血</color>每合计1层，成功区间+10（至多+30）。\n<color=#55D8EF>[使用时]</color> 目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:103]]<color=#E76160>流血</color>每合计1层，每段伤害骰点数+1（至多+3）。\n<color=#A8E96D>[攻击后]</color> 移除本技能获得的[[buff:97264018]]<color=#F9CA75>望</color>。\n[[stage:I]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n[[stage:II]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264017]]<color=#EE827B>易损</color>。\n<color=#A8E96D>[命中时]</color> 下回合获得3层[[buff:97264006]]<color=#EABA6D>攻击等级提升</color>。\n[[stage:III]] 1d6\n<color=#A8E96D>[命中时]</color> 目标每有1层[[buff:104]]<color=#F35D50>燃烧</color>，追加1点火焰伤害，随后使其[[buff:104]]<color=#F35D50>燃烧</color>减少1层。",
+    "Brawl check | 3 hits | Attack Weight 3\n<color=#55D8EF>[Before Use]</color> If neither Weakened nor Exhausted, spend 1 Sanity to gain 1 [[buff:97264018]]<color=#F9CA75>Mang</color>.\nWith 1 [[buff:97264018]]<color=#F9CA75>Mang</color> from this skill, gain +1 to each hit’s damage roll, +15% damage and +5 to the clash success range.\n<color=#79CAD7>[On Clash]</color> Gain +10 to the clash success range per combined stack of [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color> on the target (up to +30).\n<color=#55D8EF>[On Use]</color> Add 1 to each hit’s damage roll per combined stack of [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color> on the target (up to +3).\n<color=#A8E96D>[After Attack]</color> Remove the [[buff:97264018]]<color=#F9CA75>Mang</color> gained from this skill.\n[[stage:I]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:104]]<color=#F35D50>Burn</color>.\n[[stage:II]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264017]]<color=#EE827B>Fragile</color>.\n<color=#A8E96D>[On Hit]</color> Gain 3 [[buff:97264006]]<color=#EABA6D>Offense Level Up</color> next turn.\n[[stage:III]] 1d6\n<color=#A8E96D>[On Hit]</color> Deal 1 extra fire damage per stack of [[buff:104]]<color=#F35D50>Burn</color> on the target, then reduce it by 1."
+  ],
+  "vg945.BattleSkill.887405.Name": [
+    "闭嘴",
+    "Shut Up"
+  ],
+  "vg945.BattleSkill.887405.Description": [
+    "斗殴检定｜4段｜攻击容量4\n<color=#55D8EF>[使用前]</color> 未陷入精神衰弱或精神枯竭时，消耗2点理智值，获得2层[[buff:97264018]]<color=#F9CA75>望</color>。\n本技能获得2层[[buff:97264018]]<color=#F9CA75>望</color>时，每段伤害骰点数+2，造成的伤害+30%，对抗成功区间+10。\n<color=#79CAD7>[对抗时]</color> 目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:103]]<color=#E76160>流血</color>每合计1层，成功区间+10（至多+40）。\n<color=#55D8EF>[使用时]</color> 目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:103]]<color=#E76160>流血</color>每合计1层，每段伤害骰点数+1（至多+4）。\n<color=#A8E96D>[攻击后]</color> 移除本技能获得的[[buff:97264018]]<color=#F9CA75>望</color>。\n[[stage:I]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n[[stage:II]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n<color=#A8E96D>[命中时]</color> 下回合对目标施加3层[[buff:97264013]]<color=#EE827B>防御等级降低</color>。\n[[stage:III]] 1d6\n<color=#A8E96D>[命中时]</color> 目标每有1层[[buff:104]]<color=#F35D50>燃烧</color>，追加1点火焰伤害，随后使其[[buff:104]]<color=#F35D50>燃烧</color>减少1层。\n[[stage:IV]] 1d6\n<color=#A8E96D>[命中时]</color> 目标每有1层[[buff:104]]<color=#F35D50>燃烧</color>，追加1点火焰伤害，随后使其[[buff:104]]<color=#F35D50>燃烧</color>减少1层。",
+    "Brawl check | 4 hits | Attack Weight 4\n<color=#55D8EF>[Before Use]</color> If neither Weakened nor Exhausted, spend 2 Sanity to gain 2 [[buff:97264018]]<color=#F9CA75>Mang</color>.\nWith 2 [[buff:97264018]]<color=#F9CA75>Mang</color> from this skill, gain +2 to each hit’s damage roll, +30% damage and +10 to the clash success range.\n<color=#79CAD7>[On Clash]</color> Gain +10 to the clash success range per combined stack of [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color> on the target (up to +40).\n<color=#55D8EF>[On Use]</color> Add 1 to each hit’s damage roll per combined stack of [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color> on the target (up to +4).\n<color=#A8E96D>[After Attack]</color> Remove the [[buff:97264018]]<color=#F9CA75>Mang</color> gained from this skill.\n[[stage:I]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:104]]<color=#F35D50>Burn</color>.\n[[stage:II]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:104]]<color=#F35D50>Burn</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 3 [[buff:97264013]]<color=#EE827B>Defense Level Down</color> on the target next turn.\n[[stage:III]] 1d6\n<color=#A8E96D>[On Hit]</color> Deal 1 extra fire damage per stack of [[buff:104]]<color=#F35D50>Burn</color> on the target, then reduce it by 1.\n[[stage:IV]] 1d6\n<color=#A8E96D>[On Hit]</color> Deal 1 extra fire damage per stack of [[buff:104]]<color=#F35D50>Burn</color> on the target, then reduce it by 1."
+  ],
+  "vg945.BattleSkill.887406.Name": [
+    "内出血",
+    "Internal Bleeding"
+  ],
+  "vg945.BattleSkill.887406.Description": [
+    "斗殴检定｜3段｜攻击容量3\n<color=#79CAD7>[对抗时]</color> 成功区间+15。自身的[[buff:103]]<color=#E76160>流血</color>与目标的[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>每合计1层，成功区间额外+10（至多额外+40）。\n<color=#55D8EF>[使用时]</color> 实际攻击目标数每比攻击容量少1人，本技能造成的伤害+10%。\n<color=#55D8EF>[使用时]</color> 自身获得1层[[buff:103]]<color=#E76160>流血</color>。\n<color=#55D8EF>[使用时]</color> 自身与目标的[[buff:103]]<color=#E76160>流血</color>每合计1层，本技能对该目标造成的伤害+5%（至多+20%）。\n<color=#EE827B>[对抗失败]</color> 仍会命中该目标，造成的伤害-90%。仅首段施加1层[[buff:103]]<color=#E76160>流血</color>，不触发其余命中效果。\n[[stage:I]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:103]]<color=#E76160>流血</color>。\n[[stage:II]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:103]]<color=#E76160>流血</color>。\n[[stage:III]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:103]]<color=#E76160>流血</color>。\n<color=#A8E96D>[命中时]</color> 目标的[[buff:103]]<color=#E76160>流血</color>不低于3层时，立即触发其[[buff:103]]<color=#E76160>流血</color>1次。",
+    "Brawl check | 3 hits | Attack Weight 3\n<color=#79CAD7>[On Clash]</color> Gain +15 to the clash success range. For every 1 combined stack of your [[buff:103]]<color=#E76160>Bleed</color> and the target’s [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color>, gain another +10 (up to +40 extra).\n<color=#55D8EF>[On Use]</color> Deal +10% damage with this skill for every 1 target below its Attack Weight.\n<color=#55D8EF>[On Use]</color> Gain 1 [[buff:103]]<color=#E76160>Bleed</color>.\n<color=#55D8EF>[On Use]</color> Deal +5% damage to each target per combined stack of [[buff:103]]<color=#E76160>Bleed</color> on you and that target (up to +20%).\n<color=#EE827B>[On Clash Lose]</color> Still hit that target for -90% damage. Only the first hit inflicts 1 [[buff:103]]<color=#E76160>Bleed</color>. No other hit effects apply.\n[[stage:I]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:104]]<color=#F35D50>Burn</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:103]]<color=#E76160>Bleed</color>.\n[[stage:II]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:104]]<color=#F35D50>Burn</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:103]]<color=#E76160>Bleed</color>.\n[[stage:III]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:104]]<color=#F35D50>Burn</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:103]]<color=#E76160>Bleed</color>.\n<color=#A8E96D>[On Hit]</color> If the target has at least 3 [[buff:103]]<color=#E76160>Bleed</color>, immediately trigger their [[buff:103]]<color=#E76160>Bleed</color> 1 time."
+  ],
+  "vg945.BattleSkill.887407.Name": [
+    "望血斩",
+    "Bloodseeking Slash"
+  ],
+  "vg945.BattleSkill.887407.Description": [
+    "斗殴检定｜3段｜攻击容量4\n<color=#79CAD7>[对抗时]</color> 成功区间+15。自身的[[buff:103]]<color=#E76160>流血</color>与目标的[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>每合计1层，成功区间额外+10（至多额外+40）。\n<color=#55D8EF>[使用时]</color> 实际攻击目标数每比攻击容量少1人，本技能造成的伤害+10%。\n<color=#55D8EF>[使用时]</color> 自身获得1层[[buff:103]]<color=#E76160>流血</color>。\n<color=#55D8EF>[使用时]</color> 自身与目标的[[buff:103]]<color=#E76160>流血</color>每合计1层，本技能对该目标造成的伤害+5%（至多+20%）。\n<color=#EE827B>[对抗失败]</color> 仍会命中该目标，造成的伤害-90%。仅首段施加1层[[buff:103]]<color=#E76160>流血</color>，不触发其余命中效果。\n[[stage:I]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:103]]<color=#E76160>流血</color>。\n[[stage:II]] 1d6\n<color=#A8E96D>[命中时]</color> 施加2层[[buff:103]]<color=#E76160>流血</color>。\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264017]]<color=#EE827B>易损</color>。\n[[stage:III]] 1d6\n<color=#A8E96D>[命中时]</color> 施加2层[[buff:103]]<color=#E76160>流血</color>。\n<color=#A8E96D>[命中时]</color> 目标的[[buff:104]]<color=#F35D50>燃烧</color>不低于3层时，每层[[buff:104]]<color=#F35D50>燃烧</color>追加1点火焰伤害，随后使其[[buff:104]]<color=#F35D50>燃烧</color>减少1层。",
+    "Brawl check | 3 hits | Attack Weight 4\n<color=#79CAD7>[On Clash]</color> Gain +15 to the clash success range. For every 1 combined stack of your [[buff:103]]<color=#E76160>Bleed</color> and the target’s [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color>, gain another +10 (up to +40 extra).\n<color=#55D8EF>[On Use]</color> Deal +10% damage with this skill for every 1 target below its Attack Weight.\n<color=#55D8EF>[On Use]</color> Gain 1 [[buff:103]]<color=#E76160>Bleed</color>.\n<color=#55D8EF>[On Use]</color> Deal +5% damage to each target per combined stack of [[buff:103]]<color=#E76160>Bleed</color> on you and that target (up to +20%).\n<color=#EE827B>[On Clash Lose]</color> Still hit that target for -90% damage. Only the first hit inflicts 1 [[buff:103]]<color=#E76160>Bleed</color>. No other hit effects apply.\n[[stage:I]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:104]]<color=#F35D50>Burn</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:103]]<color=#E76160>Bleed</color>.\n[[stage:II]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 2 [[buff:103]]<color=#E76160>Bleed</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264017]]<color=#EE827B>Vulnerable</color>.\n[[stage:III]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 2 [[buff:103]]<color=#E76160>Bleed</color>.\n<color=#A8E96D>[On Hit]</color> If the target has at least 3 [[buff:104]]<color=#F35D50>Burn</color>, deal 1 extra fire damage per stack of [[buff:104]]<color=#F35D50>Burn</color>, then reduce their [[buff:104]]<color=#F35D50>Burn</color> by 1."
+  ],
+  "vg945.BattleSkill.887408.Name": [
+    "溺死于血中",
+    "Drown in Blood"
+  ],
+  "vg945.BattleSkill.887408.Description": [
+    "斗殴检定｜3段｜攻击容量5\n<color=#55D8EF>[使用前]</color> 未陷入精神衰弱或精神枯竭时，消耗2点理智值，获得2层[[buff:97264018]]<color=#F9CA75>望</color>。\n本技能获得2层[[buff:97264018]]<color=#F9CA75>望</color>时，每段伤害骰点数+2，造成的伤害+30%，对抗成功区间+10。\n<color=#79CAD7>[对抗时]</color> 成功区间+15。自身的[[buff:103]]<color=#E76160>流血</color>与目标的[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>每合计1层，成功区间额外+10（至多额外+40）。\n<color=#55D8EF>[使用时]</color> 实际攻击目标数每比攻击容量少1人，本技能造成的伤害+10%。\n<color=#55D8EF>[使用时]</color> 自身获得2层[[buff:103]]<color=#E76160>流血</color>。\n<color=#55D8EF>[使用时]</color> 自身与目标的[[buff:103]]<color=#E76160>流血</color>每合计1层，本技能对该目标造成的伤害+5%（至多+30%）。\n<color=#EE827B>[对抗失败]</color> 仍会命中该目标，造成的伤害-90%。仅首段施加1层[[buff:103]]<color=#E76160>流血</color>，不触发其余命中效果。\n<color=#A8E96D>[攻击后]</color> 移除本技能获得的[[buff:97264018]]<color=#F9CA75>望</color>。\n[[stage:I]] 1d6\n<color=#A8E96D>[命中时]</color> 施加2层[[buff:104]]<color=#F35D50>燃烧</color>。\n<color=#A8E96D>[命中时]</color> 施加2层[[buff:103]]<color=#E76160>流血</color>。\n[[stage:II]] 1d6\n<color=#A8E96D>[命中时]</color> 施加2层[[buff:104]]<color=#F35D50>燃烧</color>。\n<color=#A8E96D>[命中时]</color> 施加2层[[buff:103]]<color=#E76160>流血</color>。\n<color=#A8E96D>[命中时]</color> 自身与目标的[[buff:103]]<color=#E76160>流血</color>每合计3层，施加1层[[buff:887432]]<color=#ff8588>盲血</color>（至多3层）。\n[[stage:III]] 1d8\n<color=#A8E96D>[命中时]</color> 施加2层[[buff:104]]<color=#F35D50>燃烧</color>。\n<color=#A8E96D>[命中时]</color> 施加2层[[buff:103]]<color=#E76160>流血</color>。",
+    "Brawl check | 3 hits | Attack Weight 5\n<color=#55D8EF>[Before Use]</color> If neither Weakened nor Exhausted, spend 2 Sanity to gain 2 [[buff:97264018]]<color=#F9CA75>Mang</color>.\nWith 2 [[buff:97264018]]<color=#F9CA75>Mang</color> from this skill, gain +2 to each hit’s damage roll, +30% damage and +10 to the clash success range.\n<color=#79CAD7>[On Clash]</color> Gain +15 to the clash success range. For every 1 combined stack of your [[buff:103]]<color=#E76160>Bleed</color> and the target’s [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color>, gain another +10 (up to +40 extra).\n<color=#55D8EF>[On Use]</color> Deal +10% damage with this skill for every 1 target below its Attack Weight.\n<color=#55D8EF>[On Use]</color> Gain 2 [[buff:103]]<color=#E76160>Bleed</color>.\n<color=#55D8EF>[On Use]</color> Deal +5% damage to each target per combined stack of [[buff:103]]<color=#E76160>Bleed</color> on you and that target (up to +30%).\n<color=#EE827B>[On Clash Lose]</color> Still hit that target for -90% damage. Only the first hit inflicts 1 [[buff:103]]<color=#E76160>Bleed</color>. No other hit effects apply.\n<color=#A8E96D>[After Attack]</color> Remove the [[buff:97264018]]<color=#F9CA75>Mang</color> gained from this skill.\n[[stage:I]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 2 [[buff:104]]<color=#F35D50>Burn</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 2 [[buff:103]]<color=#E76160>Bleed</color>.\n[[stage:II]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 2 [[buff:104]]<color=#F35D50>Burn</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 2 [[buff:103]]<color=#E76160>Bleed</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:887432]]<color=#ff8588>Blinding Blood</color> per 3 combined stacks of [[buff:103]]<color=#E76160>Bleed</color> on you and the target (up to 3).\n[[stage:III]] 1d8\n<color=#A8E96D>[On Hit]</color> Inflict 2 [[buff:104]]<color=#F35D50>Burn</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 2 [[buff:103]]<color=#E76160>Bleed</color>."
+  ],
+  "vg945.BattleSkill.887409.Name": [
+    "为死去的血魔举办的葬礼",
+    "A Funeral for the Fallen Bloodfiends"
+  ],
+  "vg945.BattleSkill.887409.Description": [
+    "斗殴检定｜5段｜攻击容量4\n<color=#55D8EF>[使用前]</color> 未陷入精神衰弱或精神枯竭时，消耗3点理智值，获得3层[[buff:97264018]]<color=#F9CA75>望</color>。\n本技能获得3层[[buff:97264018]]<color=#F9CA75>望</color>时，每段伤害骰点数+3，造成的伤害+45%，对抗成功区间+15。\n<color=#79CAD7>[对抗时]</color> 成功区间+15。自身的[[buff:103]]<color=#E76160>流血</color>与目标的[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>每合计1层，成功区间额外+10（至多额外+40）。\n<color=#55D8EF>[使用时]</color> 实际攻击目标数每比攻击容量少1人，本技能造成的伤害+10%。\n<color=#55D8EF>[使用时]</color> 自身获得3层[[buff:103]]<color=#E76160>流血</color>。\n<color=#55D8EF>[使用时]</color> 自身与目标的[[buff:103]]<color=#E76160>流血</color>每合计1层，本技能对该目标造成的伤害+5%（至多+50%）。\n<color=#EE827B>[对抗失败]</color> 仍会命中该目标，造成的伤害-90%。仅首段施加1层[[buff:103]]<color=#E76160>流血</color>，不触发其余命中效果。\n<color=#A8E96D>[攻击后]</color> 移除本技能获得的[[buff:97264018]]<color=#F9CA75>望</color>。\n[[stage:I]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:103]]<color=#E76160>流血</color>。\n[[stage:II]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:103]]<color=#E76160>流血</color>。\n[[stage:III]] 1d8\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n<color=#A8E96D>[命中时]</color> 施加2层[[buff:103]]<color=#E76160>流血</color>。\n<color=#A8E96D>[命中时]</color> 自身与目标的[[buff:103]]<color=#E76160>流血</color>每合计3层，施加1层[[buff:887432]]<color=#ff8588>盲血</color>（至多5层）。\n[[stage:IV]] 1d10\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n<color=#A8E96D>[命中时]</color> 施加2层[[buff:103]]<color=#E76160>流血</color>。\n[[stage:V]] 1d10\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n<color=#A8E96D>[命中时]</color> 施加2层[[buff:103]]<color=#E76160>流血</color>。",
+    "Brawl check | 5 hits | Attack Weight 4\n<color=#55D8EF>[Before Use]</color> If neither Weakened nor Exhausted, spend 3 Sanity to gain 3 [[buff:97264018]]<color=#F9CA75>Mang</color>.\nWith 3 [[buff:97264018]]<color=#F9CA75>Mang</color> from this skill, gain +3 to each hit’s damage roll, +45% damage and +15 to the clash success range.\n<color=#79CAD7>[On Clash]</color> Gain +15 to the clash success range. For every 1 combined stack of your [[buff:103]]<color=#E76160>Bleed</color> and the target’s [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color>, gain another +10 (up to +40 extra).\n<color=#55D8EF>[On Use]</color> Deal +10% damage with this skill for every 1 target below its Attack Weight.\n<color=#55D8EF>[On Use]</color> Gain 3 [[buff:103]]<color=#E76160>Bleed</color>.\n<color=#55D8EF>[On Use]</color> Deal +5% damage to each target per combined stack of [[buff:103]]<color=#E76160>Bleed</color> on you and that target (up to +50%).\n<color=#EE827B>[On Clash Lose]</color> Still hit that target for -90% damage. Only the first hit inflicts 1 [[buff:103]]<color=#E76160>Bleed</color>. No other hit effects apply.\n<color=#A8E96D>[After Attack]</color> Remove the [[buff:97264018]]<color=#F9CA75>Mang</color> gained from this skill.\n[[stage:I]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:104]]<color=#F35D50>Burn</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:103]]<color=#E76160>Bleed</color>.\n[[stage:II]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:104]]<color=#F35D50>Burn</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:103]]<color=#E76160>Bleed</color>.\n[[stage:III]] 1d8\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:104]]<color=#F35D50>Burn</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 2 [[buff:103]]<color=#E76160>Bleed</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:887432]]<color=#ff8588>Blinding Blood</color> per 3 combined stacks of [[buff:103]]<color=#E76160>Bleed</color> on you and the target (up to 5).\n[[stage:IV]] 1d10\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:104]]<color=#F35D50>Burn</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 2 [[buff:103]]<color=#E76160>Bleed</color>.\n[[stage:V]] 1d10\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:104]]<color=#F35D50>Burn</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 2 [[buff:103]]<color=#E76160>Bleed</color>."
+  ],
+  "vg945.BattleSkill.887419.Name": [
+    "绽放E.G.O－血之洗礼",
+    "Manifest E.G.O — Baptism of Blood"
+  ],
+  "vg945.BattleSkill.887419.Description": [
+    "<color=#55D8EF>[使用时]</color> 获得[[buff:887431]]<color=#FF8783>血之洗礼</color>，替换攻击手牌。每场战斗限1次。",
+    "<color=#55D8EF>[On Use]</color> Gain [[buff:887431]]<color=#FF8783>Baptism of Blood</color> and replace your attack hand. Once per battle."
+  ],
+  "vg945.Charator.887400.CharacterName": [
+    "维吉里乌斯",
+    "Vergilius"
+  ],
+  "vg945.Charator.887400.CharacterDes": [
+    "收尾人 · 特色 · 边狱公司",
+    "Fixer · The Color · Limbus Company"
+  ],
+  "vg945.PartnerData.887420.CharacterName": [
+    "维吉里乌斯",
+    "Vergilius"
+  ],
+  "vg945.PartnerData.887420.CharacterDes": [
+    "收尾人 · 特色 · 边狱公司",
+    "Fixer · The Color · Limbus Company"
+  ],
+  "vg945.Charator.887450.CharacterName": [
+    "蜚蠊皇帝",
+    "The Cockroach Emperor"
+  ],
+  "vg945.Charator.887450.CharacterDes": [
+    "皇帝的臣民结成披风。施加负面状态，削减防御害虫【蜚蠊】，为维吉里乌斯接下危险的招式。",
+    "His subjects form a cloak. Apply negative effects to deplete Defensive Pests [Cockroaches] and intercept attacks aimed at Vergilius."
+  ],
+  "vg945.Trait.887461.Localization_Name": [
+    "皇帝理智系统：杀了我",
+    "Emperor Sanity · Kill Me"
+  ],
+  "vg945.Trait.887461.Localization_Des": [
+    "硬币正面率固定为50%。\n<color=#55D8EF>[战斗开始时]</color> 将理智值设为60。进入第二阶段时再次重置为60。\n<color=#55D8EF>[回合开始时]</color> 理智值不高于50点时，获得8层[[buff:97264022]]<color=#EE827B>拼点威力降低</color>和3层[[buff:97264009]]<color=#EE827B>威力降低</color>。理智值不高于25点时，改为10层和5层。\n<color=#A8E96D>[拼点胜利]</color> 若对手为调查员，失去5点理智值，本技能对其造成的伤害-40%。\n<color=#EE827B>[拼点失败]</color> 根据交锋次数失去理智值（至少3点）。\n<color=#55D8EF>[回合结束时]</color> 若理智值为0，下回合结束时恢复至60点。",
+    "Heads chance is fixed at 50%.\n<color=#55D8EF>[Battle Start]</color> Set Sanity to 60. Reset it to 60 on entering phase 2.\n<color=#55D8EF>[Turn Start]</color> At 50 Sanity or less, gain 8 [[buff:97264022]]<color=#EE827B>Clash Power Down</color> and 3 [[buff:97264009]]<color=#EE827B>Power Down</color>. At 25 or less, gain 10 and 5 instead.\n<color=#A8E96D>[Clash Win]</color> Against an investigator, lose 5 Sanity and deal 40% less damage to them with this skill.\n<color=#EE827B>[Clash Loss]</color> Lose at least 3 Sanity. Longer clashes cost more Sanity.\n<color=#55D8EF>[Turn End]</color> At 0 Sanity, restore Sanity to 60 at the end of the next turn."
+  ],
+  "vg945.Trait.887462.Localization_Name": [
+    "皇帝的臣民",
+    "Subjects of the Emperor"
+  ],
+  "vg945.Trait.887462.Localization_Des": [
+    "<color=#55D8EF>[回合开始时]</color> 获得50层[[buff:887434]]<color=#DBC08B>防御害虫【蜚蠊】</color>。本阶段每经过1回合，获得的层数减少3层（至多减少20层）。\n若上回合耗尽，改为获得10层[[buff:97264013]]<color=#EE827B>防御等级降低</color>。",
+    "<color=#55D8EF>[Turn Start]</color> Gain 50 [[buff:887434]]<color=#DBC08B>Defensive Pests [Cockroaches]</color>, reduced by 3 per turn elapsed in this phase (up to 20 fewer).\nIf depleted last turn, gain 10 [[buff:97264013]]<color=#EE827B>Defense Level Down</color> instead."
+  ],
+  "vg945.Trait.887463.Localization_Name": [
+    "皇帝的披风",
+    "Cloak of the Emperor"
+  ],
+  "vg945.Trait.887463.Localization_Des": [
+    "<color=#55D8EF>[回合开始时]</color> 将[[buff:887435]]<color=#DBC08B>皇帝的披风</color>重置为[[buff:887434]]<color=#DBC08B>防御害虫【蜚蠊】</color>层数的40倍。",
+    "<color=#55D8EF>[Turn Start]</color> Reset [[buff:887435]]<color=#DBC08B>The Emperor’s Cloak</color> to 40 stacks per stack of [[buff:887434]]<color=#DBC08B>Defensive Pests [Cockroaches]</color>."
+  ],
+  "vg945.Trait.887464.Localization_Name": [
+    "皇帝的军势",
+    "Armies of the Emperor"
+  ],
+  "vg945.Trait.887464.Localization_Des": [
+    "<color=#A8E96D>[拼点胜利]</color> 对拼点目标施加3层[[buff:887436]]<color=#F49250>攻击害虫【蜚蠊】</color>。\n<color=#A8E96D>[命中时]</color> 每段额外施加1层[[buff:887436]]<color=#F49250>攻击害虫【蜚蠊】</color>。",
+    "<color=#A8E96D>[Clash Win]</color> Inflict 3 [[buff:887436]]<color=#F49250>Offensive Pests [Cockroaches]</color> on the clash target.\n<color=#A8E96D>[On Hit]</color> Inflict 1 additional stack of [[buff:887436]]<color=#F49250>Offensive Pests [Cockroaches]</color> per hit."
+  ],
+  "vg945.Trait.887465.Localization_Name": [
+    "皇帝之血",
+    "Blood of the Emperor"
+  ],
+  "vg945.Trait.887465.Localization_Des": [
+    "[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>、[[buff:97264001]]<color=#FFA15E>震颤</color>、[[buff:97264020]]<color=#92D76B>破裂</color>与[[buff:97264016]]<color=#68ADFF>沉沦</color>造成的生命值损失、理智值损失及混乱值增量减半。\n<color=#55D8EF>[回合开始时]</color> 每损失生命值上限的25%，获得2层[[buff:97264009]]<color=#EE827B>威力降低</color>。",
+    "Halve HP loss, Sanity loss and Stagger buildup from [[buff:104]]<color=#F35D50>Burn</color>, [[buff:103]]<color=#E76160>Bleed</color>, [[buff:97264001]]<color=#FFA15E>Tremor</color>, [[buff:97264020]]<color=#92D76B>Rupture</color> and [[buff:97264016]]<color=#68ADFF>Sinking</color>.\n<color=#55D8EF>[Turn Start]</color> Gain 2 [[buff:97264009]]<color=#EE827B>Power Down</color> for every 25% of Max HP missing."
+  ],
+  "vg945.Trait.887466.Localization_Name": [
+    "皇帝的震怒",
+    "Wrath of the Emperor"
+  ],
+  "vg945.Trait.887466.Localization_Des": [
+    "生命值降至上限的50%或陷入混乱时，进入第二阶段（每场战斗限1次）。\n解除混乱，移除负面状态，将理智值恢复至60点，[[buff:887434]]<color=#DBC08B>防御害虫【蜚蠊】</color>重置为50层。\n此后，「皇帝的军势」施加的层数翻倍。",
+    "Enter phase 2 the first time HP drops to 50% or below or you become Staggered.\nRecover from Stagger, remove negative effects, restore Sanity to 60 and reset [[buff:887434]]<color=#DBC08B>Defensive Pests [Cockroaches]</color> to 50 stacks.\nArmies of the Emperor now inflicts twice as many stacks."
+  ],
+  "vg945.Trait.887467.Localization_Name": [
+    "适应一切",
+    "Adapt to Anything"
+  ],
+  "vg945.Trait.887467.Localization_Des": [
+    "无视隐匿，免疫法术伤害与法术效果。\n免疫<color=#D196C7>昏迷</color>、<color=#D196C7>骨折</color>、<color=#D196C7>魅惑</color>与<color=#D196C7>恐惧</color>。",
+    "Ignore concealment and gain immunity to spell damage and spell effects.\nImmune to <color=#D196C7>Unconsciousness</color>, <color=#D196C7>Fracture</color>, <color=#D196C7>Charm</color> and <color=#D196C7>Fear</color>."
+  ],
+  "vg945.Buff.887436.Name": [
+    "攻击害虫【蜚蠊】",
+    "Offensive Pests [Cockroaches]"
+  ],
+  "vg945.Buff.887436.Des": [
+    "每层使生命值上限降低1%（至多50层）。\n<color=#55D8EF>[回合开始时]</color> 受到层数×12点固定伤害，优先消耗护盾。\n<color=#BFA4EB>[战斗结束时]</color> 移除全部层数。",
+    "Reduce Max HP by 1% per stack (up to 50 stacks).\n<color=#55D8EF>[Turn Start]</color> Take 12 fixed damage per stack. Shields absorb this damage first.\n<color=#BFA4EB>[Battle End]</color> Remove all stacks."
+  ],
+  "vg945.Buff.887437.Name": [
+    "麻痹",
+    "Paralysis"
+  ],
+  "vg945.Buff.887437.Des": [
+    "每层使接下来1枚硬币的威力变为0（至多99层）。\n<color=#55D8EF>[回合结束时]</color> 移除全部层数。",
+    "Each stack sets the Coin Power of one upcoming coin to 0 (up to 99 stacks).\n<color=#55D8EF>[Turn End]</color> Remove all stacks."
+  ],
+  "vg945.BattleSkill.887451.Name": [
+    "皇帝的拳",
+    "Fist of the Emperor"
+  ],
+  "vg945.BattleSkill.887451.Description": [
+    "威力12＋11×2｜普通硬币｜攻击容量1\n<color=#55D8EF>[使用时]</color> 目标每有1种负面状态，本技能对其造成的伤害+20%（至多+100%）。\n<color=#55D8EF>[使用时]</color> 目标每有2层[[buff:887436]]<color=#F49250>攻击害虫【蜚蠊】</color>，本技能对其造成的伤害+10%。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 施加3层随机异常（[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>、[[buff:97264001]]<color=#FFA15E>震颤</color>、[[buff:97264020]]<color=#92D76B>破裂</color>或[[buff:97264016]]<color=#68ADFF>沉沦</color>中的一种）。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 施加3层随机异常（[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>、[[buff:97264001]]<color=#FFA15E>震颤</color>、[[buff:97264020]]<color=#92D76B>破裂</color>或[[buff:97264016]]<color=#68ADFF>沉沦</color>中的一种）。",
+    "Power 12 +11 × 2 | Normal Coins | Attack Weight 1\n<color=#55D8EF>[On Use]</color> Deal +20% damage per distinct negative effect on the target (up to +100%).\n<color=#55D8EF>[On Use]</color> Deal +10% damage per 2 stacks of [[buff:887436]]<color=#F49250>Offensive Pests [Cockroaches]</color> on the target.\n[[stage:I]]　<color=#A8E96D>[On Hit]</color> Inflict 3 stacks of one random effect ([[buff:104]]<color=#F35D50>Burn</color>, [[buff:103]]<color=#E76160>Bleed</color>, [[buff:97264001]]<color=#FFA15E>Tremor</color>, [[buff:97264020]]<color=#92D76B>Rupture</color> or [[buff:97264016]]<color=#68ADFF>Sinking</color>).\n[[stage:II]]　<color=#A8E96D>[On Hit]</color> Inflict 3 stacks of one random effect ([[buff:104]]<color=#F35D50>Burn</color>, [[buff:103]]<color=#E76160>Bleed</color>, [[buff:97264001]]<color=#FFA15E>Tremor</color>, [[buff:97264020]]<color=#92D76B>Rupture</color> or [[buff:97264016]]<color=#68ADFF>Sinking</color>)."
+  ],
+  "vg945.BattleSkill.887452.Name": [
+    "皇帝的鞭与拳",
+    "Whip and Fist of the Emperor"
+  ],
+  "vg945.BattleSkill.887452.Description": [
+    "威力12＋8×3｜不可摧毁硬币｜攻击容量1\n<color=#55D8EF>[使用时]</color> 目标每有1种负面状态，本技能对其造成的伤害+20%（至多+100%）。\n<color=#55D8EF>[使用时]</color> 目标每有2层[[buff:887436]]<color=#F49250>攻击害虫【蜚蠊】</color>，本技能对其造成的伤害+10%。\n<color=#EE827B>[拼点失败]</color> 本技能造成的伤害-80%，无法造成混乱。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 施加4层随机异常（[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>、[[buff:97264001]]<color=#FFA15E>震颤</color>、[[buff:97264020]]<color=#92D76B>破裂</color>或[[buff:97264016]]<color=#68ADFF>沉沦</color>中的一种）。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 施加4层随机异常（[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>、[[buff:97264001]]<color=#FFA15E>震颤</color>、[[buff:97264020]]<color=#92D76B>破裂</color>或[[buff:97264016]]<color=#68ADFF>沉沦</color>中的一种）。\n[[stage:III]]　<color=#A8E96D>[命中时]</color> 若本枚硬币未被摧毁，获得5层[[buff:97264010]]<color=#EBC556>呼吸法</color>。",
+    "Power 12 +8 × 3 | Unbreakable Coins | Attack Weight 1\n<color=#55D8EF>[On Use]</color> Deal +20% damage per distinct negative effect on the target (up to +100%).\n<color=#55D8EF>[On Use]</color> Deal +10% damage per 2 stacks of [[buff:887436]]<color=#F49250>Offensive Pests [Cockroaches]</color> on the target.\n<color=#EE827B>[Clash Loss]</color> Deal 80% less damage. This skill cannot Stagger.\n[[stage:I]]　<color=#A8E96D>[On Hit]</color> Inflict 4 stacks of one random effect ([[buff:104]]<color=#F35D50>Burn</color>, [[buff:103]]<color=#E76160>Bleed</color>, [[buff:97264001]]<color=#FFA15E>Tremor</color>, [[buff:97264020]]<color=#92D76B>Rupture</color> or [[buff:97264016]]<color=#68ADFF>Sinking</color>).\n[[stage:II]]　<color=#A8E96D>[On Hit]</color> Inflict 4 stacks of one random effect ([[buff:104]]<color=#F35D50>Burn</color>, [[buff:103]]<color=#E76160>Bleed</color>, [[buff:97264001]]<color=#FFA15E>Tremor</color>, [[buff:97264020]]<color=#92D76B>Rupture</color> or [[buff:97264016]]<color=#68ADFF>Sinking</color>).\n[[stage:III]]　<color=#A8E96D>[On Hit]</color> If this coin is intact, gain 5 [[buff:97264010]]<color=#EBC556>Poise</color>."
+  ],
+  "vg945.BattleSkill.887453.Name": [
+    "皇帝的捕食",
+    "Devour"
+  ],
+  "vg945.BattleSkill.887453.Description": [
+    "威力13＋13×1｜截除硬币｜攻击容量1\n<color=#79CAD7>[拼点时]</color> 对方技能每有1枚不可摧毁硬币，本技能基础威力+10。\n<color=#EE827B>[拼点失败]</color> 本技能造成的伤害-80%，无法造成混乱。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 目标的[[buff:887436]]<color=#F49250>攻击害虫【蜚蠊】</color>层数减半，吸收其余负面状态。\n<color=#A8E96D>[命中时]</color> 若自身没有[[buff:887434]]<color=#DBC08B>防御害虫【蜚蠊】</color>，下回合获得2层[[buff:97264009]]<color=#EE827B>威力降低</color>。\n<color=#A8E96D>[命中时]</color> 若本枚硬币未被摧毁，额外吸收目标可被夺取的增益。",
+    "Power 13 +13 × 1 | Severing Coin | Attack Weight 1\n<color=#79CAD7>[On Clash]</color> Gain +10 Base Power per opposing Unbreakable Coin.\n<color=#EE827B>[Clash Loss]</color> Deal 80% less damage. This skill cannot Stagger.\n[[stage:I]]　<color=#A8E96D>[On Hit]</color> Halve the target’s [[buff:887436]]<color=#F49250>Offensive Pests [Cockroaches]</color> stacks and absorb their other negative effects.\n<color=#A8E96D>[On Hit]</color> If you have no [[buff:887434]]<color=#DBC08B>Defensive Pests [Cockroaches]</color>, gain 2 [[buff:97264009]]<color=#EE827B>Power Down</color> next turn.\n<color=#A8E96D>[On Hit]</color> If this coin is intact, also steal the target’s transferable buffs."
+  ],
+  "vg945.BattleSkill.887454.Name": [
+    "皇帝的笞刑",
+    "Scourge"
+  ],
+  "vg945.BattleSkill.887454.Description": [
+    "威力14＋13×2｜不可摧毁硬币｜攻击容量7\n<color=#55D8EF>[使用时]</color> 目标每有1种负面状态，本技能对其造成的伤害+20%（至多+100%）。\n<color=#55D8EF>[使用时]</color> 目标每有2层[[buff:887436]]<color=#F49250>攻击害虫【蜚蠊】</color>，本技能对其造成的伤害+10%。\n<color=#55D8EF>[使用时]</color> 获得10层[[buff:97264026]]<color=#8CD6EB>充能</color>。\n<color=#79CAD7>[拼点时]</color> 消耗5层[[buff:97264026]]<color=#8CD6EB>充能</color>。\n<color=#EE827B>[拼点失败]</color> 本技能造成的伤害-80%，无法造成混乱。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 施加4层随机异常（[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>、[[buff:97264001]]<color=#FFA15E>震颤</color>、[[buff:97264020]]<color=#92D76B>破裂</color>或[[buff:97264016]]<color=#68ADFF>沉沦</color>中的一种）。\n[[stage:II]]　<color=#FFA15E>[攻击前]</color> 消耗全部[[buff:97264026]]<color=#8CD6EB>充能</color>，每消耗1层，本段伤害+20%。",
+    "Power 14 +13 × 2 | Unbreakable Coins | Attack Weight 7\n<color=#55D8EF>[On Use]</color> Deal +20% damage per distinct negative effect on the target (up to +100%).\n<color=#55D8EF>[On Use]</color> Deal +10% damage per 2 stacks of [[buff:887436]]<color=#F49250>Offensive Pests [Cockroaches]</color> on the target.\n<color=#55D8EF>[On Use]</color> Gain 10 [[buff:97264026]]<color=#8CD6EB>Charge</color>.\n<color=#79CAD7>[On Clash]</color> Spend 5 [[buff:97264026]]<color=#8CD6EB>Charge</color>.\n<color=#EE827B>[Clash Loss]</color> Deal 80% less damage. This skill cannot Stagger.\n[[stage:I]]　<color=#A8E96D>[On Hit]</color> Inflict 4 stacks of one random effect ([[buff:104]]<color=#F35D50>Burn</color>, [[buff:103]]<color=#E76160>Bleed</color>, [[buff:97264001]]<color=#FFA15E>Tremor</color>, [[buff:97264020]]<color=#92D76B>Rupture</color> or [[buff:97264016]]<color=#68ADFF>Sinking</color>).\n[[stage:II]]　<color=#FFA15E>[Before Attack]</color> Spend all [[buff:97264026]]<color=#8CD6EB>Charge</color>. This hit deals +20% damage per stack spent."
+  ],
+  "vg945.BattleSkill.887455.Name": [
+    "蜚蠊行军",
+    "Cockroach March"
+  ],
+  "vg945.BattleSkill.887455.Description": [
+    "威力10＋10×3｜普通硬币｜攻击容量1\n<color=#55D8EF>[使用时]</color> 目标每有2层[[buff:887436]]<color=#F49250>攻击害虫【蜚蠊】</color>，本技能对其造成的伤害+10%。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 另施加2层[[buff:887436]]<color=#F49250>攻击害虫【蜚蠊】</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 另施加2层[[buff:887436]]<color=#F49250>攻击害虫【蜚蠊】</color>。\n[[stage:III]]　<color=#A8E96D>[命中时]</color> 另施加3层[[buff:887436]]<color=#F49250>攻击害虫【蜚蠊】</color>。",
+    "Power 10 +10 × 3 | Normal Coins | Attack Weight 1\n<color=#55D8EF>[On Use]</color> Deal +10% damage per 2 stacks of [[buff:887436]]<color=#F49250>Offensive Pests [Cockroaches]</color> on the target.\n[[stage:I]]　<color=#A8E96D>[On Hit]</color> Inflict 2 additional stacks of [[buff:887436]]<color=#F49250>Offensive Pests [Cockroaches]</color>.\n[[stage:II]]　<color=#A8E96D>[On Hit]</color> Inflict 2 additional stacks of [[buff:887436]]<color=#F49250>Offensive Pests [Cockroaches]</color>.\n[[stage:III]]　<color=#A8E96D>[On Hit]</color> Inflict 3 additional stacks of [[buff:887436]]<color=#F49250>Offensive Pests [Cockroaches]</color>."
+  ],
+  "vg945.BattleSkill.887456.Name": [
+    "皇帝的窸窣",
+    "Skitter"
+  ],
+  "vg945.BattleSkill.887456.Description": [
+    "威力17＋8×4｜普通硬币｜攻击容量7\n<color=#55D8EF>[使用时]</color> 目标每有2层[[buff:887436]]<color=#F49250>攻击害虫【蜚蠊】</color>，本技能对其造成的伤害+10%。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 施加2层[[buff:97264001]]<color=#FFA15E>震颤</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 施加2层[[buff:97264001]]<color=#FFA15E>震颤</color>。\n[[stage:III]]　<color=#A8E96D>[命中时]</color> 施加3层[[buff:97264001]]<color=#FFA15E>震颤</color>，有50%概率将其转为[[buff:97264002]]<color=#F35D50>震颤·灼热</color>。\n[[stage:IV]]　<color=#A8E96D>[命中时]</color> 引爆[[buff:97264001]]<color=#FFA15E>震颤</color>1次。",
+    "Power 17 +8 × 4 | Normal Coins | Attack Weight 7\n<color=#55D8EF>[On Use]</color> Deal +10% damage per 2 stacks of [[buff:887436]]<color=#F49250>Offensive Pests [Cockroaches]</color> on the target.\n[[stage:I]]　<color=#A8E96D>[On Hit]</color> Inflict 2 [[buff:97264001]]<color=#FFA15E>Tremor</color>.\n[[stage:II]]　<color=#A8E96D>[On Hit]</color> Inflict 2 [[buff:97264001]]<color=#FFA15E>Tremor</color>.\n[[stage:III]]　<color=#A8E96D>[On Hit]</color> Inflict 3 [[buff:97264001]]<color=#FFA15E>Tremor</color> with a 50% chance to convert it to [[buff:97264002]]<color=#F35D50>Tremor - Scorch</color>.\n[[stage:IV]]　<color=#A8E96D>[On Hit]</color> Trigger [[buff:97264001]]<color=#FFA15E>Tremor</color> Burst once."
+  ],
+  "vg945.BattleSkill.887457.Name": [
+    "皇帝的截除",
+    "Sever"
+  ],
+  "vg945.BattleSkill.887457.Description": [
+    "威力12＋8×2｜截除硬币｜攻击容量7\n<color=#79CAD7>[拼点时]</color> 对方技能每有1枚不可摧毁硬币，本技能基础威力+20。\n<color=#55D8EF>[使用时]</color> 目标每有1种负面状态，本技能对其造成的伤害+20%（至多+100%）。\n<color=#55D8EF>[使用时]</color> 目标每有2层[[buff:887436]]<color=#F49250>攻击害虫【蜚蠊】</color>，本技能对其造成的伤害+10%。\n<color=#EE827B>[拼点失败]</color> 本技能造成的伤害-80%，无法造成混乱。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 施加4层随机异常（[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>、[[buff:97264001]]<color=#FFA15E>震颤</color>、[[buff:97264020]]<color=#92D76B>破裂</color>或[[buff:97264016]]<color=#68ADFF>沉沦</color>中的一种）。\n<color=#A8E96D>[命中时]</color> 若本枚硬币未被摧毁，额外施加5层[[buff:97264011]]<color=#EE827B>攻击等级降低</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 施加4层随机异常（[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>、[[buff:97264001]]<color=#FFA15E>震颤</color>、[[buff:97264020]]<color=#92D76B>破裂</color>或[[buff:97264016]]<color=#68ADFF>沉沦</color>中的一种）。\n<color=#A8E96D>[命中时]</color> 若本枚硬币未被摧毁，额外施加5层[[buff:97264013]]<color=#EE827B>防御等级降低</color>。",
+    "Power 12 +8 × 2 | Severing Coins | Attack Weight 7\n<color=#79CAD7>[On Clash]</color> Gain +20 Base Power per opposing Unbreakable Coin.\n<color=#55D8EF>[On Use]</color> Deal +20% damage per distinct negative effect on the target (up to +100%).\n<color=#55D8EF>[On Use]</color> Deal +10% damage per 2 stacks of [[buff:887436]]<color=#F49250>Offensive Pests [Cockroaches]</color> on the target.\n<color=#EE827B>[Clash Loss]</color> Deal 80% less damage. This skill cannot Stagger.\n[[stage:I]]　<color=#A8E96D>[On Hit]</color> Inflict 4 stacks of one random effect ([[buff:104]]<color=#F35D50>Burn</color>, [[buff:103]]<color=#E76160>Bleed</color>, [[buff:97264001]]<color=#FFA15E>Tremor</color>, [[buff:97264020]]<color=#92D76B>Rupture</color> or [[buff:97264016]]<color=#68ADFF>Sinking</color>).\n<color=#A8E96D>[On Hit]</color> If this coin is intact, also inflict 5 [[buff:97264011]]<color=#EE827B>Attack Level Down</color>.\n[[stage:II]]　<color=#A8E96D>[On Hit]</color> Inflict 4 stacks of one random effect ([[buff:104]]<color=#F35D50>Burn</color>, [[buff:103]]<color=#E76160>Bleed</color>, [[buff:97264001]]<color=#FFA15E>Tremor</color>, [[buff:97264020]]<color=#92D76B>Rupture</color> or [[buff:97264016]]<color=#68ADFF>Sinking</color>).\n<color=#A8E96D>[On Hit]</color> If this coin is intact, also inflict 5 [[buff:97264013]]<color=#EE827B>Defense Level Down</color>."
+  ],
+  "vg945.BattleSkill.887458.Name": [
+    "皇帝的晚宴",
+    "Banquet"
+  ],
+  "vg945.BattleSkill.887458.Description": [
+    "威力10＋9×2｜截除硬币｜攻击容量1\n<color=#79CAD7>[拼点时]</color> 对方技能每有1枚不可摧毁硬币，本技能基础威力+20。\n<color=#55D8EF>[使用时]</color> 目标每有1种负面状态，本技能对其造成的伤害+20%（至多+100%）。\n<color=#55D8EF>[使用时]</color> 目标每有2层[[buff:887436]]<color=#F49250>攻击害虫【蜚蠊】</color>，本技能对其造成的伤害+10%。\n<color=#EE827B>[拼点失败]</color> 本技能造成的伤害-80%，无法造成混乱。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 若本枚硬币未被摧毁，移除目标的[[buff:97264030]]<color=#8CD6EB>鲜血屏障</color>与[[buff:97264031]]<color=#8CD6EB>鲜血护盾</color>，施加3层[[buff:887437]]<color=#FFE563>麻痹</color>。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 若本枚硬币未被摧毁，恢复自身生命值上限25%的生命值。",
+    "Power 10 +9 × 2 | Severing Coins | Attack Weight 1\n<color=#79CAD7>[On Clash]</color> Gain +20 Base Power per opposing Unbreakable Coin.\n<color=#55D8EF>[On Use]</color> Deal +20% damage per distinct negative effect on the target (up to +100%).\n<color=#55D8EF>[On Use]</color> Deal +10% damage per 2 stacks of [[buff:887436]]<color=#F49250>Offensive Pests [Cockroaches]</color> on the target.\n<color=#EE827B>[Clash Loss]</color> Deal 80% less damage. This skill cannot Stagger.\n[[stage:I]]　<color=#A8E96D>[On Hit]</color> If this coin is intact, remove the target’s [[buff:97264030]]<color=#8CD6EB>Blood Barrier</color> and [[buff:97264031]]<color=#8CD6EB>Blood Shield</color> and inflict 3 [[buff:887437]]<color=#FFE563>Paralysis</color>.\n[[stage:II]]　<color=#A8E96D>[On Hit]</color> If this coin is intact, recover 25% of your Max HP."
+  ],
+  "vg945.BattleSkill.887459.Name": [
+    "…儿子，要瞄准心脏才行。",
+    "…Son, aim for the heart."
+  ],
+  "vg945.BattleSkill.887459.Description": [
+    "<color=#EE827B>[不可改变拼点目标]</color>\n威力60＋3×4｜不可摧毁硬币｜攻击容量7\n<color=#55D8EF>[使用时]</color> 获得9层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#A8E96D>[拼点胜利]</color> 额外获得5层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#EE827B>[拼点失败]</color> 本技能造成的伤害-80%，无法暴击或造成混乱。下回合获得5层[[buff:97264017]]<color=#EE827B>易损</color>。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 施加4层随机异常（[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>、[[buff:97264001]]<color=#FFA15E>震颤</color>、[[buff:97264020]]<color=#92D76B>破裂</color>或[[buff:97264016]]<color=#68ADFF>沉沦</color>中的一种）。\n<color=#A8E96D>[命中时]</color> 若本枚硬币未被摧毁，额外造成相当于目标生命值上限25%的真实伤害。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 施加4层随机异常（[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>、[[buff:97264001]]<color=#FFA15E>震颤</color>、[[buff:97264020]]<color=#92D76B>破裂</color>或[[buff:97264016]]<color=#68ADFF>沉沦</color>中的一种）。\n<color=#A8E96D>[命中时]</color> 若本枚硬币未被摧毁，额外造成相当于目标生命值上限25%的真实伤害。\n[[stage:III]]　<color=#A8E96D>[命中时]</color> 施加4层随机异常（[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>、[[buff:97264001]]<color=#FFA15E>震颤</color>、[[buff:97264020]]<color=#92D76B>破裂</color>或[[buff:97264016]]<color=#68ADFF>沉沦</color>中的一种）。\n<color=#A8E96D>[命中时]</color> 若本枚硬币未被摧毁，额外造成相当于目标生命值上限25%的真实伤害。\n[[stage:IV]]　<color=#A8E96D>[命中时]</color> 施加4层随机异常（[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>、[[buff:97264001]]<color=#FFA15E>震颤</color>、[[buff:97264020]]<color=#92D76B>破裂</color>或[[buff:97264016]]<color=#68ADFF>沉沦</color>中的一种）。\n<color=#A8E96D>[命中时]</color> 若本枚硬币未被摧毁，额外造成相当于目标生命值上限25%的真实伤害。",
+    "<color=#EE827B>[Clash target locked]</color>\nPower 60 +3 × 4 | Unbreakable Coins | Attack Weight 7\n<color=#55D8EF>[On Use]</color> Gain 9 [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#A8E96D>[Clash Win]</color> Gain 5 additional [[buff:97264010]]<color=#EBC556>Poise</color>.\n<color=#EE827B>[Clash Loss]</color> Deal 80% less damage. This skill cannot critically hit or Stagger. Gain 5 [[buff:97264017]]<color=#EE827B>Fragile</color> next turn.\n[[stage:I]]　<color=#A8E96D>[On Hit]</color> Inflict 4 stacks of one random effect ([[buff:104]]<color=#F35D50>Burn</color>, [[buff:103]]<color=#E76160>Bleed</color>, [[buff:97264001]]<color=#FFA15E>Tremor</color>, [[buff:97264020]]<color=#92D76B>Rupture</color> or [[buff:97264016]]<color=#68ADFF>Sinking</color>).\n<color=#A8E96D>[On Hit]</color> If this coin is intact, deal extra true damage equal to 25% of the target’s Max HP.\n[[stage:II]]　<color=#A8E96D>[On Hit]</color> Inflict 4 stacks of one random effect ([[buff:104]]<color=#F35D50>Burn</color>, [[buff:103]]<color=#E76160>Bleed</color>, [[buff:97264001]]<color=#FFA15E>Tremor</color>, [[buff:97264020]]<color=#92D76B>Rupture</color> or [[buff:97264016]]<color=#68ADFF>Sinking</color>).\n<color=#A8E96D>[On Hit]</color> If this coin is intact, deal extra true damage equal to 25% of the target’s Max HP.\n[[stage:III]]　<color=#A8E96D>[On Hit]</color> Inflict 4 stacks of one random effect ([[buff:104]]<color=#F35D50>Burn</color>, [[buff:103]]<color=#E76160>Bleed</color>, [[buff:97264001]]<color=#FFA15E>Tremor</color>, [[buff:97264020]]<color=#92D76B>Rupture</color> or [[buff:97264016]]<color=#68ADFF>Sinking</color>).\n<color=#A8E96D>[On Hit]</color> If this coin is intact, deal extra true damage equal to 25% of the target’s Max HP.\n[[stage:IV]]　<color=#A8E96D>[On Hit]</color> Inflict 4 stacks of one random effect ([[buff:104]]<color=#F35D50>Burn</color>, [[buff:103]]<color=#E76160>Bleed</color>, [[buff:97264001]]<color=#FFA15E>Tremor</color>, [[buff:97264020]]<color=#92D76B>Rupture</color> or [[buff:97264016]]<color=#68ADFF>Sinking</color>).\n<color=#A8E96D>[On Hit]</color> If this coin is intact, deal extra true damage equal to 25% of the target’s Max HP."
+  ],
+  "vg945.BattleSkill.887460.Name": [
+    "皇帝的盾",
+    "Shield of the Emperor"
+  ],
+  "vg945.BattleSkill.887460.Description": [
+    "威力10＋10×1｜不可摧毁硬币｜攻击容量1\n<color=#A8E96D>[拼点胜利]</color> 下回合对目标施加3层[[buff:97264008]]<color=#8CD6EB>束缚</color>。\n<color=#EE827B>[拼点失败]</color> 目标恢复15点理智值。\n[[stage:I]]　<color=#55D8EF>[使用时]</color> 本回合，本技能指向的目标对皇帝造成的攻击技能伤害减半。",
+    "Power 10 +10 × 1 | Unbreakable Coin | Attack Weight 1\n<color=#A8E96D>[Clash Win]</color> Inflict 3 [[buff:97264008]]<color=#8CD6EB>Bind</color> on the target next turn.\n<color=#EE827B>[Clash Loss]</color> The target recovers 15 Sanity.\n[[stage:I]]　<color=#55D8EF>[On Use]</color> This turn, the target of this skill deals half damage to the Emperor with attack skills."
+  ],
+  "vg945.Career.886532.Des": [
+    "建卡时所有调查技能的分配上限为90。与「维吉里乌斯」模型及专属遭遇「猩红视线」一同选择时，建卡后获得维吉里乌斯的战斗特质与技能。",
+    "At character creation, all investigative skills have a point allocation limit of 90. Choose the Vergilius model and The Red Gaze encounter to gain his combat traits and skills."
+  ],
+  "vg945.Encounter.886533.Des": [
+    "维吉里乌斯的专属遭遇。与「维吉里乌斯」模型及「收尾人」职业一同选择时，建卡后获得维吉里乌斯的特质与技能，进入剧本时自动装备超高温罗马短剑。",
+    "An encounter exclusive to Vergilius. Choose the Vergilius model and the Fixer career to gain his traits and skills. The Superheated Gladius is automatically equipped when you enter a scenario."
+  ]
+}

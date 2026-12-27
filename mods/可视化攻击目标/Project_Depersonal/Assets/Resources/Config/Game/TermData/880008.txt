@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "",
         "SheetKey": "",
-        "InputText": "斗殴命中后算一次总伤害并扣血。总伤尽量均分为3个整数，同时跳出。\n普通、困难、大成功的伤害倍率依次为×0.5、×0.75、×1。",
+        "InputText": "<color=#A8E96D>[命中时]</color> 连刺3次，视为1次命中。\n斗殴检定普通成功、困难成功、大成功时，总伤害分别为原伤害的50%、75%、100%。",
         "Characteristic": null
       },
       "EditorSheetKey": null

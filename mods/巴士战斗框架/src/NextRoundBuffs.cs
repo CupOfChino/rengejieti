@@ -122,13 +122,65 @@ namespace BusCombat
 #endif
         }
 
+        // 各插件 Awake 完成后再读旧版接待战写入的委托。只在本次实际加载的程序集里查找一次。
+        private static Func<BattleRole, BuffData> _hudMark;
+
+        internal static void ConnectHudMark()
+        {
+            _hudMark = null;
+            if (!BepInEx.Bootstrap.Chainloader.PluginInfos.TryGetValue("codex.depersonal.custombattlebg", out var plugin)
+                || plugin.Instance == null) return;
+            var hooks = plugin.Instance.GetType().Assembly.GetType("CustomBattleBg.Status.StatusHooks");
+            _hudMark = hooks?.GetField("HudMark", BindingFlags.Public | BindingFlags.Static)?.GetValue(null)
+                as Func<BattleRole, BuffData>;
+        }
+
+        internal static void DisconnectHudMark() => _hudMark = null;
+
+        // 猎物由接待战管理，每次刷新查询当前战斗。不能写入真实状态表或参与免疫、驱散和回合结算。
+        private static BuffData DisplayMark(BattleRole role)
+        {
+            if (_hudMark == null || !BattleHelper.IsInBattle || BattleHelper.FightContent == null ||
+                BattleHelper.FightContent.IsFightOver || !IsPresent(role)) return null;
+            var mark = _hudMark(role);
+            return mark != null && !mark.DisableBuff && mark.Config?.IsShowUI == true ? mark : null;
+        }
+
+#if DEP_CURRENT
+        // 官方也会直接用快照重绘状态栏。只替换本次调用参数，避免把标记写回快照或发给其他玩家。
+        [HarmonyPatch(typeof(HUDElement), nameof(HUDElement.ShowRoleBuffSnapshot),
+            new[] { typeof(BattleRole), typeof(List<BattleHudBuffDisplayData>) })]
+        private static class SnapshotMark
+        {
+            private static void Prefix(BattleRole __0, ref List<BattleHudBuffDisplayData> __1)
+            {
+                var mark = DisplayMark(__0);
+                if (mark == null || __1?.Exists(row => row != null && row.BuffId == mark.Id) == true) return;
+                var visible = new List<BattleHudBuffDisplayData>((__1?.Count ?? 0) + 1)
+                {
+                    new BattleHudBuffDisplayData
+                    {
+                        BuffId = mark.Id, SourceKey = mark.SourceKey, TargetRoleKey = __0.Key,
+                        CurLayer = mark.CurLayer, EffectRounds = mark.EffectRounds,
+                        IsShowUI = true, EffectType = (int)mark.Config.BuffEffectType
+                    }
+                };
+                if (__1 != null) visible.AddRange(__1);
+                __1 = visible;
+            }
+        }
+#endif
+
         private static List<BuffData> HudBuffs(RoleData data)
         {
             BattleRole role = data.Role;
             if (!IsPresent(role)) return data.BuffList;
             var pending = FindGrants(BattleHelper.FightContent, role);
-            if (pending == null) return data.BuffList;
+            var mark = DisplayMark(role);
+            if (pending == null && mark == null) return data.BuffList;
             var visible = data.BuffList == null ? new List<BuffData>() : new List<BuffData>(data.BuffList);
+            if (mark != null && !visible.Exists(buff => buff?.Id == mark.Id)) visible.Insert(0, mark);
+            if (pending == null) return visible;
             foreach (var group in pending.Where(grant => grant.Config.IsShowUI).GroupBy(grant => grant.Config.Id))
             {
                 BuffTableData config = group.First().Config;
@@ -215,7 +267,7 @@ namespace BusCombat
                 MethodInfo hudBuffs = AccessTools.Method(typeof(NextRoundBuffs), nameof(HudBuffs));
                 foreach (CodeInstruction instruction in instructions)
                 {
-                    // 仅在 HUD 合入待生效项。
+                    // 仅在 HUD 合入战斗标记和待生效项。
                     if (instruction.LoadsField(buffList))
                     {
                         instruction.opcode = OpCodes.Call;
@@ -232,7 +284,7 @@ namespace BusCombat
             private static bool Prefix(BattleRole __0)
             {
                 if ((__0?.Data?.BuffList?.Count ?? 0) != 0 ||
-                    (FindGrants(BattleHelper.FightContent, __0) == null))
+                    (FindGrants(BattleHelper.FightContent, __0) == null && DisplayMark(__0) == null))
                     return true;
                 RefreshHud(__0);
                 return false;

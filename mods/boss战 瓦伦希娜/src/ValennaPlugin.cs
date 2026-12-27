@@ -55,6 +55,7 @@ namespace ValennaBattle
             StatusHooks.FinalDamage = LucioBattle.CounterDamage;
 #if DEP_CURRENT
             var profile = new BusCombat.BusProfile();
+            profile.RepeatCard = PartnerAttackHand.RepeatCard;
             ValennaActionWarning.Configure(profile);
             // 仅登记本模组实际提供的特质。关联状态来自各条目的 BuffsLink。
             foreach (int trait in new[] {
@@ -573,7 +574,7 @@ namespace ValennaBattle
                 int id = data.BattleSkillData.Id;
                 BattleRole target = data.Targets?.FirstOrDefault(role => role != data.Self &&
                     StrikeSequence.CanHit(role) && !role.IsRemoved &&
-                    (id != StrikeProfiles.ExecutionId || ValennaHunt.CanExecute(data.Self, role)));
+                    (id != StrikeProfiles.ExecutionId || ValennaHunt.CanResolve(data, role)));
                 if (target == null) return;
                 var resolution = new StrikeResolution(data.Self, target, data.BattleSkillData, EDiceResult.None);
                 Prepared.Add(data, new ActionStrike { Resolution = resolution });
@@ -600,7 +601,7 @@ namespace ValennaBattle
                         targets = data.CurDiceCheckTargets?.Count > 0 ? data.CurDiceCheckTargets : data.Targets;
                     BattleRole target = explicitTarget ?? targets?.FirstOrDefault(role => role != data.Self &&
                         StrikeSequence.CanHit(role) && !role.IsRemoved &&
-                        (show.Id != StrikeProfiles.ExecutionId || ValennaHunt.CanExecute(data.Self, role)));
+                        (show.Id != StrikeProfiles.ExecutionId || ValennaHunt.CanResolve(data, role)));
                     if (target == null)
                     {
                         Instance.Warn($"瓦伦希娜动作 {show.Id} 无有效目标");

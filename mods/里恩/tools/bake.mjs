@@ -178,6 +178,46 @@ async function bake(data,frames,side,count,other,images,paired,primary,ready=fal
    ctx.drawImage(blend,0,0,800,480);
   }
  }
+ // 锤子低扫 D 版。墨浪裁片相对银面左上角原为 (-2,-27)，再向右 6、向上 31 露出破墨。
+ function hammerInk(face,wave){
+  if(!wave||face.width!==494||face.height!==156||wave.width!==510||wave.height!==248)
+   throw Error('锤子银面或墨浪裁片已改变，需重新对齐');
+  const plate=document.createElement('canvas'),w=plate.width=face.width,h=plate.height=face.height;
+  const g=plate.getContext('2d',{willReadFrequently:true});
+  g.drawImage(face,0,0);const silver=g.getImageData(0,0,w,h).data;
+  g.clearRect(0,0,w,h);g.drawImage(wave,4,-58);
+  const d=g.getImageData(0,0,w,h),v=d.data;
+  // 只在发亮的银面内露出墨浪。沿轮廓走的飞白固定在这一刀上，逐帧跟着刃面收拢。
+  const sin=Math.sin,clamp01=x=>Math.max(0,Math.min(1,x));
+  const ease=x=>clamp01(x)**2*(3-2*clamp01(x));
+  for(let x=0;x<w;x++){
+   let y0=0,y1=h-1;
+   while(y0<h&&silver[(y0*w+x)*4+3]<55)y0++;
+   while(y1>y0&&silver[(y1*w+x)*4+3]<55)y1--;
+   const H=y1-y0,u=x/w;
+   const lift=.036*sin(19*u+1)+.018*sin(31*u)+.007*sin(93*u);
+   const cap=.32+lift+.10*Math.sin(u*Math.PI);
+   const fray=.013*sin(.18*x)+.009*sin(.61*x)+.003*sin(1.33*x);
+   const tongue=(a,b)=>u>a&&u<b?sin((u-a)/(b-a)*Math.PI):0;
+   const flow=ease((u-.02)/.16)*ease((1-u)/.10);
+   for(let y=0;y<h;y++){
+    const j=4*(x+y*w),z=(y-y0)/Math.max(1,H);
+    if(z<0||z>1||H<4){v[j+3]=0;continue}
+    const tip=(p,t)=>ease((t-Math.abs(z-p)+.01)/.022);
+    const texture=v[j+3]/255;
+    const fringe=fray+.042*(texture-.7);
+    const dry=Math.max(.85*tip(cap-.065+fringe,.012+.022*tongue(.3,.85)),.72*tip(.21+lift*.6,.014)*tongue(.09,.55));
+    const top=ease((cap+fringe-z)/.05)*(1-dry);
+    const strand=tip(cap+.043+fringe*.4,.012+.014*tongue(.22,.68))*tongue(.06,.91);
+    const tail=tip(.76+.042*sin(11*u+2)+fringe,.024)*tongue(.24,.95);
+    const opacity=flow*Math.max(top,.85*strand,.80*tail)*(.52+.48*texture);
+    v[j]=8+v[j]*.5;v[j+1]=12+v[j+1]*.55;v[j+2]=28+v[j+2]*.6;
+    v[j+3]=Math.round(silver[j+3]*opacity);
+   }
+  }
+  g.putImageData(d,0,0);return plate;
+ }
+ const hammer=separate&&imported.has('import-hm2-face');
  // 原分镜已把脚影、换手聚墨和握柄烘在前后景。它们要留在演员身上。
  const attached=/(?:-shadow-|-feet$|-foot$|-gather|-waist|-coil-|-winding-|-guard(?:-|$)|-reload(?:-|$)|-double_lance-first(?:-front|-peel)?$|-haft$|-handle$|-chain$|-polish-link-|-sc-wheel-|-sc-charge$)/;
  for(let f=0;f<count+extra;f++){
@@ -244,6 +284,7 @@ async function bake(data,frames,side,count,other,images,paired,primary,ready=fal
    if(imported.has('import-rien-b6-crossing_cleave-ghost')&&f>=20&&f<28)
     await trailPose(19,.30*(1-(f-20)/8)**1.3,11);
   }
+  let hammerWave;
   for(const row of separate?[0,1,2]:[0,1]){
    const back=row===0;
    const y=paired?row*480:0;
@@ -287,7 +328,15 @@ async function bake(data,frames,side,count,other,images,paired,primary,ready=fal
      ctx.save();
      if(attached.test(l.asset)){
       ctx.translate(center.x,center.y);ctx.scale(1/attack.zoom,1/attack.zoom);ctx.translate(-center.x,-center.y);
-     }else if(shift)ctx.translate((center.x-hit.x)*shift,(center.y-hit.y)*shift);
+     }else{
+      if(shift)ctx.translate((center.x-hit.x)*shift,(center.y-hit.y)*shift);
+      // 手斧 0、锤子 4 由穿身 40、41 复用。只给锤子下方主弧和随刃墨迹再收细两成。
+      if(separate&&!spark&&!l.asset.includes('-gravity-')){
+       const axis=hit?.y??center.y;
+       const thickness=hammer&&l.asset!=='import-hm-edge-high' ? .8 : 1;
+       ctx.translate(0,axis);ctx.scale(1,2/3*thickness);ctx.translate(0,-axis);
+      }
+     }
     }
     // 仅处理刃面。靶闪、持握、碎墨和留场尾迹保留原曝光。
     let paint=l;
@@ -307,6 +356,13 @@ async function bake(data,frames,side,count,other,images,paired,primary,ready=fal
      }
     }
     drawLayer(echo?person:ctx,paint,t,a,key=>cache.get(key),pos[l.side]);
+    if(hammer&&l.asset==='import-hm2-sweep-ink')hammerWave=cache.get(u);
+    // 与亮银面一起收尖，独立白锋和靶闪仍画在最上面。第 19 帧起完全交还原有墨尾。
+    if(hammer&&l.asset==='import-hm2-face'&&f>=11&&f<19){
+     const ink=hammerInk(cache.get(u),hammerWave);
+     const opacity=.75*ease(clamp((f-10)/3))*(1-ease(clamp((f-15)/4)));
+     drawLayer(ctx,{...paint,opacity},t,a,()=>ink,pos[l.side]);
+    }
     if(attack&&!echo)ctx.restore();
    }
    if(fade.length){

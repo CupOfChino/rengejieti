@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "bus97264.Buff.97264026.Des",
         "SheetKey": "",
-        "InputText": "记录充能层数。\n<color=#55D8EF>[回合结束时]</color> 消耗1层。\n<color=#BFA4EB>[战斗结束时]</color> 移除。",
+        "InputText": "部分技能与特质会消耗充能来发动效果。\n<color=#55D8EF>[回合结束时]</color> 减少1层。\n<color=#BFA4EB>[战斗结束时]</color> 移除。",
         "Characteristic": null
       },
       "IconPathReference": {

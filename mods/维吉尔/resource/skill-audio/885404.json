@@ -1,0 +1,100 @@
+{
+ "cues": [
+  {
+   "file": "维吉里乌斯/战斗语音/9SV-BAT10-BR4-1.ogg",
+   "at": 0.04,
+   "volume": 78,
+   "speed": 1,
+   "group": 1,
+   "subtitle": ""
+  },
+  {
+   "file": "维吉里乌斯/战斗语音/9SV-BAT10-BR4-2.ogg",
+   "at": 0.04,
+   "volume": 78,
+   "speed": 1,
+   "group": 1,
+   "subtitle": ""
+  },
+  {
+   "file": "维吉里乌斯/战斗语音/9SV-BAT10-BR4-3.ogg",
+   "at": 0.04,
+   "volume": 78,
+   "speed": 1,
+   "group": 1,
+   "subtitle": ""
+  },
+  {
+   "file": "维吉里乌斯/常态/08 掠身起斩.ogg",
+   "at": 0.133333,
+   "volume": 99,
+   "speed": 1,
+   "group": 0,
+   "subtitle": ""
+  },
+  {
+   "file": "维吉里乌斯/常态/09 折返切开.ogg",
+   "at": 0.433333,
+   "volume": 99,
+   "speed": 1,
+   "group": 0,
+   "subtitle": ""
+  },
+  {
+   "file": "维吉里乌斯/常态/10 直刺破空.ogg",
+   "at": 0.833333,
+   "volume": 69,
+   "speed": 1,
+   "group": 0,
+   "subtitle": ""
+  },
+  {
+   "file": "维吉里乌斯/常态/11 连刺 1.ogg",
+   "at": 1.133333,
+   "volume": 32,
+   "speed": 1,
+   "group": 0,
+   "subtitle": ""
+  },
+  {
+   "file": "维吉里乌斯/常态/11 连刺 2.ogg",
+   "at": 1.366667,
+   "volume": 32,
+   "speed": 1,
+   "group": 0,
+   "subtitle": ""
+  },
+  {
+   "file": "维吉里乌斯/常态/11 连刺 3.ogg",
+   "at": 1.6,
+   "volume": 45,
+   "speed": 1,
+   "group": 0,
+   "subtitle": ""
+  },
+  {
+   "file": "维吉里乌斯/常态/11 连刺 4.ogg",
+   "at": 1.8,
+   "volume": 67,
+   "speed": 1,
+   "group": 0,
+   "subtitle": ""
+  },
+  {
+   "file": "维吉里乌斯/常态/11 连刺 5.ogg",
+   "at": 2.066667,
+   "volume": 47,
+   "speed": 1,
+   "group": 0,
+   "subtitle": ""
+  },
+  {
+   "file": "维吉里乌斯/常态/12 穿身收斩.ogg",
+   "at": 2.4,
+   "volume": 63,
+   "speed": 1,
+   "group": 0,
+   "subtitle": ""
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 from pathlib import Path
-import json,re
+import json,math,re
 root=Path(__file__).resolve().parents[1]
 bus=root.parent/'巴士战斗框架'
 cfg=Path('Project_Depersonal/Assets/Resources/Config/Game')
@@ -90,7 +90,7 @@ assert heart['Localization_Name']['InputText']=='心——里恩'
 assert heart['BuffsLink']==[886152,886158] and heart['CreateEvent'] is None and heart['WakeEvent'] is None
 assert all(word in heart['Localization_Des']['InputText'] for word in ('[获得时]','[战斗开始时]','灼烧着的伤口','[攻击后]','首次','Furioso','[战斗结束时]'))
 assert {'食指','神谕代行者'}<=set(table('PartnerData',886101)['CustomTags'])
-assert all(w in table('Buff',886153)['Des']['InputText'] for w in ('每段伤害骰点数-1d2','受到来自食指成员的伤害+10%。','[对抗时]','与食指成员对抗时','自身检定成功区间-10'))
+assert all(w in table('Buff',886153)['Des']['InputText'] for w in ('每段伤害减少1d2点','受到来自食指成员的伤害+10%。','[对抗时]','与食指成员对抗时','自身检定成功区间-10'))
 heart_buff=table('Buff',886158)
 assert heart_buff['MaxLayer']==1
 heart_desc=re.sub(r'\[\[buff:\d+\]\]|<[^>]+>', '', heart_buff['Des']['InputText'])
@@ -128,7 +128,7 @@ assert table('Item',886114)['EquipmentConfigData']['EquipType']==2
 myth=table('MythicalItem',886111)
 check_quote(myth['Localization_Des']['InputText'],['由通过电波传达指令的都市之神赫尔墨斯所赐的最强的武器，同时也是诅咒。'])
 effect=myth['Localization_Effct']['InputText']
-assert '[[buff:' not in effect and all(k in effect for k in ('斗殴+10','最大生命值+5','呼吸法','沉沦','增伤2.5%，至多25%。','减伤5%，至多50%。','不可卸下'))
+assert '[[buff:' not in effect and all(k in effect for k in ('斗殴+10','生命值上限+5','呼吸法','沉沦','增伤2.5%，至多25%。','减伤5%，至多50%。','不可卸下'))
 assert len(effect.splitlines())<=6 and all(len(re.sub(r'<[^>]+>','',line))<=17 for line in effect.splitlines())
 print(f'通过 9 项特质、{len(all_ids)} 种状态链接、心的获得提示、假面锁定、头身槽、原文配色和神话投影检查。')
 oracle=table('Trait',886144)['Localization_Des']['InputText']
@@ -171,7 +171,7 @@ for n in range(12):
 counter=table('BattleSkill',886133)
 assert counter['ActionType']==2 and counter['TargetSelectDatas'][0]['TargetType']==1 and not counter['NeedDice']
 assert counter['ShowCheck'][0]['SelfTraitFilter']['TraitFilter'][0]['TraitId']==886141
-assert all(w in counter['Description']['InputText'] for w in ('反击','允许重复','-80%','-5%','-10%','[下令战斗时]','[[buff:97264005]]','10层','3层','无法对抗的必中攻击','不消耗反击次数','以斗殴代替闪避'))
+assert all(w in counter['Description']['InputText'] for w in ('反击','允许重复','-80%','-5%','-10%','[回合开始时]</color> 每个反击槽使自身获得1层','[[buff:97264005]]','10层','3层','无法对抗的必中攻击','不消耗反击次数','以斗殴代替闪避'))
 icons.add(counter['BattleSkillIconReference']['Key'])
 assert len(icons)==13
 # 1347 戴面具，1348 摘面具。特别防止共用动作目录中的背身上抡被旧工程覆盖。
@@ -190,6 +190,41 @@ directory=root/'resource/战斗/演出'
 sequence=read(directory/'sequence.json')
 assert len(sequence)==40
 import pack_film
+official,parts=pack_film.official_files(directory)
+motions=official['moves']
+sheets=official['sheets']
+for key,m in motions.items():
+ assert 0<=m['first']<=m['land']<=m['join']<=m['end'],key
+ assert m['layers'] and m['travel'] and any(x['lane']==0 for x in m['art']),key
+ assert m['beats'] and m['beats'][0]['t']==m['first'],key
+ assert all(0<=x['t']<m['end'] and x['weight']>0 for x in m['beats']),key
+ assert m['beats']==sorted(m['beats'],key=lambda x:x['t']),key
+ expected_cut=key.endswith(('-S3-3','-S10-1'))
+ assert bool(m['rift'])==expected_cut,key
+ for events,flag in ((m['beats'],'cut'),(m['layers'],'core')):
+    assert [x['t'] for x in events if x[flag]]==([m['rift']] if expected_cut else []),key
+ for a in m['art']:
+    assert a['lane'] in (0,1,2) and a['ppu']>0 and 0<=a['t']<a['end'],(key,a)
+    assert len(sheets[a['id']])==1 and sheets[a['id']][0],(key,a)
+ for layer in m['layers']:
+    assert layer['t']<min(layer['end'],m['end']),(key,layer)
+    duration=min(pack_film.play_until(key,m),layer['end'])-layer['t']
+    # 接招之后才开始的层在这条路径上不需要取帧。
+    assert max(0,math.ceil(30*duration-1e-5)-1)<=len(sheets[layer['id']]),(key,layer)
+official_tracks=read(directory/'999.bin')
+expected_extra={f'{form}-{kind}-{n}' for form in (1347,1348) for kind,count in [('P',9),('D',4)]
+                for n in range(1,count+1)}
+assert official_tracks.keys()==motions.keys()|expected_extra,'官方音轨段号不符'
+sound_files=set()
+for key,cues in official_tracks.items():
+ assert cues and cues==sorted(cues,key=lambda x:x['at']),key
+ for cue in cues:
+    assert cue['at']>=0 and 0<cue['volume']<=100,(key,cue)
+    if key in motions:assert cue['at']<motions[key]['end'],(key,cue)
+    sound_files.add(cue['file'])
+for file in sound_files:
+ with (root/'resource/sound'/file).open('rb') as ogg:assert ogg.read(4)==b'OggS',file
+print(f"官方武器 {len(motions)} 段，{len(sheets)} 个图层，{len(parts)-1} 块，{len(official_tracks)} 段音轨。")
 for name,spec,count_frames in pack_film.films(directory):
  pack_film.verify(directory/name,spec,count_frames)
 for slot,dimensions in {8:(768,256),9:(768,256),10:(2304,768),11:(768,288),13:(224,512),14:(224,512)}.items():
@@ -200,7 +235,7 @@ for slot,dimensions in {8:(768,256),9:(768,256),10:(2304,768),11:(768,288),13:(2
 frames=0
 poses={'mask':set(),'open':set()}
 wide=set()
-assert {p.name for p in directory.glob('*.bin')}=={a['filename'] for a in sequence}
+# sequence 仍为原工程的动作与姿势索引，正式演出仅从中读取 9 至 12 号共用分镜。
 for i,a in enumerate(sequence):
  assert a['filename']==str(i)+'.bin' and len(a['track'])==a['count']
  if i not in (9,10,11,12):assert 0<=a['hit']<a['count']
@@ -297,6 +332,6 @@ for key in sorted(tracks):
  for cue in sheet['cues']:
     assert (root/'resource/sound'/cue['file']).is_file(),(key,cue['file'])
 print(f"音频 {len(audio)} 个，自动播报 17 个触发编号，编辑器 {len(profile['skills'])} 条音轨入口。")
-print('数据核对通过，28 项公共状态，24 项原有里恩状态和 16 项屋顶专属状态，13 个独立技能图标，4 条期限，全部已收录风味，28 个武器动作，%d 份底片，%d 帧，%d 张独立人物。'%(len(sequence),frames,len(files)))
+print('数据核对通过，28 项公共状态，24 项原有里恩状态和 16 项屋顶专属状态，13 个独立技能图标，4 条期限，全部已收录风味。旧工程索引含 28 个武器动作，%d 条分镜，%d 帧，%d 张独立人物。'%(len(sequence),frames,len(files)))
 from verify_roof import verify
 verify(root,cfg,read,table)

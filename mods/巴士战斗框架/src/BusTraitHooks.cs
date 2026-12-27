@@ -69,7 +69,13 @@ namespace BusCombat
         [HarmonyPatch(typeof(UISpecialityInfoElement), nameof(UISpecialityInfoElement.Reset))]
         static class ResetCard
         {
-            static void Prefix(UISpecialityInfoElement __instance) => BusTraitTitle.Restore(__instance.Text_Name);
+            static void Prefix(UISpecialityInfoElement __instance)
+            {
+                BusTraitTitle.Restore(__instance.Text_Name);
+#if DEP_CURRENT
+                BetterTraitPage.ResetDetail(__instance);
+#endif
+            }
         }
 
         [HarmonyPatch(typeof(UISpecialityInfoElement), nameof(UISpecialityInfoElement.SetElement),
@@ -118,6 +124,7 @@ namespace BusCombat
         RectTransform row;
         int size;
         bool bestFit;
+        bool compact;
         float lastWidth;
         string lastText;
 #if DEP_CURRENT
@@ -126,7 +133,7 @@ namespace BusCombat
         TextAnchor? originalAlignment;
 #endif
 
-        internal static void Fit(Text text, RectTransform background, bool experience = false)
+        internal static void Fit(Text text, RectTransform background, bool experience = false, bool compact = false)
         {
             if (text == null) return;
             var fit = text.GetComponent<BusTraitTitle>() ?? text.gameObject.AddComponent<BusTraitTitle>();
@@ -150,6 +157,7 @@ namespace BusCombat
 #endif
             }
             fit.row = background;
+            fit.compact = compact;
             fit.lastText = null;
             fit.enabled = true;
             fit.LateUpdate();
@@ -179,7 +187,7 @@ namespace BusCombat
             float available = label.rectTransform.rect.width;
             if (row != null)
             {
-                float inset = 8 + 2 * Mathf.Clamp(row.rect.height * .32f, 8, 15);
+                float inset = compact ? 22f : 8 + 2 * Mathf.Clamp(row.rect.height * .32f, 8, 15);
                 available = Mathf.Min(available, row.rect.width - 2 * inset);
 #if DEP_CURRENT
                 if (nameBox != null)

@@ -1,0 +1,51 @@
+{
+  "Data": {
+    "__type": "MOD.MythicalItemData,Assembly-CSharp",
+    "value": {
+      "Icon": "UI/Textures/Icon/MythologicalObj/vg945_gladius_card",
+      "IconReference": {
+        "ReferenceType": 1005,
+        "Key": "vg945_gladius_card"
+      },
+      "ProjectionIcon": "UI/Textures/Icon/MythologicalObj/vg945_gladius_projection",
+      "ProjectionIconReference": {
+        "ReferenceType": 1005,
+        "Key": "vg945_gladius_projection"
+      },
+      "Index": 887410,
+      "ItemId": 887410,
+      "TriggerEven": {
+        "TriggerTiming": 0,
+        "UIChange": 506,
+        "Opts": [
+          {
+            "__type": "MOD.MythicalItemEven.AddExtraOption,Assembly-CSharp",
+            "ItemList": [
+              887410
+            ],
+            "_baseKey": "887410"
+          }
+        ]
+      },
+      "DefaultUnLock": false,
+      "Localization_Name": {
+        "TarKey": "vg945.MythicalItem.887410.Localization_Name",
+        "SheetKey": "",
+        "InputText": "超高温罗马短剑",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "vg945.MythicalItem.887410.Localization_Des",
+        "SheetKey": "",
+        "InputText": "猩红视线的佩剑。剑身烧至赤红时，切开血肉的同时便会顺手封死伤口。",
+        "Characteristic": null
+      },
+      "Localization_Effct": {
+        "TarKey": "vg945.MythicalItem.887410.Localization_Effct",
+        "SheetKey": "",
+        "InputText": "斗殴+10，目标闪避成功区间-10至-20。\n命中施加1层高温装置。\n每回合首次命中额外施加1层，触发燃烧1次。\n每溢出2层燃烧，施加1层高温装置。\n不可卸下。",
+        "Characteristic": null
+      }
+    }
+  }
+}

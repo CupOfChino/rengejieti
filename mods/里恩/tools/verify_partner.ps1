@@ -587,18 +587,40 @@ foreach($entry in $weapons.GetEnumerator()){
 }
 $sequence=Get-Content -LiteralPath "$root/resource/战斗/演出/sequence.json" -Raw | ConvertFrom-Json
 $owners=foreach($clip in $sequence){
-    if("Rien.Show.$($clip.filename)" -notin $embedded){throw "缺少分镜 $($clip.filename)"}
     if($clip.hit -lt 0){-1}else{$owner[$clip.key.Split('.')[0]]}
 }
 $editor=Get-Content -LiteralPath "$root/tools/rien-editor.json" -Raw -Encoding UTF8|ConvertFrom-Json -AsHashtable
 $menu=foreach($weapon in '手斧','锥','手半剑','刺剑','锤子','大剑','长枪','鞭子','镰刀'){$editor.skillGroups[$weapon]}
 [RienPartner.MoveChecks]::Run([int[]]$owners,[int[]]$menu)
+# 保留原工程的轨迹回归。正式包只放四段共用分镜、墨焰和官方图层，999.bin 是 JSON 音轨。
 foreach($index in 0..43){
     $clip=$sequence[[RienPartner.MoveChecks]::Source($index)]
     [RienPartner.MoveChecks]::CheckTrack($index,[int[][]]$clip.track,[float]$clip.x)
 }
+$showRoot=Join-Path $root 'resource/战斗/演出'
+$officialRoot=Join-Path $showRoot '官方图层'
+$officialIndex=Get-Content -LiteralPath "$officialRoot/official-index.part" -Encoding UTF8 -Raw | ConvertFrom-Json -AsHashtable
+if($officialIndex.version -ne 1 -or $officialIndex.moves.Count -ne 56 -or $officialIndex.parts -lt 1){throw '官方图层目录不完整'}
+$shared=9..12
+$expectedShow=@($shared | ForEach-Object {"Rien.Show.$_.bin"})
+$expectedShow+='Rien.Show.999.bin','Rien.Show.official-index.part'
+$expectedShow+=@(0..($officialIndex.parts-1) | ForEach-Object {"Rien.Show.official-$_.part"})
+$packedShow=@($embedded | Where-Object {$_ -match '^Rien\.Show\.(\d+\.bin|official-.*\.part)$'})
+$difference=Compare-Object $expectedShow $packedShow -CaseSensitive
+if($difference){throw "正式分镜或官方分块清单不符 $($difference.InputObject -join ', ')"}
+if($embedded -match '^Rien\.Show\.(?!(9|10|11|12)\.)\d+\.bin\.\d+\.part$'){throw '正式包残留旧武器分镜块'}
+# verify_combat 已验证本地索引中的每个贴图范围。再逐块比对嵌入内容，避免构建时混入旧块。
+foreach($file in @((Get-Item -LiteralPath "$showRoot/999.bin")) + @(Get-ChildItem -LiteralPath $officialRoot -File -Filter '*.part')){
+    $stream=$library.GetManifestResourceStream("Rien.Show.$($file.Name)")
+    if(!$stream){throw "缺少官方资源 $($file.Name)"}
+    try {
+        if($stream.Length -ne $file.Length -or (Get-FileHash -InputStream $stream).Hash -ne (Get-FileHash -LiteralPath $file.FullName).Hash){
+            throw "官方资源与本地不一致 $($file.Name)"
+        }
+    } finally {$stream.Dispose()}
+}
 $packed=0
-foreach($index in 0..40){
+foreach($index in ($shared+40)){
     if($index -lt 40){$clip=$sequence[$index]}
     $filename=if($index -eq 40){'ready-mask.frames'}else{"$index.bin"}
     $expected=if($index -eq 40){133}else{$clip.count+$clip.inkFrames}
@@ -612,10 +634,9 @@ foreach($index in 0..40){
         $expectedRows=2
         if($index -lt 40){
             $zoom=if($clip.zoom){[double]$clip.zoom}else{1.0}
-            if($index -in 1,6,24,34,36){$zoom*=1.16}
             $masterWidth=20*[math]::Ceiling(56*$zoom)
             $expectedWidth=5*[math]::Round($masterWidth*2/15)
-            if($index -in 0,4){$expectedRows=3}elseif($index -in 11,12){$expectedRows=1}
+            if($index -in 11,12){$expectedRows=1}
         }
         if($width -ne $expectedWidth -or $height*5 -ne $width*3 -or $rows -ne $expectedRows -or $reader.ReadUInt16() -ne $expected){throw "分镜规格不符 $filename"}
         $previousPart=-1;$end=0;$partSize=0
@@ -641,7 +662,7 @@ foreach($index in 0..40){
         if ($end -ne $partSize -or $reader.BaseStream.Position -ne $reader.BaseStream.Length) {throw "高清分镜长度异常 $index"}
     } finally {$reader.Dispose()}
 }
-Write-Output "高清分镜 $packed 帧，含余墨与待机墨焰。"
+Write-Output "官方武器 $($officialIndex.moves.Count) 段，$($officialIndex.parts) 块，已核对音轨。共用分镜及待机墨焰 $packed 帧。"
 foreach ($name in 'ready-mask.frames','addiction.png','charge.png','thrust-charge.png') {
     if ("Rien.Show.$name" -notin $embedded) {throw "缺少就绪或成瘾资源 $name"}
 }
@@ -652,8 +673,18 @@ $used=[Collections.Generic.HashSet[string]]::new()
 foreach($i in 1..3) {
     if ("Rien.Show.unlock$i.png" -notin $embedded) {throw "解放阶段缺少粒子图 $i"}
 }
-foreach ($pose in Get-ChildItem -LiteralPath "$root/resource/战斗/演出/poses" -File -Filter '*.png'){
-    if ("Rien.Show.poses.$($pose.Name)" -notin $embedded) {throw "缺少分层人物 $($pose.Name)"}
+$transitionPoses=@(& "$PSScriptRoot/get_transition_poses.ps1")
+$expectedPoses=@($transitionPoses | ForEach-Object {"Rien.Show.poses.$($_.Name)"})
+$packedPoses=@($embedded | Where-Object { $_ -match '^Rien\.Show\.poses\.' })
+$poseDifference=Compare-Object $expectedPoses $packedPoses -CaseSensitive
+if($poseDifference){throw "换面切图缺失或仍含旧武器姿势 $($poseDifference.InputObject -join ', ')"}
+foreach($pose in $transitionPoses){
+    $stream=$library.GetManifestResourceStream("Rien.Show.poses.$($pose.Name)")
+    try {
+        if(!$stream -or (Get-FileHash -InputStream $stream).Hash -ne (Get-FileHash -LiteralPath $pose.FullName).Hash){
+            throw "换面切图内容不符 $($pose.Name)"
+        }
+    } finally {if($stream){$stream.Dispose()}}
 }
 $byKey=@{}
 foreach ($anim in $model.AnimationList) {

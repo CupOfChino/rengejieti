@@ -1,0 +1,26 @@
+{
+  "baptism": [
+    {"file": "维吉里乌斯/9SV-BAT10-08.ogg", "at": 1.558, "volume": 96, "subtitleFrame": 48, "subtitle": "用这双眼铭记，但不被其所困……我将赌上性命。"}
+  ],
+  "duet": [
+    {"file": "罗佳/Battle_awaken_20901-9SV_1.ogg", "at": 4.3513, "volume": 67},
+    {"file": "希斯克利夫/Battle_awaken_20701-9SV_1.ogg", "at": 7.6793, "volume": 78}
+  ],
+  "feast": [
+    {"file": "蜚蠊皇帝/Kinggreg_seq_1.ogg", "at": 0, "volume": 46, "trim": 0.3475},
+    {"file": "蜚蠊皇帝/Kinggreg_seq_2-1.ogg", "at": 3.7905, "volume": 46},
+    {"file": "蜚蠊皇帝/Kinggreg_seq_2-2.ogg", "at": 4.7078, "volume": 42},
+    {"file": "蜚蠊皇帝/Kinggreg_seq_3.ogg", "at": 7.1825, "volume": 42},
+    {"file": "蜚蠊皇帝/Kinggreg_seq_4-1.ogg", "at": 7.8438, "volume": 41},
+    {"file": "蜚蠊皇帝/Kinggreg_seq_3.ogg", "at": 8.9318, "volume": 42},
+    {"file": "蜚蠊皇帝/Kinggreg_seq_4-2.ogg", "at": 9.7638, "volume": 39},
+    {"file": "蜚蠊皇帝/Kinggreg_seq_3.ogg", "at": 10.0625, "volume": 42},
+    {"file": "蜚蠊皇帝/Kinggreg_seq_4-1.ogg", "at": 10.8092, "volume": 36},
+    {"file": "蜚蠊皇帝/Kinggreg_seq_5.ogg", "at": 11.0438, "volume": 39},
+    {"file": "蜚蠊皇帝/Kinggreg_seq_6-1.ogg", "at": 11.6198, "volume": 34},
+    {"file": "蜚蠊皇帝/Kinggreg_seq_3.ogg", "at": 12.0678, "volume": 40},
+    {"file": "蜚蠊皇帝/Kinggreg_seq_3.ogg", "at": 13.0278, "volume": 40},
+    {"file": "蜚蠊皇帝/Kinggreg_seq_6-1.ogg", "at": 13.6038, "volume": 40},
+    {"file": "蜚蠊皇帝/Kinggreg_seq_3.ogg", "at": 14.1372, "volume": 41}
+  ]
+}

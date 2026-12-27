@@ -112,7 +112,75 @@ namespace RienPartner
             await Give(x,x,Hermes,1);
             Sound.Say(x,Announcements.Draw(before,Layers(x,Hermes)));
         }
+        // 同队共享一枚指令目标。印记牌、完成条件、装备和击杀奖励仍在角色自己的 State 中。
+        sealed class TeamOrder {
+            internal int Round;
+            internal BattleRole Target;
+            internal readonly Dictionary<BattleRole,State> Members=new();
+        }
+        static readonly ConditionalWeakTable<BattleFightContent,TeamOrder> TeamOrders=new();
+        // 只有所有仍在场的成员都无法攻击原目标时才改派，不能因单人的限制来回切换。
+        static bool ValidOrder(BattleFightContent fight,TeamOrder order)=>
+            Alive(order.Target)&&!order.Target.IsAlly&&fight.CheckInCurWaveRoles(order.Target)&&
+            order.Members.Keys.Any(member=>Enemy(member,order.Target));
+
+        static async Task JoinOrder(BattleFightContent fight,BattleRole x,State s){
+            if(!TeamOrders.TryGetValue(fight,out var order)||order.Round!=fight.Round){
+                TeamOrders.Remove(fight);
+                order=new TeamOrder{Round=fight.Round};
+                TeamOrders.Add(fight,order);
+            }
+            order.Members[x]=s;
+            if(ValidOrder(fight,order)){
+                s.Target=order.Target;
+                if(!s.Running)Aura.FaceTarget(x,s.Target);
+                return;
+            }
+            var old=order.Target;
+            var choices=order.Members.Keys.Where(Alive).SelectMany(Opposite).Distinct().ToArray();
+            var target=order.Target=choices.Length==0?null:choices[Rng.Range(0,choices.Length)];
+            // 在等待 Buff 回调前同步目标。多名里恩同一时刻发现目标退场时只改派一次。
+            foreach(var member in order.Members){
+                member.Value.Target=target;
+                if(target!=null&&Alive(member.Key)&&!member.Value.Running)Aura.FaceTarget(member.Key,target);
+            }
+            if(old!=null&&old!=target)await Clear(old,Mark);
+            if(target==null||order.Target!=target||BattleHelper.FightContent!=fight||
+                !TeamOrders.TryGetValue(fight,out var current)||current!=order||!ValidOrder(fight,order))return;
+            var source=Enemy(x,target)?x:order.Members.Keys.First(member=>Enemy(member,target));
+            await Set(source,target,Mark,1);
+            if(order.Target==target&&Alive(target))Aura.Track(target);
+        }
+        static async Task LeaveOrder(BattleRole x,State s){
+            var fight=BattleHelper.FightContent;
+            if(fight==null||!TeamOrders.TryGetValue(fight,out var order)||order.Round!=s.Round||
+                !order.Members.Remove(x))return;
+            s.Target=null;
+            if(order.Members.Count!=0)return;
+            TeamOrders.Remove(fight);
+            if(order.Target!=null)await Clear(order.Target,Mark);
+        }
+        [HarmonyPatch(typeof(BattleRole),nameof(BattleRole.ActionEnd))]
+        static class CheckOrderAfterAction {
+            static void Postfix(ref Task __result){
+                var fight=BattleHelper.FightContent;
+                if(fight!=null&&TeamOrders.TryGetValue(fight,out var order))
+                    __result=Refresh(__result,fight,order);
+            }
+            static async Task Refresh(Task prior,BattleFightContent fight,TeamOrder order){
+                await prior;
+                if(fight!=BattleHelper.FightContent||!BattleHelper.IsInBattle||BattleHelper.GameOptionIsBreak||
+                    fight.IsFightOver||fight.IsRestartBattleBreak||fight.IsGiveUpBattleBreak||fight.Round!=order.Round||
+                    !TeamOrders.TryGetValue(fight,out var current)||current!=order||ValidOrder(fight,order))return;
+                var member=order.Members.FirstOrDefault(p=>Alive(p.Key)&&p.Value.End!=order.Round);
+                if(member.Key!=null)await JoinOrder(fight,member.Key,member.Value);
+            }
+        }
         static async Task Retarget(BattleRole x,State s,bool replacement=false){
+            if(x.IsAlly&&s.Roof==null&&BattleHelper.FightContent is {} fight){
+                await JoinOrder(fight,x,s);
+                return;
+            }
             var old=s.Target;
             var choices=Opposite(x).ToArray();
             s.Target=s.Roof!=null?Replacement(x,s,!replacement):choices.Length==0?null:choices[Rng.Range(0,choices.Length)];
@@ -214,7 +282,8 @@ namespace RienPartner
                 for(int i=0;i<3;i++)await Set(x,x,Unlock+i,stage==i+1?1:0);
                 if(stage==3&&Layers(x,Unlock+2)>0)Sound.Say(x,s.Speech.Stage(stage,true));
                 await Clear(x,Order+s.Stage);
-                if(s.Target!=null)await Clear(s.Target,Mark);
+                if(x.IsAlly)await LeaveOrder(x,s);
+                else if(s.Target!=null)await Clear(s.Target,Mark);
                 s.End=s.Round;
             }finally{s.Ending=false;}
         }
@@ -310,7 +379,8 @@ namespace RienPartner
                 await Clear(x,Wound);await Set(x,x,Concealed,1);
                 RefreshPose(x);
             }
-            if(s?.Target!=null)await Clear(s.Target,Mark);
+            if(x.IsAlly&&s!=null&&s.Roof==null)await LeaveOrder(x,s);
+            else if(s?.Target!=null)await Clear(s.Target,Mark);
             for(int id=Mark;id<=Order+3;id++)if(id!=Hermes&&id!=886155&&(id<886159||id>886162))await Clear(x,id);
             for(int i=0;i<9;i++)await Clear(x,886171+i);
             if(BattleHelper.FightContent is {} fight)Fights.GetOrCreateValue(fight).Remove(x);
@@ -411,6 +481,7 @@ namespace RienPartner
                         if(states[x].Roof is {} r)foreach(var y in r.Shared)ReleaseCrown(r,y);
                         if(states[x].Roof?.EscapeWasOff==false)states[x].Mistaken?.RemoveOffAction(EBattleActionType.Escape);
                     }
+                TeamOrders.Remove(__instance);
                 Rewards.Remove(__instance);
                 Fights.Remove(__instance);Finales.Remove(__instance);ReleaseCinema();Aura.ClearAll();Sound.Stop();
             }

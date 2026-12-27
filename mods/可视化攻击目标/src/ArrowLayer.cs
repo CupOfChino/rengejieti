@@ -495,6 +495,9 @@ namespace AttackTargetVisualizer
 
             Color color = PickColor(data, anyHostile);
             bool dashed = IsRange(type);
+#if DEP_CURRENT
+            BattleRole primary = BusCombat.BattleClash.MainTarget(data);
+#endif
 
             if (_targets.Count > 0)
             {
@@ -514,13 +517,18 @@ namespace AttackTargetVisualizer
                     }
                     // 同一个目标只在第一条箭头上画箭头头，后面的箭杆都收束到它
                     bool head = _headDone.Add(t);
-                    AddArrow(fromScreen, toScreen, color, dashed, head);
+                    bool secondary = dashed;
+#if DEP_CURRENT
+                    if (primary != null) secondary = t != primary;
+                    if (t == primary && BusCombat.BattleClash.IsDirectedGuard(data)) head = true;
+#endif
+                    AddArrow(fromScreen, toScreen, color, secondary, head);
 
                     if (head)
                     {
                         _desc.Append(Name(src)).Append('→').Append(Name(t))
                              .Append('(').Append(ColorName(color))
-                             .Append(dashed ? "虚)" : "实)").Append(' ');
+                             .Append(secondary ? "虚)" : "实)").Append(' ');
                     }
                 }
             }
@@ -692,6 +700,10 @@ namespace AttackTargetVisualizer
             {
                 return false;
             }
+#if DEP_CURRENT
+            // 定向防御单独指向承接者，互指时也保留蓝色箭头。
+            if (BusCombat.BattleClash.IsDirectedGuard(r.CurrentBehaviourData)) return false;
+#endif
             return SingleTarget(r) != null;
         }
 
@@ -732,6 +744,9 @@ namespace AttackTargetVisualizer
         /// <summary>定颜色：干扰＝蓝，投掷＝红，其余按目标阵营（敌红／友绿）。</summary>
         private static Color PickColor(BattleActiveBehaviorData data, bool anyHostile)
         {
+#if DEP_CURRENT
+            if (BusCombat.BattleClash.IsDirectedGuard(data)) return ArrowStyle.Interference;
+#endif
             if (IsThrowAction(data))
             {
                 return ArrowStyle.Hostile;      // 投掷类固定红

@@ -78,7 +78,7 @@ def verify(root,cfg,read,table):
     assert 'ChangeMaxRoleValueDataOption' in bonus['__type'] and bonus['ExtraAttr']==102 and bonus['AddValue']=='20'
     assert not bonus['ChangeByRatio'] and not bonus['IsRemove']
     crown=table('Buff',886312)['Des']['InputText']
-    assert '最大生命值+15' in crown and '\n巴士有12个人，倒下了有替补，咱们当然也可以:)' in crown
+    assert '生命值上限+15' in crown and '\n巴士有12个人，倒下了有替补，咱们当然也可以:)' in crown
     assert all('非召唤' in table('Buff',i)['Des']['InputText'] for i in (886310,886311,886313))
     print('剧本核对通过，药店 10 项、通关投影、原杖隔离、再会奖励骰和单人规则。')
     layers=scene['Art']['value']['children']
@@ -127,7 +127,8 @@ def verify(root,cfg,read,table):
     assert partner['CustomTags']==boss['CustomTags']==['神谕代行者','手指','食指','蜘蛛巢']
     assert boss['CharacterTags']==[10] and 10 not in partner['CharacterTags']
     tips=''.join(tip['InputText'] for tip in boss['BattleTips'])
-    assert all(word in tips for word in ('单攻','槽','拆火','阻止里恩完成指令','从左往右'))
+    assert all(word in tips for word in ('单体攻击','亮框行动槽','拆火','阻止里恩完成指令','速度高于里恩','未被指定为指令对象'))
+    assert '从左往右' not in tips
     assert '同槽速度快者优先' in table('Trait',886347)['Localization_Des']['InputText']
     roof=root/'resource/屋顶'
     assert (roof/'对抗.png').is_file()
@@ -141,7 +142,7 @@ def verify(root,cfg,read,table):
         trait=table('Trait',i)
         desc=trait['Localization_Des']
         revised.append(desc)
-        penalty='<color=#55D8EF>[使用攻击技能时]</color> 目标的闪避检定成功区间-10，目标每有1层[[buff:97264016]]<color=#68ADFF>沉沦</color>，额外-2（至多额外-10）。'
+        penalty='<color=#55D8EF>[使用时]</color> 若为攻击技能，目标的闪避检定成功区间-10，目标每有1层[[buff:97264016]]<color=#68ADFF>沉沦</color>，额外-2（至多额外-10）。'
         assert desc['InputText'].count(penalty)==1 and trait['BuffsLink'].count(97264016)==1,i
     revised += [reunion[state]['Localization_Functin'] for state in ('WakeEvent','SleepyEvent')]
     terminal=table('Item',886113)
@@ -172,7 +173,7 @@ def verify(root,cfg,read,table):
         body=t['ItemEffectDes']['InputText']
         assert all(w in body for w in ('斗殴+5','下回合获得2层','[[buff:97264014]]','[[buff:886153]]'))
         assert ('恢复1点生命值' in body)==(t is terminal)
-        assert '屋顶战' not in body and '护甲' not in body and '最大生命值' not in body
+        assert '屋顶战' not in body and '护甲' not in body and '最大生命值' not in body and '生命值上限' not in body
     original=table('Item',886114)
     assert suit['UniqueKey']=='rien_886364' and suit['ItemId']==886364 and suit['IsCantDisboard']
     assert all(suit[k]==original[k] for k in ('ItemName','IconPathReference','ItemType'))
@@ -204,7 +205,7 @@ def verify(root,cfg,read,table):
         text=table('Trait',n)['Localization_Des']['InputText']
         assert '<color=#55D8EF>[回合开始时]</color>' in text and '被闪避时' not in text and '解兔' not in text
         assert '<color=#A8E96D>[攻击后]</color>' in text and '使用Furioso系列技能后' in text
-        assert ('每段伤害骰点数-1d2' in text)==(n==886343)
+        assert ('每段伤害减少1d2点' in text)==(n==886343)
         assert '[[buff:886319]]<color=#79DFFF>' in text and '[[buff:97264017]]<color=#EE827B>' in text
         for i in range(886171,886180):
             line=next(l for l in text.splitlines() if f'[[buff:{i}]]' in l)
@@ -228,7 +229,7 @@ def verify(root,cfg,read,table):
     assert table('BattleSkill',886333)['Name']['InputText']=='不足之处填补1次'
     assert table('BattleSkill',886133)['Name']['InputText']=='不足之处填补3次'
     counter=table('BattleSkill',886333)['Description']['InputText']
-    for flag in ('2段','-95%','[[stage:I]]','必定抽取尚未抽到的武器','[[stage:II]]','从全部9种','-5%','-10%','[下令战斗时]','[[buff:97264005]]'):assert flag in counter
+    for flag in ('2段','-95%','[[stage:I]]','必定抽取尚未抽到的武器','[[stage:II]]','从全部9种','-5%','-10%','[回合开始时]</color> 每个反击槽使自身获得1层','[[buff:97264005]]'):assert flag in counter
     assert '3段' not in counter and '3段' in table('BattleSkill',886133)['Description']['InputText']
     assert '-80%' in table('BattleSkill',886133)['Description']['InputText'] and '-80%' not in counter
     assert '仅在第1阶段视为完成击杀指令' in table('Buff',886312)['Des']['InputText'] and '不算击杀' in table('Buff',886315)['Des']['InputText']
@@ -241,7 +242,7 @@ def verify(root,cfg,read,table):
         assert '其他伤害计算完成后' not in desc and '最终受到的伤害-5%' in desc and '不低于10点' in desc
         assert '1层[[buff:97264005]]' in desc and '（可叠加）' in desc
     for key in [886342,886354]:
-        assert '全部技能值' in table('Trait',key)['Localization_Des']['InputText']
+        assert '基础属性与技能值不会被外界降低。' in table('Trait',key)['Localization_Des']['InputText'],key
     for key in [886310,886311,886312,886314,886315,886316,886317,886318,886319,*range(886350,886354)]:
         status=table('Buff',key)
         assert '<i>' in status['Des']['InputText'] and asset(status['IconPathReference']).exists(),key
@@ -259,7 +260,7 @@ def verify(root,cfg,read,table):
     for desc in (crown,table('Trait',886345)['Localization_Des']['InputText']):
         assert re.search('(?:良秀单独入场时|单独入场时，良秀)获得6层',re.sub(r'<[^>]*>', '', desc))
         assert '不计召唤物' in desc and '12－入场调查员人数' in desc
-    assert all(w in crown for w in ('12－入场调查员人数</color>','含良秀，不计伙伴和召唤物','最大生命值+15</color>','免疫后续伤害</color>','恢复全部生命值</color>','咱们当然也可以:)'))
+    assert all(w in crown for w in ('12－入场调查员人数</color>','含良秀，不计伙伴和召唤物','生命值上限+15</color>','免疫后续伤害</color>','恢复全部生命值</color>','咱们当然也可以:)'))
     assert all(w in crown for w in ('0层时仍保留至战斗结束','若有剩余层数','[战斗结束时]','若胜利，持有者','恢复50点理智值','含0层'))
     assert crown.count('\n')>=6 and '被闪避时' not in table('Trait',886144)['Localization_Des']['InputText']
     assert asset(mark['IconPathReference']).read_bytes()==(root/'resource/屋顶/ryoshu.png').read_bytes()

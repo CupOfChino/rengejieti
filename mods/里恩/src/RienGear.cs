@@ -123,7 +123,7 @@ namespace RienPartner
             RegisterPartnerUI(p);
 #endif
             p.Skills.Add(Daughter,3);p.SkillTags[Daughter]=SkillTag.NoSupport;
-            p.SkillColors.Add(Daughter,new Color32(255,222,45,255));
+            p.SkillSins.Add(Daughter,SkillSin.Sloth);
             for(int j=0;j<8;j++)p.Traits.Add(886340+j,new[]{3,2,1,3,0,0,1,1}[j]);
             if(typeof(BusProfile).GetField("TraitBadges")?.GetValue(p) is Dictionary<int,(Color32,Sprite)> badges){
                 clashBadge=RoofSprite("对抗");
@@ -131,13 +131,14 @@ namespace RienPartner
             }
             foreach(int id in new[]{886348,886349,886354,886355})p.Traits.Add(id,id==886354?1:id==886349?2:3);
             // 9-50 按每张卡自己的危险标识登记。强力技能判定独立于界面警告。
-            for(int id=First;id<=Last;id++)
+            SkillSin[] sins={SkillSin.Gluttony,SkillSin.Pride,SkillSin.Gloom,SkillSin.Wrath};
+            for(int id=First;id<=Last;id++){
                 p.Skills.Add(id,id==Last?0:id>=Replica?3:id>=First+6?2:0);
-            Color32[] colors={new(89,223,79,255),new(73,114,250,255),new(55,211,255,255),new(248,59,54,255)};
-            for(int id=First;id<=Last;id++)p.SkillColors.Add(id,colors[(id-First)/3]);
+                p.SkillSins.Add(id,sins[(id-First)/3]);
+            }
             for(int id=Replica;id<=Last;id++)p.SkillTags[id]=SkillTag.Ultimate;
             p.Skills.Add(Counter,0);
-            p.SkillColors.Add(Counter,new Color32(232,180,80,255));
+            p.SkillSins.Add(Counter,SkillSin.Sloth);
             p.Traits.Add(886149,0);
             int[] warnings={1,3,2,3,0,0};
             for(int n=0;n<warnings.Length;n++)p.Traits.Add(Father+n,warnings[n]);

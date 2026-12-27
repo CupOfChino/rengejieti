@@ -1,0 +1,46 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BuffTableData,Assembly-CSharp",
+      "Id": 97264030,
+      "Name": {
+        "TarKey": "bus97264.Buff.97264030.Name",
+        "SheetKey": "",
+        "InputText": "鲜血屏障",
+        "Characteristic": null
+      },
+      "Des": {
+        "TarKey": "bus97264.Buff.97264030.Des",
+        "SheetKey": "",
+        "InputText": "至多600层。每层抵消1点伤害，不会自然恢复。\n优先于[[buff:97264031]]<color=#8CD6EB>鲜血护盾</color>消耗。屏障被击破时，本段剩余伤害直接扣除生命值。",
+        "Characteristic": null
+      },
+      "IconPathReference": {
+        "ReferenceType": 1007,
+        "Key": "bus97264_barrier"
+      },
+      "BuffType": 4,
+      "BuffEffectType": 1,
+      "OverlayType": 1,
+      "IsShowUI": true,
+      "IsDeathClear": true,
+      "FxPlayType": 0,
+      "PlayFxInBattle": false,
+      "PlayFxInExplore": false,
+      "UseFxPrefab": {
+        "UseFrameEffect": false,
+        "FxPath": null
+      },
+      "Arrts": [],
+      "Events": [],
+      "LayerCount": {
+        "Value": "1"
+      },
+      "OverrideInitLayer": false,
+      "InitLayer": 1,
+      "MaxLayer": 600,
+      "IconPath": "UI/Textures/Icon/Buff/bus97264_barrier"
+    }
+  }
+}

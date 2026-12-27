@@ -20,7 +20,7 @@
       "ItemEffectDes": {
         "TarKey": "rien.partner.886114.ItemEffectDes",
         "SheetKey": "",
-        "InputText": "<color=#55D8EF>[装备时]</color> 最大生命值+4，<color=#AAC4D2>护甲</color>+1。",
+        "InputText": "<color=#55D8EF>[装备时]</color> 生命值上限+4，<color=#AAC4D2>护甲</color>+1。",
         "Characteristic": null
       },
       "IconPathReference": {
@@ -102,7 +102,7 @@
         "OverrideDesc": {
           "TarKey": "rien.partner.886114.ItemEffectDes",
           "SheetKey": "",
-          "InputText": "<color=#55D8EF>[装备时]</color> 最大生命值+4，<color=#AAC4D2>护甲</color>+1。",
+          "InputText": "<color=#55D8EF>[装备时]</color> 生命值上限+4，<color=#AAC4D2>护甲</color>+1。",
           "Characteristic": null
         },
         "Arrts": [

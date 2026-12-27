@@ -1,0 +1,40 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 887462,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "vg945.Trait.887462.Localization_Name",
+        "SheetKey": "",
+        "InputText": "皇帝的臣民",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "vg945.Trait.887462.Localization_Des",
+        "SheetKey": "",
+        "InputText": "<color=#55D8EF>[回合开始时]</color> 获得50层[[buff:887434]]<color=#DBC08B>防御害虫【蜚蠊】</color>。本阶段每经过1回合，获得的层数减少3层（至多减少20层）。\n若上回合耗尽，改为获得10层[[buff:97264013]]<color=#EE827B>防御等级降低</color>。",
+        "Characteristic": null
+      },
+      "BuffsLink": [
+        887434,
+        97264013
+      ],
+      "Terms": [],
+      "CreateEvent": {
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "Inherent": [],
+        "Triggers": []
+      },
+      "WakeEvent": null
+    }
+  }
+}

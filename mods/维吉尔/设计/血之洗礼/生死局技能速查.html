@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生死局 · 双方技能速查</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#131417;color:#eee9df;font:15px/1.55 "Microsoft YaHei",sans-serif;--dim:#b4b1af;--amber:#f3cc82;--rule:#39383a}main{max-width:1430px;margin:auto;padding:26px clamp(12px,3vw,42px) 45px}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}a{color:var(--amber)}p,h1,h2,h3{margin:0}small,.dim,footer{font-size:13px;color:var(--dim)}h1{font-size:clamp(24px,3vw,34px);font-weight:750;letter-spacing:.04em}h2{font-size:20px;letter-spacing:.04em}header,.title,.settings,.versus,.line,.tags{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.title{justify-content:space-between}header{margin-bottom:18px}nav{display:flex;gap:15px;font-size:14px}.cap{letter-spacing:.19em;color:var(--amber);font-size:12px;font-weight:bold}b,strong{color:#fff4dc}.sides{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:20px}.side{min-width:0}.side:first-child{--mark:#ff9389;--bg:#342126}.side:last-child{--mark:#cec786;--bg:#2d2c1e}.title{padding:4px 0 9px;border-bottom:2px solid var(--mark);color:var(--mark)}.side>p{margin:10px 0;color:#ccc6bf;font-size:14px}button{background:transparent;border:0}button:hover{background:#2d2d31}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:-2px}.skill{display:block;text-align:left;width:100%;padding:11px 10px 12px 13px;border-bottom:1px solid var(--rule);border-left:3px solid transparent}.skill[aria-pressed=true]{background:var(--bg);border-left-color:var(--mark)}.line{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:11px}.line img{width:44px;height:44px;object-fit:contain}.line b{font-size:16px}.nums{text-align:right;color:var(--mark);font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}.line small{display:block;font-weight:400}.effect{display:block;color:#d4cfc7;font-size:14px;margin:6px 0 0 55px}.coin{font-size:13px;margin-right:8px;white-space:nowrap}.红{color:#ff9085}.绿{color:#9edea0}.普{color:#eccc93}.ar{color:#86c3ff}.tag{padding:1px 7px;border:1px solid #5a4e3b;color:#ecc986;border-radius:3px;font-size:12px}.settings{gap:8px 20px;padding:12px 14px;background:#202124;color:#d8d1c8;font-size:14px}.settings label{display:flex;align-items:center;gap:7px}.settings select,.settings input[type=number]{padding:4px 6px;background:#151618;border:1px solid #514c46;border-radius:3px}.settings input{width:60px;accent-color:#e4b65f}.settings input[type=checkbox]{width:16px;height:16px}.settings button{margin-left:auto;color:#f5ce87}.duel{position:sticky;top:0;z-index:1;border-bottom:1px solid #5b503f;background:#191a1efc;box-shadow:0 5px 18px #0004}.versus{display:grid;grid-template-columns:1fr auto 1fr;padding:12px 18px}.versus div:last-child{text-align:right}.vs{color:var(--amber);font-weight:bold;font-size:19px}.versus strong{display:block;font-size:clamp(21px,2.6vw,31px);line-height:1.15;font-variant-numeric:tabular-nums}.versus div:first-child strong{color:#ffa49a}.versus div:last-child strong{color:#d8d59a}.readout{font-size:14px;text-align:center;color:#dccdb7;padding:5px 12px 10px}.manual{padding:10px 0 0;font-size:13px;color:var(--dim)}.section{background:#202125;padding:7px 10px;font-size:13px;font-weight:bold;letter-spacing:.04em;color:#d4c8b9}.notes{margin:12px 0 0;color:#c8c3ba;font-size:14px}.notes p{margin:7px 0}.rounds{margin-top:24px;padding-top:16px;border-top:1px solid #726047}.rounds p{font-size:14px;margin:5px 0 10px}.cycle{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.turn{background:#1e1f22;text-align:center;padding:8px 2px}.turn b{font-size:13px}.turn span{display:block;font-size:13px}.turn button{display:block;width:100%;padding:3px}.turn button[aria-pressed=true]{background:#422428;color:#ffa89d}.turn button:hover{color:white}footer{border-top:1px solid var(--rule);margin-top:20px;padding-top:15px}
+@media(max-width:930px){.sides{grid-template-columns:1fr}.cycle{grid-template-columns:repeat(4,1fr)}.settings{gap:9px}.effect{margin-left:0}.line b{font-size:15px}.duel{top:-1px}.readout{font-size:13px}.versus{padding:8px 10px}.versus div{font-size:14px}.nums{font-size:16px}.skill{padding:10px 6px}.manual{font-size:12px}}
+@media(max-width:530px){.line{grid-template-columns:34px 1fr auto;gap:7px}.line img{width:34px;height:34px}.cycle{grid-template-columns:repeat(2,1fr)}.settings{font-size:13px}.line small{font-size:12px}.settings button{margin:0}.readout{padding:3px 8px 8px}.coin{margin-right:3px}}
+@media print{.duel{position:static}nav,.settings button{display:none}button,p,.turn{break-inside:avoid}*{color:#111!important;background:white!important;box-shadow:none!important}.sides{grid-template-columns:1fr 1fr;gap:12px}.effect{margin-left:0;font-size:11px}.line{grid-template-columns:24px 1fr auto}.line img{width:24px;height:24px}.line b,.nums,.line small{font-size:12px}.skill{padding:5px}}
+.rounds .cycle{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 20px}
+.rounds #cycle{grid-template-columns:repeat(5,minmax(0,1fr))}
+.rounds .turn{padding:10px 4px}.turn b{display:block;color:var(--amber);padding:3px 0 6px}
+.turn button[data-e="9"]{color:#8bcaff}.turn button[data-e="2"],.turn button[data-e="6"],.turn button[data-e="7"]{color:#9fdb9b}
+.turn button[aria-pressed=true]{outline:1px solid #9e554d;outline-offset:-1px}
+@media(max-width:840px){.rounds .cycle,.rounds #cycle{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main>
+<header><div><div class="cap">生死局　／　助战路线</div><h1>双方技能速查</h1></div><nav><a href="#plan">双方排招</a><a href="群攻选槽.html">群攻选槽</a><a href="决胜对拼.html#heart">决胜承伤</a></nav></header>
+<section class="settings" aria-label="试算条件">
+<label>皇帝回合初精神<select id="san"><option value="0">51 以上</option><option value="11">26～50</option><option value="15">0～25</option></select></label>
+<label>皇帝已损生命<select id="hp"><option value="0">不足 25%</option><option value="2">25%～不足 50%</option><option value="4">50%～不足 75%</option><option value="6">75% 及以上</option></select></label>
+<label>皇帝燃烧＋流血<input id="ail" type="number" min="0" max="99" value="0"></label>
+<label><input id="mang" type="checkbox" checked>维导可用望</label><button id="reset">重置</button>
+</section>
+<div class="duel" aria-live="polite">
+<div class="versus"><div id="hero"></div><span class="vs">VS</span><div id="foe"></div></div><div id="readout" class="readout"></div>
+</div>
+<p class="manual">点双方技能可对照首次交锋的威力范围。左侧各招按当前条件显示，右侧各招按所选维导技能计算反红加成。公式列写原始基础威力、每枚币值和枚数。未计其他临时状态、破币和麻痹，范围不代表胜率或最终伤害。</p>
+<div class="sides">
+<section class="side"><div class="title"><h2>维吉里乌斯</h2><small>330 生命　·　三槽　·　第 3 回合绽放</small></div>
+<p>以下为带「心」的命中施加量，已含燃烧和流血各加 1 层，尚未扣虫甲和状态上限。常态引燃指按现有燃烧层数追加火伤，再减 1 层燃烧。</p>
+<div id="guides"></div>
+<div class="notes">
+<p><b>心与望</b>　心使速度 +50、伤害 +50%。未精神衰弱或枯竭时，消耗等量精神获得本招的望，每层使每枚硬币威力 +1、伤害 +15%。常态另按目标燃烧与流血合计每 6 层再加 1 币值，各招上限见卡面。</p>
+<p><b>血之洗礼</b>　免疫流血伤害，照常减层。回合开始获 3 迅捷。四招均按双方流血合计每层增伤 5%，另按攻击容量与实际目标数之差，每差 1 人增伤 10%。所列单体增伤按只打皇帝计算。拼输后能保留的红币伤害降低 90%，只在原首段施加 2 流血。</p>
+<p><b>血幕与血泪</b>　助战每回合给全队重置 600 屏障。出招消耗生命上限 3% 的屏障，不足用生命补至最低 1 点。按实际扣血累计回复 10%。</p>
+<p><b>短剑</b>　常态每段剑击附 1 高温装置，每回合首次另加 1 并触发一次燃烧。两形态的燃烧每溢出 2 层转 1 装置，同招同目标跨段累计。</p>
+<p><b>盲血</b>　回合末按流血×盲血扣血，最多 15 点，另触发一次流血。下回合开始每层转 1 束缚和 1 流血。闪避成功时常态用灼热切割，绽放后用一次血刃反击，1d6＋DB、伤害减半、附 1 流血。</p>
+</div></section>
+<section class="side"><div class="title"><h2>蜚蠊皇帝</h2><small>3041 生命　·　速度 1～2　·　正面率 50%</small></div>
+<p>皇帝槽数等于玩家方已有槽数加三。随机异常每次抽取燃烧、流血、震颤、破裂、沉沦中的一种，层数已按原层数＋⌊强度÷2⌋合并。</p>
+<div id="bosses"></div>
+<div class="notes">
+<p><b>军势</b>　拼赢对主目标施加 3 攻击害虫，每段命中另施加 1。震怒后分别为 6 和 2。每层直接削 1% 生命上限，每回合开战时每层 12 点固定伤害先扣盾，上限 50 层。</p>
+<p><b>增伤</b>　拳、鞭与拳、笞刑、截除、晚宴按目标每种负面 +20%，最多 +100%。这五招加行军、窸窣还按目标每 2 攻击害虫 +10%。拼输后能继续攻击的红币与绿币伤害降低 80%。</p>
+<p><b>虫甲与披风</b>　第一回合 50 虫，每过一回合少 3，最少 30。回合初每虫 40 盾，回合内不随虫量重算。外来负面等量削甲，多出部分生效，指令目标、威力降低和自身机制放行。破甲后下回合无甲无新盾，获得 10 防御等级降低。</p>
+<p><b>杀了我</b>　开局精神 60。拼赢调查员减 5 精神且对该人减伤 40%。拼输按交锋次数扣精神，基础 3，第二次起每次再加基础的 10%，向下取整。回合末为 0 则下回合末回到 60。首次生命降至 1520 或陷入混乱时震怒，清负面、精神回 60、虫甲回 50，当轮不补盾。</p>
+</div></section></div>
+<section id="plan" class="rounds">
+<h2>正式战排招　／　维导三槽</h2>
+<p>点招式可试算首次交锋。维导第 3 回合绽放。皇帝每次使出「瞄准心脏」，维导改用决胜组，第三槽「葬礼」与心脏互锁。</p>
+<div class="cycle" id="cycle"></div>
+<h2>皇帝　／　一阶段</h2>
+<p>开场依次使用第 1、2、3 组，随后循环第 4、2、3 组。表中列出前四槽，更多行动槽重复该组最后一招。</p>
+<div class="cycle" id="opening"></div>
+<h2>皇帝　／　二阶段</h2>
+<p>震怒当轮不改招，虫甲回到 50 层，护盾维持剩余值。下回合起从第 1 组循环到第 4 组，首回合按满甲发放 2000 盾。</p>
+<div class="cycle" id="enraged"></div>
+<p>皇帝所有槽默认指向维导。玩家速度高于皇帝就能接走普通攻击、绿币或蓝色的盾。维导先用小招接没人抢的绿币，余下招式按威力从高到低配对。改选或撤销会重新配对。</p>
+<p>维导跳过盾。无人接盾时，维导本回合对皇帝的技能伤害减半，落单技能仍可单方面攻击。有人接盾时，减伤只针对接盾者。</p>
+</section>
+<footer>生死局固定拼点。主目标实线，副目标虚线，速度快过发起者可以抢主目标。只有主目标可拼，红币保留段仍打全范围。绿币可截除红币。援助维导只打皇帝。助战阵亡或调查员全灭即失败。<br>对照开发源码与技能表 · <a href="维导九招对照.html">普通战与拼点版差异</a>　<a href="../../分镜工程/蟑螂皇帝/招式清单.md">招式清单</a></footer>
+</main>
+<script src="生死局拼点.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),{moves,foes,guide}=Battle945;
+const gids=[1,1,2,2,3,1,2,3,3],caps=[1,1,1,7,1,7,7,1,7,1],colors=['普','红','绿','红','普','普','绿','绿','红','红'];
+const gs=[
+ 'Ⅰ、Ⅱ 各 2 燃烧。Ⅲ 引燃。',
+ 'Ⅰ、Ⅱ 各 2 燃烧。Ⅲ 引燃。常态闪避反击也用这招。',
+ 'Ⅰ 施加 2 燃烧。Ⅱ 施加 1 易损。Ⅲ 引燃。',
+ 'Ⅰ 施加 2 燃烧。Ⅱ 施加 1 易损，自身下回合获 3 攻击等级提升。Ⅲ 引燃。',
+ 'Ⅰ、Ⅱ 各 2 燃烧。Ⅱ 使目标下回合获 3 防御等级降低。Ⅲ、Ⅳ 各引燃一次。',
+ '自身 +1 流血。每段 2 燃烧、2 流血。Ⅲ 若目标流血至少 3 层，立即触发一次。流血增伤上限 20%。',
+ '自身 +1 流血。Ⅰ 施加 2 燃烧、2 流血。Ⅱ、Ⅲ 各 3 流血。Ⅱ 另加 1 易损，Ⅲ 若目标燃烧至少 3 层则引燃。流血增伤上限 20%。',
+ '自身 +2 流血。每段 3 燃烧、3 流血。Ⅱ 双方流血合计每 3 层施加 1 盲血，最多 3 层。流血增伤上限 30%。',
+ '自身 +3 流血。Ⅰ、Ⅱ 各 2 燃烧、2 流血。Ⅲ～Ⅴ 各 2 燃烧、3 流血。Ⅲ 双方流血合计每 3 层施加 1 盲血，最多 5 层。流血增伤上限 50%。'
+];
+const es=[
+ '两段各施加 3 层随机异常。',
+ 'Ⅰ、Ⅱ 各施加 4 层随机异常。Ⅲ 未碎命中获得 5 呼吸法。',
+ '命中先将目标攻击害虫减半取整，吸收负面。若已无虫甲，下回合自身获 2 威力降低。未碎命中还能吸收白名单增益，保留安瓿、心和鲜血屏障。',
+ '使用时 +10 充能，对拼消耗 5。Ⅰ 施加 4 层随机异常。Ⅱ 消耗全部剩余充能，每层本段增伤 20%，全体共用一次消耗。',
+ 'Ⅰ、Ⅱ、Ⅲ 在军势以外分别追加 2、2、3 攻击害虫。',
+ 'Ⅰ～Ⅲ 分别施加 2、2、3 震颤。Ⅲ 随机转换震颤形态，Ⅳ 引爆震颤。',
+ '两段各施加 4 层随机异常。未碎命中时，Ⅰ 另施加 5 攻击等级降低，Ⅱ 另施加 5 防御等级降低。',
+ '仅未碎命中触发。Ⅰ 解除护盾并施加 3 麻痹，本回合接下来 3 枚币的变动威力归零。Ⅱ 回复生命上限 25%。',
+ '固定与助战葬礼对拼。使用时 +9 呼吸法，拼赢另 +5。每段 4 层随机异常，未碎命中另耗尽剩余鲜血屏障，追加 25% 生命上限真伤。拼输禁暴击，下回合自身获 5 易损。',
+ '蓝色实线指向敌方一人，此人本回合对皇帝的攻击技能伤害减半。可抢线。盾拼赢则目标下回合获 3 束缚，盾拼输则目标回复 15 精神。只有防御姿势。'
+];
+const rounds=[[2,2,3],[2,3,4],[5,6,7],[6,6,7],[6,7,8]];
+const opening=[[1,0,0],[3,1,0],[9,3,0],[2,3,4,0]];
+const enraged=[[4,6,7,1],[9,7,4,0],[5,6,4,0],[8,5,7,1]];
+let g=8,e=8;
+const shortName=(i,hero)=>hero?(i===8?'葬礼':moves[i][0]):(i===8?'瞄准心脏':foes[i][0]);
+function choose(isGuide,i){
+ if(isGuide){g=i;if(e===8&&g!==8)e=0}
+ else {e=i;if(e===8)g=8}
+ render();
+}
+function card(isGuide,i){
+ const [name,base,face,n]=isGuide?moves[i]:foes[i],coin=isGuide?(i<5?'普':'红'):colors[i],cap=isGuide?moves[i][5]:caps[i];
+ const file='../../Project_Depersonal/Assets/Resources/Texture/SkillIcon/vg945_'+(isGuide?'move_':'ke_')+(i+1)+'.png';
+ const tip=isGuide?('技'+gids[i]+' · '+moves[i][4]+' 望 · '+(i<5?'异常加币上限 +'+moves[i][6]:'单体增伤 +'+(cap-1)*10+'%')):
+    (foes[i][4]?'每枚敌对红币 +'+foes[i][4]:i===8?'锁定葬礼':i===9?'<span class="ar">蓝色实线</span>':'');
+ const mark=isGuide?'g':'e';
+ return '<button class="skill" id="'+mark+i+'" data-'+mark+'="'+i+'"><span class="line"><img src="'+file+'" alt=""><span><b>'+name+'</b><small><span class="coin '+coin+'">'+(coin==='普'?'普通币':coin==='红'?'不可摧毁':'截除币')+'</span>容量 '+cap+(tip?' · '+tip:'')+'</small></span><span class="nums" id="'+mark+'v'+i+'"></span></span><span class="effect">'+(isGuide?gs[i]:es[i])+'</span></button>';
+}
+function interval(a,b){return a+'～'+b}
+function display(isGuide,i,min,max){
+ const mark=isGuide?'g':'e',r=(isGuide?moves:foes)[i];
+ $(mark+'v'+i).innerHTML=interval(min,max)+'<small>'+r[1]+' + '+r[2]+' × '+r[3]+'</small>';
+}
+function render(){
+ const san=+$('san').value,hp=+$('hp').value,can=$('mang').checked,burn=Math.min(99,Math.max(0,Math.floor(+$('ail').value||0)));
+ const a=guide(g,{burn,can}),red=a.red?a.n:0;
+ const b=foes[e],anti=red*b[4],low=b[1]+anti-san-hp,high=low+b[2]*b[3];
+ moves.forEach((m,i)=>{const c=guide(i,{burn,can});display(true,i,c.base,c.top)});
+ foes.forEach((m,i)=>{const x=m[1]+red*m[4]-san-hp;display(false,i,x,x+m[2]*m[3])});
+ document.querySelectorAll('[data-g]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.g===g));
+ document.querySelectorAll('[data-e]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.e===e));
+ $('hero').innerHTML=shortName(g,true)+'　'+a.base+' + '+a.value+' × '+a.n+'<strong>'+interval(a.base,a.top)+'</strong>';
+ $('foe').innerHTML=shortName(e,false)+'　'+low+' + '+b[2]+' × '+b[3]+'<strong>'+interval(low,high)+'</strong>';
+ const diff=a.top-high,brief=diff===0?'双方上限相同':(diff>0?'维导':'皇帝')+'上限高 '+Math.abs(diff)+' 点';
+ $('readout').textContent=[brief,'维导每币加值　望 +'+a.m+'，异常 +'+a.bonus,'皇帝　反红 +'+anti+'，精神 −'+san+'，失血 −'+hp,e===8?'决胜锁槽':e===9?'蓝线可转移':null].filter(Boolean).join('　·　');
+}
+$('guides').innerHTML=moves.map((m,i)=>(i===0?'<div class="section">常态　／　第 1、2 回合</div>':i===5?'<div class="section">血之洗礼　／　第 3 回合起</div>':'')+card(true,i)).join('');
+$('bosses').innerHTML=foes.map((m,i)=>card(false,i)).join('');
+function table(rows,labels){
+ const hero=!!labels;
+ return rows.map((row,n)=>{
+  const slots=hero?row:[0,1,2,3].map(k=>row[Math.min(k,row.length-1)]);
+  const title=hero?labels[n]:'第 '+(n+1)+' 组';
+  return '<div class="turn"><b>'+title+'</b>'+slots.map((i,k)=>'<button data-'+(hero?'g':'e')+'="'+i+'"><span>'+'ⅠⅡⅢⅣ'[k]+'　'+shortName(i,hero)+'</span></button>').join('')+'</div>';
+ }).join('');
+}
+$('cycle').innerHTML=table(rounds,['第 1 回合','第 2 回合','第 3～4 回合','第 5 回合起','决胜组']);
+$('opening').innerHTML=table(opening);
+$('enraged').innerHTML=table(enraged);
+document.querySelectorAll('[data-g]').forEach(el=>el.onclick=()=>choose(true,+el.dataset.g));
+document.querySelectorAll('[data-e]').forEach(el=>el.onclick=()=>choose(false,+el.dataset.e));
+for(const id of ['san','hp','ail','mang'])$(id).oninput=render;
+$('reset').onclick=()=>{g=e=8;$('hp').value=$('san').value=$('ail').value=0;$('mang').checked=true;render()};
+render();
+</script>
+</html>

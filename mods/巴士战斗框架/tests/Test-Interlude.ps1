@@ -10,7 +10,7 @@ function Read-ClassSlice([string]$file,[string]$start,[string]$end){
     $text.Substring($a,$b-$a)
 }
 $deck=Read-ClassSlice BusApi 'public sealed class Deck' 'public static partial class BusApi'
-$hand=Read-ClassSlice AttackHand 'public sealed class HandState' 'public static class AttackHand'
+$hand=Read-ClassSlice AttackHand 'public sealed class HandState' 'public static partial class AttackHand'
 $hostSource=[IO.File]::ReadAllText("$root/IL2CPP/Gameplay/InterludeWork.cs")
 $fixture=@'
 namespace UnityEngine {

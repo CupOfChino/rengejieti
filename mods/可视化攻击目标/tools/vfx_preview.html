@@ -43,7 +43,7 @@ code { font-size: 12px; overflow-wrap: anywhere; }
       <select id="effect" aria-label="选择特效">
         <option value="flower">花香</option><option value="wind">灰暗孤影</option>
         <option value="lockMark">目标锁定</option><option value="thrust">荆棘 · 三连刺</option>
-        <option value="slash">葬花 · 单体斩击</option><option value="sweep">葬花 · 横扫</option>
+        <option value="slash">葬花 · 十字斩</option><option value="sweep">葬花 · 十字横扫</option>
       </select>
       <button type="button" id="replay">重播</button>
       <button type="button" id="facing" hidden>换来向</button>
@@ -88,6 +88,10 @@ const halfWidth = 0.40;
 const bodyCenter = (0.5 - 0.45) / 0.90;
 const petalKeys = ["petal", "round", "curled"];
 const textures = {};
+const riftPlate = document.createElement("canvas");
+riftPlate.width = stage.width;
+riftPlate.height = stage.height;
+const riftPaint = riftPlate.getContext("2d");
 let facing = 1;
 let started = performance.now();
 
@@ -207,16 +211,78 @@ function thrust(t) {
     ease(t / 0.14) * (1 - ease((t - 0.44) / 0.44)), facing < 0, false, reveal);
 }
 
+function slashArm(t, angle, width, side, wake) {
+  angle *= facing;
+  if (wake) {
+    const echo = ease((t - 0.13) / 0.31), drift = ease((t - 0.16) / 0.52);
+    sprite("slashEcho", facing * drift * 0.07, side * (0.08 + 0.16 * drift),
+      width * (0.94 + drift * 0.10), 0.42 + drift * 0.17, angle - side * facing * 7,
+      echo * (1 - ease((t - 0.42) / 0.47)) * 0.43, facing < 0, side > 0, echo);
+  } else {
+    const close = ease((t - 0.36) / 0.40);
+    const reveal = ease(t / 0.21), offset = (reveal - 1) * facing * width * 0.5;
+    sprite("slash", offset * Math.cos(angle * radians), offset * Math.sin(angle * radians),
+      width * reveal, lerp(1.40, 0.43, close), angle,
+      ease(t / 0.067) * (1 - ease((t - 0.47) / 0.28)), facing < 0, side < 0);
+  }
+}
+
+function slashRefraction(t, angle, width) {
+  const pulse = ease((t - 0.04) / 0.14) * (1 - ease((t - 0.29) / 0.29));
+  if (pulse <= 0) return;
+  const reveal = ease(t / 0.21);
+  const offset = (reveal - 1) * facing * width * 0.5;
+  const transform = ctx.getTransform();
+  const heading = -angle * facing * radians;
+  const length = width * reveal * h;
+  const start = new DOMPoint((offset * h - length / 2) * Math.cos(heading),
+    (offset * h - length / 2) * Math.sin(heading)).matrixTransform(transform);
+  const end = new DOMPoint((offset * h + length / 2) * Math.cos(heading),
+    (offset * h + length / 2) * Math.sin(heading)).matrixTransform(transform);
+  const axis = Math.atan2(end.y - start.y, end.x - start.x);
+  const dx = Math.cos(axis), dy = Math.sin(axis);
+  const taper = u => Math.sin(Math.PI * u);
+  for (const side of [-1, 1]) {
+    const nx = -dy * side, ny = dx * side;
+    const point = (u, distance) => {
+      const reach = distance * h * (0.22 + 0.78 * taper(u));
+      return [lerp(start.x, end.x, u) + nx * reach, lerp(start.y, end.y, u) + ny * reach];
+    };
+    for (let i = 0; i < 14; i++) {
+      const a = i / 14, b = (i + 1) / 14;
+      for (let j = 0; j < 8; j++) {
+        const row = index => index <= 4 ? lerp(0.022, 0.09, index / 4) : lerp(0.09, 0.26, (index - 4) / 4);
+        const influence = (1 - Math.abs((j + 0.5) / 4 - 1)) * taper((a + b) / 2) * pulse;
+        const shift = influence * h * 0.24;
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.beginPath();
+        ctx.moveTo(...point(a, row(j)));
+        ctx.lineTo(...point(b, row(j)));
+        ctx.lineTo(...point(b, row(j + 1)));
+        ctx.lineTo(...point(a, row(j + 1)));
+        ctx.closePath();
+        ctx.clip();
+        ctx.globalAlpha = influence * (230 / 255);
+        ctx.drawImage(riftPlate, -(nx - dx * side * 0.52) * shift, -(ny - dy * side * 0.52) * shift);
+        ctx.restore();
+      }
+    }
+  }
+}
+
 function slash(t, wide) {
   if (t >= 1) return;
-  const width = wide ? 4.65 : 1.64;
-  const reveal = ease(t / 0.40), echo = ease((t - 0.13) / 0.36), growth = lerp(0.90, 1.13, ease(t));
-  const x = facing * lerp(-0.17, 0.29, ease(t)), height = (wide ? 0.85 : width * 0.91) * growth;
-  const angle = facing * lerp(-12, 13, ease(t));
-  sprite("slashEcho", x - facing * 0.13, -0.10, width * growth * 1.04, height * 0.74, angle - facing * 9,
-    echo * (1 - ease((t - 0.55) / 0.39)) * 0.43, facing < 0, true, echo);
-  sprite("slash", x, 0, width * growth, height, angle,
-    ease(t / 0.12) * (1 - ease((t - 0.43) / 0.31)), facing < 0, true, reveal);
+  const width = wide ? 4.65 : 2.15;
+  const angle = wide ? Math.atan2(1.38, width) / radians : 36;
+  riftPaint.clearRect(0, 0, riftPlate.width, riftPlate.height);
+  riftPaint.drawImage(stage, 0, 0);
+  slashRefraction(t, angle, width);
+  slashRefraction(t - 0.088, -angle * 1.13, width * 0.94);
+  slashArm(t, angle, width, 1, true);
+  slashArm(t - 0.088, -angle * 1.13, width * 0.94, -1, true);
+  slashArm(t, angle, width, 1, false);
+  slashArm(t - 0.088, -angle * 1.13, width * 0.94, -1, false);
   const petals = wide ? 12 : 8;
   for (let i = 0; i < petals; i++) {
     const start = 0.16 + (i % 4) * 0.042, p = clamp((t - start) / (1 - start));
@@ -234,6 +300,13 @@ function render(now) {
   ctx.clearRect(0, 0, stage.width, stage.height);
   ctx.fillStyle = "#191f24";
   ctx.fillRect(0, 0, stage.width, stage.height);
+  if (mode === "slash" || mode === "sweep") {
+    ctx.strokeStyle = "#2a353a";
+    ctx.beginPath();
+    for (let x = 8; x < stage.width; x += 27) { ctx.moveTo(x, 28); ctx.lineTo(x, stage.height - 25); }
+    for (let y = 28; y < stage.height - 23; y += 27) { ctx.moveTo(8, y); ctx.lineTo(stage.width - 8, y); }
+    ctx.stroke();
+  }
   ctx.save();
   ctx.translate(foot.x, foot.y);
   ctx.strokeStyle = "#383d3f";
@@ -364,7 +437,7 @@ Promise.all(Object.entries(bundle.assets).map(async ([key, asset]) => {
   textures.bluePale = tintTexture("pale", 0.69, 0.87, 1);
   textures.mist = tintTexture("mist", 1, 0.60, 0.78);
   textures.thrustEcho = tintTexture("thrust", 0.62, 1, 0.79);
-  textures.slashEcho = tintTexture("slash", 0.62, 1, 0.79);
+  textures.slashEcho = tintTexture("slashWake", 0.62, 1, 0.79);
   state.textContent = "自动循环";
   replay();
   requestAnimationFrame(render);

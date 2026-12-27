@@ -13,7 +13,7 @@ namespace BusCombat
     internal static class Steadfast
     {
         // 按这一次获得的状态实例计数。层数始终为 1，治疗不抵消，重复授予不刷新进度。
-        private sealed class Wounds { internal int Loss; }
+        private sealed class Wounds { internal int Loss, ReportedRate; }
         private static readonly ConditionalWeakTable<BuffData, Wounds> Progress = new();
         internal static void Forget(BuffData buff) => Progress.Remove(buff);
 
@@ -28,11 +28,24 @@ namespace BusCombat
         internal static uint Reduce(uint damage, int loss) =>
             (uint)(((ulong)damage * (loss >= 20 ? 1u : 3u) + 4u) / 5u);
 
+        private static void Report(BattleRole role, string detail) =>
+            UnityEngine.Debug.Log($"[BusSteadfast] 第 {BattleHelper.FightContent?.Round} 轮 {role.Data.ConfigId} 坚守{detail}");
+
+        internal static void ReportGrant(BattleRole role) =>
+            Report(role, Active(role) != null ? "已生效" : "授予后未查到有效状态");
+
         private static void TakeDamage(BattleRole target, ref uint damage, RoleHitData hit)
         {
             if (damage == 0 || Active(target) is not { } buff) return;
-            damage = Reduce(damage, Progress.TryGetValue(buff, out var value) ? value.Loss : 0);
+            var value = Progress.GetValue(buff, _ => new Wounds());
+            uint before = damage;
+            damage = Reduce(before, value.Loss);
             if (hit != null) hit.Damage = (int)Math.Min((uint)int.MaxValue, damage);
+            // 仅在每个减伤档第一次结算时记录。这里的伤害还未经过屏障和生命下限。
+            int rate = value.Loss >= 20 ? 80 : 40;
+            if (value.ReportedRate == rate) return;
+            value.ReportedRate = rate;
+            Report(target, $"减伤 {rate}% 屏障前 {before}→{damage}，已累计损失 {value.Loss}");
         }
 
         private static void Record(BattleRole target, int actual)

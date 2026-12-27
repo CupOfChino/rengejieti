@@ -93,7 +93,7 @@ namespace BusCombat
         }
     }
 
-    public static class AttackHand
+    public static partial class AttackHand
     {
         // BattleRole 实现了按内容比较的 IEquatable。两名同配置角色也必须按实例分开记牌。
         private static readonly ConditionalWeakTable<BattleFightContent, ConditionalWeakTable<BattleRole, Entry>> Battles = new();
@@ -231,6 +231,7 @@ namespace BusCombat
                 var hand = Get(__instance.Self);
                 if (hand == null) return;
 #if DEP_CURRENT
+                if (IsAutomaticRepeat(__instance)) return;
                 var skill=__instance.BattleSkillData;
                 int slot=ActionSlot(__instance);
                 int index=hand.ResolveSlot(slot,skill);
@@ -293,17 +294,14 @@ namespace BusCombat
                 if (card.Skill == null)
                 {
 #if DEP_CURRENT
-                    var skill = new BattleSkillData { Id = card.Id, RoleKey = actor.Key,
+                    card.Skill = CopySkill(actor, source.Skill);
 #else
                     var skill = new BattleSkillData { Id = card.Id, Role = actor, Config = source.Skill.Config,
-#endif
                         IsMonsterSkill = source.Skill.IsMonsterSkill, SourceKey = source.Skill.SourceKey };
-#if DEP_CURRENT
-                    if (source.Skill.Tags != null) skill.Tags.AddRange(source.Skill.Tags);
-#endif
                     if (source.Skill.SourceKeyRecord != null) skill.SourceKeyRecord.AddRange(source.Skill.SourceKeyRecord);
                     if (source.Skill.CoverList != null) skill.CoverList.AddRange(source.Skill.CoverList);
                     card.Skill = skill;
+#endif
                 }
 #if DEP_CURRENT
                 // 正式版武器缓存按来源键共享，选中时 EquipSkill 会等待原生 ReloadWeapon。
@@ -421,12 +419,16 @@ namespace BusCombat
         [HarmonyPatch(typeof(GameRoleCommand), nameof(GameRoleCommand.PrepareBattleSkill))]
         private static class SelectCard
         {
-            private static void Prefix(BattleRole role, EBattleActionType actionType, BattleSkillData skill,
-                bool manualSelection, out BattleSkillData __state)
+            private static bool Prefix(BattleRole role, EBattleActionType actionType, BattleSkillData skill,
+                bool manualSelection, out BattleSkillData __state, ref Task __result)
             {
                 __state = SelectingCard.Value;
+                if (manualSelection && actionType == EBattleActionType.Attack &&
+                    BusReplay.ReplayScope.Matches(role, skill, true) && !TryRepeatCard(role, ref skill, true))
+                    return RejectRepeat(ref __result);
                 SelectingCard.Value = manualSelection && actionType == EBattleActionType.Attack &&
                     skill != null && Get(role)?.SlotOf(skill) >= 0 ? skill : null;
+                return true;
             }
 
             // 原生异步命令已捕获本次选牌，立即还原外层调用的上下文，避免串到下一次点击。

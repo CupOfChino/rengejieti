@@ -3,6 +3,7 @@
 param([Parameter(Mandatory)][string]$Overlay,[Parameter(Mandatory)][string]$Check,
     [Parameter(Mandatory)][string]$Gameplay,
     [string]$Bridge,
+    [switch]$WithVergil945,
     [string]$TransformList="$PSScriptRoot/Transforms-78.txt",
     [string]$Game='E:/SteamLibrary/steamapps/common/Depersonalization')
 $ErrorActionPreference='Stop'
@@ -48,7 +49,9 @@ $hashes=foreach($file in Get-ChildItem -LiteralPath $code -Filter '*.dll.bytes')
 }
 [IO.File]::WriteAllLines("$work/pc/runtime.txt",[string[]]$hashes)
 # 三个未改写的模组在打包时仍从 Gameplay 读取，记录全部输入，避免连续两轮构建混用目录。
-$inputs=foreach($name in 'BusCombat','DuoActionSlot','AttackTargetVisualizer','XinEditor','TableCompanions','CustomBattleBg','ValennaBattle','RienPartner'){
+$names=@('BusCombat','DuoActionSlot','AttackTargetVisualizer','XinEditor','TableCompanions','CustomBattleBg','ValennaBattle','RienPartner')
+if($WithVergil945){$names+='Vergil945'}
+$inputs=foreach($name in $names){
     $name+" "+(Get-FileHash -LiteralPath "$Gameplay/$name.dll").Hash+" "+(Get-FileHash -LiteralPath "$Gameplay/$name.assets").Hash
 }
 [IO.File]::WriteAllLines("$work/gameplay-inputs.txt",[string[]]$inputs)

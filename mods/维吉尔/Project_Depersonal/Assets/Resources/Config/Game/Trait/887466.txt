@@ -1,0 +1,39 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 887466,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "vg945.Trait.887466.Localization_Name",
+        "SheetKey": "",
+        "InputText": "皇帝的震怒",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "vg945.Trait.887466.Localization_Des",
+        "SheetKey": "",
+        "InputText": "生命值降至上限的50%或陷入混乱时，进入第二阶段（每场战斗限1次）。\n解除混乱，移除负面状态，将理智值恢复至60点，[[buff:887434]]<color=#DBC08B>防御害虫【蜚蠊】</color>重置为50层。\n此后，「皇帝的军势」施加的层数翻倍。",
+        "Characteristic": null
+      },
+      "BuffsLink": [
+        887434
+      ],
+      "Terms": [],
+      "CreateEvent": {
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "Inherent": [],
+        "Triggers": []
+      },
+      "WakeEvent": null
+    }
+  }
+}

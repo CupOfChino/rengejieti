@@ -170,16 +170,16 @@ foreach($media in Get-ChildItem -LiteralPath "$root/resource/战斗/演出" -Fil
 foreach($chunk in Get-ChildItem -LiteralPath "$build/film" -File -Filter '*.part' | Sort-Object Name){
     $compilerArgs+="-resource:$($chunk.FullName),Rien.Show.$($chunk.Name)"
 }
-foreach($poseFile in Get-ChildItem -LiteralPath "$root/resource/战斗/演出/poses" -File -Filter '*.png' | Sort-Object Name){
+foreach($poseFile in & "$PSScriptRoot/get_transition_poses.ps1"){
     $compilerArgs+="-resource:$($poseFile.FullName),Rien.Show.poses.$($poseFile.Name)"
 }
 foreach ($i in 0..2) {
     $compilerArgs+="-resource:$root/resource/战斗/BuffIcon/rien_buff_$($i+886163).png,Rien.Show.unlock$($i+1).png"
 }
-# 与自定义心共用原图。随本插件嵌入，不需要额外安装自定义心。
+# 本段演出仍用旧版心焰，从归档读取并独立嵌入。
 for ($i=1;$i -le 20;$i++){
     $seq=$i.ToString("00")
-    $flame=Join-Path $mods "自定义心/Project_Depersonal/Assets/Resources/Texture/ExtraAnim/xin_glow_$seq.png"
+    $flame=Join-Path $mods "自定义心/归档/旧版心焰/ExtraAnim/xin_glow_$seq.png"
     if (![IO.File]::Exists($flame)) {throw "缺少心的第 $seq 帧"}
     $compilerArgs+="-resource:$flame,Rien.Show.heart$seq.png"
 }

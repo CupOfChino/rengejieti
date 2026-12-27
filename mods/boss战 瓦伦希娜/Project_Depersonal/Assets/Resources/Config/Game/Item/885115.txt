@@ -20,7 +20,7 @@
       "ItemEffectDes": {
         "TarKey": "valenna.Item.885115.ItemEffectDes",
         "SheetKey": "",
-        "InputText": "<color=#55D8EF>[装备时]</color> 造成的伤害-90%。\n携带1瓶，战斗中可用。\n<color=#55D8EF>[使用时]</color> 恢复全部生命值和1d4点理智值，陷入[[buff:885150]]<color=#CBB1DD>醉酒</color>，持续8回合（战斗与探索均计入）。\n醉酒期间，行动检定获得1颗惩罚骰。",
+        "InputText": "<color=#55D8EF>[装备时]</color> 造成的伤害-90%。\n携带1瓶，战斗中可用。\n<color=#55D8EF>[使用时]</color> 恢复全部生命值和1d4点理智值，陷入[[buff:885150]]<color=#D196C7>醉酒</color>，持续8回合（战斗与探索均计入）。\n醉酒期间，行动检定获得1颗惩罚骰。",
         "Characteristic": null
       },
       "IconPathReference": {
@@ -227,7 +227,7 @@
           "OverrideDesc": {
             "TarKey": "valenna.Item.885115.ConfigData.0.OverrideDesc",
             "SheetKey": "",
-            "InputText": "携带1瓶，战斗中可用。\n<color=#55D8EF>[使用时]</color> 恢复全部生命值和1d4点理智值，陷入[[buff:885150]]<color=#CBB1DD>醉酒</color>，持续8回合（战斗与探索均计入）。\n醉酒期间，行动检定获得1颗惩罚骰。",
+            "InputText": "携带1瓶，战斗中可用。\n<color=#55D8EF>[使用时]</color> 恢复全部生命值和1d4点理智值，陷入[[buff:885150]]<color=#D196C7>醉酒</color>，持续8回合（战斗与探索均计入）。\n醉酒期间，行动检定获得1颗惩罚骰。",
             "Characteristic": null
           },
           "IgnoreInfoDesc": false
@@ -240,7 +240,7 @@
         "ConfirmEquipDesc": {
           "TarKey": "valenna.Item.885115.EquipmentConfigData.ConfirmEquipDesc",
           "SheetKey": "",
-          "InputText": "装备伏特加后，造成的伤害降低90%。这项效果仅用于观看技能演出，重要战斗前请记得卸下。确定要装备吗？",
+          "InputText": "这瓶酒后劲很足。装备后，造成的伤害-90%。确定要装备吗？",
           "Characteristic": null
         },
         "InfoDatas": [],

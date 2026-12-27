@@ -1,0 +1,174 @@
+{
+  "valenna.BattleSkill.885401.Description": {
+    "zh": "斗殴检定｜3段\n<color=#79CAD7>[对抗时]</color> 目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:103]]<color=#E76160>流血</color>每合计1层，成功区间+10（至多+20）。\n<color=#55D8EF>[使用时]</color> 目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:103]]<color=#E76160>流血</color>每合计1层，每段伤害骰点数+1（至多+2）。\n[[stage:I]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n[[stage:II]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n[[stage:III]] 1d6\n<color=#A8E96D>[命中时]</color> 目标每有1层[[buff:104]]<color=#F35D50>燃烧</color>，追加1点火焰伤害，随后使其燃烧减少1层。",
+    "en": "Brawl check | 3 hits\n<color=#79CAD7>[On Clash]</color> Gain +10 to the clash success range per combined stack of [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color> on the target (up to +20).\n<color=#55D8EF>[On Use]</color> Add 1 to each hit’s damage roll per combined stack of [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color> on the target (up to +2).\n[[stage:I]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:104]]<color=#F35D50>Burn</color>.\n[[stage:II]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:104]]<color=#F35D50>Burn</color>.\n[[stage:III]] 1d6\n<color=#A8E96D>[On Hit]</color> Deal 1 extra fire damage per stack of [[buff:104]]<color=#F35D50>Burn</color> on the target, then reduce it by 1."
+  },
+  "valenna.BattleSkill.885401.Name": {
+    "zh": "灼热穿刺",
+    "en": "Scorching Piercing"
+  },
+  "valenna.BattleSkill.885402.Description": {
+    "zh": "斗殴检定｜3段\n<color=#79CAD7>[对抗时]</color> 目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:103]]<color=#E76160>流血</color>每合计1层，成功区间+10（至多+20）。\n<color=#55D8EF>[使用时]</color> 目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:103]]<color=#E76160>流血</color>每合计1层，每段伤害骰点数+1（至多+2）。\n[[stage:I]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n[[stage:II]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n[[stage:III]] 1d6\n<color=#A8E96D>[命中时]</color> 目标每有1层[[buff:104]]<color=#F35D50>燃烧</color>，追加1点火焰伤害，随后使其燃烧减少1层。",
+    "en": "Brawl check | 3 hits\n<color=#79CAD7>[On Clash]</color> Gain +10 to the clash success range per combined stack of [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color> on the target (up to +20).\n<color=#55D8EF>[On Use]</color> Add 1 to each hit’s damage roll per combined stack of [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color> on the target (up to +2).\n[[stage:I]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:104]]<color=#F35D50>Burn</color>.\n[[stage:II]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:104]]<color=#F35D50>Burn</color>.\n[[stage:III]] 1d6\n<color=#A8E96D>[On Hit]</color> Deal 1 extra fire damage per stack of [[buff:104]]<color=#F35D50>Burn</color> on the target, then reduce it by 1."
+  },
+  "valenna.BattleSkill.885402.Name": {
+    "zh": "灼热切割",
+    "en": "Scorching Slash"
+  },
+  "valenna.BattleSkill.885403.Description": {
+    "zh": "斗殴检定｜3段｜攻击容量2\n<color=#79CAD7>[对抗时]</color> 目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:103]]<color=#E76160>流血</color>每合计1层，成功区间+10（至多+20）。\n<color=#55D8EF>[使用时]</color> 目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:103]]<color=#E76160>流血</color>每合计1层，每段伤害骰点数+1（至多+2）。\n[[stage:I]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n[[stage:II]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264017]]<color=#EE827B>易损</color>。\n[[stage:III]] 1d6\n<color=#A8E96D>[命中时]</color> 目标每有1层[[buff:104]]<color=#F35D50>燃烧</color>，追加1点火焰伤害，随后使其燃烧减少1层。",
+    "en": "Brawl check | 3 hits | Attack Weight 2\n<color=#79CAD7>[On Clash]</color> Gain +10 to the clash success range per combined stack of [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color> on the target (up to +20).\n<color=#55D8EF>[On Use]</color> Add 1 to each hit’s damage roll per combined stack of [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color> on the target (up to +2).\n[[stage:I]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:104]]<color=#F35D50>Burn</color>.\n[[stage:II]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264017]]<color=#EE827B>Fragile</color>.\n[[stage:III]] 1d6\n<color=#A8E96D>[On Hit]</color> Deal 1 extra fire damage per stack of [[buff:104]]<color=#F35D50>Burn</color> on the target, then reduce it by 1."
+  },
+  "valenna.BattleSkill.885403.Name": {
+    "zh": "追随流向",
+    "en": "Follow the Flow"
+  },
+  "valenna.BattleSkill.885404.Description": {
+    "zh": "斗殴检定｜3段｜攻击容量3\n<color=#55D8EF>[使用前]</color> 未陷入精神衰弱或精神枯竭时，消耗1点理智值，获得1层[[buff:97264018]]<color=#F9CA75>望</color>。\n本技能获得[[buff:97264018]]<color=#F9CA75>望</color>时，每段伤害骰点数+1，造成的伤害+15%，对抗成功区间+5。\n<color=#79CAD7>[对抗时]</color> 目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:103]]<color=#E76160>流血</color>每合计1层，成功区间+10（至多+30）。\n<color=#55D8EF>[使用时]</color> 目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:103]]<color=#E76160>流血</color>每合计1层，每段伤害骰点数+1（至多+3）。\n<color=#A8E96D>[攻击后]</color> 移除本技能获得的[[buff:97264018]]<color=#F9CA75>望</color>。\n[[stage:I]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n[[stage:II]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:97264017]]<color=#EE827B>易损</color>。\n<color=#A8E96D>[命中时]</color> 下回合获得3层[[buff:97264006]]<color=#EABA6D>攻击等级提升</color>。\n[[stage:III]] 1d6\n<color=#A8E96D>[命中时]</color> 目标每有1层[[buff:104]]<color=#F35D50>燃烧</color>，追加1点火焰伤害，随后使其燃烧减少1层。",
+    "en": "Brawl check | 3 hits | Attack Weight 3\n<color=#55D8EF>[Before Use]</color> If neither Weakened nor Exhausted, spend 1 Sanity to gain 1 [[buff:97264018]]<color=#F9CA75>Mang</color>.\nWith this [[buff:97264018]]<color=#F9CA75>Mang</color>, gain +1 to each hit’s damage roll, +15% damage and +5 to the clash success range.\n<color=#79CAD7>[On Clash]</color> Gain +10 to the clash success range per combined stack of [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color> on the target (up to +30).\n<color=#55D8EF>[On Use]</color> Add 1 to each hit’s damage roll per combined stack of [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color> on the target (up to +3).\n<color=#A8E96D>[After Attack]</color> Remove the [[buff:97264018]]<color=#F9CA75>Mang</color> gained from this skill.\n[[stage:I]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:104]]<color=#F35D50>Burn</color>.\n[[stage:II]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:97264017]]<color=#EE827B>Fragile</color>.\n<color=#A8E96D>[On Hit]</color> Gain 3 [[buff:97264006]]<color=#EABA6D>Offense Level Up</color> next turn.\n[[stage:III]] 1d6\n<color=#A8E96D>[On Hit]</color> Deal 1 extra fire damage per stack of [[buff:104]]<color=#F35D50>Burn</color> on the target, then reduce it by 1."
+  },
+  "valenna.BattleSkill.885404.Name": {
+    "zh": "我将开拓道路",
+    "en": "I Shall Pave the Way"
+  },
+  "valenna.BattleSkill.885405.Description": {
+    "zh": "斗殴检定｜4段｜攻击容量4\n<color=#55D8EF>[使用前]</color> 未陷入精神衰弱或精神枯竭时，消耗2点理智值，获得2层[[buff:97264018]]<color=#F9CA75>望</color>。\n本技能获得[[buff:97264018]]<color=#F9CA75>望</color>时，每段伤害骰点数+2，造成的伤害+30%，对抗成功区间+10。\n<color=#79CAD7>[对抗时]</color> 目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:103]]<color=#E76160>流血</color>每合计1层，成功区间+10（至多+40）。\n<color=#55D8EF>[使用时]</color> 目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:103]]<color=#E76160>流血</color>每合计1层，每段伤害骰点数+1（至多+4）。\n<color=#A8E96D>[攻击后]</color> 移除本技能获得的[[buff:97264018]]<color=#F9CA75>望</color>。\n[[stage:I]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n[[stage:II]] 1d6\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:104]]<color=#F35D50>燃烧</color>。\n<color=#A8E96D>[命中时]</color> 下回合对目标施加3层[[buff:97264013]]<color=#EE827B>防御等级降低</color>。\n[[stage:III]] 1d6\n<color=#A8E96D>[命中时]</color> 目标每有1层[[buff:104]]<color=#F35D50>燃烧</color>，追加1点火焰伤害，随后使其燃烧减少1层。\n[[stage:IV]] 1d6\n<color=#A8E96D>[命中时]</color> 目标每有1层[[buff:104]]<color=#F35D50>燃烧</color>，追加1点火焰伤害，随后使其燃烧减少1层。",
+    "en": "Brawl check | 4 hits | Attack Weight 4\n<color=#55D8EF>[Before Use]</color> If neither Weakened nor Exhausted, spend 2 Sanity to gain 2 [[buff:97264018]]<color=#F9CA75>Mang</color>.\nWith this [[buff:97264018]]<color=#F9CA75>Mang</color>, gain +2 to each hit’s damage roll, +30% damage and +10 to the clash success range.\n<color=#79CAD7>[On Clash]</color> Gain +10 to the clash success range per combined stack of [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color> on the target (up to +40).\n<color=#55D8EF>[On Use]</color> Add 1 to each hit’s damage roll per combined stack of [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color> on the target (up to +4).\n<color=#A8E96D>[After Attack]</color> Remove the [[buff:97264018]]<color=#F9CA75>Mang</color> gained from this skill.\n[[stage:I]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:104]]<color=#F35D50>Burn</color>.\n[[stage:II]] 1d6\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:104]]<color=#F35D50>Burn</color>.\n<color=#A8E96D>[On Hit]</color> Inflict 3 [[buff:97264013]]<color=#EE827B>Defense Level Down</color> on the target next turn.\n[[stage:III]] 1d6\n<color=#A8E96D>[On Hit]</color> Deal 1 extra fire damage per stack of [[buff:104]]<color=#F35D50>Burn</color> on the target, then reduce it by 1.\n[[stage:IV]] 1d6\n<color=#A8E96D>[On Hit]</color> Deal 1 extra fire damage per stack of [[buff:104]]<color=#F35D50>Burn</color> on the target, then reduce it by 1."
+  },
+  "valenna.BattleSkill.885405.Name": {
+    "zh": "闭嘴",
+    "en": "Shut Up"
+  },
+  "valenna.Buff.885431.Des": {
+    "zh": "每层可代替1点生命值承受伤害，不会自然恢复（至多600层）。",
+    "en": "Each stack absorbs 1 damage in place of HP. Does not regenerate naturally (up to 600 stacks)."
+  },
+  "valenna.Buff.885431.Name": {
+    "zh": "鲜血屏障",
+    "en": "Blood Barrier"
+  },
+  "valenna.Buff.885432.Des": {
+    "zh": "<color=#55D8EF>[回合结束时]</color> 每层失去相当于生命值上限0.5%的生命值，随后移除全部层数。",
+    "en": "<color=#55D8EF>[Turn End]</color> Lose 0.5% of maximum HP per stack, then remove all stacks."
+  },
+  "valenna.Buff.885432.Name": {
+    "zh": "高温装置",
+    "en": "High Temperature Device"
+  },
+  "valenna.Buff.885433.Des": {
+    "zh": "速度+50，造成的伤害+50%。",
+    "en": "Speed +50. Deal 50% more damage."
+  },
+  "valenna.Buff.885433.Name": {
+    "zh": "心——猩红视线",
+    "en": "Shin — The Red Gaze"
+  },
+  "valenna.Charator.885400.AI.CommonActions.0.Name": {
+    "zh": "灼热穿刺",
+    "en": "Scorching Piercing"
+  },
+  "valenna.Charator.885400.AI.CommonActions.1.Name": {
+    "zh": "灼热切割",
+    "en": "Scorching Slash"
+  },
+  "valenna.Charator.885400.AI.CommonActions.2.Name": {
+    "zh": "追随流向",
+    "en": "Follow the Flow"
+  },
+  "valenna.Charator.885400.AI.CommonActions.3.Name": {
+    "zh": "我将开拓道路",
+    "en": "I Shall Pave the Way"
+  },
+  "valenna.Charator.885400.AI.CommonActions.4.Name": {
+    "zh": "闭嘴",
+    "en": "Shut Up"
+  },
+  "valenna.Charator.885400.CharacterDes": {
+    "zh": "收尾人 · 特色 · 边狱公司",
+    "en": "Fixer · The Color · Limbus Company"
+  },
+  "valenna.Charator.885400.CharacterName": {
+    "zh": "维吉里乌斯",
+    "en": "Vergilius"
+  },
+  "valenna.Item.885410.EquipmentConfigData.OverrideDesc": {
+    "zh": "单手武器，占用2个武器槽。伤害1d8。\n<color=#55D8EF>[装备时]</color> 斗殴+10。\n<color=#FFA15E>[攻击前]</color> 目标闪避成功区间-10。目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:103]]<color=#E76160>流血</color>每合计1层，闪避成功区间额外-2（至多额外-10）。\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:885432]]<color=#FFA15E>高温装置</color>。每回合首次命中时，额外施加1层并触发目标的[[buff:104]]<color=#F35D50>燃烧</color>1次。",
+    "en": "One-handed weapon. Occupies both weapon slots. Deals 1d8 damage.\n<color=#55D8EF>[On Equip]</color> Brawl +10.\n<color=#FFA15E>[Before Attack]</color> Reduce the target’s Dodge success range by 10, plus 2 per combined stack of [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color> (up to 10 more).\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:885432]]<color=#FFA15E>High Temperature Device</color>. On the first hit each turn, inflict 1 more and trigger the target’s [[buff:104]]<color=#F35D50>Burn</color> once."
+  },
+  "valenna.Item.885410.ItemEffectDes": {
+    "zh": "单手武器，占用2个武器槽。伤害1d8。\n<color=#55D8EF>[装备时]</color> 斗殴+10。\n<color=#FFA15E>[攻击前]</color> 目标闪避成功区间-10。目标的[[buff:104]]<color=#F35D50>燃烧</color>与[[buff:103]]<color=#E76160>流血</color>每合计1层，闪避成功区间额外-2（至多额外-10）。\n<color=#A8E96D>[命中时]</color> 施加1层[[buff:885432]]<color=#FFA15E>高温装置</color>。每回合首次命中时，额外施加1层并触发目标的[[buff:104]]<color=#F35D50>燃烧</color>1次。",
+    "en": "One-handed weapon. Occupies both weapon slots. Deals 1d8 damage.\n<color=#55D8EF>[On Equip]</color> Brawl +10.\n<color=#FFA15E>[Before Attack]</color> Reduce the target’s Dodge success range by 10, plus 2 per combined stack of [[buff:104]]<color=#F35D50>Burn</color> and [[buff:103]]<color=#E76160>Bleed</color> (up to 10 more).\n<color=#A8E96D>[On Hit]</color> Inflict 1 [[buff:885432]]<color=#FFA15E>High Temperature Device</color>. On the first hit each turn, inflict 1 more and trigger the target’s [[buff:104]]<color=#F35D50>Burn</color> once."
+  },
+  "valenna.Item.885410.ItemName": {
+    "zh": "超高温罗马短剑",
+    "en": "Superheated Gladius"
+  },
+  "valenna.Trait.885411.Localization_Des": {
+    "zh": "自身阵亡或调查员全部阵亡时，战斗失败。",
+    "en": "The battle is lost if you die or all investigators die."
+  },
+  "valenna.Trait.885411.Localization_Name": {
+    "zh": "偏离命运",
+    "en": "Straying from Fate"
+  },
+  "valenna.Trait.885412.Localization_Des": {
+    "zh": "响应指挥，改变自身技能的目标。",
+    "en": "Change skill targets in response to orders."
+  },
+  "valenna.Trait.885412.Localization_Name": {
+    "zh": "向导",
+    "en": "Guide"
+  },
+  "valenna.Trait.885413.Localization_Des": {
+    "zh": "斗殴检定获得1颗奖励骰，困难成功和大成功区间各+10。\n敌方对自身使用技能或反击时，在首次判定前对其施加1层[[buff:97264023]]<color=#EE827B>虚弱</color>（每次行动至多1次）。\n<color=#A8E96D>[闪避成功时]</color> 以「灼热切割」反击，反击伤害-50%。\n<color=#55D8EF>[回合结束时]</color> 对生命值不低于上限50%的敌人，下回合施加3层[[buff:97264008]]<color=#8CD6EB>束缚</color>。",
+    "en": "Gain 1 bonus die on Brawl checks and +10 to both Hard Success and Critical Success ranges.\nBefore the first check of an enemy skill or counterattack targeting this unit, inflict 1 [[buff:97264023]]<color=#EE827B>Feeble</color> on the enemy (once per action).\n<color=#A8E96D>[On Successful Dodge]</color> Counter with Scorching Slash for -50% damage.\n<color=#55D8EF>[Turn End]</color> Inflict 3 [[buff:97264008]]<color=#8CD6EB>Bind</color> next turn on each enemy at or above 50% of maximum HP."
+  },
+  "valenna.Trait.885413.Localization_Name": {
+    "zh": "猩红视线",
+    "en": "The Red Gaze"
+  },
+  "valenna.Trait.885414.Localization_Des": {
+    "zh": "<color=#55D8EF>[使用时]</color> 消耗相当于生命值上限3%的[[buff:885431]]<color=#E76160>鲜血屏障</color>。不足时以生命值补足差额（生命值不低于1点）。\n<color=#A8E96D>[命中时]</color> 恢复相当于目标实际损失生命值10%的生命值。",
+    "en": "<color=#55D8EF>[On Use]</color> Spend [[buff:885431]]<color=#E76160>Blood Barrier</color> equal to 3% of maximum HP. Pay any shortfall in HP, retaining at least 1 HP.\n<color=#A8E96D>[On Hit]</color> Recover 10% of the HP the target lost."
+  },
+  "valenna.Trait.885414.Localization_Name": {
+    "zh": "血泪",
+    "en": "Blood Tears"
+  },
+  "valenna.Trait.885415.Localization_Des": {
+    "zh": "<color=#55D8EF>[回合开始时]</color> 将自身的[[buff:885431]]<color=#E76160>鲜血屏障</color>重置为600层，其他友方重置为100层（含召唤物）。仅1名调查员入场时，其他友方改为150层。",
+    "en": "<color=#55D8EF>[Turn Start]</color> Reset your [[buff:885431]]<color=#E76160>Blood Barrier</color> to 600 stacks and all other allies’ to 100, including summons. If only 1 investigator entered, reset other allies to 150 instead."
+  },
+  "valenna.Trait.885415.Localization_Name": {
+    "zh": "血幕",
+    "en": "Blood Curtain"
+  },
+  "valenna.Trait.885416.Localization_Des": {
+    "zh": "可以使用「猩红视线」。",
+    "en": "Can use The Red Gaze."
+  },
+  "valenna.Trait.885416.Localization_Name": {
+    "zh": "■■■■的朋友之眼",
+    "en": "Eyes of a Friend of ■■■■"
+  },
+  "valenna.Trait.885417.Localization_Des": {
+    "zh": "拇指父辈获得[[buff:885140]]<color=#DCA56A>心——瓦伦希娜</color>时，立即获得[[buff:885433]]<color=#E76160>心——猩红视线</color>。",
+    "en": "When the Thumb Nursefather gains [[buff:885140]]<color=#DCA56A>Shin (心) - Valencina</color>, immediately gain [[buff:885433]]<color=#E76160>Shin — The Red Gaze</color>."
+  },
+  "valenna.Trait.885417.Localization_Name": {
+    "zh": "心——猩红视线",
+    "en": "Shin — The Red Gaze"
+  },
+  "valenna.Trait.885418.Localization_Des": {
+    "zh": "尚未绽放。",
+    "en": "Yet to bloom."
+  },
+  "valenna.Trait.885418.Localization_Name": {
+    "zh": "绽放E.G.O::血之洗礼",
+    "en": "Effloresced E.G.O::Baptism of Blood"
+  },
+  "valenna.Item.885410.ItemDes": {
+    "zh": "猩红视线的佩剑。剑身烧至赤红时，切开血肉的同时便会顺手封死伤口。",
+    "en": "The blade of the Red Gaze. Heated to crimson, it cauterizes flesh the instant it cuts."
+  }
+}

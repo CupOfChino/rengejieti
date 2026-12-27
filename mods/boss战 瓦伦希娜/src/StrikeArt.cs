@@ -10,6 +10,7 @@ namespace ValennaBattle
     {
         private static readonly List<Sprite> Loaded = new List<Sprite>();
         private static readonly Dictionary<Sprite, Sprite> Silhouettes = new Dictionary<Sprite, Sprite>();
+        private static Dictionary<string, string> _effectFiles;
 
         internal static Sprite[] Sweep { get; private set; }
         internal static Sprite[] ExecutionWave { get; private set; }
@@ -135,35 +136,56 @@ namespace ValennaBattle
             return sequence;
         }
 
+        // 与 tools/Optimize-StrikeArt.ps1 共用文件名规则。联机补丁直接读取素材包中的短序列。
+        private static byte[] ReadArt(string file)
+        {
+            using var packed = typeof(StrikeArt).Assembly.GetManifestResourceStream("ValennaBattle.Art." + file);
+            if (packed != null)
+            {
+                using var reader = new BinaryReader(packed);
+                return reader.ReadBytes(checked((int)packed.Length));
+            }
+
+            if (_effectFiles == null)
+            {
+                // Awake 此时还未 Register 战斗场景，只能从插件位置确定模组目录。
+                string root = Path.GetDirectoryName(Path.GetDirectoryName(ValennaPlugin.Instance.Info.Location));
+                string folder = Path.Combine(root, "Project_Depersonal", "Assets", "Resources", "Texture", "Effect");
+                var files = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                foreach (string path in Directory.EnumerateFiles(folder, "valenna_*.png", SearchOption.AllDirectories))
+                {
+                    string leaf = Path.GetFileName(path);
+                    files[leaf] = files.ContainsKey(leaf) ? null : path;
+                }
+                _effectFiles = files;
+            }
+            if (!_effectFiles.TryGetValue(file, out string location)) throw new FileNotFoundException(file);
+            if (location == null) throw new InvalidDataException("演出贴图重名 " + file);
+            return File.ReadAllBytes(location);
+        }
+
         internal static Sprite LoadSprite(string key, Sprite pose = null)
         {
             string name = "valenna_" + key;
-            using (Stream source = typeof(StrikeArt).Assembly.GetManifestResourceStream("ValennaBattle.Art." + name + ".png"))
+            byte[] data = ReadArt(name + ".png");
+            var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false)
             {
-                if (source == null) throw new FileNotFoundException(name);
-                using (var buffer = new MemoryStream())
-                {
-                    source.CopyTo(buffer);
-                    var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false)
-                    {
-                        name = name,
-                        filterMode = FilterMode.Bilinear,
-                        wrapMode = TextureWrapMode.Clamp
-                    };
-                    if (!ImageConversion.LoadImage(texture, buffer.ToArray(), true))
-                    {
-                        Object.Destroy(texture);
-                        throw new InvalidDataException(name);
-                    }
-                    var pivot = pose == null ? new Vector2(0.5f, 0.5f)
-                        : new Vector2(pose.pivot.x / pose.rect.width, pose.pivot.y / pose.rect.height);
-                    var sprite = Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height),
-                        pivot, pose == null ? texture.width : pose.pixelsPerUnit, 0, SpriteMeshType.FullRect);
-                    sprite.name = name;
-                    Loaded.Add(sprite);
-                    return sprite;
-                }
+                name = name,
+                filterMode = FilterMode.Bilinear,
+                wrapMode = TextureWrapMode.Clamp
+            };
+            if (!ImageConversion.LoadImage(texture, data, true))
+            {
+                Object.Destroy(texture);
+                throw new InvalidDataException(name);
             }
+            var pivot = pose == null ? new Vector2(0.5f, 0.5f)
+                : new Vector2(pose.pivot.x / pose.rect.width, pose.pivot.y / pose.rect.height);
+            var sprite = Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height),
+                pivot, pose == null ? texture.width : pose.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+            sprite.name = name;
+            Loaded.Add(sprite);
+            return sprite;
         }
 
         internal static void Clear()
@@ -176,6 +198,7 @@ namespace ValennaBattle
             }
             Loaded.Clear();
             Silhouettes.Clear();
+            _effectFiles = null;
             Sweep = ExecutionWave = CuttingWind = ElephantWind = Companion = TwinThrust = Eye = Sheath = Aim = Wake = Pierce = Impact = Parry = null;
             ForeseenMark = HuntSwords = HuntGlow = Flare = Streak = HitLine = Smoke = null;
             LongThrust = Shot = ExecutionSweep = ExecutionCompanion = AttackSweep = AttackCompanion = TwinThrustSweep = PeakSweep = null;

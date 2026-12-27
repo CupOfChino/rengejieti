@@ -10,7 +10,7 @@
    "enabled": false,
    "keys": [
     {
-     "at": 0.0,
+     "at": 0,
      "zoom": 1,
      "focus": 0.4,
      "x": 0,
@@ -113,7 +113,7 @@
  "duration": 2.133333,
  "steps": [
   {
-   "at": 0.0,
+   "at": 0,
    "x": 0,
    "y": 0,
    "face": 1,
@@ -122,7 +122,15 @@
   },
   {
    "at": 0.066667,
-   "x": 0,
+   "x": -10,
+   "y": 0,
+   "face": 1,
+   "reach": 0,
+   "snap": false
+  },
+  {
+   "at": 0.1,
+   "x": 18,
    "y": 0,
    "face": 1,
    "reach": 0,
@@ -130,6 +138,62 @@
   },
   {
    "at": 0.133333,
+   "x": -146,
+   "y": 0,
+   "face": 1,
+   "reach": 1,
+   "snap": true
+  },
+  {
+   "at": 0.2,
+   "x": -130,
+   "y": 0,
+   "face": 1,
+   "reach": 1,
+   "snap": false
+  },
+  {
+   "at": 0.233333,
+   "x": -130,
+   "y": 0,
+   "face": 1,
+   "reach": 1,
+   "snap": false
+  },
+  {
+   "at": 0.333333,
+   "x": -143,
+   "y": 0,
+   "face": 1,
+   "reach": 1,
+   "snap": false
+  },
+  {
+   "at": 0.4,
+   "x": -143,
+   "y": 0,
+   "face": 1,
+   "reach": 1,
+   "snap": false
+  },
+  {
+   "at": 0.433333,
+   "x": -129,
+   "y": 0,
+   "face": 1,
+   "reach": 1,
+   "snap": false
+  },
+  {
+   "at": 0.466667,
+   "x": -129,
+   "y": 0,
+   "face": 1,
+   "reach": 1,
+   "snap": false
+  },
+  {
+   "at": 0.566667,
    "x": -134,
    "y": 0,
    "face": 1,
@@ -137,8 +201,56 @@
    "snap": false
   },
   {
-   "at": 2.133333,
+   "at": 0.9,
    "x": -134,
+   "y": 0,
+   "face": 1,
+   "reach": 1,
+   "snap": false
+  },
+  {
+   "at": 1,
+   "x": -151,
+   "y": 0,
+   "face": 1,
+   "reach": 1,
+   "snap": false
+  },
+  {
+   "at": 1.033333,
+   "x": -148,
+   "y": 0,
+   "face": 1,
+   "reach": 1,
+   "snap": false
+  },
+  {
+   "at": 1.066667,
+   "x": -122,
+   "y": 0,
+   "face": 1,
+   "reach": 1,
+   "snap": false
+  },
+  {
+   "at": 1.133333,
+   "x": -122,
+   "y": 0,
+   "face": 1,
+   "reach": 1,
+   "snap": false
+  },
+  {
+   "at": 1.233333,
+   "x": -129,
+   "y": 0,
+   "face": 1,
+   "reach": 1,
+   "snap": false
+  },
+  {
+   "at": 2.133333,
+   "x": -129,
    "y": 0,
    "face": 1,
    "reach": 1,
@@ -152,9 +264,19 @@
    "y": 0
   },
   {
+   "at": 0.233333,
+   "x": 4,
+   "y": 1
+  },
+  {
    "at": 0.266667,
-   "x": 8,
+   "x": 22,
    "y": 7
+  },
+  {
+   "at": 0.333333,
+   "x": 13,
+   "y": 3
   },
   {
    "at": 0.4,
@@ -167,8 +289,18 @@
    "y": 0
   },
   {
-   "at": 0.533333,
-   "x": 11,
+   "at": 0.466667,
+   "x": 5,
+   "y": 1
+  },
+  {
+   "at": 0.5,
+   "x": 26,
+   "y": 5
+  },
+  {
+   "at": 0.566667,
+   "x": 18,
    "y": 3
   },
   {
@@ -182,18 +314,38 @@
    "y": 0
   },
   {
+   "at": 1.1,
+   "x": 4,
+   "y": 1
+  },
+  {
    "at": 1.133333,
-   "x": 17,
-   "y": 4
+   "x": 5,
+   "y": 1
+  },
+  {
+   "at": 1.2,
+   "x": 58,
+   "y": 10
   },
   {
    "at": 1.266667,
-   "x": 50,
-   "y": 3
+   "x": 74,
+   "y": 7
+  },
+  {
+   "at": 1.333333,
+   "x": 80,
+   "y": 0
+  },
+  {
+   "at": 1.366667,
+   "x": 82,
+   "y": 2
   },
   {
    "at": 1.433333,
-   "x": 56,
+   "x": 83,
    "y": 0
   }
  ],
@@ -251,7 +403,7 @@
      "action": "vg_rush"
     },
     {
-     "at": 1.1,
+     "at": 1.066667,
      "action": "vg_lunge"
     },
     {
@@ -322,7 +474,7 @@
    "flipX": false,
    "flipY": false,
    "behind": true,
-   "start": 0.0,
+   "start": 0,
    "duration": 2.133333,
    "motion": "still",
    "scaleX": 1,
@@ -346,7 +498,7 @@
    "flipX": false,
    "flipY": false,
    "behind": true,
-   "start": 0.0,
+   "start": 0,
    "duration": 2.133333,
    "motion": "still",
    "scaleX": 1,
@@ -547,7 +699,7 @@
    "travelY": 0,
    "turn": 0,
    "motionTime": 0.333333,
-   "playbackRate": 1.0
+   "playbackRate": 1
   },
   {
    "asset": "vg-flare",
@@ -556,9 +708,33 @@
    "anchor": "feet",
    "x": 0,
    "y": 93,
-   "size": 136,
+   "size": 166,
    "angle": 24,
    "opacity": 0.95,
+   "flipX": false,
+   "flipY": false,
+   "behind": false,
+   "start": 0.2,
+   "duration": 0.266667,
+   "motion": "still",
+   "scaleX": 1,
+   "scaleY": 1,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0,
+   "playbackRate": 1.5
+  },
+  {
+   "asset": "vg-streak",
+   "name": "接触 · 迸光与碎金",
+   "side": "right",
+   "anchor": "feet",
+   "x": 1,
+   "y": 94,
+   "size": 391,
+   "angle": 21,
+   "opacity": 0.96,
    "flipX": false,
    "flipY": false,
    "behind": false,
@@ -574,39 +750,15 @@
    "playbackRate": 1.2
   },
   {
-   "asset": "vg-streak",
-   "name": "接触 · 迸光与碎金",
-   "side": "right",
-   "anchor": "feet",
-   "x": 1,
-   "y": 94,
-   "size": 355,
-   "angle": 21,
-   "opacity": 0.96,
-   "flipX": false,
-   "flipY": false,
-   "behind": false,
-   "start": 0.2,
-   "duration": 0.4,
-   "motion": "still",
-   "scaleX": 1,
-   "scaleY": 1,
-   "travelX": 0,
-   "travelY": 0,
-   "turn": 0,
-   "motionTime": 0,
-   "playbackRate": 1.0
-  },
-  {
    "asset": "vg-spark",
    "name": "余火 · 随冲力散开",
    "side": "right",
    "anchor": "feet",
    "x": 0,
    "y": 95,
-   "size": 222,
+   "size": 253,
    "angle": 24,
-   "opacity": 0.96,
+   "opacity": 1,
    "flipX": false,
    "flipY": false,
    "behind": false,
@@ -630,7 +782,7 @@
    "y": 91,
    "size": 321,
    "angle": 0,
-   "opacity": 0.86,
+   "opacity": 0.679,
    "flipX": false,
    "flipY": false,
    "behind": true,
@@ -772,9 +924,33 @@
    "anchor": "feet",
    "x": 0,
    "y": 93,
-   "size": 160,
+   "size": 195,
    "angle": -18,
    "opacity": 0.95,
+   "flipX": false,
+   "flipY": false,
+   "behind": false,
+   "start": 0.433333,
+   "duration": 0.266667,
+   "motion": "still",
+   "scaleX": 1,
+   "scaleY": 1,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0,
+   "playbackRate": 1.5
+  },
+  {
+   "asset": "vg-streak",
+   "name": "接触 · 迸光与碎金",
+   "side": "right",
+   "anchor": "feet",
+   "x": 1,
+   "y": 94,
+   "size": 458,
+   "angle": -21,
+   "opacity": 0.96,
    "flipX": false,
    "flipY": false,
    "behind": false,
@@ -790,39 +966,15 @@
    "playbackRate": 1.2
   },
   {
-   "asset": "vg-streak",
-   "name": "接触 · 迸光与碎金",
-   "side": "right",
-   "anchor": "feet",
-   "x": 1,
-   "y": 94,
-   "size": 416,
-   "angle": -21,
-   "opacity": 0.96,
-   "flipX": false,
-   "flipY": false,
-   "behind": false,
-   "start": 0.433333,
-   "duration": 0.4,
-   "motion": "still",
-   "scaleX": 1,
-   "scaleY": 1,
-   "travelX": 0,
-   "travelY": 0,
-   "turn": 0,
-   "motionTime": 0,
-   "playbackRate": 1.0
-  },
-  {
    "asset": "vg-spark",
    "name": "余火 · 随冲力散开",
    "side": "right",
    "anchor": "feet",
    "x": 0,
    "y": 95,
-   "size": 260,
+   "size": 296,
    "angle": -18,
-   "opacity": 0.96,
+   "opacity": 1,
    "flipX": false,
    "flipY": false,
    "behind": false,
@@ -846,7 +998,7 @@
    "y": 91,
    "size": 376,
    "angle": 0,
-   "opacity": 0.86,
+   "opacity": 0.679,
    "flipX": false,
    "flipY": false,
    "behind": true,
@@ -870,12 +1022,12 @@
    "y": 104,
    "size": 442,
    "angle": -18,
-   "opacity": 0.97,
+   "opacity": 0.815,
    "flipX": false,
    "flipY": true,
    "behind": true,
    "start": 0.8,
-   "duration": 0.433333,
+   "duration": 0.366667,
    "motion": "still",
    "scaleX": 1,
    "scaleY": 0.7,
@@ -883,7 +1035,7 @@
    "travelY": 0,
    "turn": 0,
    "motionTime": 0.433333,
-   "playbackRate": 1.0
+   "playbackRate": 1.18182
   },
   {
    "asset": "vg-bands",
@@ -894,12 +1046,12 @@
    "y": 90,
    "size": 453,
    "angle": 6,
-   "opacity": 0.96,
+   "opacity": 0.806,
    "flipX": false,
    "flipY": false,
    "behind": false,
    "start": 0.866667,
-   "duration": 0.366667,
+   "duration": 0.3,
    "motion": "still",
    "scaleX": 1,
    "scaleY": 0.85,
@@ -907,7 +1059,7 @@
    "travelY": 0,
    "turn": 0,
    "motionTime": 0.366667,
-   "playbackRate": 1.18182
+   "playbackRate": 1.44445
   },
   {
    "asset": "vg-lance",
@@ -931,7 +1083,7 @@
    "travelY": 7,
    "turn": 0,
    "motionTime": 0.1,
-   "playbackRate": 1.0
+   "playbackRate": 1
   },
   {
    "asset": "vg-heat",
@@ -964,7 +1116,7 @@
    "anchor": "feet",
    "x": 0,
    "y": 111,
-   "size": 157,
+   "size": 184,
    "angle": -33,
    "opacity": 0.91,
    "flipX": false,
@@ -979,7 +1131,7 @@
    "travelY": 0,
    "turn": 0,
    "motionTime": 0,
-   "playbackRate": 1.0
+   "playbackRate": 1
   },
   {
    "asset": "vg-flare",
@@ -988,9 +1140,33 @@
    "anchor": "feet",
    "x": 0,
    "y": 111,
-   "size": 213,
+   "size": 260,
    "angle": 13,
    "opacity": 0.95,
+   "flipX": false,
+   "flipY": false,
+   "behind": false,
+   "start": 1.066667,
+   "duration": 0.266667,
+   "motion": "still",
+   "scaleX": 1,
+   "scaleY": 1,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0,
+   "playbackRate": 1.5
+  },
+  {
+   "asset": "vg-streak",
+   "name": "接触 · 迸光与碎金",
+   "side": "right",
+   "anchor": "feet",
+   "x": 1,
+   "y": 112,
+   "size": 608,
+   "angle": 10,
+   "opacity": 0.96,
    "flipX": false,
    "flipY": false,
    "behind": false,
@@ -1006,39 +1182,15 @@
    "playbackRate": 1.2
   },
   {
-   "asset": "vg-streak",
-   "name": "接触 · 迸光与碎金",
-   "side": "right",
-   "anchor": "feet",
-   "x": 1,
-   "y": 112,
-   "size": 553,
-   "angle": 10,
-   "opacity": 0.96,
-   "flipX": false,
-   "flipY": false,
-   "behind": false,
-   "start": 1.066667,
-   "duration": 0.4,
-   "motion": "still",
-   "scaleX": 1,
-   "scaleY": 1,
-   "travelX": 0,
-   "travelY": 0,
-   "turn": 0,
-   "motionTime": 0,
-   "playbackRate": 1.0
-  },
-  {
    "asset": "vg-spark",
    "name": "余火 · 随冲力散开",
    "side": "right",
    "anchor": "feet",
    "x": 0,
    "y": 113,
-   "size": 346,
+   "size": 394,
    "angle": 13,
-   "opacity": 0.96,
+   "opacity": 1,
    "flipX": false,
    "flipY": false,
    "behind": false,
@@ -1062,7 +1214,7 @@
    "y": 109,
    "size": 500,
    "angle": 0,
-   "opacity": 0.86,
+   "opacity": 0.679,
    "flipX": false,
    "flipY": false,
    "behind": true,
@@ -1114,7 +1266,7 @@
    "flipX": false,
    "flipY": false,
    "behind": true,
-   "start": 1.0,
+   "start": 1,
    "duration": 0.333333,
    "motion": "still",
    "scaleX": 1,
@@ -1123,7 +1275,7 @@
    "travelY": 0,
    "turn": 0,
    "motionTime": 0.333333,
-   "playbackRate": 1.0
+   "playbackRate": 1
   },
   {
    "asset": "vg-echo-lunge",
@@ -1138,7 +1290,7 @@
    "flipX": false,
    "flipY": false,
    "behind": true,
-   "start": 1.0,
+   "start": 1,
    "duration": 0.433333,
    "motion": "still",
    "scaleX": 1,

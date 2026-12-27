@@ -12,7 +12,7 @@ $hot=& "$il/Resolve-GameCode.ps1" -Game $Game
 $ref=@('mscorlib','netstandard','System','System.Core','UnityEngine.CoreModule'|ForEach-Object {"-r:$r/$_.dll"})
 $ref+="-r:$hot/Project.Scripts.Runtime.dll.bytes"
 if($Marker){
-    if($Marker -notmatch '^[A-Za-z]+$' -or $HostFile){throw '子模组入口身份异常'}
+    if($Marker -cnotmatch '^[A-Za-z][A-Za-z0-9]*$' -or $HostFile){throw '子模组入口身份异常'}
     $name="BusEnable.$Marker"
 }else{
     $name="BusCombat.Loader"

@@ -30,13 +30,14 @@ namespace BusCombat
         internal static void Register(LocalizationHandler handler)
         {
             var data = handler?.Data;
-            if (data?.LocalizationMaps == null || data.LocalizationMaps.ContainsKey("bus97264.Buff.97264010.Name")) return;
+            if (data?.LocalizationMaps == null || data.LocalizationMaps.ContainsKey("bus97264.Buff.97264032.Des")) return;
             using var stream = typeof(StatusText).Assembly.GetManifestResourceStream("BusCombat.localization.json");
             using var reader = new StreamReader(stream);
             var entries = JsonConvert.DeserializeObject<Dictionary<string, Translation>>(reader.ReadToEnd());
             var sheet = new List<LocalizationSheet>(entries.Count);
             foreach (var entry in entries)
-                sheet.Add(new LocalizationSheet { Key = entry.Key, Chinese = entry.Value.zh, English = entry.Value.en });
+                if (!data.LocalizationMaps.ContainsKey(entry.Key))
+                    sheet.Add(new LocalizationSheet { Key = entry.Key, Chinese = entry.Value.zh, English = entry.Value.en });
             data.MergerSheet("BattleStatus", EModFolderMode.Other, sheet);
         }
 

@@ -43,7 +43,7 @@ $blade
     313 = '装备时~{护甲}+1，交涉+5。~{护甲} +1, Persuasion +5.'
     314 = '装备时~造成的伤害-90%。~Deal 90% less damage.'
     315 = @'
-装备时~每2点斗殴使受到的所有伤害-1%（至多-50%）。减伤先于{护甲}生效，也适用于法术和持续伤害。~Every 2 Brawl reduce all incoming damage by 1% (up to 50%). Applies before {护甲}, including against spells and damage over time.
+装备时~每2点斗殴使受到的伤害-1%（至多-50%），对法术与持续伤害同样生效。~Take 1% less damage per 2 Brawl (up to 50%), including damage from spells and damage over time.
 对抗时~获得1颗奖励骰。~Gain 1 bonus die.
 对抗胜利~恢复1点理智值。~Restore 1 Sanity.
 '@
@@ -57,7 +57,7 @@ $blade
 }
 $equipment[214] = $equipment[114]
 $equipment[215] = $equipment[115]
-$carry = '同一次攻击中，闪避成功后保留辅助闪避的奖励骰，失败后可在下一段重新发动。~Keep the bonus dice for subsequent hits of the same attack after a successful dodge. After failure, assisted dodge can activate again on the next hit.'
+$carry = '同次攻击中，闪避成功可保留奖励骰，失败后可再次发动辅助闪避。~During the same attack, keep the bonus dice after a successful dodge. If you fail, you can use Assisted Dodge again.'
 $eyeHeal = '闪避成功时~恢复1点理智值。~Restore 1 Sanity.'
 $overheat = '过热时闪避检定获得1颗惩罚骰。每回合开始时积累10层充能，达到30层时恢复。~While overheated, gain 1 penalty die on Dodge checks. Regain 10 charge at turn start and recover at 30.'
 $equipment[112] = @"

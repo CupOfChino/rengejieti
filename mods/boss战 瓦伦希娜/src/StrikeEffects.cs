@@ -528,9 +528,16 @@ namespace ValennaBattle
             SweepSprite(SweepOrigin(center, edge), edge, scale, new Color(1f, 0.68f, 0.32f, 0.95f), 0.005f,
                 companion: true, frames: StrikeArt.AttackCompanion);
             float span = StrikeProfiles.SweepSpan * scale;
-            float speed = StrikeArt.ElephantWind.Length * StrikeProfiles.SweepInterval / StrikeProfiles.ElephantWindDuration;
-            PlayFrames("解象末斩逐层消散的剑风", StrikeArt.ElephantWind, () => center, span * 1.13f, span * 0.88f,
-                11f, StrikeProfiles.ElephantWindDelay, 2, Color.white, speed);
+            Sprite[] frames = StrikeArt.ElephantWind;
+            SpriteRenderer wind = NewSprite("解象末斩逐层消散的剑风", frames[0], 2);
+            const float duration = StrikeProfiles.ElephantWindDuration;
+            Add(wind.gameObject, duration, t =>
+            {
+                // 红风分叉后再扩远，金红主刃和靶心保持原位。
+                float reach = Mathf.SmoothStep(1f, 1.40f, (t * duration - 0.11f) / 0.50f);
+                wind.sprite = frames[FrameIndex(t, frames.Length, duration, 0f)];
+                Place(wind, center, span * 1.13f * reach, span * 0.88f * reach, 11f);
+            }, StrikeProfiles.ElephantWindDelay);
         }
 
         internal void BeginStraight(StrikeCue cue, Vector3 origin, Vector3 hit, Vector3 direction, float age)
@@ -913,6 +920,7 @@ namespace ValennaBattle
 
         public void Dispose()
         {
+            CloseNative();
             if (_root != null)
             {
                 _root.SetActive(false);

@@ -14,7 +14,7 @@
 			"Des" : {
 				"TarKey" : "",
 				"SheetKey" : "",
-				"InputText" : "伤害+2，速度+20，受到的伤害-1\n每回合开始时，尝试消耗1点精神值来维持【心】\n精神值陷入衰弱或衰竭时解除，解除时恢复5点精神值\n战斗结束时解除\n\n<i>心灵力量的具象化</i>",
+				"InputText" : "伤害+2，速度+20，受到的伤害-1。\n<color=#55D8EF>[回合开始时]</color> 消耗1点精神值维持「心」。\n<color=#EE827B>[精神衰弱或衰竭时]</color> 解除「心」，恢复5点精神值。\n<color=#BFA4EB>[战斗结束时]</color> 解除「心」，恢复5点精神值。\n<color=#EE827B>[倒下时]</color> 解除「心」，不恢复精神值。\n\n<color=#B48559><i>心灵力量的具象化</i></color>",
 				"Characteristic" : null
 			},
 			"IconPathReference" : {

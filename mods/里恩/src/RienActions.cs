@@ -453,8 +453,7 @@ namespace RienPartner
             try{
                 int opening=a.Finale?(Unmasked(x)?11:12):
                     a.Weapons.Length>0?RienMoves.Opening(a.Weapons[0],a.Weapons.Length):-1;
-                var prefix=RienMoves.LeadIn(opening,-1,a.Finale);
-                Aura.BeginSequence(x,prefix.Length==0?opening:prefix[0]);
+                Aura.BeginSequence(x,opening,a.Finale);
                 // 判定动画和先前的受击都可能改变原生精灵包围盒，整招按入场时的地面选侧。
                 if(a.Scope!=null)foreach(var t in a.Scope)Aura.PinTarget(x,t);
                 Aura.PinTarget(x,a.CounterTarget);
@@ -483,7 +482,6 @@ namespace RienPartner
                     if(!Enemy(x,y)||roll.Dice==null)continue;
                     int w=a.Weapons[i];
                     bool open=Unmasked(x);
-                    bool finish=a.Finale&&i==a.Weapons.Length-1;
                     int weaponBuff=886171+w;
                     try{
                         await Set(x,x,weaponBuff,1);
@@ -505,36 +503,35 @@ namespace RienPartner
                             }
                             int clip=moves.Pick(w,i,a.Weapons.Length);
                             bool chain=i>0&&previousTarget==y&&w==a.Weapons[i-1];
-                            var leads=RienMoves.LeadIn(clip,chain?previousClip:-1,finish);
-                            int first=leads.Length==0?clip:leads[0];
-                            // 取上次落脚相对靶位的一侧。前一招已穿身或下一招自带穿身，不再额外翻一次。
+                            bool last=i==a.Weapons.Length-1;
+                            // 同靶同武器直接接续。已有穿身时，换手不再反向跳第二次。
                             int current=Aura.FaceTarget(x,y);
-                            int side=chain?current:RienMoves.Entry(current,previousTarget==y,crossed||Aura.Crosses(first));
-                            if(i!=0&&!chain)await Aura.Show(x,y,9,0,side,null,motion,first);
-                            if(i==0&&a.Finale)await Aura.Show(x,y,open?11:12,0,side,null,motion,first);
+                            bool through=Aura.Crosses(clip,open,a.Finale,last);
+                            int side=chain?current:RienMoves.Entry(current,previousTarget==y,crossed||through);
+                            if(i!=0&&!chain)await Aura.Handoff(x,y,clip,side,open,motion);
+                            if(i==0&&a.Finale)await Aura.Show(x,y,open?11:12,0,side,null,motion,clip);
                             if(!CanPlay(a)||!Enemy(x,y))return;
                             if(!started&&!a.DodgeCounter)track=Sound.Track(x,a.Id,true);
                             started=true;
-                            // 同一把武器从上个落脚点接下一式，前导只给受击反馈。
-                            for(int j=0;j<leads.Length;j++){
-                                if(!CanPlay(a)||!Enemy(x,y))return;
-                                int upcoming=j+1<leads.Length?leads[j+1]:clip;
-                                await Aura.Show(x,y,leads[j],a.Rings,side,land?Aura.RecoilOnly:null,motion,upcoming,chain);
-                                chain=true;
-                            }
-                            if(!CanPlay(a)||!Enemy(x,y))return;
                             var pair=roll.Dice.FirstOrDefault();
                             var trace=$"{a.Id} 第{i+1}/{a.Weapons.Length}段 {Rules.CheckName(w)} 分镜{clip} → {y.Data.Name} "+
                                 $"攻{DieText(pair?.SelfData)} 守{DieText(pair?.TargetData)}";
                             if(!land)Plugin.RecordSegment(trace+" MISS");
-                            await Aura.Show(x,y,clip,a.Rings,side,
-                                land?()=>CanPlay(a)&&Enemy(x,y)?Hit(a,i,y,trace):Task.CompletedTask:null,motion,chain:chain,missed:!land);
+                            int following=-1;
+                            if(i+1<rolls.Count&&rolls[i+1].Dice!=null){
+                                int next=a.Weapons[i+1];
+                                following=moves.Following(clip,next,i+1,a.Weapons.Length,next==w&&rolls[i+1].Victim==y,a.Finale);
+                            }
+                            await Aura.ShowWeapon(x,y,clip,a.Rings,side,
+                                land?()=>CanPlay(a)&&Enemy(x,y)?Hit(a,i,y,trace):Task.CompletedTask:null,motion,following,chain?previousClip:-1,i==0,last,open);
                             previousTarget=y;
                             previousClip=clip;
-                            crossed=Aura.Crosses(clip);
+                            crossed=through;
                         }
                     }finally{await Clear(x,weaponBuff);}
                 }
+                // 以实际播出的最后一段为准。连招中途直接换手，末刺等落点的余墨退完再交还行动槽。
+                if(CanPlay(a))await Aura.SettleThrust(x,motion,previousClip);
             }finally{
                 // 阵亡、逃跑或战斗中断时释放所有尚未执行的原生检定。
                 foreach(var pending in rolls){

@@ -1,0 +1,39 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 887412,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "vg945.Trait.887412.Localization_Name",
+        "SheetKey": "",
+        "InputText": "向导",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "vg945.Trait.887412.Localization_Des",
+        "SheetKey": "",
+        "InputText": "仅攻击蜚蠊皇帝。免疫混乱与[[buff:97264003]]<color=#FFA15E>震颤引爆</color>引发的混乱。",
+        "Characteristic": null
+      },
+      "BuffsLink": [
+        97264003
+      ],
+      "Terms": [],
+      "CreateEvent": {
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "Inherent": [],
+        "Triggers": []
+      },
+      "WakeEvent": null
+    }
+  }
+}

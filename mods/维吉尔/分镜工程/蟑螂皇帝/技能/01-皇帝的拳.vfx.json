@@ -1,0 +1,384 @@
+{
+ "version": 1,
+ "name": "蜚蠊皇帝 · 皇帝的拳",
+ "model": "vergilius-editor-model",
+ "rightModel": "lucio-editor-target",
+ "stage": {
+  "grid": false,
+  "background": "#39373b",
+  "camera": {
+   "enabled": false,
+   "keys": []
+  }
+ },
+ "duration": 4.7,
+ "steps": [
+  {
+   "at": 0,
+   "x": 0,
+   "y": 0,
+   "face": 1,
+   "reach": 0
+  },
+  {
+   "at": 4.7,
+   "x": 0,
+   "y": 0,
+   "face": 1,
+   "reach": 0
+  }
+ ],
+ "targetSteps": [
+  {
+   "at": 0,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "at": 1.266667,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "at": 1.366667,
+   "x": 20,
+   "y": 5
+  },
+  {
+   "at": 1.433333,
+   "x": 10,
+   "y": 2.75
+  },
+  {
+   "at": 1.5,
+   "x": 16,
+   "y": 1.4000000000000001
+  },
+  {
+   "at": 1.7,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "at": 2.7,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "at": 2.8,
+   "x": 20,
+   "y": 5
+  },
+  {
+   "at": 2.866667,
+   "x": 10,
+   "y": 2.75
+  },
+  {
+   "at": 2.933333,
+   "x": 16,
+   "y": 1.4000000000000001
+  },
+  {
+   "at": 3.133333,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "at": 4.7,
+   "x": 0,
+   "y": 0
+  }
+ ],
+ "hits": [
+  1.3,
+  2.733333
+ ],
+ "layers": [
+  {
+   "asset": "vg-ke-nest",
+   "name": "披风下 · 虫群",
+   "side": "left",
+   "anchor": "feet",
+   "x": 0,
+   "y": 4,
+   "size": 331,
+   "start": 0,
+   "duration": 2,
+   "motion": "still",
+   "behind": true,
+   "opacity": 1,
+   "angle": 0,
+   "flipX": false,
+   "flipY": false,
+   "scaleX": 1,
+   "scaleY": 1,
+   "playbackRate": 1,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0
+  },
+  {
+   "asset": "vg-ke-nest",
+   "name": "披风下 · 虫群",
+   "side": "left",
+   "anchor": "feet",
+   "x": 0,
+   "y": 4,
+   "size": 331,
+   "start": 2,
+   "duration": 2,
+   "motion": "still",
+   "behind": true,
+   "opacity": 1,
+   "angle": 0,
+   "flipX": false,
+   "flipY": false,
+   "scaleX": 1,
+   "scaleY": 1,
+   "playbackRate": 1,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0
+  },
+  {
+   "asset": "vg-ke-nest",
+   "name": "披风下 · 虫群",
+   "side": "left",
+   "anchor": "feet",
+   "x": 0,
+   "y": 4,
+   "size": 331,
+   "start": 4,
+   "duration": 0.7,
+   "motion": "still",
+   "behind": true,
+   "opacity": 1,
+   "angle": 0,
+   "flipX": false,
+   "flipY": false,
+   "scaleX": 1,
+   "scaleY": 1,
+   "playbackRate": 2.857143,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0
+  },
+  {
+   "asset": "vg-shadow",
+   "name": "皇帝投影",
+   "side": "left",
+   "anchor": "feet",
+   "x": 0,
+   "y": 0,
+   "size": 290,
+   "start": 0,
+   "duration": 4.7,
+   "motion": "still",
+   "behind": true,
+   "opacity": 1,
+   "angle": 0,
+   "flipX": false,
+   "flipY": false,
+   "scaleX": 1,
+   "scaleY": 1,
+   "playbackRate": 1,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0
+  },
+  {
+   "asset": "vg-shadow",
+   "name": "靶点投影",
+   "side": "right",
+   "anchor": "feet",
+   "x": 0,
+   "y": 0,
+   "size": 151,
+   "start": 0,
+   "duration": 4.7,
+   "motion": "still",
+   "behind": true,
+   "opacity": 1,
+   "angle": 0,
+   "flipX": false,
+   "flipY": false,
+   "scaleX": 1,
+   "scaleY": 1,
+   "playbackRate": 1,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0
+  },
+  {
+   "asset": "vg-ke-native-punch",
+   "name": "原件 · 拳风",
+   "side": "left",
+   "anchor": "feet",
+   "x": 148,
+   "y": 64,
+   "size": 650,
+   "start": 1.333333,
+   "duration": 0.28065,
+   "motion": "still",
+   "behind": false,
+   "opacity": 1,
+   "angle": 0,
+   "flipX": false,
+   "flipY": false,
+   "scaleX": 1.2818980627369512,
+   "scaleY": 1.2810975018859057,
+   "playbackRate": 1,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0
+  },
+  {
+   "asset": "vg-ke-native-punch",
+   "name": "原件 · 拳风",
+   "side": "left",
+   "anchor": "feet",
+   "x": 148,
+   "y": 64,
+   "size": 650,
+   "start": 2.766666,
+   "duration": 0.966667,
+   "motion": "still",
+   "behind": false,
+   "opacity": 1,
+   "angle": 0,
+   "flipX": false,
+   "flipY": false,
+   "scaleX": 1.2818980627369512,
+   "scaleY": 1.2810975018859057,
+   "playbackRate": 1,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0
+  }
+ ],
+ "audioCues": [
+  {
+   "sound": "000d89cd82038ae6e88f",
+   "at": 0,
+   "volume": 84,
+   "speed": 1,
+   "group": 0
+  }
+ ],
+ "actors": {
+  "left": {
+   "action": "vg_ke-idle",
+   "offsetX": -22,
+   "rise": 36,
+   "flip": false,
+   "at": 0,
+   "cues": [
+    {
+     "at": 0.733333,
+     "action": "vg_ke-4-2"
+    },
+    {
+     "at": 0.833333,
+     "action": "vg_ke-4-3"
+    },
+    {
+     "at": 0.9,
+     "action": "vg_ke-4-4"
+    },
+    {
+     "at": 1.166667,
+     "action": "vg_ke-4-5"
+    },
+    {
+     "at": 1.233333,
+     "action": "vg_ke-4-mid"
+    },
+    {
+     "at": 1.266667,
+     "action": "vg_ke-4-6"
+    },
+    {
+     "at": 1.366667,
+     "action": "vg_ke-4-7"
+    },
+    {
+     "at": 1.866667,
+     "action": "vg_ke-4-mid"
+    },
+    {
+     "at": 1.933333,
+     "action": "vg_ke-4-2"
+    },
+    {
+     "at": 2.033333,
+     "action": "vg_ke-4-3"
+    },
+    {
+     "at": 2.1,
+     "action": "vg_ke-4-4"
+    },
+    {
+     "at": 2.6,
+     "action": "vg_ke-4-5"
+    },
+    {
+     "at": 2.666667,
+     "action": "vg_ke-4-mid"
+    },
+    {
+     "at": 2.7,
+     "action": "vg_ke-4-6"
+    },
+    {
+     "at": 2.8,
+     "action": "vg_ke-4-7"
+    },
+    {
+     "at": 4.066667,
+     "action": "vg_ke-4-mid"
+    },
+    {
+     "at": 4.133333,
+     "action": "vg_ke-4-5"
+    },
+    {
+     "at": 4.3,
+     "action": "vg_ke-idle"
+    }
+   ]
+  },
+  "right": {
+   "action": "idle",
+   "offsetX": 4,
+   "rise": 36,
+   "flip": false,
+   "at": 0,
+   "cues": [
+    {
+     "at": 1.3,
+     "action": "hurt"
+    },
+    {
+     "at": 1.633333,
+     "action": "idle"
+    },
+    {
+     "at": 2.733333,
+     "action": "hurt"
+    },
+    {
+     "at": 3.066667,
+     "action": "idle"
+    }
+   ]
+  }
+ }
+}

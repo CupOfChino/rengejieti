@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生死局 · 战场对照</title>
+<style>
+:root{color-scheme:dark;--ink:#f3e5d2;--light:#efbf7e;--red:#ee8671;--line:#473c37;--dim:#c1b5ab}
+*{box-sizing:border-box}
+body{margin:0;background:#131214;color:var(--ink);font:15px/1.7 'Microsoft YaHei',sans-serif}
+main{width:min(1500px,96%);margin:auto;padding:22px 12px 38px}
+header,.tools,nav,.head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,.head{justify-content:space-between}header{border-bottom:1px solid var(--line);padding-bottom:18px}
+small,.label{font-size:12px;color:var(--light);letter-spacing:.13em}
+h1,h2,h3,p{margin:0}h1{font:700 31px/1.4 'Microsoft YaHei',sans-serif;letter-spacing:.08em}
+h2{font-size:19px}h3{font-size:16px;margin-bottom:4px}p{color:var(--dim);margin:6px 0}
+a{color:var(--light);text-underline-offset:4px}nav{gap:18px}
+button{border:1px solid var(--line);background:#201e20;color:var(--ink);font:inherit;cursor:pointer;padding:6px 12px;border-radius:4px}
+button:hover,a:hover{color:#fff}button:hover{border-color:#a18566}
+button[aria-pressed=true]{background:#43211e;border-color:var(--red);color:#ffddcc}
+button:focus-visible,a:focus-visible{outline:2px solid var(--light);outline-offset:3px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.head{margin-bottom:8px}.head a{font-size:13px}
+.window{position:relative;overflow:hidden;aspect-ratio:8/5;background:#080709;border:1px solid var(--line);display:grid;place-items:center}
+.window img,video{width:100%;height:100%;object-fit:contain;display:block;min-height:0}
+.window img{position:absolute;inset:0}
+.tools{margin:10px 0;gap:7px}.tools button{font-size:14px}
+output{font:14px/1.5 Consolas,monospace;color:var(--light);margin-left:auto}
+#tip{border-left:2px solid var(--red);padding:9px 16px;background:#211c1d;min-height:43px;color:var(--ink);margin:9px 0 22px}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+article{border-top:1px solid var(--line);padding-top:11px;min-width:0}
+code{font:13px/1.65 Consolas,monospace;color:#ebc69e;overflow-wrap:anywhere}
+.sprites{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:15px 0}
+.sprites a{display:grid;text-align:center;align-content:start;font-size:13px;background:#201d20;padding:8px;text-decoration:none}
+.sprites img{width:100%;height:135px;object-fit:contain;background:#827269;margin-bottom:6px}
+.sprites a:hover img{background:#aa9383}
+footer{font-size:13px;border-top:1px solid var(--line);padding-top:14px;color:var(--dim)}
+@media(max-width:970px){.pair,.notes{grid-template-columns:1fr}.sprites{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{gap:10px}main{width:100%}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><small>9-45　 /　 生死局</small><h1>蜚蠊皇帝 · 战场对照</h1></div>
+<nav><a href="../../video/生死局-战场常驻效果.mp4">模组效果预览</a><a href="素材索引.html">皇帝十招</a><a href="../../设计/血之洗礼/生死局技能速查.html#plan">双方排招</a><a href="招式清单.md">招式清单</a></nav></header>
+<div class="pair">
+<section>
+<div class="head"><h2>战场原图</h2><a id="photo" target="_blank" rel="noopener">打开原图</a></div>
+<div class="window"><img id="map" alt="红色立柱、破损的天花板和中央塌陷的战场"></div>
+<div class="tools" id="layers" aria-label="地图分层"></div>
+<p id="mapInfo"></p>
+</section>
+<section>
+<div class="head"><h2>战中原片</h2><a href="../../video/9-45战中-蜚蠊皇帝与维吉里乌斯-720p-BV1CqFnzmE6M.mp4">打开录像</a></div>
+<div class="window"><video id="clip" controls muted playsinline preload="metadata" src="../../video/9-45战中-蜚蠊皇帝与维吉里乌斯-720p-BV1CqFnzmE6M.mp4#t=5.267"></video></div>
+<div class="tools" id="markers" aria-label="原片定位"></div>
+<div class="tools"><button id="prev">前一帧</button><button id="next">后一帧</button><button id="slow" aria-pressed="false">半速</button><output id="clock"></output></div>
+</section>
+</div>
+<p id="tip" aria-live="polite"></p>
+<div class="notes">
+<article><small>01　 /　 场地</small><h3>地面爬虫</h3>
+<p>中央浅色裂面下沿和右侧红褐色地板上能看见分散的小虫。对照原图可以看出，地板本身没有画上虫群。</p>
+<code>RoachGregDefault<br>Fx_Mon_Gregor_Emperor_Bug_Ground</code>
+<p>原特效含爬虫、两层贴地粒子和烟尘。地面群虫图在通用特效目录里。</p></article>
+<article><small>02　 /　 皇帝</small><h3>防御害虫</h3>
+<p>皇帝周围的飞虫低空环绕，带少量暖色短尾。原模型有三档防御虫群，破甲时另有消散效果。</p>
+<code>DefaultEffectPivot / Fx_Buff_DefenseBug_Lv1～3<br>Fx_Mon_Gregor_Emperor_Buff_DefenseBug_Lost</code>
+<p>围着受害者的攻击害虫另走 <code>OffenseBug</code>，与维导变身、血幕分开。</p></article>
+<article><small>03　 /　 友方</small><h3>血幕 · 40001204</h3>
+<p>三名友方各有一层红色弧面。中心通透，边缘有宽窄和明暗变化。变身前就存在，维导背后的金光单独显示。</p>
+<code>Vergilius_Shield / pivot / FX_PC_Vergilius_EGO_Shield</code>
+<p>共享资源 <code>sharedassets3.assets</code> 内使用半球网格 <code>FX_Mesh_Sphere_Half1</code>，带 <code>Particle1</code>、<code>Burn</code> 两层粒子。</p></article>
+</div>
+<div class="head"><h2>虫群原图</h2><a href="file:///E:/lim/_save/素材库/_NPC与敌人/SD/1339_Gregor_EmperorAppearance/">打开皇帝素材目录</a></div>
+<div class="sprites" id="bugs"></div>
+<footer>原图来自 <a href="file:///E:/lim/_save/素材库/_地图背景/BattleMapPreset_Cp9_DustPit/">BattleMapPreset_Cp9_DustPit</a>。本页只读取本机素材与原片，没有写入游戏。原片为每秒 30 帧，点击时间点会暂停在对应画面。</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), clip=$('clip');
+const root='file:///E:/lim/_save/素材库/', mapBase=root+'_地图背景/BattleMapPreset_Cp9_DustPit/', actor=root+'_NPC与敌人/SD/1339_Gregor_EmperorAppearance/';
+const layers=[['全景','battle_dust_pit'],['后景','background'],['地板','floor'],['裂面','floor_2'],['左墙','floor_wall_L'],['右墙','floor_wall_R'],['地雾','floor_fog'],['顶板','ceiling']];
+const shots=[
+ ['00:05 开场',158,'三名友方的红色弧面与 600 点护盾同时出现。对照左边剥落的墙皮、远处的红柱、中央裂面和前景木纹。'],
+ ['00:06 飞虫',178,'看右边皇帝腰部两侧。短促的暖色拖尾穿过虫群，飞虫绕行时留出头部轮廓。'],
+ ['01:29 选招',2670,'看中间的灰色地面和右下角。慢放时可以分辨贴地移动的小虫和悬在皇帝身边的飞虫。'],
+ ['02:27 血幕',4401,'维导已经绽放。观察红色弧面的外缘、披风和身后的金光，这三层有各自的轮廓。'],
+ ['02:56 攻击害虫',5277,'友方身边也有带暖色拖尾的小虫。对比开场，它们来自攻击害虫，不能归到维导的血幕里。']
+];
+function tabs(parent,items,pick){
+ const buttons=items.map((item,i)=>{
+  const b=document.createElement('button');b.textContent=item[0];
+  b.onclick=()=>{buttons.forEach((el,j)=>el.setAttribute('aria-pressed',String(j===i)));pick(...item)};
+  $(parent).append(b);return b;
+ });buttons[0].click();
+}
+tabs('layers',layers,(name,file)=>{
+ const img=$('map'),url=mapBase+file+'.png';
+ img.onload=()=>{$('mapInfo').textContent=file+'.png　·　'+img.naturalWidth+' × '+img.naturalHeight};
+ img.onerror=()=>{$('mapInfo').textContent='找不到 '+url};
+ img.alt=name;img.src=url;$('photo').href=url;
+});
+let pending=158;
+function jump(frame){
+ pending=Math.max(0,frame);clip.pause();
+ if(clip.readyState>=1)clip.currentTime=Math.min(clip.duration,pending/30);
+}
+function report(){
+ const t=clip.currentTime,whole=Math.floor(t);
+ $('clock').textContent=String(Math.floor(whole/60)).padStart(2,'0')+':'+String(whole%60).padStart(2,'0')+'　帧 '+Math.round(t*30);
+}
+clip.onloadedmetadata=()=>jump(pending);
+clip.onseeked=clip.ontimeupdate=report;
+clip.onerror=()=>{$('tip').textContent='请在本机浏览器打开此页，并检查维吉尔 video 目录下的战中原片。'};
+tabs('markers',shots,(name,frame,tip)=>{$('tip').textContent=tip;jump(frame)});
+$('prev').onclick=()=>jump(Math.round(clip.currentTime*30)-1);
+$('next').onclick=()=>jump(Math.round(clip.currentTime*30)+1);
+$('slow').onclick=()=>{clip.playbackRate=clip.playbackRate===1?.5:1;$('slow').setAttribute('aria-pressed',String(clip.playbackRate===.5))};
+const sprites=[
+ ['地面群虫','Fx_T_Shape_Roach_Ground',root+'_通用特效/ProduceObject_a1c9p3_t3/'],
+ ['爬虫群','Default_More'],['飞虫群','Flying_More'],['群飞分帧','Fx_T_Shape_Flying_Roachs_0'],
+ ['单只爬虫','Default'],['单只飞虫','Flying'],['振翅 · 一','Fx_T_Shape_Flying_Roach_01_0'],['振翅 · 二','Fx_T_Shape_Flying_Roach_01_1']
+];
+for(const [name,file,base=actor] of sprites){
+ const link=document.createElement('a'),img=document.createElement('img');
+ link.target='_blank';link.rel='noopener';link.href=img.src=base+file+'.png';
+ img.alt=file;link.title=file+'.png';link.append(img,name);$('bugs').append(link);
+}
+</script>
+</body>
+</html>

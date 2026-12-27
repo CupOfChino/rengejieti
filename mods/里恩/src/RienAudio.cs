@@ -32,7 +32,8 @@ namespace RienPartner
                 public string id=null,file=null,text=null,subtitle=null;
                 public float at=0,volume=100,speed=1;
                 public int group=0;
-                internal bool Voice=>file.StartsWith("01 ")||file.StartsWith("02 ")||file.StartsWith("03 ")||!string.IsNullOrWhiteSpace(subtitle);
+                public bool voice=false;
+                internal bool Voice=>voice||file.StartsWith("01 ")||file.StartsWith("02 ")||file.StartsWith("03 ")||!string.IsNullOrWhiteSpace(subtitle);
             }
             static readonly Dictionary<string,Cue> LinesById=new();
             static readonly Dictionary<(string,float),Task<AudioClip>> Clips=new();
@@ -176,19 +177,22 @@ namespace RienPartner
                         .GroupBy(c=>c.group).SelectMany(g=>g.Key==0?(IEnumerable<Cue>)g:new[]{g.ElementAt(Pick.Next(g.Count()))})
                         .OrderBy(c=>c.at))waiting.Enqueue((c,Load(c.file,c.speed)));
                 }
-                internal void Step(float time){
+                internal void Step(float time,RienMoves.InkMix ink=null){
                     while(waiting.Count>0&&waiting.Peek().cue.at<=time){
                         var item=waiting.Dequeue();
-                        _=PlayCue(item.cue,item.clip,lifetime.Token);
+                        // 在分镜触发时判定，不让异步解码的完成先后改变换手次序。
+                        var c=item.cue;
+                        float gain=ink==null||c.Voice?1:ink.Gain(c.file,c.at,c.speed,Time.unscaledTime);
+                        if(gain>0)_=PlayCue(c,item.clip,lifetime.Token,gain);
                     }
                 }
                 internal void Tick()=>Step(Time.time-start);
-                async Task PlayCue(Cue cue,Task<AudioClip> task,CancellationToken token){
+                async Task PlayCue(Cue cue,Task<AudioClip> task,CancellationToken token,float gain){
                     try{
                         var clip=await task;
                         if(token.IsCancellationRequested||clip==null||!Alive(actor))return;
                         if(cue.Voice&&(Pending.Count>0||speaking!=0))return;
-                        Play(actor,clip,cue.volume/100f,cue.Voice,cue.subtitle);
+                        Play(actor,clip,cue.volume/100f*gain,cue.Voice,cue.subtitle);
                     }catch(Exception ex){Plugin.Warn("里恩技能音效 "+ex.Message);}
                 }
                 public void Dispose(){waiting.Clear();Skills.Remove(this);}
@@ -215,6 +219,21 @@ namespace RienPartner
                     at=track.ShortElapsed(c.time),volume=83,
                     file="04 战斗音效/演出 sq2/indexfather_sq2_"+c.num+".ogg"
                 }).ToArray());
+            }
+            static Dictionary<string,Cue[]> officialTracks;
+            // Step 传入官方原轴的秒数，截取连镰时只筛事件，不能再把 at 减去 from。
+            internal static Channel Official(BattleRole actor,string key,float from,float to){
+                try{
+                    if(root==null||!Begin()||from>=to)return null;
+                    if(officialTracks==null){
+                        using var stream=typeof(Rien).Assembly.GetManifestResourceStream("Rien.Show.999.bin")
+                            ??throw new FileNotFoundException("Rien.Show.999.bin");
+                        using var reader=new StreamReader(stream);
+                        officialTracks=JsonConvert.DeserializeObject<Dictionary<string,Cue[]>>(reader.ReadToEnd());
+                    }
+                    if(!officialTracks.TryGetValue(key,out var cues))throw new InvalidDataException(key);
+                    return new Channel(actor,cues.Where(c=>c.at>=from-.00001f&&c.at<to-.000001f).ToArray());
+                }catch(Exception ex){Plugin.Warn("里恩官方音轨 "+key+" "+ex.Message);return null;}
             }
             internal static Channel Track(BattleRole actor,int id,bool skill,float startAt=0){
                 try{

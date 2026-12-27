@@ -15,7 +15,7 @@ namespace BusCombat
         public static Sprite GetStageIcon(string numeral) => BusWarningArt.GetSprite("stage_" + numeral);
     }
 
-    internal enum BusWarningStyle { Skill, TraitRow, TraitDetail }
+    internal enum BusWarningStyle { Skill, TraitRow, TraitDetail, CompactTraitRow }
 
     internal static class BusWarningArt
     {
@@ -139,15 +139,18 @@ namespace BusCombat
         private void Fit()
         {
             bool skill = _style == BusWarningStyle.Skill;
-            float edge = skill ? Mathf.Clamp(_rect.rect.height * 0.55f, 12f, 30f) :
+            bool compact = _style == BusWarningStyle.CompactTraitRow;
+            float edge = compact ? 12f : skill ? Mathf.Clamp(_rect.rect.height * 0.55f, 12f, 30f) :
                 2f * Mathf.Clamp(_rect.rect.height * 0.32f, 8f, 15f);
             _left.rectTransform.sizeDelta = _right.rectTransform.sizeDelta = new Vector2(edge, edge);
-            float inset = skill ? 3f : 5f;
-            _left.rectTransform.anchoredPosition = new Vector2(inset, 0f);
-            _right.rectTransform.anchoredPosition = new Vector2(-inset, 0f);
-            float height = skill ? Mathf.Clamp(_rect.rect.height * 0.21f, 5f, 12f) :
+            // 三栏卡为 101 × 29。两角上方分别留给记忆点、开关或锁，右侧还要避开选中箭头。
+            float inset = compact ? 8f : skill ? 3f : 5f;
+            float y = compact ? -2f : 0f;
+            _left.rectTransform.anchoredPosition = new Vector2(inset, y);
+            _right.rectTransform.anchoredPosition = new Vector2(-inset, y);
+            float height = compact ? 3f : skill ? Mathf.Clamp(_rect.rect.height * 0.21f, 5f, 12f) :
                 Mathf.Clamp(_rect.rect.height * 0.15f, 3f, 7f);
-            _strip.rectTransform.sizeDelta = new Vector2(-8f, height);
+            _strip.rectTransform.sizeDelta = new Vector2(compact ? -44f : -8f, height);
             _strip.rectTransform.anchoredPosition = Vector2.zero;
             _tileWidth = _strip.texture != null ? height * _strip.texture.width / _strip.texture.height : 0f;
             Scroll();
@@ -156,7 +159,7 @@ namespace BusCombat
         private void Update()
         {
             Scroll();
-            if (_style != BusWarningStyle.TraitRow) return;
+            if (_style != BusWarningStyle.TraitRow && _style != BusWarningStyle.CompactTraitRow) return;
             float pulse = 0.8f + 0.2f * Mathf.Cos(Time.unscaledTime * 5f);
             _border.SetAlpha(pulse);
             _strip.canvasRenderer.SetAlpha(pulse);

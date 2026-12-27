@@ -51,7 +51,15 @@ def verify(project=None):
                 if offset<9 or offset==13:
                     assert '本段伤害+' in s and '本段伤害-' in s,i
                     assert ('每段伤害骰点数+1' in s)==(offset>=6 or 886124<=i<=886126),i
+                if i==886134:
+                    shared,*hits=re.split(r'\[\[stage:\w+\]\]',s)
+                    for status in (97264016,97264010):
+                        assert shared.count('每段额外'+('施加' if status==97264016 else '获得')+f'1层[[buff:{status}]]')==1
+                    assert '获得1层[[buff:97264010]]' in hits[0] and '[暴击命中时]' in hits[0]
+                    assert '下回合获得1层' in hits[1] and '下回合施加1层' in hits[1]
+                    assert all('施加1层[[buff:97264016]]' in hit and '[暴击命中时]' in hit for hit in hits[2:])
                 if 9<=offset<=11:
+                    assert '未陷入精神衰弱或精神枯竭时' in s
                     assert f'每段伤害骰点数+{offset-8}）' in s and '每段伤害骰点数+1（至多+' in s,i
                     assert ('本段伤害+' in s)==(i<886300) and '本段伤害-80%' in s,i
                 assert ('指令的印记' in s)==(886121<=i<=886132),i
@@ -92,8 +100,13 @@ def verify(project=None):
         for tag,color in colors.items():
             marker=f'<color=#{color}>[{tag}]</color>'
             assert zh.count('['+tag+']')==zh.count(marker)==en.count(f'<color=#{color}>[{timing[tag][1]}]</color>'),(key,tag)
-        assert not re.search(r'最多|最高|体力|精神值|暗骰|仅展示|其他伤害计算完成后|处置|解兔|屋顶战的敌方|\\u206[34]|\[对抗失败时\]|^[·•-] ',left,re.M),key
+        assert not re.search(r'最大生命值|精神衰竭|锁定在241点|从左往右|\[(?:下令战斗时|使用攻击技能时|下回合开始时)\]|最多|最高|体力|精神值|暗骰|仅展示|其他伤害计算完成后|处置|解兔|屋顶战的敌方|\\u206[34]|\[对抗失败时\]|^[·•-] ',left,re.M),key
         assert not re.search(r'(?m)^(?:\[\[stage:[IVX]+\]\]　)?\[(?!\[)',left),key
+    for key in ('roof.886342.desc','roof.886354.desc'):
+        body=plain(data[key][0])
+        assert '基础属性与技能值不会被外界降低。' in body and '治疗不抵消' not in body
+    assert '55%时，锁定生命值。' in data['roof.886342.desc'][0]
+    assert '生命值最低且高于1点' in data['roof.886348.desc'][0]
     assert '[[buff:97264001]]<color=#FFA15E>震颤' in data['roof.886342.desc'][0]
     assert '[[buff:97264010]]<color=#EBC556>呼吸法' in data['886121.Description'][0]
     addiction=plain(data['886146.Localization_Des'][0])

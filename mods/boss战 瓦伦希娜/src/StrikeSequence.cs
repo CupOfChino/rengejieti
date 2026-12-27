@@ -33,6 +33,7 @@ namespace ValennaBattle
         private SkillCamera _skillCamera;
         private readonly StrikeAudio _audio = new StrikeAudio();
         private float _audioTime;
+        private bool _reverseNative;
         private StrikeFootwork _footwork;
         private Sprite _displayedPose;
         private string _stepAction;
@@ -96,6 +97,7 @@ namespace ValennaBattle
             RoleModel targetModel = target.Model;
             Camera camera = BattleHelper.BattleCam;
             if (camera == null) camera = Camera.main;
+            if (resolution.CanBurst) _ = ValennaEventAudio.Prepare();
             bool busy = Playing.Any(clip => clip.UsesModel(sourceModel) || clip.UsesModel(targetModel));
             if (!HasSprite(sourceModel) || !HasSprite(targetModel) || camera == null || busy)
             {
@@ -106,7 +108,7 @@ namespace ValennaBattle
                 {
                     if (!CanContinueBattle(fight) || !CanHit(actor) || !CanHit(target) ||
                         !ReferenceEquals(sourceData, actor.Data) || !ReferenceEquals(targetData, target.Data)) break;
-                    if (cue.Damage) await resolution.Hit(cue.BurstPeak > 0f ? resolution.CreateBurstFeedback() : null);
+                    if (cue.Damage) await resolution.Hit(resolution.NextHitBursts ? resolution.CreateBurstFeedback() : null);
                 }
                 return;
             }
@@ -157,7 +159,6 @@ namespace ValennaBattle
             {
                 if (!CanAnimate()) return;
                 _ = _audio.Load(_show.Id, CanAnimate, _source.Role);
-                if (_show.Cues.Last().BurstPeak > 0f) _ = ValennaEventAudio.Prepare();
                 if (!CanAnimate()) return;
 
                 var body = _source.Model.SpriteRender;
@@ -177,7 +178,8 @@ namespace ValennaBattle
                     _size, _show.Id == 885121, _sorting);
                 // 原始切图朝模型局部左侧。敌方的原版站位会把整个模型转 180 度。
                 body.flipX = Vector3.Dot(body.transform.TransformVector(Vector3.right), _forward) > 0f;
-                string style = _effects.HasTextured ? "贴图扫斩"
+                _effects.OpenNative(_show.Id);
+                string style = _effects.UsesNative ? "原件分层" : _effects.HasTextured ? "贴图扫斩"
                     : _effects.HasRibbon ? "分节网格"
                     : (_effects.HasStrokeMaterial ? "线条着色器" : "序列帧");
                 ValennaPlugin.Instance.Report($"瓦伦希娜刀光 {style}，模型高度 {_size:F2}");
@@ -191,22 +193,25 @@ namespace ValennaBattle
                 float approachTime = StrikeProfiles.ApproachDuration(_show.Id);
                 // 解鹿的整句台词由首个 Animate 在第 0 帧起播，拔剑、连斩和回位都走分镜时钟。
                 TryPose(_source.Model, StrikeProfiles.OpeningPose(_show), "valenna_draw", "battle_idle", "idle");
-                _effects.Prime(body, opening);
-                if (_show.Charged)
+                if (!_effects.UsesNative)
                 {
-                    _effects.ExecutionOpening(_source.Center, opening);
-                    _effects.LeadCue(first, () => _source.Center, drawTime);
+                    _effects.Prime(body, opening);
+                    if (_show.Charged)
+                    {
+                        _effects.ExecutionOpening(_source.Center, opening);
+                        _effects.LeadCue(first, () => _source.Center, drawTime);
+                    }
+                    else
+                        _effects.ApproachWind(() => _source.Center, drawTime - StrikeProfiles.SweepPoseLead,
+                            approachTime + StrikeProfiles.SweepPoseLead);
                 }
-                else
-                    _effects.ApproachWind(() => _source.Center, drawTime - StrikeProfiles.SweepPoseLead,
-                        approachTime + StrikeProfiles.SweepPoseLead);
 
                 Vector3? firstSweepCenter = null;
                 float beforeFirst = first.SweepLead - first.Windup;
                 void BeforeFirstSweep(float timeToPose)
                 {
                     float age = beforeFirst - timeToPose;
-                    if (beforeFirst <= 0f || age < 0f || firstSweepCenter.HasValue) return;
+                    if (_effects.UsesNative || beforeFirst <= 0f || age < 0f || firstSweepCenter.HasValue) return;
 
                     // 在即将近身的位置先画第一道刃，人物在本段结束时才进入出刀姿势。
                     Vector3 closeCenter = _source.Center + (close - _source.World);
@@ -229,7 +234,7 @@ namespace ValennaBattle
                 {
                     // 解兔也先走通用冲步，到近身位后才立剑起环。
                     TryPose(_source.Model, StrikeProfiles.ApproachPose(_show), "move");
-                    _effects.LeadCue(first, () => _source.Center, approachTime);
+                    if (!_effects.UsesNative) _effects.LeadCue(first, () => _source.Center, approachTime);
                     if (!await Animate(approachTime, t =>
                     {
                         _source.Move(Vector3.Lerp(_source.OriginalWorld, close, Ease(t)));
@@ -318,7 +323,12 @@ namespace ValennaBattle
             while (!_pendingImpact.IsCompleted && CanAnimate())
             {
                 await new WaitForEndOfFrame();
-                if (CanAnimate()) _effects.Advance(FrameStep);
+                if (CanAnimate())
+                {
+                    float step = FrameStep;
+                    _effects.Advance(step);
+                    DrawNative(step, tails: true);
+                }
             }
             if (!CanAnimate()) return false;
             await _pendingImpact;
@@ -330,11 +340,16 @@ namespace ValennaBattle
             _stepAction = null;
             StrikeBeat beat = cue.Beat;
             if (_show.Charged && beat == StrikeBeat.Volley) return await PlayExecutionFinish(cue);
+            bool elephant = _show.Id == 885128;
+            bool custom = !_effects.UsesNative || elephantFinisher || (elephant && cue.Pose == "valenna_elephant_spin");
             if (cue.PauseBeforePose != null)
             {
                 TryPose(_source.Model, cue.PauseBeforePose);
-                _effects.BraceWind(_source.Center);
-                _effects.LeadCue(cue, () => _source.Center, StrikeProfiles.BeatPause);
+                if (custom)
+                {
+                    _effects.BraceWind(_source.Center);
+                    _effects.LeadCue(cue, () => _source.Center, StrikeProfiles.BeatPause);
+                }
                 if (!await Animate(StrikeProfiles.BeatPause)) return false;
             }
 
@@ -366,9 +381,8 @@ namespace ValennaBattle
                 animation.CurrentAnimation?.SpriteDatas?.Count > 0 && !animation.CurrentAnimation.IsUseOldMode &&
                 animation.CurrentAnimation.SpriteDatas[0]?.Sprite != null;
             if (poseSteps) _stepAction = action;
-            _effects.TurningSweeps(cue, () => _source.Center);
-            bool elephant = _show.Id == 885128;
-            if (elephant && cue.Pose == "valenna_elephant_prepare")
+            if (custom) _effects.TurningSweeps(cue, () => _source.Center);
+            if (custom && elephant && cue.Pose == "valenna_elephant_prepare")
                 _effects.ElephantGather(() => Grip(_forward), cue.Windup + cue.Hold);
             bool shotStarted = false;
             float lightAt = cue.Windup - cue.SweepLead;
@@ -396,7 +410,7 @@ namespace ValennaBattle
                 }
                 DrawBlade(Mathf.Lerp(fromAngle, impactAngle, Ease(t)), 1f, 1f);
                 float age = elapsed - lightAt;
-                if (cue.Sweep && (!shot || thrust) && !sweepCenter.HasValue && age >= 0f)
+                if (custom && cue.Sweep && (!shot || thrust) && !sweepCenter.HasValue && age >= 0f)
                 {
                     sweepCenter = _effects.HasTextured
                         ? _source.Center
@@ -405,7 +419,7 @@ namespace ValennaBattle
                         _show.Id == StrikeProfiles.ExecutionId,
                         cue.Pose is "valenna_rabbit_pass" or "valenna_point_pass" ? () => _source.World : null);
                 }
-                if (shot && !shotStarted && elapsed >= shotAt)
+                if (custom && shot && !shotStarted && elapsed >= shotAt)
                 {
                     shotStarted = true;
                     Vector3 hit = _target.Center;
@@ -424,15 +438,15 @@ namespace ValennaBattle
             float recoil = _size * (shot ? 0.28f : 0.18f);
             float push = cue.Damage ? (elephantFinisher ? _size * StrikeProfiles.ElephantKnockback : recoil) : 0f;
             Vector3 origin = shot ? ShotOrigin(contact, default) : Grip(_forward);
-            _effects.Impact(cue, origin, contact, fromAngle, impactAngle, sweepCenter, _forward, leaveScar: false, miss: _resolution.Miss);
+            if (custom) _effects.Impact(cue, origin, contact, fromAngle, impactAngle, sweepCenter, _forward, leaveScar: false, miss: _resolution.Miss);
             if (_show.Id == 885126 && next == null && _resolution.HasFocus)
                 _effects.ReleaseWeaponRing(() => ValennaAppearance.DeerWeaponPoint(_source.Model.SpriteRender),
                     cue.Scale, cue.Hold);
             if (elephantFinisher) _effects.ElephantFinishWind(_source.Center, contact, cue.Scale);
-            Task fallback = !_resolution.Miss && !_effects.HasTextured && !_effects.HasStrokeMaterial && !shot
+            Task fallback = custom && !_resolution.Miss && !_effects.HasTextured && !_effects.HasStrokeMaterial && !shot
                 ? _target.Model.PlayFx("valenna_arc_preview", "idle", false, ERolePointType.Center)
                 : Task.CompletedTask;
-            if (cue.BurstPeak > 0f)
+            if (cue.Damage && _resolution.NextHitBursts)
             {
                 if (!await HitAtBurstPeak(cue, fallback)) return false;
             }
@@ -448,7 +462,7 @@ namespace ValennaBattle
                 : 0f;
             float passMoveTime = cue.PassMoveTime > 0f ? Mathf.Min(cue.PassMoveTime, cue.Hold) : 0.73f * cue.Hold;
             float recoilTime = cue.RecoilTime > 0f ? Mathf.Min(cue.RecoilTime, cue.Hold) : cue.Hold;
-            if (next != null)
+            if (next != null && (custom || (elephant && next.Pose == "valenna_elephant_spin")))
                 _effects.LeadCue(next, () => _source.Center,
                     cue.Hold + (cue.PauseAfter ? StrikeProfiles.BeatPause : 0f),
                     reverse: _show.Charged && next.Beat == StrikeBeat.Volley,
@@ -486,8 +500,9 @@ namespace ValennaBattle
         {
             SpriteRenderer body = _source.Model.SpriteRender;
             Vector3 direction = -_forward;
-            _effects.BraceWind(_source.Center, reverse: true);
+            if (!_effects.UsesNative) _effects.BraceWind(_source.Center, reverse: true);
             if (!await Animate(StrikeProfiles.SweepPoseLead)) return false;
+            _reverseNative = true;
             TryPoseFacing(_source.Model, direction, "valenna_finish_brace", "valenna_finish_volley");
             if (!await Animate(StrikeProfiles.BeatPause)) return false;
 
@@ -505,7 +520,7 @@ namespace ValennaBattle
             Vector3 finish = from + direction * advance + _up * Vector3.Dot(correction, _up);
 
             TryPoseFacing(_source.Model, direction, "valenna_finish_insert", "valenna_finish_volley");
-            _effects.ExecutionInsert(_source.Center, contact, cue.Scale);
+            if (!_effects.UsesNative) _effects.ExecutionInsert(_source.Center, contact, cue.Scale);
             if (!await Animate(cue.Windup, t =>
             {
                 _source.Move(Vector3.Lerp(from, finish, Ease(t)));
@@ -513,16 +528,16 @@ namespace ValennaBattle
             })) return false;
 
             TryPoseFacing(_source.Model, direction, "valenna_finish_pin", "valenna_finish_volley");
-            _effects.PinBlade(body, contact, cue.Scale);
-            _effects.LeadCue(cue, () => _source.Center, StrikeProfiles.BeatPause, reverse: true);
+            if (!_effects.UsesNative) _effects.PinBlade(body, contact, cue.Scale);
+            if (!_effects.UsesNative) _effects.LeadCue(cue, () => _source.Center, StrikeProfiles.BeatPause, reverse: true);
             ValennaPlugin.Instance.Report($"处置从身后推进 {advance:F2}，距目标背后 {rearGap - advance:F2}，刺入后蓄光");
             if (!await Animate(StrikeProfiles.BeatPause)) return false;
 
             Vector3 targetBeforeHit = _target.World;
             Vector3 origin = ValennaAppearance.GunPoint(body) ?? Muzzle(direction, true);
             TryPoseFacing(_source.Model, direction, StrikeProfiles.ActionPose(cue), "valenna_muzzle", "attack");
-            _effects.ReleaseMuzzleRing(body, cue.Scale);
-            _effects.Impact(cue, origin, contact, 0f, 0f, null, direction, leaveScar: true);
+            if (!_effects.UsesNative) _effects.ReleaseMuzzleRing(body, cue.Scale);
+            if (!_effects.UsesNative) _effects.Impact(cue, origin, contact, 0f, 0f, null, direction, leaveScar: true);
             if (!await HitAtBurstPeak(cue, Task.CompletedTask)) return false;
             float remaining = cue.Hold - cue.BurstPeak;
             if (!await Animate(remaining, t =>
@@ -538,7 +553,7 @@ namespace ValennaBattle
         private async Task<bool> HitAtBurstPeak(StrikeCue cue, Task fallback)
         {
             _pendingImpact = fallback;
-            if (!await Animate(cue.BurstPeak, exactEnd: true)) return false;
+            if (cue.BurstPeak > 0f && !await Animate(cue.BurstPeak, exactEnd: true)) return false;
             var feedback = _resolution.CreateBurstFeedback();
             _finalImpactStarted = true;
             Task damage = _resolution.Hit(feedback);
@@ -576,6 +591,7 @@ namespace ValennaBattle
 
         private void DrawBlade(float angle, float length, float alpha, bool reverse = false)
         {
+            if (_effects.UsesNative) return;
             float radians = angle * Mathf.Deg2Rad;
             Vector3 forward = reverse ? -_forward : _forward;
             Vector3 direction = forward * Mathf.Cos(radians) + _up * Mathf.Sin(radians);
@@ -599,10 +615,22 @@ namespace ValennaBattle
                 // 留出目标身前的站位，真正穿身的段落单独走自己的轨迹。
                 float room = Vector3.Dot(_target.World - _source.World, _forward) - _size * 0.18f;
                 step = Mathf.Min(step, Mathf.Max(0f, room));
-                if (step != 0f) _source.Move(_source.World + _forward * step);
+                if (step != 0f)
+                {
+                    _source.Move(_source.World + _forward * step);
+                    // LateUpdate 修正足步时，挂点跟到新位置，分镜时间不前进。
+                    DrawNative(0f, tails: true);
+                }
             }
             _displayedPose = current;
             _effects.SampleAttackPose(body, TrailColor);
+        }
+
+        private void DrawNative(float time, bool tails = false)
+        {
+            if (_effects.UsesNative)
+                _effects.DrawNative(time, _source.Model.SpriteRender.transform.position, _target.Center,
+                    _reverseNative, _resolution.Miss, tails);
         }
 
         private async Task<bool> Animate(float duration, Action<float> frame = null, bool exactEnd = false)
@@ -610,6 +638,7 @@ namespace ValennaBattle
             if (!CanAnimate()) return false;
             float elapsed = 0f;
             _effects.Advance(0f, frame);
+            DrawNative(_audioTime);
             _audio.Advance(_audioTime);
             _skillCamera?.Advance(_audioTime, _source.Center, _target.Center);
             while (elapsed < duration)
@@ -620,6 +649,7 @@ namespace ValennaBattle
                 elapsed += step;
                 _effects.Advance(step, frame, Mathf.Clamp01(elapsed / duration));
                 float at = _audioTime + Mathf.Min(elapsed, duration);
+                DrawNative(at);
                 _audio.Advance(at);
                 _skillCamera?.Advance(at, _source.Center, _target.Center);
             }

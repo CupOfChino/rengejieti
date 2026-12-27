@@ -1,0 +1,379 @@
+{
+  "ResourceReferenceConfigure": {
+    "__type": "ResourceReferenceConfigure,Assembly-CSharp",
+    "value": {
+      "ResourceMap": {
+        1: [
+          {
+            "Key": "vg945_duel",
+            "Path": "Resources/Audio/BGM/vg945_duel",
+            "Ext": ".ogg"
+          }
+        ],
+        1001: [
+          {
+            "Key": "vg945_emperor",
+            "Path": "Resources/Texture/HeadIcon/vg945_emperor",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_portrait",
+            "Path": "Resources/Texture/HeadIcon/vg945_portrait",
+            "Ext": ".png"
+          }
+        ],
+        1004: [
+          {
+            "Key": "vg945_dagger_icon",
+            "Path": "Resources/Texture/ItemIcon/vg945_dagger_icon",
+            "Ext": ".png"
+          }
+        ],
+        1005: [
+          {
+            "Key": "vg945_gladius_card",
+            "Path": "Resources/Texture/MythologicalObj/vg945_gladius_card",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_gladius_projection",
+            "Path": "Resources/Texture/MythologicalObj/vg945_gladius_projection",
+            "Ext": ".png"
+          }
+        ],
+        1006: [
+          {
+            "Key": "vg945_ke_10",
+            "Path": "Resources/Texture/SkillIcon/vg945_ke_10",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_ke_9",
+            "Path": "Resources/Texture/SkillIcon/vg945_ke_9",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_ke_8",
+            "Path": "Resources/Texture/SkillIcon/vg945_ke_8",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_ke_7",
+            "Path": "Resources/Texture/SkillIcon/vg945_ke_7",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_ke_6",
+            "Path": "Resources/Texture/SkillIcon/vg945_ke_6",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_ke_5",
+            "Path": "Resources/Texture/SkillIcon/vg945_ke_5",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_ke_4",
+            "Path": "Resources/Texture/SkillIcon/vg945_ke_4",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_ke_3",
+            "Path": "Resources/Texture/SkillIcon/vg945_ke_3",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_ke_2",
+            "Path": "Resources/Texture/SkillIcon/vg945_ke_2",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_ke_1",
+            "Path": "Resources/Texture/SkillIcon/vg945_ke_1",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_move_1",
+            "Path": "Resources/Texture/SkillIcon/vg945_move_1",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_move_2",
+            "Path": "Resources/Texture/SkillIcon/vg945_move_2",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_move_3",
+            "Path": "Resources/Texture/SkillIcon/vg945_move_3",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_move_4",
+            "Path": "Resources/Texture/SkillIcon/vg945_move_4",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_move_5",
+            "Path": "Resources/Texture/SkillIcon/vg945_move_5",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_move_6",
+            "Path": "Resources/Texture/SkillIcon/vg945_move_6",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_move_7",
+            "Path": "Resources/Texture/SkillIcon/vg945_move_7",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_move_8",
+            "Path": "Resources/Texture/SkillIcon/vg945_move_8",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_move_9",
+            "Path": "Resources/Texture/SkillIcon/vg945_move_9",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_manifest",
+            "Path": "Resources/Texture/SkillIcon/vg945_manifest",
+            "Ext": ".png"
+          }
+        ],
+        1007: [
+          {
+            "Key": "vg945_heat",
+            "Path": "Resources/Texture/BuffIcon/vg945_heat",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_baptism",
+            "Path": "Resources/Texture/BuffIcon/vg945_baptism",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_blind",
+            "Path": "Resources/Texture/BuffIcon/vg945_blind",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_heart",
+            "Path": "Resources/Texture/BuffIcon/vg945_heart",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_swarm",
+            "Path": "Resources/Texture/BuffIcon/vg945_swarm",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_shell",
+            "Path": "Resources/Texture/BuffIcon/vg945_shell",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_paralysis",
+            "Path": "Resources/Texture/BuffIcon/vg945_paralysis",
+            "Ext": ".png"
+          }
+        ],
+        1009: [
+          {
+            "Key": "vg945_arena",
+            "Path": "Resources/Texture/SceneTexture/vg945_arena",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_dustpit",
+            "Path": "Resources/Texture/SceneTexture/vg945_dustpit",
+            "Ext": ".png"
+          }
+        ],
+        1013: [
+          {
+            "Key": "vg945_arena",
+            "Path": "Resources/Texture/SceneTexture/vg945_arena",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_dustpit",
+            "Path": "Resources/Texture/SceneTexture/vg945_dustpit",
+            "Ext": ".png"
+          }
+        ],
+        1021: [
+          {
+            "Key": "vg945_arena",
+            "Path": "Resources/Texture/SceneTexture/vg945_arena",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_dustpit",
+            "Path": "Resources/Texture/SceneTexture/vg945_dustpit",
+            "Ext": ".png"
+          }
+        ],
+        1018: [
+          {
+            "Key": "vg945_spar_idle",
+            "Path": "Resources/Texture/Charator/vg945_spar/vg945_spar_idle",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_spar_strike",
+            "Path": "Resources/Texture/Charator/vg945_spar/vg945_spar_strike",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_spar_guard",
+            "Path": "Resources/Texture/Charator/vg945_spar/vg945_spar_guard",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_guard",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_guard",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_hit",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_hit",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_idle-01",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_idle-01",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_idle-02",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_idle-02",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_idle-03",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_idle-03",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_idle-04",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_idle-04",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_idle-05",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_idle-05",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_idle-06",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_idle-06",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_idle-07",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_idle-07",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_idle-08",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_idle-08",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_idle-09",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_idle-09",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_idle-10",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_idle-10",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_idle-11",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_idle-11",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_idle-12",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_idle-12",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_idle-13",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_idle-13",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_idle-14",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_idle-14",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_idle-15",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_idle-15",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_idle-16",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_idle-16",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_idle-17",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_idle-17",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_idle-18",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_idle-18",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_idle-19",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_idle-19",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_idle-20",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_idle-20",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_idle-21",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_idle-21",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_idle-22",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_idle-22",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_idle-23",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_idle-23",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_idle",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_idle",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_run",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_run",
+            "Ext": ".png"
+          },
+          {
+            "Key": "vg945_thrust",
+            "Path": "Resources/Texture/Charator/vg945_guide/vg945_thrust",
+            "Ext": ".png"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "Room": {
+    "__type": "BaseRoomConfig,Assembly-CSharp",
+    "value": {
+      "__type": "TextRoomConfig,Assembly-CSharp",
+      "ModuleKey": "VERGIL945",
+      "RoomKey": "VG945DUSTPIT",
+      "Localization_RoomName": {
+        "TarKey": "",
+        "SheetKey": "",
+          "InputText": "那一天，突然..... · 接待准备",
+        "Characteristic": null
+      },
+      "Auido": {
+        "DefaultAudio": {
+          "AudioRes": null,
+          "AudioReference": {
+            "ReferenceType": 1,
+            "Key": "vg945_duel"
+          },
+          "Volume": 1,
+          "FadeTime": 1
+        },
+        "AudioTriggers": []
+      },
+      "Battlefield": {
+        "DefaultBattleScene": "VG945EMPEROR",
+        "OverrideBattleScenes": []
+      },
+      "IsActiveTransferMap": false,
+      "NodeKeys": [],
+      "NpcKeys": [],
+      "DoorKeys": [],
+      "WayKeys": [],
+      "PerformaceStatusKeys": [],
+      "DefaultBattleScene": "VG945EMPEROR",
+      "OverrideBattleScenes": [],
+      "ResTrigger": {
+        "DefaultRoomCover": {
+          "ReferenceType": 1013,
+          "Key": "vg945_dustpit"
+        },
+        "CoverYOffest": 0,
+        "DefaultIcon": {
+          "ReferenceType": 0,
+          "Key": null
+        },
+        "DefaultNormalDesc": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "走廊深处传来密密麻麻的窸窣声。维吉里乌斯拔出了短剑。\n\n悬停行动槽查看拼点胜率。用速度更快的行动接走皇帝的绿币和防御，给向导留出进攻的机会。第 3 回合，向导将绽放血之洗礼。\n\n接待短片可按空格跳过。",
+          "Characteristic": null
+        },
+        "DefaultEffectDesc": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "TriggerDatas": []
+      }
+    }
+  },
+  "Art": {
+    "__type": "GameObject",
+    "value": {
+      "_ES3Ref": "8874501000000011",
+      "transformID": "8874501000000012",
+      "layer": 0,
+      "tag": "Untagged",
+      "name": "ArtRoot",
+      "hideFlags": 0,
+      "active": true,
+      "children": [],
+      "components": [
+        {
+          "__type": "Transform",
+          "_ES3Ref": "8874501000000012",
+          "goID": "8874501000000011",
+          "parent": {
+            "_ES3Ref": "8874501000000000"
+          },
+          "localPosition": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "localRotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "localScale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "siblingIndex": 1
+        }
+      ]
+    }
+  },
+  "Design": {
+    "__type": "GameObject",
+    "value": {
+      "_ES3Ref": "8874501000000001",
+      "transformID": "8874501000000002",
+      "layer": 0,
+      "tag": "Untagged",
+      "name": "DesignRoot",
+      "hideFlags": 0,
+      "active": true,
+      "children": [
+        {
+          "_ES3Ref": "8874501000000004",
+          "transformID": "8874501000000005",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "Common",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8874501000000005",
+              "goID": "8874501000000004",
+              "parent": {
+                "_ES3Ref": "8874501000000002"
+              },
+              "localPosition": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "siblingIndex": 0
+            }
+          ]
+        },
+        {
+          "_ES3Ref": "8874501000000007",
+          "transformID": "8874501000000008",
+          "layer": 0,
+          "tag": "Untagged",
+          "name": "Branch01",
+          "hideFlags": 0,
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "__type": "Transform",
+              "_ES3Ref": "8874501000000008",
+              "goID": "8874501000000007",
+              "parent": {
+                "_ES3Ref": "8874501000000002"
+              },
+              "localPosition": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "localRotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "localScale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "siblingIndex": 1
+            }
+          ]
+        }
+      ],
+      "components": [
+        {
+          "__type": "Transform",
+          "_ES3Ref": "8874501000000002",
+          "goID": "8874501000000001",
+          "parent": {
+            "_ES3Ref": "8874501000000000"
+          },
+          "localPosition": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "localRotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "localScale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "siblingIndex": 0
+        },
+        {
+          "__type": "MapRoomDesignRoot,Assembly-CSharp",
+          "_ES3Ref": "8874501000000010",
+          "goID": "8874501000000001",
+          "Common": {
+            "_ES3Ref": "8874501000000005"
+          },
+          "Branchs": [],
+          "BranchDatas": [
+            {
+              "Index": 0,
+              "CanLoopActive": false,
+              "IsJoinCheck": false,
+              "Checks": [],
+              "Node": {
+                "_ES3Ref": "8874501000000008"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "bus97264.Buff.97264001.Des",
         "SheetKey": "",
-        "InputText": "<color=#FFA15E>[引爆时]</color> 混乱值增加<color=#FFA15E>震颤</color>层数的一半，向上取整，再消耗⁣1层<color=#FFA15E>震颤</color>⁤。\n引爆前至少有⁣5层<color=#FFA15E>震颤</color>⁤时，额外消耗其三分之一，向下取整，最多⁣3层⁤。\n本次混乱值增量提高⁣25%⁤，向上取整。\n单次增量上限为目标意志的三分之一，向下取整；意志大于零时，上限至少为⁣1点⁤。\n混乱条上限等于目标意志。填满后<color=#D196C7>昏迷</color>⁣1个行动轮⁤，解除后从零开始。\n<color=#D196C7>昏迷</color>期间暂停积累混乱值。\n<color=#55D8EF>[回合结束时]</color> 减少⁣1层⁤。",
+        "InputText": "<color=#FFA15E>[引爆时]</color> 混乱值增加层数的一半（向上取整），消耗1层。\n引爆前至少有5层时，混乱值增量+25%，并额外消耗层数的1/3（至多3层）。\n每次引爆至多增加目标意志1/3的混乱值。\n混乱值达到目标意志时，目标陷入<color=#D196C7>昏迷</color>1个行动轮。昏迷期间暂停积累，醒来后归零。\n<color=#55D8EF>[回合结束时]</color> 减少1层。",
         "Characteristic": null
       },
       "IconPathReference": {

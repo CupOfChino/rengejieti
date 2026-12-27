@@ -1,0 +1,39 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 887415,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "vg945.Trait.887415.Localization_Name",
+        "SheetKey": "",
+        "InputText": "血幕",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "vg945.Trait.887415.Localization_Des",
+        "SheetKey": "",
+        "InputText": "<color=#55D8EF>[回合开始时]</color> 将全体友方的[[buff:97264030]]<color=#8CD6EB>鲜血屏障</color>重置为600层（含召唤物）。",
+        "Characteristic": null
+      },
+      "BuffsLink": [
+        97264030
+      ],
+      "Terms": [],
+      "CreateEvent": {
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "Inherent": [],
+        "Triggers": []
+      },
+      "WakeEvent": null
+    }
+  }
+}

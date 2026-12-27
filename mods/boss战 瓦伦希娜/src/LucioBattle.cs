@@ -23,7 +23,7 @@ namespace ValennaBattle
             internal int Round = -1;
             internal int SwordHits;
             internal int BurstRewards;
-            internal bool Followed;
+            internal bool Followed, Preparing;
         }
 
         private static readonly ConditionalWeakTable<BattleFightContent, ConditionalWeakTable<BattleRole, RoundUse>> Rounds =
@@ -41,12 +41,12 @@ namespace ValennaBattle
         {
             BattleFightContent fight = BattleHelper.FightContent;
             var roles = Rounds.GetOrCreateValue(fight);
-            RoundUse use = roles.GetValue(role, _ => new RoundUse());
-            if (use.Round != fight.Round)
+            if (!roles.TryGetValue(role, out RoundUse use) || use.Round != fight.Round)
             {
-                use.Round = fight.Round;
-                use.SwordHits = use.BurstRewards = 0;
-                use.Followed = false;
+                // 准备协攻的异步任务只持有原轮次的记录。
+                roles.Remove(role);
+                use = new RoundUse { Round = fight.Round };
+                roles.Add(role, use);
             }
             return use;
         }
@@ -214,21 +214,30 @@ namespace ValennaBattle
         {
             if (!Fighting() || !(ValennaPlugin.IsValennaPartner(valenna) || ValennaBossEncounter.IsBoss(valenna)) || !IsPresent(target) ||
                 target.IsAlly == valenna.IsAlly) return;
-            foreach (BattleRole role in (valenna.IsAlly ? (IEnumerable<BattleRole>)BattleHelper.FightContent.Allies : BattleHelper.FightContent.CurWaveEnemies).ToArray())
+            var fight = BattleHelper.FightContent;
+            int round = fight.Round;
+            bool Current() => Fighting() && ReferenceEquals(BattleHelper.FightContent, fight) && fight.Round == round && IsPresent(target);
+            foreach (BattleRole role in (valenna.IsAlly ? (IEnumerable<BattleRole>)fight.Allies : fight.CurWaveEnemies).ToArray())
             {
+                if (!Current()) break;
                 if (!LucioShows.IsFighter(role) || !Has(role, ManualTrait) || !IsPresent(role) ||
                     role.IsAlly != valenna.IsAlly || role.IsUnableAct) continue;
                 RoundUse use = UseInRound(role);
-                if (use.Followed) continue;
+                if (use.Followed || use.Preparing) continue;
+                use.Preparing = true;
                 try
                 {
                     await LucioActions.FollowUp(role, target, () =>
                     {
+                        if (!Current() || !ReferenceEquals(UseInRound(role), use) || use.Followed ||
+                            !IsPresent(role) || role.IsUnableAct) return false;
                         use.Followed = true;
                         ValennaEventAudio.Announce("followUp", valenna, role);
+                        return true;
                     });
                 }
                 catch (Exception error) { ValennaPlugin.Instance.Report(error); }
+                finally { use.Preparing = false; }
             }
         }
 

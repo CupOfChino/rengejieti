@@ -285,7 +285,7 @@ namespace XinEditor
 
             // ---- 心效果（可选，两条）----
             Text effectTitle = UIFactory.Label(panel, "EffectTitle",
-                "心效果（可选，最多两条；填了会在保存时提示）", 20, TextAnchor.MiddleLeft);
+                "附加效果（可选，至多2条，保存时会提示确认）", 20, TextAnchor.MiddleLeft);
             effectTitle.color = UIFactory.HintColor;
             UIFactory.Place(effectTitle.rectTransform, 24f, y, PanelWidth - 48f, 30f);
             y += 30f;
@@ -1008,7 +1008,7 @@ namespace XinEditor
                     int max = HeartConstants.MaxValue(type);
                     if (value > max)
                     {
-                _hint.text = XinText.L(XinText.StatName(type) + " 最多 " + max + "。");
+                _hint.text = XinText.L(XinText.StatName(type) + " 至多 " + max + "。");
                         return;
                     }
                     bool repeat = false;

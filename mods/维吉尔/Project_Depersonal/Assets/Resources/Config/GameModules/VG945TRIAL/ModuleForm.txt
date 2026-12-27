@@ -1,0 +1,84 @@
+{
+  "Module": {
+    "__type": "ModuleConfig,Assembly-CSharp",
+    "value": {
+      "EditionKey": 0,
+      "ShowOrder": 998,
+      "IsLock": false,
+      "IsGuide": false,
+      "ModuleKey": "VG945TRIAL",
+      "Type": 1,
+      "IntroduceConfig": {
+        "Localization_Name": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "生死局 · 拼点试战",
+          "Characteristic": null
+        },
+        "Localization_Des": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "独立练习战。维吉里乌斯助战，试验技能对拼与血幕。不会解锁伙伴。",
+          "Characteristic": null
+        },
+        "ModuleCover": null,
+        "ModuleCoverReference": {
+          "ReferenceType": 1009,
+          "Key": "vg945_arena"
+        },
+        "Audio": {
+          "AudioRes": null,
+          "AudioReference": {
+            "ReferenceType": 1,
+            "Key": null
+          },
+          "Volume": 1,
+          "FadeTime": 1
+        },
+        "Year": 0,
+        "Freedom": 2,
+        "Duration": 1,
+        "PrefabRoleId": 0,
+        "ItemList": {
+          "Type": 0,
+          "Names": [],
+          "Ids": []
+        },
+        "BeforeStartConfig": null
+      },
+      "Stages": [
+        {
+          "Name": "VG945TRIAL",
+          "Rooms": [
+            {
+              "IsBornRoom": true,
+              "ModuleKey": "VG945TRIAL",
+              "DataKey": "VG945LOBBY",
+              "ActiveBranchId": 0
+            }
+          ]
+        }
+      ],
+      "Map": {
+        "BigMapKey": null,
+        "MapKeys": []
+      },
+      "MeshMap": {
+        "Configs": []
+      },
+      "Shop": [],
+      "PersonDialog": {
+        "PersonDialogs": []
+      },
+      "TeamLimit": 3
+    }
+  },
+  "ModuleRecord": {
+    "__type": "RecordSignConfig,Assembly-CSharp",
+    "value": {
+      "ChaptRecordConfigs": [],
+      "ChaptClueConfigs": [],
+      "ModuleKey": "VG945TRIAL"
+    }
+  }
+}

@@ -73,11 +73,11 @@ def regular(n,boss=False):
                             'Inflict 2 @97264016 on the first clash win.'))
     rules.append(at('攻击前',f'抽到偏好武器时，本段伤害+{pct}%，否则本段伤害-{pct}%。',
                     f'This hit deals +{pct}% damage with a preferred weapon, otherwise -{pct}%.'))
+    if special:
+        # 四段共有的额外效果独立于武器和基础段，逐段说明只列本段的额外收益。
+        rules.extend([at('命中时','每段额外施加1层@97264016。','Each hit inflicts 1 additional @97264016.'),
+                      at('命中时','每段额外获得1层@97264010。','Each hit grants 1 additional @97264010.')])
     for roman,effects in zip(('I','II','III','IV'),segments[tier]):
-        if special:
-            # 额外命中效果与基础段分开结算，不能合并触发次数。
-            effects=(at('命中时','额外施加1层@97264016。','Inflict 1 additional @97264016.'),
-                     at('命中时','额外获得1层@97264010。','Gain 1 additional @97264010.'),*effects)
         rules.append(stage(roman,*effects))
     return lines(*rules)
 
@@ -95,8 +95,8 @@ def furioso(rank,boss):
         None if boss else pair('每回合至多装备1次。','Equip up to 1 copy per turn.'),
         None if boss else at('指令的印记','本技能造成的伤害+10%。','This skill deals +10% damage.'),
         at('回合开始时','与全体目标各进行1次斗殴对抗。','Make 1 Brawl clash against each target.') if boss else None,
-        at('使用前',f'理智值大于0且未陷入精神衰竭或崩溃时，消耗{cost}点理智值，获得{rank}层@97264018（对抗时获得{rank}颗奖励骰，每段伤害骰点数+{rank}）。',
-           f'If SAN is above 0 and not in Mental Exhaustion or Collapse, spend {cost} SAN to gain {rank} @97264018 (gain {rank} bonus {"die" if rank==1 else "dice"} in clashes and add {rank} to each hit’s damage roll).'),
+        at('使用前',f'理智值大于0且未陷入精神衰弱或精神枯竭时，消耗{cost}点理智值，获得{rank}层@97264018（对抗时获得{rank}颗奖励骰，每段伤害骰点数+{rank}）。',
+           f'If SAN is above 0 and you are neither Weakened nor Exhausted, spend {cost} SAN to gain {rank} @97264018 (gain {rank} bonus {"die" if rank==1 else "dice"} in clashes and add {rank} to each hit’s damage roll).'),
         at('对抗时',f'成功区间+{rank*10}，每20层@{karma}使加成减少{rank}点（至多减少{rank*5}点）。',
            f'Success range +{rank*10}. Every 20 @{karma} reduces this bonus by {rank} (up to {rank*5}).'),
         at('对抗时',f'目标的闪避类对抗成功区间-{penalty}。',f'Target’s Evade clash success range -{penalty}.') if boss else None,
@@ -119,7 +119,7 @@ def counter(boss):
         pair(f'<color=#E8B450>斗殴反击｜{hits}段</color>',f'<color=#E8B450>Brawl Counter | {hits} hits</color>'),
         at('装备时','每个反击槽使最终受到的伤害-5%，单次伤害不低于10点时改为每槽-10%（可叠加）。',
            'Final damage taken -5% per equipped slot, or -10% per slot against hits of 10 damage or more (stackable).'),
-        at('下令战斗时','每个反击槽获得1层@97264005。','Gain 1 @97264005 per counter slot.'),
+        at('回合开始时','每个反击槽使自身获得1层@97264005。','Gain 1 @97264005 per equipped counter slot.'),
         at('受到攻击时','每槽可反击1次。无法对抗的必中攻击不消耗反击次数。',
            'Each slot grants 1 counter. Unclashable guaranteed hits do not consume a counter.'),
         at('对抗时','以斗殴代替闪避。','Use Brawl instead of Evade.'),

@@ -1,0 +1,39 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 887414,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "vg945.Trait.887414.Localization_Name",
+        "SheetKey": "",
+        "InputText": "血泪",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "vg945.Trait.887414.Localization_Des",
+        "SheetKey": "",
+        "InputText": "<color=#55D8EF>[使用时]</color> 消耗相当于生命值上限3%的[[buff:97264030]]<color=#8CD6EB>鲜血屏障</color>。不足时以生命值补足差额（生命值不低于1点）。\n<color=#A8E96D>[命中时]</color> 恢复相当于目标实际损失生命值10%的生命值。",
+        "Characteristic": null
+      },
+      "BuffsLink": [
+        97264030
+      ],
+      "Terms": [],
+      "CreateEvent": {
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "Inherent": [],
+        "Triggers": []
+      },
+      "WakeEvent": null
+    }
+  }
+}

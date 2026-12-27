@@ -10,8 +10,8 @@ namespace XinEditor
 {
     public sealed class HeartVisualSettings
     {
-        public float X = 0.05f;
-        public float Y = 0.05f;
+        public float X = 0f;
+        public float Y = 0f;
         public float ScaleX = 0.30f;
         public float ScaleY = 0.30f;
 
@@ -72,8 +72,8 @@ namespace XinEditor
         private HeartVisualSettings Read(string section)
         {
             return new HeartVisualSettings {
-                X = _file.Bind(section, "X", 0.05f, "相对特效原始挂点(0,0)的水平位置").Value,
-                Y = _file.Bind(section, "Y", 0.05f, "相对特效原始挂点(0,0)的垂直位置").Value,
+                X = _file.Bind(section, "X", 0f, "相对特效原始挂点(0,0)的水平位置").Value,
+                Y = _file.Bind(section, "Y", 0f, "相对特效原始挂点(0,0)的垂直位置").Value,
                 ScaleX = _file.Bind(section, "ScaleX", 0.30f, "宽度缩放").Value,
                 ScaleY = _file.Bind(section, "ScaleY", 0.30f, "高度缩放").Value
             };
@@ -93,8 +93,8 @@ namespace XinEditor
             if (!HeartVisualSettings.Valid(value)) throw new ArgumentException("特效参数无效");
             if (_file == null) throw new InvalidOperationException("外观配置未加载");
             string section = "role_" + roleKey;
-            _file.Bind(section, "X", 0.05f, "相对特效原始挂点(0,0)的水平位置").Value = value.X;
-            _file.Bind(section, "Y", 0.05f, "相对特效原始挂点(0,0)的垂直位置").Value = value.Y;
+            _file.Bind(section, "X", 0f, "相对特效原始挂点(0,0)的水平位置").Value = value.X;
+            _file.Bind(section, "Y", 0f, "相对特效原始挂点(0,0)的垂直位置").Value = value.Y;
             _file.Bind(section, "ScaleX", 0.30f, "宽度缩放").Value = value.ScaleX;
             _file.Bind(section, "ScaleY", 0.30f, "高度缩放").Value = value.ScaleY;
             _file.Save();

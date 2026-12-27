@@ -110,15 +110,11 @@ namespace CustomBattleBg
 
         internal const string TraitName = "Domain";
         internal const string TraitDes =
-            "Materialize a battle domain of your own.\n\n" +
-            "Auto-expands when the trait is awake (on entering battle): switches the battle background " +
-            "and plays your custom battle BGM.\n" +
-            "When asleep, it does not auto-play at battle start; mounted actions still work.\n" +
-            "You can edit the domain during interlude whether the trait is awake or asleep.\n" +
-            "You can also re-expand it in battle with the skill \"Domain Expansion\".\n\n" +
-            "The background and BGM are restored when the battle ends.";
-        internal const string TraitWake = "Auto-expand at battle start";
-        internal const string TraitSleepy = "No auto-play at battle start; mounted actions still work";
+            "<color=#55D8EF>[Battle Start]</color> If awake, switch to your chosen background and music. If several Domains trigger, only the slowest investigator expands theirs.\n" +
+            "Edit your Domain during interludes. Awake or asleep, you can use Domain Expansion repeatedly in battle.\n" +
+            "<color=#BFA4EB>[Battle End]</color> Restore the original background and music.";
+        internal const string TraitWake = "Expand your Domain automatically at battle start.";
+        internal const string TraitSleepy = "Expand your Domain manually only.";
 
         internal const string SkillName = "Domain Expansion";
         internal const string SkillDes =

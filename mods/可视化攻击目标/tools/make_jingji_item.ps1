@@ -82,7 +82,7 @@ $v.ItemDes.InputText = "荆棘缠于刃上，旧日的记忆再不放手。"
 $v.ItemName.TarKey = ""
 $v.ItemDes.TarKey = ""
 $v.ItemEffectDes.TarKey = ""
-$v.ItemEffectDes.InputText = "斗殴命中后触发<color=#F4A07F>【三段刺击】</color>，以隐藏敏捷检定决定叠加<color=#F4A07F>【荆棘】</color>。`n装备：敏捷+5、斗殴+5、速度+20。见<color=#F4A07F>【持握·荆棘】</color>。"
+$v.ItemEffectDes.InputText = "<color=#55D8EF>[装备时]</color> 敏捷+5、斗殴+5、速度+20。持握效果见<color=#F4A07F>【持握·荆棘】</color>。`n<color=#A8E96D>[命中时]</color> 斗殴命中后发动<color=#F4A07F>【三段刺击】</color>。敏捷检定成功时，施加<color=#F4A07F>【荆棘】</color>。"
 
 # ---- 图标（导入 PNG 时用的 key）----
 $v.IconPath = "UI/Textures/Icon/Item/icon_item_moli_fushoujian"

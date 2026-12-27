@@ -28,6 +28,9 @@ namespace BusCombat
             return amount;
         }
 
+        internal static int ClashBonus(BattleRole role) =>
+            Bonus(role, EDiceValueType.Skill, (int)EExploreSkill.Combat, true);
+
         private static int Bonus(BattleRole role, EDiceValueType type, int id, bool clash)
         {
             int amount = SharedBonus(role, type, id, clash, StatusSet.Standard);

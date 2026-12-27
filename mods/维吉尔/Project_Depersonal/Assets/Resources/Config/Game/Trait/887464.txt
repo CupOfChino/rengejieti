@@ -1,0 +1,39 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 887464,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "vg945.Trait.887464.Localization_Name",
+        "SheetKey": "",
+        "InputText": "皇帝的军势",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "vg945.Trait.887464.Localization_Des",
+        "SheetKey": "",
+        "InputText": "<color=#A8E96D>[拼点胜利]</color> 对拼点目标施加3层[[buff:887436]]<color=#F49250>攻击害虫【蜚蠊】</color>。\n<color=#A8E96D>[命中时]</color> 每段额外施加1层[[buff:887436]]<color=#F49250>攻击害虫【蜚蠊】</color>。",
+        "Characteristic": null
+      },
+      "BuffsLink": [
+        887436
+      ],
+      "Terms": [],
+      "CreateEvent": {
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "Inherent": [],
+        "Triggers": []
+      },
+      "WakeEvent": null
+    }
+  }
+}

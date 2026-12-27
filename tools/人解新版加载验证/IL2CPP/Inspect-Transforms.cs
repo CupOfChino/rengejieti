@@ -1,4 +1,4 @@
-// .NET 8。只读已知的热更或 4.0.1 安装基线与本机业务产物。始终用 #78 的原始日志核对 22 对目标。
+// .NET 8。只读已核验的热更或 Steam 安装基线与本机业务产物。始终用 #78 的原始日志核对 22 对目标。
 // 不运行任何原游戏方法，不执行转换后的指令。默认只读，离线生成另外由 Build-Transforms.ps1 启用。
 using System;
 using System.Collections;
@@ -69,7 +69,7 @@ internal static partial class InspectTransforms
     sealed class LocalInputs : AssemblyLoadContext
     {
         // 负值表示安装基线，避免和热更编号冲突。
-        internal const int Steam401 = -401;
+        internal const int Steam401 = -401, Steam402 = -402;
         internal readonly int Version;
         readonly Dictionary<string,string> paths = new(StringComparer.OrdinalIgnoreCase);
         readonly string sdk = Path.GetDirectoryName(typeof(object).Assembly.Location);
@@ -98,12 +98,17 @@ internal static partial class InspectTransforms
                 "9B152D8A85AF6BE516EB5E10E1BFFD136405CEE50212B900DBCCBA05138F3A28" => 270,
                 "CA282C94977AA4BEE8B922FA9A095C53520A911E0EC66E18AECDF994DAD655BF" => 292,
                 "CC8C91208DAA1EA19BD3CCB9C5B532DFA7869CEFA2A2C23149DDB867AD885ECA" => 369,
+                "304C89809455D80F88113802AF2AC424043C4869C35009055509B22E5BCEAE32" => 391,
+                "0AFF9BCBA33B17F3D315FB43957149B9561AA516A2F8C77C5452090CCEB3326F" => 400,
+                "57643E9B08C9F3BECCE3B38C6A40706797393BEAD84C4559A1E5019D012662F4" => 510,
+                "9649E6DF409A1859918DE3C8913CB107EA2D80ACAB2B5C4700B1DEB5F488781D" => 526,
                 "41152DEC7284983953061D33709A5AA36DF831ED441CC12ECBB9E41B7DCF412E" => Steam401,
-                _ => throw new InvalidDataException("不是核对过的 #78、#88、#103、#144、#149、#154、#270、#292、#369 或 4.0.1 安装基线，停止复核")
+                "4021EA47EFB12B1AB92BC3C56730B9D48C1D1B014904B40AB7958CCF2C4A2D5D" => Steam402,
+                _ => throw new InvalidDataException("不是核对过的 #78、#88、#103、#144、#149、#154、#270、#292、#369、#391、#400、#510、#526 或 4.0.1 / 4.0.2 安装基线，停止复核")
             };
-            void Verify(string name, string hash78, string hash88, string hash103, string hash144, string hash149, string hash154, string hash270, string hash292, string hash369, string hash401)
+            void Verify(string name, string hash78, string hash88, string hash103, string hash144, string hash149, string hash154, string hash270, string hash292, string hash369, string hash391, string hash400, string hash401, string hash402, string hash510, string hash526)
             {
-                if (Hash(name) != (Version switch { 78 => hash78, 88 => hash88, 103 => hash103, 144 => hash144, 149 => hash149, 154 => hash154, 270 => hash270, 292 => hash292, 369 => hash369, Steam401 => hash401, _ => throw new InvalidDataException() }))
+                if (Hash(name) != (Version switch { 78 => hash78, 88 => hash88, 103 => hash103, 144 => hash144, 149 => hash149, 154 => hash154, 270 => hash270, 292 => hash292, 369 => hash369, 391 => hash391, 400 => hash400, Steam401 => hash401, Steam402 => hash402, 510 => hash510, 526 => hash526, _ => throw new InvalidDataException() }))
                     throw new InvalidDataException($"#{Version} 引用不符，拒绝混用 {name}");
             }
             Verify("Assembly-CSharp", "2AE31DF884947F3CE8E26E7C5E724FEED6F9AD02D69609173209602DE5EA43DE",
@@ -115,7 +120,12 @@ internal static partial class InspectTransforms
                 "5FD7DDA811B4AE0041BA14E800E7925A011D49D8530406EA42DBB794FE664C49",
                 "FAB805CCC604A6DB59D1C7BDA7E6C898120DA74ADF712CD1503C48166B1A8C3F",
                 "2A44084FF213AB14E43D73B248FF526A19C5A98F4965A4237CBE8996BA7A830A",
-                "8FBF6044E7D5B0DB333B1B5238FD658DB9D4109362917790C0F69981F1CD710B");
+                "90686D4B3FF3FE804F1EEB275DF6DCE274270206DA20530F159F0C8EBA022FF3",
+                "6199B744D965681782F2AD3B26A97A1393F74AD207EF1115CFD62C3DCE29C048",
+                "8FBF6044E7D5B0DB333B1B5238FD658DB9D4109362917790C0F69981F1CD710B",
+                "C9690D1513D16C078EE16D6BE4AF8B306DA2683CE190A6F7A21FE406A06AFB3D",
+                "ED735E5B90A069EB590ABF2F486781542DE960866A3FDCFE57816B86746F40DD",
+                "D1841C4A1CE1E413DE906F7C6F080D5661E20FF259CB3BAABE6EFD3A46DCF0C0");
             Verify("Project.Data.Runtime", "ADDE1CFFCF970E4A58BCFEE95C40D44347114089F9E138335AD3EA1ABEDB12D2",
                 "EE2337D4552B156927A23C1C1D12CAC1EC0BB46D205036A17E1A8EED67A9DB68",
                 "D075AD1E3F9356084A6774427E9AD2621E3476860C7138680B73A9738E3045A8",
@@ -125,7 +135,12 @@ internal static partial class InspectTransforms
                 "45584BF7F1E6D39D780B5D3891849E4944E842998D60A11647D2C555746BCD1F",
                 "45584BF7F1E6D39D780B5D3891849E4944E842998D60A11647D2C555746BCD1F",
                 "45584BF7F1E6D39D780B5D3891849E4944E842998D60A11647D2C555746BCD1F",
-                "B3BC2AE20CBD0735D3BDCB481BB0F7AA24DE2EAC1EA078ADC86885F341D9F988");
+                "45584BF7F1E6D39D780B5D3891849E4944E842998D60A11647D2C555746BCD1F",
+                "35C65822E92DF7CC1B031F24AA492C4BB18D97A2ED755293ABBFE8F7C264348E",
+                "B3BC2AE20CBD0735D3BDCB481BB0F7AA24DE2EAC1EA078ADC86885F341D9F988",
+                "9640331C734145F938D467DAF297907CB3EE99AA34FB6C5E0A3B698A3946EB41",
+                "35C65822E92DF7CC1B031F24AA492C4BB18D97A2ED755293ABBFE8F7C264348E",
+                "35C65822E92DF7CC1B031F24AA492C4BB18D97A2ED755293ABBFE8F7C264348E");
             Verify("Project.ES3.Generated", "A47D32DC463137921FB78B14B10557026720EF4DF45415B9F40D9EF08FE29679",
                 "3B2496D3881C5299707959C901501887D8D68F48B5FA78B202AD330581221237",
                 "DB9636A2E81B360F169EDFB30908B346CDA1DD8BA5FA3F81B88D6C6C83A077C8",
@@ -135,14 +150,21 @@ internal static partial class InspectTransforms
                 "34603744DCDBDFC7417F8F9DB4908CD3CD7D60D0DDA7BF733C786828F6D30D7B",
                 "2F523146387E1C34484CEB3F691AAA2A3588BAC1A8298E459AF2BD5093B4FAE7",
                 "4F47DF3DDE12B3BB3C667A036B1988F07CBB1113077BFD5EEA8DD3AC1B455AA4",
-                "99C3E087563AD352461867A8B3156470329FFA3FA797311FF5673994DE9DF0AF");
+                "E6EEA34BC6B550CED903E393EB6F84F7C0A7E79966ABF36E27B6B4A0C010DCF0",
+                "9C7025424129E77632014E2CAB51A4CEDD54275F24BB27BB21DC9A3B9B9899D8",
+                "99C3E087563AD352461867A8B3156470329FFA3FA797311FF5673994DE9DF0AF",
+                "DA8F3A2EFD819FF97E30947C88BFDBA4208C59D2A4DEFBDD069D0EAB42C9A800",
+                "231C3A1A02D0967DB8128F040AD9916ECBF23CB51220D158BCFE5848D2B0AD25",
+                "AA35F85120EF41C56B868F4F8A66611EE9F77E7510007386417005F20490BCDE");
             if (Hash("RTSLTypeModel") != "649B835E5F6AA7993A0C0820E4B23E5D905D26BE854B664E2D958D1BDD9FE6F0")
                 throw new InvalidDataException($"#{Version} RTSLTypeModel 不符");
-            if (Version is 270 or 292 or 369)
+            if (Version is 270 or 292 or 369 or 391 or 400 or 510 or 526)
             {
                 foreach (var name in new[] { "Project.ModPatcher.Runtime", "Mono.Cecil" })
                     Add(name, Path.Combine(args[2], name + ".dll.bytes"));
-                if (Hash("Project.ModPatcher.Runtime") != (Version == 369
+                if (Hash("Project.ModPatcher.Runtime") != (Version is 400 or 510 or 526
+                        ? "D5D0F938102FDAA6FA9E7D0723FB6BC70661E1C3074109FE7061D4F01337B128"
+                        : Version is 369 or 391
                         ? "CB9E3AEAA310EF3D16C97CE8961CE8B93D5E7BE58567E45781DDD698F70FF5C1"
                         : "77889971B9C1A1AF9DFD097F6FD63F23871FBCED2D0CCCEAB798095D93D38DA0") ||
                     Hash("Mono.Cecil") != "C07648367D29E366B89588AA743CF7606F00EBADDCD4717A449B0D9CE3EC3385")
@@ -209,24 +231,31 @@ internal static partial class InspectTransforms
             // 保留 #78 日志的原名，按当前库中精确重载的异步状态机定位回合与结算。
             Checks = Known.Select(c => c.Target switch
             {
+                Damage when context.Version is 510 or 526 => c with { Target = "CoreHelper+<CalculationDamage>d__485" },
+                Hp when context.Version is 510 or 526 => c with { Target = "RoleData+<_ChangeAttr>d__296" },
+                Damage when context.Version is 391 or 400 or LocalInputs.Steam402 => c with { Target = "CoreHelper+<CalculationDamage>d__483" },
                 Damage when context.Version == 369 => c with { Target = Damage369 },
-                Hp when context.Version == 369 => c with { Target = Hp369 },
-                Clash when context.Version == 369 => c with { Target = "BattleActiveBehaviorData+<DiceShowAndTriggerEffectProcess>d__120" },
-                "BattleActiveBehaviorData+<RunAfterTargetResolution>d__107" when context.Version == 369 =>
+                Hp when context.Version is 400 or LocalInputs.Steam402 => c with { Target = "RoleData+<_ChangeAttr>d__295" },
+                Clash when context.Version is 400 or 510 or 526 or LocalInputs.Steam402 => c with { Target = "BattleActiveBehaviorData+<DiceShowAndTriggerEffectProcess>d__123" },
+                "BattleActiveBehaviorData+<RunAfterTargetResolution>d__107" when context.Version is 400 or 510 or 526 or LocalInputs.Steam402 =>
+                    c with { Target = "BattleActiveBehaviorData+<RunAfterTargetResolution>d__111" },
+                Hp when context.Version is 369 or 391 => c with { Target = Hp369 },
+                Clash when context.Version is 369 or 391 => c with { Target = "BattleActiveBehaviorData+<DiceShowAndTriggerEffectProcess>d__120" },
+                "BattleActiveBehaviorData+<RunAfterTargetResolution>d__107" when context.Version is 369 or 391 =>
                     c with { Target = "BattleActiveBehaviorData+<RunAfterTargetResolution>d__108" },
                 Damage when context.Version == 292 => c with { Target = Damage292 },
                 Hp when context.Version == 292 => c with { Target = Hp292 },
                 Damage when context.Version is 154 or 270 => c with { Target = Damage154 },
                 Damage when context.Version is 88 or 103 or 144 or 149 or LocalInputs.Steam401 => c with { Target = Damage88 },
                 Hp when context.Version is 103 or 144 or 149 or 154 or 270 or LocalInputs.Steam401 => c with { Target = Hp103 },
-                _ when context.Version is 292 or 369 && c.Class == "NextRoundBuffs+ShowPending" =>
+                _ when context.Version is 292 or 369 or 391 or 400 or 510 or 526 or LocalInputs.Steam402 && c.Class == "NextRoundBuffs+ShowPending" =>
                     c with { Target = AsyncState("HUDElement", "ShowRoleBuff", game.GetType("Game.BattleRole", true)) },
-                _ when context.Version is 154 or 270 or 292 or 369 && c.Class == "NextRoundBuffs+RoundStart" =>
+                _ when context.Version is 154 or 270 or 292 or 369 or 391 or 400 or 510 or 526 or LocalInputs.Steam402 && c.Class == "NextRoundBuffs+RoundStart" =>
                     c with { Target = AsyncState("Game.BattleFightContent", "ServerEnterPhase", game.GetType("Game.EFightPhase", true)) },
                 _ => c
             }).ToArray();
             // 结算生成和展示独立于 #78 的历史日志，跟随当前版本的两个异步状态机。
-            if (context.Version is 154 or 270 or 292 or 369)
+            if (context.Version is 154 or 270 or 292 or 369 or 391 or 400 or 510 or 526 or LocalInputs.Steam402)
             {
                 Checks = Checks.Append(new Check(Bus, "SettlementMythicals",
                     AsyncState("UIModuleClearPanel", "RenderDetailedInformation", typeof(bool))))

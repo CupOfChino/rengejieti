@@ -118,7 +118,7 @@ namespace AttackTargetVisualizer
             private static void Prefix(HallWorld __instance) => CheckLibrary(__instance);
         }
 
-        [HarmonyPatch(typeof(RoleGrowthHelper), nameof(RoleGrowthHelper.BuildRole))]
+        [HarmonyPatch(typeof(RoleGrowthHelper), nameof(RoleGrowthHelper.BuildRole), new[] { typeof(RoleLibraryData) })]
         internal static class RebuildRole
         {
             // 原版会把成长中取得的特质直接写入副本，绕过 AddTrait。

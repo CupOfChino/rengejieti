@@ -6,7 +6,8 @@ param(
     [Parameter(Mandatory)][string]$Work,
     [Parameter(Mandatory)][string]$Bridge,
     # 传入时在 Work 内生成经过校验的八个同名 .assets，和代码一起部署到测试目录的 BusLocal。
-    [switch]$EmbedAssets
+    [switch]$EmbedAssets,
+    [switch]$WithVergil945
 )
 $ErrorActionPreference='Stop'
 $repo=(Get-Item -LiteralPath $PSScriptRoot).Parent.Parent.Parent.FullName
@@ -29,6 +30,7 @@ $modules=[ordered]@{
     'boss战 瓦伦希娜'='ValennaBattle'
     '里恩'='RienPartner'
 }
+if($WithVergil945){$modules['维吉尔']='Vergil945'}
 if([Reflection.AssemblyName]::GetAssemblyName($Bridge).Name -cne 'BusCombat.GameEvents'){
     throw "Bridge 须为游戏侧 BusCombat.GameEvents.dll，当前为 $Bridge"
 }
@@ -68,6 +70,17 @@ foreach($file in Get-ChildItem -LiteralPath $apiRoot -File -Filter '*.dll'){
 
 function Get-GameplaySourceSet([string]$mod){
     $id=$modules[$mod]
+    if($id -eq 'Vergil945'){
+        # 新模组直接面向游戏侧接口，无旧版 DLL、转换阶段或 BepInEx 编译依据。
+        $stage="$repo/mods/$mod/src"
+        $sources=@((Get-Item "$repo/tools/CurrentGame.cs").FullName)
+        $sources+=@(Get-ChildItem -LiteralPath $stage -File -Filter '*.cs' | Sort-Object Name | ForEach-Object FullName)
+        $sources+=@(& "$repo/tools/shared/GuideShin.ps1" | ForEach-Object FullName)
+        $defines=[Collections.Generic.List[string]]::new()
+        $defines.Add('-define:DEP_CURRENT')
+        $defines.Add('-define:BUS_GUIDE_SHIN')
+        return [pscustomobject]@{Id=$id;Stage=$stage;Defines=$defines;Sources=$sources;Dependencies=@('巴士战斗框架')}
+    }
     $job="$repo/mods/$mod/temp/可直接删除/正式版接口检查"
     $proof=Get-Content -LiteralPath "$job/编译依据.json" -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable
     if($proof.Mod -cne $mod -or !$proof.Binary){throw "$mod 缺少有效的编译依据"}
@@ -170,6 +183,9 @@ function Open-GameplayAsset($id,$asset){
     if($id -eq 'BusCombat' -and $asset.Name -ceq 'BusCombat.localization.json'){
         return [IO.File]::OpenRead("$repo/mods/巴士战斗框架/resource/status/localization.json")
     }
+    if($id -eq 'CustomBattleBg' -and $asset.Name -ceq 'CustomBattleBg.Status.localization.json'){
+        return [IO.File]::OpenRead("$repo/mods/自定义播放战斗背景和BGM/resource/status/localization.json")
+    }
     # 正式版从当前工程打包终局，旧插件只提供资源名和其他未改动的原料。
     if($id -eq 'ValennaBattle'){
         $folder="$repo/mods/boss战 瓦伦希娜"
@@ -210,6 +226,7 @@ function Copy-GameplayAssets($module,[string]$original,[string]$outFile){
             }) + @(Get-RienShowAssets (Join-Path (Split-Path $outFile) 'rien-film'))
         }
         if($id -eq 'BusCombat' -and 'BusCombat.localization.json' -cnotin $assets.Name){throw '框架缺少公共状态词库入口'}
+        if($id -eq 'CustomBattleBg' -and 'CustomBattleBg.Status.localization.json' -cnotin $assets.Name){throw '自定义背景缺少旧状态词库入口'}
         if($module.MainModule.Resources.Count){throw "待写入的程序集已包含资源 $outFile"}
         if($id -eq 'RienPartner' -and 'Rien.ItemKeys.json' -notin $assets.Name){throw '里恩缺少道具索引'}
         $pack=[IO.Path]::ChangeExtension($outFile,'.assets')
@@ -288,7 +305,7 @@ try{
         foreach($dependency in $plan.Dependencies){
             if(!$plans.Contains($dependency)){throw "$mod 引用了不存在或尚未编译的前置 $dependency"}
         }
-        if($EmbedAssets -and !(Test-Path -LiteralPath "$repo/mods/$mod/plugins/$id.dll" -PathType Leaf)){throw "$mod 缺少原始资源 DLL"}
+        if($EmbedAssets -and $id -ne 'Vergil945' -and !(Test-Path -LiteralPath "$repo/mods/$mod/plugins/$id.dll" -PathType Leaf)){throw "$mod 缺少原始资源 DLL"}
         $plans[$mod]=$plan
     }
     [void][IO.Directory]::CreateDirectory($Work)
@@ -344,11 +361,17 @@ try{
             foreach($link in $module.MainModule.AssemblyReferences){
                 if($link.Name -match $legacy){throw "$mod 仍依赖旧插件接口 $($link.Name)"}
             }
-            if($EmbedAssets){$assetCount+=(Copy-GameplayAssets $module "$repo/mods/$mod/plugins/$id.dll" $out)}
+            if($EmbedAssets){
+                if($id -eq 'Vergil945'){
+                    # 全部素材走条目相对路径。宿主的空资源包与零嵌入项模组格式相同。
+                    if($module.MainModule.Resources.Count){throw '维吉尔新增了嵌入资源，请核对资源包'}
+                    [IO.File]::WriteAllBytes("$Work/$id.assets",[byte[]]@())
+                }else{$assetCount+=(Copy-GameplayAssets $module "$repo/mods/$mod/plugins/$id.dll" $out)}
+            }
         }finally{$module.Dispose()}
     }
     if($EmbedAssets){Write-Host "$($plans.Count) 个独立素材包已核对 $assetCount 项原始资源"}
-    Write-Host "八个游戏侧程序集已生成至 $Work"
+    Write-Host "$($plans.Count) 个游戏侧程序集已生成至 $Work"
 }finally{
     if($owned){[void]$mutex.ReleaseMutex()}
     $mutex.Dispose()

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>维吉里乌斯 · 九招对照｜生死局</title>
+<style>
+:root{color-scheme:dark;--ink:#f4ece3;--soft:#c2b4ae;--gold:#ffd38a;--red:#ff8479;--ice:#8ed7e5;--line:#50383b;--panel:#201a20;font:15px/1.63 "Microsoft YaHei UI","PingFang SC",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% 0,#41151e,transparent 39rem),#110f13;color:var(--ink)}
+main{max-width:1190px;margin:auto;padding:24px clamp(12px,3vw,36px) 50px}
+a{color:var(--gold);text-underline-offset:4px}h1,h2,h3,p{margin:0}h1{font:700 clamp(25px,4vw,36px)/1.4 "Microsoft YaHei UI",sans-serif;letter-spacing:1px}
+h2{font-size:20px}h3{font-size:16px}small,.dim,footer,summary{color:var(--soft);font-size:13px}
+header,.row,.title,.controls,.switches{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}header{padding-bottom:17px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--gold)}
+nav{display:grid;grid-template-columns:5fr 4fr;gap:16px;margin:18px 0}nav small{display:block;margin-bottom:6px}
+.skills{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:5px}
+button,input,select{color:inherit;font:inherit;accent-color:#ee7367;min-width:0}
+button,select,input[type=number]{background:#261e22;border:1px solid #533f41;border-radius:5px;padding:5px 10px}
+button,select,summary,input[type=checkbox]{cursor:pointer}button:hover,button:focus-visible,button[aria-pressed=true]{border-color:var(--gold);background:#492925;color:var(--gold)}
+.skills button{padding:7px 0;font-size:13px;font-weight:600}
+.skills img{display:block;margin:0 auto 2px;width:43px;height:43px;object-fit:contain}
+.sheet,.settings,.board,details{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:16px 18px;margin-bottom:14px}
+.sheet{padding:0;overflow:hidden}
+.title{padding:18px 20px;min-height:104px;position:relative;background:linear-gradient(115deg,#492927,#251d22 68%);isolation:isolate;overflow:hidden}
+.title.blood{background:linear-gradient(115deg,#681c28,#2f141c 72%)}
+#hero{position:absolute;right:4%;top:1px;width:212px;opacity:.84;z-index:-1}
+.title h2{font-size:clamp(20px,3.3vw,27px)}
+.pair,.test{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pair{gap:0}
+.card{padding:16px 20px 19px;border-top:3px solid var(--ice);background:linear-gradient(#21313780,transparent 180px)}
+.card+.card{border-left:1px solid var(--line);border-color:var(--red);border-left-color:var(--line);background:linear-gradient(#422126aa,transparent 180px)}
+.tag{color:var(--ice);font-weight:bold}.gold,strong{color:var(--gold)}.hot{color:var(--red)}.lime{color:#b7d89b}
+.value{font-size:24px;font-weight:750;line-height:1.4;margin:9px 0 2px;font-variant-numeric:tabular-nums;color:var(--gold)}
+.lines p{margin-top:6px}.lines p:first-child{margin-top:12px}.info{font-size:13px;color:var(--soft);line-height:1.65}
+.coins{display:inline-flex;gap:4px;vertical-align:middle}.coin{height:13px;width:13px;display:inline-block;transform:rotate(45deg);border:2px solid currentColor;border-radius:4px;box-shadow:inset 0 0 0 2px #29171b;background:currentColor}
+#coinHeader{justify-content:flex-start;margin-top:10px;gap:10px}#coinHeader img{width:50px;height:50px}#coinHeader strong{font:700 21px Georgia;margin-right:12px}
+#oldDice,#newDice{margin-top:14px;border-top:1px solid var(--line)}#newDice .die{grid-template-columns:24px 39px 1fr auto}
+#stages{padding:13px 20px 18px;border-top:1px solid var(--line);background:#1b171b}
+.die{display:grid;grid-template-columns:27px 55px 1fr;gap:5px;padding:6px 0;border-bottom:1px dotted #392d33}.die:last-child{border:none}.die b{color:var(--gold)}
+.controls{gap:10px 18px;margin-top:12px}.controls label,.switches label{display:flex;gap:6px;align-items:center;font-size:14px}
+input[type=number]{width:69px}input:disabled{opacity:.5}.settings{background:#1b171c}
+.test{margin-top:12px}.test>div{border-left:2px solid #71453d;padding-left:13px}
+select{max-width:100%}.meter{background:#593138;border-radius:6px;margin:10px 0;height:7px;overflow:hidden}.meter div{background:var(--gold);height:100%}
+.note{margin-top:10px;color:var(--soft);font-size:14px}.twrap{overflow:auto}
+table{width:100%;white-space:nowrap;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{text-align:right;padding:8px;border-bottom:1px solid #3c2e31}
+td:first-child,th:first-child{text-align:left}th{color:var(--soft);font-size:13px}tr.chosen{background:#3b2426;color:var(--gold)}
+details p{margin-top:9px}summary{font-weight:600;font-size:15px;color:var(--gold)}
+@media(max-width:820px){nav{grid-template-columns:1fr}.pair,.test{grid-template-columns:1fr}.card+.card{border-left:0}.sheet .card,.settings,.board,details,#stages,.title{padding:14px}.skills button{font-size:12px;overflow-wrap:anywhere;min-width:0}.skills img{width:36px;height:36px}#hero{right:-23px;opacity:.34}.value{font-size:21px}}
+</style>
+<main>
+<header><div><div class="kicker">生死局　/　维吉里乌斯　·　技能设计稿</div><h1>九招对照</h1></div>
+<a href="决胜对拼.html">▶ 体验悬停对比、碎币与出招</a>
+<div class="dim">生死局固定拼点　·　维导助战　·　全队 600 盾<br>左栏供场外对照，右栏为本战规则。<a href="决胜对拼.html#survival">试算血幕</a></div></header>
+<nav aria-label="选择招式"><div><small>常态　·　超高温罗马短剑</small><div class="skills" id="normal" style="--n:5"></div></div><div><small>绽放 E.G.O　·　血之洗礼</small><div class="skills" id="ego" style="--n:4"></div></div></nav>
+<section class="settings">
+<div class="row"><h3>出招前的状态</h3><div class="switches">
+<button data-preset="0">无铺垫</button><button data-preset="1">破甲后 · 6 层</button><button data-preset="2">隔着虫甲</button><button id="reset">重置</button></div></div>
+<div class="controls">
+<label>自身流血<input id="self" type="number" min="0" max="99" value="4"></label>
+<label>目标流血<input id="bleed" type="number" min="0" max="99" value="0"></label>
+<label>目标燃烧<input id="burn" type="number" min="0" max="5" value="0"></label>
+<label><input id="can" type="checkbox" checked>可生成望</label>
+<label>斗殴<input id="skill" type="number" min="0" max="200" value="90"></label>
+<label>其他成功区间<input id="ext" type="number" min="-100" max="100" step="5" value="0"></label>
+</div><p class="note" id="conditions"></p>
+</section>
+<section class="sheet">
+<div id="heading" class="title"><img id="hero" alt=""><div><div class="kicker" id="form"></div><h2 id="name"></h2><div id="short"></div></div></div>
+<div class="note" style="margin:0;padding:9px 20px" id="reason"></div>
+<div class="pair">
+<div class="card"><h2 class="tag">常规战斗　·　斗殴检定</h2><div class="value" id="oldScore"></div><div class="info" id="oldHint"></div><div class="lines" id="old"></div><div id="oldDice"></div></div>
+<div class="card"><h2 class="hot">生死局　·　技能对拼</h2><div class="row" id="coinHeader"></div><div class="value" id="newScore"></div><div class="info" id="newHint"></div><div class="lines" id="new"></div><div id="newDice"></div></div>
+</div>
+<div id="stages"></div>
+</section>
+<section class="board">
+<div class="row"><h2>对拼试算</h2><select aria-label="试拼对手" id="foe"></select></div>
+<div class="controls">
+<label>皇帝拼点威力净降低<input id="down" type="number" min="0" max="30" value="0"></label>
+<button data-penalty="0">原威力</button><button data-penalty="4">降低 4</button><button data-penalty="8">降低 8</button></div>
+<div id="match" aria-live="polite"></div>
+<p class="note">双方预设技能直接使用表内威力。减威档位仅供试算。皇帝每枚正面率固定 50%。这里计算赢下整组对拼的概率，红币与截除币落败后的追击另算。</p>
+</section>
+<section class="board"><h2>九招总览</h2><div class="note">各招独立读取上方状态。常规栏列技能提供的成功区间增量，生死局栏列首轮硬币威力。最右列按心生效、全段命中计算可供虫甲抵扣的燃烧和流血总量。</div>
+<div class="twrap"><table><thead><tr><th>招式</th><th>望</th><th>常规区间</th><th>本战基础</th><th>每枚正面</th><th>全正威力</th><th>正面率</th><th>破甲量</th></tr></thead><tbody id="list"></tbody></table></div></section>
+<details open><summary>生死局的战斗规则</summary>
+<p><strong>只设助战入口</strong>　进入即按技能拼点。维导有 3 个行动槽，第 3 回合选招前绽放。皇帝是唯一敌人，行动槽数等于玩家方实际槽数加 3，不给玩家补槽。常态与绽放技能互斥。</p>
+<p><strong>血幕</strong>　回合开始按每名友方取各来源本轮的最高发放值。助战在场时全队重置为 600 层，伙伴的 60 / 10 层不会覆盖。决胜按实际承伤结算，碎币和保命效果都能救人。<a href="决胜对拼.html#heart">逐段试算「瞄准心脏」</a></p>
+<p><strong>维导的出手</strong>　配对时按右栏拼点，胜方直接进入攻击。未被拦截的攻击也沿用本战威力，不额外做斗殴检定。理智、望、血泪和行动槽每招处理一次。实际目标少于容量时，绽放技能仍按每少 1 人增伤 10%。</p>
+<p><strong>常规战斗</strong>　左栏按 887401～887409 现行技能表展示，保留原本的斗殴检定、伤害骰和 DB。伙伴和联动调查员的手牌、主动绽放及常规血幕不变。</p>
+</details>
+<details><summary>读数和计算约定</summary>
+<p>威力取自本地 9-45。常态每满 6 层目标燃烧与流血，硬币威力 +1，五招上限分别为 +2、+2、+2、+3、+4。绽放后流血不加币值。望每层只加一次硬币威力，伤害仍按每层 +15%。维导与皇帝的预设威力不叠加 DB。普通调查员未预设的攻击保留武器换算规则。</p>
+<p>斗殴决定基础正面率。异常每合计 2 层提供 5 点成功区间，至多 10 点，与其他区间修正合并，每满 5 点修正 5 个百分点，限 0～100%。出招时重新投币，正面增加威力，反面保持当前值。右侧 1d1 等标识表示原始币值。命中词条、增伤和血泪按模组规则。</p>
+<p>每轮投掷所有仍可拼点的硬币，只累加正面。反面下轮仍能投，平手重投。每次分出胜负，输方退出一枚，任一方失去全部拼点硬币即结束。普通币碎裂后移除对应段的起手、动作、特效和命中，后续保留原段号，红币退出拼点后仍可攻击，截除击碎的红币连对应附效一起失去。红币整招落败且首段已被截除时，不把流血递补给下一段。</p>
+<p>胜率逐轮枚举双方正面数，剔除平手后按剩余枚数递推。红币克制在使用时按初始红币数一次锁定。皇帝的盾只减指定目标造成的伤害，未折算进拼点。决胜配对由葬礼迎击「瞄准心脏」，其他组合仅用于比较。试算不推演整场战斗。</p>
+</details>
+<footer>设计依据　<a href="转译草案.md">现行技能与 DB</a>　·　<a href="../../src/Rules.cs">常规战斗公式</a>　·　<a href="../../../../巴士本地wiki/主线战斗9-45%20-%20边狱公司中文维基%20-%20灰机wiki.html">本地 9-45</a>　·　<a href="技能审阅.html">血之洗礼伤害审阅</a></footer>
+</main>
+<script src="生死局拼点.js"></script>
+<script>
+const {moves,foes}=Battle945;
+const alias=['灼热穿刺','灼热切割','追随流向','开拓道路','闭嘴','内出血','望血斩','溺死于血中','葬礼'];
+const oldText=[["斗殴检定｜3段","[对抗时] 目标的燃烧与流血每合计1层，成功区间+10（至多+20）。","[使用时] 目标的燃烧与流血每合计1层，每段伤害骰点数+1（至多+2）。"],
+["斗殴检定｜3段","[对抗时] 目标的燃烧与流血每合计1层，成功区间+10（至多+20）。","[使用时] 目标的燃烧与流血每合计1层，每段伤害骰点数+1（至多+2）。"],
+["斗殴检定｜3段｜攻击容量2","[对抗时] 目标的燃烧与流血每合计1层，成功区间+10（至多+20）。","[使用时] 目标的燃烧与流血每合计1层，每段伤害骰点数+1（至多+2）。"],
+["斗殴检定｜3段｜攻击容量3","[使用前] 未陷入精神衰弱或精神枯竭时，消耗1点理智值，获得1层望。","本技能获得望时，每段伤害骰点数+1，造成的伤害+15%，对抗成功区间+5。","[对抗时] 目标的燃烧与流血每合计1层，成功区间+10（至多+30）。","[使用时] 目标的燃烧与流血每合计1层，每段伤害骰点数+1（至多+3）。","[攻击后] 移除本技能获得的望。"],
+["斗殴检定｜4段｜攻击容量4","[使用前] 未陷入精神衰弱或精神枯竭时，消耗2点理智值，获得2层望。","本技能获得望时，每段伤害骰点数+2，造成的伤害+30%，对抗成功区间+10。","[对抗时] 目标的燃烧与流血每合计1层，成功区间+10（至多+40）。","[使用时] 目标的燃烧与流血每合计1层，每段伤害骰点数+1（至多+4）。","[攻击后] 移除本技能获得的望。"],
+["斗殴检定｜3段｜攻击容量3（至多3人）","[对抗时] 成功区间+15。自身的流血与目标的燃烧、流血每合计1层，成功区间额外+10（至多额外+40）。","[使用时] 实际攻击目标数每比攻击容量少1人，本技能造成的伤害+10%。","[使用时] 自身获得1层流血。","[使用时] 自身与目标的流血每合计1层，本技能对该目标造成的伤害+5%（至多+20%）。","[对抗失败] 仍会命中该目标，造成的伤害-90%。仅首段施加1层流血，不触发其余命中效果。"],
+["斗殴检定｜3段｜攻击容量4（至多4人）","[对抗时] 成功区间+15。自身的流血与目标的燃烧、流血每合计1层，成功区间额外+10（至多额外+40）。","[使用时] 实际攻击目标数每比攻击容量少1人，本技能造成的伤害+10%。","[使用时] 自身获得1层流血。","[使用时] 自身与目标的流血每合计1层，本技能对该目标造成的伤害+5%（至多+20%）。","[对抗失败] 仍会命中该目标，造成的伤害-90%。仅首段施加1层流血，不触发其余命中效果。"],
+["斗殴检定｜3段｜攻击容量5（至多5人）","[使用前] 未陷入精神衰弱或精神枯竭时，消耗2点理智值，获得2层望。","本技能获得2层望时，每段伤害骰点数+2，造成的伤害+30%，对抗成功区间+10。","[对抗时] 成功区间+15。自身的流血与目标的燃烧、流血每合计1层，成功区间额外+10（至多额外+40）。","[使用时] 实际攻击目标数每比攻击容量少1人，本技能造成的伤害+10%。","[使用时] 自身获得2层流血。","[使用时] 自身与目标的流血每合计1层，本技能对该目标造成的伤害+5%（至多+30%）。","[对抗失败] 仍会命中该目标，造成的伤害-90%。仅首段施加1层流血，不触发其余命中效果。","[攻击后] 移除本技能获得的望。"],
+["斗殴检定｜5段｜攻击容量4（至多4人）","[使用前] 未陷入精神衰弱或精神枯竭时，消耗3点理智值，获得3层望。","本技能获得3层望时，每段伤害骰点数+3，造成的伤害+45%，对抗成功区间+15。","[对抗时] 成功区间+15。自身的流血与目标的燃烧、流血每合计1层，成功区间额外+10（至多额外+40）。","[使用时] 实际攻击目标数每比攻击容量少1人，本技能造成的伤害+10%。","[使用时] 自身获得3层流血。","[使用时] 自身与目标的流血每合计1层，本技能对该目标造成的伤害+5%（至多+50%）。","[对抗失败] 仍会命中该目标，造成的伤害-90%。仅首段施加1层流血，不触发其余命中效果。","[攻击后] 移除本技能获得的望。"]];
+const stages=[["1d6  施加1层燃烧。","1d6  施加1层燃烧。","1d6  目标每有1层燃烧，追加1点火焰伤害，随后使其燃烧减少1层。"],
+["1d6  施加1层燃烧。","1d6  施加1层燃烧。","1d6  目标每有1层燃烧，追加1点火焰伤害，随后使其燃烧减少1层。"],
+["1d6  施加1层燃烧。","1d6  施加1层易损。","1d6  目标每有1层燃烧，追加1点火焰伤害，随后使其燃烧减少1层。"],
+["1d6  施加1层燃烧。","1d6  施加1层易损。  下回合获得3层攻击等级提升。","1d6  目标每有1层燃烧，追加1点火焰伤害，随后使其燃烧减少1层。"],
+["1d6  施加1层燃烧。","1d6  施加1层燃烧。  下回合对目标施加3层防御等级降低。","1d6  目标每有1层燃烧，追加1点火焰伤害，随后使其燃烧减少1层。","1d6  目标每有1层燃烧，追加1点火焰伤害，随后使其燃烧减少1层。"],
+["1d6  施加1层燃烧。  施加1层流血。","1d6  施加1层燃烧。  施加1层流血。","1d6  施加1层燃烧。  施加1层流血。  目标的流血不低于3层时，立即触发其流血1次。"],
+["1d6  施加1层燃烧。  施加1层流血。","1d6  施加2层流血。  施加1层易损。","1d6  施加2层流血。  目标的燃烧不低于3层时，每层燃烧追加1点火焰伤害，随后使其燃烧减少1层。"],
+["1d6  施加2层燃烧。  施加2层流血。","1d6  施加2层燃烧。  施加2层流血。  自身与目标的流血每合计3层，施加1层盲血（至多3层）。","1d8  施加2层燃烧。  施加2层流血。"],
+["1d6  施加1层燃烧。  施加1层流血。","1d6  施加1层燃烧。  施加1层流血。","1d8  施加1层燃烧。  施加2层流血。  自身与目标的流血每合计3层，施加1层盲血（至多5层）。","1d10  施加1层燃烧。  施加2层流血。","1d10  施加1层燃烧。  施加2层流血。"]];
+function build(i,input){
+ const x=Battle945.guide(i,input);
+ const old=(x.red?15+Math.min(4,x.stacks)*10:Math.min(2+x.w,x.stacks)*10)+5*x.m;
+ return {...x,old,range:x.base+'～'+x.top};
+}
+function distribution(n,p){
+ let row=[1];
+ for(let i=0;i<n;i++){
+  const prev=row;
+  row=Array.from({length:i+2},(_,j)=>(1-p)*(prev[j]||0)+p*(prev[j-1]||0));
+ }
+ return row;
+}
+function duel(x,foe,down){
+ const [label,b,face,n,green]=foe,boost=x.red?x.n*green:0,base=b+boost-down;
+ const a=Array.from({length:x.n+1},(_,i)=>distribution(i,x.p));
+ const e=Array.from({length:n+1},(_,i)=>distribution(i,.5));
+ const board=a.map(()=>e.map(()=>0));
+ for(let i=1;i<=x.n;i++){
+  board[i][0]=1;
+  for(let j=1;j<=n;j++){
+   let win=0,loss=0;
+   a[i].forEach((pa,na)=>e[j].forEach((pb,nb)=>{
+    const difference=x.base+x.value*na-base-face*nb;
+    if(difference>0)win+=pa*pb;
+    if(difference<0)loss+=pa*pb;
+   }));
+   if(!win&&!loss)throw Error('双方只能平手');
+   board[i][j]=(win*board[i][j-1]+loss*board[i-1][j])/(win+loss);
+  }
+ }
+ return {label,base,top:base+n*face,face,n,boost,green,chance:board[x.n][n]};
+}
+function lines(i,x){
+ const source=x.red?'自身流血、目标燃烧与目标流血':'目标的燃烧与流血';
+ const a=['[拼点时] 基础威力 '+x.base+'，每枚'+(x.red?'不可摧毁':'普通')+'硬币威力 +'+x.face+'，共 '+x.n+' 枚。'];
+ for(const text of oldText[i].slice(1)){
+  if(text.startsWith('[对抗时]')){
+   a.push('[拼点时] '+source+'每合计 2 层，成功区间 +5（至多 +10），只影响正面率。');
+   if(x.limit)a.push('[使用时] 目标的燃烧与流血每合计 6 层，硬币威力 +1（至多 +'+x.limit+'）。');
+  }else if(text.startsWith('本技能获得')){
+   a.push('本技能获得'+x.w+'层望时，硬币威力 +'+x.w+'，造成的伤害 +'+15*x.w+'%。');
+  }else if(text.startsWith('[对抗失败]')){
+   a.push('[拼点失败] 未被截除的红币仍命中该目标，伤害 -90%。仅原第 I 段施加 1 层流血，不触发其他命中效果。');
+  }else if(!text.includes('每段伤害骰点数'))a.push(text);
+ }
+ return a;
+}
+const $=id=>document.getElementById(id);
+const get=id=>Math.min(+$(id).max,Math.max(+$(id).min,Math.trunc(+$(id).value)));
+function read(){return {self:get('self'),bleed:get('bleed'),burn:get('burn'),can:$('can').checked,skill:get('skill'),ext:get('ext')}}
+function words(arr){return arr.map(s=>'<p>'+s.replace(/^\[([^\]]+)\]/,(_,label)=>'<b class="'+(label.includes('失败')?'hot':label.includes('使用')?'gold':'tag')+'">['+label+']</b>')+'</p>').join('')}
+function chips(x){let t=x.red?'不可摧毁':'普通';return '<span class="'+(x.red?'hot':'gold')+' coins" aria-label="'+x.n+' 枚'+t+'硬币">'+'<i class="coin"></i>'.repeat(x.n)+'</span>　'+t+' × '+x.n}
+function percent(v){return v>0&&v<.00005?'小于 0.01%':v<1&&v>.99995?'超过 99.99%':(100*v).toFixed(2)+'%'}
+const reasons=[
+ '以燃烧起手，保留低门槛三段短剑。','同样铺火，第一轮基础威力比穿刺高 1。','持有两点容量，第二段施加易损。',
+ '第一招使用望的常态技能，第二段为下一回合提高攻击等级。','四枚普通币，2 层望的收益逐枚兑现。末两段各消耗燃烧。',
+ '隔着虫甲也能用自身流血提高正面率。第三段可立即触发流血。','不生成望，第二段施加易损，末段利用已有燃烧。',
+ '三段都施加燃烧和流血，第二段施加盲血。单体时保留容量差增伤。','与「溺死于血中」同属三技能。流血和燃烧提高正面率，3 层望提高每枚硬币的威力。'
+];
+let index=8;
+function render(){
+ const input=read(),i=index,x=build(i,input);
+ const fi=+$('foe').value,f=duel(x,foes[fi],get('down'));
+ for(let j=0;j<moves.length;j++)$('s'+j).setAttribute('aria-pressed',String(j===i));
+ $('heading').className='title'+(x.red?' blood':'');
+ $('hero').src='../../resource/vfx/vergilius/poses/'+(x.red?'ego-idle':'idle-01')+'.png';
+ $('form').textContent=(x.red?'血之洗礼':'超高温罗马短剑')+'　/　'+(887401+i);
+ $('name').textContent=x.name;
+ $('short').textContent=x.n+' 段　·　攻击容量 '+x.cap+'　·　'+(x.w?(x.m?'本招获得 '+x.m+' 层望':'本次无法生成 '+x.w+' 层望'):'本招不生成望');
+ $('conditions').textContent='正面率计入 '+x.stacks+' 层。'+(x.red?'绽放后，自身流血与目标燃烧、流血不增加硬币威力。':'目标燃烧与流血合计 '+x.stacks+' 层，硬币威力 +'+x.bonus+'（上限 +'+x.limit+'）。')+' 仅计算出招前已有的层数。';
+ $('reason').textContent=reasons[i];
+ $('oldScore').textContent='对抗成功区间 +'+x.old;
+ $('oldHint').textContent='本招加成　异常与基础 +'+(x.old-5*x.m)+'　望 +'+(5*x.m)+'　｜　合并外部修正后 '+(x.old+input.ext>=0?'+':'')+(x.old+input.ext);
+ $('old').innerHTML=words(oldText[i].slice(1));
+ $('coinHeader').innerHTML='<img alt="" src="../../Project_Depersonal/Assets/Resources/Texture/SkillIcon/vg945_move_'+(i+1)+'.png"><div><h3>'+x.name+'</h3><strong>'+x.base+' +'+x.face+'</strong>'+chips(x)+'</div>';
+ $('newScore').textContent=x.range+'　·　正面 '+Math.round(100*x.p)+'%';
+ $('newHint').textContent='基础 '+x.base+'　｜　每枚正面 +'+x.value+'（原值 '+x.face+'、望 +'+x.m+'、异常 +'+x.bonus+'）';
+ $('new').innerHTML=words(lines(i,x));
+ function dice(on){
+  return stages[i].map((s,j)=>'<div class="die"><b>'+['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ'][j]+'</b><b>'+(on?'1d'+x.face:s.split(' ')[0])+'</b><span>'+s.slice(s.indexOf(' ')+1)+'</span>'+(on?'<b>'+(x.base+x.value*(j+1))+'</b>':'')+'</div>').join('');
+ }
+ $('oldDice').innerHTML=dice(false)+'<p class="note">每段使用原伤害骰和完整 DB。</p>';
+ $('newDice').innerHTML=dice(true)+'<p class="note">每段右侧为全正威力，合计 '+(x.base*x.n+x.value*x.n*(x.n+1)/2)+' 点，未乘伤害加成。反面不增加本段威力，普通币碎裂时跳过整段。</p>';
+ $('stages').innerHTML='<div class="note">命中词条按心加成前列出。心使技能对敌施加的燃烧、流血各 +1 层。全部命中共可抵扣 '+x.peel+' 层防御害虫。'+(x.red?'敌人仅一人时，容量差使本招伤害 +'+10*(x.cap-1)+'%。':'')+'</div>';
+ const special=fi===8&&i!==8?'无法改变拼点目标。实战由葬礼迎击，当前只做假设对比。':f.boost?'对方截除读取本招 '+x.n+' 枚红币，本招期间基础威力 +'+f.boost+'。':fi===9?'指定目标的技能伤害减半，与拼点输赢分开处理。':fi===8?'无法改变拼点目标。葬礼锁定迎击，先让调查员消耗皇帝理智。':'对拼各消耗一个槽，赢家直接进入攻击结算。';
+ $('match').innerHTML='<div class="test"><div><small>'+x.name+'　·　首轮威力</small><div class="value">'+x.range+'</div></div><div><small>'+f.label+'　·　首轮威力</small><div class="value hot">'+f.base+'～'+f.top+'</div></div></div><div class="meter"><div style="width:'+100*f.chance+'%"></div></div><strong>维导整招胜率　'+percent(f.chance)+'</strong>　'+special;
+ $('list').innerHTML=moves.map((m,j)=>{
+  const t=build(j,input);return '<tr class="'+(j===i?'chosen':'')+'"><td>'+alias[j]+'</td><td>'+t.m+'</td><td>+'+t.old+'</td><td>'+t.base+'</td><td>+'+t.value+' × '+t.n+'</td><td>'+t.top+'</td><td>'+Math.round(t.p*100)+'%</td><td>'+t.peel+'</td></tr>'
+ }).join('');
+}
+function preset(i){['self','bleed','burn'].forEach((id,j)=>$(id).value=[[0,0,0],[0,4,2],[4,0,0]][i][j]);render()}
+function pick(i){
+ if(i!==8&&+$('foe').value===8)$('foe').value=0;
+ if(i===8)$('foe').value=8;
+ index=i;render();
+}
+moves.forEach(([name],i)=>{
+ const b=document.createElement('button');b.title=name;b.id='s'+i;
+ b.innerHTML='<img alt="" src="../../Project_Depersonal/Assets/Resources/Texture/SkillIcon/vg945_move_'+(1+i)+'.png">'+alias[i];
+ b.onclick=()=>pick(i);$(i<5?'normal':'ego').appendChild(b);
+});
+foes.forEach(([name],i)=>$('foe').add(new Option(name,i)));
+$('foe').value=8;
+document.querySelectorAll('input,select').forEach(el=>el.oninput=render);
+document.querySelectorAll('input[type=number]').forEach(el=>el.onchange=()=>{el.value=get(el.id);render()});
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>preset(+b.dataset.preset));
+document.querySelectorAll('[data-penalty]').forEach(b=>b.onclick=()=>{$('down').value=b.dataset.penalty;render()});
+$('reset').onclick=()=>{document.querySelectorAll('input').forEach(el=>{el.value=el.defaultValue;el.checked=el.defaultChecked});pick(8)};
+render();
+</script>
+</html>

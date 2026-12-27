@@ -1,7 +1,16 @@
 """原稿只在制作时缩采样一次。构建只核对和分块，不再改动成品像素。"""
 from pathlib import Path
-import io, json, math, struct, sys
+import io, json, math, shutil, struct, sys
 from PIL import Image
+
+SHARED = (9,10,11,12)
+PART_LIMIT = 2*1024**2
+# 与 RienMoves.OfficialKey、pack_official.mjs 一致。只有能用于收尾的段需要完整尾帧。
+FINISH = dict(S1=2,S2=2,S3=3,S4=3,S5=2,S6=3,S7=2,S8=3,S9=3,S10=1)
+
+def play_until(key,move):
+    _,group,number=key.split('-')
+    return move['end'] if int(number)==FINISH[group] else move['join']
 
 # 每个颜色通道就近取 5 的倍数，最多改变 2 级。透明度单独保留，避免光晕出现色带。
 COLOR_TABLE = [5*round(i/5) for i in range(256)]*3 + list(range(256))
@@ -79,11 +88,72 @@ def encode(path, dst, spec, expected):
         if count!=expected:raise ValueError(f'{path.name} 帧数 {count} != {expected}')
     return count
 
-def films(source):
+def films(source,partial=False):
     sequence=json.loads((source/'sequence.json').read_text('utf-8-sig'))
     for i,clip in enumerate(sequence):
+        # 完整构建只带共用换手、换面和准备。制作目录仍可单独烘焙旧工程任一分镜。
+        if not partial and i not in SHARED:continue
         yield clip['filename'],layout(i,clip),clip['count']+clip.get('inkFrames',0)
     yield 'ready-mask.frames',layout(12,sequence[12],True),133
+
+def official_files(source):
+    """检查 pack_official.mjs 的共享图层索引。每块按实际引用区间去重，允许不同帧引用同一 PNG。"""
+    expected={f'{i}.bin' for i in SHARED}|{'999.bin'}
+    if {p.name for p in source.glob('*.bin')}!=expected:
+        raise ValueError('演出目录应只保留 9 至 12 号共用分镜及官方音轨 999.bin')
+    folder=source/'官方图层'
+    index=folder/'official-index.part'
+    doc=json.loads(index.read_text('utf-8-sig'))
+    moves,sheets=doc['moves'],doc['sheets']
+    names={f'{form}-S{w}-{n}' for form in (1347,1348) for w in range(1,11)
+           for n in ((1,) if w==10 else (1,2,3))}
+    if doc['version']!=1 or moves.keys()!=names or not 0<index.stat().st_size<=PART_LIMIT:
+        raise ValueError(f'{index} 需要两个阶段各 28 段官方攻击')
+    if not names<=json.loads((source/'999.bin').read_text('utf-8-sig')).keys():
+        raise ValueError('官方音轨缺少攻击段')
+    blocks=[folder/f'official-{i}.part' for i in range(doc['parts'])]
+    if not blocks or set(folder.glob('*.part'))!={index,*blocks}:
+        raise ValueError(f'{folder} 分块编号不连续或存在多余分块')
+    used={e['id'] for m in moves.values() for e in m['art']+m['layers']}
+    if sheets.keys()!=used:
+        raise ValueError(f'官方贴图与动作引用不一致 {used ^ sheets.keys()}')
+    # 每个共享图层取覆盖全部引用所需的最长前缀。原片本身按右开区间采样。
+    original,required={},{}
+    for key,move in moves.items():
+        stop=play_until(key,move)
+        for e in move['layers']:
+            name=e['id']
+            duration=min(move['end'],e['end'])-e['t']
+            reachable=min(stop,e['end'])-e['t']
+            original[name]=max(original.get(name,0),math.ceil(30*duration-1e-5)-1)
+            required[name]=max(required.get(name,0),math.floor(30*(reachable+2e-6)))
+    for name,limit in original.items():
+        count=min(limit,required[name])
+        if count<=0 or len(sheets[name])!=count:
+            raise ValueError(f'官方图层 {name} 应保留 {count} 帧，实际 {len(sheets[name])} 帧')
+    spans=[set() for _ in blocks]
+    for sheet,frames in sheets.items():
+        if not any(frames):raise ValueError(f'空图层 {sheet}')
+        for row in frames:
+            if row==[]:continue
+            part,pos,size,x,y,w,h=row
+            if not 0<=part<len(blocks) or min(w,h)<=0 or size<45:
+                raise ValueError(f'无效图层位置 {sheet} {row}')
+            spans[part].add((pos,size,w,h))
+    for path,entries in zip(blocks,spans):
+        length=path.stat().st_size
+        if not 0<length<=PART_LIMIT:raise ValueError(f'{path} 空块或超过 2 MiB')
+        with path.open('rb') as f:
+            for pos,size,w,h in sorted(entries):
+                if f.tell()!=pos or pos+size>length:
+                    raise ValueError(f'{path} 图层区间不连续或越界 {pos}+{size}')
+                if f.read(24)!=b'\x89PNG\r\n\x1a\n\0\0\0\rIHDR'+struct.pack('>II',w,h):
+                    raise ValueError(f'{path} 图层尺寸不符 {pos}')
+                f.seek(pos+size-12)
+                if f.read(12)!=b'\0\0\0\0IEND\xaeB`\x82':
+                    raise ValueError(f'{path} 图层结束位置错误 {pos}')
+            if f.tell()!=length:raise ValueError(f'{path} 存在未引用字节')
+    return doc,[index,*blocks]
 
 def verify(path,spec,count):
     width,height,layers,px,py=spec
@@ -105,7 +175,7 @@ def verify(path,spec,count):
             assert f.read(12)==b'\0\0\0\0IEND\xaeB`\x82',(path,i)
         assert f.tell()==f.seek(0,2),path
 
-def split_large(path,dest,limit=2*1024**2):
+def split_large(path,dest,limit=PART_LIMIT):
     """工坊按资源名一次读入整项。让每个资源只容纳若干完整帧，主文件保留随机访问索引。"""
     if path.stat().st_size<=limit:return
     part=0
@@ -132,9 +202,10 @@ def split_large(path,dest,limit=2*1024**2):
 def collect(source,dest,partial=False):
     if not partial and (source/'ready-open.frames').exists():
         raise ValueError('两种形态共用 ready-mask.frames，请将旧的 ready-open.frames 移出演出目录')
+    files=[] if partial else official_files(source)[1]
     dest.mkdir(exist_ok=False)
     total=0
-    for name,spec,count in films(source):
+    for name,spec,count in films(source,partial):
         path=source/name
         if partial and not path.is_file(): continue
         with path.open('rb') as f: packed=f.read(4)==b'RIF2'
@@ -145,8 +216,11 @@ def collect(source,dest,partial=False):
         verify(path,spec,count)
         if not partial:split_large(path,dest)
         total+=count
+    # 构建入口从输出目录根收集 *.part，999.bin 等小资源直接取演出根目录。
+    for path in files:shutil.copyfile(path,dest/path.name)
     return total
 
 if __name__=='__main__':
     source=Path(sys.argv[2]) if len(sys.argv)>2 else Path(__file__).resolve().parents[1]/'resource/战斗/演出'
-    print("高清分镜核对",collect(source,Path(sys.argv[1]),len(sys.argv)>2),"帧")
+    print("制作分镜核对" if len(sys.argv)>2 else "官方图层核对通过，共用分镜",
+          collect(source,Path(sys.argv[1]),len(sys.argv)>2),"帧")

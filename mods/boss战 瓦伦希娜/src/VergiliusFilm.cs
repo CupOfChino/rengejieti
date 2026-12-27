@@ -23,7 +23,8 @@ namespace ValennaBattle
         private static string Root => Path.Combine(Resource,"vergilius");
         private static JObject _materials;
         private static BattleRole _guide;
-        private static SpriteRenderer _heart;
+        private static GuideShin _heart;
+        private static SpriteRenderer _actionBody;
         private static int _reaction;
         private static bool _playing;
         private static int _generation;
@@ -70,8 +71,8 @@ namespace ValennaBattle
         internal static void Clear()
         {
             GuideInspector.Clear();
-            if(_heart!=null)Object.Destroy(_heart.gameObject);
-            _heart=null; _guide=null; _materials=null; _reaction++;
+            _heart?.Dispose();
+            _heart=null; _actionBody=null; _guide=null; _materials=null; _reaction++;
             foreach(var s in Bank.Values)if(s!=null){Object.Destroy(s.texture);Object.Destroy(s);}
             Bank.Clear();
             Scenes.Clear();
@@ -89,23 +90,13 @@ namespace ValennaBattle
             if(!BattleHelper.IsInBattle || _guide.IsDeath){Clear();return;}
             // 增援登记和模型就绪可能跨帧。保留战斗角色，待模型就绪后再绑定点击区。
             var body=_guide.Model?.SpriteRender;
-            if(body==null){GuideInspector.Clear();return;}
+            if(body==null){_heart?.Dispose();GuideInspector.Clear();return;}
             GuideInspector.Track(_guide,body,_playing);
             if(!_playing)body.flipX=false;
             if(BattleStatus.Layers(_guide,VergiliusRules.Heart)<=0)
-            {if(_heart!=null)_heart.enabled=false;return;}
-            try
-            {
-                if(_heart==null)_heart=Renderer(body,"VergiliusHeart",body.transform);
-                _heart.enabled=true;
-                int frame=1+(int)(Time.time*18)%20;
-                _heart.sprite=Get("glow/xin_glow_"+frame.ToString("D2"));
-                _heart.sortingOrder=body.sortingOrder-2;
-                _heart.transform.localPosition=Vector3.up*.47f;
-                _heart.transform.localScale=Vector3.one*1.42f/Mathf.Max(_heart.sprite.rect.width,_heart.sprite.rect.height);
-                _heart.color=new Color(1,1,1,.86f);
-            }
-            catch(Exception ex){ValennaPlugin.Instance.Warn("向导心图层 "+ex.Message);Clear();}
+            {_heart?.Dispose();_heart=null;return;}
+            // 分镜临时关闭原身体。使用当前向导图层的可见性和排序，挂点仍跟随角色脚底。
+            (_heart??=new GuideShin()).Tick(_guide.Model,_playing && _actionBody!=null ? _actionBody : body);
         }
         private static int _guardFrame=-1;
         internal static void Guard(BattleRole role)
@@ -304,6 +295,7 @@ namespace ValennaBattle
                     string action=(string)poses["action"];
                     int cue=0;
                     _playing=true;
+                    _actionBody=bodyLayer;
                     body.enabled=false;
                     float landing=(float)board["targetSteps"].Last["at"];
                     for(float t=0; valid() && source.IsCurrent;)
@@ -383,6 +375,7 @@ namespace ValennaBattle
             finally
             {
                 _playing=false;
+                _actionBody=null;
                 if(body!=null)body.enabled=true;
                 foreach(var x in group)x.Restore();
                 if(source!=null && source.IsCurrent)

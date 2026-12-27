@@ -1,0 +1,40 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 887461,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "vg945.Trait.887461.Localization_Name",
+        "SheetKey": "",
+        "InputText": "皇帝理智系统：杀了我",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "vg945.Trait.887461.Localization_Des",
+        "SheetKey": "",
+        "InputText": "硬币正面率固定为50%。\n<color=#55D8EF>[战斗开始时]</color> 将理智值设为60。进入第二阶段时再次重置为60。\n<color=#55D8EF>[回合开始时]</color> 理智值不高于50点时，获得8层[[buff:97264022]]<color=#EE827B>拼点威力降低</color>和3层[[buff:97264009]]<color=#EE827B>威力降低</color>。理智值不高于25点时，改为10层和5层。\n<color=#A8E96D>[拼点胜利]</color> 若对手为调查员，失去5点理智值，本技能对其造成的伤害-40%。\n<color=#EE827B>[拼点失败]</color> 根据交锋次数失去理智值（至少3点）。\n<color=#55D8EF>[回合结束时]</color> 若理智值为0，下回合结束时恢复至60点。",
+        "Characteristic": null
+      },
+      "BuffsLink": [
+        97264022,
+        97264009
+      ],
+      "Terms": [],
+      "CreateEvent": {
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "Inherent": [],
+        "Triggers": []
+      },
+      "WakeEvent": null
+    }
+  }
+}

@@ -83,12 +83,13 @@ namespace XinEditor
 
         /// <summary>心的三条规则 + 风味，自定义心拼描述时复用。</summary>
         internal const string ShinRules =
-            "At the start of each round, try to spend 1 SP to sustain Shin.\n" +
-            "Removed when SP enters Weakness or Collapse; restoring 5 SP when removed.\n" +
-            "Removed at the end of battle.\n\n" +
-            "<i>A manifestation of the power of the mind.</i>";
-
-        internal const string ShinBuffDes = "Damage +2, Speed +20, damage taken -1\n" + ShinRules;
+            "<color=#55D8EF>[Turn Start]</color> Spend 1 SP to sustain Shin.\n" +
+            "<color=#EE827B>[Weakness or Collapse]</color> Lose Shin and recover 5 SP.\n" +
+            "<color=#BFA4EB>[Battle End]</color> Lose Shin and recover 5 SP.\n" +
+            "<color=#EE827B>[On Death]</color> Lose Shin without recovering SP.\n" +
+            "\n" +
+            "<color=#B48559><i>A manifestation of the power of the mind.</i></color>";
+        internal const string ShinBuffDes = "Damage +2, Speed +20, damage taken -1.\n" + ShinRules;
 
         internal const string SpeedBuffName = "Shin: Initiative";
         internal const string SpeedBuffDes = "Speed +50 this round (to seize the initiative).";
@@ -98,24 +99,25 @@ namespace XinEditor
 
         internal const string ActivateSkillName = "Activate Shin";
         internal const string ActivateSkillDes =
-            "Re-ignite a dormant Shin.\n\n" +
-            "Speed +50 this round (initiative); after the action, spend 5 SP to gain Shin and 4 Armor " +
-            "(removed at the start of the next round).\n\n" +
-            "Unusable while you already have Shin, or while your SP is in Weakness or Collapse.";
+            "Unavailable while Shin is active or during Weakness or Collapse.\n" +
+            "<color=#55D8EF>[On Use]</color> Speed +50 this turn.\n" +
+            "<color=#55D8EF>[Action End]</color> Spend 5 SP to gain Shin and 4 <color=#AAC4D2>Armor</color>. This Armor lasts until the start of the next turn.\n" +
+            "\n" +
+            "<color=#B48559><i>Rekindle a dormant Shin.</i></color>";
 
-        internal const string EditVacatTitle = "Edit this investigator's Shin buff";
+        internal const string EditVacatTitle = "Edit Shin";
         internal const string EditVacatDes =
-            "Adjust that investigator's own Shin buff: name suffix, speed, and up to three extra bonuses.";
-        internal const string EditVacatEffect = "Open the Shin buff editor";
+            "Set the name suffix and Speed for this investigator's Shin. Choose up to 4 stat bonuses and 2 additional effects.";
+        internal const string EditVacatEffect = "Open the Shin editor";
 
         internal const string AddVacatTitle = "Add Shin";
         internal const string AddVacatDes =
-            "Give this investigator the Shin trait. The trait comes first - only then can they have a Shin buff of their own.";
+            "Grant this investigator the Shin trait to unlock their personal Shin editor.";
         internal const string AddVacatEffect = "Gain the Shin trait";
 
         internal const string RemoveVacatTitle = "Remove Shin";
         internal const string RemoveVacatDes =
-            "Remove this investigator's Shin trait and Shin buff; their own custom Shin is deleted as well.";
+            "Remove this investigator's Shin trait and buff, and delete their custom Shin settings.";
         internal const string RemoveVacatEffect = "Remove the Shin buff and trait";
 
         internal static string StatName(HeartStatType type)
@@ -402,7 +404,7 @@ namespace XinEditor
               "Restored the default values (Damage +2, Speed +20, damage taken -1). The name is untouched; hit Save to apply." },
             { "已填回默认心的数值（伤害+2、速度+20、减伤1），附加效果已清空。名字不动，点保存才生效。",
               "Restored the default values (Damage +2, Speed +20, damage taken -1) and cleared the extra effects. The name is untouched; hit Save to apply." },
-            { "心效果（可选，最多两条；填了会在保存时提示）",
+            { "附加效果（可选，至多2条，保存时会提示确认）",
               "Shin effects (optional, up to two; a warning appears when filled)" },
             { "本效果建议谨慎搭配，出错可能导致战斗无法进行，建议完成后找一场战斗测试一下",
               "Use these effects with care. A bad combination may prevent the battle from continuing; test it in a battle after saving." },
@@ -429,7 +431,7 @@ namespace XinEditor
             "心（", "Shin (",
             "）——", ") - ",
             " 要填一个大于 0 的数；不想加就把左边改回「不选」。", " must be greater than 0; set it back to None to skip.",
-            " 最多 ", " max ",
+            " 至多 ", " max ",
             "可填 0 ~ ", "0 ~ ",
             "已保存：", "Saved: ",
             "\n改动在下一场战斗生效。", "\nChanges apply from the next battle.",
@@ -438,11 +440,11 @@ namespace XinEditor
             "（还有 ", "(",
             " 颗没显示）", " more hidden)",
             "」的「心」buff 已移除。", "'s Shin buff has been removed.",
-            "」获得了【心】特质。", " gained the Shin trait.",
-            "」已经有【心】特质了。", " already has the Shin trait.",
-            "」还没有【心】特质，先用「添加「心」」。", " has no Shin trait yet; use \"Add Shin\" first.",
-            "」没有【心】特质，不用移除。", " has no Shin trait.",
-            "添加【心】特质失败，看日志。", "Failed to add the Shin trait - check the log.",
+            "」获得了「心」特质。", " gained the Shin trait.",
+            "」已经有「心」特质了。", " already has the Shin trait.",
+            "」还没有「心」特质，请先添加「心」。", " has no Shin trait yet; use \"Add Shin\" first.",
+            "」没有「心」特质，不用移除。", " has no Shin trait.",
+            "添加「心」特质失败，看日志。", "Failed to add the Shin trait - check the log.",
             "移除「心」失败，看日志。", "Failed to remove Shin - check the log.",
             "。", ".",
         };

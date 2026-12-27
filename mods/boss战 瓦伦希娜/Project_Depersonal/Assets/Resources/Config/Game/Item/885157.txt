@@ -20,7 +20,7 @@
       "ItemEffectDes": {
         "TarKey": "valenna.Item.885157.ItemEffectDes",
         "SheetKey": "",
-        "InputText": "每层充能使所有检定的成功区间+1（至多30层）。\n充能耗尽时转为[[buff:885160]]<color=#E77167>不完善的预知眼·过热</color>。\n过热时闪避检定获得1颗惩罚骰。每回合开始时积累10层充能，达到30层时恢复。\n<color=#55D8EF>[装备时]</color> 保留普通闪避。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索中均恢复10层充能。\n<color=#79CAD7>[对抗时]</color> 若[[buff:885159]]<color=#8CD6EB>不完善的预知眼</color>未过热，获得1层[[buff:885158]]<color=#77D1DC>瞬间的预知</color>。\n<color=#EE827B>[对抗失败]</color> 移除全部[[buff:885158]]<color=#77D1DC>瞬间的预知</color>。\n<color=#EE827B>[受到攻击时]</color> 失去5层充能。\n<color=#79CAD7>[辅助闪避]</color> 消耗5层充能，获得1颗奖励骰。消耗前充能不低于10层时，改为获得2颗。\n同一次攻击中，闪避成功后保留辅助闪避的奖励骰，失败后可在下一段重新发动。\n<color=#A8E96D>[闪避成功时]</color> 恢复1点理智值。\n<color=#A8E96D>[命中时]</color> [[buff:97264003]]引爆<color=#FFA15E>震颤</color>1次（每回合至多1次）。",
+        "InputText": "每层充能使所有检定的成功区间+1（至多30层）。\n充能耗尽时转为[[buff:885160]]<color=#E77167>不完善的预知眼·过热</color>。\n过热时闪避检定获得1颗惩罚骰。每回合开始时积累10层充能，达到30层时恢复。\n<color=#55D8EF>[装备时]</color> 保留普通闪避。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索中均恢复10层充能。\n<color=#79CAD7>[对抗时]</color> 若[[buff:885159]]<color=#8CD6EB>不完善的预知眼</color>未过热，获得1层[[buff:885158]]<color=#77D1DC>瞬间的预知</color>。\n<color=#EE827B>[对抗失败]</color> 移除全部[[buff:885158]]<color=#77D1DC>瞬间的预知</color>。\n<color=#EE827B>[受到攻击时]</color> 失去5层充能。\n<color=#79CAD7>[检定时]</color> 辅助闪避消耗5层充能，获得1颗奖励骰。消耗前充能不低于10层时，改为获得2颗。\n同次攻击中，闪避成功可保留奖励骰，失败后可再次发动辅助闪避。\n<color=#A8E96D>[闪避成功时]</color> 恢复1点理智值。\n<color=#A8E96D>[命中时]</color> [[buff:97264003]]引爆<color=#FFA15E>震颤</color>1次（每回合至多1次）。",
         "Characteristic": null
       },
       "IconPathReference": {
@@ -73,7 +73,7 @@
         "OverrideDesc": {
           "TarKey": "valenna.Item.885157.EquipmentConfigData.OverrideDesc",
           "SheetKey": "",
-          "InputText": "每层充能使所有检定的成功区间+1（至多30层）。\n充能耗尽时转为[[buff:885160]]<color=#E77167>不完善的预知眼·过热</color>。\n过热时闪避检定获得1颗惩罚骰。每回合开始时积累10层充能，达到30层时恢复。\n<color=#55D8EF>[装备时]</color> 保留普通闪避。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索中均恢复10层充能。\n<color=#79CAD7>[对抗时]</color> 若[[buff:885159]]<color=#8CD6EB>不完善的预知眼</color>未过热，获得1层[[buff:885158]]<color=#77D1DC>瞬间的预知</color>。\n<color=#EE827B>[对抗失败]</color> 移除全部[[buff:885158]]<color=#77D1DC>瞬间的预知</color>。\n<color=#EE827B>[受到攻击时]</color> 失去5层充能。\n<color=#79CAD7>[辅助闪避]</color> 消耗5层充能，获得1颗奖励骰。消耗前充能不低于10层时，改为获得2颗。\n同一次攻击中，闪避成功后保留辅助闪避的奖励骰，失败后可在下一段重新发动。\n<color=#A8E96D>[闪避成功时]</color> 恢复1点理智值。\n<color=#A8E96D>[命中时]</color> [[buff:97264003]]引爆<color=#FFA15E>震颤</color>1次（每回合至多1次）。",
+          "InputText": "每层充能使所有检定的成功区间+1（至多30层）。\n充能耗尽时转为[[buff:885160]]<color=#E77167>不完善的预知眼·过热</color>。\n过热时闪避检定获得1颗惩罚骰。每回合开始时积累10层充能，达到30层时恢复。\n<color=#55D8EF>[装备时]</color> 保留普通闪避。\n<color=#55D8EF>[回合开始时]</color> 战斗与探索中均恢复10层充能。\n<color=#79CAD7>[对抗时]</color> 若[[buff:885159]]<color=#8CD6EB>不完善的预知眼</color>未过热，获得1层[[buff:885158]]<color=#77D1DC>瞬间的预知</color>。\n<color=#EE827B>[对抗失败]</color> 移除全部[[buff:885158]]<color=#77D1DC>瞬间的预知</color>。\n<color=#EE827B>[受到攻击时]</color> 失去5层充能。\n<color=#79CAD7>[检定时]</color> 辅助闪避消耗5层充能，获得1颗奖励骰。消耗前充能不低于10层时，改为获得2颗。\n同次攻击中，闪避成功可保留奖励骰，失败后可再次发动辅助闪避。\n<color=#A8E96D>[闪避成功时]</color> 恢复1点理智值。\n<color=#A8E96D>[命中时]</color> [[buff:97264003]]引爆<color=#FFA15E>震颤</color>1次（每回合至多1次）。",
           "Characteristic": null
         },
         "Arrts": [],

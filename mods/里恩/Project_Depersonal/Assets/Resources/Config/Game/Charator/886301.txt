@@ -30,13 +30,13 @@
         {
           "TarKey": "rien.partner.roof.886301.pull",
           "SheetKey": "",
-          "InputText": "拆火｜单攻点选亮框行动槽 → 自己接招，阻止里恩完成指令。",
+          "InputText": "拆火｜速度高于里恩且未被指定为指令对象时，可替队友接招，阻止里恩完成指令。",
           "Characteristic": null
         },
         {
           "TarKey": "rien.partner.roof.886301.auto",
           "SheetKey": "",
-          "InputText": "点里恩 → 从左往右拆火。须快过里恩，同槽快者优先。",
+          "InputText": "点击里恩即可拆火。使用单体攻击时，也可直接点选亮框行动槽。",
           "Characteristic": null
         }
       ],

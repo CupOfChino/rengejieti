@@ -10,6 +10,8 @@ $wrap=[IO.File]::ReadAllText("$root/src/RuleWrapping.cs")
 $valenna=if($Items){"$Items/3845388588"}else{"$root/../boss战 瓦伦希娜"}
 $words=Get-Content -LiteralPath "$valenna/resource/localization.json" -Raw | ConvertFrom-Json -AsHashtable
 $skill=$words['valenna.lucio.BattleSkill.885302.Description']
+$elephant=$words['valenna.BattleSkill.885128.Description'].zh
+if(!$elephant){throw '缺少解象正文'}
 $buff=$words['valenna.lucio.Buff.885334.Description']
 if(!$skill.zh -or !$skill.en -or !$buff.zh){throw '缺少纵斩或逐渐完备的教材正文'}
 $mock=@'
@@ -190,7 +192,66 @@ public static class CheckInline {
         BusInlineRules.StyleTip(label,true);
         Check(label,row+" 先写来源",expected,footer);
     }
-    public static int Run(string skill,string buff,string english,string order){
+    static void CheckSlot(string skill) {
+        var label=new GameObject("Text_NameContent").AddComponent<Text>();
+        label.text=skill;
+        BusInlineRules.StyleTip(label,false);
+        var rules=label.GetComponent<BusInlineRules>();
+        // 解象的三枚加成图标在整招说明里只出现一次。独立核对段号及各段内的效果顺序。
+        const string expected="97264010,97264003,97264010,104,97264001,"+
+            "stage_I,885137,104,97264001,104,stage_II,885137,104,97264001,104,"+
+            "stage_III,885137,104,97264001,97264002,stage_IV,97264003,97264003";
+        Check(label,"解象原始图标",expected,"");
+        var images=Images(label);
+        string body=label.text, wrapped=body.Replace("震颤引爆","震颤引\n爆");
+        Expect(body!=wrapped,"缺少原版标点换行复现位置");
+        float oldX=images[2].rectTransform.anchoredPosition.x;
+        string ids=Source+"\n<color=#9A9486><i>ID: 885128</i></color>";
+        foreach(var footer in new[]{"",Source,ids,ids.Replace("瓦伦希娜","瓦伦\n希娜"),Source,""}){
+            label.text=wrapped+footer;
+            rules.Invoke("LateUpdate");
+            rules.Invoke("LateUpdate");
+            Check(label,"解象滚动框与来源切换",expected,footer);
+            Expect(label.text==wrapped+footer && rules.enabled && images.SequenceEqual(Images(label)),"原版换行被写回或图标重建");
+        }
+        Expect(images[2].rectTransform.anchoredPosition.x>oldX,"未跟随原版新顶点");
+        label.rectTransform.pivot=new Vector2(0.5f,1f);
+        label.rectTransform.size=new Vector2(300,1400);
+        label.text=body.Replace("加速弹","加速\n弹")+ids;
+        rules.Invoke("OnRectTransformDimensionsChange");
+        rules.Invoke("LateUpdate");
+        Check(label,"解象改变宽度重新换行",expected,ids);
+        Expect(label.text.Contains("加速\n弹") && images[2].rectTransform.anchorMax.y==1f,"正文换行或轴心不匹配");
+        rules.enabled=false;
+        Expect(label.text==skill+ids && Images(label).Length==0,"关闭时还原未断行原文");
+        BusInlineRules.StyleTip(label,false);
+        Check(label,"F3 开启时重开",expected,ids);
+        label.text=wrapped.Replace("1d4","2d4")+ids;
+        rules.Invoke("LateUpdate");
+        Expect(!rules.enabled && Images(label).Length==0,"换技能误用旧图");
+        label.text=skill;
+        BusInlineRules.StyleTip(label,false);
+        label.text=body.Replace("\n","")+Source;
+        rules.Invoke("LateUpdate");
+        Expect(!rules.enabled && Images(label).Length==0,"忽略了原文段落删除");
+        label.text=skill;
+        BusInlineRules.StyleTip(label,false);
+        label.text=wrapped+Source+"\n<color=#9A9486><i>正文补充</i></color>";
+        rules.Invoke("LateUpdate");
+        Expect(!rules.enabled,"普通第二行被当作 ID");
+
+        var pending=ResManager.Pending=new TaskCompletionSource<Sprite>();
+        label.text="震颤引爆。[[buff:781]]测试";
+        BusInlineRules.StyleTip(label,true);
+        label.text=label.text.Replace("震颤引爆","震颤引\n爆")+ids;
+        rules.Invoke("LateUpdate");
+        pending.SetResult(new Sprite{name="781"});
+        rules.Invoke("LateUpdate");
+        Check(label,"原版断行期间载图完成","781",ids);
+        ResManager.Pending=null;
+    }
+    public static int Run(string skill,string buff,string english,string order,string elephant){
+        CheckSlot(elephant);
         CheckRow("里恩","屋顶指令 886350",order,"886153,886154");
         var label=new GameObject("Tooltip").AddComponent<Text>();
         label.text=skill;
@@ -303,8 +364,8 @@ $wrap=$wrap.Substring($wrap.IndexOf('namespace BusCombat',[StringComparison]::Or
 Add-Type -TypeDefinition (@($mock,$rules,$wrap,$checks) -join [Environment]::NewLine)
 $rien=if($Items){"$Items/3856165907"}else{"$root/../里恩"}
 $order=(Get-Content -LiteralPath "$rien/resource/屋顶/战斗文本.json" -Raw|ConvertFrom-Json -AsHashtable)['roof.886350.desc'][0]
-$count=[CheckInline]::Run([string]$skill.zh,[string]$buff.zh,[string]$skill.en,[string]$order)
-"行内图标离线检查通过 $count 项，指令【终端】I 2 枚，纵斩 8 枚，逐渐完备的教材 2 枚"
+$count=[CheckInline]::Run([string]$skill.zh,[string]$buff.zh,[string]$skill.en,[string]$order,[string]$elephant)
+"行内图标离线检查通过 $count 项，解象 23 枚，指令【终端】I 2 枚，纵斩 8 枚，逐渐完备的教材 2 枚"
 if($Catalog -or $Items){
     $params=@('-3.11','-B','-X','utf8',"$PSScriptRoot/check_inline_catalog.py",'--emit')
     if($Items){$params+=@('--items',$Items)}
@@ -314,5 +375,5 @@ if($Catalog -or $Items){
     $cases=ConvertFrom-Json -InputObject $json -NoEnumerate
     if(!$cases.Count){throw '未找到行内图标用例'}
     foreach($case in $cases){[CheckInline]::CheckRow($case[0],$case[1],$case[2],$case[3])}
-    "两模组 $($cases.Count) 段文字的初显、追加来源和关闭重开离线检查通过"
+    "公共状态与角色文案共 $($cases.Count) 段文字的初显、追加来源和关闭重开离线检查通过"
 }

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>血之洗礼 · 三人伤害对照</title>
+<style>
+:root{color-scheme:dark;--red:#fe8782;--sand:#efc983;--quiet:#c4b6b6;--edge:#48363a;--paper:#1c181c;font:15px/1.6 "Microsoft YaHei UI",sans-serif;color:#f5ece1}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 75% 460px at 7% 0,#391819,transparent),#110f12}
+main{width:min(1210px,95%);margin:auto;padding:22px 0 48px}
+a,summary{color:var(--sand);cursor:pointer;text-decoration:none}
+a:hover{text-decoration:underline}
+nav,header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{font-size:13px;letter-spacing:1px;color:var(--sand);border-bottom:1px solid var(--edge);padding-bottom:13px}
+h1,h2,p{margin:0}h1{font:30px/1.5 "STZhongsong","Songti SC",serif;letter-spacing:1px}
+h2{font-size:17px;color:var(--sand);margin-bottom:8px;font-weight:500}
+header{padding:18px 0}
+small,.detail,header p,aside p,footer{color:var(--quiet);font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 321px;align-items:start;gap:16px}
+section,aside>div,details{border:1px solid var(--edge);background:var(--paper);border-radius:7px;padding:17px 20px}
+aside{display:grid;gap:13px}
+button,select{cursor:pointer;font:inherit;color:inherit;background:#2a2024;border:1px solid #60474b;border-radius:5px;padding:5px 10px}
+button[aria-pressed=true],button:hover,select:focus{color:var(--sand);border-color:var(--sand)}
+select{font-size:14px}#hp{width:94px;background:#2a2024;color:var(--sand);font-size:14px;border:1px solid #60474b;border-radius:4px;padding:6px 7px}
+#heatStats{color:#f5cf97;margin:8px 0;border-left:2px solid #b4614d;padding-left:8px}label{font-size:14px}input{accent-color:#e06a65}
+.labels,.line{display:grid;grid-template-columns:167px 1fr 65px 65px 70px;align-items:center;text-align:right;gap:6px;font-variant-numeric:tabular-nums}
+.labels{color:var(--quiet);font-size:12px;margin:10px 0}
+.labels span:first-child,.line strong{text-align:left}
+.line{padding:9px 0;border-top:1px solid #392c31}
+.line strong{font-size:14px;font-weight:500}
+.line small{display:block;font-size:11px}
+.line b{color:var(--tone);font-size:18px}
+.track{height:11px;border-radius:2px;display:flex;overflow:hidden;background:#34282c}
+.track i{background:var(--tone)}
+.track i+i{background:repeating-linear-gradient(120deg,var(--tone),var(--tone) 2px,transparent 2px,transparent 4px);opacity:.7}
+#bars{margin-bottom:10px}
+.vg{--tone:var(--red)}.prior{--tone:#bca9aa}.val{--tone:#eac47c}.rien{--tone:#afbcef}
+.vg{background:linear-gradient(90deg,#492526,transparent);padding-left:6px}
+aside .row{margin:7px 0}aside label{display:block}
+#crowd{color:#f6ce90;font-size:14px;margin-top:10px;padding-top:9px;border-top:1px solid var(--edge)}
+#numbers{margin-top:12px;border-top:1px solid var(--edge);padding-top:9px}
+#numbers b{color:var(--red)}
+details{margin-top:12px}details p{margin:9px 0 4px;font-size:14px}
+footer{margin-top:12px}
+@media(max-width:980px){.grid{display:flex;flex-direction:column}.grid>*{width:100%}aside{grid-template-columns:1fr 1fr}}
+@media(max-width:690px){section,aside>div,details{padding:12px}.labels,.line{grid-template-columns:minmax(0,1fr) 49px 49px 57px;gap:4px;font-size:13px}.line b{font-size:15px}.line strong{font-size:13px}.labels span:nth-child(2){display:none}.track{grid-area:2/1/3/5;height:5px}aside{grid-template-columns:1fr}h1{font-size:24px}}
+</style>
+<main>
+<nav><span>生死局　／　血之洗礼　·　数值审阅</span><a href="技能审阅.html">返回四招与状态 ↗</a></nav>
+<header><div><h1>血之洗礼 · 每名目标的伤害</h1><p>假定全段命中，目标无甲、无减伤且存活。比较一次出手，数值为期望生命损失。</p></div>
+<div class="row"><button type="button" id="light" aria-pressed="false">少量铺垫</button><button type="button" id="full" aria-pressed="true">增益成型</button></div></header>
+<div class="grid">
+<section>
+<div class="row"><h2>单体伤害对照</h2><label><input id="prior" type="checkbox" checked> 与加强前对照</label></div>
+<div class="labels"><span>招式</span><span>实色为直伤，斜纹为追加</span><span>直伤</span><span>追加</span><span>合计</span></div>
+<div id="bars"></div>
+<p class="detail">追加包含本招引起的震颤引爆、盲血乘积、额外流血与高温装置。未计自然跳伤、后续控制、回血和沉沦的理智损失。先算合计再四舍五入。</p>
+<div id="numbers" class="detail" aria-live="polite"></div>
+</section>
+<aside>
+<div>
+<h2>试算条件</h2>
+<label><input id="half" type="checkbox"> 目标全程处在半血及以下</label>
+<label><input id="roll" type="checkbox" checked> 计入呼吸法暴击，镰刀始终暴击</label>
+<label><input id="mang" type="checkbox" checked> 维导能获得望</label>
+<label><input id="heart" type="checkbox" checked> 维导的心生效</label>
+<label><input id="armor" type="checkbox"> 虫甲挡下维导新增的流血与燃烧</label>
+<label class="row">维导已有流血<select id="own"></select></label>
+<label class="row">目标已有流血<select id="blood"></select></label>
+<label class="row">目标已有燃烧<select id="burn"></select></label>
+<label class="row">目标生命上限<input id="hp" type="number" min="1" max="2147483647" value="1000"></label>
+<label><input type="checkbox" id="sword" checked> 短剑转化溢出的燃烧</label>
+<p id="heatStats"></p>
+<label class="row">维导攻击范围内敌人数<select id="count"></select></label>
+<p class="detail">维导按范围内人数与容量中的较小值选取目标，使用时锁定。表中是每人所受伤害，假定各人初始状态相同。另两人的对照始终按单敌。</p>
+<p id="crowd"></p>
+</div>
+<div><h2>攻击容量与实际人数</h2>
+<p id="weight"></p>
+<h2 style="margin-top:12px">心生效时每段的施加量</h2>
+<p>溺死于血中　每段3燃烧、3流血。</p>
+<p>葬礼　前两段各2燃烧、2流血，后三段各2燃烧、3流血。</p>
+<p style="color:var(--sand);margin-top:9px">燃烧最多5层。装备短剑时，技能每溢出2层燃烧，改为施加1层高温装置。同一招对同一目标跨段累计，收招舍去余数。</p></div>
+</aside></div>
+<details open><summary>本组计算用到的增益与特殊规则</summary>
+<p id="explain"></p>
+<p><b>维吉里乌斯</b>　助战力量85，DB为1d5。三技能依次为1d6、1d6、1d8，葬礼依次为1d6、1d6、1d8、1d10、1d10。2层或3层望分别加2或3点。心+50%，望+30%或+45%，双方流血每层+5%，上限分别为30%、50%。每少打1人再加10%，以上增伤相加。加强前每段1d6，心只给速度和伤害，无容量增伤，三技能原有每段1燃烧，葬礼原无燃烧。流血增伤在使用时锁定，盲血按第 II 或 III 段实际叠血后计算。回合末先封顶15点，再额外触发1次原生流血。本例目标起始无盲血和高温装置，维导不带外来呼吸法。高温装置每层扣生命上限的0.5%，回合末合计向上取整。生命上限默认为1000，仅作示例。关闭短剑转化即可单独比较这项效果。</p>
+<p><b>瓦伦希娜</b>　伙伴力量55，DB为1d3。铳剑、心苏醒，打狩猎目标。已备足加速弹并通过射击暗骰。逐段计算呼吸法6层门槛、枪击、目标燃烧和震颤、末段望、攻击强化、速度差、加速的未来和狩猎+20%。燃烧以5层为上限。处置按30层眼，开招时锁定异常增伤，半血翻倍在DB前计算。处置暴击另增50%，引爆伤害翻倍。解鹿、解象、处置各从相同初始状态单独出手。</p>
+<p><b>里恩</b>　伙伴力量70，DB为1d4，持双蛇杖，未装备限制器。指令对象和指令印记分开算。三阶采用斩击偏好，枚举九种武器。Furioso 前八段独立等概率抽武器，末段固定镰刀，三个版本末段额外+90%、+120%、+180%。全场仅一名敌人时九段都打中他。多敌时第一段优先指令对象，后八段分散。三版按不同生命值和形态分别建模。</p>
+<p>模型按伤害骰、DB、武器和呼吸法暴击概率枚举，保留跨段余数。呼吸法每层5%，普通暴击×1.2并减1层，超过10层时×1.4并减2层。未计检定大成功、未命中、破眼本身、控场、额外装备、临时外援和阶段锁血。少量铺垫也假定选得到该招。结果用于比较招式潜力，不能换算成每回合平均伤害。</p>
+</details>
+<footer>可离线使用　·　<a href="转译草案.md">查看公式、取值依据和设计取舍 ↗</a></footer>
+</main>
+<script>
+// 全部命中、没有护甲和抗性的单目标比较。仅表示审阅稿中的指定情景。
+// 逐次枚举伤害骰、DB、呼吸法和武器。把相同的下一段状态合并，避免随机抽样。
+const die=(s,db,work)=>{let t=0;for(let i=1;i<=s;i++)for(let d=1;d<=db;d++)t+=work(i,d);return t/(s*db)}
+const ceilPct=(n,permille)=>Math.floor((n*(1000+permille)+999)/1000)
+const rounded=(n,permille)=>Math.floor((n*(1000+permille)+500)/1000)
+const crit=(n,p)=>Math.floor((n*(p>10?14:12)+5)/10)
+function chances(b,forced,allow){
+ const p=forced?1:allow?Math.min(20,b)/20:0
+ return [[0,1-p,b],[1,p,Math.max(0,b-(b>10?2:1))]].filter(c=>c[1])
+}
+function carry(map,key,p){map.set(key,(map.get(key)||0)+p)}
+function result(hits,extra=0,meta={}){const direct=hits.reduce((a,b)=>a+b,0);return {hits,direct,extra,total:direct+extra,...meta}}
+// 只传本次技能实际通过拦截的燃烧。每次出招对每个目标单独新建记录。
+function heatLedger(initial,enabled=true){
+ const state={fire:Math.min(5,initial),excess:0,heat:0,steps:[]}
+ state.add=n=>{
+  const kept=Math.min(5-state.fire,n)
+  state.fire+=kept
+  const overflow=n-kept,previous=state.heat
+  state.excess+=overflow
+  if(enabled)state.heat=Math.floor(state.excess/2)
+  state.steps.push({kept,overflow,heat:state.heat-previous})
+ }
+ return state
+}
+function heatLoss(hp,layers){return Math.ceil(hp*layers/200)}
+function maxHealth(){return Math.min(2147483647,Math.max(1,Math.trunc(Number($('hp').value)||1000)))}
+function guide(ult,{own=3,blood=5,mang=true,heart=true,old=false,people=1,armor=false,burn=0,hp=1000,sword=true}={}){
+ const stacks=mang?(ult?3:2):0
+ const cap=ult?4:5,targets=Math.min(cap,Math.max(1,people))
+ const capacity=old?0:100*(cap-targets)
+ const self=own+(ult?3:2)
+ const up=(heart?500:0)+150*stacks+Math.min(ult?500:300,50*(self+blood))+capacity
+ const dice=ult?[6,6,8,10,10]:[6,6,8]
+ const ledger=heatLedger(burn,sword&&!old)
+ let b=blood,blind=0
+ const hits=(ult?[1,1,2,2,2]:[2,2,2]).map((give,i)=>{
+  const mean=die(old?6:dice[i],5,(a,d)=>ceilPct(a+d+stacks,up))
+  if(!armor){
+   const extra=Number(heart&&!old)
+   b+=give+extra
+   const base=ult?0:1
+   ledger.add(base+Number(!old)+extra)
+  }
+  if(i===(ult?2:1))blind=Math.min(ult?5:3,Math.floor((b+self)/3))
+  return mean
+ })
+ const end=blind?Math.min(15,b*blind)+2*b:0
+ const {heat,fire,excess}=ledger,heatDamage=heatLoss(hp,heat)
+ return result(hits,end+heatDamage,{up,blind,b,fire,capacity,targets,end,heat,heatDamage,excess})
+}
+// 伙伴瓦伦希娜，铳剑。猎物、预知眼、心、呼吸法、燃烧震颤、末段望、攻击强化和未来。
+function valenna(id,{half=false,roll=true,attack=3,speed=100,future=5,eye=30,breath=6,burn=5,tremor=6,shot=true,hunt=true,db=3}={}){
+ burn=Math.min(5,burn)
+ const last=id===129,deer=id===126
+ const dice=last?Array(5).fill(2*Math.floor(eye/10)):deer?[6,6,6]:[4,4,6,6]
+ const bonus=last?Math.min(10,burn+tremor)*100:0
+ let state=new Map([[(breath+(last?4:deer?5:4))*100,1]]),extra=0,baseFire=0
+ const hits=dice.map((s,i)=>{
+  const fired=shot&&(last?i===4:!deer&&i<3)
+  const focus=(deer||last)&&i===dice.length-1
+  const next=new Map()
+  let hit=0
+  const inc=Math.min(2,Math.floor((burn+tremor)/6))
+  if(last){burn++;tremor+=2}
+  else if(deer){if(!i)burn++;tremor+=[2,3,0][i]}
+  else {if(i<2){burn++;tremor+=3}if(i<3)burn++}
+  if(fired){burn++;tremor++}
+  burn=Math.min(burn,5)
+  for(const [key,weight] of state){
+   const poise=Math.floor(key/100)+(fired?(last?5:1):0)
+   // 未来加成按整招累积余数 (5% 为单位)，猎物增伤同理 (20% 为单位)。
+   const remF=Math.floor(key%100/5),remH=key%5
+   const faces=Math.max(1,s)
+   for(let a=1;a<=faces;a++)for(let d=1;d<=db;d++){
+    let v=(s?a:0)+Number(last)+Number(poise>=6)+inc+(focus?2:0)
+    if(last&&half)v*=2
+    if(fired)v=rounded(v,100)
+    v=ceilPct(v+d,100*attack)
+    v=rounded(v,25*Math.min(10,Math.floor(speed/10)))
+    const f=v*future+remF
+    v+=Math.floor(f/20)
+    const h=hunt?v+remH:0
+    v+=Math.floor(h/5)
+    for(const [yes,ch,left] of chances(poise,false,roll)){
+     const p=weight*ch/(faces*db)
+     let n=yes?crit(v,poise):v
+     if(last)n=rounded(n,bonus)
+     if(last&&yes&&hunt)n=rounded(n,500)
+     hit+=p*n
+     if(i<dice.length-1)carry(next,left*100+(f%20)*5+h%5,p)
+     else{
+      let fire=burn,shake=tremor,remain=h%5
+      const count=last?(yes?5:3):deer?2:(yes?4:2)
+      for(let j=0;j<count&&shake>0;j++){
+       const strong=shake>=5
+       const raw=Math.floor((shake+fire)*(strong?5:4)/8)*(last&&hunt?2:1)
+       baseFire+=p*raw
+       const mark=hunt?raw+remain:0
+       extra+=p*(raw+Math.floor(mark/5))
+       remain=mark%5
+       shake-=1+(strong?Math.min(3,Math.floor(shake/3)):0)
+       fire=Math.max(0,fire-1)
+      }
+     }
+    }
+   }
+  }
+  state=next
+  return hit
+ })
+ return result(hits,extra,{baseFire})
+}
+// 伙伴里恩。0 为三阶斩击，1～3 为三个版本的 Furioso。
+function rien(tier,{hp=40,roll=true,lead=60,guard=9,tag=true,marked=true,addicted=true,breath=0,sink=8,karma=5,db=4}={}){
+ const fin=tier>0,open=tier!==1,heart=open,addict=open&&addicted
+ const stacks=fin?tier:0
+ const faces=[4,4,6,6,4,8,8,8,10],power=[0,0,5,5,0,10,10,10,20]
+ const kind=[0,1,2,1,0,2,1,0,2],match=345/945*(1-Math.min(karma,50)/100)
+ const loss=heart?100-hp:0
+ const atk=Math.min(5,Math.floor(loss/10)),strong=Math.min(4,Math.floor(loss/20))
+ const level=(open?6:2)+2*Math.floor(guard/3)
+ const up=100*atk+10*level+(marked?100:0)+(guard===9?300:marked?25*guard:0)+(heart?10*Math.min(30,Math.floor(lead/2)):0)
+ const start=breath+(fin?3*tier:2)+Number(heart),stock=start+sink
+ const flat=strong+stacks+(fin?Math.min(tier===3?3:2,Math.floor(stock/6)):Number(stock>=6))
+ let state=new Map([[start*16+Math.min(10,sink),1]])
+ const cache=new Map(),hits=[]
+ for(let i=0;i<(fin?9:4);i++){
+  const last=i===8,next=new Map()
+  let hit=0
+  for(const [key,weight] of state){
+   const b=Math.floor(key/16),s=key%16
+   for(let w=last?8:0;w<9;w++){
+    const prefer=kind[w]===2
+    const pick=last?1:fin?1/9:prefer?match/3:(1-match)/6
+    const skill=power[w]+(fin?(tag?10:0)+(addict?30:0)+(last?[0,90,120,180][tier]:0):(prefer?25:-25)+(tag?20:0))
+    const permille=up+10*skill+25*Math.min(10,b+s)
+    for(const [yes,ch,left] of chances(b,w===8,roll)){
+     const p=weight*ch*pick,k=[w,permille,yes,b>10].join('/')
+     if(!cache.has(k))cache.set(k,die(faces[w],db,(a,d)=>{
+      const n=ceilPct(a+d+flat,permille)
+      return yes?crit(n,b):n
+     }))
+     hit+=p*cache.get(k)
+     let nb=left+(w===0?2+Number(heart):0)
+     let ns=s+(w===1?2+(addict?(fin?3:1):0):0)
+     if(last)continue
+     if(fin){
+      carry(next,nb*16+Math.min(10,ns+1+(addict?3:0)),p/2)
+      carry(next,(nb+1+Number(heart))*16+Math.min(10,ns),p/2)
+     }else{
+      if(i===0)nb+=1+yes+Number(heart)
+      if(i>=2)ns+=1+yes+Number(addict)
+      carry(next,nb*16+Math.min(10,ns),p)
+     }
+    }
+   }
+  }
+  state=next;hits.push(hit)
+ }
+ return result(hits,0,{flat,up})
+}
+const $=id=>document.getElementById(id)
+let full=true
+const number=n=>n.toFixed(1)
+for(const [id,max,start] of [['own',16,0],['blood',20,0],['burn',5,0],['count',5,1]]){
+ for(let i=start;i<=max;i++)$(id).add(new Option(i+(id==='count'?' 人':' 层'),i))
+}
+function pick(on){
+ full=on;$('light').setAttribute('aria-pressed',!on);$('full').setAttribute('aria-pressed',on)
+ $('own').value=on?3:0;$('blood').value=on?5:0
+ $('mang').checked=$('heart').checked=$('roll').checked=$('sword').checked=true
+ $('burn').value=0;$('hp').value=1000
+ $('half').checked=$('armor').checked=false
+ chart()
+}
+function chart(){
+ const half=$('half').checked,roll=$('roll').checked,show=$('prior').checked,people=+$('count').value
+ const g={own:+$('own').value,blood:+$('blood').value,mang:$('mang').checked,armor:$('armor').checked,heart:$('heart').checked,people,burn:+$('burn').value,hp:maxHealth(),sword:$('sword').checked}
+ const v=full?{roll,half}:{roll,half,future:0,speed:70,breath:0,burn:0,tremor:0,attack:0}
+ const r=full?{roll}:{roll,sink:0,lead:0,guard:3,addicted:false,tag:false}
+ const a=guide(false,g),b=guide(true,g),c=guide(false,{...g,old:true}),d=guide(true,{...g,old:true})
+ const rows=[
+  ['vg','溺死于血中','维导　·　3段，至多5人',a],
+  ['prior','溺死于血中 · 旧稿','加强前',c],
+  ['vg','葬礼','维导　·　5段，至多4人',b],
+  ['prior','葬礼 · 旧稿','加强前',d],
+  ['val','解鹿','瓦伦希娜　·　3段',valenna(126,v)],
+  ['val','解象','瓦伦希娜　·　4段',valenna(128,v)],
+  ['val','处置','瓦伦希娜　·　5段',valenna(129,v)],
+  ['rien','斩落其形','里恩　·　三阶，4段',rien(0,r)],
+  ['rien','Furioso · 复刻','戴面具　·　满血',rien(1,{...r,tag:true,hp:100})],
+  ['rien','Furioso · 渐强','摘面　·　60%生命',rien(2,{...r,tag:true,hp:60})],
+  ['rien','Furioso · 终版','摘面　·　40%生命',rien(3,{...r,tag:true})]
+ ].filter(([type])=>type!=='prior'||show)
+ const top=Math.max(...rows.map(row=>row[3].total))
+ $('bars').innerHTML=rows.map(([type,name,sub,x])=>'<div class="line '+type+'" title="逐段直伤　'+x.hits.map(number).join(' / ')+'"><strong>'+name+'<small>'+sub+'</small></strong><div class="track"><i style="width:'+100*x.direct/top+'%"></i><i style="width:'+100*x.extra/top+'%"></i></div><span>'+number(x.direct)+'</span><span>'+number(x.extra)+'</span><b>'+number(x.total)+'</b></div>').join('')
+ const change=(x,y)=>show?'　比旧稿多 <b>'+number(x.total-y.total)+'</b> 点。':''
+ const rowsVG=[['溺死于血中',a,c],['葬礼',b,d]]
+ $('numbers').innerHTML=rowsVG.map(([name,x,y])=>name+'　增伤+'+x.up/10+'%，收招时目标'+x.fire+'燃烧、'+x.b+'流血、'+x.blind+'盲血。'+change(x,y)).join('<br>')
+ $('heatStats').innerHTML=rowsVG.map(([name,x])=>name+'　'+x.excess+'溢出 → '+x.heat+'层装置，'+x.heatDamage+'点').join('<br>')
+ $('weight').innerHTML=rowsVG.map(([name,x])=>name+'　容量'+(x.targets+x.capacity/100)+'，打'+x.targets+'人，增伤+'+x.capacity/10+'%。').join('<br>')
+ $('crowd').innerHTML='全场合计'+(show?'　旧稿 → 现稿':'　现稿')+'<br>'+rowsVG.map(([name,x,y])=>name+'　'+(show?number(y.total*x.targets)+' → ':'')+number(x.total*x.targets)+' 点').join('<br>')
+ $('explain').innerHTML='<b>'+ (full?'增益成型':'少量铺垫')+'</b>　'+(full?'瓦伦希娜速度领先100，起始6呼吸、5未来、3攻击强化，目标5燃烧、6震颤。里恩9层指令加护，目标8沉沦，摘面后理智领先60。三阶牌有印记，摘面两版大招均有指令成瘾。':'瓦伦希娜速度领先70，起始无呼吸、未来、攻击强化、燃烧和震颤。里恩3层指令加护，理智持平，无起始沉沦、成瘾或三阶牌印记。')+' 所有里恩均从0层呼吸法起手。戴面具无心，摘面有心。三阶按摘面40%生命。60%和40%生命分别给4、5层攻击强化和2、3层强壮。三个版本的Furioso都有指令印记和足够理智获得望。'
+}
+$('hp').onchange=()=>{$('hp').value=maxHealth();chart()}
+$('light').onclick=()=>pick(false)
+$('full').onclick=()=>pick(true)
+document.querySelectorAll('input,select').forEach(el=>el.oninput=chart)
+pick(true)
+</script>
+</html>

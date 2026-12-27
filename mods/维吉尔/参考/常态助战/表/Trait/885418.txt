@@ -1,0 +1,37 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 885418,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "valenna.Trait.885418.Localization_Name",
+        "SheetKey": "",
+        "InputText": "绽放E.G.O::血之洗礼",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "valenna.Trait.885418.Localization_Des",
+        "SheetKey": "",
+        "InputText": "尚未绽放。",
+        "Characteristic": null
+      },
+      "BuffsLink": [],
+      "Terms": [],
+      "CreateEvent": {
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "Inherent": [],
+        "Triggers": []
+      },
+      "WakeEvent": null
+    }
+  }
+}

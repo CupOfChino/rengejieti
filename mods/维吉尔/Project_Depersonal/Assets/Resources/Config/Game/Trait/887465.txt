@@ -1,0 +1,44 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 887465,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "vg945.Trait.887465.Localization_Name",
+        "SheetKey": "",
+        "InputText": "皇帝之血",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "vg945.Trait.887465.Localization_Des",
+        "SheetKey": "",
+        "InputText": "[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>、[[buff:97264001]]<color=#FFA15E>震颤</color>、[[buff:97264020]]<color=#92D76B>破裂</color>与[[buff:97264016]]<color=#68ADFF>沉沦</color>造成的生命值损失、理智值损失及混乱值增量减半。\n<color=#55D8EF>[回合开始时]</color> 每损失生命值上限的25%，获得2层[[buff:97264009]]<color=#EE827B>威力降低</color>。",
+        "Characteristic": null
+      },
+      "BuffsLink": [
+        104,
+        103,
+        97264001,
+        97264020,
+        97264016,
+        97264009
+      ],
+      "Terms": [],
+      "CreateEvent": {
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "Inherent": [],
+        "Triggers": []
+      },
+      "WakeEvent": null
+    }
+  }
+}

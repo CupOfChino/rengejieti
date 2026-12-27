@@ -1,0 +1,210 @@
+{
+  "Data": {
+    "__type": "PartnerData,Assembly-CSharp",
+    "value": {
+      "CharacterId": 0,
+      "UseNamePool": false,
+      "CharacterName": {
+        "TarKey": "vg945.PartnerData.887420.CharacterName",
+        "SheetKey": "",
+        "InputText": "维吉里乌斯",
+        "Characteristic": null
+      },
+      "CharacterNamePool": [],
+      "CharacterDes": {
+        "TarKey": "vg945.PartnerData.887420.CharacterDes",
+        "SheetKey": "",
+        "InputText": "收尾人 · 特色 · 边狱公司",
+        "Characteristic": null
+      },
+      "CharacterIconReference": {
+        "ReferenceType": 1001,
+        "Key": "vg945_portrait"
+      },
+      "ModelPathReference": {
+        "ReferenceType": 10002,
+        "Key": "vg945_guide"
+      },
+      "RoleModeName": "vg945_guide",
+      "BattleTips": [],
+      "Strength": 85,
+      "Dexterity": 85,
+      "Intelligence": 75,
+      "WillPower": 90,
+      "Constitution": 90,
+      "HP_Extra": 2,
+      "MP_Extra": 0,
+      "DB_Extra": null,
+      "WalkSpeed": 1,
+      "Dodge_Extra": -22,
+      "Speed_Extra": 15,
+      "SV_Extra": 0,
+      "Armor": 0,
+      "AutoRecoverHp": 0,
+      "AutoRecoverMp": 0,
+      "Gold": 6000,
+      "Bullets": 18,
+      "MoonLightStone": 0,
+      "Components": 40,
+      "Luck": 50,
+      "SkillSets": [
+        {
+          "Id": 101,
+          "Value": 80
+        },
+        {
+          "Id": 102,
+          "Value": 60
+        },
+        {
+          "Id": 201,
+          "Value": 80
+        },
+        {
+          "Id": 203,
+          "Value": 55
+        },
+        {
+          "Id": 301,
+          "Value": 85
+        },
+        {
+          "Id": 302,
+          "Value": 85
+        },
+        {
+          "Id": 403,
+          "Value": 55
+        },
+        {
+          "Id": 405,
+          "Value": 75
+        },
+        {
+          "Id": 501,
+          "Value": 60
+        },
+        {
+          "Id": 502,
+          "Value": 40
+        },
+        {
+          "Id": 601,
+          "Value": 40
+        },
+        {
+          "Id": 603,
+          "Value": 45
+        }
+      ],
+      "ItemBagList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemEquipmentList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemWeaponList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemBagBindList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemEquipmentBindList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "ItemWeaponBindList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "BaseWeapon": 887410,
+      "ItemPoolList": {
+        "Type": 7,
+        "Ids": []
+      },
+      "MinItemCount": 0,
+      "MaxItemCount": 0,
+      "Magiclist": {
+        "Type": 6,
+        "Ids": []
+      },
+      "Bufflist": {
+        "Type": 5,
+        "Ids": []
+      },
+      "Specialist": {
+        "Type": 2,
+        "Ids": [
+          887421,
+          887413,
+          887414,
+          887422,
+          887416,
+          887417,
+          887418
+        ]
+      },
+      "CharacterSkillList": {
+        "Type": 8,
+        "Ids": [
+          887401,
+          887402,
+          887403,
+          887404,
+          887405,
+          887406,
+          887407,
+          887408,
+          887409,
+          887419
+        ]
+      },
+      "MonsterSkillList": {
+        "Type": 9,
+        "Ids": []
+      },
+      "Career": {
+        "Type": 0,
+        "Id": 0
+      },
+      "AlarmDistance": 3,
+      "CharacterType": 5,
+      "CharacterTags": [],
+      "CustomTags": [
+        "收尾人",
+        "特色",
+        "边狱公司"
+      ],
+      "BattleClueOption": null,
+      "CanControlInBattle": true,
+      "AI": {
+        "CommonActions": [],
+        "FixedOrderAction": true,
+        "RandomAction": false,
+        "ReserveAfterSelect": false,
+        "Strategys": []
+      },
+      "EditorSheetKey": null,
+      "HeadCoverIcon": {
+        "ReferenceType": 1001,
+        "Key": "vg945_portrait"
+      },
+      "PartnerId": 887420,
+      "DefaultUnLock": false,
+      "MythicalItemList": [
+        {
+          "Grade": 1,
+          "Index": 887410
+        }
+      ],
+      "MagicUnlockList": [],
+      "EndingKeys": [],
+      "ExItems": [],
+      "ModuleKey": ""
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "Module": {
+    "__type": "ModuleConfig,Assembly-CSharp",
+    "value": {
+      "EditionKey": 0,
+      "ShowOrder": 999,
+      "IsLock": false,
+      "IsGuide": false,
+      "ModuleKey": "VERGIL945",
+      "Type": 1,
+      "IntroduceConfig": {
+        "Localization_Name": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "那一天，突然.....",
+          "Characteristic": null
+        },
+        "Localization_Des": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "蜚蠊皇帝堵住了去路。与维吉里乌斯并肩作战，在他的血幕下接住皇帝的攻势。首次通关可解锁伙伴维吉里乌斯。",
+          "Characteristic": null
+        },
+        "ModuleCover": null,
+        "ModuleCoverReference": {
+          "ReferenceType": 1009,
+          "Key": "vg945_dustpit"
+        },
+        "Audio": {
+          "AudioRes": null,
+          "AudioReference": {
+            "ReferenceType": 1,
+            "Key": null
+          },
+          "Volume": 1,
+          "FadeTime": 1
+        },
+        "Year": 0,
+        "Freedom": 2,
+        "Duration": 1,
+        "PrefabRoleId": 0,
+        "ItemList": {
+          "Type": 0,
+          "Names": [],
+          "Ids": []
+        },
+        "BeforeStartConfig": null
+      },
+      "Stages": [
+        {
+          "Name": "VERGIL945",
+          "Rooms": [
+            {
+              "IsBornRoom": true,
+              "ModuleKey": "VERGIL945",
+              "DataKey": "VG945DUSTPIT",
+              "ActiveBranchId": 0
+            }
+          ]
+        }
+      ],
+      "Map": {
+        "BigMapKey": null,
+        "MapKeys": []
+      },
+      "MeshMap": {
+        "Configs": []
+      },
+      "Shop": [],
+      "PersonDialog": {
+        "PersonDialogs": []
+      },
+      "TeamLimit": 3
+    }
+  },
+  "ModuleRecord": {
+    "__type": "RecordSignConfig,Assembly-CSharp",
+    "value": {
+      "ChaptRecordConfigs": [],
+      "ChaptClueConfigs": [],
+      "ModuleKey": "VERGIL945",
+      "EndingConfig": [
+        {
+          "Key": "VG945_GUIDED_WIN",
+          "Content": "那一天，突然.....",
+          "Name": {
+            "TarKey": "",
+            "SheetKey": "",
+            "InputText": "那一天，突然.....",
+            "Characteristic": null
+          },
+          "ClearText": {
+            "Datas": [
+              {
+                "TarKey": "",
+                "SheetKey": "",
+                "InputText": "蜚蠊皇帝倒下了。血幕散去，向导收剑入鞘，回身望向你们。",
+                "Characteristic": null
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

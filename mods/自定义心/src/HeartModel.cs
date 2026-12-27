@@ -515,11 +515,13 @@ namespace XinEditor
             }
 
             string line = parts.Count > 0 ? string.Join("，", parts.ToArray()) : "无额外加成";
-            return line + "\n" + BuildEffectDescription() +
-                   "每回合开始时，尝试消耗1点精神值来维持【心】。\n" +
-                   "精神值陷入衰弱或衰竭时解除，解除时恢复5点精神值。\n" +
-                   "战斗结束时解除。\n\n" +
-                   "<i>心灵力量的具象化</i>";
+            return line + "。\n" + BuildEffectDescription() +
+                   "<color=#55D8EF>[回合开始时]</color> 消耗1点精神值维持「心」。\n" +
+                   "<color=#EE827B>[精神衰弱或衰竭时]</color> 解除「心」，恢复5点精神值。\n" +
+                   "<color=#BFA4EB>[战斗结束时]</color> 解除「心」，恢复5点精神值。\n" +
+                   "<color=#EE827B>[倒下时]</color> 解除「心」，不恢复精神值。\n" +
+                   "\n" +
+                   "<color=#B48559><i>心灵力量的具象化</i></color>";
         }
 
         private string BuildDescriptionEn()
@@ -547,7 +549,20 @@ namespace XinEditor
                 parts.Add("Speed +" + Speed);
             }
             string line = parts.Count > 0 ? string.Join(", ", parts.ToArray()) : "No extra bonuses";
-            return line + "\n" + BuildEffectDescriptionEn() + XinText.ShinRules;
+            return line + ".\n" + BuildEffectDescriptionEn() + XinText.ShinRules;
+        }
+
+        private static string TriggerLabel(HeartEffectTrigger trigger)
+        {
+            switch (trigger)
+            {
+                case HeartEffectTrigger.RoundStart: return XinText.T("<color=#55D8EF>[回合开始时]</color> ", "<color=#55D8EF>[Turn Start]</color> ");
+                case HeartEffectTrigger.RoundEnd: return XinText.T("<color=#55D8EF>[回合结束时]</color> ", "<color=#55D8EF>[Turn End]</color> ");
+                case HeartEffectTrigger.Hit: return XinText.T("<color=#A8E96D>[命中时]</color> ", "<color=#A8E96D>[On Hit]</color> ");
+                case HeartEffectTrigger.ActionStart: return XinText.T("<color=#55D8EF>[行动前]</color> ", "<color=#55D8EF>[Before Action]</color> ");
+                case HeartEffectTrigger.ActionEnd: return XinText.T("<color=#55D8EF>[行动结束时]</color> ", "<color=#55D8EF>[Action End]</color> ");
+                default: return HeartEffectText.TriggerName(trigger) + " ";
+            }
         }
 
         private string BuildEffectDescription()
@@ -564,7 +579,7 @@ namespace XinEditor
                 string layers = HeartEffectPreset.IsSupported(effect.EffectType)
                     ? effect.Layers + "层（" + (effect.Layers * 10) + "%）"
                     : effect.Layers + "层";
-                sb.Append(HeartEffectText.TriggerName(effect.Trigger)).Append("时，");
+                sb.Append(TriggerLabel(effect.Trigger));
                 if (effect.Target == HeartEffectTarget.Self)
                 {
                     sb.Append("自己获得");
@@ -596,7 +611,7 @@ namespace XinEditor
                 string layers = HeartEffectPreset.IsSupported(effect.EffectType)
                     ? effect.Layers + " layer(s) (" + (effect.Layers * 10) + "%)"
                     : effect.Layers + " layer(s)";
-                sb.Append(HeartEffectText.TriggerName(effect.Trigger)).Append(": ");
+                sb.Append(TriggerLabel(effect.Trigger));
                 if (effect.Target == HeartEffectTarget.Self)
                 {
                     sb.Append("self gains ");

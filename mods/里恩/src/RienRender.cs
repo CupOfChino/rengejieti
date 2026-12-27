@@ -55,10 +55,6 @@ namespace RienPartner
                 }
                 return clips[RienMoves.Source(index)];
             }
-            internal static bool Crosses(int index){
-                var clip=Meta(index);
-                return RienTiming.Crossing.Crosses(index,clip.track,clip.x);
-            }
             // 12 使用导入的人物层，工程没有精灵轨。冲步脚点按第 124..132 帧的位移对齐。
             static readonly int[] ReplicaStep={0,-2,-7,-15,-26,-39,-55,-69,-82};
             static void Drop(UnityEngine.Object o){if(o!=null)UnityEngine.Object.Destroy(o);}
@@ -101,7 +97,6 @@ namespace RienPartner
                 int delta=Math.Min(Math.Min(Math.Abs(gap)/4,2),Math.Min(frame,count-1-frame));
                 return frame+Math.Sign(gap)*delta;
             }
-            const float AttackFps=40f;
             static void ReleaseFilm(Film reader,Texture2D tex,SpriteRenderer movie,SpriteRenderer rear){
                 reader?.Dispose();
                 if(rear!=null)Drop(rear.sprite);
@@ -115,7 +110,7 @@ namespace RienPartner
                     float start=Time.time;
                     while(movie!=null&&rear!=null&&BattleHelper.IsInBattle&&!BattleHelper.GameOptionIsBreak&&
                           Views.TryGetValue(x,out var active)&&active==view){
-                        float elapsed=(Time.time-start)*AttackFps;
+                        float elapsed=(Time.time-start)*RienTiming.AttackRate;
                         int tail=(int)(elapsed+.0001f);
                         if(tail>=clip.inkFrames)break;
                         int next=clip.count+tail;
@@ -131,15 +126,8 @@ namespace RienPartner
             }
             internal static async Task Show(BattleRole x,BattleRole y,int index,int rings,int side,Func<Task> contact,
                 CombatMotion.Actor motion=null,int following=-1,bool chain=false,bool missed=false){
+                if(index is not (10 or 11 or 12))throw new ArgumentOutOfRangeException(nameof(index));
                 using var track=Sound.Track(x,RienMoves.AudioId(index),false,RienMoves.StartFrame(index)/30f);
-                // 盘镰与补刀共享一次随机组选取。前半只反馈，补刀才结算本段。
-                if(index==19){
-                    await PlayPart(x,y,19,rings,side,contact==null?null:RecoilOnly,motion,43,chain,track);
-                    if(!Alive(x)||!Alive(y)||BattleHelper.GameOptionIsBreak||!BattleHelper.IsInBattle||
-                        motion!=null&&!motion.IsCurrent)return;
-                    index=43;
-                    chain=true;
-                }
                 await PlayPart(x,y,index,rings,side,contact,motion,following,chain,track,missed);
             }
             static async Task PlayPart(BattleRole x,BattleRole y,int index,int rings,int side,Func<Task> contact,
@@ -154,6 +142,8 @@ namespace RienPartner
                 var anchor=target==null||launch?actor:target;
                 var fx=Get(x);
                 var stage=fx.Stage;
+                stage?.Ink.Begin(index);
+                bool finale=stage?.Finale==true&&(index!=43||following==37);
                 var rotation=stage?.Rotation??ScreenRotation();
                 var right=rotation*Vector3.right;
                 var up=rotation*Vector3.up;
@@ -264,10 +254,14 @@ namespace RienPartner
                         float lastDistance=side*Vector3.Dot(origin-aim,right)/unit;
                         placement=RienTiming.LinkFrames(index,Mathf.Abs(lastDistance-startDistance));
                     }
-                    float cursor=start-placement;
+                    bool lifting=finale&&index==37&&chain&&placement>0;
+                    float cursor=lifting?start:start-placement;
                     bool synced=RienTiming.Fast(index)||RienTiming.Travel(index)||clip.wide||beats.Length>1||RienTiming.Slash(index)>=0;
                     float previousSample=-1;
-                    while((cursor<end||beat<beats.Length)&&actor!=null&&movie!=null&&(anchor!=null||space&&played)&&(motion==null||motion.IsCurrent)&&Alive(x)&&BattleHelper.IsInBattle&&!BattleHelper.GameOptionIsBreak){
+                    // 命中后目标可能先退场。穿身使用锁定的靶点，仍要让施术者走到对侧。
+                    while((cursor<end||beat<beats.Length)&&actor!=null&&movie!=null&&
+                          (anchor!=null||played&&(space||pierce))&&(motion==null||motion.IsCurrent)&&
+                          Alive(x)&&BattleHelper.IsInBattle&&!BattleHelper.GameOptionIsBreak){
                         // cursor 是整段时间，local 控制人物、打点和声音。
                         bool placing=cursor<0;
                         float local=placing?0:crossing?.Frame(cursor)??cursor;
@@ -291,7 +285,7 @@ namespace RienPartner
                             lightTime==sample?sourceTime:RienTiming.SourceTime(index,lightTime);
                         original=Mathf.Min(clip.count-1+(space?clip.inkFrames:0),original);
                         int effect=synced?(int)original:EffectFrame(next,first,clip.count);
-                        if(!placing)track?.Step(RienTiming.AudioTime(index,cursor,Mathf.Min(clip.count-1,synced?sourceTime:effect)));
+                        if(!placing)track?.Step(RienTiming.AudioTime(index,cursor,Mathf.Min(clip.count-1,synced?sourceTime:effect)),stage?.Ink);
                         if(effect!=effectFrame||reader.Packed&&synced&&original!=previousSample){
                             reader.Draw(tex,effect,synced?original-effect:0);
                             previousSample=original;
@@ -338,6 +332,11 @@ namespace RienPartner
                         if(!space&&crossing!=null&&cursor>=crossing.PauseAt&&cursor<crossing.Resume)drawX=0;
                         if(index==12)drawX+=ReplicaStep[frame-start];
                         var feet=point+right*(drawX*horizontal);
+                        float entry=0;
+                        if(lifting&&cursor<placement){
+                            entry=RienTiming.EntryOffset(Vector3.Dot(origin-feet,right),cursor,placement);
+                            feet+=right*entry;
+                        }
                         if(placing){
                             // 换手在刃距外收脚。只放起手姿势，沿固定地线滑入，最后两帧站稳再出刃。
                             float offset=Vector3.Dot(origin-feet,right)/unit;
@@ -361,7 +360,7 @@ namespace RienPartner
                         var mark=reach>0?aim:point;
                         var advance=right*(-side*unit*(crossing?.EffectAdvance(cursor)??0));
                         float arc=RienTiming.ArcOffset(index,local,drawX,clip.track,clip.x);
-                        movie.transform.position=mark+advance+right*(arc*horizontal);
+                        movie.transform.position=mark+advance+right*(arc*horizontal+entry);
                         if(index==14&&frame<6)
                             movie.transform.position+=right*((drawX-(clip.track[frame][0]-clip.x))*horizontal);
                         if(person!=null){
@@ -415,10 +414,7 @@ namespace RienPartner
                         // 挑刺先移动模型再取飘字位置。低帧率下即使跳过起跳帧也能在空中显示。
                         if(showMiss&&Enemy(x,y)&&y.Model!=null)y.Model.Hud?.ShowMissTip(y.Model.transform);
                         await Task.Yield();
-                        float dt=Time.deltaTime;
-                        if(!(space&&played||crossing!=null&&cursor>=crossing.PauseAt&&cursor<crossing.Resume))dt=Mathf.Clamp(dt,0,.05f);
-                        float advanced=RienTiming.Advance(index,cursor,dt,crossing);
-                        cursor=RienTiming.Through(index)&&cursor<end-1&&advanced>=end?end-1:advanced;
+                        cursor=RienTiming.RenderStep(index,cursor,Time.deltaTime,crossing,end,space&&played,finale);
                     }
                     if(clip.inkFrames>0&&cursor>=end&&movie!=null&&rear!=null&&person!=null){
                         if(stage!=null&&stage==fx.Stage&&first>=0&&Alive(x)&&!BattleHelper.GameOptionIsBreak){

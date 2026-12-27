@@ -10,11 +10,9 @@ function New-ValennaRuleBook {
 55D8EF 使用时 On Use
 55D8EF 装备时 On Equip
 55D8EF 进入剧本时 On Scenario Entry
-55D8EF 登场时 On Entry
 55D8EF 获得时 On Gain
 79CAD7 对抗时 On Clash
 79CAD7 检定时 On Check
-79CAD7 辅助闪避 Assisted Dodge
 FFA15E 攻击前 Before Attack
 FFA15E 反击时 On Counter
 FFA15E 引爆时 On Burst
@@ -25,13 +23,10 @@ A8E96D 消耗加速弹并命中时 On Hit After Spending Ammo
 A8E96D 闪避成功时 On Successful Dodge
 A8E96D 击杀时 On Kill
 A8E96D 攻击后 After Attack
-A8E96D 对抗结束时 After Clash
 B3F26E 暴击命中时 On Critical Hit
 EE827B 对抗失败 On Clash Lose
 EE827B 受到攻击时 On Taking an Attack
 EE827B 受到致命伤害时 On Lethal Damage
-EE827B 卢西奥阵亡时 On Lucio's Death
-55D8EF 瓦伦希娜登场时 On Valencina's Entry
 BFA4EB 战斗结束时 Battle End
 '@ -split '\r?\n') {
         $color,$zh,$en = $line -split ' ',3
@@ -67,21 +62,21 @@ BFA4EB 战斗结束时 Battle End
 885138 77D1DC 加速的未来 Accelerating Future
 885139 E76160 狩猎目标 Game Target
 885140 DCA56A 心——瓦伦希娜 Shin (心) - Valencina
-885150 CBB1DD 醉酒 Drunk
+885150 D196C7 醉酒 Drunk
 97264018 F9CA75 末段望 Mang
 885158 77D1DC 瞬间的预知 Momentary Foresight
 885159 8CD6EB 不完善的预知眼 Imperfect Eye of Precognition
 885160 E77167 不完善的预知眼·过热 Imperfect Eye of Precognition - Overheat
-885204 E76160 鲜血护盾 Blood Shield
+885204 8CD6EB 鲜血护盾 Blood Shield
 885208 E76160 首领猎物 Game Target
 885331 E76160 决斗高潮 Duel Climax
 885332 EE827B 肌腱切断 Severed Tendon
 885334 EBC556 逐渐完备的教材 Evolving Manual
 885335 8CD6EB 援护防御 Support Defense
 885338 E76160 首领决斗 Duel Climax
-885431 E76160 鲜血屏障 Blood Barrier
-885432 FFA15E 高温装置 High Temperature Device
-885433 E76160 心——猩红视线 Shin — The Red Gaze
+885431 8CD6EB 鲜血屏障 Blood Barrier
+885432 EE827B 高温装置 High Temperature Device
+885433 F9CA75 心——猩红视线 Shin — The Red Gaze
 '@ -split '\r?\n') {
         $id,$color,$term,$en = $line -split ' ',4
         $zh = switch ($term) {

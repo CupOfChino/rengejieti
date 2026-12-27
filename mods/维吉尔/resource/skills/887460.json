@@ -1,0 +1,173 @@
+{
+  "board": {
+    "version": 1,
+    "name": "蜚蠊皇帝 · 皇帝的盾",
+    "model": "vergilius-editor-model",
+    "rightModel": "lucio-editor-target",
+    "stage": {
+      "grid": false,
+      "background": "#39373b",
+      "camera": {
+        "enabled": false,
+        "keys": []
+      }
+    },
+    "duration": 2.533333,
+    "steps": [
+      {
+        "at": 0,
+        "x": 0,
+        "y": 0,
+        "face": 1,
+        "reach": 0
+      },
+      {
+        "at": 2.533333,
+        "x": 0,
+        "y": 0,
+        "face": 1,
+        "reach": 0
+      }
+    ],
+    "targetSteps": [
+      {
+        "at": 0,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "at": 2.533333,
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "hits": [],
+    "layers": [
+      {
+        "asset": "vg-ke-nest",
+        "name": "披风下 · 虫群",
+        "side": "left",
+        "anchor": "feet",
+        "x": 0,
+        "y": 4,
+        "size": 331,
+        "start": 0,
+        "duration": 2,
+        "motion": "still",
+        "behind": true,
+        "opacity": 1,
+        "angle": 0,
+        "flipX": false,
+        "flipY": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "playbackRate": 1,
+        "travelX": 0,
+        "travelY": 0,
+        "turn": 0,
+        "motionTime": 0
+      },
+      {
+        "asset": "vg-ke-nest",
+        "name": "披风下 · 虫群",
+        "side": "left",
+        "anchor": "feet",
+        "x": 0,
+        "y": 4,
+        "size": 331,
+        "start": 2,
+        "duration": 0.533333,
+        "motion": "still",
+        "behind": true,
+        "opacity": 1,
+        "angle": 0,
+        "flipX": false,
+        "flipY": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "playbackRate": 3.75,
+        "travelX": 0,
+        "travelY": 0,
+        "turn": 0,
+        "motionTime": 0
+      },
+      {
+        "asset": "vg-shadow",
+        "name": "皇帝投影",
+        "side": "left",
+        "anchor": "feet",
+        "x": 0,
+        "y": 0,
+        "size": 290,
+        "start": 0,
+        "duration": 2.533333,
+        "motion": "still",
+        "behind": true,
+        "opacity": 1,
+        "angle": 0,
+        "flipX": false,
+        "flipY": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "playbackRate": 1,
+        "travelX": 0,
+        "travelY": 0,
+        "turn": 0,
+        "motionTime": 0
+      },
+      {
+        "asset": "vg-shadow",
+        "name": "靶点投影",
+        "side": "right",
+        "anchor": "feet",
+        "x": 0,
+        "y": 0,
+        "size": 151,
+        "start": 0,
+        "duration": 2.533333,
+        "motion": "still",
+        "behind": true,
+        "opacity": 1,
+        "angle": 0,
+        "flipX": false,
+        "flipY": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "playbackRate": 1,
+        "travelX": 0,
+        "travelY": 0,
+        "turn": 0,
+        "motionTime": 0
+      }
+    ],
+    "audioCues": [],
+    "actors": {
+      "left": {
+        "action": "vg_ke-idle",
+        "offsetX": -22,
+        "rise": 36,
+        "flip": false,
+        "at": 0,
+        "cues": [
+          {
+            "at": 0.3,
+            "action": "vg_ke-gud"
+          },
+          {
+            "at": 2.133333,
+            "action": "vg_ke-idle"
+          }
+        ]
+      },
+      "right": {
+        "action": "idle",
+        "offsetX": 4,
+        "rise": 36,
+        "flip": false,
+        "at": 0,
+        "cues": []
+      }
+    }
+  },
+  "cues": []
+}

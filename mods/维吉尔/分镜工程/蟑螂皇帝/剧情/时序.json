@@ -1,0 +1,60 @@
+{
+  "fps": 30,
+  "feast": {
+    "title": "生死局-战前吞噬",
+    "source": "9-45战前-某一日突然-720p-BV1jcktByE4m.mp4",
+    "start": 12960,
+    "frames": 480,
+    "grip": 102,
+    "open": 122,
+    "bites": [218,270,304,334,366],
+    "red": 370,
+    "echoes": [395,426]
+  },
+  "duet": {
+    "title": "生死局-收尾连携",
+    "source": "9-45战中-蜚蠊皇帝与维吉里乌斯-720p-BV1CqFnzmE6M.mp4",
+    "start": 10800,
+    "frames": 1212,
+    "lines": [
+      [
+        124,
+        230,
+        "罗佳",
+        "格雷格，稍微冻一会吧！"
+      ],
+      [
+        230,
+        369,
+        "希斯克利夫",
+        "清醒点……大叔！"
+      ]
+    ],
+    "break": 54,
+    "pair": 61,
+    "wind": 97,
+    "throwAxe": 150,
+    "axeExit": 159,
+    "bag": 211,
+    "blows": [238,253,269,283,295,310,325],
+    "rush": 353,
+    "spin": 365,
+    "overtake": 380,
+    "dive": 397,
+    "iceHit": 406,
+    "pierce": 432,
+    "charge": 487,
+    "gold": 554,
+    "aim": 575,
+    "launch": 614,
+    "cross": 622,
+    "spear": 652,
+    "burst": 706,
+    "return": 731,
+    "fallApart": 839,
+    "emerge": 990,
+    "tilt": 1035,
+    "fall": 1040,
+    "victory": 1166
+  }
+}

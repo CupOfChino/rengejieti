@@ -15,7 +15,8 @@ $paths = [ordered]@{
   wind     = (Join-Path $images 'moli-white-airflow.png')
   lockMark = (Join-Path $images 'jingji-target-lock.png')
   thrust   = (Join-Path $images 'jingji-mint-thrust.png')
-  slash    = (Join-Path $images 'zanghua-mint-slash.png')
+  slash    = (Join-Path $images 'zanghua-silver-rift.png')
+  slashWake = (Join-Path $images 'zanghua-mint-slash.png')
   pale     = (Join-Path $images 'zanghua-pale-petal.png')
 }
 

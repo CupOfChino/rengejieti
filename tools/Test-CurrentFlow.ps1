@@ -98,6 +98,15 @@ foreach($name in '_OnClickActionTypeButton','_ShowSkillSelectMenu'){
     Test-ExactValue "终局选技 $name" ([bool]($menu -match 'UIBattlePanel::GetAvailableBattleSkills\(')) $true
 }
 $getCards=($md.GetType('UIBattlePanel').Methods|Where-Object Name -eq 'GetAvailableBattleSkills').Body.Instructions
+$exec=Read-Calls Game.BattleFightContent ExecuteCurrentRoleActionCore
+$exec=$exec -join '|'
+Test-ExactValue '普通行动先执行再留档再触发行动结束' ($exec -match 'BattleActiveBehaviorData::Run\(.*BattleFightContent::SaveRoleSkillSelectRecord\(.*BattleRole::ActionEnd\(') $true
+foreach($pair in @(@('MOD.Buff_TriggerBattleActionEffect','OnAction'),@('BattleSkillEvent.TriggerBattleActionEffect','RunCore'))){
+ $calls=Read-Calls $pair[0] $pair[1]
+ Test-ExactValue "$($pair[0]) 仍读取上次记录" ([bool]($calls -match 'BattleRole::LastSkillRecord')) $true
+}
+$manual=Read-Calls UIBattlePanel _OnClickUseLastSkillButtonCore
+Test-ExactValue '重复按钮仍通过原生选技' ([bool]($manual -match 'GameRoleCommand::PrepareBattleSkill\(')) $true
 Test-ExactValue '终局菜单实际经过战局选牌' @($getCards|Where-Object {$_.Operand -match 'Game.BattleFightContent::GetAvailableBattleSkills\(Game.BattleRole,System.String\)'}).Count 1
 "正式版 IL 与反射核对通过 $($assertions.Count) 项"
 $viz.Dispose()
@@ -106,7 +115,12 @@ $src=@'
 using System;using System.Reflection;using System.Linq;using System.Collections.Generic;using System.Threading.Tasks;
 using Game;using Game.SkillData;using MOD;using BusCombat;using DuoActionSlot;
 namespace MOD { public enum EBuffTriggerType{ BeforeRoundStart,ActionEnd } public enum EBattleSkillTrigger{ ActionStart,RoundStart } public enum EBattleActionType{Attack,Skill} }
-namespace BattleSkillEvent {public class ParamTransmitionData{}}
+namespace BattleSkillEvent {public class ParamTransmitionData{} public class TriggerBattleActionEffect {public bool UseLastSkillRecord;public int TargetType;}}
+namespace MOD {public class Buff_TriggerBattleActionEffect {public bool UseLastRecord,IsAfferentTarget;public int TargetType;}}
+public class BuffData{}
+public class HeroSkillRecord {public EBattleActionType ActionType; public BattleSkillData BattleSkillData;}
+public class PrefabSingleton<T> where T:new(){public static T Instance=new();}
+public class UIMsgHintPanel{public Task ShowPopup(string key,bool needClick)=>Task.CompletedTask;}
 namespace UnityEngine { public static class Debug {public static string Latest; public static void Log(string text)=>Latest=text;} }
 public enum ERoleType { Hero,Partner }
 public class RoleData {
@@ -151,6 +165,7 @@ public class BattleFightContent {
  public Task CheckFightOver(bool includeRound)=>Task.CompletedTask;
 }
 public class BattleRole {
+ public HeroSkillRecord LastSkillRecord;
  public RoleData Data=new(); public bool IsSummonRole;
  public bool IsAlly=true,IsDeath,IsEscape,IsUnableAct,SkipBattleAction;public string Key="actor";
  public BattleFightContent CurFightContent=>Sim.Fight; public BattleActiveBehaviorData CurrentBehaviourData;
@@ -185,11 +200,13 @@ public class CoreHelper{
  public static bool IsInBattle=true,IsInNetworkWorld=false;
 }
 namespace BusCombat {
+ public enum SkillTag { None, Ultimate }
+ public static class SupportDefense { public static SkillTag SkillTags(int id)=>ReplayScope.Limited(id)||id==818181?SkillTag.Ultimate:SkillTag.None; }
  public class BusPlugin{
   public static string Expected;
   public static void LogError(string s){if(Expected==null||!s.Contains(Expected))throw new Exception(s);Expected=null;}
  }
- public class Sprite{} public class Color32{} public class Image{}
+ public class Sprite{} public record struct Color32(byte r, byte g, byte b, byte a); public class Image{}
  public sealed partial class BusProfile {
   public object DamageBonus,BeforeReduction,SkillFrameVisible;public bool SkillFramesOnly;
  }
@@ -296,7 +313,7 @@ public class Sim{
  var rows=new List<SkillInfoElementData>{new()};Assert(AttackHand.ShowCards(rows,Role)&&rows.Count==3,"3 cards");
  var hand=AttackHand.Get(Role);var button=new BattleSkillSelectElement();
  var card=Bind(button,rows[1]); Assert(hand.SlotOf(card)==1&&card!=rows[0].Skill&&card!=Canon,"distinct");
- object[] click={Role,EBattleActionType.Attack,card,true,null};Call(C("SelectCard"),"Prefix",click);
+ object[] click={Role,EBattleActionType.Attack,card,true,null,null};Call(C("SelectCard"),"Prefix",click);
  var equip=Equip();Call(C("SelectCard"),"Finalizer",click[4]);
  Assert(await equip==card,"async select");
  Assert(await Equip()==null,"restore selecting context");
@@ -318,6 +335,41 @@ public class Sim{
  hand.BindSlot(1,hand.Slots[0].Skill);
  Call(C("CancelCard"),"Prefix",State.GetData(1));
  Assert(hand.ResolveSlot(1,changed.BattleSkillData)<0 && !hand.IsSpent(0),"cancel clears only association");
+ Role.LastSkillRecord=new HeroSkillRecord{ActionType=EBattleActionType.Attack,BattleSkillData=Canon};
+ var watch=new Buff_TriggerBattleActionEffect{UseLastRecord=true};
+ object[] extra={watch,Role,null,null};
+ Assert((bool)Call(C("BuffRepeat"),"Prefix",extra),"ordinary buff replay allowed");
+ var delayed=new TaskCompletionSource<bool>();
+ async Task ExtraHit(){
+   await delayed.Task;
+   var a=new BattleActiveBehaviorData{BattleSkillData=hand.Slots[0].Skill};
+   Assert(AttackHand.IsAutomaticRepeat(a) && !ReplayScope.Matches(partner,Canon),"async replay belongs to actor");
+   Call(C("PlayCard"),"Prefix",a,EBattleSkillTrigger.ActionStart);
+ }
+ var auto=ExtraHit();
+ Call(C("BuffRepeat"),"Finalizer",extra[3],auto);
+ Assert(!ReplayScope.Matches(Role,Canon),"caller restored before async playback");
+ delayed.SetResult(true);await auto;
+ Assert(!hand.IsSpent(0)&&!hand.IsSpent(2),"replay leaves both remaining copies intact");
+ object[] manual={null,null};
+ Assert((bool)Call(C("ManualRepeat"),"Prefix",manual),"manual repeat selects another copy");
+ object[] prepare={Role,EBattleActionType.Attack,Canon,true,null,null};
+ Assert((bool)Call(C("SelectCard"),"Prefix",prepare),"prepare available card");
+ var manualEquip=Equip();Call(C("SelectCard"),"Finalizer",prepare[4]);
+ Call(C("ManualRepeat"),"Finalizer",manual[1],manualEquip);
+ Assert(await manualEquip==hand.Slots[0].Skill,"manual repeat bound to real hand");
+ hand.Slots[0].Spent=hand.Slots[2].Spent=true;
+ manual=new object[]{null,null};
+ Assert(!(bool)Call(C("ManualRepeat"),"Prefix",manual)&&manual[0] is Task,"no unused copy rejects before prepare");
+ hand.Slots[0].Spent=hand.Slots[2].Spent=false;
+ foreach(int id in new[]{886130,886131,886132,885129,818181}){
+   Role.LastSkillRecord.BattleSkillData=new BattleSkillData{Id=id};
+   Assert(!(bool)Call(C("BuffRepeat"),"Prefix",watch,Role,null,null),"watch and stasis reject ultimate");
+   Assert(!(bool)Call(C("SkillRepeat"),"Prefix",new TriggerBattleActionEffect{UseLastSkillRecord=true},changed,null,null),"rhythm rejects ultimate");
+   Assert(!(bool)Call(C("ManualRepeat"),"Prefix",null,null),"shortcut rejects ultimate");
+   Assert((bool)Call(C("BuffRepeat"),"Prefix",new Buff_TriggerBattleActionEffect(),Role,null,null),"explicit follow-up allowed");
+ }
+ Role.LastSkillRecord=null;
  Fight.Round++;AttackHand.Get(Role);Assert(hand.SlotOf(card)==-1&&!hand.IsSpent(1)&&hand.SlotOf(rows[0].Skill)==0,"replace only spent");
  Assert(AttackHand.Get(partner)==mate && mate.Slots[1]==held && mate.Slots[2]!=used,"partner redraw independent");
  Init(); object[] before={Role,null};Call(typeof(Patch_RoleEnterActionStage),"Prefix",before);
@@ -339,10 +391,13 @@ $api=[io.file]::ReadAllText("$bus/src/BusApi.cs")
 $start=$api.IndexOf('public sealed partial class BusProfile')
 $end=$api.IndexOf('public static string Buff(',$start)
 $src+="`nnamespace BusCombat {`n"+$api.Substring($start,$end-$start)+"`n}}`n"
+$sins=[io.file]::ReadAllText("$bus/src/SkillSins.cs")
+$src+="`n"+$sins.Substring($sins.IndexOf('namespace BusCombat'))
 $gear=[IO.File]::ReadAllText("$root/mods/里恩/src/RienGear.cs")
 $start=$gear.IndexOf('const string InvestigatorModel=')
 $end=$gear.IndexOf('static bool Mine(BattleRole',$start)
 $src=$src.Replace('// RIEN_IDENTITY', "const int Father=886141;`n"+$gear.Substring($start,$end-$start))
-foreach($file in "$bus/src/AttackHand.cs","$a/src/SlotState.cs","$a/src/CurrentFlow.cs"){$txt=[io.file]::ReadAllText($file);$src+="`n"+($txt -replace '(?m)^using .*;\r?$','' -creplace '\bBattleHelper\b','CoreHelper')}
+foreach($file in "$bus/src/AttackHand.cs","$bus/src/ReplayScope.cs","$bus/src/ActionReplay.cs","$a/src/SlotState.cs","$a/src/CurrentFlow.cs"){$txt=[io.file]::ReadAllText($file);$src+="`n"+($txt -replace '(?m)^using .*;\r?$','' -creplace '\bBattleHelper\b','CoreHelper')}
+$src="using BusReplay;`n"+$src
 $src="#define DEP_CURRENT`nusing HarmonyLib;using BattleSkillEvent;using System.Threading;using System.Runtime.CompilerServices;`n"+$src
 $mutex=[Threading.Mutex]::new($false,'Local\Depersonalization_Current_API_Check');$owned=$false;try{try{$owned=$mutex.WaitOne(600000)}catch [Threading.AbandonedMutexException]{$owned=$true};if(!$owned){throw '其他模组编译中'};Add-Type -TypeDefinition $src -CompilerOptions @('/warn:0','/parallel-');[Sim]::Run().GetAwaiter().GetResult()}finally{if($owned){$mutex.ReleaseMutex()};$mutex.Dispose()}

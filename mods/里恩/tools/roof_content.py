@@ -24,12 +24,12 @@ roof_buffs={
         '只残余模糊自我的，悖论的E.G.O。\n即便看上去只是为了对方，也并非绝对的利他性。\n若要把他人的人生所具有的意义置于自己的人生之上，需要的是绝对的利己心。\n“希望妈妈不要就这样忘记我，但我更不想就这样失去妈妈。”\n“所以请先忘掉我，更珍惜你自己吧。”',
         'A paradoxical E.G.O, with only a hazy trace of self left.\nEven what seems to be done solely for another is never entirely selfless.\nTo place the meaning of another’s life above one’s own takes absolute selfishness.\n“I don’t want you to forget me, Mom. But I want to lose you even less.”\n“So forget me for now, and treasure yourself a little more.”')),
     886312:quote(lines(
-        pair('<color=#8CD6EB>最大生命值+15</color>，0层时仍保留至战斗结束。','<color=#8CD6EB>Max HP +15</color>. Persists until combat ends, even at 0 stacks.'),
+        pair('<color=#8CD6EB>生命值上限+15</color>，0层时仍保留至战斗结束。','<color=#8CD6EB>Max HP +15</color>. Persists until combat ends, even at 0 stacks.'),
         crown_share,
         at('受到致命伤害时','若有剩余层数，消耗1层，保留1点生命值，本回合内<color=#8CD6EB>免疫后续伤害</color>。',
            'Spend 1 stack if available to survive with 1 HP and <color=#8CD6EB>prevent further damage</color> this turn.'),
         pair('消耗层数仅在第1阶段视为完成击杀指令。','Spending a stack counts as a kill for Prescripts only in Phase 1.'),
-        at('下回合开始时','本次获救的持有者<color=#A8E96D>恢复全部生命值</color>。','Saved holders <color=#A8E96D>recover all HP</color>.'),
+        at('回合开始时','若上回合因本效果获救，<color=#A8E96D>恢复全部生命值</color>。','If saved by this effect last turn, <color=#A8E96D>recover all HP</color>.'),
         at('战斗结束时','若胜利，持有者<color=#A8E96D>恢复50点理智值</color>（含0层）。随后移除本效果。',
            'On victory, holders <color=#A8E96D>recover 50 SAN</color>, even at 0 stacks. Then remove this effect.')),(
         '虽不完整、但仍具统治王国之力的碎片\n巴士有12个人，倒下了有替补，咱们当然也可以:)',
@@ -83,17 +83,18 @@ for j,task in enumerate((
 def resist(percent):
     return lines(pair(f'受到的伤害及@97264001、@97264020、@97264016的影响-{percent}%。<color=#79DFFF>法术伤害</color>额外减半。',
                       f'Reduce damage taken and the effects of @97264001, @97264020 and @97264016 by {percent}%. Halve incoming <color=#79DFFF>magic damage</color> again.'),
-        pair('基础属性和全部技能值不会因外界效果降低。闪避、速度、生命值和对抗区间仍可降低。',
-             'Base attributes and skill values cannot be reduced by outside effects. Evade, Speed, HP and clash ranges can still be reduced.'),
-        pair('每回合累计损失的生命值首次达到20点时，获得@97264028。治疗不抵消累计损失。',
-             'The first time each turn you lose a total of 20 HP or more, gain @97264028. Healing does not reduce this total.'))
+        pair('基础属性与技能值不会被外界降低。',
+             'Base attributes and skill values cannot be reduced by outside effects.'),
+        pair('每回合累计损失的生命值首次达到20点时，获得@97264028。',
+             'The first time each turn you lose a total of 20 HP or more, gain @97264028.'))
 
 def aim(second):
     return lines(
         pair('随机指定良秀以外的1名敌人为@886153并优先攻击。无其他目标时指定良秀。',
              'Designate 1 random enemy other than Ryōshū as the @886153 and prioritize them. Choose Ryōshū if no one else is available.'),
+        pair('目标失效时，优先改为生命值最低且高于1点的其他敌人。',
+             'If the target becomes unavailable, prioritize the enemy with the lowest HP among those above 1 HP.') if second else
         pair('目标失效时优先改为生命值最低的其他敌人。','If the target becomes unavailable, prioritize another enemy with the lowest HP.'),
-        pair('重新指定时，跳过仅剩1点生命值的其他敌人。','Skip other enemies at 1 HP when reassigning the target.') if second else None,
         at('对抗失败','仍可攻击指令对象，本段伤害-90%，目标仍可闪避。',
            'Still attack the designated target. This hit deals -90% damage and can be evaded.'))
 
@@ -102,7 +103,7 @@ def oracle(second):
     karma=886314 if second else 97264019
     penalty=2 if second else 1
     return lines(
-        pair('每段伤害骰点数-1d2。','Subtract 1d2 from each hit’s damage roll.') if not second else None,
+        pair('每段伤害减少1d2点。','Each hit deals 1d2 less damage.') if not second else None,
         draw,preference(karma),
         pair('每种攻击技能首次发动时获得1层@886319。','Gain 1 @886319 the first time each attack skill activates.') if second else
         pair('每种武器首次抽到时获得1层@886319。','Gain 1 @886319 the first time each weapon is drawn.'),
@@ -129,8 +130,8 @@ roof_traits={
            'Gain 8 @97264019 unless already at 9 @886154. If still locked, gain 1 @886154.\nThe @886153 gains 1 @97264021 next turn.')),'指令执行'),
     886342:('食指父辈 里恩','Rien, Father of the Index',lines(resist(50),
         at('战斗开始时','获得@886316。','Gain @886316.'),
-        pair('生命值首次降至上限的55%时，锁定在241点。下回合进入第2阶段，移除外来状态并清空@886319。',
-             'At 55% max HP, lock HP at 241. Enter Phase 2 next turn, removing external effects and clearing @886319.'),
+        pair('生命值首次降至上限的55%时，锁定生命值。下回合进入第2阶段，移除外来状态并清空@886319。',
+             'Lock HP when it first falls to 55% of max HP. Enter Phase 2 next turn, removing external effects and clearing @886319.'),
         pair('将全部@97264019转为@886314，额外获得10层。','Convert all @97264019 to @886314 and gain 10 more stacks.')),'食指父辈'),
     886343:('神谕终端【双蛇杖】','Oracle Terminal [Caduceus]',oracle(False),'神谕终端【双蛇杖】'),
     886344:('解放','Unlock',lines(
@@ -235,10 +236,10 @@ def install(dest,boss,read,save,text,register,sources):
         detail(d,i,'Description',skill_text(base-886121,True),f'roof.{i}.description',text)
         put('BattleSkill',i,obj)
     boss.update(CharacterName=local(886301,'name',('食指父辈-里恩','Rien, Father of the Index')),CharacterTags=[10],
-                BattleTips=[local(886301,'pull',('拆火｜单攻点选亮框行动槽 → 自己接招，阻止里恩完成指令。',
-                                                'Intercept | Target a lit slot with a single-target attack to take the hit and thwart Rien’s Prescript.')),
-                            local(886301,'auto',('点里恩 → 从左往右拆火。须快过里恩，同槽快者优先。',
-                                                'Target Rien to intercept from left to right. You must outpace him. The faster interceptor wins.'))],
+                BattleTips=[local(886301,'pull',('拆火｜速度高于里恩且未被指定为指令对象时，可替队友接招，阻止里恩完成指令。',
+                                                'Intercept | If you are faster than Rien and not his Prescript target, take an attack for an ally to thwart his Prescript.')),
+                            local(886301,'auto',('点击里恩即可拆火。使用单体攻击时，也可直接点选亮框行动槽。',
+                                                'Select Rien to intercept. With a single-target attack, you can also select a highlighted action slot.'))],
                 CharacterDes=local(886301,'tags',(' · '.join(boss['CustomTags'])+' · 食指父辈','Proxy · Finger · Index · House of Spiders · Index Father')),
                 Strength=80,Dexterity=40,WillPower=300,Constitution=2165,HP_Extra=0,Dodge_Extra=0,Speed_Extra=0)
     boss['Specialist']=dict(Type=2,Ids=list(range(886340,886348)))

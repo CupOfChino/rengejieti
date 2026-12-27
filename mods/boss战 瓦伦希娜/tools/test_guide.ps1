@@ -207,28 +207,43 @@ foreach($id in 885401..885405){
     Assert-Guide ($sk.MaxSelectCount -eq $r::Capacity($id)) "容量 $id"
     Assert-Guide ($r::Power($id,2,6) -eq 2+$r::Shin($id)) "威力上限 $id"
     $v=Read-GuideFile "$mod/resource/vfx/$id.vfx.json"
-    # 只检查出招侧的脚点。停稳后允许原地转向，受击侧照常击飞、弹地和回位。
+    # 瞬移与出刀前后的小幅发力分开检查。reach 为 1 时脚点相对于目标。
     $ranges=@()
     $span=(556+$v.actors.right.offsetX)-(244+$v.actors.left.offsetX)
     for($k=1;$k -lt $v.steps.Count;$k++){
         $a,$b=$v.steps[$k-1],$v.steps[$k]
-        if($a.x -eq $b.x -and $a.reach -eq $b.reach -and $a.y -eq $b.y){continue}
         $dx=$b.x-$a.x+($b.reach-$a.reach)*$span
         $frames=[math]::Round(($b.at-$a.at)*30)
-        Assert-Guide ($frames -ge 2 -and $frames -le 4 -and [math]::Abs($dx) -ge 80) "$id 第 $k 个位移拖步"
+        Assert-Guide ($frames -gt 0) "$id 第 $k 个位移时间未递增"
+        if(!$b.snap){
+            Assert-Guide ([math]::Abs($dx) -lt 80) "$id 第 $k 个远距离位移缺少瞬移"
+            continue
+        }
+        Assert-Guide ($frames -le 2 -and [math]::Abs($dx) -ge 80) "$id 第 $k 个突进距离或时长异常"
         $ranges+=[math]::Round($b.at*30)
     }
-    $landings=@('4','4','7,19,36,68','8,18,27,75','8,18,33,60,94')
-    Assert-Guide (($ranges -join ',') -ceq $landings[$id-885401]) "$id 滑步落点时序"
+    $landings=@('4','4','7,18,36,68','6,8,15,17,26,74','6,8,15,16,31,33,57,60,94')
+    Assert-Guide (($ranges -join ',') -ceq $landings[$id-885401]) "$id 瞬移落点时序"
+    Assert-Guide ($v.layers.Count -le 96 -and $v.targetSteps[-1].y -eq 0) "$id 图层上限或落地位置异常"
     if($id -eq 885404){
-        $pin=@($v.steps|Where-Object {$_.at -ge 1 -and $_.at -le 2.4})
+        $pin=@($v.steps|Where-Object {$_.at -ge 0.9 -and $_.at -le 2.4})
         $tremble=@($v.targetSteps|Where-Object {$_.at -gt 1 -and $_.at -lt 2.4})
-        $changes=@($v.actors.left.cues|Where-Object {$_.at -ge 1 -and $_.at -le 2.4})
+        $changes=@($v.actors.left.cues|Where-Object {$_.at -gt 0.9 -and $_.at -le 2.4})
         Assert-Guide ($pin.Count -ge 2 -and !@($pin|Where-Object {$_.x -ne -127 -or $_.y -ne 0 -or $_.reach -ne 1}).Count -and !$changes.Count) '持续穿刺时向导固定姿势与落脚点'
         Assert-Guide (@($tremble|Where-Object x -ge 9).Count -ge 5 -and @($tremble|Where-Object x -lt 0).Count -ge 5) '持续穿刺只震动受击目标'
     }
     Assert-Guide ($v.hits.Count -eq $r::Segments($id)) "命中数 $id"
     $sound=Read-GuideFile "$mod/resource/skill-audio/$id.json"
+    $soundFrames=@($sound.cues|Where-Object {$_.group -eq 0}|ForEach-Object {[int][math]::Round($_.at*30)+2})
+    foreach($hit in $v.hits){
+        Assert-Guide ($soundFrames -contains [int][math]::Round($hit*30)) "$id 命中和刀声错位"
+    }
+    if($id -eq 885405){
+        $contact=[int][math]::Round($v.hits[-1]*30)
+        $burst=@($v.layers|Where-Object asset -eq 'vg-kick'|ForEach-Object {[int][math]::Round($_.start*30)})
+        Assert-Guide ($contact -eq 94 -and ($burst -join ',') -eq '94,107' -and $soundFrames[-1] -eq $contact+13) '闭嘴踢中、停顿和踢飞音效'
+        Assert-Guide ($v.duration -eq 5 -and $v.steps[-1].at -eq $v.duration) '闭嘴收招时间'
+    }
     $br=$id-885400
     $utterances=@($sound.cues|Where-Object group -eq 1)
     $n=@(3,2,3,3,4)[$br-1]

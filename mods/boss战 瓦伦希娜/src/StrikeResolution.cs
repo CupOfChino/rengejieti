@@ -91,6 +91,18 @@ namespace ValennaBattle
 
         internal void SetTarget(BattleRole target) => _target = target;
 
+        // 用实际伤害段序号判断，跳过转身等无伤动作。单次与多次引爆共用结算反馈。
+        internal bool CanBurst => _skill.Id is 885125 or 885126 or 885127 or 885128 or 885129;
+        internal bool NextHitBursts => BurstCount(_segment, false) > 0;
+
+        private int BurstCount(int segment, bool critical) => (_skill.Id, segment) switch {
+            (885125, 1) or (885127, 2) => 1,
+            (885126, 2) => 2,
+            (885128, 3) => critical ? 4 : 2,
+            (885129, 4) => critical ? 5 : 3,
+            _ => 0
+        };
+
         internal Tremor.BurstFeedback CreateBurstFeedback() =>
             Miss ? null : new Tremor.BurstFeedback(_actor, new[] { _target }, synchronizeDamage: true);
 
@@ -220,13 +232,7 @@ namespace ValennaBattle
                 Tremor.CountLayers(_target) > 0)
                 await Tremor.ConvertOnContact(_actor, _target, feedback?.SynchronizeDamage == true);
 
-            int bursts = (_skill.Id, segment) switch {
-                (885125, 1) or (885127, 2) => 1,
-                (885126, 2) => 2,
-                (885128, 3) => critical ? 4 : 2,
-                (885129, 4) => critical ? 5 : 3,
-                _ => 0
-            };
+            int bursts = BurstCount(segment, critical);
             if (bursts > 0 && LostClash != null) bursts = LostClash.LimitBursts(_target);
             if (bursts > 0)
                 await Tremor.BurstBatch(_actor, _target, bursts, feedback: feedback,

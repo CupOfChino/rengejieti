@@ -72,7 +72,7 @@ namespace DuoActionSlot
         internal const string TraitEffectWake =
             "When entering battle and at the start of every round:\n" +
             "Speed >= 100: gain 1 extra action slot\n" +
-            "Speed >= 300: gain 1 more extra action slot (up to 3)";
+            "Speed >= 300: gain 1 more action slot (up to 3 in total)";
         internal const string TraitEffectSleep = "No effect";
 
         internal const string AddVacatTitle = "Add \"Swift as the Wind\"";

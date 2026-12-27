@@ -16,7 +16,7 @@
       "Description": {
         "TarKey": "valenna.BattleSkill.885122.Description",
         "SheetKey": "",
-        "InputText": "近身挑斩后回斩｜2段\n[[stage:I]] 1\n[[stage:II]] 1",
+        "InputText": "近身斩击｜2段\n[[stage:I]]　挑斩。\n[[stage:II]]　回斩。",
         "Characteristic": null
       },
       "EffectDesc": {

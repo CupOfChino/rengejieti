@@ -759,7 +759,7 @@ namespace ValennaBattle
                     !Attacks.TryGetValue(__instance, out IncomingAttack watch)) return;
 
                 watch.AttackExecuted |= __instance.BattleSkillData?.Id != StrikeProfiles.ExecutionId ||
-                    __1.Exists(role => ValennaHunt.CanExecute(__instance.Self, role));
+                    __1.Exists(role => ValennaHunt.CanResolve(__instance, role));
 
                 foreach (BattleRole defender in __1)
                 {

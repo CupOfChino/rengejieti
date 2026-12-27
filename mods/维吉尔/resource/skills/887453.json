@@ -1,0 +1,360 @@
+{
+  "board": {
+    "version": 1,
+    "name": "蜚蠊皇帝 · 皇帝的捕食",
+    "model": "vergilius-editor-model",
+    "rightModel": "lucio-editor-target",
+    "stage": {
+      "grid": false,
+      "background": "#39373b",
+      "camera": {
+        "enabled": false,
+        "keys": []
+      }
+    },
+    "duration": 4.533333,
+    "steps": [
+      {
+        "at": 0,
+        "x": 0,
+        "y": 0,
+        "face": 1,
+        "reach": 0
+      },
+      {
+        "at": 4.533333,
+        "x": 0,
+        "y": 0,
+        "face": 1,
+        "reach": 0
+      }
+    ],
+    "targetSteps": [
+      {
+        "at": 0,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "at": 1.866667,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "at": 1.966667,
+        "x": 20,
+        "y": 7
+      },
+      {
+        "at": 2.033333,
+        "x": 10,
+        "y": 3.8500000000000005
+      },
+      {
+        "at": 2.1,
+        "x": 16,
+        "y": 1.9600000000000002
+      },
+      {
+        "at": 2.433333,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "at": 3.966667,
+        "x": -32,
+        "y": 0
+      },
+      {
+        "at": 4.1,
+        "x": 18,
+        "y": 9
+      },
+      {
+        "at": 4.233333,
+        "x": 23,
+        "y": 0
+      },
+      {
+        "at": 4.533333,
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "hits": [
+      1.9
+    ],
+    "layers": [
+      {
+        "asset": "vg-ke-nest",
+        "name": "披风下 · 虫群",
+        "side": "left",
+        "anchor": "feet",
+        "x": 0,
+        "y": 4,
+        "size": 331,
+        "start": 0,
+        "duration": 2,
+        "motion": "still",
+        "behind": true,
+        "opacity": 1,
+        "angle": 0,
+        "flipX": false,
+        "flipY": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "playbackRate": 1,
+        "travelX": 0,
+        "travelY": 0,
+        "turn": 0,
+        "motionTime": 0
+      },
+      {
+        "asset": "vg-ke-nest",
+        "name": "披风下 · 虫群",
+        "side": "left",
+        "anchor": "feet",
+        "x": 0,
+        "y": 4,
+        "size": 331,
+        "start": 2,
+        "duration": 2,
+        "motion": "still",
+        "behind": true,
+        "opacity": 1,
+        "angle": 0,
+        "flipX": false,
+        "flipY": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "playbackRate": 1,
+        "travelX": 0,
+        "travelY": 0,
+        "turn": 0,
+        "motionTime": 0
+      },
+      {
+        "asset": "vg-ke-nest",
+        "name": "披风下 · 虫群",
+        "side": "left",
+        "anchor": "feet",
+        "x": 0,
+        "y": 4,
+        "size": 331,
+        "start": 4,
+        "duration": 0.533333,
+        "motion": "still",
+        "behind": true,
+        "opacity": 1,
+        "angle": 0,
+        "flipX": false,
+        "flipY": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "playbackRate": 3.75,
+        "travelX": 0,
+        "travelY": 0,
+        "turn": 0,
+        "motionTime": 0
+      },
+      {
+        "asset": "vg-shadow",
+        "name": "皇帝投影",
+        "side": "left",
+        "anchor": "feet",
+        "x": 0,
+        "y": 0,
+        "size": 290,
+        "start": 0,
+        "duration": 4.533333,
+        "motion": "still",
+        "behind": true,
+        "opacity": 1,
+        "angle": 0,
+        "flipX": false,
+        "flipY": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "playbackRate": 1,
+        "travelX": 0,
+        "travelY": 0,
+        "turn": 0,
+        "motionTime": 0
+      },
+      {
+        "asset": "vg-shadow",
+        "name": "靶点投影",
+        "side": "right",
+        "anchor": "feet",
+        "x": 0,
+        "y": 0,
+        "size": 151,
+        "start": 0,
+        "duration": 4.533333,
+        "motion": "still",
+        "behind": true,
+        "opacity": 1,
+        "angle": 0,
+        "flipX": false,
+        "flipY": false,
+        "scaleX": 1,
+        "scaleY": 1,
+        "playbackRate": 1,
+        "travelX": 0,
+        "travelY": 0,
+        "turn": 0,
+        "motionTime": 0
+      },
+      {
+        "asset": "vg-ke-native-fang",
+        "name": "原件 · 咬合",
+        "side": "left",
+        "anchor": "feet",
+        "x": 343,
+        "y": 54,
+        "size": 650,
+        "start": 1.933333,
+        "duration": 0.966667,
+        "motion": "still",
+        "behind": false,
+        "opacity": 1,
+        "angle": 0,
+        "flipX": false,
+        "flipY": false,
+        "scaleX": 2.432360891303733,
+        "scaleY": 2.4343869433282026,
+        "playbackRate": 1,
+        "travelX": 0,
+        "travelY": 0,
+        "turn": 0,
+        "motionTime": 0
+      },
+      {
+        "asset": "vg-ke-native-scatter",
+        "name": "原件 · 虫翅飞散",
+        "side": "center",
+        "anchor": "feet",
+        "x": 227,
+        "y": -261,
+        "size": 650,
+        "start": 1.933333,
+        "duration": 1.816667,
+        "motion": "still",
+        "behind": false,
+        "opacity": 1,
+        "angle": 0,
+        "flipX": false,
+        "flipY": false,
+        "scaleX": 1.8102031328876456,
+        "scaleY": 1.8112923186944083,
+        "playbackRate": 1,
+        "travelX": 0,
+        "travelY": 0,
+        "turn": 0,
+        "motionTime": 0
+      }
+    ],
+    "audioCues": [
+      {
+        "sound": "888503f7af9538e4087b",
+        "at": 0,
+        "volume": 84,
+        "speed": 1,
+        "group": 0
+      }
+    ],
+    "actors": {
+      "left": {
+        "action": "vg_ke-idle",
+        "offsetX": -22,
+        "rise": 36,
+        "flip": false,
+        "at": 0,
+        "cues": [
+          {
+            "at": 0.633333,
+            "action": "vg_ke-3-2"
+          },
+          {
+            "at": 0.866667,
+            "action": "vg_ke-3-3"
+          },
+          {
+            "at": 0.933333,
+            "action": "vg_ke-3-4"
+          },
+          {
+            "at": 1,
+            "action": "vg_ke-3-5"
+          },
+          {
+            "at": 1.1,
+            "action": "vg_ke-3-6"
+          },
+          {
+            "at": 1.2,
+            "action": "vg_ke-3-7"
+          },
+          {
+            "at": 1.333333,
+            "action": "vg_ke-3-8"
+          },
+          {
+            "at": 1.5,
+            "action": "vg_ke-3-9"
+          },
+          {
+            "at": 1.633333,
+            "action": "vg_ke-3-10"
+          },
+          {
+            "at": 1.866667,
+            "action": "vg_ke-3-11"
+          },
+          {
+            "at": 2.033333,
+            "action": "vg_ke-3-12"
+          },
+          {
+            "at": 4.166667,
+            "action": "vg_ke-idle"
+          }
+        ]
+      },
+      "right": {
+        "action": "idle",
+        "offsetX": 4,
+        "rise": 36,
+        "flip": false,
+        "at": 0,
+        "cues": [
+          {
+            "at": 1.9,
+            "action": "hurt"
+          },
+          {
+            "at": 1.966667,
+            "action": "hidden"
+          },
+          {
+            "at": 4.1,
+            "action": "hurt"
+          },
+          {
+            "at": 4.4,
+            "action": "idle"
+          }
+        ]
+      }
+    }
+  },
+  "cues": [
+    {
+      "at": 0,
+      "volume": 84,
+      "speed": 1,
+      "group": 0,
+      "file": "蜚蠊皇帝/03-皇帝的捕食.ogg"
+    }
+  ]
+}

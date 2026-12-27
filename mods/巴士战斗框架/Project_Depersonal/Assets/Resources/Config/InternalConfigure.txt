@@ -167,6 +167,26 @@
             "Key": "bus97264_support",
             "Path": "Resources/Texture/BuffIcon/bus97264_support",
             "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_heat",
+            "Path": "Resources/Texture/BuffIcon/bus97264_heat",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_barrier",
+            "Path": "Resources/Texture/BuffIcon/bus97264_barrier",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_bloodshield",
+            "Path": "Resources/Texture/BuffIcon/bus97264_bloodshield",
+            "Ext": ".png"
+          },
+          {
+            "Key": "bus97264_ampule",
+            "Path": "Resources/Texture/BuffIcon/bus97264_ampule",
+            "Ext": ".png"
           }
         ]
       }

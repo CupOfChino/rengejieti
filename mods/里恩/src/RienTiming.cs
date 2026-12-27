@@ -37,8 +37,8 @@ namespace RienPartner
         // 戴面具断空 37 滑步后的脚点，距靶心 365 个工程像素。
         internal const float ThroughReach=365;
         internal static bool SpaceCut(int id)=>id is 8 or 37;
-        internal const float CutAngle=36f;
-        const float AttackRate=40f;
+        internal const float CutAngle=34.8f;
+        internal const float AttackRate=40f;
         internal const int WindupFrames=8;
         internal static int Blink(int id)=>Peaks[id][0]-4;
         // 光瓣与收腕、后撤共用同一个八帧区间。连刺的短点刺间不重复蓄力。
@@ -52,6 +52,17 @@ namespace RienPartner
         // 从停顿结束、再次前冲的瞬间计时。刀光、错位和余墨同帧结束。
         internal static float Remaining(float age)=>1-Ease((age-Opening-Hold)/Closing);
         internal static float Separation(float age)=>Ease(age/Opening)*Remaining(age);
+        // 官方斜光落刃后一帧展开，错位同拍。S3 的收势只有一秒，尾段须在交还角色前归零。
+        internal static float CutClock(float age,float available){
+            float t=age-1,close=Opening+Hold;
+            if(t<=close)return t;
+            float span=Math.Max(1,Math.Min(Closing,available-1-close));
+            return close+(t-close)*Closing/span;
+        }
+        internal const float SwitchFrame=6f;
+        internal static float SwitchAlpha(float t)=>t<SwitchFrame?
+            1-.82f*Ease((t-1)/(SwitchFrame-1)):.18f+.82f*Ease((t-SwitchFrame)/3.5f);
+        internal static float SwitchInk(float t)=>.76f+.10f*Ease(t/SwitchFrame)-.42f*Ease((t-SwitchFrame)/4);
         // 刀口两边反向滑开，左右出刀只镜像沿刃方向。间隙留给原有的银白刃光。
         internal const float CutSlide=.46f;
         internal static (float slide,float gap) CutShift(int attackSide,int bank,float amount)
@@ -100,7 +111,7 @@ namespace RienPartner
             internal float When(float frame)=>frame<=PauseAt?frame:frame+StopFrames;
         }
         internal static int Frames(int id,int count)=>id switch {3=>count+9,15=>count+7,20=>43,32=>42,36=>count+2,_=>count};
-        internal static float Speed(int id)=>id switch {9=>120f,12=>39f,10 or 11=>30f,_=>AttackRate};
+        internal static float Speed(int id,bool finale=false)=>id switch {9=>finale?60f:30f,12=>39f,10 or 11=>30f,_=>AttackRate};
         internal static bool Fast(int id)=>Pierce(id)||id is 2 or 5 or 7 or 16 or 17 or 19 or 21 or 23 or 27 or 29 or 39;
         internal static int Placement(int id)=>id is 2 or 13 or 22 or 35?8:0;
         // 盘镰原片 32 帧。补斩的第 0 帧紧接其后，两段共用一个播放队列。
@@ -113,8 +124,13 @@ namespace RienPartner
             return Math.Max(baseFrames,Math.Min(9,3+(int)Math.Ceiling(distance/36f)));
         }
         // 提速只作用于出招。一次渲染若跨过两种速度的边界，剩余时间按新速度推进。
-        internal static float Advance(int id,float cursor,float dt,Crossing crossing){
-            float ticks=dt*Speed(id);
+        internal static float Advance(int id,float cursor,float dt,Crossing crossing,bool finale=false){
+            float ticks=dt*Speed(id,finale);
+            // Furioso 回环、盘镰用 40 帧。下劈打完再把最后 12 帧定姿压进 7 帧，跨界只加速余量。
+            if(finale){
+                if(id is 17 or 19)return cursor+ticks;
+                if(id==43)return cursor+ticks+Math.Max(0,ticks-Math.Max(0,19-cursor))*(12f/7f-1);
+            }
             if(!Fast(id))return cursor+ticks;
             const float rate=1.25f;
             float next=cursor+ticks*rate;
@@ -132,6 +148,19 @@ namespace RienPartner
             if(crossing!=null)Normal(crossing.PauseAt,crossing.Resume);
             return next;
         }
+        // 停身按实耗时间结束。单次长帧只允许带走 50ms 的复动，避免从靶心跳到落点。
+        internal static float RenderStep(int id,float cursor,float dt,Crossing crossing,float end,bool cutPlaying,bool finale=false){
+            bool paused=crossing!=null&&cursor>=crossing.PauseAt&&cursor<crossing.Resume;
+            if(!cutPlaying&&!paused)dt=Math.Min(dt,.05f);
+            if(paused&&Through(id))dt=Math.Min(dt,(crossing.Resume-cursor)/AttackRate+.05f);
+            float next=Advance(id,cursor,Math.Max(0,dt),crossing,finale);
+            return Through(id)&&cursor<end-1&&next>=end?end-1:next;
+        }
+        // 盘镰补刀接断空时，把短距离收脚并入举镰，人物与贴身墨迹沿同一条轨迹渐进。
+        internal static float EntryOffset(float offset,float cursor,int frames)=>
+            frames>0?offset*(1-Ease(cursor/frames)):0;
+        // 仅在整招结束时使用，余墨前半留姿，后半随墨退场。
+        internal static float SettleAlpha(float progress)=>1-Ease(2*progress-1);
         // 演出帧与原片帧分开。连刺按出力点对齐原图及音轨，压短长枪中间的收枪等待。
         internal static float SourceTime(int id,float t){
             float Map(float a,float b,float c,float d)=>c+(d-c)*(t-a)/(b-a);

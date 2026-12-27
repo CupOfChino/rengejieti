@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>师徒招式对照 · 瓦伦希娜与卢西奥</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><i>Ⅰ</i><div><small>巴勒莫解体剑术</small><h1>师徒招式对照</h1></div></div>
+  <nav id="roles" aria-label="角色"></nav>
+  <a id="source" target="_blank" rel="noopener">查看原版轨道 ↗</a>
+</header>
+<nav class="skills" id="skills" aria-label="招式"></nav>
+<section class="heading">
+ <h2 id="title">读取本地演出…</h2>
+ <select id="mode" aria-label="原版来源"><option value="try">方案对照 · 整招</option><option value="hd">原版分层 · 单段</option><option value="film">游戏实录 · 整招</option><option value="timeline">原版合成 · 单段</option></select>
+ <nav id="parts" aria-label="原版分段"></nav>
+ <select id="lane" hidden aria-label="原版特效轨"><option value="0">原版特效轨 1</option><option value="1">原版特效轨 2</option></select>
+ <select id="align" aria-label="对齐方式"><option value="hit">按动作对齐</option><option value="zero">从头同播</option></select>
+</section>
+<div id="error" role="alert" hidden></div>
+<section class="pair" id="pair">
+ <article class="original">
+  <div class="cap"><h3><b id="sideName">原版</b> <span id="num"></span></h3><code id="origID"></code><time id="origTime"></time></div>
+  <video id="clip" preload="metadata" playsinline muted src="../../video/39860503251-1-192.mp4" aria-label="原版实录"></video>
+  <canvas width="1440" height="864" id="original" aria-label="原版单段"></canvas>
+  <div class="track"><div id="dots1"></div><input type="range" id="seek1" min="0" step="any" value="0" aria-label="原版进度"></div>
+  <div class="points" id="marks1"></div>
+ </article>
+ <article class="current">
+  <div class="cap"><h3><b id="labelRight">自制</b> <span>整招分镜</span></h3><code id="nowID"></code><label class="mini"><input id="mirror" type="checkbox">镜像</label><select aria-label="放大现版" id="zoom" class="mini"><option value="1">100%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="1.75">175%</option></select><time id="nowTime"></time></div>
+  <canvas width="1440" height="864" id="current" aria-label="现版整招"></canvas>
+  <div class="track"><div id="dots2"></div><input type="range" id="seek2" min="0" step="any" value="0" aria-label="现版进度"></div>
+  <div class="points" id="marks2"></div>
+ </article>
+</section>
+<div id="layerTools" hidden>
+ <strong>左侧原件</strong>
+ <select id="fxpick" aria-label="单看某层原件"></select>
+ <label><input type="checkbox" id="show-body" checked>人物</label>
+ <label><input type="checkbox" id="show-blade" checked>武器与光效</label>
+ <label><input type="checkbox" id="show-hit" checked>受击</label>
+ <label><input type="checkbox" id="show-bg" checked>背景</label>
+ <button id="fxreset">恢复全部</button><small id="layerCount"></small>
+</div>
+<div class="controls">
+ <button id="restart">↻ 从头播</button><button id="play" class="lit">▶ 播放</button>
+ <button id="back" aria-label="前一帧">−1 帧</button><button id="next" aria-label="后一帧">+1 帧</button>
+ <select id="rate" aria-label="播放速度"><option value="1">原速</option><option value="0.75">0.75 倍</option><option value="0.5">半速</option><option value="0.25">0.25 倍</option></select>
+ <label><input type="checkbox" id="loop"> 循环</label>
+ <select id="sound" aria-label="声音"><option value="off">静音</option><option value="left">听原版</option><option value="right">听模组</option><option value="burst" hidden>模组 + 模拟引爆</option></select>
+ <span class="spacer"></span>
+ <button id="anchor">回到对照点</button>
+ <button id="solo">单看现版整招</button>
+</div>
+<section class="guide">
+ <div><b id="tag"></b><span id="note"></span></div>
+ <div class="meta" id="timing"></div>
+</section>
+<details>
+<summary>读图说明与对照范围　·　空格播放，← → 逐帧</summary>
+<p>「方案对照」左侧沿用右侧动作。瓦伦希娜按实战倍率放大原件，解象最后一击接自制末斩。右侧保留原有自制分镜。卢西奥仍使用右侧方案。左侧参考音来自原件分段，实战沿用模组声音，「模组 + 模拟引爆」假定目标可引爆，在对应伤害点播放一次示意音。实战由本段结算决定是否播放和音量。</p>
+<p>「原版分层」用原始姿势和原始事件秒数，按每单位 150 像素重采 20 个前景层，3 个整屏背景读原浮点采样。受击层挂在示意靶心，另外几层跟随角色，站位为比较用的近似值。空挂点跳过，只有一帧的挂件显示首张采样。图层可单独查看。</p>
+<p>「游戏实录」取自本地 30 帧参考视频，使用原声，保留录制的运镜和位移。F 为原片帧号，按动作近似配对，切换段号可重新对齐。原片里的镜头会改变人物大小。现版可手动镜像或放大，方案对照两侧同步，只影响查看。逐帧步长随左侧切换，实录为 1/30 秒，轨道为 1/60 秒。</p>
+<p>「原版合成」按 Four 本体时间轴单独播放，保留原图、图层变换、30 帧特效采样和原始秒数。没有补画场外位移、受击目标或摄像机。原始预览会裁高光，特效锐度和亮度请以游戏为准。带 × 的数值是事件内连击数，接续标记不表示必定接下一段。</p>
+<p>右侧使用本地发布素材和编辑器。瓦伦希娜按固定站位展示，分镜秒乘 0.6，处置含回身开火。卢西奥按每秒 37.5 帧换算，保留分镜的移动和靶子。实战足步、动态粒子、命中停顿、结算等待和条件效果可能不同。分轨试听同组声音取首个候选，供比较节奏。</p>
+<p>按动作对齐只平移时间轴，使用原版指定伤害事件和现版对应动作或特效峰值。两侧的事件个数、结算和站位可能不同。点时间标签或拖任一进度条都能定位，切到「从头同播」可看双方从零起手。预知与「我将守护」没有独立原版攻击段，预知反击可看解兔。</p>
+</details>
+</main>
+<script src="file:///E:/lim/五人战斗特效/Four/catalog.js"></script>
+<script src="../../temp/师徒同屏缓存/renderer.js"></script>
+<script src="../../temp/师徒同屏缓存/index.js"></script>
+<script src="../../temp/师徒同屏缓存/textures.js"></script>
+<script src="../../temp/师徒同屏缓存/瓦伦实战.js"></script>
+<script src="招式映射.js"></script>
+<script src="原件图层.js"></script>
+<script src="compare.js"></script>
+</body></html>

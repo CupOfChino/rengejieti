@@ -1,4 +1,4 @@
-"""检查三份源码或工坊包的状态图标和双语描述。只读，不启动游戏。"""
+"""检查框架、旧状态表和两个角色的状态图标和双语描述。只读，不启动游戏。"""
 import argparse
 import io
 import json
@@ -74,9 +74,68 @@ def tokens(s):
     return [match[1] or "stage_" + match[2] for match in TOKEN.finditer(s)]
 
 
+def status_rules(label, text):
+    """比较两种语言的时机和数值，忽略图标编号及富文本色值。"""
+    timings = {
+        "引爆时": ("On Burst", "FFA15E"), "命中时": ("On Hit", "A8E96D"),
+        "暴击时": ("On Critical", "B3F26E"), "受到攻击时": ("When Attacked", "EE827B"),
+        "回合开始时": ("Turn Start", "55D8EF"), "回合结束时": ("Turn End", "55D8EF"),
+        "受到致命伤害时": ("On Lethal Damage", "EE827B"), "战斗结束时": ("Battle End", "BFA4EB"),
+    }
+    text = TOKEN.sub("", text)
+    tags = []
+    for tag in re.findall(r"\[([^]]+)\]", text):
+        rule = next(((en, color) for zh, (en, color) in timings.items() if tag in (zh, en)), None)
+        if not rule or f"<color=#{rule[1]}>[{tag}]</color>" not in text:
+            raise ValueError(f"{label} 时机名称或颜色不符 [{tag}]")
+        tags.append(rule[0])
+    plain = re.sub(r"(?i)\bonce\b|一次", "1", re.sub(r"<[^>]+>", "", text))
+    return tags, Counter(re.findall(r"\d+(?:\.\d+)?%?", plain))
+
+
+def check_status_text(bus, items, cases):
+    """按表内 TarKey 核对公共状态。旧表沿用自己的状态编号、名称和词条键。"""
+    legacy = (885132, 885134, 885148, 885153, 885336, 885333, 885337, 885205, 885339, 885131)
+    old_ids = dict(enumerate(legacy, 97264001))
+    bg = items / "3810876729" if items else MODS / "自定义播放战斗背景和BGM"
+    shared = {}
+    for root, ids, name, key in (
+        (bus, range(97264001, 97264033), "BusCombat", "BusCombat.localization.json"),
+        (bg, legacy, "CustomBattleBg", "CustomBattleBg.Status.localization.json"),
+    ):
+        if root == bg and items and not root.exists():
+            continue  # 单独核对框架和两个角色的分发包
+        words = parse((root / "resource/status/localization.json").read_bytes())
+        if items and parse(packed(root / f"Bus/{name}.assets", {key})[key]) != words:
+            raise ValueError(f"{name} 内外状态词库不同")
+        for number in ids:
+            row = parse((root / CONFIG / f"Game/Buff/{number}.txt").read_bytes())["Data"]["value"]
+            field = row["Des"]
+            pair = words[field["TarKey"]]
+            if row["Id"] != number or field["InputText"] != pair["zh"] or not pair["en"].strip():
+                raise ValueError(f"{number} 双语状态表不符")
+            if root == bus and number in old_ids:
+                shared[old_ids[number]] = {
+                    lang: re.sub(r"\[\[buff:(\d+)\]\]", lambda m: f"[[buff:{old_ids.get(int(m[1]), m[1])}]]", text)
+                    for lang, text in pair.items()
+                }
+            if root == bg and shared[number] != pair:
+                raise ValueError(f"{number} 旧版状态描述未同步")
+            if Counter(tokens(pair["zh"])) != Counter(tokens(pair["en"])):
+                raise ValueError(f"{number} 中英文图标不一致")
+            if status_rules(number, pair["zh"]) != status_rules(number, pair["en"]):
+                raise ValueError(f"{number} 中英文时机或数值不一致")
+            for lang, text in pair.items():
+                if re.search(r"[\u2063\u2064]|武器伤害骰\+|由剧本决定|最多|清空|清除全部层数", text):
+                    raise ValueError(f"{number} {lang} 仍有旧版状态写法")
+                if tokens(text):
+                    cases.append([name, f"{number}.{lang}", text, ",".join(tokens(text))])
+
+
 def audit(items, game, emit=False):
     roots = {mod: (items / number if items else MODS / mod) for mod, number in IDS.items()}
     errors, cases = [], []
+    check_status_text(roots[BUS], items, cases)
     report = []
     known, registered = {}, {}
     native = set()

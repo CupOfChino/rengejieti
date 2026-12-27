@@ -2,13 +2,21 @@
 
 **[最高优先级 · 框架修改归属](../AGENTS.md)**　只有负责框架的对话可以修改框架。其他模组请整理需求后发给框架对话统一处理。不清楚框架范围或负责对话时先联系用户。用户另行授权时听用户的安排。
 
-## 4.0.1 工坊底层 · 2026-12-18
+<a id="401-工坊底层--2026-12-18"></a>
+
+## 工坊底层与版本校验
 
 工坊版使用游戏内置加载器。先读 [工坊接入、版本与订阅依赖](../mods/巴士战斗框架/IL2CPP/Workshop/README.md)。入口是 mod.json 指定的 IProjectXMod，包根目录来自 LoadedMods 的 SourcePath。旧 DepModLoader 3857858378 在 Steam 查询时返回文件不存在。不要把 BepInEx、DepMods、测试入口、开发路径和工坊简介 txt 打入正式包。七项发布用 -PublishedOnly，跑团伙伴无独立条目，不能更新 2919360679。
 
-当前 4.0.1 资源 347、代码 369。七个框架条目、独立联机补丁及里恩、瓦伦希娜、卢西奥三个独立调查员模型的依赖见上方工坊接入表。独立模型各自打包，接待战代码变更时须同步核对框架加载清单。代码热更后应复核引擎、七个热更库、动态回调和不同订阅组合。线上依赖由用户自行维护，涉及角色代码时先交框架对话统一核对。
+框架源码适配 4.0.2 资源 455、代码 526，工坊版本以发布记录为准。代码 526 使用热更目录的七个程序集，代码编号为 0 时使用安装目录的五个基线程序集。由 [Resolve-GameCode.ps1](../mods/巴士战斗框架/IL2CPP/Resolve-GameCode.ps1) 选择整套生效代码。热更检测、接口对比、七项构建与主菜单验收见[框架本地热更检查](../mods/巴士战斗框架/IL2CPP/Workshop/README.md#本地热更检查)。七个框架条目、独立联机补丁及里恩、瓦伦希娜、卢西奥三个独立调查员模型的依赖见上方工坊接入表。独立模型各自打包，接待战代码变更时须同步核对框架加载清单。代码热更后应复核引擎、本次生效的全部程序集、动态回调和不同订阅组合。线上依赖由用户自行维护，涉及角色代码时先交框架对话统一核对。
 
-[巴士联机补丁](../mods/巴士联机补丁/AI协作文档.md) 是独立可选的联机框架，由框架负责人维护。单独构建验证，不加入七项单机包或其 Catalog。普通战斗已接配置核对、自定义心、领域结算与媒体、目标箭头及可选多行动槽。已接里恩、瓦伦希娜、卢西奥的独立手牌、共享目标、基础分段伤害及协攻。部分角色专属效果、代挡与外部加槽接口仍待适配，尚未双机验证。完整接待战和剧情演出仅保留单机。工坊条目为[巴士底层模组联机补丁](https://steamcommunity.com/sharedfiles/filedetails/?id=3861862701)。
+[巴士联机补丁](../mods/巴士联机补丁/AI协作文档.md) 是独立可选的联机框架，由框架负责人维护。单独构建验证，不加入七项单机包或其 Catalog。普通战斗已接配置核对、自定义心、领域结算与媒体、目标箭头及可选多行动槽。里恩、瓦伦希娜、卢西奥支持入本发装、独立手牌、共享目标、分段出招和协攻。联机补丁自行处理房主结算与本地演出，角色适配范围及验证限制见[当前说明](../mods/巴士联机补丁/README.md)。完整接待战和剧情演出仅保留单机。工坊条目为[巴士底层模组联机补丁](https://steamcommunity.com/sharedfiles/filedetails/?id=3861862701)。
+
+### 工坊发布包留存
+
+每次工坊提交成功并回读确认后，按条目编号把已被新版替代的旧包移到 `工坊待上传/可直接删除/<原批次>/<条目号>`，由用户统一删除。混合批次保留仍在用的条目，不按日期整批搬走。未发布候选、联调目录、还原包与源码不参与这一步。
+
+本地长期保留发布记录，包括条目编号、版本、改动说明、Steam 回执、双语快照和文件校验清单，放在 `工坊待上传/发布记录-*/`。Git 忽略整个 `工坊待上传/`。需要回退时，先确认对应版本的源码和素材已提交，再按记录重建和核对。
 
 ## 拇指大厅 · 4.0.1 完整接待
 
@@ -23,6 +31,30 @@
 - 二阶段入场和行动槽见 ValennaReceptionPhases.cs、VergiliusGuide.cs。维吉里乌斯 885400 固定两槽。每个玩家对卢西奥的攻击槽解放一个单体槽，按瓦伦希娜的槽从右往左牵制并跳过处置。单人血幕按开战调查员数，不计伙伴和召唤物。数值以用户确认的完整接待规则为先，Wiki 只补缺。
 - 向导的战斗对白按巴士本地wiki「友方-维吉里乌斯」核对，战前为另一个语音库。打包带齐 12 句对白、15 个出招声和双语字幕。卢西奥退场后的下一回合开始循环第 5 至 9 组。复测小人和头顶能否打开单人详情、闪避半伤切割是否保留双槽、血泪扣 600 层屏障时是否跳数。入口和诊断日志见[本模组维护说明](../mods/boss战%20瓦伦希娜/README.md#正式版接待维护)。
 - 技能、反应、演出和纯数值分别见 VergiliusAttack、VergiliusStatus、VergiliusFilm、VergiliusRules。角色、短剑 885410、特质 885411 至 885418、状态 885431 至 885433 由 tools/vergilius_data.ps1 生成。短剑斗殴 +10 与削闪独立，技能不叠加武器 DB。运行 tools/test_guide.ps1 和 tools/test_reception.ps1 后按 IL2CPP/README.md 验证。打包从现有工程刷新物品索引与双语表。重建工程需保留 7 张 valenna_story_ 头像与 Audio/BGM 两首曲目。
+
+## 维吉里乌斯常态五招 · 编辑器与实战
+
+- 运行 [打开特效编辑器](../tools/打开特效编辑器.cmd)，在「技能分镜」的「维吉里乌斯（常态）」选择整招。885401 至 885405 依次为烧灼穿刺、灼热切割、追随流向、我将开拓道路、闭嘴。与助战技能同号，实战首招名为「灼热穿刺」。未开放变身。五招音轨由编辑器独立保存到本地。
+- 先按 [9-45 灰底](https://www.bilibili.com/video/BV1Gmb26ZEbt/) 约 00:59.8 至 01:18.6 对动作、越身方向和停顿，再查巴士本地wiki 的 9-42 援助技能。第四招 01:12.15 附近五道短剑痕后再穿身、反向贴地扫斩，仍计三次主命中。末招踢中约停 0.8 秒再踢飞。两帧起步，收招停在落点。默认关闭运镜和循环。出招方 steps 先按起始站位采样，受击方 targetSteps 后移，脚底投影留在地面。
+- 「心」「望」是角色预览开关，避免写成按秒出现的技能图层。心直接用自定义心的 xin_glow。实战开拓和闭嘴按理智判定是否显示望。materials.json 的 mounts 以原图左上为原点，记录刀身和脚的坐标及角度。蓄力到收腿前用 foot，其余用 blade。镜像由画布处理。待机循环 24 帧，每帧 0.125 秒，脚点固定，金环跟着持刀手。
+- 五份分镜在模组 resource/vfx，音轨配置在 resource/skill-audio。vergilius/materials.json 记录脚点与序列。维吉里乌斯与残影按待机脚点折算到师徒分镜的 148 像素。招式按 30 帧每秒编排，先检查鞋尖、刀尖，再调整外弧、墨痕、焰带、火尘和辉光。「查看整招」先读本招用图，避免首次突进时漏帧。
+- 原动作取自 E:\lim\_save\素材库\_NPC与敌人\SD\400012_Vergilius_EgoAppearance 的常态部分。独立短刀取同级 400012_VergiliusAppearance 下 Vergilius_idle.png 左上 234×275 区域，编辑器可选「短刀 · 独立武器」。已有动作含刀。resource/维吉里乌斯 下保留 128×128 装备图标和 64×64 伙伴头像。头像以用户立绘为准，参照师徒头像，按用户示例在展肩透明原稿上取近景。维吉里乌斯头像近景.png 保留发顶与耳坠，底边只露领尖。
+- 声音取自 BV1Gmb26ZEbt 的 01:00.10 至 01:18.47。resource/sound/维吉里乌斯/常态 存 22 个 OGG，五招共 24 次触发。每段含两帧前导，按 30 帧每秒将 at 设为（发声帧 − 2）/ 30。第四招连刺交叉淡化，第五招在第 94 帧踢中、第 120 帧踢飞。只调声音用编辑器，重建分镜不会覆盖音轨。若需重切，设置 VG_AUDIO_SOURCE 指向同版完整原声音轨，运行 D:\codexmcp\valenna_vergil_audio.py，核对 NEW/stage 后再选用。
+- 常态五招音效已由用户试听确认。援助被动查本地「巴士本地wiki/主线战斗9-42」HTML 第 3730 至 3800 行，展开「援助单位 → 维吉里乌斯 → 被动能力」。猩红视线与心-猩红视线独立，血幕未列护盾量，血泪和血幕未注明常态是否生效。常态助战的最终规则参阅上节和模组 README。
+- 在仓库根目录重建时，VALDIR 指向瓦伦希娜模组，NEW 指向其 temp 下的新工作目录。本地 D:\codexmcp\valenna_vergil_ 前缀的 fx.py、shows.py 依次生成 NEW/proto，复核后仅替换对应文件。shows.py 会调用 idle.py 生成待机。capture.mjs film 用后台 Chrome 导出编辑器画面，第五招单独打开望演示挂点。export.py 合成试听、慢放与呼吸对照。import.ps1 负责图集和头像规格。维护仓库的编辑器改动按巴士框架协作文档核对镜像。
+
+## 瓦伦希娜完整接待演出 · 2026-12-18
+
+- [模组入口](../mods/boss战%20瓦伦希娜/README.md) 的 src/ValennaBossEncounter 控制完整路线、胜利与结算，ValennaReceptionPhases 在开场与半血后的下一回合播放。仅真实胜利写入标记后、发奖励前播片尾。读档补结算、战败、技术性失败和直接接待跳过。维吉里乌斯于破窗后参战，皇帝只借前臂。
+- ReceptionCinema 从 resource/battle-scene/reception 读取 opening、arrival、finale。ReceptionWindow 绑定 duel 和 2000×1200 背景的 uvRect，近景两倍，破窗后停止交手。开场留存 Allies 中首位非伙伴、非召唤的调查员图像与朝向，@hero 缺图或离线预览才用 investigator。死亡帧用受击图，RoleModel 与 tools/build_presentation.ps1 同步。
+- 镜头优先看 [9-42 战斗](https://www.bilibili.com/video/BV1wF6kBREAi/) 的 01:47 与 07:40，姿势看[师徒灰底演出 P2](https://www.bilibili.com/video/BV1TNNA6NEs8/?p=2) 的 00:58、01:08、02:11、02:45，墨边、橘弧和踢击停顿看 [9-45](https://www.bilibili.com/video/BV1Gmb26ZEbt/) 的 01:00 至 01:17。台词及插画查巴士本地wiki 的 9-42 战后页。原图在模组 resource、resource/卢西奥，以及 E:\lim\_save\素材库 的 _地图背景、_NPC与敌人\SD 和 12_Gregor\SD。
+- arrival 以鞋尖为命中点，约 4.26 秒踢中、5.11 秒破窗。瓦伦希娜转身顺序固定为 skill3_9 → skill3_5_#190 → skill3_12_#632 → skill3_4。第三帧仅约 59 毫秒。维吉里乌斯常态用墨绿拖尾、橙刃和双弧，心跟随助战角色。
+- finale 先用卢西奥 retire、skill3_5 和 skill3_4，6.95 秒刀落主控先裂镜，7.14 至 7.26 秒换格里高尔受击帧。长镜把心脏、虫臂和垂臂的卢西奥绑定到同一个受创点。架颈用 gd（dmg_#4232）与独立的 guard、lunging，刀刃贴下颌。score 从完整版 116.20 秒起，约第 39 至 41.84 秒淡出。落剑后留空大厅，VICTORY 只是一层画面，切黑后走原结算。
+- 碰撞声按实战和灰底 P2 波形核对。先查 resource/sound 下 Wiki音效/特殊4 的 Thumbfather_sq4_2（破窗），卢西奥/音效/特殊 的 Thumbseq_4-3（40.144 秒贯穿）和 5（余响）。9-42 战后页主要是对白。两次踢击的共同声来自实战 4.57 与 110.68 秒，鞋尖重音取 9-45 的 76.12 秒。卢西奥落刀取 P2 的 67.93 秒。音效 offset 必须为 0，正数会占用对白声道。
+- 架刀从 70.873 秒起，仅播 steel-bind.ogg。接触点只响一次，金属尾音自然衰减。架住时无摩擦循环和二次触发，留出对白。不要再叠加循环的 Thumbseq_7 或 blade-trace。80.936 秒仍用 Thumbseq_6-2 收刀。单独重做可用 D:\codexmcp\valenna_942_mix.py 的 steel 命令，调用同目录的 valenna_942_steel.py。
+- valenna_942_mix.py 的 relink 由 arrival 的 finish_take 调用，直接复用正式目录的 OGG。只在重新裁音时用 extract，需 NumPy、imageio_ffmpeg 与本机原片的音轨。修改分镜后先跑 tools/test_reception.ps1 核对接触时刻。
+- 本机脚本在 D:\codexmcp，文件前缀 valenna_942_。在已有正式资源上依次运行 cast、fx、edges、impact、mark、finale 的 .py 文件，finale 会先调用 arrival，输出到模组 temp\分镜修正1218\stage。再用 review.py pages end 抽帧、render.py 导出。需要 Pillow 和 imageio_ffmpeg。旧 art、boards、preview、export 是公用函数来源，单跑旧 boards 会丢掉修订。创作脚本、视频和临时目录不进游戏包。
+- PowerShell 7 运行模组 tools/test_reception.ps1，可传 -Directory 指向 stage。核对实际文件、关键帧、背景连续性、动作顺序和碎镜音画时差。更换外置资源无须重编 DLL，进战另验首帧、跳过、主控取图和结算。
 
 ## 旧单机及外置入口验证记录 · 2026-12-18
 
@@ -198,6 +230,8 @@ Steam build 27439983 已切换到 IL2CPP 和 HybridCLR。先看[单机验收与�
 
 ## 5. 改 / 测 / 发
 
+以下是已归档的「跑团卡特质包」留下的挂载流程示例。要查看旧配置，见 `other/退役模组/跑团卡特质包`。继续开发角色用 `mods/跑团伙伴`。
+
 ```powershell
 # 1. 生成内容（跑某個 mod 自己的脚本）
 powershell -File "mods\跑团卡特质包\tools\build_traits.ps1"
@@ -340,9 +374,11 @@ $dll = "E:\SteamLibrary\steamapps\workshop\content\1477070\2925170762\BepInEx\Du
 - [ ] 角色卡的**装备**（护符/药剂/特殊武器）搬到 `Game\Item\`
 - [ ] 想做"副本结束才获得的特质"要配 `Game\InterludeVacat\`，参考 `3490801895`
 - [ ] 实测"放进编辑模组工程目录"这条本地测试路径
-- [ ] 把跑团卡特质包正式上传工坊，摆脱临时挂载
+- [ ] 在游戏中验证跑团伙伴的招募、站姿和法术演出
 
 ## 9. 边狱巴士素材提取（另一条线，和做 mod 无关，但同一套工程习惯）
+
+> 角色模组实现、现有巴士样本对比、实时粒子/斩击验证和当前实验进度，见 **`边狱巴士角色模组与实时特效验证.md`**。本节的素材提取说明仍然有效，但“游戏没有粒子系统”的旧结论已由新文档纠正。
 
 角色卡灵感来源是《Limbus Company》，要建自己的素材库。
 
@@ -1046,9 +1082,7 @@ num += OffHandWeapon.ExtraContinuousAttackCount.Value + OffHandWeapon.ExtraConti
 5. 只有 `IsTriggerActionEnd == true` 时才再触发一次 `ActionEnd`（**默认 false，所以不会递归**）；
 6. 完事执行 `Opts`（怀表用它扣充能）。
 
-`role.LastSkillRecord` 是在**选行动那一刻**写的（`SaveRoleSkillSelectRecord`，363037）——
-所以 `ActionEnd` 触发时它已经是"刚刚这次"的技能和目标；`UseSameSkillWithLast` 也是那一刻算好、
-存进 `role.UseSameSkillWithLast` 的。
+4.0.1 普通战斗的 `ExecuteCurrentRoleActionCore` 先运行行动，满足记录条件后执行 `SaveRoleSkillSelectRecord`，随后调用 `ActionEnd`。战斗技能按行动类型和技能来源键与上次记录比较，结果存入 `UseSameSkillWithLast`。怀表在行动结束时读取刚保存的记录。停滞块（861）在回合末重放，精准节奏（51）使用技能选项的 `UseLastSkillRecord`。巴士牌组的处理见[重复上次行动](../mods/巴士战斗框架/接口手册.md#重复上次行动)。
 
 > **想在特质/Buff 上做"真·额外行动"**：配一个隐藏 buff → `Events` 里 `EBuffTrigger: 5`（ActionEnd）
 > + 自己的 Check（比如"这次是近战武器攻击"）+ `Funcs: Buff_TriggerBattleActionEffect { UseLastRecord: true, UseLastActionTargets: true }`，
@@ -1221,8 +1255,10 @@ num += OffHandWeapon.ExtraContinuousAttackCount.Value + OffHandWeapon.ExtraConti
 
 ### 跨模组战斗状态（2026-12-14）
 
+- 里恩 0.4.26（3856165907）直接依赖巴士战斗框架 0.2.0（3854908953）。[下回合队列](../mods/巴士战斗框架/src/NextRoundBuffs.cs) 会检测旧背景插件，共存时复用，单装时自己处理遮罩和到期发放。接口与范围见[框架手册](../mods/巴士战斗框架/接口手册.md)。
 - 2026-12-16 工坊先更新自定义背景 0.3.1（3810876729，清单 1510581275902006349），再更新瓦伦希娜 0.8.4（3845388588，清单 2988435661378111184）。仅用 `SetItemContent` 提交内容，发布后核对两种语言的页面信息和公开改动说明。
-- 瓦伦希娜 0.8.4（3845388588）依然使用自定义背景、心插件，独立于巴士框架。[ValennaPrescience](../mods/boss战%20瓦伦希娜/src/ValennaPrescience.cs) 的 SaveDeferredDodge 在单组攻闪延后展示时暂存该段，RecordSegment 按攻击骰取回，避免同一行动多次预投覆盖先前闪避。
+- 瓦伦希娜 0.8.4（3845388588）依然使用自定义背景、心插件，独立于巴士框架。[ValennaPrescience](../mods/boss战%20瓦伦希娜/src/ValennaPrescience.cs) 的 SaveDeferredDodge 在单组攻闪延后展示时暂存该段，RecordSegment 按攻击骰取回，避免同一行动多次预投覆盖先前闪避。里恩按整招预投、按段命中，详细顺序见[里恩协作文档](../mods/里恩/AI协作文档.md)。
+- 旧测试宿主 3031614456 的文件用里恩 tools/test_install.ps1 -Unmount 按原挂载清单撤挂，使用正式条目时避免启用两份。正式上传不需要挂载。
 
 ### 旧版跨模组战斗状态（2026-12-12）
 
@@ -1239,6 +1275,7 @@ num += OffHandWeapon.ExtraContinuousAttackCount.Value + OffHandWeapon.ExtraConti
 - **每个目标独立结算。** 原生范围对抗会按判定结果分批回调；同一招只播一次演出，每个命中目标按自己的骰段排队。聚拢时保留横纵间距，收招与战斗中断都还原脚点。相机或模型缺失时也要兑现已命中的伤害。可对照 `LucioAttack.cs` 和 `LucioShows.cs`。
 - **以跳字为时机的效果，接到实际扣血处。** `BattleRole.OnHit` 的末尾还有装备和命中后事件。猎人末刀、解鹿后两刀在 `SetDamage` 的生命变化后接引爆，受血障等影响绕过扣血时由命中收尾补一次。连续引爆应逐次读取剩余层数。共用时机的两招仍要分别核对次数、击杀归属与奖励。
 - **小尺寸和换边要单独看。** 分别看伙伴选择页与战斗头像，背剑角色尤其容易露出父节点镜像。普通待机和架势待机各看一个完整循环，双脚应留在原地，呼吸和发辫摆动可错开。编辑器用错排、密集、多目标三类站位查脚点与回位；实际受击、闪避和失能姿势进游戏看。
+- **瓦伦希娜起手语音**　先查实际包的 `resource/sound/预调速` 和首帧提交日志。改语速或原声后跑模组 `tools/prepare_voice.ps1` 和 `tools/test_voice.ps1`。`StrikeAudio` 预读所有候选，抽取仍在施招时，首句不能等整招解码。验证方法见[音轨说明](../mods/boss战%20瓦伦希娜/README.md)。维吉里乌斯被动警告按本地《主线战斗 9-42》的友方图标，只标向导三级、猩红视线一级。
 - **声轨按说话人验收。** 编辑器音轨百分比和游戏语音混音是两处音量。对师徒对话逐句核对说话人、字幕和上一句的实际结束时间；引爆走音效。用录音编号查起播或互斥跳过，再核对安装包里是否有同一路径的 OGG。发布前以中文现行规则对照英文骰段、关键词、工坊介绍和更新记录。[发布文件范围](../mods/boss战%20瓦伦希娜/README.md#工坊发布)
 - **给状态或特质加风味文本。** 先查本地 Wiki，或沿用作者指定的文案。将中英文末句放进 `tools/flavor.ps1` 对应的 `Buff/编号` 或 `Trait/编号`，从两份规则正文里移出原句。以鲜血护盾 885204 为例，运行 `tools/build_data.ps1` 后核对中文表和双语词库：规则末尾空一行，棕色斜体在每种语言里只出现一次。再运行 `tools/build.ps1`，把新词库嵌入 DLL。
 
@@ -1796,6 +1833,10 @@ Screen Space - Overlay 时 `worldCamera == null`，换算结果仍正确。技�
 模态弹窗提供待机人物、动态心焰、固定坐标轴、独立宽高和居中的应用/重置按钮；保存默认可点，成功弹出确认，确认后关闭两层弹窗回原面板。草稿可叉号/Esc关闭不保存，原面板数值草稿保留。
 幕间角色自身RoleLibraryKey可能为空，须经HeartVisualRoleKey从角色库解析稳定编号，不能因此把保存按钮置灰。实现另见HeartVisualSettings.cs、HeartVisualEditor.cs、HeartVisualPreview.cs和旧文件名HeartFxWidthFitter.cs。40项检查及用户实测通过；验证入口为`mods/自定义心/tools/test_visuals.ps1`。
 2026-11-18已用独立上传器更新原工坊物品3801085814，manifest=3068979684825246233。发布时显式锁定旧编号，干净暂存包只含Project_Depersonal/plugins/Uploader；上传器先`--dry-run`校验，再提交并通过线上API核对。详见外观编辑器文档发布记录。
+
+## 31. 已订阅巴士模组的心与 Furioso 特效（2026-11-18）
+
+核查四个他人巴士模组的记录与配置编号见[已订阅巴士模组-心与Furioso特效核查.md](已订阅巴士模组-心与Furioso特效核查.md)。三合一和雷橫默有“心”状态，未找到独立循环心焰；三合一的 Furioso 准备链也未找到黑烟播放。结论来自本地配置、资源与部分人物帧，没有实机测试。后续先沿 Buff 事件、角色模型切换、ExtraAnim 和人物帧继续查，不要只依赖特效名称搜索。
 
 ## 32. 杀戮尖塔2「Valencina」工坊素材提取（2026-11-22）
 

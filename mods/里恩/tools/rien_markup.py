@@ -9,8 +9,7 @@ def tags(color,**items):
         timing[name]=(color,en)
 
 tags('55D8EF',战斗开始时='Combat Start',回合开始时='Turn Start',回合结束时='Turn End',
-     使用前='Before Use',使用时='On Use',装备时='On Equip',获得时='On Gain',下回合开始时='Next Turn Start',
-     使用攻击技能时='On Attack Skill Use',第2阶段开始时='Phase 2 Start',下令战斗时='On Combat Order')
+     使用前='Before Use',使用时='On Use',装备时='On Equip',获得时='On Gain',第2阶段开始时='Phase 2 Start')
 tags('79CAD7',对抗时='On Clash',检定时='On Check')
 tags('FFA15E',攻击前='Before Attack',反击时='On Counter')
 tags('A8E96D',对抗胜利='On Clash Win',命中时='On Hit',闪避成功时='On Evade',击杀时='On Kill',
@@ -95,8 +94,8 @@ def detail(d,i,field,body,key,text):
     d[field]=text(body[0],key,body[1])
     d['BuffsLink']=[n for n in links(body[0]) if not (886141<=i<=886149 and n in popup_ids)]
 
-staff_dodge=at('使用攻击技能时','目标的闪避检定成功区间-10，目标每有1层@97264016，额外-2（至多额外-10）。',
-               'Target’s Evade success range -10. For every 1 @97264016 on the target, reduce it by 2 more (up to 10 more).')
+staff_dodge=at('使用时','若为攻击技能，目标的闪避检定成功区间-10，目标每有1层@97264016，额外-2（至多额外-10）。',
+               'When using an attack skill, reduce the target’s Evade success range by 10, plus 2 for every 1 stack of @97264016 on the target (up to 10 more).')
 draw=pair('每段独立抽取武器并与目标的闪避对抗，未命中也计入抽取。',
           'Each hit draws a weapon and clashes with Evade independently. Misses still count as draws.')
 def preference(karma):

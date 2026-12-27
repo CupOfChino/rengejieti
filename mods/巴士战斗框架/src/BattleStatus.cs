@@ -46,7 +46,8 @@ namespace BusCombat
         public const int WeakId = 97264023, EnduranceId = 97264024, DisarmId = 97264025;
         public const int ChargeId = 97264026, SupportDefenseId = 97264027;
         public const int SteadfastId = 97264028;
-        public const int LastId = SteadfastId;
+        public const int HeatDeviceId = 97264029, BloodBarrierId = 97264030, BloodShieldId = 97264031, AmpuleId = 97264032;
+        public const int LastId = AmpuleId;
 
         // 仅供绕过原生伤害骰、由作者自行预掷的攻击使用。原生骰已在 CalculationDamage 内处理。
         public static int DamageDieSides(BattleRole source, BattleRole target, int sides) =>
@@ -80,6 +81,10 @@ namespace BusCombat
         public static async Task GrantLayers(BattleRole source, BattleRole target, int id, int count,
             bool showChangeTip, object[] arguments)
         {
+#if DEP_CURRENT
+            if (id == AmpuleId)
+                throw new ArgumentException("安瓿需要通过 BattleSupport.ConfigureAmpules 登记受益人和救援规则。", nameof(id));
+#endif
             var set = StatusSet.Find(id);
             if (count <= 0 || !CanHit(target) || !BattleHelper.IsInBattle) return;
             if (id == set?.Burst)
@@ -104,6 +109,7 @@ namespace BusCombat
                 return;
             }
             await Tremor.AddLayers(source, target, id, count, showChangeTip, arguments);
+            if (id == SteadfastId) Steadfast.ReportGrant(target);
         }
 
     }

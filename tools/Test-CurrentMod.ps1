@@ -73,11 +73,27 @@ $opts=@('-nologo','-nostdlib+','-langversion:latest','-target:library','-define:
 if($Mod -eq '自定义播放战斗背景和BGM'){$opts+='-define:CUSTOM_BATTLE_BG'}
 $opts+=@($refs.Values|Sort-Object|ForEach-Object {"-r:$_"})
 $sources=@(Get-ChildItem "$dir/src" -Filter '*.cs' -File|Sort-Object Name)
+if($Mod -eq 'boss战 瓦伦希娜'){
+ $opts+='-define:BUS_GUIDE_SHIN'
+ $sources+=@(& "$PSScriptRoot/shared/GuideShin.ps1")
+}
 if($Mod -in '自定义心','自定义播放战斗背景和BGM'){
  $sources+=@(Get-Item -LiteralPath "$PSScriptRoot/shared/BuffPreview.cs","$PSScriptRoot/shared/BuffPreviewInfo.cs")
 }
+# 只改编译副本。已核实以下版本的动态特质卡含可选 libraryCard，保留双参静态特质重载。
+$libraryCard=$gameAssemblies['Project.Scripts.Runtime'] -in @(
+ '0AFF9BCBA33B17F3D315FB43957149B9561AA516A2F8C77C5452090CCEB3326F'
+ '4021EA47EFB12B1AB92BC3C56730B9D48C1D1B014904B40AB7958CCF2C4A2D5D'
+ '57643E9B08C9F3BECCE3B38C6A40706797393BEAD84C4559A1E5019D012662F4'
+ '9649E6DF409A1859918DE3C8913CB107EA2D80ACAB2B5C4700B1DEB5F488781D'
+)
 foreach($f in $sources){
  $text=[IO.File]::ReadAllText($f.FullName)
+ if($libraryCard -and $f.Name -in 'BusTraitHooks.cs','InlineRules.cs','RienTraitHooks.cs','ValennaRuleVisuals.cs'){
+  $card='(HarmonyPatch\(typeof\(UISpecialityInfoElement\),\s*nameof\(UISpecialityInfoElement\.SetElement\),\s*new\[\]\s*\{\s*typeof\(MOD_Dynamic_Trait\),\s*typeof\(bool\),\s*typeof\(ScrollRect\))(\s*\}\)\])'
+  if([regex]::Matches($text,$card).Count -ne 1){throw "请复查特质卡声明 $($f.Name)"}
+  $text=$text -creplace $card,'$1, typeof(RoleLibraryData)$2'
+ }
  $text=$text -creplace '\bBattleHelper\.(FightContent|IsInBattle|BattleCam)\b','CurrentGame.$1' -creplace '\bBattleHelper\b','CoreHelper'
  $text=$text -creplace '\b(UICharacter(?:SpecailSkill|MythicalItem|Trait)Info)Panel\b','$1Page' -creplace '\bEnterPhase\b','ServerEnterPhase'
  $text=$text -creplace '(Singleton<ResManager>\.Instance\??)\.(\w+Factory|GameAchievementList)\b','$1.Data.$2'

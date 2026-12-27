@@ -16,7 +16,7 @@
       "Description": {
         "TarKey": "rien.partner.roof.886333.description",
         "SheetKey": "",
-        "InputText": "<color=#E8B450>斗殴反击｜2段</color>\n<color=#55D8EF>[装备时]</color> 每个反击槽使最终受到的伤害-5%，单次伤害不低于10点时改为每槽-10%（可叠加）。\n<color=#55D8EF>[下令战斗时]</color> 每个反击槽获得1层[[buff:97264005]]<color=#8CD6EB>守护</color>。\n<color=#EE827B>[受到攻击时]</color> 每槽可反击1次。无法对抗的必中攻击不消耗反击次数。\n<color=#79CAD7>[对抗时]</color> 以斗殴代替闪避。\n<color=#A8E96D>[对抗胜利]</color> 免受本次攻击。\n<color=#EE827B>[对抗失败]</color> 受击后仍可反击，本技能造成的伤害-95%。\n[[stage:I]]　<color=#FFA15E>[反击时]</color> 必定抽取尚未抽到的武器，已抽齐时随机抽取。\n[[stage:II]]　<color=#FFA15E>[反击时]</color> 从全部9种武器中随机抽取，可与首段重复。",
+        "InputText": "<color=#E8B450>斗殴反击｜2段</color>\n<color=#55D8EF>[装备时]</color> 每个反击槽使最终受到的伤害-5%，单次伤害不低于10点时改为每槽-10%（可叠加）。\n<color=#55D8EF>[回合开始时]</color> 每个反击槽使自身获得1层[[buff:97264005]]<color=#8CD6EB>守护</color>。\n<color=#EE827B>[受到攻击时]</color> 每槽可反击1次。无法对抗的必中攻击不消耗反击次数。\n<color=#79CAD7>[对抗时]</color> 以斗殴代替闪避。\n<color=#A8E96D>[对抗胜利]</color> 免受本次攻击。\n<color=#EE827B>[对抗失败]</color> 受击后仍可反击，本技能造成的伤害-95%。\n[[stage:I]]　<color=#FFA15E>[反击时]</color> 必定抽取尚未抽到的武器，已抽齐时随机抽取。\n[[stage:II]]　<color=#FFA15E>[反击时]</color> 从全部9种武器中随机抽取，可与首段重复。",
         "Characteristic": null
       },
       "EffectDesc": {

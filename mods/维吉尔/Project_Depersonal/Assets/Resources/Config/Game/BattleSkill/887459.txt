@@ -1,0 +1,149 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.BattleSkillTableData,Assembly-CSharp",
+      "Id": 887459,
+      "IsCover": false,
+      "Name": {
+        "TarKey": "vg945.BattleSkill.887459.Name",
+        "SheetKey": "",
+        "InputText": "…儿子，要瞄准心脏才行。",
+        "Characteristic": null
+      },
+      "IsOverrideName": false,
+      "OverrideNames": [],
+      "Description": {
+        "TarKey": "vg945.BattleSkill.887459.Description",
+        "SheetKey": "",
+        "InputText": "<color=#EE827B>[不可改变拼点目标]</color>\n威力60＋3×4｜不可摧毁硬币｜攻击容量7\n<color=#55D8EF>[使用时]</color> 获得9层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#A8E96D>[拼点胜利]</color> 额外获得5层[[buff:97264010]]<color=#EBC556>呼吸法</color>。\n<color=#EE827B>[拼点失败]</color> 本技能造成的伤害-80%，无法暴击或造成混乱。下回合获得5层[[buff:97264017]]<color=#EE827B>易损</color>。\n[[stage:I]]　<color=#A8E96D>[命中时]</color> 施加4层随机异常（[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>、[[buff:97264001]]<color=#FFA15E>震颤</color>、[[buff:97264020]]<color=#92D76B>破裂</color>或[[buff:97264016]]<color=#68ADFF>沉沦</color>中的一种）。\n<color=#A8E96D>[命中时]</color> 若本枚硬币未被摧毁，额外造成相当于目标生命值上限25%的真实伤害。\n[[stage:II]]　<color=#A8E96D>[命中时]</color> 施加4层随机异常（[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>、[[buff:97264001]]<color=#FFA15E>震颤</color>、[[buff:97264020]]<color=#92D76B>破裂</color>或[[buff:97264016]]<color=#68ADFF>沉沦</color>中的一种）。\n<color=#A8E96D>[命中时]</color> 若本枚硬币未被摧毁，额外造成相当于目标生命值上限25%的真实伤害。\n[[stage:III]]　<color=#A8E96D>[命中时]</color> 施加4层随机异常（[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>、[[buff:97264001]]<color=#FFA15E>震颤</color>、[[buff:97264020]]<color=#92D76B>破裂</color>或[[buff:97264016]]<color=#68ADFF>沉沦</color>中的一种）。\n<color=#A8E96D>[命中时]</color> 若本枚硬币未被摧毁，额外造成相当于目标生命值上限25%的真实伤害。\n[[stage:IV]]　<color=#A8E96D>[命中时]</color> 施加4层随机异常（[[buff:104]]<color=#F35D50>燃烧</color>、[[buff:103]]<color=#E76160>流血</color>、[[buff:97264001]]<color=#FFA15E>震颤</color>、[[buff:97264020]]<color=#92D76B>破裂</color>或[[buff:97264016]]<color=#68ADFF>沉沦</color>中的一种）。\n<color=#A8E96D>[命中时]</color> 若本枚硬币未被摧毁，额外造成相当于目标生命值上限25%的真实伤害。",
+        "Characteristic": null
+      },
+      "EffectDesc": {
+        "TarKey": "",
+        "SheetKey": "",
+        "InputText": "",
+        "Characteristic": null
+      },
+      "Comment": null,
+      "IsMonster": false,
+      "ShowPriority": 13,
+      "SkillType": 1,
+      "ActionType": 1,
+      "TriggerWeaponType": 0,
+      "IsMachiningSkill": true,
+      "IsUseItem": false,
+      "CannotBeCancelled": false,
+      "HideInSkillSelectList": false,
+      "CanShowInUnselectSkillList": false,
+      "BuffsLink": [
+        97264010,
+        97264017,
+        104,
+        103,
+        97264001,
+        97264020,
+        97264016
+      ],
+      "Terms": [],
+      "UseCustomIcon": true,
+      "BattleSkillIcon": "UI/Textures/Icon/Skill/vg945_ke_9",
+      "BattleSkillIconReference": {
+        "ReferenceType": 1006,
+        "Key": "vg945_ke_9"
+      },
+      "MonsterSkillIcon": null,
+      "MonsterSkillIconReference": {
+        "ReferenceType": 0,
+        "Key": null
+      },
+      "UseCustomSkillElementIcon": true,
+      "CustomSkillElementIconPath": "UI/Textures/Icon/Skill/vg945_ke_9",
+      "CustomSkillElementIconReference": {
+        "ReferenceType": 1006,
+        "Key": "vg945_ke_9"
+      },
+      "ShowCheck": [],
+      "AnyCheckReach": false,
+      "UseItemTargetType": false,
+      "TargetSelectDatas": [
+        {
+          "Checks": [],
+          "TargetType": 3,
+          "TargetId": 0,
+          "UseWeaponTargetType": false,
+          "RandomSelectTarget": false,
+          "CanChooseDeathRole": false
+        }
+      ],
+      "UseWeaponSelectCount": false,
+      "MaxSelectCount": 7,
+      "NeedDice": true,
+      "UseWeaponDiceConfig": false,
+      "DiceType": 1,
+      "DiceCheckType": 1,
+      "ResultCheckType": 1,
+      "UseWeaponAttackEffectType": false,
+      "UseCustomAttackEffectType": false,
+      "UseThrowItemEffectType": false,
+      "AttackEffectType": 0,
+      "IgnoreSelfDice": false,
+      "IgnoreTargetDice": false,
+      "DiceConfig": {
+        "SelfDiceData": {
+          "CheckType": 1,
+          "Attr": 0,
+          "ExtraAttr": 0,
+          "Skill": 101,
+          "UniteSkill": 0,
+          "TargetResult": 2,
+          "IsOverrideCheck": false,
+          "OverrideCheckValue": 0,
+          "OverrideCheckString": null,
+          "CheckValueRatio": 1,
+          "TargetType": 0
+        },
+        "TargetDiceData": {
+          "CheckType": 3,
+          "Attr": 0,
+          "ExtraAttr": 118,
+          "Skill": 0,
+          "UniteSkill": 0,
+          "TargetResult": 4,
+          "IsOverrideCheck": false,
+          "OverrideCheckValue": 0,
+          "OverrideCheckString": null,
+          "CheckValueRatio": 1,
+          "TargetType": 1
+        }
+      },
+      "SkillValue": 0,
+      "NeedDamage": false,
+      "DirectDamage": false,
+      "UseWeaponDamage": false,
+      "CustomDamage": {
+        "DamageType": 0,
+        "AttackType": 0,
+        "AddAttrs": [],
+        "Value": "60",
+        "DB_Bonus": 0,
+        "UseCommonEffect": false,
+        "EffectShow": {
+          "Duration": 0,
+          "EffectShows": []
+        }
+      },
+      "DamageValueType": 1,
+      "IsCritical": false,
+      "DamageRatio": 1,
+      "DisableOffhandWeapon": true,
+      "EffectList": [],
+      "BindingCharacter": false,
+      "BindingHero": false,
+      "BindingCharacterId": 0,
+      "BindingCharacters": false,
+      "BindingDataList": [],
+      "EditorSheetKey": null
+    }
+  }
+}

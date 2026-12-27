@@ -13,7 +13,7 @@
       "Des": {
         "TarKey": "",
         "SheetKey": "",
-        "InputText": "命中掷1次隐藏敏捷：失败不叠。主动攻击成功叠3层，先发成功叠1层；大成功额外+1层。\n下个行动轮开始，所有层数转为等量<color=#F4A07F>【束缚】</color>。每层降10点速度（最低10），回合结束移除。",
+        "InputText": "<color=#A8E96D>[命中时]</color> 进行1次敏捷检定。成功时，主动攻击施加3层，<color=#F4A07F>【先发】</color>施加1层。大成功时额外施加1层。\n<color=#55D8EF>[下个行动轮开始时]</color> 全部转为等量<color=#8CD6EB>【束缚】</color>。每层使速度-10，速度不会因此低于10。\n<color=#55D8EF>[回合结束时]</color> 移除全部<color=#8CD6EB>【束缚】</color>。",
         "Characteristic": null
       },
       "EditorSheetKey": null

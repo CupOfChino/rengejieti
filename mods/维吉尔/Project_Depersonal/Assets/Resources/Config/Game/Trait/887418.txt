@@ -1,0 +1,39 @@
+{
+  "Data": {
+    "__type": "BaseSheetData,Assembly-CSharp",
+    "value": {
+      "__type": "MOD.TraitData,Assembly-CSharp",
+      "Id": 887418,
+      "Type": 4,
+      "CanRepeate": false,
+      "IsCanCreateGet": false,
+      "Localization_Name": {
+        "TarKey": "vg945.Trait.887418.Localization_Name",
+        "SheetKey": "",
+        "InputText": "绽放E.G.O－血之洗礼",
+        "Characteristic": null
+      },
+      "Localization_Des": {
+        "TarKey": "vg945.Trait.887418.Localization_Des",
+        "SheetKey": "",
+        "InputText": "<color=#55D8EF>[回合开始时]</color> 作为助战时，第3回合获得[[buff:887431]]<color=#FF8783>血之洗礼</color>。\n<color=#55D8EF>[使用时]</color> 作为伙伴或调查员时，使用「绽放E.G.O－血之洗礼」获得[[buff:887431]]<color=#FF8783>血之洗礼</color>。\n绽放后，常态攻击技能替换为E.G.O展现技能。",
+        "Characteristic": null
+      },
+      "BuffsLink": [
+        887431
+      ],
+      "Terms": [],
+      "CreateEvent": {
+        "Localization_Functin": {
+          "TarKey": "",
+          "SheetKey": "",
+          "InputText": "",
+          "Characteristic": null
+        },
+        "Inherent": [],
+        "Triggers": []
+      },
+      "WakeEvent": null
+    }
+  }
+}

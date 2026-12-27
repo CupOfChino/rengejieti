@@ -21,10 +21,8 @@ namespace BusCombat
         internal static bool ShowSkillFrame(BattleRole actor, int skillId)
         {
 #if DEP_CURRENT
-            foreach (var registration in All.Values)
+            if (SkillOwners.TryGetValue(skillId, out var profile) && profile.SkillFrameVisible != null)
             {
-                var profile = registration.Profile;
-                if (profile.SkillFrameVisible == null || !profile.Skills.ContainsKey(skillId)) continue;
                 try { return profile.SkillFrameVisible(actor, skillId); }
                 catch (System.Exception ex) { BusPlugin.LogError("技能边框筛选失败：" + ex); return false; }
             }
@@ -35,7 +33,7 @@ namespace BusCombat
 
     internal sealed class BusSkillFrame : MaskableGraphic
     {
-        private const string OverlayName = "BusSkillFrame";
+        internal const string OverlayName = "BusSkillFrame";
         private static readonly Color32 Yellow = new Color32(255, 213, 54, 255);
         private static readonly Color32 Orange = new Color32(255, 151, 58, 255);
         private static readonly Color32 Red = new Color32(249, 49, 64, 255);
@@ -45,15 +43,8 @@ namespace BusCombat
         private bool _masked;
         private BusWarningStyle _warningStyle;
 
-        internal static bool TryColor(int skillId, out Color32 accent)
-        {
-            if (BusApi.TrySkillColor(skillId, out accent)) return true;
-            accent = BusApi.SkillLevel(skillId) switch
-            {
-                1 => Yellow, 2 => Orange, 3 => Red, _ => default
-            };
-            return accent.a != 0;
-        }
+        internal static bool TryColor(int skillId, out Color32 accent) =>
+            BusApi.TrySkillColor(skillId, out accent);
 
         private static void SetMenuFrame(BattleSkillSelectElement element)
         {

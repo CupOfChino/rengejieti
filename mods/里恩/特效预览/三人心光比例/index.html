@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>心光比例预览 · 维导 / 瓦伦希娜 / 里恩</title>
+<style>
+:root{color-scheme:dark;--ink:#f5f1e8;--soft:#aeb3bf;--line:#363b44;--gold:#f4cc86;--dark:#14161b;--card:#1b1e25;--num:"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 54% -26%,#353136,transparent 65%),#111318;color:var(--ink);font:14px/1.45 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main{max-width:1520px;width:min(97%,max(930px,calc((100vh - 414px)*2.75)));margin:auto;padding:11px 0 8px}
+button,input,select,textarea{font:inherit;color:inherit}button,select,input[type=number]{border:1px solid #414650;background:#262a32;min-height:30px;border-radius:6px;padding:4px 10px}
+button,select,label,input[type=range]{cursor:pointer}
+button:hover,select:hover{border-color:#a68d60;color:var(--gold)}button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ffda9c;outline-offset:3px}
+input{min-width:0;accent-color:var(--gold)}
+input[type=range]{width:100%;margin:0;height:22px;appearance:none;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:5px;background:linear-gradient(to right,var(--gold) var(--p),#40444e var(--p));border-radius:3px}
+input[type=range]::-webkit-slider-thumb{appearance:none;background:#ffedc7;box-shadow:0 0 0 2px #66533c,0 0 10px #fdcd822a;border-radius:50%;width:12px;height:12px;margin-top:-3.5px}
+input[type=number]{width:72px;font:15px/1.1 var(--num);color:#ffe0a8;text-align:center;padding:3px 1px 3px 5px;background:#10131a}
+input[type=number]::-webkit-inner-spin-button{opacity:.84}
+header,nav,.bar,.flex,.top,footer,.timeline,.modes,.presets,summary{display:flex;align-items:center;gap:9px}
+header,footer,.top,summary{justify-content:space-between}header{margin:0 1px 12px}
+h1,h2{margin:0}h1{font-size:22px;letter-spacing:1px}h2{font-size:17px}
+small,footer{font-size:12px;color:var(--soft)}button.primary{background:var(--gold);color:#272119;border-color:#ffe1ac;font-weight:700;padding:6px 16px}
+button.primary:hover{filter:brightness(1.08)}
+svg{vertical-align:middle}.emblem{color:var(--gold);width:32px;height:32px}
+.muted{color:var(--soft)}.divider{height:18px;width:1px;background:#44464e;margin:0 3px}
+#scene{min-width:94px}select{padding-right:5px;font-size:13px}
+.stage{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#191c23;box-shadow:0 9px 35px #05070b30}
+.screen{position:relative;isolation:isolate;background:#141416}
+canvas{width:100%;display:block;cursor:pointer;aspect-ratio:2.75}
+#status{position:absolute;inset:0;display:grid;place-items:center;background:#191a20f0;color:var(--gold);padding:28px;z-index:2}
+#status:empty{display:none}
+#baseline{position:absolute;top:14px;left:50%;transform:translateX(-50%);font-size:12px;padding:5px 14px;border:1px solid #dfc27d8a;border-radius:20px;background:#15100cee;color:var(--gold);pointer-events:none}
+.bar{padding:9px 13px;gap:12px;border-top:1px solid #ffffff12;flex-wrap:wrap}
+.timeline{flex:1;min-width:130px}.timeline output{min-width:88px;font:13px var(--num);color:#eee8db}
+#play{width:72px;color:var(--gold)}.transport{gap:4px}.transport button{padding:3px 8px;white-space:nowrap}
+.modes{gap:11px;font-size:13px;color:#d1d3dd}.modes label,.check{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+input[type=checkbox]{margin:0;width:14px;height:14px}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:11px}
+article{min-width:0;border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:linear-gradient(110deg,#21242c,#1a1d23 72%)}
+.top{gap:6px;margin-bottom:9px}h2{white-space:nowrap}.badge{display:inline-block;border:1px solid #555152;background:#29282a;border-radius:6px;padding:4px 9px;font-size:13px;color:#ddcaae}
+.top button{margin-left:auto;background:transparent;border-color:transparent;padding:2px 4px;color:var(--soft);font-size:13px}
+.top button:hover{color:var(--gold)}
+.row{display:grid;grid-template-columns:34px 1fr 72px;align-items:center;gap:12px;min-height:35px;color:#d4d7df}
+.presets{margin-top:9px;padding-top:10px;border-top:1px solid var(--line);gap:6px;justify-content:flex-start}
+.presets button{font:14px var(--num);padding:3px 8px;flex:1;max-width:76px}
+button[aria-pressed=true]{color:var(--gold);background:#3a3125;border-color:#97784e}
+.check{margin-left:auto;font-size:13px;color:#d2d5dd}
+footer{padding:10px 2px 0;gap:8px;flex-wrap:wrap}#saved{color:#cdc6b9}
+dialog{border-radius:13px;width:min(620px,93vw);background:#1c2028;color:var(--ink);border:1px solid #55535a;padding:20px;box-shadow:0 10px 48px #0007}
+dialog::backdrop{background:#05070ac7}textarea{width:100%;height:165px;margin:12px 0 6px;padding:10px;border-radius:7px;border:1px solid var(--line);background:#101216;resize:none;line-height:1.8}
+dialog .flex{justify-content:flex-end}#compare{min-width:100px}
+@media(max-width:1090px){.modes{gap:7px}.bar{gap:7px}.brand small,.wideOnly{display:none}article{padding:10px}.row{gap:6px}.presets{gap:3px}.presets button{padding:3px}.timeline output{min-width:69px}}
+@media (min-width:851px) and (max-height:800px){
+main{width:min(97%,max(875px,calc((100vh - 324px)*2.75)));padding:6px 0 2px}header{margin:0 0 6px}.bar{padding:5px 8px;gap:7px}#cards{margin-top:6px}article{padding:6px 12px}.top{margin-bottom:4px}.row{min-height:29px}input[type=number]{min-height:24px}.presets{margin-top:4px;padding-top:5px}.presets button{min-height:25px}footer{padding-top:5px}.transport button{padding:3px 6px}}
+@media(max-width:850px){main{width:98%;padding-top:6px}h1{font-size:17px}.emblem{display:none}header,nav{flex-wrap:wrap;gap:6px}button.primary{padding:4px 8px}.modes{width:100%;justify-content:center}.bar{padding:7px}.top{flex-wrap:wrap}.row{grid-template-columns:29px 1fr 60px;font-size:13px}input[type=number]{width:60px}.presets{flex-wrap:wrap}.check{margin:5px 0 0 0}.presets button{min-width:44px}#cards{gap:5px}}
+@media(max-width:610px){#cards{grid-template-columns:1fr}.stage{position:sticky;top:0;z-index:2}.timeline output{min-width:48px}.transport button{padding:3px 5px}.modes{font-size:12px;justify-content:space-around}.screen .badge{font-size:10px}.check{margin:0 0 0 auto}.bar{gap:5px}.row{gap:12px}.timeline{min-width:85px}#play{width:58px}#compare{min-width:80px}.brand{width:100%}.top{margin:0 0 4px}nav{width:100%;justify-content:space-between}.divider{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="flex brand"><svg class="emblem" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="1.4" d="M20 2 35 20 20 38 5 20Z M1 20h10m18 0h10"/><path fill="currentColor" d="M20 7c1 9 3 11 10 13-7 1-9 4-10 13-1-9-3-12-10-13 7-2 9-4 10-13Z"/></svg><h1>心光比例预览</h1><small>三人同屏 · 战斗待机</small></div>
+<nav><select id="scene" aria-label="背景"><option value="roof">灰烬屋顶</option><option value="dark">纯黑</option><option value="light">亮灰</option><option value="grid">棋盘格</option></select>
+<button id="wide" aria-pressed="false" title="三人同时缩远，适合查看较大的心光">远景</button>
+<button id="compare" aria-pressed="false" title="同一帧切回三人的默认值，再点恢复调整">对照默认</button>
+<button id="copy" class="primary">复制三人参数</button></nav>
+</header>
+<section class="stage">
+<div class="screen">
+<canvas id="stage" width="1320" height="480" aria-label="从左至右为维导、瓦伦希娜、里恩，同步播放同一帧心光"></canvas>
+<span id="baseline" hidden>默认对照 · 0.35 × 0.35</span>
+<div id="status" role="status">正在载入本机战斗帧…</div>
+</div>
+<div class="bar">
+<div class="flex transport">
+<button id="play">Ⅱ 暂停</button><button id="restart" title="从起势重播">↻</button>
+<button id="prev" aria-label="上一帧">−1 帧</button><button id="next" aria-label="下一帧">+1 帧</button>
+</div>
+<div class="timeline"><input id="seek" aria-label="心光帧" type="range" min="0" max="179" step="1" value="0"><output id="frame">000 / 179</output></div>
+<select id="speed" aria-label="播放速度"><option value="1">原速</option><option value=".5">半速</option><option value=".25">¼ 速</option></select>
+<div class="modes">
+<label><input id="loop" type="checkbox" checked>持续</label>
+<label><input id="rear" type="checkbox" checked>底光</label>
+<label><input id="front" type="checkbox" checked>前景</label>
+<label><input id="guides" type="checkbox">脚点</label></div>
+</div>
+</section>
+<div id="cards"></div>
+<footer><span>水平向右为正，垂直向上为正。<span class="wideOnly">空格播放或暂停，← → 逐帧。</span>只调预览，不改游戏。</span><span id="saved">默认宽高 0.35　·　位置 0.00</span></footer>
+<dialog id="result"><h2 id="copyTitle">三人心光参数</h2><textarea readonly id="summary" aria-label="可复制的心光参数"></textarea><div class="flex"><button id="copyAgain">再次复制</button><button class="primary" id="close">完成</button></div></dialog>
+</main>
+<script src="../../../自定义心/实验/原版心光/本机数据.js"></script>
+<script src="战斗帧.js"></script>
+<script src="stage.js"></script>
+</body></html>

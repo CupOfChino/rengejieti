@@ -147,7 +147,7 @@ namespace ValennaBattle
             }
         }
 
-        internal static async Task FollowUp(BattleRole actor, BattleRole target, System.Action confirm)
+        internal static async Task FollowUp(BattleRole actor, BattleRole target, System.Func<bool> confirm)
         {
             if (!CanTarget(actor, target, Palermo)) return;
 #if DEP_CURRENT
@@ -189,8 +189,7 @@ namespace ValennaBattle
 #else
                 follow.Targets.Add(target);
 #endif
-                confirm();
-                await follow.Run();
+                if (confirm()) await follow.Run();
             }
             finally
             {

@@ -72,12 +72,12 @@ namespace AttackTargetVisualizer
         internal const string LilyEffect =
             "Willpower -30, Constitution -20, Strength -10, Dodge -15.\n" +
             "Melee damage dealt -2.\n" +
-            "Enemy charm actions against you gain 1 bonus die.\n" +
-            "Your opposing roll against charm actions gains 1 penalty die.\n" +
-            "Enemy actions that charm will target the holder first.\n" +
-            "While charmed, your Willpower checks and opposed rolls gain 1 penalty die.\n" +
-            "On entering a module, automatically equips the \"Lily Flower\" accessory (cannot be unequipped): " +
-            "1 death immunity per battle, and 1 spell-damage immunity every 2 rounds.";
+            "Enemy charm actions target you first.\n" +
+            "Enemies gain 1 bonus die when attempting to charm you.\n" +
+            "<color=#79CAD7>[Opposed Roll]</color> Gain 1 penalty die when opposing charm.\n" +
+            "<color=#AEE9D0>[Dazed]</color> While charmed, Willpower -25 and damage dealt -50%.\n" +
+            "<color=#79CAD7>[On Check]</color> While charmed, gain 1 penalty die on Willpower checks and opposed Willpower rolls.\n" +
+            "<color=#55D8EF>[Module Start]</color> Automatically equip the Lily Flower set.";
 
         internal const string WhiteHairTraitName = "White-Haired Girl";
         internal const string WhiteHairTraitDes = "A frail white-haired girl.";
@@ -158,7 +158,7 @@ namespace AttackTargetVisualizer
                 SecretRuleText.Apply(res, english);
                 if (!english) return;
 
-                ApplyTraitText(res, SecretIds.LilyTrait, LilyTraitName, LilyTraitDes, LilyEffect, "Charm no longer lasts longer");
+                ApplyTraitText(res, SecretIds.LilyTrait, LilyTraitName, LilyTraitDes, LilyEffect, "Lose the Lily Flower status");
                 ApplyTraitText(res, SecretIds.WhiteHairTrait, WhiteHairTraitName, WhiteHairTraitDes, WhiteHairEffect, "Lose the opening and group charm effects");
                 ApplyTraitText(res, SecretIds.LoneShadowTrait, LoneShadowTraitName, LoneShadowDes, LoneShadowEffect, "Lose the Lone Shadow status");
                 ApplyTraitText(res, SecretIds.MemoryTrait, MemoryTraitName, MemoryTraitDes, MemoryEffect, "Lose Blade Waltz");

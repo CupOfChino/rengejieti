@@ -8,16 +8,21 @@ $fixture=@'
 namespace Game.SkillData {}
 namespace HarmonyLib {}
 namespace MOD {}
+namespace UnityEngine {
+    static class Debug { public static List<string> LogLines=new(); public static void Log(string s)=>LogLines.Add(s); }
+}
 namespace Game {
     class BuffData { public bool DisableBuff; public int CurLayer=1; }
     class BattleRole {
         public bool IsAlly;
+        public int ConfigId=>885201;
         public BattleRole Data => this;
         public BuffData BuffList=new BuffData();
         public BuffData GetBuff(int id) => id==97264028 ? BuffList : null;
     }
     class RoleHitData { public int Damage; }
-    static class BattleHelper { public static bool IsInBattle=true; }
+    class Fight { public int Round=>9; }
+    static class BattleHelper { public static bool IsInBattle=true; public static Fight FightContent=new(); }
     enum EDamageSourceType { BattleSkill, Buff, DamageAttrInteraction }
     class DamageAdditionalData { public EDamageSourceType SourceType; }
     class DiceData { public int Count, CustomValue; public bool IsNegativeValue; public string SourceKey; }
@@ -38,6 +43,9 @@ namespace BusCombat {
             var ally=new BattleRole{IsAlly=true};
             var holder=new BattleRole{IsAlly=true};
             var hit=new RoleHitData();
+            var logs=UnityEngine.Debug.LogLines;
+            ReportGrant(holder);
+            Check(logs.Count==1 && logs[0].Contains("第 9 轮 885201 坚守已生效"),"确认授予");
             uint Hit(uint n) { TakeDamage(holder,ref n,hit);return n; }
             Check(Hit(0)==0 && Hit(1)==1 && Hit(2)==2,"零伤害、下限与取整");
             Check(Hit(50)==30 && hit.Damage==30,"初始减伤和伤害上下文");
@@ -49,6 +57,7 @@ namespace BusCombat {
             Check(Hit(10)==2 && Hit(1)==1,"恰好20，80%替换40%");
             uint dot=5; TakeDamage(holder,ref dot,null);
             Check(dot==1,"无命中数据的固定伤害");
+            Check(logs.Count==3 && logs[1].Contains("40%") && logs[2].Contains("80% 屏障前 10→2"),"每档仅记录一次");
             Record(holder,19);
             Check(LimitSides(enemy,holder,5)==5,"39点不改骰");
             Record(holder,1);
@@ -78,6 +87,8 @@ namespace BusCombat {
             holder.BuffList=new BuffData();
             Check(Hit(100)==60,"重新获得独立计数");
             holder.BuffList=null;
+            ReportGrant(holder);
+            Check(logs[logs.Count-1].Contains("未查到"),"区分授予未生效");
             Check(Hit(100)==100,"回合结束后无效果");
             Check(Reduce(uint.MaxValue,0)==2576980377u && Reduce(uint.MaxValue,40)==858993459u,"大数不溢出");
             Console.WriteLine("PASS 坚守 "+passed+" 项");

@@ -1,0 +1,470 @@
+{
+ "version": 1,
+ "name": "维吉里乌斯 · 闪避成功 · 血刃反击",
+ "model": "vergilius-editor-model",
+ "rightModel": "lucio-editor-target",
+ "stage": {
+  "grid": false,
+  "background": "#39373b",
+  "camera": {
+   "enabled": false,
+   "keys": []
+  }
+ },
+ "duration": 1,
+ "steps": [
+  {
+   "at": 0,
+   "x": 0,
+   "reach": 0,
+   "face": 1,
+   "y": 0
+  },
+  {
+   "at": 0.033333,
+   "x": 0,
+   "reach": 0,
+   "face": 1,
+   "y": 0
+  },
+  {
+   "at": 0.1,
+   "x": -44,
+   "reach": 0,
+   "face": 1,
+   "y": 0
+  },
+  {
+   "at": 0.166667,
+   "x": -56,
+   "reach": 0,
+   "face": 1,
+   "y": 0
+  },
+  {
+   "at": 0.233333,
+   "x": -50,
+   "reach": 0,
+   "face": 1,
+   "y": 0
+  },
+  {
+   "at": 0.266667,
+   "x": -32,
+   "reach": 0,
+   "face": 1,
+   "y": 0
+  },
+  {
+   "at": 0.3,
+   "x": 18,
+   "reach": 0,
+   "face": 1,
+   "y": 0
+  },
+  {
+   "at": 0.366667,
+   "x": 42,
+   "reach": 0,
+   "face": 1,
+   "y": 0
+  },
+  {
+   "at": 0.466667,
+   "x": 43,
+   "reach": 0,
+   "face": 1,
+   "y": 0
+  },
+  {
+   "at": 0.566667,
+   "x": 35,
+   "reach": 0,
+   "face": 1,
+   "y": 0
+  },
+  {
+   "at": 0.666667,
+   "x": 28,
+   "reach": 0,
+   "face": 1,
+   "y": 0
+  },
+  {
+   "at": 0.766667,
+   "x": 10,
+   "reach": 0,
+   "face": 1,
+   "y": 0
+  },
+  {
+   "at": 0.866667,
+   "x": 0,
+   "reach": 0,
+   "face": 1,
+   "y": 0
+  }
+ ],
+ "targetSteps": [
+  {
+   "at": 0,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "at": 0.333333,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "at": 0.366667,
+   "x": 7,
+   "y": 2
+  },
+  {
+   "at": 0.433333,
+   "x": 28,
+   "y": 5
+  },
+  {
+   "at": 0.533333,
+   "x": 34,
+   "y": 0
+  },
+  {
+   "at": 0.633333,
+   "x": 31,
+   "y": 0
+  },
+  {
+   "at": 0.8,
+   "x": 7,
+   "y": 0
+  },
+  {
+   "at": 0.9,
+   "x": 0,
+   "y": 0
+  }
+ ],
+ "actors": {
+  "left": {
+   "action": "vg_ego-idle",
+   "offsetX": 0,
+   "rise": 17,
+   "flip": false,
+   "at": 0,
+   "cues": [
+    {
+     "at": 0.033333,
+     "action": "vg_ego-brace"
+    },
+    {
+     "at": 0.133333,
+     "action": "vg_ego-back"
+    },
+    {
+     "at": 0.2,
+     "action": "vg_ego-high"
+    },
+    {
+     "at": 0.233333,
+     "action": "vg_ego-raise"
+    },
+    {
+     "at": 0.3,
+     "action": "vg_ego-sink-b"
+    },
+    {
+     "at": 0.366667,
+     "action": "vg_ego-sink"
+    },
+    {
+     "at": 0.566667,
+     "action": "vg_ego-edge"
+    },
+    {
+     "at": 0.7,
+     "action": "vg_ego-drop"
+    },
+    {
+     "at": 0.833333,
+     "action": "vg_ego-idle"
+    }
+   ]
+  },
+  "right": {
+   "action": "idle",
+   "offsetX": -55,
+   "rise": 17,
+   "flip": false,
+   "at": 0,
+   "cues": [
+    {
+     "at": 0.366667,
+     "action": "hurt",
+     "flip": false
+    },
+    {
+     "at": 0.633333,
+     "action": "idle",
+     "flip": false
+    }
+   ]
+  }
+ },
+ "hits": [
+  0.366667
+ ],
+ "layers": [
+  {
+   "asset": "vg-shadow",
+   "name": "维吉里乌斯 · 投影",
+   "side": "left",
+   "anchor": "feet",
+   "x": 0,
+   "y": 0,
+   "size": 155,
+   "angle": 0,
+   "opacity": 1,
+   "behind": true,
+   "flipX": false,
+   "flipY": false,
+   "start": 0,
+   "duration": 1,
+   "motion": "still",
+   "scaleX": 1,
+   "scaleY": 1,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0,
+   "playbackRate": 1
+  },
+  {
+   "asset": "vg-shadow",
+   "name": "攻击者 · 投影",
+   "side": "right",
+   "anchor": "feet",
+   "x": 0,
+   "y": 0,
+   "size": 167,
+   "angle": 0,
+   "opacity": 1,
+   "behind": true,
+   "flipX": false,
+   "flipY": false,
+   "start": 0,
+   "duration": 1,
+   "motion": "still",
+   "scaleX": 1,
+   "scaleY": 1,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0,
+   "playbackRate": 1
+  },
+  {
+   "asset": "vg-ego-rush",
+   "name": "撤身 · 短掠",
+   "side": "center",
+   "anchor": "feet",
+   "x": -189,
+   "y": 72,
+   "size": 206,
+   "angle": 0,
+   "opacity": 0.53,
+   "behind": true,
+   "flipX": true,
+   "flipY": false,
+   "start": 0.033333,
+   "duration": 0.2,
+   "motion": "still",
+   "scaleX": 1,
+   "scaleY": 0.72,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0,
+   "playbackRate": 1.66667
+  },
+  {
+   "asset": "vg-ego-trace-back",
+   "name": "起刀 · 残身",
+   "side": "center",
+   "anchor": "feet",
+   "x": -207,
+   "y": 100,
+   "size": 299,
+   "angle": 0,
+   "opacity": 0.42,
+   "behind": true,
+   "flipX": false,
+   "flipY": false,
+   "start": 0.233333,
+   "duration": 0.2,
+   "motion": "still",
+   "scaleX": 1,
+   "scaleY": 1,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0,
+   "playbackRate": 1.16667
+  },
+  {
+   "asset": "vg-ego-haze",
+   "name": "踏前 · 扫地弧",
+   "side": "center",
+   "anchor": "feet",
+   "x": -130,
+   "y": 38,
+   "size": 317,
+   "angle": 0,
+   "opacity": 0.83,
+   "behind": true,
+   "flipX": false,
+   "flipY": false,
+   "start": 0.233333,
+   "duration": 0.366667,
+   "motion": "still",
+   "scaleX": 1,
+   "scaleY": 0.69,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0,
+   "playbackRate": 1.45455
+  },
+  {
+   "asset": "vg-ego-cleave",
+   "name": "挥刀 · 血刃张开",
+   "side": "center",
+   "anchor": "feet",
+   "x": -137,
+   "y": 114,
+   "size": 286,
+   "angle": 12,
+   "opacity": 0.94,
+   "behind": true,
+   "flipX": false,
+   "flipY": false,
+   "start": 0.233333,
+   "duration": 0.266667,
+   "motion": "still",
+   "scaleX": 1,
+   "scaleY": 0.94,
+   "travelX": 63,
+   "travelY": 0,
+   "turn": -31,
+   "motionTime": 0.133333,
+   "playbackRate": 2.625
+  },
+  {
+   "asset": "vg-ego-wake",
+   "name": "离刃 · 墨痕",
+   "side": "center",
+   "anchor": "feet",
+   "x": 17,
+   "y": 113,
+   "size": 349,
+   "angle": 0,
+   "opacity": 0.75,
+   "behind": true,
+   "flipX": false,
+   "flipY": false,
+   "start": 0.3,
+   "duration": 0.333333,
+   "motion": "still",
+   "scaleX": 1.25,
+   "scaleY": 1.2,
+   "travelX": 85,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0.2,
+   "playbackRate": 1.6
+  },
+  {
+   "asset": "vg-ego-moon",
+   "name": "血刃 · 横切",
+   "side": "center",
+   "anchor": "feet",
+   "x": -99,
+   "y": 117,
+   "size": 234,
+   "angle": 11,
+   "opacity": 1,
+   "behind": false,
+   "flipX": true,
+   "flipY": false,
+   "start": 0.266667,
+   "duration": 0.366667,
+   "motion": "still",
+   "scaleX": 1,
+   "scaleY": 0.89,
+   "travelX": 389,
+   "travelY": -13,
+   "turn": -10,
+   "motionTime": 0.3,
+   "playbackRate": 1.72727
+  },
+  {
+   "asset": "vg-ego-mist",
+   "name": "命中 · 血雾",
+   "side": "right",
+   "anchor": "feet",
+   "x": 0,
+   "y": 95,
+   "size": 232,
+   "angle": 0,
+   "opacity": 0.89,
+   "behind": true,
+   "flipX": false,
+   "flipY": false,
+   "start": 0.366667,
+   "duration": 0.433333,
+   "motion": "still",
+   "scaleX": 1,
+   "scaleY": 1,
+   "travelX": 44,
+   "travelY": -14,
+   "turn": 0,
+   "motionTime": 0.333333,
+   "playbackRate": 1.38462
+  },
+  {
+   "asset": "vg-ego-pinhole",
+   "name": "命中 · 刃尖一闪",
+   "side": "right",
+   "anchor": "feet",
+   "x": 0,
+   "y": 94,
+   "size": 142,
+   "angle": 4,
+   "opacity": 1,
+   "behind": false,
+   "flipX": false,
+   "flipY": false,
+   "start": 0.366667,
+   "duration": 0.2,
+   "motion": "still",
+   "scaleX": 1,
+   "scaleY": 0.87,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0,
+   "playbackRate": 1.66667
+  }
+ ],
+ "audioCues": [
+  {
+   "sound": "07685e59bbb91e6e050e",
+   "at": 0.2,
+   "volume": 81,
+   "speed": 1,
+   "group": 0
+  }
+ ]
+}

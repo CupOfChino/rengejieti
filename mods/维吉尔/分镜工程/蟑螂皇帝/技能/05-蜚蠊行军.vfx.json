@@ -1,0 +1,394 @@
+{
+ "version": 1,
+ "name": "蜚蠊皇帝 · 蜚蠊行军",
+ "model": "vergilius-editor-model",
+ "rightModel": "lucio-editor-target",
+ "stage": {
+  "grid": false,
+  "background": "#39373b",
+  "camera": {
+   "enabled": false,
+   "keys": []
+  }
+ },
+ "duration": 6.2,
+ "steps": [
+  {
+   "at": 0,
+   "x": 0,
+   "y": 0,
+   "face": 1,
+   "reach": 0
+  },
+  {
+   "at": 6.2,
+   "x": 0,
+   "y": 0,
+   "face": 1,
+   "reach": 0
+  }
+ ],
+ "targetSteps": [
+  {
+   "at": 0,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "at": 1.666667,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "at": 1.766667,
+   "x": 18,
+   "y": 4
+  },
+  {
+   "at": 1.833333,
+   "x": 9,
+   "y": 2.2
+  },
+  {
+   "at": 1.9,
+   "x": 15,
+   "y": 1.12
+  },
+  {
+   "at": 2.366667,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "at": 2.8,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "at": 2.9,
+   "x": 18,
+   "y": 4
+  },
+  {
+   "at": 2.966667,
+   "x": 9,
+   "y": 2.2
+  },
+  {
+   "at": 3.033333,
+   "x": 15,
+   "y": 1.12
+  },
+  {
+   "at": 3.5,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "at": 3.966667,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "at": 4.066667,
+   "x": 18,
+   "y": 4
+  },
+  {
+   "at": 4.133333,
+   "x": 9,
+   "y": 2.2
+  },
+  {
+   "at": 4.2,
+   "x": 15,
+   "y": 1.12
+  },
+  {
+   "at": 4.666667,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "at": 6.2,
+   "x": 0,
+   "y": 0
+  }
+ ],
+ "hits": [
+  1.7,
+  2.833333,
+  4
+ ],
+ "layers": [
+  {
+   "asset": "vg-ke-nest",
+   "name": "披风下 · 虫群",
+   "side": "left",
+   "anchor": "feet",
+   "x": 0,
+   "y": 4,
+   "size": 331,
+   "start": 0,
+   "duration": 2,
+   "motion": "still",
+   "behind": true,
+   "opacity": 1,
+   "angle": 0,
+   "flipX": false,
+   "flipY": false,
+   "scaleX": 1,
+   "scaleY": 1,
+   "playbackRate": 1,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0
+  },
+  {
+   "asset": "vg-ke-nest",
+   "name": "披风下 · 虫群",
+   "side": "left",
+   "anchor": "feet",
+   "x": 0,
+   "y": 4,
+   "size": 331,
+   "start": 2,
+   "duration": 2,
+   "motion": "still",
+   "behind": true,
+   "opacity": 1,
+   "angle": 0,
+   "flipX": false,
+   "flipY": false,
+   "scaleX": 1,
+   "scaleY": 1,
+   "playbackRate": 1,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0
+  },
+  {
+   "asset": "vg-ke-nest",
+   "name": "披风下 · 虫群",
+   "side": "left",
+   "anchor": "feet",
+   "x": 0,
+   "y": 4,
+   "size": 331,
+   "start": 4,
+   "duration": 2.2,
+   "motion": "still",
+   "behind": true,
+   "opacity": 1,
+   "angle": 0,
+   "flipX": false,
+   "flipY": false,
+   "scaleX": 1,
+   "scaleY": 1,
+   "playbackRate": 0.909091,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0
+  },
+  {
+   "asset": "vg-shadow",
+   "name": "皇帝投影",
+   "side": "left",
+   "anchor": "feet",
+   "x": 0,
+   "y": 0,
+   "size": 290,
+   "start": 0,
+   "duration": 6.2,
+   "motion": "still",
+   "behind": true,
+   "opacity": 1,
+   "angle": 0,
+   "flipX": false,
+   "flipY": false,
+   "scaleX": 1,
+   "scaleY": 1,
+   "playbackRate": 1,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0
+  },
+  {
+   "asset": "vg-shadow",
+   "name": "靶点投影",
+   "side": "right",
+   "anchor": "feet",
+   "x": 0,
+   "y": 0,
+   "size": 151,
+   "start": 0,
+   "duration": 6.2,
+   "motion": "still",
+   "behind": true,
+   "opacity": 1,
+   "angle": 0,
+   "flipX": false,
+   "flipY": false,
+   "scaleX": 1,
+   "scaleY": 1,
+   "playbackRate": 1,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0
+  },
+  {
+   "asset": "vg-ke-native-wave1",
+   "name": "原件 · 行军起浪",
+   "side": "center",
+   "anchor": "feet",
+   "x": 265,
+   "y": 215,
+   "size": 650,
+   "start": 1.366667,
+   "duration": 1.35,
+   "motion": "still",
+   "behind": false,
+   "opacity": 1,
+   "angle": 0,
+   "flipX": false,
+   "flipY": false,
+   "scaleX": 1.5618169913629056,
+   "scaleY": 1.5610457237128494,
+   "playbackRate": 1,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0
+  },
+  {
+   "asset": "vg-ke-native-wave2",
+   "name": "原件 · 行军次浪",
+   "side": "center",
+   "anchor": "feet",
+   "x": 233,
+   "y": 238,
+   "size": 650,
+   "start": 2.866666,
+   "duration": 0.983333,
+   "motion": "still",
+   "behind": false,
+   "opacity": 1,
+   "angle": 0,
+   "flipX": false,
+   "flipY": false,
+   "scaleX": 1.4624606264367028,
+   "scaleY": 1.4632227216042049,
+   "playbackRate": 1,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0
+  },
+  {
+   "asset": "vg-ke-native-wave3",
+   "name": "原件 · 行军末浪",
+   "side": "center",
+   "anchor": "feet",
+   "x": 233,
+   "y": 215,
+   "size": 650,
+   "start": 4.033333,
+   "duration": 0.966667,
+   "motion": "still",
+   "behind": false,
+   "opacity": 1,
+   "angle": 0,
+   "flipX": false,
+   "flipY": false,
+   "scaleX": 1.4626385470645797,
+   "scaleY": 1.4609108710224756,
+   "playbackRate": 1,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0
+  }
+ ],
+ "audioCues": [
+  {
+   "sound": "e371cb64740f83a4cd52",
+   "at": 0,
+   "volume": 84,
+   "speed": 1,
+   "group": 0
+  }
+ ],
+ "actors": {
+  "left": {
+   "action": "vg_ke-idle",
+   "offsetX": -22,
+   "rise": 36,
+   "flip": false,
+   "at": 0,
+   "cues": [
+    {
+     "at": 0.533333,
+     "action": "vg_ke-3-2"
+    },
+    {
+     "at": 0.766667,
+     "action": "vg_ke-3-3"
+    },
+    {
+     "at": 0.966667,
+     "action": "vg_ke-3-4"
+    },
+    {
+     "at": 1.166667,
+     "action": "vg_ke-3-5"
+    },
+    {
+     "at": 1.533333,
+     "action": "vg_ke-3-4"
+    },
+    {
+     "at": 5.7,
+     "action": "vg_ke-idle"
+    }
+   ]
+  },
+  "right": {
+   "action": "idle",
+   "offsetX": 4,
+   "rise": 36,
+   "flip": false,
+   "at": 0,
+   "cues": [
+    {
+     "at": 1.7,
+     "action": "hurt"
+    },
+    {
+     "at": 2.3,
+     "action": "idle"
+    },
+    {
+     "at": 2.833333,
+     "action": "hurt"
+    },
+    {
+     "at": 3.433333,
+     "action": "idle"
+    },
+    {
+     "at": 4,
+     "action": "hurt"
+    },
+    {
+     "at": 4.6,
+     "action": "idle"
+    }
+   ]
+  }
+ }
+}

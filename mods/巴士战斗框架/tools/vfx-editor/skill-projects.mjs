@@ -91,7 +91,7 @@ export async function vergiliusMaterials(root){
   }
   sequence('dagger','短刀 · 独立武器',1,1,()=>path.join(root,'resource','维吉里乌斯','维吉里乌斯短刀.png'));
   assets.find(a=>a.id==='vg-shadow').grounded=true;
-  const heart=path.join(root,'..','自定义心','Project_Depersonal','Assets','Resources','Texture','ExtraAnim');
+  const heart=path.join(root,'..','自定义心','归档','旧版心焰','ExtraAnim');
   sequence('heart','心 · 金色辉光',20,18,i=>path.join(heart,'xin_glow_'+String(i+1).padStart(2,'0')+'.png'),true);
   return {media,assets};
 }

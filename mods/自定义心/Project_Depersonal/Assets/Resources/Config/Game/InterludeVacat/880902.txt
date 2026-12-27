@@ -9,11 +9,11 @@
 			},
 			"DecTxt" : {
 				"TarKey" : "",
-				"InputText" : "让这个调查员获得【心】特质。先有特质，才能有属于他自己的「心」buff。"
+				"InputText" : "让这名调查员获得「心」特质，解锁专属「心」的编辑功能。"
 			},
 			"EffectTxt" : {
 				"TarKey" : "",
-				"InputText" : "获得【心】特质"
+				"InputText" : "获得「心」特质"
 			},
 			"Consume" : {
 				"Gold" : 0,

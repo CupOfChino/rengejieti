@@ -110,6 +110,9 @@ namespace DuoActionSlot
             internal DuelAction Kind;
 
             internal BattleRole DuelTarget =>
+#if DEP_CURRENT
+                BusCombat.BattleClash.TargetSlot(Data) != null || BusCombat.BattleClash.IsDirectedGuard(Data) ? null :
+#endif
                 Data.TargetSelectType == ETargetSelect.Enemy_Single && Targets.Length == 1 &&
                 Targets[0].IsAlly != Role.IsAlly ? Targets[0] : null;
         }
@@ -260,11 +263,27 @@ namespace DuoActionSlot
                 if (slot.Targets.Length == 0) continue;
 
                 bool dashed = _bridge.IsRange(slot.Data.TargetSelectType);
+#if DEP_CURRENT
+                var primary = BusCombat.BattleClash.MainTarget(slot.Data);
+                var aim = BusCombat.BattleClash.TargetSlot(slot.Data);
+                var destination = aim == null ? null : slots.Find(entry => entry.Data == aim);
+#endif
                 Color color = _bridge.PickColor(slot.Data, slot.Targets.Any(target => target.IsAlly != slot.Role.IsAlly));
                 foreach (var target in slot.Targets)
                 {
-                    if (!rowTops.TryGetValue(target, out var to) || (to - slot.Top).sqrMagnitude < 4f) continue;
-                    batch.Add(slot.Top, to, color, dashed, heads.Add(target));
+                    if (!rowTops.TryGetValue(target, out var to)) continue;
+                    bool secondary = dashed, exact = false;
+#if DEP_CURRENT
+                    if (primary != null) secondary = target != primary;
+                    if (target == primary && BusCombat.BattleClash.IsDirectedGuard(slot.Data)) exact = true;
+                    if (target == primary && destination != null && destination.Role == target)
+                    {
+                        to = destination.Top;
+                        exact = true;
+                    }
+#endif
+                    if ((to - slot.Top).sqrMagnitude < 4f) continue;
+                    batch.Add(slot.Top, to, color, secondary, exact || heads.Add(target));
                 }
             }
         }

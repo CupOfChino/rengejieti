@@ -17,6 +17,8 @@ namespace XinEditor
         private GameObject _effectObject;
         private RoleModel _model;
         private RTECustomAnimConfig _effect;
+        private ShinPlayer _shin;
+        private Vector2 _foot;
         private SpriteAnimationData _idle;
         private Sprite _fallbackSprite;
         private Vector3 _bodyOrigin;
@@ -126,17 +128,19 @@ namespace XinEditor
                 if (render == null && animation != null) render = animation.Render;
                 if (render == null) throw new InvalidOperationException("模型没有主体图片");
                 _fallbackSprite = render.sprite;
-                Vector3 anchor = GetAnchor(_model);
+                Vector3 anchor = GetAnchor(_model, XinEditorPlugin.FrameEffectPoint);
                 _bodyOrigin = loaded.transform.InverseTransformPoint(render.transform.position) - anchor;
                 _bodyScale = new Vector2(
                     loaded.transform.InverseTransformVector(render.transform.TransformVector(Vector3.right)).x,
                     loaded.transform.InverseTransformVector(render.transform.TransformVector(Vector3.up)).y);
-                _effectObject = MODHelper.CreatFrameEffect(XinEditorPlugin.FrameEffectName, XinEditorPlugin.FrameEffectAnim);
-                if (_effectObject == null) throw new InvalidOperationException("未能创建心焰预览");
-                _effectObject.SetActive(false);
-                _effectObject.transform.SetParent(transform, false);
-                _effect = _effectObject.GetComponent<RTECustomAnimConfig>();
-                if (_effect == null || _effect.CurPlayData == null) throw new InvalidOperationException("未能读取心焰帧动画");
+                if (XinEditorPlugin.FrameEffectName == "xin_glow")
+                {
+                    if (_model.Trans_Base == null) throw new InvalidOperationException("模型缺少脚点");
+                    _foot = GetAnchor(_model, 3) - anchor;
+                    _shin = ShinPlayer.TryOpen(transform, _body);
+                    if (_shin == null) throw new InvalidOperationException("无法载入双层心光，请核对自定义心资源与材质");
+                }
+                else LoadLegacyEffect();
             }
             catch (Exception e)
             {
@@ -147,9 +151,18 @@ namespace XinEditor
             }
         }
 
-        private static Vector3 GetAnchor(RoleModel model)
+        private void LoadLegacyEffect()
         {
-            int point = XinEditorPlugin.FrameEffectPoint;
+            _effectObject = MODHelper.CreatFrameEffect(XinEditorPlugin.FrameEffectName, XinEditorPlugin.FrameEffectAnim);
+            if (_effectObject == null) throw new InvalidOperationException("未能创建心焰预览");
+            _effectObject.SetActive(false);
+            _effectObject.transform.SetParent(transform, false);
+            _effect = _effectObject.GetComponent<RTECustomAnimConfig>();
+            if (_effect == null || _effect.CurPlayData == null) throw new InvalidOperationException("未能读取心焰帧动画");
+        }
+
+        private static Vector3 GetAnchor(RoleModel model, int point)
+        {
             Transform anchor = point == 1 ? model.Trans_Head : point == 3 ? model.Trans_Base
                 : point == 4 ? model.Trans_Front : point == 5 ? model.Trans_Back : model.Trans_Center;
             // 战斗Install会按idle挂点覆盖顶层默认位置，预览采用同一份配置。
@@ -178,14 +191,24 @@ namespace XinEditor
 
         private void Update()
         {
-            if (!_loading || _model == null || _effect == null) return;
+            if (!_loading || _model == null || (_effect == null && _shin == null)) return;
             try
             {
                 Sprite body = BodyFrame(_bodyIndex);
-                EffectSpriteConfigData data = _effect.CurPlayData;
-                if (data == null || data.ExtraAnims == null || data.ExtraAnims.Count == 0) return;
-                Sprite flame = _effect.GetTarLoadSprite(data.ExtraAnims[_flameIndex % data.ExtraAnims.Count]);
-                if (body == null || flame == null)
+                EffectSpriteConfigData data = null;
+                Sprite flame = null;
+                if (_shin != null && body != null)
+                {
+                    _shin.Advance(Ready ? Time.unscaledDeltaTime : 0);
+                    _shin.Place(_foot, _settings, PixelsPerUnit);
+                }
+                if (_shin == null)
+                {
+                    data = _effect.CurPlayData;
+                    if (data == null || data.ExtraAnims == null || data.ExtraAnims.Count == 0) return;
+                    flame = _effect.GetTarLoadSprite(data.ExtraAnims[_flameIndex % data.ExtraAnims.Count]);
+                }
+                if (body == null || (_shin == null && flame == null))
                 {
                     if (Time.unscaledTime - _started > 20f)
                     {
@@ -200,7 +223,8 @@ namespace XinEditor
                 Ready = true;
                 _message.text = "";
                 ShowSprite(_body, body, new Vector2(_bodyOrigin.x, _bodyOrigin.y), _bodyScale);
-                ShowSprite(_flame, flame, new Vector2(_settings.X, _settings.Y), new Vector2(_settings.ScaleX, _settings.ScaleY));
+                if (_shin == null)
+                    ShowSprite(_flame, flame, new Vector2(_settings.X, _settings.Y), new Vector2(_settings.ScaleX, _settings.ScaleY));
                 float delta = Time.unscaledDeltaTime;
                 _bodyTime += delta * _bodySpeed;
                 float duration = _idle != null && _idle.IsUseOldMode ? _idle.IntervalTime
@@ -212,6 +236,7 @@ namespace XinEditor
                     int count = _idle == null ? 1 : _idle.IsUseOldMode ? _idle.Sprites.Count : _idle.SpriteDatas.Count;
                     _bodyIndex = (_bodyIndex + 1) % Math.Max(1, count);
                 }
+                if (_shin != null) return;
                 _flameTime += delta * Math.Abs(_effect.ConfigData.AnimSpeed);
                 if (_flameTime >= Math.Max(0.001f, data.ExtraAnims[_flameIndex].ShowCount * 0.1f))
                 {
@@ -223,6 +248,8 @@ namespace XinEditor
             {
                 _loading = false;
                 Ready = false;
+                _shin?.Dispose();
+                _shin = null;
                 _message.text = XinText.T("预览失败，请重新打开。", "Preview failed. Please reopen.");
                 XinEditorPlugin.LogError("更新心外观预览失败：" + e);
             }
@@ -248,6 +275,8 @@ namespace XinEditor
             _fallbackSprite = null;
             _model = null;
             _effect = null;
+            _shin?.Dispose();
+            _shin = null;
             _bodyIndex = _flameIndex = 0;
             _bodyTime = _flameTime = 0f;
             if (_body != null) { _body.sprite = null; _body.enabled = false; }

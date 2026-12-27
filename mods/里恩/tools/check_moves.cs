@@ -145,6 +145,11 @@ namespace RienPartner
                 for(int n=0;n<=32;n++)Require(Math.Abs(At(travel.PauseAt+n*.25f)-pauseX)<.002f,"停顿位置漂移 "+id);
                 float Effect(float t)=>RienTiming.SourceTime(id,travel.EffectTime(t,travel.Frame(t)));
                 if(RienTiming.Through(id)){
+                    foreach(float t in new[]{travel.PauseAt,travel.Resume-.01f}){
+                        float next=RienTiming.RenderStep(id,t,.45f,travel,travel.End,false);
+                        Require(next>travel.Resume&&next<=travel.Resume+2.501f&&next<travel.End-1,
+                            "长帧跳过穿身 "+id);
+                    }
                     Require(last<=travel.PauseAt&&travel.EffectAdvance(last)==0,"命中前特效抢跑 "+id);
                     float before=Effect(travel.PauseAt),atResume=Effect(travel.Resume);
                     Require(Math.Abs(atResume-before-1.5f)<.002f,"过靶特效前放量 "+id);
@@ -163,7 +168,7 @@ namespace RienPartner
                     int stops=0;
                     float t=-ready,landing=0,heldSeconds=0;
                     for(int n=0;t<travel.End&&n<rate*4;n++){
-                        float next=RienTiming.Advance(id,t,1f/rate,travel);
+                        float next=RienTiming.RenderStep(id,t,1f/rate,travel,travel.End,RienTiming.SpaceCut(id)&&t>=travel.When(last));
                         Require(next>t,"分镜未推进 "+id);
                         // 卡肉边界可能落在两个采样之间，首尾两帧只计真正停住的时间。
                         float overlap=Math.Min(next,travel.Resume)-Math.Max(t,travel.PauseAt);
@@ -175,11 +180,20 @@ namespace RienPartner
                                     "不同帧率的过靶墨光停住 "+id+" "+rate);
                         }
                         if(t>=0)landing=At(t);
-                        t=RienTiming.Through(id)&&t<travel.End-1&&next>=travel.End?travel.End-1:next;
+                        t=next;
                     }
                     Require(t>=travel.End,"动作超时 "+id);
-                    if(RienTiming.Through(id))
+                    if(RienTiming.Through(id)){
                         Require(Math.Abs(landing+RienTiming.ThroughReach)<.01f,"低帧率穿身落点不足 "+id+" "+rate);
+                        float miss=0;
+                        while(miss<duration){
+                            landing=RienTiming.Position(id,path,x,miss);
+                            float next=RienTiming.RenderStep(id,miss,1f/rate,null,duration,false);
+                            Require(next>miss,"落空后未推进 "+id);
+                            miss=next;
+                        }
+                        Require(Math.Abs(landing+RienTiming.ThroughReach)<.01f,"落空后穿身落点不足 "+id+" "+rate);
+                    }
                     Require(Math.Abs(heldSeconds-.2f)<.0001f&&Math.Abs(stops-rate*.2f)<=1,"不同帧率的停顿不一致 "+id+" "+rate);
                 }
                 if(RienTiming.SpaceCut(id)){
@@ -188,7 +202,7 @@ namespace RienPartner
                     Require(RienTiming.WindupEnd(id,0)==travel.PauseAt,"镰刀握柄预闪 "+id);
                     var peak=travel.When(last);
                     float held=At(peak);
-                    Require(RienTiming.CutAngle==36&&peak>travel.Resume&&held*origin<0,"空间斩方向或时机 "+id);
+                    Require(RienTiming.CutAngle==34.8f&&peak>travel.Resume&&held*origin<0,"空间斩方向或时机 "+id);
                     Require(Math.Abs((travel.End-travel.Resume)/fps-1.2f)<.0001f,"空间斩总时间 "+id);
                     float previous=0;
                     for(int i=0;i<=192;i++){
@@ -213,7 +227,47 @@ namespace RienPartner
             }
             if(id is 14 or 24 or 32 or 34 or 36 or 37)Console.WriteLine($"动作 {id} 最大帧间位移 {max:F1}");
         }
+        static void CheckInkAndScythe(){
+            const string ink=RienMoves.InkMix.File;
+            const string official=RienMoves.InkMix.OfficialFile;
+            var mix=new RienMoves.InkMix();
+            float Play(int id,float now,string file=ink,float speed=1){
+                mix.Begin(id);
+                return mix.Gain(file,0,speed,now);
+            }
+            Require(Play(9,0)==.70f&&Play(42,.092f)==0,"锥换手重复墨声");
+            Require(Play(9,.89f)==.225f&&Play(15,1.073f,official)==0,"刺剑换手过响");
+            Require(Play(9,1.68f)==.15f&&Play(22,1.975f,official)==0,"锤子落位后重复墨声");
+            Require(Play(9,4)==.70f&&Play(32,4.1f)==0&&mix.Gain(ink,.81f,1,4.8f)==1,"双刺第二次出刃被误删");
+            Require(Play(9,5,"另一音效")==1&&Play(3,5.1f)==1,"不同换手音误删");
+            Require(Play(9,5.5f)==.15f&&Play(41,5.6f,ink,1.2f)==1,"变速音误删");
+            mix.Begin(9);
+            Require(Play(6,6)==1,"无声换手吞起手");
+            Play(9,7);mix.Begin(17);
+            Require(Play(33,7.2f)==1,"跨段吞音");
+            mix=new RienMoves.InkMix();
+            Require(Play(15,7.3f)==1&&Play(15,7.4f)==1,"非换手起手被削弱");
+            mix=new RienMoves.InkMix();
+            Require(Play(9,0)==.70f&&Play(7,.183f,official)==0&&Play(23,.833f,official)==.62f&&
+                Play(9,1.35f)==.15f,"连鞭与换手未按实际播放的墨声计数");
+            Require(Play(7,1.53f,official)==0&&mix.Gain(official,1f/60,1,1.55f)==1,"非零秒墨声被误删");
+            Require(Play(23,2,official)==.46f&&Math.Abs(Play(9,3.46f)-.425f)<.0001f&&
+                Play(7,3.643f,official)==0&&Play(23,5.5f,official)==1,"连续墨声没有随间隔恢复");
+            foreach(int id in new[]{17,19}){
+                Require(RienTiming.Advance(id,0,.5f,null,true)==20&&RienTiming.Advance(id,0,.5f,null)==25,"回环盘镰速度");
+            }
+            Require(RienTiming.Advance(43,0,.3f,null,true)==12&&RienTiming.Advance(43,0,.475f,null,true)==19,"下劈打点前移");
+            Require(Math.Abs(RienTiming.Advance(43,18,.2f,null,true)-31)<.001f&&
+                Math.Abs(RienTiming.Advance(43,19,.175f,null,true)-31)<.001f&&
+                RienTiming.Advance(43,19,.175f,null)==26,"补刀收势跨帧");
+            foreach(int side in new[]{-1,1}){
+                float v=side*41;
+                Require(RienTiming.EntryOffset(v,0,5)==v&&RienTiming.EntryOffset(v,2.5f,5)==v/2&&
+                    RienTiming.EntryOffset(v,5,5)==0&&RienTiming.EntryOffset(v,0,0)==0,"举镰落位");
+            }
+        }
         public static string Run(int[] owners,int[] menu){
+            CheckInkAndScythe();
             foreach(var name in new[]{"神谕代行者","代行者","苦行者","传令员"})Require(Rules.IndexProfession(name),"食指职业 "+name);
             Require(!Rules.IndexProfession(null)&&!Rules.IndexProfession("其他代行者"),"食指职业误判");
             Require(Rules.HeartLayers(181,200)==(0,0)&&Rules.HeartLayers(180,200)==(1,0)
@@ -245,14 +299,22 @@ namespace RienPartner
                 for(int i=0;i<count;i++){
                     int id=moves.Pick(w,i,count);
                     Require(owners[Source(id)]==w&&seen.Add(id),"武器错配或动作重复 "+id);
-                    Require(menu[tracks.Count]==RienMoves.AudioId(id)&&tracks.Add(RienMoves.AudioId(id)),"菜单与实战音轨不一致 "+id);
+                    // 旧工程菜单仍按 17、19 排列。普通招式首次中途镰刀播放 19（官方第二段）。
+                    int slot=tracks.Count+(w==8?(i==1?1:i==2?-1:0):0);
+                    Require(menu[slot]==RienMoves.AudioId(id)&&tracks.Add(RienMoves.AudioId(id)),"编辑器音轨编号不一致 "+id);
                     row.Add(id);
                 }
                 Require(moves.Pick(w,0,1)==row[count-1]&&RienMoves.Opening(w,1)==row[count-1],"单段反击收尾 "+w);
                 for(int n=2;n<=9;n++){
                     int prev=-1;
                     for(int i=0;i<n;i++){
+                        int hint=i==0?-1:moves.Following(prev,w,i,n,true,n==9);
+                        if(i>0){
+                            Require(moves.Following(prev,w,i,n,false,n==9)==9,"换手未预读 "+w);
+                            Require(hint==moves.Following(prev,w,i,n,true,n==9),"预读推进轮换 "+w);
+                        }
                         int id=moves.Pick(w,i,n);
+                        if(i>0)Require(hint==id,"预读与出招不同 "+id);
                         Require(row.Contains(id)&&id!=prev,"抽到旧版或连发重复动作 "+id);
                         if(i==0)Require(id==row[0]&&RienMoves.Opening(w,n)==id,"起手错配");
                         Require((id==row[count-1])==(i==n-1),"末段错配");
@@ -276,14 +338,12 @@ namespace RienPartner
                     }
                 }
             }
-            foreach(bool finale in new[]{true,false}){
-                Require(string.Join(",",RienMoves.LeadIn(37,-1,finale))==(finale?"17,19":"17"),"连斩前导");
-                Require(RienMoves.LeadIn(37,19,finale).Length==0,"盘镰不重复");
-                Require(string.Join(",",RienMoves.LeadIn(37,17,finale))==(finale?"19":""),"回环不重复");
-                foreach(int id in seen)if(id!=37)Require(RienMoves.LeadIn(id,-1,finale).Length==0,"非断空额外出招");
-            }
+            Require(RienMoves.OfficialKey(37,true,true)=="1348-S10-1"&&RienMoves.OfficialKey(37,false,false)=="1347-S3-3","镰刀收势");
+            Require(RienMoves.OfficialKey(19,true,false)=="1348-S3-2"&&RienMoves.OfficialKey(19,true,true)=="1348-S3-3","中途镰刀");
             Require(RienTiming.LinkFrames(13,155)==8&&RienTiming.LinkFrames(43,0)==0,"同武器衔接");
-            Require(RienTiming.Speed(9)==120f,"换手速度");
+            Require(RienTiming.Speed(9)==30f&&RienTiming.Speed(9,true)==60f,"换手速度");
+            Require(RienTiming.SettleAlpha(0)==1&&RienTiming.SettleAlpha(.5f)==1&&
+                RienTiming.SettleAlpha(.75f)==.5f&&RienTiming.SettleAlpha(1)==0,"突刺留姿及收墨");
             foreach(int id in new[]{3,7,15,17,19,20,23,27,29,31,32,33,39})
                 Require(RienTiming.Beats(id).Length>1,"遗漏多击 "+id);
             Require(RienTiming.SourceTime(20,RienTiming.Beats(20)[1])==43&&RienTiming.Beats(29)[1]==35&&RienTiming.Beats(31)[1]==19,"末击时序");

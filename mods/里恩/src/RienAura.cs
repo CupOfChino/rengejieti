@@ -27,6 +27,9 @@ namespace RienPartner
             sealed class View {
                 public Stage Stage;
                 public SpriteRenderer Star,Face,Glow;
+                public ShinGlow Shin;
+                public SpriteRenderer HeartTarget;
+                public bool UseLegacyHeart;
                 public ReadyFlame Ready;
                 public RoofLights Lights;
                 public SpriteRenderer FacingBody;
@@ -44,10 +47,10 @@ namespace RienPartner
                     Stage?.Close();Stage=null;
                     RestoreFacing(this);
                     Ready?.Dispose();Ready=null;
+                    ReleaseHeart(this);
                     Lights?.Dispose();Lights=null;
                     Received.Dispose();Completed.Dispose();
                     if(Star!=null)Drop(Star.gameObject);
-                    if(Glow!=null)Drop(Glow.gameObject);
                     if(Face!=null)Drop(Face.gameObject);
                     foreach(var p in Petals)if(p.S!=null)Drop(p.S.gameObject);
                 }
@@ -86,6 +89,8 @@ namespace RienPartner
                 var body=Body(x);var target=Body(y);
                 if(body==null||target==null)return -1;
                 var view=Get(x);
+                // 武器分镜的人物层相对当前靶位排序，心光换靶时一起调整前后层。
+                view.HeartTarget=view.Stage==null?null:target;
                 var right=(view.Stage?.Rotation??ScreenRotation())*Vector3.right;
                 int side=view.Stage?.Side(y,target,right)??PositionSide(body,target,right);
                 Face(view,body,side,right);
@@ -210,9 +215,9 @@ namespace RienPartner
                 var body=Body(x);
                 if(!Alive(x)){Remove(x);return;}
                 // 首轮进场和切姿势时渲染器可能晚到一帧，保留已经派发的指令。
-                if(body==null||body.sprite==null){v.Ready?.Hide();v.Lights?.Hide();return;}
+                if(body==null||body.sprite==null){v.Ready?.Hide();v.Lights?.Hide();HideHeart(v);return;}
                 var foot=Foot(body);float h=body.bounds.size.y;
-                if(h<=.01f){v.Ready?.Hide();v.Lights?.Hide();return;}
+                if(h<=.01f){v.Ready?.Hide();v.Lights?.Hide();HideHeart(v);return;}
                 bool blade=x.IsAlly&&HasBlade(x), crown=x.IsAlly&&HoldsCrown(x);
                 if((blade||crown)&&body.isVisible&&body.enabled&&!BusCinema.Playing)
                     (v.Lights??=new RoofLights()).Render(body,foot,h,blade,crown);
@@ -228,8 +233,8 @@ namespace RienPartner
                     v.Star.transform.rotation=Quaternion.Euler(0,0,8*Mathf.Sin(Time.time*2));
                 }else if(v.Star!=null)v.Star.enabled=false;
                 RenderCharge(x,v,body,foot,h);
-                if(!Mine(x))return;
-                HeartEffect(v,body,origin,h,Layers(x,Heart)>0);
+                if(!Mine(x)){ReleaseHeart(v);return;}
+                HeartEffect(v,body,origin,h,Layers(x,Heart)>0,x.Model.Trans_Base);
                 if(IsAddicted(x)&&!v.Moving&&IsIdle(x.Model?.SpriteAnim?.CurrentPlayAnimKey)){
                     if(v.Face==null||!v.Face.enabled)v.FaceSince=Time.time;
                     if(v.Face==null){v.Face=Layer(body,"addiction",4);v.Face.sprite=Art(3);}

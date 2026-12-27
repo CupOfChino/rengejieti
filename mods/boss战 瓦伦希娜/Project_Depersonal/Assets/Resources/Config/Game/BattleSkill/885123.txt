@@ -16,7 +16,7 @@
       "Description": {
         "TarKey": "valenna.BattleSkill.885123.Description",
         "SheetKey": "",
-        "InputText": "交叉双斩后以枪刃收招｜3段\n[[stage:I]] 1\n[[stage:II]] 1\n[[stage:III]] 1",
+        "InputText": "交叉双斩与枪刃追击｜3段\n[[stage:I]]　斜斩。\n[[stage:II]]　交叉斩击。\n[[stage:III]]　枪刃追击。",
         "Characteristic": null
       },
       "EffectDesc": {

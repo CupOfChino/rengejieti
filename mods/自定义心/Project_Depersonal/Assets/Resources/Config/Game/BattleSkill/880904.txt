@@ -18,7 +18,7 @@
 			"Description" : {
 				"TarKey" : "",
 				"SheetKey" : "",
-				"InputText" : "让沉睡的【心】重新亮起来。\n\n本回合速度+50（先手），行动结束后消耗5点精神值并获得【心】，同时获得4点护甲（下回合开始时消失）。\n\n身上已经有【心】、或精神值已陷入衰弱/衰竭时无法使用。",
+				"InputText" : "已有「心」或处于精神衰弱、衰竭状态时无法使用。\n<color=#55D8EF>[使用时]</color> 本回合速度+50。\n<color=#55D8EF>[行动结束时]</color> 消耗5点精神值，获得「心」与4点<color=#AAC4D2>护甲</color>。该护甲持续至下回合开始。\n\n<color=#B48559><i>让沉睡的「心」重新亮起来。</i></color>",
 				"Characteristic" : null
 			},
 			"EffectDesc" : {

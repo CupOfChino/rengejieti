@@ -74,12 +74,16 @@ namespace BusCombat
         public static SkillTag Tags(BattleActiveBehaviorData action)
         {
             if (action == null) return SkillTag.None;
-            int id = action.BattleSkillData?.Id ?? 0;
+            var result = SkillTags(action.BattleSkillData?.Id ?? 0);
+            if (Actions.TryGetValue(action, out var window)) result |= window.Tags;
+            return result;
+        }
+        internal static SkillTag SkillTags(int id)
+        {
             // 兼容未登记标签的旧角色，无需角色插件引用框架。
-            var result = id is 885129 or 886130 or 886131 or 886132 ? SkillTag.Ultimate : SkillTag.None;
+            var result = BusReplay.ReplayScope.Limited(id) ? SkillTag.Ultimate : SkillTag.None;
             foreach (var profile in BusApi.Profiles)
                 if (profile.SkillTags.TryGetValue(id, out var tags)) result |= tags;
-            if (Actions.TryGetValue(action, out var window)) result |= window.Tags;
             return result;
         }
         public static void TagAction(BattleActiveBehaviorData action, SkillTag tags) =>

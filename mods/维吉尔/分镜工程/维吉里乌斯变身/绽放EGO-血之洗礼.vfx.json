@@ -1,0 +1,478 @@
+{
+ "version": 1,
+ "name": "维吉里乌斯 · 绽放 E.G.O · 血之洗礼",
+ "model": "vergilius-editor-model",
+ "rightModel": null,
+ "stage": {
+  "grid": false,
+  "background": "#39373b",
+  "camera": {
+   "enabled": true,
+   "keys": [
+    {
+     "at": 0,
+     "zoom": 2.06,
+     "x": -424,
+     "y": -307.96000000000004
+    },
+    {
+     "at": 1,
+     "zoom": 2.23,
+     "x": -492,
+     "y": -359.87
+    },
+    {
+     "at": 1.433333,
+     "zoom": 2.36,
+     "x": -544,
+     "y": -399.55999999999995
+    },
+    {
+     "at": 1.6,
+     "zoom": 2.82,
+     "x": -727.9999999999999,
+     "y": -532.68
+    },
+    {
+     "at": 1.7,
+     "zoom": 2.22,
+     "x": -488.00000000000006,
+     "y": -363.84000000000003
+    },
+    {
+     "at": 1.833333,
+     "zoom": 0.93,
+     "x": 27.99999999999998,
+     "y": 0.05999999999997385
+    },
+    {
+     "at": 1.966667,
+     "zoom": 0.72,
+     "x": 112.00000000000001,
+     "y": 59.28
+    },
+    {
+     "at": 3.233333,
+     "zoom": 0.72,
+     "x": 112.00000000000001,
+     "y": 59.28
+    },
+    {
+     "at": 4.5,
+     "zoom": 0.84,
+     "x": 64.00000000000001,
+     "y": 24.120000000000005
+    },
+    {
+     "at": 5,
+     "zoom": 0.94,
+     "x": 24.00000000000002,
+     "y": -3.4599999999999795
+    },
+    {
+     "at": 5.666667,
+     "zoom": 1.04,
+     "x": -16.000000000000014,
+     "y": -32.48000000000002
+    },
+    {
+     "at": 6.333333,
+     "zoom": 1.25,
+     "x": -100,
+     "y": -93.75
+    },
+    {
+     "at": 7.1,
+     "zoom": 1.85,
+     "x": -340.00000000000006,
+     "y": -272.45000000000005
+    },
+    {
+     "at": 7.8,
+     "zoom": 2.24,
+     "x": -496.0000000000001,
+     "y": -391.68000000000006
+    },
+    {
+     "at": 8.466667,
+     "zoom": 2.36,
+     "x": -544,
+     "y": -432.5999999999999
+    },
+    {
+     "at": 9.1,
+     "zoom": 2.39,
+     "x": -556,
+     "y": -443.5400000000001
+    }
+   ]
+  }
+ },
+ "duration": 9.1,
+ "steps": [
+  {
+   "at": 0,
+   "x": 0,
+   "y": 0,
+   "face": 1,
+   "reach": 0
+  },
+  {
+   "at": 1.533333,
+   "x": 0,
+   "y": 0,
+   "face": 1,
+   "reach": 0
+  },
+  {
+   "at": 1.633333,
+   "x": -7,
+   "y": 0,
+   "face": 1,
+   "reach": 0
+  },
+  {
+   "at": 2.033333,
+   "x": 0,
+   "y": 0,
+   "face": 1,
+   "reach": 0
+  },
+  {
+   "at": 4.333333,
+   "x": 0,
+   "y": 0,
+   "face": 1,
+   "reach": 0
+  },
+  {
+   "at": 4.866667,
+   "x": 0,
+   "y": 0,
+   "face": 1,
+   "reach": 0
+  },
+  {
+   "at": 4.933333,
+   "x": 6,
+   "y": 0,
+   "face": 1,
+   "reach": 0
+  },
+  {
+   "at": 5.166667,
+   "x": 0,
+   "y": 0,
+   "face": 1,
+   "reach": 0
+  },
+  {
+   "at": 9.1,
+   "x": 0,
+   "y": 0,
+   "face": 1,
+   "reach": 0
+  }
+ ],
+ "targetSteps": [],
+ "hits": [],
+ "layers": [
+  {
+   "asset": "vg-baptism-dusk",
+   "name": "血海暗场",
+   "side": "center",
+   "anchor": "feet",
+   "x": 0,
+   "y": 129,
+   "size": 640,
+   "start": 0,
+   "duration": 6.866667,
+   "motion": "still",
+   "behind": true,
+   "opacity": 1,
+   "angle": 0,
+   "flipX": false,
+   "flipY": false,
+   "scaleX": 2,
+   "scaleY": 2,
+   "playbackRate": 0.873786,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0
+  },
+  {
+   "asset": "vg-baptism-lighten",
+   "name": "返光",
+   "side": "center",
+   "anchor": "feet",
+   "x": 0,
+   "y": 129,
+   "size": 640,
+   "start": 6.866667,
+   "duration": 2.233333,
+   "motion": "still",
+   "behind": true,
+   "opacity": 1,
+   "angle": 0,
+   "flipX": false,
+   "flipY": false,
+   "scaleX": 1.27,
+   "scaleY": 1.27,
+   "playbackRate": 0.746269,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0
+  },
+  {
+   "asset": "vg-baptism-floor",
+   "name": "满地血海 · 抽空",
+   "side": "left",
+   "anchor": "feet",
+   "x": 0,
+   "y": 1,
+   "size": 630,
+   "start": 0,
+   "duration": 3.766667,
+   "motion": "still",
+   "behind": true,
+   "opacity": 1,
+   "angle": 0,
+   "flipX": false,
+   "flipY": false,
+   "scaleX": 2,
+   "scaleY": 1.65,
+   "playbackRate": 1.00885,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0
+  },
+  {
+   "asset": "vg-shadow",
+   "name": "脚下投影",
+   "side": "left",
+   "anchor": "feet",
+   "x": 0,
+   "y": 0,
+   "size": 153,
+   "start": 0,
+   "duration": 6.833333,
+   "motion": "still",
+   "behind": true,
+   "opacity": 1,
+   "angle": 0,
+   "flipX": false,
+   "flipY": false,
+   "scaleX": 1,
+   "scaleY": 1,
+   "playbackRate": 1,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0
+  },
+  {
+   "asset": "vg-shadow",
+   "name": "脚下投影 · 定身",
+   "side": "left",
+   "anchor": "feet",
+   "x": 0,
+   "y": 0,
+   "size": 153,
+   "start": 6.833333,
+   "duration": 2.266667,
+   "motion": "still",
+   "behind": true,
+   "opacity": 1,
+   "angle": 0,
+   "flipX": false,
+   "flipY": false,
+   "scaleX": 1,
+   "scaleY": 1,
+   "playbackRate": 1,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0
+  },
+  {
+   "asset": "vg-ego-haze",
+   "name": "横切血线",
+   "side": "left",
+   "anchor": "feet",
+   "x": 0,
+   "y": 88,
+   "size": 462,
+   "start": 1.5,
+   "duration": 0.6,
+   "motion": "still",
+   "behind": false,
+   "opacity": 0.8,
+   "angle": -21,
+   "flipX": false,
+   "flipY": false,
+   "scaleX": 1,
+   "scaleY": 1,
+   "playbackRate": 0.888889,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 20,
+   "motionTime": 0.6
+  },
+  {
+   "asset": "vg-baptism-beads",
+   "name": "蓄力 · 血珠浮起与回聚",
+   "side": "left",
+   "anchor": "feet",
+   "x": 0,
+   "y": 76,
+   "size": 640,
+   "start": 2.366667,
+   "duration": 2.533333,
+   "motion": "still",
+   "behind": false,
+   "opacity": 1,
+   "angle": 0,
+   "flipX": false,
+   "flipY": false,
+   "scaleX": 1.85,
+   "scaleY": 1.85,
+   "playbackRate": 1,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0
+  },
+  {
+   "asset": "vg-baptism-wrap",
+   "name": "凝血裹身",
+   "side": "left",
+   "anchor": "feet",
+   "x": 0,
+   "y": 76,
+   "size": 320,
+   "start": 1.866667,
+   "duration": 3.033333,
+   "motion": "still",
+   "behind": false,
+   "opacity": 1,
+   "angle": 0,
+   "flipX": false,
+   "flipY": false,
+   "scaleX": 1,
+   "scaleY": 1,
+   "playbackRate": 1,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0
+  },
+  {
+   "asset": "vg-baptism-open",
+   "name": "破幕 · 换装",
+   "side": "center",
+   "anchor": "feet",
+   "x": 0,
+   "y": 129,
+   "size": 640,
+   "start": 4.733333,
+   "duration": 0.766667,
+   "motion": "still",
+   "behind": false,
+   "opacity": 1,
+   "angle": 0,
+   "flipX": false,
+   "flipY": false,
+   "scaleX": 2,
+   "scaleY": 2,
+   "playbackRate": 1,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0
+  },
+  {
+   "asset": "vg-baptism-drip",
+   "name": "披风下摆 · 滴血",
+   "side": "left",
+   "anchor": "feet",
+   "x": -31,
+   "y": 9,
+   "size": 110,
+   "start": 5.2,
+   "duration": 3.9,
+   "motion": "still",
+   "behind": false,
+   "opacity": 1,
+   "angle": 0,
+   "flipX": false,
+   "flipY": false,
+   "scaleX": 1,
+   "scaleY": 1,
+   "playbackRate": 1.001221,
+   "travelX": 0,
+   "travelY": 0,
+   "turn": 0,
+   "motionTime": 0
+  }
+ ],
+ "audioCues": [
+  {
+   "sound": "6f40f56c718e65a3d0f3",
+   "at": 1.558,
+   "volume": 96,
+   "speed": 1,
+   "group": 0,
+   "subtitle": "用这双眼铭记，但不被其所困……我将赌上性命。"
+  }
+ ],
+ "actors": {
+  "left": {
+   "action": "vg_high",
+   "offsetX": 0,
+   "rise": 17,
+   "flip": false,
+   "at": 0,
+   "cues": [
+    {
+     "at": 1.533333,
+     "action": "vg_break"
+    },
+    {
+     "at": 1.6,
+     "action": "vg_trail"
+    },
+    {
+     "at": 1.666667,
+     "action": "vg_reverse"
+    },
+    {
+     "at": 2.866667,
+     "action": "idle"
+    },
+    {
+     "at": 4.933333,
+     "action": "vg_ego-flick-b"
+    },
+    {
+     "at": 5,
+     "action": "vg_ego-flick"
+    },
+    {
+     "at": 5.2,
+     "action": "vg_ego-idle"
+    }
+   ]
+  },
+  "right": {
+   "action": "idle",
+   "offsetX": 0,
+   "rise": 17,
+   "flip": false,
+   "at": 0,
+   "cues": []
+  }
+ }
+}

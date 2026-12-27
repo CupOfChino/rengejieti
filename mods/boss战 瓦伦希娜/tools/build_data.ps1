@@ -295,7 +295,7 @@ foreach ($supply in @(
     $item.EquipmentConfigData.OverrideDesc = Text-Data $supply.Equip
     $warnOnEquip = $supply.Id -eq 885115
     $item.EquipmentConfigData.ConfirmEquipDesc = Text-Data $(if ($warnOnEquip) {
-        '装备伏特加后，造成的伤害降低90%。这项效果仅用于观看技能演出，重要战斗前请记得卸下。确定要装备吗？'
+        '这瓶酒后劲很足。装备后，造成的伤害-90%。确定要装备吗？'
     } else { '' })
     $item.EquipmentConfigData.ShowConfirmEquipPopup = $warnOnEquip
     Add-Table "Item/$($item.ItemId)" 'MOD.ItemData' $item

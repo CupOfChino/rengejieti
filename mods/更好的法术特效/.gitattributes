@@ -1,0 +1,2 @@
+resource/*.bfx filter=lfs diff=lfs merge=lfs -text
+*.html -text -diff

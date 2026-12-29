@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>更好的法术特效 · 离线剧场</title>
+<style>
+:root{--ink:#e6e0d4;--muted:#999ca9;--line:#31313d;--edge:#c2aa86;--tone:#a5deee;--serif:"Songti SC","Noto Serif SC","SimSun",serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 40% -30%,#1e2332,transparent 64%),#0b0c11;color:var(--ink);font:14px/1.5 "Microsoft YaHei","PingFang SC",sans-serif}
+main{margin:auto;width:min(1450px,95vw,max(940px,calc((100svh - 282px) * 1.7778)));padding:20px 0}
+header,nav,.row,.actions,.slate,.time,.picker,footer{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;margin-bottom:17px}
+h1,h2{margin:0;font-family:var(--serif);font-weight:600}
+h1{display:flex;align-items:center;font-size:21px;letter-spacing:.11em}
+h1 i{background:var(--edge);width:15px;height:15px;transform:rotate(45deg);box-shadow:inset 0 0 0 3px #10121a;outline:1px solid var(--edge);margin:0 16px 0 5px}
+h1 small{color:var(--edge);font:12px "Microsoft YaHei",sans-serif;letter-spacing:.2em;margin-left:14px;border-left:1px solid var(--line);padding-left:16px}
+button{cursor:pointer;background:transparent;border:1px solid transparent;line-height:1.3;font:inherit;color:#b7b7c4;border-radius:3px;padding:6px 10px;transition:color .12s,background .12s;white-space:nowrap}
+button:hover,button:focus-visible{color:var(--ink);background:#ffffff0f}
+button[aria-pressed=true]{color:var(--tone);background:color-mix(in srgb,var(--tone) 8%,transparent)}
+nav{gap:5px}
+nav button{font:600 16px var(--serif);letter-spacing:.04em;padding:10px 15px;border-bottom:1px solid var(--line)}
+nav button small{font:12px Georgia,serif;opacity:.72;margin-right:9px}
+nav button[aria-pressed=true]{border-bottom-color:var(--tone)}
+#screen{background:#080911;border:1px solid var(--line);position:relative;overflow:hidden}
+#view{display:block;aspect-ratio:16/9;max-height:calc(100svh - 212px);min-height:280px;width:100%;object-fit:contain;background:#03040b;cursor:pointer}
+.stage{position:relative}
+#screen:fullscreen{display:flex;flex-flow:column;justify-content:center}
+#screen:fullscreen .stage{flex:1;height:0;min-height:0}
+#screen:fullscreen #view{height:100%;max-height:none;min-height:0}
+#screen:fullscreen .slate{top:20px}
+.slate{position:absolute;inset:0 0 auto;pointer-events:none;align-items:flex-start;justify-content:space-between;padding:2.25% 2.7%;color:#f5eee6;text-shadow:0 2px 5px #000}
+.slate p{margin:4px 0 0;font-size:12px;color:var(--tone);letter-spacing:.33em}
+h2{font-size:clamp(20px,2.2vw,31px);letter-spacing:.14em}
+#hold{font-size:12px;letter-spacing:.15em;color:var(--tone);background:#080b16bf;border-left:2px solid var(--tone);padding:5px 9px}
+#hold:empty{visibility:hidden}
+.actions{padding:10px 15px;background:#12131b;border-top:1px solid #212431}
+#play{color:#0b1217;background:var(--tone);font-weight:600;min-width:70px}
+.group{display:flex;align-items:center;gap:1px}
+.group button{font-size:13px;padding:5px 8px}
+.time{font:12px Consolas,monospace;gap:6px;color:var(--muted);white-space:nowrap}
+#frame{color:var(--tone);min-width:34px}
+.track{flex:1;position:relative;height:28px;min-width:70px;display:flex;align-items:center}
+.track:before{content:"";position:absolute;width:100%;height:3px;background:linear-gradient(to right,var(--tone) var(--pct,0%),#373947 0)}
+#seek{width:100%;height:100%;margin:0;position:relative;appearance:none;background:none;cursor:ew-resize}
+#seek::-webkit-slider-thumb{appearance:none;background:var(--tone);width:10px;height:10px;border-radius:50%;box-shadow:0 0 8px #040815}
+#seek::-moz-range-thumb{background:var(--tone);width:10px;height:10px;border:0;border-radius:50%}
+.tick{background:var(--edge);height:13px;width:2px;position:absolute;pointer-events:none}
+.row{justify-content:space-between;padding:14px 0 11px;flex-wrap:wrap}
+#caption{color:var(--muted);margin:0;font-size:13px}
+.picker{gap:2px}
+.picker button{border:1px solid var(--line);font-size:13px}
+#strip{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
+#strip button{position:relative;padding:0;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);background:#090a0f}
+#strip button:hover,#strip button[aria-pressed=true]{border-color:var(--tone);color:var(--tone)}
+#strip canvas{display:block;width:100%}
+#strip span{position:absolute;left:0;bottom:0;padding:3px 6px;font:11px Consolas,monospace;background:#06060ab3}
+#strip em{position:absolute;top:4px;right:5px;font:11px "Microsoft YaHei";color:var(--tone)}
+footer{justify-content:space-between;color:#838696;font-size:12px;margin-top:14px}
+#status{color:var(--tone)}
+@media(max-width:1110px), (max-height:790px) and (min-width:1111px){
+main{width:min(95vw,1000px)}header{flex-direction:column;gap:9px}nav{width:100%;justify-content:center}nav button{flex:1}
+.actions{flex-wrap:wrap;gap:6px}.track{order:-1;flex-basis:100%;height:16px}.time{margin-right:auto}
+#view{max-height:none;min-height:0}#strip{grid-template-columns:repeat(4,1fr)}.row{gap:8px}.picker{width:100%;flex-wrap:wrap}
+}
+@media(max-width:630px){
+main{padding:13px 0}header{margin-bottom:9px}h1{font-size:17px}
+nav button{padding:9px 3px;font-size:14px}nav small,.time #clock,footer span:first-child,.slate p{display:none}
+.actions{padding:7px;gap:3px;justify-content:center}.time{margin:0}
+.actions button,.group button{font-size:12px;padding:5px}
+#play{min-width:42px}.group{gap:0}.picker button{flex:1;padding:5px 3px;font-size:12px}
+#strip{gap:3px}#strip em{font-size:9px;top:1px;right:3px}#strip span{font-size:10px;padding:2px 4px}
+h2{font-size:16px}footer{font-size:11px}.row{padding:9px 0}
+}
+
+[hidden]{display:none!important}
+:root{--gold:#dac398;--edge:#ceb38b}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--tone);outline-offset:1px}
+body{min-height:100svh;background:radial-gradient(ellipse at 10% 0%,#202634,transparent 52%),#0b0c12}
+main{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0 22px;width:min(96vw,max(1080px,calc((100svh - 221px)*1.60 + 243px)),1610px);padding:16px 0;align-content:start}
+header{grid-column:1;grid-row:1/5;display:flex;flex-direction:column;align-items:stretch;justify-content:start;padding-right:15px;border-right:1px solid var(--line);margin:0;height:calc(100svh - 32px);min-height:270px;position:sticky;top:16px;gap:11px}
+h1{display:block;font-size:18px;padding:4px 0 0 4px}
+h1 i{display:inline-block;width:12px;height:12px;margin:0 12px 0 2px}
+h1 small{display:block;border:0;padding:0;margin:10px 0 2px 26px;color:var(--gold);font-size:11px;letter-spacing:.28em}
+#tabs{display:flex;gap:2px;border:1px solid #373946;padding:3px;border-radius:5px;background:#0c0f17}
+#tabs button{flex:1;letter-spacing:.1em;font-weight:600;padding:7px}
+#tabs small{margin-left:5px;font:12px Consolas,monospace;opacity:.8}
+#tabs button[aria-pressed=true]{background:#272d3b;color:var(--gold)}
+nav{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:block;scrollbar-width:thin;scrollbar-color:#525569 #14151f;padding-right:6px}
+nav h3{display:flex;align-items:center;gap:9px;margin:10px 0 5px;padding-left:8px;color:var(--gold);font:12px/1.8 "Microsoft YaHei",sans-serif;letter-spacing:.14em}
+nav h3:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#5b4d3c,transparent)}
+nav button{display:flex;align-items:center;gap:6px;text-align:left;font:15px/1.5 var(--serif);letter-spacing:.025em;padding:6px 3px 6px 8px;border:none;border-left:2px solid transparent;border-radius:0;width:100%;color:#c8c9d0}
+nav button small{flex:none;display:inline-block;width:30px;font:12px Consolas,monospace;color:#a3a3b2;margin:0}
+nav button span{overflow:hidden;text-overflow:ellipsis}
+nav button[aria-pressed=true]{border-left-color:var(--tone);background:linear-gradient(90deg,color-mix(in srgb,var(--tone) 15%,transparent),transparent);font-weight:600}
+nav button[aria-pressed=true] small{color:var(--tone);opacity:1}
+select{background:#171a25;border:1px solid #404453;color:var(--tone);border-radius:4px;padding:6px 8px;font:13px "Microsoft YaHei",sans-serif}
+#choose{display:none}
+#screen,.row,#strip,footer{grid-column:2;min-width:0}
+#screen{align-self:start}
+#screen:fullscreen{width:100%;height:100%}
+#view{max-height:none;min-height:0}
+.slate p{letter-spacing:.18em}
+.actions{flex-wrap:nowrap;padding:9px 11px;gap:6px}
+.actions button{padding:5px 7px}
+.track{order:initial;flex:1 1 65px;height:26px}
+.time{margin:0}
+.row{padding:10px 0;gap:12px;flex-wrap:nowrap}
+#caption{flex:1;line-height:1.72}
+.picker{flex-wrap:nowrap;width:auto;gap:3px}
+.picker button{padding:5px 8px}
+#strip{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+#strip button{min-width:0}
+#strip button[aria-pressed=true]{box-shadow:0 0 9px color-mix(in srgb,var(--tone) 22%,transparent)}
+footer{margin-top:9px}
+@media(max-width:1170px){.actions{flex-wrap:wrap}.track{order:-1;flex-basis:100%;height:18px}.time{margin-right:auto}.row{flex-wrap:wrap;gap:7px}#caption{flex-basis:100%}}
+@media(max-width:1000px){
+ main{display:block;width:95vw;padding:12px 0}
+ header{display:grid;grid-template-columns:1fr auto minmax(150px,30%);align-items:center;gap:12px;height:auto;min-height:0;position:static;padding:0;margin:0 0 12px;border:0}
+ nav{display:none}#choose{display:block;width:100%;min-width:0;height:38px}h1{padding:0;font-size:16px}
+ h1 small{display:none}#tabs button{padding:5px 11px}#strip{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:700px){
+ header{grid-template-columns:1fr auto;gap:9px 3px}#choose{grid-column:1/-1}h1{font-size:15px;letter-spacing:.04em}h1 i{margin-right:8px}
+ #tabs button{padding:4px 7px;font-size:13px}#tabs small{margin-left:3px}
+ .time #clock,footer span:first-child,.slate p{display:none}
+ .picker{width:100%;flex-wrap:wrap}.picker button{flex:auto;padding:5px;font-size:12px}
+ #caption{font-size:12px}.actions{padding:6px;gap:3px}.actions button{padding:6px 5px;font-size:12px}
+ #play{min-width:43px}#rates{order:2}#loop{order:3;margin-left:auto}#full{order:4}
+ #strip{gap:4px}#hold{font-size:10px;padding:2px 5px}
+}
+@media(max-width:545px){#rates{flex-basis:45%}.time{margin-right:auto}#hit,#zoom{margin-right:5%}#rates button{flex:1}#frame{font-size:11px}#play{min-width:39px}}
+@media(max-width:375px){#tabs small,h1 i{display:none}#rates{flex-basis:37%}}
+</style></head>
+<body>
+<main>
+<header>
+<h1><i></i>更好的法术特效<small>离线剧场</small></h1>
+<div id="tabs" role="group" aria-label="选择演出类型"><button id="spells">法术<small></small></button><button id="auras">状态<small></small></button></div>
+<nav aria-label="演出列表"></nav><select id="choose" aria-label="选择演出"></select>
+</header>
+<section id="screen" aria-label="动画预演">
+<div class="stage"><canvas id="view" width="1280" height="720" title="单击播放或暂停，双击全屏"></canvas>
+<div class="slate"><div><h2 id="name"></h2><p id="sub"></p></div><span id="hold"></span></div></div>
+<div class="actions">
+<button id="play" aria-label="播放或暂停">播放</button>
+<div class="group"><button id="reset" title="从头播放">重播</button><button id="prev" aria-label="上一帧" title="上一帧">◀</button><button id="next" aria-label="下一帧" title="下一帧">▶</button></div>
+<div class="time"><span id="frame">F000</span><span id="clock"></span></div>
+<div class="track"><input id="seek" type="range" aria-label="动画帧" min="0" step="1" value="0"></div>
+<button id="hit">看命中</button><button id="zoom" hidden aria-pressed="true" title="切换状态展示距离">近景</button>
+<div id="rates" class="group"><button>0.25×</button><button>0.5×</button><button aria-pressed="true">1×</button></div>
+<button id="loop" aria-pressed="true" title="切换单招循环和法术连播">全部连播</button>
+<button id="full">全屏</button>
+</div>
+</section>
+<div class="row"><p id="caption"></p><div class="picker"><select hidden id="layers" aria-label="石阵守护层数"></select><button id="beats" aria-pressed="true">八拍分镜</button><button id="eight" aria-pressed="false">命中连续八帧</button><button id="flip" aria-pressed="false" title="依次播放下面八格，播完后停在最后一格">播放八格</button><button id="focus" aria-pressed="false">循环看命中</button></div></div>
+<div id="strip" aria-label="点击任一帧定位"></div>
+<footer><span>空格 播放 / 暂停　　← → 逐帧　　↑ ↓ 切换　　金色刻线标出顿点</span><span id="status">正在准备画面…</span></footer>
+</main>
+<script>
+/*SOURCE*/
+;(async()=>{
+ const $=id=>document.getElementById(id),nav=document.querySelector("nav"),media=/*MEDIA*/;
+ const make=(width,height)=>Object.assign(document.createElement('canvas'),{width,height});
+ for(const k of Object.keys(media)){
+  const img=new Image();img.src="data:image/png;base64,"+media[k];await img.decode();media[k]=img;
+ }
+ const render=createSpellStage(media,make),ctx=$('view').getContext('2d',{alpha:false});
+ const thumbs=/*THUMBS*/;
+ const frameNo=k=>'F'+String(k).padStart(3,'0');
+ const pressed=(el,on)=>el.setAttribute('aria-pressed',String(on));
+ const note=k=>s.holds.find(([b,n])=>k>=b&&k<b+n);
+ const label=k=>k===s.hit?'命中':s.id===19?'抽魂':'静默';
+ const loops=[true,false],last=[Spells[0],Auras[0]];
+ let mode=0,list=Spells,s,f=0,speed=1,frac=0,clock=0,playing=true,focus=false,hits=false;
+ let near=true,layers=36,marks=[],active=-1,generation=0,flipTimer=0;
+ const buttons=new Map();
+ const range=()=>focus?[Math.max(0,s.hit-19),Math.min(s.total-1,s.hit+35)]:[0,s.total-1];
+ function scene(c,k){
+  const {width:w,height:h}=c.canvas;
+  c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);
+  if(mode&&near){
+   const z=1.96;
+   c.translate(w*(.5-z*.5),h*(.5-z*414/720));c.scale(z,z);
+  }
+  render(c,s.id,k,0,layers);c.restore();
+ }
+ function paint(){
+  scene(ctx,f);
+  $('frame').textContent=frameNo(f);
+  $('clock').textContent=(f/60).toFixed(2)+' / '+(s.total/60).toFixed(2)+' s';
+  $('seek').value=f;
+  $('seek').parentElement.style.setProperty('--pct',100*f/(s.total-1)+'%');
+  const n=note(f);
+  $('hold').textContent=n?label(n[0])+'　'+(f-n[0]+1)+' / '+n[1]:'';
+  let index=-1;
+  for(let i=0;i<marks.length;i++)if(marks[i]<=f)index=i;
+  if(hits&&f>marks[7])index=-1;
+  if(index!==active){
+   active=index;Array.from($('strip').children).forEach((btn,j)=>pressed(btn,index===j));
+  }
+ }
+ function stopFlip(){
+  clearTimeout(flipTimer);flipTimer=0;pressed($('flip'),false);$('flip').textContent='播放八格';
+ }
+ function play(v){
+  stopFlip();playing=v;clock=0;frac=0;$('play').textContent=v?'暂停':'播放';
+ }
+ function jump(k,go=false){
+  f=Math.max(0,Math.min(s.total-1,k));play(go);paint();
+ }
+ function loopLabel(){
+  const a=loops[mode];
+  $('loop').textContent=focus?'命中循环':mode?(a?'状态连播':'单项循环'):(a?'法术连播':'单招循环');
+  pressed($('loop'),!focus&&a);
+  pressed($('focus'),focus);
+ }
+ function strip(){
+  const token=++generation;
+  marks=hits?Array.from({length:8},(_,i)=>s.hit-2+i):s.marks;
+  active=-2;
+  const cells=marks.map(k=>{
+   const btn=document.createElement('button'),canvas=make(320,180),n=note(k);
+   btn.innerHTML='<span>'+frameNo(k)+'</span>'+(n?'<em>'+label(n[0])+'</em>':'');
+   btn.prepend(canvas);btn.title='定位到 '+frameNo(k);
+   btn.onclick=()=>{if(focus&&!hits){focus=false;loopLabel()}jump(k)};
+   return btn;
+  });
+  $('strip').replaceChildren(...cells);
+  $('strip').dataset.ready='false';let done=0;
+  const ready=()=>{if(token===generation&&++done===marks.length)$('strip').dataset.ready='true'};
+  function draw(j){
+   if(token!==generation||j>=marks.length)return;
+   const c=cells[j].firstChild.getContext('2d'),jpg=thumbs[s.id+'_'+marks[j]];
+   if(!mode&&jpg){
+    const img=new Image();
+    img.onload=()=>{if(token===generation){c.drawImage(img,0,0,320,180);ready()}};
+    img.onerror=()=>{if(token===generation){scene(c,marks[j]);ready()}};
+    img.src='data:image/jpeg;base64,'+jpg;
+    draw(j+1);
+   }else{
+    scene(c,marks[j]);ready();
+    requestAnimationFrame(()=>draw(j+1));
+   }
+  }
+  draw(0);pressed($('eight'),hits);pressed($('beats'),!hits);
+ }
+ function reveal(){
+  const btn=buttons.get(s.id);
+  if(!nav.clientHeight||!btn)return;
+  const a=nav.getBoundingClientRect(),b=btn.getBoundingClientRect();
+  if(b.top<a.top+6)nav.scrollTop-=a.top-b.top+6;
+  else if(b.bottom>a.bottom-6)nav.scrollTop+=b.bottom-a.bottom+6;
+ }
+ function select(item){
+  s=item;last[mode]=s;stopFlip();
+  document.body.dataset.current=s.id;
+  document.documentElement.style.setProperty('--tone',s.color);
+  $('name').textContent=s.name;$('sub').textContent=s.subtitle;
+  $('caption').textContent=s.summ;$('choose').value=s.id;
+  $('layers').hidden=s.status!==1059;
+  for(const [id,btn] of buttons)pressed(btn,id===s.id);
+  reveal();$('seek').max=s.total-1;
+  for(const el of document.querySelectorAll('.tick'))el.remove();
+  for(const [k] of s.holds){
+   const tick=document.createElement('i');tick.className='tick';
+   tick.style.left=100*k/(s.total-1)+'%';$('seek').before(tick);
+  }
+  strip();jump(range()[0],true);
+  $('status').textContent=(list.indexOf(s)+1)+' / '+list.length+'　·　60 帧 / 秒'+(mode?'':'　·　含高反差闪光');
+ }
+ function change(d){select(list[(list.indexOf(s)+d+list.length)%list.length])}
+ function switchTo(m,item=last[m]){
+  mode=m;list=m?Auras:Spells;focus=hits=false;loopLabel();
+  document.body.dataset.mode=m?'auras':'spells';
+  pressed($('spells'),!m);pressed($('auras'),m);
+  for(const id of ['hit','eight','focus'])$(id).hidden=!!m;
+  $('beats').textContent=m?'状态序列':'八拍分镜';$('zoom').hidden=!m;
+  $('choose').replaceChildren();nav.replaceChildren();buttons.clear();
+  let group,prev;
+  for(const x of list){
+   const card=x.card!=null;
+   const category=m?x.subtitle:card?'32 · 塔罗占卜术':x.id===120?'01 — 12':x.id===130?'25 — 31':x.id<13?'01 — 12':x.id<25?'13 — 24':x.id<32?'25 — 31':'33 — 34';
+   if(category!==prev){
+    prev=category;
+    const h=document.createElement('h3');h.textContent=category;nav.append(h);
+    group=document.createElement('optgroup');group.label=category;$('choose').append(group);
+   }
+   const code=card?['XIX','XVII','XVIII','XVI'][x.card]:String(m?x.status:x.id).padStart(2,'0');
+   const btn=document.createElement('button'),small=document.createElement('small'),span=document.createElement('span');
+   small.textContent=code;span.textContent=card?x.name.split('·').at(-1):x.name;
+   btn.append(small,span);btn.title=x.name;btn.dataset.id=x.id;
+   btn.onclick=()=>select(x);buttons.set(x.id,btn);nav.append(btn);
+   group.append(new Option(code+'　'+x.name,String(x.id)));
+  }
+  select(item);
+ }
+ function animate(t){
+  if(playing&&clock&&t>clock&&!document.hidden){
+   frac+=Math.min(90,t-clock)*.06*speed;
+   if(frac>=1){
+    let k=f+Math.floor(frac);frac%=1;
+    for(const [start,n] of s.holds){
+     if(f<start&&k>start){k=start;frac=0;break}
+     if(f>=start&&f<start+n-1&&k>f+1){k=f+1;frac=0;break}
+    }
+    const [from,to]=range();
+    if(k>to||f<from){
+     if(!focus&&loops[mode])change(1);else jump(from,true);
+    }else{f=k;paint()}
+   }
+  }
+  clock=t;requestAnimationFrame(animate);
+ }
+ $('spells').querySelector('small').textContent=Spells.length;
+ $('auras').querySelector('small').textContent=Auras.length;
+ $('spells').onclick=()=>switchTo(0);$('auras').onclick=()=>switchTo(1);
+ $('choose').onchange=e=>select(list.find(x=>x.id===+e.target.value));
+ for(let n=1;n<=36;n++)$('layers').append(new Option('石阵 '+n+' 层',n));
+ $('layers').value=layers;
+ $('layers').onchange=e=>{layers=+e.target.value;strip();paint()};
+ $('zoom').onclick=()=>{
+  near=!near;pressed($('zoom'),near);$('zoom').textContent=near?'近景':'全景';strip();paint();
+ };
+ $('play').onclick=$('view').onclick=()=>play(!playing);
+ $('reset').onclick=()=>{focus=false;loopLabel();jump(0,true)};
+ $('prev').onclick=()=>jump(f-1);$('next').onclick=()=>jump(f+1);
+ $('seek').oninput=e=>{focus=false;loopLabel();jump(+e.target.value)};
+ $('hit').onclick=()=>jump(s.hit);
+ $('eight').onclick=$('beats').onclick=e=>{stopFlip();hits=!mode&&e.currentTarget.id==='eight';strip();paint()};
+ $('flip').onclick=()=>{
+  if(flipTimer){stopFlip();return}
+  focus=false;loopLabel();play(false);pressed($('flip'),true);$('flip').textContent='停在此格';
+  let i=0;
+  function step(){
+   f=marks[i++];paint();
+   if(i===marks.length)stopFlip();else flipTimer=setTimeout(step,hits?230:365);
+  }
+  step();
+ };
+ $('focus').onclick=()=>{focus=!focus;loopLabel();jump(range()[0],true)};
+ $('loop').onclick=()=>{stopFlip();if(focus)focus=false;else loops[mode]=!loops[mode];loopLabel()};
+ for(const btn of $('rates').children)btn.onclick=()=>{
+  speed=parseFloat(btn.textContent);for(const button of $('rates').children)pressed(button,btn===button);
+ };
+ $('full').onclick=$('view').ondblclick=async()=>{
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await $('screen').requestFullscreen()}
+  catch{$('status').textContent='当前窗口不支持全屏'}
+ };
+ document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'退出全屏':'全屏'});
+ document.addEventListener('visibilitychange',()=>{clock=0});
+ window.addEventListener('resize',reveal);
+ document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='SELECT'||e.ctrlKey||e.metaKey||e.altKey)return;
+  const key={' ':()=>play(!playing),ArrowLeft:()=>jump(f-1),ArrowRight:()=>jump(f+1),ArrowUp:()=>change(-1),ArrowDown:()=>change(1)}[e.key];
+  if(key){e.preventDefault();key()}
+ });
+ const link=()=>{const id=Number(location.hash.slice(1)),a=Auras.find(x=>x.id===id);switchTo(a?1:0,a||Spells.find(x=>x.id===id)||Spells[0])};
+ window.addEventListener('hashchange',link);link();
+ document.body.dataset.ready='true';requestAnimationFrame(animate);
+})().catch(e=>{document.getElementById('status').textContent='载入失败　'+e.message;console.error(e)});
+</script></body></html>

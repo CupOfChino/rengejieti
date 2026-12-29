@@ -8,7 +8,15 @@ using ProjectX.Modding;
 using Game.SkillData;
 
 public partial class GameBattleRecord { public bool NextWave; }
-public static partial class CoreHelper { public static BattleRole BattleHeroInfo; }
+public static partial class CoreHelper
+{
+    public static BattleRole BattleHeroInfo;
+    public static bool TryGetBattleRole(string key, out BattleRole role)
+    {
+        role = Fights.Values.SelectMany(f => f.Allies.Concat(f.CurWaveEnemies)).FirstOrDefault(a => a?.Key == key);
+        return role != null;
+    }
+}
 public partial class UIBattlePanel
 {
     public enum EShowType { ActionShow, TargetSelect }
@@ -20,11 +28,12 @@ public partial class UIBattlePanel
     bool IsManualActionEntryBusy => false;
     bool IsOrdinaryActionReadOnlyWait() => false;
     public int NativeClicks, Clears;
+    public Task HoldClear;
     public Task ClearActionBehaviorSelect()
     {
         Clears++;
         CoreHelper.BattleHeroInfo.CurrentBehaviourData = null;
-        return Task.CompletedTask;
+        return HoldClear ?? Task.CompletedTask;
     }
     public Task SwitchToShow(EShowType show) { ShowType = show; return Task.CompletedTask; }
     public void UpdateNextPhaseButton(BattleRole a)
@@ -44,7 +53,8 @@ public partial class UIBattlePanel
 }
 public static class GameRoleCommand
 {
-    public static Task SyncPreparedActionSnapshot(BattleRole actor) => Task.CompletedTask;
+    public static Task HoldSnapshot;
+    public static Task SyncPreparedActionSnapshot(BattleRole actor) => HoldSnapshot ?? Task.CompletedTask;
     static bool CanSelectManualActionTargets(ETargetSelect mode, List<string> keys) => keys.Count > 0;
 }
 public class BattleTemporaryActionData
@@ -115,6 +125,7 @@ namespace Game
             if (!ModHooks.Before["ExecuteCurrentRoleAction"](this,new object[] { actor, onEnd }, ref result))
                 return await (Task<bool>)result;
             var action = actor.CurrentBehaviourData;
+            if (action == null) return false;
             if (ModHooks.Before["ActionStart"](actor, Array.Empty<object>(), ref result)) Starts++;
             Executions.Add(action.BattleSkillData?.Id ?? -action.MagicData.Id);
             await action.Fire(EBattleSkillTrigger.ActionStart);

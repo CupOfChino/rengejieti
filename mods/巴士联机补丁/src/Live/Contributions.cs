@@ -25,7 +25,12 @@ namespace BusCoop
         readonly Action<string> warn;
         readonly string prefix = "BusCoop." + Guid.NewGuid().ToString("N") + ".";
         int seq;
-        internal Contributions(Action<string> log) => warn = log;
+        readonly Func<bool> sameWorld;
+        internal Contributions(Action<string> log, Func<bool> sameWorld = null)
+        {
+            warn = log;
+            this.sameWorld = sameWorld;
+        }
 
         internal static bool Cause(int type) => type is 2 or 5 or 11 or 13;
         internal static bool Magic(int type) => type is 5 or 6 or 13 or 14;
@@ -35,7 +40,7 @@ namespace BusCoop
 
         internal async Task Percent(string scope, BattleRole target, int type, int layers)
         {
-            if (layers <= 0 || !Profiles.Preset(type) || parts.Any(p => p.Target == target && p.Scope == scope)) return;
+            if (sameWorld?.Invoke() == false || layers <= 0 || !Profiles.Preset(type) || parts.Any(p => p.Target == target && p.Scope == scope)) return;
             var s = new Share { Scope = scope, Target = target, Cause = Cause(type), Key = prefix + ++seq };
             var data = new DamageChangePercentTransferData
             {
@@ -63,11 +68,12 @@ namespace BusCoop
 
         internal async Task Layers(string scope, BattleRole target, BattleRole source, int id, int amount)
         {
-            if (amount <= 0 || id == 880901 || id <= 0) return;
+            if (sameWorld?.Invoke() == false || amount <= 0 || id == 880901 || id <= 0) return;
             var old = target.GetBuff(id);
             int before = old?.CurLayer ?? 0;
             if (old != null && old.Config?.OverlayType != EBuffOverlyingType.OverlyLayer) return;
             if (old == null) await target.AddBuff(source, id);
+            if (sameWorld?.Invoke() == false) return;
             var current = target.GetBuff(id);
             if (current == null || (old != null && old != current)) return;
             bool stack = current.Config?.OverlayType == EBuffOverlyingType.OverlyLayer;
@@ -93,6 +99,7 @@ namespace BusCoop
         {
             foreach (var part in parts.ToArray())
             {
+                if (sameWorld?.Invoke() == false) return;
                 if (!part.Scope.StartsWith(scope, StringComparison.Ordinal) || (only != null && part.Target != only)
                     || !parts.Remove(part)) continue;
                 var target = part.Target;

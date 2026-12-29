@@ -10,7 +10,7 @@ using ProjectX.Modding;
 
 namespace GamePlayEvent { public class Marker { } }
 namespace Game.SkillData { public enum EDamageType { Ordinary, Magic, Explosion } }
-public enum EBuffTriggerType { BeforeRoundStart, Damage, ActionStart, ActionEnd, RoundEnd, BattleEnd, Stable }
+public enum EBuffTriggerType { BeforeRoundStart, Damage, ActionStart, ActionEnd, RoundEnd, BattleEnd, Stable, RoundStart }
 public enum EBuffOverlyingType { None, OverlyLayer }
 public enum ESanState { Normal, Weak, Collapse }
 public enum EExploreSkill { Occultism, Combat, LongRange, Motion }
@@ -22,7 +22,7 @@ public class Singleton<T> where T : new()
 }
 public class LocalizationHandler { public string CurrentLanguageCode = "zh"; }
 public class LocalizationBuffKeyData { public string InputText, TarKey, SheetKey; }
-public class ResManager
+public partial class ResManager
 {
     public ResManager Data => this;
     public ResManager BuffFactory => this;
@@ -112,6 +112,7 @@ namespace MOD
         public static Task<int> DealCalculatedDamage(BattleRole source, BattleRole target, int damage,
             EDamageType type, object skill, bool gun)
         {
+            damage = TestStrikeDamage.Apply(source,target,damage,skill);
             target.Hits.Add((source,type,damage));
             return Task.FromResult(damage);
         }
@@ -119,14 +120,19 @@ namespace MOD
 }
 public class BuffData
 {
+    public Task TriggerBuff(BattleRole role,EBuffTriggerType phase,object[] args)=>Task.CompletedTask;
     BuffTableData _config;
-    public BuffData(int id) { Id = id; _config = Singleton<ResManager>.Instance.GetConfig(id); }
+    public BuffData(int id) { Id = id; _config = Singleton<ResManager>.Instance.GetConfig(id);
+        CurLayer = id is 885135 or 885159 ? 30 : id is 885136 or 885160 ? 0 : id == 885137 ? 10 : 1; }
+    public bool DisableBuff;
     public BuffTableData Config => _config;
     public int Id, CurLayer = 1;
     public string SourceKey = Guid.NewGuid().ToString("N");
     public BattleRole Hit;
     public Task ChangeLayer(BattleRole target, int delta, bool add, bool ignore) =>
-        ModHooks.Fire("ChangeLayer", this, new object[] { target, delta }, () => CurLayer = Math.Clamp(CurLayer + delta, 0, 10));
+        ModHooks.Fire("ChangeLayer", this, new object[] { target, delta }, () =>
+        CurLayer = Math.Clamp(CurLayer + delta, 0, Id is 885135 or 885136 or 885159 or 885160 ? 30 :
+            Id is 97264010 or 97264016 or 97264019 ? 99 : 10));
 }
 namespace Game
 {
@@ -158,10 +164,12 @@ namespace Game
             return Task.CompletedTask;
         }
         public BuffData GetBuff(int id) => Buffs.GetValueOrDefault(id);
-        public Task AddBuff(BattleRole source, int id)
+        public static Func<BattleRole,int,Task> BeforeAdd;
+        public async Task AddBuff(BattleRole source, int id)
         {
+            if (BeforeAdd != null) await BeforeAdd(this, id);
             var buff = new BuffData(id);
-            return ModHooks.Fire("AddBuff", buff, new object[] { this,source }, () => Buffs.Add(id,buff));
+            await ModHooks.Fire("AddBuff", buff, new object[] { this,source }, () => Buffs.Add(id,buff));
         }
         public Task RemoveBuff(int id, bool tip, string source)
         {

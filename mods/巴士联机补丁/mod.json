@@ -1,7 +1,7 @@
 {
   "id": "cupofchino.BusCoop",
   "name": "巴士联机补丁",
-  "version": "0.5.0",
+  "version": "0.7.0",
   "enabled": true,
   "clientOnly": false,
   "entryAssembly": "BusCoop.dll",

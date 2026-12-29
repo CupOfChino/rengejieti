@@ -11,7 +11,7 @@ using Attr = ERoleExtraAttribute;
 public static partial class Scenarios
 {
     static void FireRound(BattleRole actor, EBuffTriggerType phase) =>
-        ModHooks.Fire("TriggerBuffs", actor, new object[] { phase, Array.Empty<object>() }).GetAwaiter().GetResult();
+        ModHooks.Fire("TriggerBuffFlow", null, new object[] { actor, phase, Array.Empty<object>() }).GetAwaiter().GetResult();
 
     static void Action(BattleRole actor, int id, EBattleSkillTrigger trigger) =>
         ModHooks.Fire("TriggeOptionEffect", new BattleActiveBehaviorData { Self = actor, BattleSkillData = new Trait { Id = id } },
@@ -123,6 +123,15 @@ public static partial class Scenarios
         Reject(() => new BattlePlan(local, bytes), "缺外部状态不确认");
         table[903] = new BuffTableData { Id = 903, MaxLayer = 10, OverlayType = EBuffOverlyingType.OverlyLayer };
         string digest = new BattlePlan(local, bytes).Digest;
+        table[903].Arrts.Add(Hearts.Attribute(Attr.Speed,99));
+        Test(digest != new BattlePlan(local, bytes).Digest, "同编号状态改变属性数值必须拒绝");
+        table[903].Arrts.Clear();
+        var effect = new Buff_ChangeAddOrReducePercentOption { Percent = .1f };
+        table[903].Events.Add(new BuffEventData { Funcs = new() { effect } });
+        string first = new BattlePlan(local, bytes).Digest;
+        effect.Percent = .2f;
+        Test(first != new BattlePlan(local, bytes).Digest, "相同事件类型改变倍率必须拒绝");
+        table[903].Events.Clear();
         table[903].MaxLayer = 12;
         Test(digest != new BattlePlan(local, bytes).Digest, "同编号不同叠层规则必须拒绝");
         table.Remove(881005);

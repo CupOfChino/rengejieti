@@ -135,7 +135,8 @@ namespace BusCoop
                     anchors[token] = anchors.ContainsKey(token) ? null : r;
                 }
                 var selecting = hud.IsSkillIconMarkerMode(EBattleHudSkillIconMarkerMode.LocalSelectingHint);
-                if (!ArrowRules.Visible(slot != null, r.Key == me, r.IsAlly, selecting, r.IsActionSelectionFinish) ||
+                if (!ArrowRules.Visible(slot != null, selecting && LocalSelection.Mine(fight, r, me),
+                    r.IsAlly, selecting, r.IsActionSelectionFinish) ||
                     r.IsUnableAct) continue;
                 var action = r.CurrentBehaviourData;
                 if (action == null || action.ActionFinish || (action.BattleSkillData == null && action.MagicData == null)

@@ -12,7 +12,7 @@ namespace BusCoop
 
     internal static class Wire
     {
-        internal const byte Version = 5;
+        internal const byte Version = 7;
         internal const int MaxBytes = 16384, MaxSeats = 8, MaxValues = 128;
         static readonly Encoding Utf8 = new UTF8Encoding(false, true);
         internal static void Check(bool value)
@@ -201,7 +201,7 @@ namespace BusCoop
             Digest = Wire.Hash(bytes);
             Wire.Read(bytes, r =>
             {
-                int n = r.ReadByte(), next = 1;
+                int n = r.ReadByte();
                 Wire.Check(n > 0 && n <= Wire.MaxSeats);
                 string last = null;
                 for (int i = 0; i < n; i++)
@@ -217,8 +217,8 @@ namespace BusCoop
                         var rule = schema.Rules[j];
                         int count = rule.CheckAndCount(values[j]);
                         configs.Add(rule.Id, values[j]);
-                        ids.Add(rule.Id, Enumerable.Range(next, count).ToArray());
-                        next += count;
+                        // 按席位与功能保留固定编号。晚到的特质不能挤占其他人的已用来源。
+                        ids.Add(rule.Id, Enumerable.Range(1 + (i * 8 + j) * 16, count).ToArray());
                     }
                     definitions.Add(role, configs);
                     slots.Add(role, ids);

@@ -13,14 +13,16 @@ namespace BusCoop
     {
         internal const int DomainTrait = 881001, DomainSkill = 881005;
         readonly Room room;
+        readonly object world = CoreHelper.World;
+        bool SameWorld() => CoreHelper.IsInNetworkWorld && ReferenceEquals(world, CoreHelper.World);
         readonly BattleFightContent fight;
         readonly Action<string> warn;
         readonly Action tryOpening;
         readonly Dictionary<(string,byte),int[]> rules = new();
         int[] Rule(string role, byte feature)
         {
-            if (!rules.TryGetValue((role, feature), out var values))
-                rules.Add((role, feature), values = room.Host.Plan.Definition(role, feature));
+            if (!rules.TryGetValue((role, feature), out var values) || values.Length == 0)
+                rules[(role, feature)] = values = room.Host.Plan.Definition(role, feature);
             return values;
         }
         readonly bool heart, domain;
@@ -31,24 +33,29 @@ namespace BusCoop
         readonly Dictionary<string, int> roundSeen = new(StringComparer.Ordinal);
         internal readonly Contributions Effects;
         Task tail = Task.CompletedTask;
+        readonly Func<bool> inRoleEffect;
+        readonly System.Threading.AsyncLocal<Task> activeBatch = new();
+        internal bool InBatch => activeBatch.Value is { IsCompleted: false };
         int opened, paid = -1, ended = -1, published;
         string[] roster;
         bool closed, early;
-        internal bool CanRun => !closed && CoreHelper.IsInNetworkWorld && room.Online && room.Host?.Ready == true &&
+        internal bool CanRun => !closed && SameWorld() && room.Online && room.Host?.Ready == true &&
             !fight.IsFightOver && !fight.IsGiveUpBattleBreak && !fight.IsRestartBattleBreak && !fight.IsSpecialBattleActive;
         internal bool Belongs(BattleRole a) => a != null && a.BattleRecordKey == fight.Key &&
             (fight.Allies?.Contains(a) == true || fight.CurWaveEnemies?.Exists(x => ReferenceEquals(x, a)) == true);
         internal bool InBattle(BattleRole a) => Belongs(a) && a.Data != null && !a.IsRemoved && !a.IsDeath && !a.IsEscape;
-        internal Combat(Room current, bool withHeart, bool withDomain, Action<string> log, Action open, Cast enabled = Cast.None, bool slots = false)
+        internal Combat(Room current, bool withHeart, bool withDomain, Action<string> log, Action open, Cast enabled = Cast.None,
+            bool slots = false, Func<bool> inRoleEffect = null)
         {
             room = current;
             fight = (BattleFightContent)room.Fight;
             warn = log;
             tryOpening = open;
+            this.inRoleEffect = inRoleEffect;
             heart = withHeart; domain = withDomain;
             cast = enabled;
             multi = slots;
-            Effects = new Contributions(log);
+            Effects = new Contributions(log, SameWorld);
         }
         internal void Warning(string what, Exception ex) => warn(what + "失败 " + ex.GetType().Name);
         internal static BuffTableData Config(int id) => Singleton<ResManager>.HasInstance ?
@@ -65,9 +72,13 @@ namespace BusCoop
             if (domain) skills.Add(DomainSkill);
             if ((cast & Cast.Index) != 0)
                 ids.UnionWith(new[] { 886153, 886154, 886156, 886163, 886164, 886165, 886166, 886167, 886168, 886169,
-                    97264010, 97264016, 97264019 });
+                    97264010, 97264016, 97264019, 886151, 886152, 886157, 97264006, 97264013, 97264017, 103, 104 });
             if ((cast & Cast.Thumb) != 0)
-                ids.UnionWith(new[] { 885139, 97264001, 97264010, 104 });
+            {
+                ids.UnionWith(new[] { 885135, 885136, 885137, 885138, 885139, 885158, 885159, 885160, 885331, 885332, 885334,
+                    97264001, 97264002, 97264003, 97264004, 97264006, 97264007, 97264010, 101, 104, 128 });
+                skills.AddRange(new[] { 885151, 885152 });
+            }
             foreach (var id in PartyCards.Skills(cast))
             {
                 var cfg = Singleton<ResManager>.HasInstance ?
@@ -117,17 +128,59 @@ namespace BusCoop
                 }
                 if (id is Hearts.Id or 880905 or 880906) continue;
                 shape.Append('#').Append(id).Append('/').Append((int)cfg.OverlayType).Append('/').Append(cfg.MaxLayer);
+                if (cfg.Arrts != null)
+                    foreach (var attr in cfg.Arrts) AppendRule(shape, attr);
                 if (cfg.Events == null) continue;
                 foreach (var ev in cfg.Events)
                 {
                     if (ev == null) continue;
                     shape.Append('~').Append((int)ev.EBuffTrigger);
                     if (ev.Funcs != null)
-                        foreach (var opt in ev.Funcs) shape.Append('.').Append(opt?.GetType().FullName);
+                        foreach (var opt in ev.Funcs) AppendRule(shape, opt);
                 }
             }
             return shape.ToString();
         }
+
+        // 仅扫描配置字段，不运行游戏属性 getter，也不读取静态缓存或本地化说明。
+        static void AppendRule(System.Text.StringBuilder output, object value, int depth = 0)
+        {
+            if (value == null) { output.Append('~'); return; }
+            var type = value.GetType();
+            if (value is string text)
+            {
+                output.Append(':').Append(text.Length).Append(':').Append(text);
+                return;
+            }
+            if (type.IsPrimitive || type.IsEnum || value is decimal)
+            {
+                output.Append('=').Append(Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture));
+                return;
+            }
+            string name = type.FullName ?? type.Name;
+            if (name.IndexOf("Localization", StringComparison.Ordinal) >= 0 || value is Delegate) return;
+            output.Append('{').Append(type.Name);
+            if (depth < 8 && value is System.Collections.IList list)
+            {
+                foreach (var item in list) AppendRule(output, item, depth + 1);
+            }
+            else if (depth < 8 && (type.Assembly == typeof(BuffTableData).Assembly ||
+                     type.Assembly == typeof(BattleRole).Assembly))
+            {
+                foreach (var field in type.GetFields(System.Reflection.BindingFlags.Instance |
+                            System.Reflection.BindingFlags.Public).OrderBy(x => x.Name, StringComparer.Ordinal))
+                {
+                    if (field.Name is "Des" or "Description" or "Name" or "Icon") continue;
+                    output.Append('.').Append(field.Name);
+                    AppendRule(output, field.GetValue(value), depth + 1);
+                }
+            }
+            output.Append('}');
+        }
+
+        // 原生状态可能等待一次临时 Run 完成。只有嵌套行动可随当前批次执行，独立的帧刷新和收尾仍串行。
+        Task ActionWork(Func<Task> work) => !tail.IsCompleted && (InBatch || inRoleEffect?.Invoke() == true)
+            ? work() : Queue(work);
 
         // 已经开始的一个批次完成后再处理下一个。不得等待握手或文件读取。
         Task Queue(Func<Task> work)
@@ -138,9 +191,9 @@ namespace BusCoop
             return Run();
             async Task Run()
             {
-                try { await previous; await work(); }
+                try { await previous; activeBatch.Value = end.Task; await work(); }
                 catch (Exception e) { Warning("战斗同步", e); }
-                finally { end.TrySetResult(true); }
+                finally { activeBatch.Value = null; end.TrySetResult(true); }
             }
         }
 
@@ -173,7 +226,7 @@ namespace BusCoop
 
         async Task Skill(BattleRole a, int id, bool enable)
         {
-            if (enable == granted.Contains((a, id))) return;
+            if (!SameWorld() || enable == granted.Contains((a, id))) return;
             if (enable)
             {
                 if (!CanRun || !InBattle(a)) return;
@@ -199,8 +252,8 @@ namespace BusCoop
                         BindHeart(restored, a); // 网络恢复了实例，原本的属性已在快照里，只恢复后续事件。
                     var trait = a.Data.GetTraitData(Hearts.Id);
                     bool awake = trait?.CurrentState == ETraitState.Wake;
-                    if (awake && checkedHearts.Add(a.Key) && Hearts.Healthy(a) &&
-                        Rule(a.Key, Profiles.Heart).Length != 0)
+                    if (awake && Hearts.Healthy(a) && Rule(a.Key, Profiles.Heart).Length != 0 &&
+                        checkedHearts.Add(a.Key))
                     {
                         // 载入期间原特质可能已经给了默认心。先让游戏按原来源卸下，避免属性和维持费重复。
                         var active = a.GetBuff(Hearts.Id);
@@ -216,9 +269,9 @@ namespace BusCoop
                         Rule(a.Key, Profiles.Domain).Length > 0);
             }
         }
-        internal Task Activate(BattleRole a) => Queue(async () =>
+        internal Task Activate(BattleRole a, Func<bool> current = null) => ActionWork(async () =>
         {
-            if (!heart || !CanRun || !InBattle(a) || !granted.Contains((a, Hearts.Skill)) ||
+            if (current?.Invoke() == false || !heart || !CanRun || !InBattle(a) || !granted.Contains((a, Hearts.Skill)) ||
                 !Hearts.Healthy(a) || a.GetBuff(Hearts.Id) != null || a.Data.GetTraitData(Hearts.Id) == null) return;
             // 880904 的临时速度、护甲及五点消耗来自原技能表，此处只补行动结束的心。
             await a.AddBuff(a, Hearts.Id);
@@ -236,6 +289,9 @@ namespace BusCoop
                 return Queue(async () =>
                 {
                     await Effects.Release("D.round.", role);
+                    if (CanRun && fight.Round == round) await EndStatusRound(role, round);
+                    if ((cast & Cast.Thumb) != 0 && CanRun && fight.Round == round)
+                        await EndTraits(role, round);
                     if (cast != Cast.None && CanRun) await EndTurn(role, round);
                 });
             }
@@ -245,6 +301,8 @@ namespace BusCoop
 
         internal Task Tick()
         {
+            if (incoming.Count != 0 && (!CanRun || incoming.Values.Any(w =>
+                w.Round != fight.Round || w.Session != room.Host.AttackSession))) ClearDefences();
             if (!CanRun || (!fight.EnterRoomFinish && fight.CurrentPhase == EFightPhase.None)) return Task.CompletedTask;
             if (!tail.IsCompleted) return tail;
             return Queue(async () =>
@@ -270,6 +328,9 @@ namespace BusCoop
                 if (cast != Cast.None && CanRun)
                     try { await PrepareParty(); }
                     catch (Exception e) { Warning("角色手牌", e); }
+                if (CanRun && fight.Round > ended)
+                    try { await PrepareKarma(); }
+                    catch (Exception e) { Warning("业转换", e); }
                 if (multi && CanRun)
                     try { UpdateSlots(); }
                     catch (Exception e) { Warning("多槽刷新", e); }
@@ -279,7 +340,13 @@ namespace BusCoop
             });
         }
 
-        internal Task Changed() => Queue(AdvanceDomain);
+        internal Task OpenDomain(BattleRole role, Func<bool> current) => ActionWork(() =>
+        {
+            if (!CanRun || !current() || !InBattle(role)) return Task.CompletedTask;
+            room.Schedule.Begin(room.Host, role.Key, false);
+            return AdvanceDomain();
+        });
+        internal Task Changed() => ActionWork(AdvanceDomain);
         async Task AdvanceDomain()
         {
             var schedule = room.Schedule;
@@ -356,13 +423,17 @@ namespace BusCoop
         {
             if (closed) return tail;
             closed = true;
+            ClearDefences();
             return Queue(async () =>
             {
-                if (!CoreHelper.IsInNetworkWorld) return;
+                if (!SameWorld()) return;
                 if (battleEnd && (cast & Cast.Index) != 0 && Victory())
                     foreach (var m in team.Values.Where(x => x.Type == Fighter.Rien && Active(x)).ToArray())
-                        try { await EndTurn(m.Actor, fight.Round, true); }
+                        try { if (SameWorld()) await EndTurn(m.Actor, fight.Round, true); }
                         catch (Exception e) { Warning("终局指令", e); }
+                foreach (var m in team.Values.Where(m => m.Type == Fighter.Rien).ToArray())
+                    try { await ReleaseMask(m); }
+                    catch (Exception e) { Warning("面具锁血回收", e); }
                 await Effects.Release();
                 foreach (var s in granted.ToArray())
                     try { await Skill(s.role, s.id, false); }

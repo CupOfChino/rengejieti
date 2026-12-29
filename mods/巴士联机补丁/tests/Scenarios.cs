@@ -357,7 +357,14 @@ public static partial class Scenarios
         GameLoop();
         ClientLoop();
         PartyTests();
+        TraitTests();
+        PhaseTests();
+        SupplyTests();
         SlotTests();
+        KitScenarios();
+        AttackShowTests();
+        LateActionTests();
+        StatusTests();
         return checks;
     }
 }

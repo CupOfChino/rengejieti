@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Game;
@@ -25,6 +26,11 @@ namespace BusCoop
         Task<int[]> identifying;
         Task<MediaChoice> resolving;
         bool pending;
+        sealed class OpeningHistory { internal int Serial; }
+        readonly ConditionalWeakTable<Room, OpeningHistory> openings = new();
+        partial void ShowDomainOpening(BattleRole actor, string line, string sound);
+        partial void FrameVisuals(BattleFightContent fight);
+        partial void ClearVisuals();
         static double Clock() => MultiplayerNetworkManager.Instance.NetworkManager.ServerTime.Time;
 
         void BindPresentation()
@@ -43,6 +49,7 @@ namespace BusCoop
             if (showLines) lines = new Arrows();
             if (domain) playback = new Playback(Warn);
             if (cast != Cast.None) RegisterMenu();
+            if ((cast & Cast.Thumb) != 0) RegisterSupplies();
             if (multi) RegisterSlots();
             if (server && (heart || domain || multi || cast != Cast.None)) RegisterCombat();
         }
@@ -88,7 +95,7 @@ namespace BusCoop
             try
             {
                 string owner = DomainSchedule.Slowest(Eligible(fight, room), room.Host.Plan);
-                room.Schedule.Begin(room.Host, owner);
+                if (owner != null) room.Schedule.Begin(room.Host, owner);
                 if (owner != null) Log("已确定开场领域");
             }
             catch (Exception e) { Warn("等待开场领域数据 " + e.GetType().Name); }
@@ -131,6 +138,8 @@ namespace BusCoop
         void ResetScene()
         {
             CancelLoad();
+            try { ClearVisuals(); }
+            catch (Exception e) { Warn("回收本地心和开场效果失败 " + e.GetType().Name); }
             try { lines?.Clear(); }
             catch (Exception e) { Warn("回收箭头失败 " + e.GetType().Name); }
             lastRevision = -1;
@@ -150,7 +159,7 @@ namespace BusCoop
                     overlay?.Hide();
                     Warn("额外槽界面回退原生确认 " + ex.GetType().Name);
                 }
-            if (!running || (!showLines && !domain)) return;
+            if (!running || (!showLines && !domain && !heart)) return;
             try
             {
                 if (CoreHelper.IsInNetworkWorld && context.Network.IsConnected)
@@ -184,6 +193,9 @@ namespace BusCoop
                             else if (currentSerial != 0 && (room.Host != null && !room.Host.Ready ||
                                      Time.realtimeSinceStartup - lastActive > 1f)) CancelLoad();
                         }
+                        if (heart || domain)
+                            try { FrameVisuals(fight); }
+                            catch (Exception e) { Warn("本地心或开场表现未显示 " + e.GetType().Name); }
                         return;
                     }
                 }
@@ -221,8 +233,22 @@ namespace BusCoop
                 var cts = cancel = new CancellationTokenSource();
                 var token = cts.Token;
                 string path = Application.persistentDataPath;
-                bool mine = view.Plan.Roles[command[1]] == scene.LocalRole;
+                string owner = view.Plan.Roles[command[1]];
+                bool mine = owner == scene.LocalRole;
                 string key = mine ? Find(f, scene.LocalRole)?.Data?.RoleLibraryKey : null;
+                // 同一领域从请求切到正式播放、断线重连或摄像机重建时，均不补播一次性表现。
+                var history = openings.GetValue(scene, _ => new OpeningHistory());
+                if (currentSerial > history.Serial)
+                {
+                    history.Serial = currentSerial;
+                    try
+                    {
+                        int flags = DomainSchedule.OpeningFlags(view.Plan.Definition(owner, Profiles.Domain));
+                        var cue = Profiles.Opening(path, key, flags);
+                        ShowDomainOpening(Find(f, owner), cue.line, cue.sound);
+                    }
+                    catch (Exception e) { Warn("领域开场表现未播放 " + e.GetType().Name); }
+                }
                 if (pending && mine)
                 {
                     identifying = Task.Run(() =>

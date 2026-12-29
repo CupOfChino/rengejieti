@@ -33,8 +33,10 @@ namespace BusCoop
                 ModLifecycleEvents.OnLeaveWorld += Reset;
                 ModLifecycleEvents.OnEnterHall += Reset;
                 ctx.Host.AddUpdateListener(Update);
+                BindKitLookup();
                 BindPresentation();
-                Log("0.5.0 协议 " + Wire.Version + "，普通战斗、手牌、目标及多槽同步");
+                BindAttackShows();
+                Log("0.7.0 协议 " + Wire.Version + "，普通战斗、入本装备、角色特质与招式同步");
             }
             catch { OnUnload(); throw; }
         }
@@ -43,6 +45,8 @@ namespace BusCoop
         {
             var ctx = context;
             if (ctx == null) return;
+            RemoveAttackShows();
+            RemoveKitLookup();
             RemovePresentation();
             context = null;
             ModLifecycleEvents.OnEnterWorld -= Reset;
@@ -67,6 +71,8 @@ namespace BusCoop
         void Stop()
         {
             running = false;
+            ClearAttackShows();
+            StopKits();
             StopCombat();
             StopPresentation();
             world = null;
@@ -121,6 +127,12 @@ namespace BusCoop
             }
             lock (inbox) counts.Clear();
         }
+        void PauseRoom(Room room)
+        {
+            if (room == null) return;
+            room.Suspend();
+            if (matches.TryGetValue(room, out var match)) match.ClearDefences();
+        }
         void Update()
         {
             float now = Time.realtimeSinceStartup;
@@ -153,11 +165,14 @@ namespace BusCoop
                 }
                 var manager = MultiplayerNetworkManager.Instance;
                 var local = manager.NetworkPlayerId;
+                if (cast != Cast.None && !string.IsNullOrEmpty(local))
+                    try { TickKits(); }
+                    catch (Exception e) { Warn("入本装备检查失败 " + e.GetType().Name); }
                 var records = CoreHelper.BattleRecords;
                 if (records == null || string.IsNullOrEmpty(local))
                 {
                     DiscardMessages();
-                    foreach (var room in Sync.Rooms.Values) room.Suspend();
+                    foreach (var room in Sync.Rooms.Values) PauseRoom(room);
                     return;
                 }
                 var keep = new HashSet<string>(StringComparer.Ordinal);
@@ -171,7 +186,7 @@ namespace BusCoop
                         if (Sync.Rooms.TryGetValue(key, out var paused))
                         {
                             keep.Add(key);
-                            paused.Suspend();
+                            PauseRoom(paused);
                         }
                         continue;
                     }
@@ -186,7 +201,7 @@ namespace BusCoop
                     if (room != null && ReferenceEquals(room.Fight, fight) && fight.Round >= room.Round &&
                         !room.Matches(fight, players, own, fight.Round, server))
                     {
-                        room.Suspend();
+                        PauseRoom(room);
                         continue;
                     }
                     if (room != null && !room.Matches(fight, players, own, fight.Round, server))
@@ -198,7 +213,7 @@ namespace BusCoop
                     var mine = own == null ? null : Find(fight, own);
                     if ((server && owners == null) || (own != null && mine?.Data == null))
                     {
-                        room?.Suspend();
+                        PauseRoom(room);
                         Warn("无法核对全员的角色控制权，暂不启用");
                         continue;
                     }
@@ -206,7 +221,7 @@ namespace BusCoop
                         t != null && ((heart && t.Id == 880901) || (domain && t.Id == 881001))) == true;
                     if (NeedsKey(mine) && string.IsNullOrWhiteSpace(mine.Data.RoleLibraryKey))
                     {
-                        room?.Suspend();
+                        PauseRoom(room);
                         Warn("调查员编号未就绪，等待本机配置");
                         continue;
                     }
@@ -237,6 +252,12 @@ namespace BusCoop
                         Sync.Rooms.Add(key, room);
                     }
                     room.Advance(now, fight.Round, owners);
+                    if (mine != null && (heart || domain) && room.Active)
+                    {
+                        int traits = (heart && mine.Data.GetTraitData(880901) != null ? 1 : 0) |
+                            (domain && mine.Data.GetTraitData(881001) != null ? 2 : 0);
+                        room.Peer.RefreshMissing(traits, now);
+                    }
                     TickCombat(room, fight);
                 }
                 foreach (var key in Sync.Rooms.Keys.Where(k => !keep.Contains(k)).ToArray())
@@ -249,7 +270,7 @@ namespace BusCoop
             }
             catch (Exception ex)
             {
-                foreach (var room in Sync.Rooms.Values) room.Suspend();
+                foreach (var room in Sync.Rooms.Values) PauseRoom(room);
                 DiscardMessages();
                 Warn("同步暂停 " + ex.GetType().Name);
             }

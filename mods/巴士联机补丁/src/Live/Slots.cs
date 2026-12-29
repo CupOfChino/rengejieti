@@ -64,7 +64,8 @@ namespace BusCoop
             internal BattleRole Actor;
             internal string Owner;
             internal int Round, Version, Token, Total, Revision;
-            internal bool Ready, Executing, Claimed, InNative;
+            internal bool Ready, Executing, Claimed, InNative, Result = true;
+            internal Guid PreparedSession;
             internal Task Preparation;
             internal bool Preparing => Preparation != null && !Preparation.IsCompleted;
             internal BattleActiveBehaviorData Final;
@@ -106,10 +107,17 @@ namespace BusCoop
 
         bool Ready(BattleRole actor) => fight.IsOrdinaryActionReady(actor) || actor.IsActionSelectionFinish ||
             fight.ActionSelectedRoles?.Contains(actor.Key) == true;
-        bool Valid(Sequence s) => multi && CanRun && fight.Round == s.Round && room.Round == s.Round &&
-            fight.CurrentResult == EFightResult.None && InBattle(s.Actor) && !s.Actor.IsUnableAct && !s.Actor.SkipBattleAction &&
-            sequences.TryGetValue(s.Actor, out var cur) && cur == s && s.Owner == Owner(s.Actor) &&
-            !SlotNative.Pending(fight.BattleRecord);
+        // 原生静态写回只按键查角色。读档和重开复用键时，旧任务不可把旧行动写给新角色。
+        bool SameSlotActor(Sequence s) => SameWorld() && fight.Round == s.Round && Belongs(s.Actor) &&
+            ReferenceEquals(s.Actor.CurFightContent, fight) && ReferenceEquals(CoreHelper.GetFightContent(fight.Key), fight) &&
+            CoreHelper.TryGetBattleRole(s.Actor.Key, out var current) && ReferenceEquals(current, s.Actor);
+        bool SlotAlive(Sequence s) => multi && !closed && !fight.IsFightOver && !fight.IsSpecialBattleActive &&
+            !fight.IsRestartBattleBreak && !fight.IsGiveUpBattleBreak && fight.CurrentResult == EFightResult.None &&
+            sequences.TryGetValue(s.Actor, out var cur) && cur == s && SameSlotActor(s) &&
+            InBattle(s.Actor) && !s.Actor.IsUnableAct && !s.Actor.SkipBattleAction && !SlotNative.Pending(fight.BattleRecord);
+        bool Synchronized(Sequence s) => room.Online && room.Host?.Ready == true && room.Round == s.Round &&
+            s.Owner != null && s.Owner == Owner(s.Actor);
+        bool Valid(Sequence s) => SlotAlive(s) && Synchronized(s);
         bool CanEdit(Sequence s) => Valid(s) && !s.Claimed && !s.Preparing && !s.Executing &&
             fight.CurrentPhase == EFightPhase.ActionStage && fight.IsActionSelectionPhaseFor(s.Actor) &&
             !Ready(s.Actor) && s.Version == SlotNative.Version(fight, s.Actor) &&
@@ -266,6 +274,7 @@ namespace BusCoop
             if (s.Preparation != null) return s.Preparation;
             if (s.Claimed || !Valid(s) || !MatchingVersion(s)) return Task.CompletedTask;
             s.Final = s.Actor.CurrentBehaviourData;
+            s.PreparedSession = room.Host.AttackSession;
             var ready = new TaskCompletionSource<bool>();
             s.Preparation = ready.Task;
             _ = BuildSlots(s, ready);
@@ -280,7 +289,7 @@ namespace BusCoop
             {
                 foreach (var saved in s.Saved)
                 {
-                    if (!Valid(s) || a.CurrentBehaviourData != original) break;
+                    if (!Building() || a.CurrentBehaviourData != original) break;
                     if (saved.Prepared != null || !Eligible(a, saved)) continue;
                     var extra = new BattleActiveBehaviorData { Key = a.Key };
                     extra.RollDice.Key = a.Key;
@@ -289,22 +298,24 @@ namespace BusCoop
                         BattleRole.BattleRole_SetCurrentBehaviorData(a.Key, extra);
                         if (a.CurrentBehaviourData != extra) break;
                         await BattleActiveBehaviorData.ServerApplyActionDataSnapshot(saved.Data);
-                        if (!Valid(s) || a.CurrentBehaviourData != extra || SavedAction.Capture(a)?.Stamp != saved.Stamp) continue;
+                        if (!Building() || a.CurrentBehaviourData != extra || SavedAction.Capture(a)?.Stamp != saved.Stamp) continue;
                         await extra.ConfirmNPCFinalTargets();
-                        if (!Valid(s) || a.CurrentBehaviourData != extra) continue;
+                        if (!Building() || a.CurrentBehaviourData != extra) continue;
                         await extra.TriggeOptionEffect(EBattleSkillTrigger.RoundStart, null, null);
-                        if (Valid(s) && a.CurrentBehaviourData == extra) saved.Prepared = extra;
+                        if (Building() && a.CurrentBehaviourData == extra) saved.Prepared = extra;
                     }
                     catch (Exception e) { Warning("重建额外槽", e); }
                     finally
                     {
-                        if (a.CurrentBehaviourData == extra && Belongs(a))
+                        if (a.CurrentBehaviourData == extra && SameSlotActor(s))
                             BattleRole.BattleRole_SetCurrentBehaviorData(a.Key, original);
                     }
                 }
             }
             catch (Exception e) { Warning("准备额外槽", e); }
             finally { ready.TrySetResult(true); }
+            bool Building() => fight.CurrentPhase == EFightPhase.ResultStage && Valid(s) &&
+                room.Host.AttackSession == s.PreparedSession && MatchingVersion(s);
         }
         internal Task PrepareSlots(BattleRole a) => sequences.TryGetValue(a, out var s) && s.Saved.Count != 0 &&
             fight.CurrentPhase == EFightPhase.ResultStage ? PrepareSequence(s) : Task.CompletedTask;
@@ -319,37 +330,36 @@ namespace BusCoop
                 s.InNative = false;
                 return false;
             }
-            if (s.Claimed || s.Executing) { task = Task.FromResult(true); return true; }
-            if (!Valid(s) || !MatchingVersion(s)) return false;
+            if (s.Claimed || s.Executing) { task = Task.FromResult(s.Result); return true; }
+            // 若重建还没退出，当前指针可能是临时槽。必须先还原，才能让原生接手。
+            if (s.Preparation == null && !SlotAlive(s)) return false;
             task = RunSequence(s, callback);
             return true;
         }
         async Task<bool> RunSequence(Sequence s, Action<BattleActiveBehaviorData> callback)
         {
             var a = s.Actor;
-            var original = s.Preparing ? s.Final : a.CurrentBehaviourData;
+            var original = s.Preparation != null ? s.Final : a.CurrentBehaviourData;
             s.Executing = true;
             try
             {
                 await PrepareSequence(s);
                 s.Claimed = true;
-                // 异步等待期间原版可能强制替换末槽，不能把旧行动指针写回去。
-                if (a.CurrentBehaviourData != original || !MatchingVersion(s))
-                {
-                    if (!Valid(s) || a.CurrentBehaviourData == null) return true;
-                    s.InNative = true;
-                    try { return await SlotNative.Run(fight, a, callback); }
-                    finally { s.InNative = false; }
-                }
+                if (Interrupted()) return s.Result = false;
+                if (!CanContinue()) return true;
+                // 原生换招或握手中断时，保留原版末槽。原生执行器自己处理重连和中断。
+                if (a.CurrentBehaviourData != original || !CanUseExtras())
+                    return s.Result = await RunCurrent();
                 int finalCard = -1;
                 int finalId = original?.BattleSkillData?.Id ?? 0;
                 bool needsCard = team.TryGetValue(a, out var member) && PartyCards.Managed(member.Type, finalId);
                 if (needsCard) finalCard = member.Cards.Available(finalId, s.Mask);
                 for (int index = 0; index <= s.Saved.Count; index++)
                 {
-                    if (fight.IsRestartBattleBreak || fight.IsGiveUpBattleBreak) return false;
-                    if (!Valid(s)) break;
+                    if (Interrupted()) return s.Result = false;
+                    if (!CanContinue() || a.CurrentBehaviourData != (s.Pointer ?? original)) break;
                     var saved = index < s.Saved.Count ? s.Saved[index] : null;
+                    if (saved != null && !CanUseExtras()) continue;
                     var action = saved == null ? original : saved.Prepared;
                     if (action == null || action.IsCompleted || (saved != null && !Eligible(a, saved))) continue;
                     if (saved == null && needsCard && finalCard < 0) continue;
@@ -357,21 +367,27 @@ namespace BusCoop
                     s.Bound = saved?.Card ?? finalCard;
                     BattleRole.BattleRole_SetCurrentBehaviorData(a.Key, action);
                     if (a.CurrentBehaviourData != action) break;
-                    s.InNative = true;
-                    bool ok;
-                    try { ok = await SlotNative.Run(fight, a, callback); }
-                    finally { s.InNative = false; }
-                    if (!ok) return false;
+                    if (!await RunCurrent()) return s.Result = false;
                     s.Step++;
-                    if (saved != null && Valid(s)) await fight.CheckFightOver(includeRound: true);
+                    if (saved != null && CanContinue()) await fight.CheckFightOver(includeRound: true);
                 }
-                return true;
+                return s.Result = !Interrupted();
             }
             finally
             {
-                if (s.Pointer != null && a.CurrentBehaviourData != original && a.CurrentBehaviourData == s.Pointer && Belongs(a))
+                if (s.Pointer != null && a.CurrentBehaviourData != original && a.CurrentBehaviourData == s.Pointer && SameSlotActor(s))
                     BattleRole.BattleRole_SetCurrentBehaviorData(a.Key, original);
                 s.Pointer = null; s.Executing = false;
+            }
+            bool Interrupted() => fight.IsRestartBattleBreak || fight.IsGiveUpBattleBreak;
+            bool CanContinue() => fight.CurrentPhase == EFightPhase.ResultStage && SlotAlive(s);
+            bool CanUseExtras() => Synchronized(s) && room.Host.AttackSession == s.PreparedSession && MatchingVersion(s);
+            async Task<bool> RunCurrent()
+            {
+                if (a.CurrentBehaviourData?.IsCompleted == true) return true;
+                s.InNative = true;
+                try { return await SlotNative.Run(fight, a, callback); }
+                finally { s.InNative = false; }
             }
         }
     }

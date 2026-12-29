@@ -18,25 +18,48 @@ public partial class UIBattlePanel
     public int Refreshes;
     public Task UpdateSkillSelectShow() { Refreshes++; return Task.CompletedTask; }
 }
+public class PrefabSingleton<T> where T : new() { public static T Instance = new(); }
+public class UIMsgHintPanel
+{
+    public Task ShowPopup(string message, bool needClick) => Task.CompletedTask;
+}
+namespace MOD
+{
+    public class Buff_TriggerBattleActionEffect
+    {
+        public bool UseLastRecord, IsAfferentTarget;
+        public int TargetType;
+    }
+}
+namespace BattleSkillEvent
+{
+    public class TriggerBattleActionEffect { public bool UseLastSkillRecord; public int TargetType; }
+}
 public class TestTarget { public int TargetType = 2; }
 public class TestEffect { public List<int> EffectOption; }
 public enum EBattleActionType { None, Attack, Skill, Magic, Throw, Escape }
-public enum ETargetSelect { Enemy_Single }
-public enum EDiceResult { None, Fail, Success, GreatSuccess }
+public enum ETargetSelect { Enemy_Single, Enemy_All }
+public enum EDiceResult { None, GreatFail, Fail, Success, GreatSuccess }
 public static class TestLevels { public static int GetLevel(this EDiceResult die) => (int)die; }
-public class PartnerRoleData : BattleRole { }
+public class PartnerRoleData : HeroRoleData { }
 public class HeroRoleData : BattleRole { }
 public class PartnerData { }
 public class TestRef { public string Key; }
-public class TestItem { public int Id, ItemId; public TestItem Config; }
+public class TestItem : MOD_Dynamic_Item { }
 public static class BuffHelper
 {
     public static bool HaveImmunizationBuff(BattleRole data, int id, bool show) => data.Immune;
 }
 namespace Game
 {
+    public class HeroSkillRecord
+    {
+        public EBattleActionType ActionType;
+        public BattleSkillData BattleSkillData;
+    }
     public partial class BattleRole
     {
+        public HeroSkillRecord LastSkillRecord;
         public bool IsSummonRole, IsUnableAct, Immune, BlockedTarget;
         public BattleActiveBehaviorData CurrentBehaviourData;
         public string Controller, Custom_RoleModelName;
@@ -44,6 +67,7 @@ namespace Game
         public TestRef Custom_ModelReference;
         public object ConfigData;
         public List<TestItem> Equips = new();
+        public List<TestItem> Weapons = new();
         public List<BattleSkillData> BattleSkills = new();
         public bool CheckCanBeSelectedAsTarget(BattleRole actor) => !BlockedTarget && !IsDeath && !IsRemoved && !IsEscape;
         public int GetRoleExtraAttrMaxValue(ERoleExtraAttribute attr) => 10;
@@ -53,6 +77,7 @@ namespace Game.SkillData
 {
     public partial class BattleSkillData
     {
+        public TestItem CurrentWeapon;
         public int Id;
         public string RoleKey, SourceKey;
         public BuffTableData Config => Singleton<ResManager>.Instance.GetConfig(Id);
@@ -82,7 +107,7 @@ public partial class BattleActiveBehaviorData
     public string Key, BattleSkillDataSourceKey;
     public EBattleActionType ActionType;
     public ETargetSelect TargetSelectType;
-    public TestRef RollDice = new();
+    public DiceResultData RollDice = new();
     public List<string> TargetsKey = new();
     public BattleSkillData TemporarySkillData, MagicData;
     public BattleSkillData BattleSkillData { get => TemporarySkillData; set => TemporarySkillData = value; }
@@ -93,7 +118,7 @@ public partial class BattleActiveBehaviorData
         get => actor ?? CoreHelper.Fights.Values.SelectMany(f => f.Allies).FirstOrDefault(a => a.Key == Key);
         set { actor = value; Key = value.Key; }
     }
-    public List<BattleRole> Targets => CoreHelper.Fights[Self.BattleRecordKey].CurWaveEnemies
+    public List<BattleRole> Targets => CoreHelper.Fights[Self.BattleRecordKey].CurWaveEnemies.Concat(CoreHelper.Fights[Self.BattleRecordKey].Allies)
         .Where(t => TargetsKey.Contains(t.Key)).ToList();
     public static List<BattleActiveBehaviorData> Runs = new();
     public Task Fire(EBattleSkillTrigger trigger) => ModHooks.Fire("TriggeOptionEffect", this, new object[] { trigger, null, null });

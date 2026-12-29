@@ -40,7 +40,7 @@ namespace ProjectX.Modding
         public bool SendToServer(string c, byte[] b, bool reliable) => SendToClient(0, c, b, reliable);
     }
 }
-public class MultiplayerNetworkManager
+public partial class MultiplayerNetworkManager
 {
     public static bool HasInstance = true;
     public static MultiplayerNetworkManager Instance = new();
@@ -80,7 +80,7 @@ namespace Game
         public bool IsRemoved, IsDeath, IsEscape;
         public int Speed, ConfigId;
         public Trait GetTraitData(int id) => Traits.Find(x => x.Id == id);
-        public int GetRoleExtraAttrValue(ERoleExtraAttribute attr) => Speed;
+        public int GetRoleExtraAttrValue(ERoleExtraAttribute attr) => StatsForStatusTest && attr != ERoleExtraAttribute.Speed ? Net(attr) : Speed;
         public List<Trait> Traits = new() { new Trait { Id = 880901 }, new Trait { Id = 881001 } };
     }
     public partial class BattleFightContent

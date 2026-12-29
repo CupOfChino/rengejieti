@@ -37,6 +37,7 @@ namespace BusCoop
         internal readonly Authority Host;
         internal readonly Replica Peer;
         internal bool Online { get; private set; }
+        internal System.Threading.Tasks.Task WaitingForPhase;
         internal int Round { get; private set; }
         internal bool Active => Online && (Host == null || Host.Ready) && Peer?.Current?.Round == Round;
         readonly string[] players;
@@ -77,6 +78,11 @@ namespace BusCoop
         }
         internal void Advance(double now, int round, Dictionary<string, ulong> owners)
         {
+            if (WaitingForPhase != null)
+            {
+                if (!WaitingForPhase.IsCompleted) return;
+                WaitingForPhase = null;
+            }
             if (Round != round) Peer?.Invalidate();
             Round = round;
             if (Host != null)

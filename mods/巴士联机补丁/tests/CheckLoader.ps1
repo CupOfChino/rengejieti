@@ -1,5 +1,5 @@
 #Requires -Version 7.2
-param([string]$Game,[string]$Code,[string]$Package)
+param([string]$Game,[string]$Code,[string]$Package,[string]$WorkshopRoot)
 $ErrorActionPreference='Stop'
 $repo=[IO.Path]::GetFullPath("$PSScriptRoot/../../..")
 $env:TMP=$env:TEMP=[IO.Directory]::CreateDirectory("$PSScriptRoot/../temp").FullName
@@ -41,7 +41,10 @@ public class CoopTestProxy : DispatchProxy {
 $data=[CoopTestProxy]::Load("$Code/Project.Data.Runtime.dll.bytes")
 $runtime=[CoopTestProxy]::Load("$Code/Project.Scripts.Runtime.dll.bytes")
 $asm=[CoopTestProxy]::Load("$Package/BusCoop.dll")
-if ($asm.GetReferencedAssemblies().Name -match 'BusCombat|BepInEx|Harmony|RienPartner|ValennaBattle') {throw '发现单机运行库依赖'}
+if ($asm.GetReferencedAssemblies().Name -match 'BusCombat|BepInEx|Harmony|RienPartner|ValennaBattle|XinEditor') {throw '发现单机运行库依赖'}
+foreach($name in 'ShinSequence','ShinPlayer','ShinAttachment'){
+ [void]$asm.GetType("XinEditor.$name",$true)
+}
 $loader=$runtime.GetType('ProjectX.Modding.RuntimeModLoader',$true)
 $resolve=$loader.GetMethod('ResolveEntryTypes',[Reflection.BindingFlags]'NonPublic,Public,Static')
 $types=$resolve.Invoke($null,@($asm,$manifest.entryType,$manifest.name,"$Package/BusCoop.dll"))
@@ -59,17 +62,36 @@ $entry.OnLoad($ctx)
 $entry.OnUnload()
 $entry.OnUnload()
 foreach($name in 'RegisterHandler','AddUpdateListener','RemoveUpdateListener','AddLateUpdateListener','RemoveLateUpdateListener','UnregisterHandler'){
- if(@([CoopTestProxy]::Calls|Where-Object {$_ -ceq $name}).Count -ne 1){throw "入口生命周期错误 $name"}
+ $expected=if($name -in 'RegisterHandler','UnregisterHandler','AddLateUpdateListener','RemoveLateUpdateListener'){2}else{1}
+ if(@([CoopTestProxy]::Calls|Where-Object {$_ -ceq $name}).Count -ne $expected){throw "入口生命周期错误 $name"}
 }
 '官方 ResolveEntryTypes、ModContext、重复加载卸载与收发通道登记检查通过'
 
 $hooks=$data.GetType('ProjectX.Modding.ModHooks',$true)
 $hooks::TryIndexAssembly($runtime)
+$fightType=$runtime.GetType('Game.BattleFightContent',$false) ?? $data.GetType('Game.BattleFightContent',$true)
+foreach($rpc in 'ServerCancelActionSelectionTransaction','ServerSetPlayerActionReady'){
+ $arity=if($rpc -eq 'ServerSetPlayerActionReady'){6}else{3}
+ if(!($fightType.GetMethods([Reflection.BindingFlags]'Public,NonPublic,Static') | Where-Object {$_.Name -eq $rpc -and $_.GetParameters().Length -eq $arity})){throw "静态撤回入口已变更 $rpc"}
+}
+$partner=$runtime.GetType('PartnerRoleData',$false) ?? $data.GetType('PartnerRoleData',$true)
+if($partner.BaseType.Name -ne 'HeroRoleData'){throw "角色数据继承关系变化，复核伙伴行装分支"}
 $args0=[string[]]@('MOD.EBattleSkillTrigger','BattleSkillEvent.ParamTransmitionData','DiceResultData')
 [int]$id=-1;[string]$reason=''
 $ok=$hooks::TryResolveHookId('BattleActiveBehaviorData','TriggeOptionEffect',$args0,[ref]$id,[ref]$reason)
 if(!$ok){throw "无法解析行动入口 $reason"}
 $flags=[Reflection.BindingFlags]'NonPublic,Instance'
+try {
+ $types[0].GetMethod('BindKitLookup',$flags).Invoke($entry,@())
+ $mapped=$types[0].GetField('kitNumbers',$flags).GetValue($entry)
+ $known=$types[0].GetField('kitKeys',[Reflection.BindingFlags]'NonPublic,Static').GetValue($null)
+ if($mapped.Count -ne $known.Count -or !$mapped.ContainsValue(885157)){throw '物品派生编号映射缺失'}
+ foreach($lookup in 'Find','FindAsync','TryFindQuiet'){
+  if(!$hooks::TryResolveHookId('ItemResFactory',$lookup,[string[]]@('System.Int32'),[ref]$id,[ref]$reason) -or
+     !$hooks::HasHook($id)){throw "物品工厂未绑定 $lookup $reason"}
+ }
+ "官方物品编号 $($mapped.Count) 项，冷读档三条查表入口与伙伴继承关系通过"
+}finally{$types[0].GetMethod('RemoveKitLookup',$flags).Invoke($entry,@())}
 $post=$types[0].GetMethod("ActionFinished",$flags).CreateDelegate($data.GetType("ProjectX.Modding.ModPostfixHandler"),$entry)
 try{
  if(!$hooks::Register('BattleActiveBehaviorData','TriggeOptionEffect',$null,$post,$args0,'BusCoop.OfflineTest',$null,0)){throw '行动入口绑定失败'}
@@ -82,12 +104,22 @@ try{
  $types[0].GetMethod('RegisterMenu',$flags).Invoke($entry,@())
  if(!$types[0].GetField('menuHooks',$flags).GetValue($entry)){throw '未能登记手牌菜单及按钮回调'}
  foreach($flag in 'multi','server'){$types[0].GetField($flag,$flags).SetValue($entry,$true)}
+ $types[0].GetMethod('RegisterSupplies',$flags).Invoke($entry,@())
+ if(!$types[0].GetField('suppliesReady',$flags).GetValue($entry)){throw '补给、醉酒与副手检定入口未能完整登记'}
+ '官方补给使用、伏特加治疗、醉酒、装备伤害倍率与副手检定入口通过'
  $types[0].GetMethod('RegisterSlots',$flags).Invoke($entry,@())
  if(!$types[0].GetField('slotHooks',$flags).GetValue($entry)){throw '多槽客户端或房主入口未能完整登记'}
  '官方多槽选招、取消、准备、执行、角色事件入口与原生委托通过'
  foreach($flag in 'heart','domain'){$types[0].GetField($flag,$flags).SetValue($entry,$true)}
  $types[0].GetMethod('RegisterCombat',$flags).Invoke($entry,@())
  if(!$types[0].GetField('combatHooks',$flags).GetValue($entry)){throw '未能完整登记房主战斗回调'}
+ $phaseArgs=[string[]]@('Game.BattleRole','EBuffTriggerType','System.Object[]')
+ if(!$hooks::TryResolveHookId('GameNetRoleTriggerDispatcher','TriggerBuffFlow',$phaseArgs,[ref]$id,[ref]$reason) -or
+    !$hooks::HasHook($id)){throw "未挂接角色效果队列外层 $reason"}
+ if($hooks::TryResolveHookId('Game.BattleRole','TriggerBuffs',[string[]]$phaseArgs[1..2],[ref]$id,[ref]$reason) -and
+    $hooks::HasHook($id)){throw '仍在角色队列内部等待战斗阶段任务'}
+ if($types[0].GetField('inRoleEffect',$flags).GetValue($entry).Invoke()){throw '空闲环境误判为角色效果嵌套'}
+ '官方回合入口位于角色效果队列外层，嵌套判断委托可用'
  '心、领域、行动、回合、状态增减层、手牌、攻击判定及强制闪避过滤回调均已登记'
 }finally{$hooks::UnregisterOwner($owner)}
 
@@ -97,6 +129,45 @@ $casters=$asm.GetType('BusCoop.Cast',$true)
 $cards=$asm.GetType('BusCoop.PartyCards',$true)
 $ids=[int[]]@($cards.GetMethod('Skills',$statics).Invoke($null,@([Enum]::ToObject($casters,[byte]31))))
 if ($ids.Length -ne 23 -or ($ids|Sort-Object -Unique).Count -ne 23) {throw '角色技能数量不符'}
+if ($WorkshopRoot) {
+  # 用候选 DLL 的实际资源索引读本机订阅，不建立 Unity 对象。
+  $packType=$asm.GetType('BusCoop.StrikePack',$true)
+  $instance=[Reflection.BindingFlags]'NonPublic,Instance'
+  $ctor=$packType.GetConstructors($instance)[0]
+  foreach($name in 'RienPartner','ValennaBattle'){
+    $index=$name -eq 'RienPartner'
+    $dir=Join-Path $WorkshopRoot $(if($index){'3856165907'}else{'3845388588'})
+    $modInfo=Get-Content -LiteralPath "$dir/mod.json" -Raw|ConvertFrom-Json
+    if ($modInfo.id -ne "cupofchino.$name") {throw "订阅身份不匹配 $name"}
+    $folder=Split-Path (Join-Path $dir $modInfo.entryAssembly)
+    $pack=$ctor.Invoke([object[]]@("$folder","$name"))
+    $shots=$packType.GetField('Shots',$instance).GetValue($pack)
+    $poses=$packType.GetField('Poses',$instance).GetValue($pack)
+    if (!$shots.Count -or (!$index -and !$poses.Count)) {throw "角色分镜或姿势索引缺失 $name"}
+    $frames=0
+    foreach($animation in $poses.Values){ foreach($pose in $animation){
+      if(!(Test-Path -LiteralPath $pose.Item1 -PathType Leaf)){throw "未找到人物姿势 $($pose.Item1)"}
+      $frames++
+    }}
+    if($index){
+      # 里恩的攻击牌随机抽取武器，实际音轨由武器分镜查找。
+      $moves=$asm.GetType('RienPartner.RienMoves',$true)
+      $audios=@(foreach($row in $moves.GetField('Pool',$statics).GetValue($null)){
+        foreach($clip in $row){
+          $source=$moves.GetMethod('Source',$statics).Invoke($null,@([int]$clip))
+          if ($source -ge $shots.Count -or $null -eq $shots[$source]){throw "里恩分镜越界 $clip"}
+          $moves.GetMethod('AudioId',$statics).Invoke($null,@([int]$clip))
+        }
+      })
+    }else{$audios=@($ids|Where-Object {$_ -lt 886121})}
+    $missing=@(foreach($audioId in $audios){
+      if(!$packType.GetMethod('Sound',$instance).Invoke($pack,@([int]$audioId,0))){$audioId}
+    })
+    if ($missing.Count){throw "未匹配到 $name 本机音效 $missing"}
+    if($index){"已用候选读取里恩本机订阅，分镜表 $($shots.Count) 项，武器分镜与音轨 $($audios.Count) 项"}
+    else{"已用候选读取师徒本机订阅，外部姿势帧 $frames，技能音轨 $($audios.Count) 项"}
+  }
+}
 $valenna=Join-Path $PSScriptRoot '../../boss战 瓦伦希娜'
 $source=Get-Content -LiteralPath "$valenna/src/StrikeResolution.cs" -Raw
 $group=[regex]::Match($source,'(?s)int\[\]\[\] Dice\s*=\s*\{(.*?)\};')

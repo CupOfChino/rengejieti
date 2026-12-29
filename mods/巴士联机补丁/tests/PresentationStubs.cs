@@ -3,29 +3,42 @@ using UnityEngine;
 using Game;
 
 namespace UnityEngine { public class Camera { public bool isActiveAndEnabled = true; } }
-public enum EFightPhase { None, ActionStage, ResultStage }
+public enum EFightPhase { None, LookStage, PreprepareStage, ActionStage, ResultStage }
 public enum ETraitState { Sleep, Wake }
-public enum ERoleExtraAttribute { Speed, CurrentHp, CurrentSan, CurrentMp, Dodge, AddDamage, Armor }
-namespace MOD { public enum EBattleSkillTrigger { Other, ActionStart, ActionEnd, RoundStart } }
+public enum ERoleExtraAttribute { Speed, CurrentHp, CurrentSan, CurrentMp, Dodge, AddDamage, Armor, Gold }
+namespace MOD { public enum EBattleSkillTrigger { Other, ActionStart, ActionEnd, RoundStart, DiceSuccess } }
 
 namespace ProjectX.Modding
 {
     public delegate bool ModPrefixHandler(object self, object[] args, ref object result);
     public delegate void ModPostfixHandler(object self, object[] args, ref object result);
+    public delegate Exception ModFinalizerHandler(object self, object[] args, Exception cause);
     public static class ModHooks
     {
         public static readonly System.Collections.Generic.Dictionary<string,ModPrefixHandler> Before = new();
         public static readonly System.Collections.Generic.Dictionary<string,ModPostfixHandler> After = new();
+        public static readonly System.Collections.Generic.Dictionary<string,ModFinalizerHandler> Failure = new();
+        static readonly System.Collections.Generic.Dictionary<string,string> Owners = new();
         public static ModPostfixHandler Bound => After.TryGetValue("TriggeOptionEffect", out var hook) ? hook : null;
         public static bool Register(string type, string method, ModPrefixHandler prefix, ModPostfixHandler postfix,
-            string[] parameterTypeNames, string owner)
+            string[] parameterTypeNames, string owner, ModFinalizerHandler finalizer = null)
         {
+            if (type == "MOD.Item_RoleAttrOption" && method == "Run") method = "VodkaRun";
             if (Before.ContainsKey(method)) return false;
+            Owners[method] = owner;
             Before.Add(method, prefix);
             After.Add(method, postfix);
+            if (finalizer != null) Failure.Add(method, finalizer);
             return true;
         }
-        public static void UnregisterOwner(string owner) { Before.Clear(); After.Clear(); }
+        public static void UnregisterOwner(string owner)
+        {
+            foreach (var entry in new System.Collections.Generic.Dictionary<string,string>(Owners))
+                if (entry.Value == owner)
+                {
+                    Owners.Remove(entry.Key); Before.Remove(entry.Key); After.Remove(entry.Key); Failure.Remove(entry.Key);
+                }
+        }
         public static System.Threading.Tasks.Task Fire(string method, object self, object[] args, Action run = null)
         {
             object result = null;

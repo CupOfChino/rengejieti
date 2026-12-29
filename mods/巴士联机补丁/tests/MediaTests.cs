@@ -9,6 +9,15 @@ using MOD;
 using ProjectX.Modding;
 using UnityEngine;
 
+namespace BusCoop
+{
+    public sealed partial class Entry
+    {
+        internal static int OpeningEvents;
+        partial void ShowDomainOpening(BattleRole actor, string line, string sound) => OpeningEvents++;
+    }
+}
+
 public static partial class Scenarios
 {
     static string sender, receiver;
@@ -92,11 +101,72 @@ public static partial class Scenarios
         Test(ArrowRules.Duel(true, true, 1, true, 1, true) &&
              !ArrowRules.Duel(true, true, 1, true, 1, false) && !ArrowRules.Duel(true, false, 2, true, 1, true),
             "仅单体互指判对抗");
+        VisualProfiles();
+    }
+    static void VisualProfiles()
+    {
+        var root = Path.Combine(sender, "外观模拟");
+        var xin = Directory.CreateDirectory(Path.Combine(root, "XinEditor")).FullName;
+        var folder = Path.Combine(root, "CustomBattleBg");
+        var sfx = Directory.CreateDirectory(Path.Combine(folder, "Sfx")).FullName;
+        var clip = Path.Combine(sfx, "private.wav");
+        File.WriteAllText(clip, "FX");
+        File.WriteAllText(Path.Combine(xin, "hearts.cfg"),
+            "[heart_1]\nRoleKey=lib-real\nSpeed=27\n[heart_2]\nRoleKey=lib-line\nSpeed=21\n" +
+            "[heart_3]\nRoleKey=lib-zero\nSpeed=20\n[heart_4]\nRoleKey=lib-legacy\nSpeed=20\n");
+        File.WriteAllText(Path.Combine(xin, "visuals.cfg"),
+            "[role_lib-real]\nX=-0.125\nY=0.2345\nScaleX=1.2\nScaleY=0.01\n" +
+            "[role_lib-line]\nScaleX=0\n[role_lib-sound]\nX=0.1\n[role_bad]\nScaleY=NaN\n" +
+            "[role_lib-zero]\nScaleY=0.41\n[role_lib-legacy]\nX=0.05\nY=0.05\n");
+        File.WriteAllText(Path.Combine(folder, "profiles.cfg"),
+            "[domain_1]\nRoleKey=lib-line\nShowOpenDialog=true\nSuffix=私人台词\n" +
+            "[domain_2]\nRoleKey=lib-sound\nPlayOpenSound=true\nSfxFile=private.wav\n" +
+            "[domain_3]\nRoleKey=lib-real\nShowOpenDialog=true\nSuffix=隐藏后缀\nPlayOpenSound=true\nSfxFile=private.wav\n" +
+            "MountType=1\nMountId=885302\nAllyTarget=1\nAllyEffectType=2\nAllyEffectValue=1\n" +
+            "[domain_4]\nRoleKey=lib-blank\nEnemyTarget=true\nPlayOpenSound=true\nSfxFile=../private.wav\n" +
+            "[domain_5]\nRoleKey=lib-video\nBgFile=private.mp4\n");
+        var rules = Profiles.Create(root, true, true, _ => true);
+        int[] Def(string key, int index) => rules.Parse(rules.Capture("lib-" + key))[index];
+        var visual = Def("real", 0);
+        Test(visual.Length == 25 && visual[0] == 27 && visual.Skip(21).SequenceEqual(new[] { -1250, 2345, 12000, 100 }),
+            "心的挂点位置和缩放附在原数值之后");
+        Test(Def("line", 0).Length == 21 && Profiles.HeartPlacement(root, "bad") == null &&
+            Profiles.HeartPlacement(root, "real") == null, "非法外观不破坏数值，不按名字回退");
+        Test(Def("zero", 0).Skip(21).SequenceEqual(new[] { 0, 0, 3000, 4100 }), "缺少心光坐标时默认居中");
+        Test(Def("legacy", 0).Skip(21).SequenceEqual(new[] { 500, 500, 3000, 3000 }), "保留手填的旧版心光坐标");
+        Test(Def("sound", 0).Length == 0 &&
+            Profiles.HeartPlacement(root, "lib-sound").SequenceEqual(new[] { 1000, 0, 3000, 3000 }),
+            "没有自定义数值的心保留本地外观，不创建伪数值");
+        visual[23] = 99;
+        Reject(() => rules.Rules[0].CheckAndCount(visual), "拒绝超出缩放下限的外来配置");
+        var real = Def("real", 1);
+        int flags = DomainSchedule.OpeningFlags(real);
+        var mine = Profiles.Opening(root, "lib-real", flags);
+        var peer = Profiles.Opening(root, null, flags);
+        Test(flags == 7 && DomainSchedule.Matches(real, 885302, 0) &&
+            mine.line.Contains("隐藏后缀") && mine.sound == clip && peer.line == "领域展开" && peer.sound == null,
+            "挂载领域仍能触发，名称及音效仅限本人");
+        Test(Profiles.Opening(root, null, DomainSchedule.OpeningFlags(Def("sound", 1))).line == null &&
+            Def("blank", 1).Length == 0 && LocalMedia.OpenSound(root, clip) == null,
+            "声音不发送给访客，空领域与越界路径无效");
+        Test(Def("video", 1).Length == 10 && Def("video", 1).All(x => x == 0), "无开场标记的旧格式纯媒体保持不变");
+        var packed = BattlePlan.Pack(new[] { "real", "line", "sound", "video" }
+            .ToDictionary(k => k, k => rules.Capture("lib-" + k)));
+        var plan = new BattlePlan(rules, packed);
+        Test(DomainSchedule.Slowest(new[] { ("sound", 1, true), ("real", 10, true), ("line", 0, true) }, plan) == "real" &&
+            DomainSchedule.Slowest(new[] { ("line", 2, true), ("video", 20, true) }, plan) == "video" &&
+            DomainSchedule.Slowest(new[] { ("line", 2, true), ("sound", 1, true) }, plan) == "sound",
+            "纯台词和音效低于有效领域，同优先级仍按速度");
+        var text = System.Text.Encoding.UTF8.GetString(packed);
+        Test(!new[] { "lib-", "private.", "隐藏后缀", "私人台词" }.Any(text.Contains), "外观配置与台词不泄露调查员编号或路径");
+        real[10] = 8;
+        Reject(() => rules.Rules[1].CheckAndCount(real), "未知开场标记不可进入房间");
     }
 
     static void PresentationLoop(BattleFightContent f, Dictionary<ulong, Replica> peers, Action<int> wait)
     {
         var fixture = Application.persistentDataPath;
+        int openings = Entry.OpeningEvents;
         var plan = Sync.Rooms["b1"].Host.Plan;
         Test(DomainSchedule.Slowest(new[] { ("ben", 0, true), ("coco", 1, false), ("alice", 2, true) }, plan) == "alice",
              "忽略没配置或未苏醒者");
@@ -130,7 +200,7 @@ public static partial class Scenarios
             Playback.Stamp == DomainSchedule.StartTime(shared), "三人收到同一开始时间和内容摘要");
         Test(Arrows.Local == "alice" && Arrows.Frames > 0, "本机可视化入口");
         wait(9);
-        Test(Playback.Started == 1, "心跳不重启媒体");
+        Test(Playback.Started == 1 && Entry.OpeningEvents == openings + 1, "摘要和心跳不重启媒体或开场表现");
         OpenCombat(f, wait);
         var action = new BattleActiveBehaviorData { Self = f.Allies[2], BattleSkillData = new Trait { Id = 885302 } };
         object result = System.Threading.Tasks.Task.FromCanceled(new CancellationToken(true));
@@ -164,7 +234,8 @@ public static partial class Scenarios
         Test(Playback.Files == null && Arrows.Local == null, "失去控制权回退");
         f.Blocked = null;
         UntilPlaying();
-        Test(Playback.Stamp == stamp && room.Schedule.Serial == 2, "重连沿用起点，不重开领域");
+        Test(Playback.Stamp == stamp && room.Schedule.Serial == 2 && Entry.OpeningEvents == openings + 2,
+            "重连沿用起点，不重开领域和台词音效");
         FinishCombat(f);
         f.EnterRoomFinish = false;
         wait(1);

@@ -67,7 +67,10 @@ public static partial class Scenarios
 
         var db = Singleton<ResManager>.Instance.Items;
         foreach (int id in PartyCards.Skills(flags).Concat(new[] { 886153, 886154, 886156, 886163, 886164, 886165,
-            886166, 886167, 886168, 886169, 97264010, 97264016, 97264019, 885139, 97264001, 104 }))
+            886166, 886167, 886168, 886169, 97264010, 97264016, 97264019, 885139, 97264001, 104,
+            885135, 885136, 885137, 885138, 885151, 885152, 885153, 885331, 885332, 885334, 97264002,
+            97264003, 97264004, 97264006, 97264007, 101, 128, 103, 885158, 885159, 885160,
+            886151, 886152, 886157, 97264013, 97264017 }))
             db[id] = new BuffTableData { Id = id, OverlayType = id == 885139 ? EBuffOverlyingType.None : EBuffOverlyingType.OverlyLayer };
         for (int i = 886130; i <= 886132; i++) db[i].TargetSelectDatas[0].TargetType = 3;
         all.CheckPlan = plan => Combat.Validate(plan, _ => {}, false, false, flags);
@@ -166,7 +169,7 @@ public static partial class Scenarios
         Test(f.CurWaveEnemies.Count(t => t.GetBuff(886153) != null) == 1 &&
             victim.GetBuff(885139) != null && immune.GetBuff(885139) == null, "全队各一个目标与狩猎免疫");
         Test(masters.All(a => Cards(a).Count(c => c == 885129) == 1), "三名师傅同一猎物");
-        var menu = master.BattleSkills.Select(skill => new SkillInfoElementData { RoleKey = master.Key,
+        var menu = master.BattleSkills.Where(s => s.Id is not (885151 or 885152)).Select(skill => new SkillInfoElementData { RoleKey = master.Key,
             SkillSourceKey = skill.SourceKey, Targets = f.CurWaveEnemies }).ToList();
         ModHooks.Fire("_SetSkillSelectButtonElement", null, new object[] { menu, EBattleActionType.Attack }).GetAwaiter().GetResult();
         Test(menu.Count == 3 && menu.Single(r => r.Skill.Id == 885129).Targets.Single() == victim &&
@@ -190,17 +193,26 @@ public static partial class Scenarios
         var runs = BattleActiveBehaviorData.Runs;
         runs.Clear();
         boys[2].IsUnableAct = true;
+        AttackShows.Played.Clear();
         Start(first); Start(first);
         first.Check(EDiceResult.Fail).GetAwaiter().GetResult();
         End(first); End(first);
         Test(victim.GetBuff(885139) != null && runs.Count == 2, "处置落空不清标，无法行动的小卢不占次数");
+        Test(AttackShows.Played.Count(p => p.actor == master && !p.hit && p.skill == 885129) == 1 &&
+             !victim.Hits.Any(h => h.Item1 == master), "落空保留出招，伤害不重放");
         boys[2].IsUnableAct = false;
         Start(second); Hit(second); Hit(second); End(second);
-        Test(victim.GetBuff(885139) == null && victim.Hits.Count(x => x.Item1 == masters[1]) == 5, "命中一次清标且只有五段");
+        Test(victim.GetBuff(885139) == null && victim.Hits.Count(x => x.Item1 == masters[1] &&
+            x.Item2 == EDamageType.Ordinary) == 5, "命中一次清标且只有五段直接攻击");
+        Test(AttackShows.Played.Where(p => p.actor == masters[1] && p.hit).Select(p => p.segment)
+            .SequenceEqual(Enumerable.Range(0,5)), "处置的五次命中各一次演出");
         Start(third); Hit(third); End(third);
-        Test(victim.Hits.Count(x => x.Item1 == masters[2]) == 5 && third.Targets.Single() == victim, "已指向的第三发保留");
+        Test(victim.Hits.Count(x => x.Item1 == masters[2] && x.Item2 == EDamageType.Ordinary) == 5 &&
+            third.Targets.Single() == victim, "已指向的第三发保留");
         Test(runs.Count == 3 && runs.Select(a => a.Self).Distinct().Count() == 3 &&
             boys.All(a => victim.Hits.Count(h => h.Item1 == a) == 2), "每小卢一次且出两段");
+        Test(boys.All(a => AttackShows.Played.Count(p => p.actor == a && p.skill == 885301 && p.hit) == 2),
+            "协攻保留出招");
         Wait();
         Test(Enumerable.Range(0, 3).All(i => reserve[i].SequenceEqual(Cards(boys[i])) &&
             boys[i].CurrentBehaviourData == plans[i]), "协攻保留手牌和预定行动");
@@ -215,6 +227,8 @@ public static partial class Scenarios
         Wait();
         var attack = Attack(index, iid, ordered);
         Start(attack); Hit(attack); End(attack);
+        Test(AttackShows.Played.Count(p => p.actor == index && p.hit && p.weapon >= 0) == 2 + (iid - 886121) / 3,
+            "里恩按实际抽取的武器逐段出招");
         FireRound(index, EBuffTriggerType.RoundEnd);
         FireRound(index, EBuffTriggerType.RoundEnd);
         Wait();
@@ -266,8 +280,12 @@ public static partial class Scenarios
             Test((victim.GetBuff(885139) != null) == (i == 5), "非击杀处置补标轮 " + i);
         }
         var kill = Attack(master, 885129, victim);
-        Start(kill); Hit(kill); victim.IsDeath = true; End(kill);
-        immune.Immune = false;
+        Start(kill); Hit(kill); victim.IsDeath = true;
+        immune.Immune = false; immune.IsHuman = true;
+        CoreHelper.TestShot = EDiceResult.Fail;
+        End(kill);
+        CoreHelper.TestShot = EDiceResult.Success;
+        Test(immune.GetBuff(128) != null, "处置击杀后场上人类意志检定失败触发恐惧");
         f.Round++; Wait(5);
         Test(immune.GetBuff(885139) != null && immune.GetBuff(886153) != null, "处置击杀次轮重标，指令改派");
         var failed = Attack(master, Cards(master)[0], immune);
@@ -289,6 +307,7 @@ public static partial class Scenarios
         pending.SetResult(true);
         ((Task)delayedResult).GetAwaiter().GetResult();
         Test(immune.Hits.Count == beforeLate && !((Task)delayedResult).IsFaulted, "过期判定返回时不重放");
+        ReplayCases(e, f, index, master, immune, () => Wait(4), Cards);
         Test(!ctx.Log.Any(s => s.Contains("失败")), "角色回调无异常 " + string.Join("/",ctx.Log));
         f.IsFightOver = true; Wait();
         Test(f.Allies.All(a => a.Skills.Count == 0) && immune.GetBuff(885139) == null && immune.GetBuff(886153) == null,

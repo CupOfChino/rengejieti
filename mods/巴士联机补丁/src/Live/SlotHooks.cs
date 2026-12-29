@@ -9,7 +9,7 @@ using ProjectX.Modding;
 
 namespace BusCoop
 {
-    // 369 的普通战斗私有入口。一次性按精确参数解析，热更变动时整组拒绝握手。
+    // 普通战斗私有入口。一次性按精确参数解析，热更变动时整组拒绝握手。
     internal static class SlotNative
     {
         internal static Func<BattleFightContent,BattleRole,int> Version;
@@ -108,9 +108,11 @@ namespace BusCoop
         readonly ConditionalWeakTable<object[], Action> cancellations = new();
         bool BeforeCancel(object self, object[] args, ref object result)
         {
-            if (!slotHooks || !server || self is not BattleFightContent f ||
-                args?[1] is not string key || args[0] as string != f.Key || !Sync.Rooms.TryGetValue(f.Key, out var room) ||
-                room.Fight != f || !matches.TryGetValue(room, out var match)) return true;
+            // 两个撤销 RPC 都是静态的。普通撤销不增加重选版本，不能只靠下一帧轮询。
+            if (!slotHooks || !server || !running || !CoreHelper.IsInNetworkWorld ||
+                args?[0] is not string record || args[1] is not string key ||
+                !Sync.Rooms.TryGetValue(record, out var room) || room.Fight is not BattleFightContent f ||
+                !ReferenceEquals(CoreHelper.GetFightContent(record), f) || !matches.TryGetValue(room, out var match)) return true;
             bool group = args.Length == 6;
             if (group && args[4] is not false) return true;
             var watch = match.WatchCancellation(key, group);

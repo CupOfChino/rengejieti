@@ -65,7 +65,9 @@ namespace BusCoop
                         owner: HooksOwner, parameterTypeNames: new[] { "EBattleActionType", "SkillInfoElementData",
                             "UnityEngine.Events.UnityAction`1<BattleSkillSelectElement>", "UnityEngine.UI.ScrollRect" }) &&
                     ModHooks.Register("UIBattlePanel", "_OnClickBattleSkillSelectElement", prefix: CardChosen, postfix: null,
-                        owner: HooksOwner, parameterTypeNames: new[] { "BattleSkillSelectElement" });
+                        owner: HooksOwner, parameterTypeNames: new[] { "BattleSkillSelectElement" }) &&
+                    ModHooks.Register("UIBattlePanel", "_OnClickUseLastSkillButtonCore", prefix: RepeatChosen, postfix: null,
+                        owner: HooksOwner, parameterTypeNames: Array.Empty<string>());
                 if (!menuHooks) Warn("手牌菜单入口缺失，保留原菜单");
             }
             catch (Exception e) { Warn("手牌菜单未接入 " + e.GetType().Name); }
@@ -160,13 +162,18 @@ namespace BusCoop
                     card.Room.Round != card.Round || card.Room.Peer.Current.Session != card.Session ||
                     b.RoleKey != card.Role || b.SkillData?.Id != card.Id ||
                     !Sync.Rooms.TryGetValue(f.Key, out var room) || room != card.Room) return true;
-                if (multi) RememberSlot(card);
-                var data = new[] { card.Round, card.Token, card.Slot, card.Id };
-                if (server && matches.TryGetValue(room, out var match)) match.Prefer(room.LocalRole, data);
-                else queued = Sync.Submit(f.Key, PartyCards.Hand, data) ? null : card;
+                SelectOption(card, f);
             }
             catch (Exception e) { Warn("牌位未同步 " + e.GetType().Name); }
             return true;
+        }
+        void SelectOption(Option card, BattleFightContent fight)
+        {
+            var room = card.Room;
+            if (multi) RememberSlot(card);
+            var data = new[] { card.Round, card.Token, card.Slot, card.Id };
+            if (server && matches.TryGetValue(room, out var match)) match.Prefer(room.LocalRole, data);
+            else queued = Sync.Submit(fight.Key, PartyCards.Hand, data) ? null : card;
         }
     }
 }

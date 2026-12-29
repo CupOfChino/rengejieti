@@ -92,11 +92,17 @@ public static partial class Scenarios
         var e = new Entry();
         MultiplayerNetworkManager.Instance = new MultiplayerNetworkManager();
         var peers = new Dictionary<ulong, Replica>();
+        bool dropInput = false;
+        int dropped = 0;
         foreach (int i in new[] { 1, 2 })
         {
             ulong id = i == 1 ? 3UL : 7UL;
             peers[id] = new Replica(key, roles[i], roles, rules, () => rules.Capture(null),
-                p => ctx.In(id, p.Encode()), _ => {});
+                p =>
+                {
+                    if (dropInput && p.Type == Kind.Input) { dropped++; return; }
+                    ctx.In(id, p.Encode());
+                }, _ => {});
         }
         ctx.Out = (to, bytes) => peers[to].Receive(0, Packet.Decode(bytes), Time.realtimeSinceStartup);
         void Wait(int steps = 4)
@@ -174,6 +180,64 @@ public static partial class Scenarios
         }
         Test(Row(host).Total == 3 && Row(remote).Total == 2 && Row(partner).Total == 3 &&
             peers[7].Current.Personal(6).Length == 0, "调查员、伙伴按速度与唯一操作者独立分槽");
+        CoreHelper.BattleHeroInfo = partner;
+        Test(LocalSelection.Mine(f, partner, host.Key) && !LocalSelection.Mine(f, partner, remote.Key) &&
+            !LocalSelection.Mine(f, remote, host.Key) && !LocalSelection.Mine(f, enemy, host.Key),
+            "本机操控的伙伴可预览，其他玩家和敌人不显示草稿");
+        CoreHelper.BattleHeroInfo = host;
+        Test(!LocalSelection.Mine(f, partner, host.Key), "切回调查员后不再显示伙伴预选");
+        Draft(remote, 1);
+        var peer = peers[3];
+        dropInput = true;
+        Test(peer.Submit(SlotView.Channel, Put(remote)), "模拟单向丢包");
+        int serial = peer.LastSubmitted;
+        var session = peer.Current.Session;
+        peer.LimitPending(session, serial, Time.realtimeSinceStartup + 5);
+        Wait(5); peer.Tick(Time.realtimeSinceStartup);
+        Test(dropped == 2, "超时前仍可重发暂存");
+        Wait(13); dropInput = false;
+        peer.Tick(Time.realtimeSinceStartup); Wait();
+        Test(Row(remote).Used == 0 && peer.Submit(SlotView.Channel, Put(remote)), "超时后不再重发旧操作，新提交不受阻");
+        peer.LimitPending(session, serial, 0);
+        peer.LimitPending(Guid.NewGuid(), peer.LastSubmitted, 0);
+        Test(!peer.Submit(SlotView.Channel, Put(remote)), "过期操作不能释放另一序号或另一会话的提交");
+        Wait();
+        Test(Row(remote).Used == 1, "新暂存只执行一次");
+        Send(remote, Row(remote).Command(-1));
+
+        var delayed = new UIBattlePanel();
+        Draft(host, 1);
+        var gate = new TaskCompletionSource<bool>();
+        GameRoleCommand.HoldSnapshot = gate.Task;
+        var syncing = delayed.Confirm();
+        Wait(18);
+        Test(syncing.IsCompletedSuccessfully && Row(host).Used == 0, "原生选招同步未返回也能在五秒后结束等待");
+        GameRoleCommand.HoldSnapshot = null;
+        var replacementDraft = Draft(host, 2);
+        gate.SetResult(true); Wait();
+        Test(host.CurrentBehaviourData == replacementDraft && delayed.Clears == 0 && Row(host).Used == 0,
+            "同步迟到不能暂存或清除新招");
+        gate = new TaskCompletionSource<bool>();
+        GameRoleCommand.HoldSnapshot = gate.Task;
+        syncing = delayed.Confirm();
+        CoreHelper.BattleHeroInfo = single;
+        delayed.Confirm().GetAwaiter().GetResult();
+        GameRoleCommand.HoldSnapshot = null;
+        gate.SetResult(true); Wait();
+        Test(delayed.NativeClicks == 1 && syncing.IsCompletedSuccessfully && Row(host).Used == 0,
+            "另一角色的原生确认不受旧等待影响");
+        CoreHelper.BattleHeroInfo = host;
+        gate = new TaskCompletionSource<bool>();
+        delayed.HoldClear = gate.Task;
+        syncing = delayed.Confirm();
+        Wait(18);
+        Test(syncing.IsCompletedSuccessfully && Row(host).Used == 1 && delayed.Clears == 1, "清选回调超时只释放输入，不重复占槽");
+        replacementDraft = Draft(host, 3);
+        delayed.HoldClear = null;
+        gate.SetResult(true); Wait();
+        Test(host.CurrentBehaviourData == replacementDraft && delayed.ShowType == UIBattlePanel.EShowType.TargetSelect,
+            "清选回调迟到不再切走新目标页");
+        Send(host, Row(host).Command(-1));
         host.Speed = 30; Wait();
         Test(Row(host).Total == 3, "行动阶段中途降速不收槽");
         Draft(host, 1);
@@ -233,14 +297,14 @@ public static partial class Scenarios
         Send(remote, old);
         Test(Row(remote).Used == 0, "重选前请求失效");
         Draft(remote, 2); Send(remote, Put(remote));
-        f.ActionSelectedRoles.Add(remote.Key); Wait();
-        ModHooks.Fire("ServerSetPlayerActionReady", f, new object[] { key, remote.Key, f.Round, 1, false, null },
+        f.ActionSelectedRoles.Add(remote.Key);
+        ModHooks.Fire("ServerSetPlayerActionReady", null, new object[] { key, remote.Key, f.Round, 1, false, null },
             () => f.ActionSelectedRoles.Remove(remote.Key)).GetAwaiter().GetResult();
         Wait();
         Test(Row(remote).Used == 0 && peers[7].Current.Shared(7).Length == 0, "撤准备释放旧槽和公开箭头");
         Draft(remote, 2); Send(remote, Put(remote));
         f.ActionSelectedRoles.Add(remote.Key);
-        ModHooks.Fire("ServerCancelActionSelectionTransaction", f, new object[] { key, remote.Key, remote.Version },
+        ModHooks.Fire("ServerCancelActionSelectionTransaction", null, new object[] { key, remote.Key, remote.Version },
             () => f.ActionSelectedRoles.Remove(remote.Key)).GetAwaiter().GetResult();
         Wait();
         Test(Row(remote).Used == 0, "两帧之间快速准备再撤回，清空暂存");
@@ -269,6 +333,7 @@ public static partial class Scenarios
         Draft(host, 1); Send(host, Put(host)); Draft(host, 2);
         f.Stop = true;
         Test(!Run(host) && f.Executions.Count == 1, "官方执行器返回中断不补打");
+        Test(!Run(host) && f.Executions.Count == 1, "重复调用仍返回同一个中断结果");
         Next();
         Draft(host, 1); Send(host, Put(host)); Draft(host, 2);
         host.Sealed = 1;
@@ -309,6 +374,59 @@ public static partial class Scenarios
         release.SetResult(true); Wait();
         Test(interrupted.IsCompletedSuccessfully && host.CurrentBehaviourData == replacement &&
             f.Executions.SequenceEqual(new[] { 3 }), "重建期间原版改招，保留新行动且不补打旧槽");
+        Next();
+        Draft(host, 1); Send(host, Put(host)); Draft(host, 2);
+        f.CurrentPhase = EFightPhase.ResultStage;
+        ModHooks.Fire("RoundStart", null, new object[] { host }).GetAwaiter().GetResult();
+        replacement = Draft(host, 3);
+        Test(f.Execute(host).GetAwaiter().GetResult() && host.CurrentBehaviourData == replacement &&
+            f.Executions.SequenceEqual(new[] { 3 }), "准备完成后原版改招，放弃旧额外槽");
+        Next();
+        Draft(host, 1); Send(host, Put(host)); Draft(host, 2);
+        f.AfterAction = a => replacement = Draft(a, 3);
+        Test(Run(host) && host.CurrentBehaviourData == replacement && f.Executions.SequenceEqual(new[] { 1 }),
+            "出手中途更换行动后，旧末槽不可覆盖新指针");
+        Next();
+        Draft(host, 1); Send(host, Put(host)); final = Draft(host, 2);
+        f.CurrentPhase = EFightPhase.ResultStage;
+        release = new TaskCompletionSource<bool>();
+        BattleActiveBehaviorData.HoldBuild = release.Task;
+        var paused = f.Execute(host);
+        Sync.Rooms[key].Suspend();
+        BattleActiveBehaviorData.HoldBuild = null;
+        release.SetResult(true); frames.Next();
+        Test(paused.IsCompletedSuccessfully && paused.Result && host.CurrentBehaviourData == final &&
+            f.Executions.SequenceEqual(new[] { 2 }), "准备中断线仍由原生执行末槽");
+        Wait(11);
+        Test(Run(host) && f.Executions.Count == 1, "重连不会重复执行已移交的末槽");
+        Next();
+        Draft(host, 1); Send(host, Put(host)); Draft(host, 2); Send(host, Put(host)); final = Draft(host, 3);
+        f.AfterAction = a => Sync.Rooms[key].Suspend();
+        Test(Run(host) && host.CurrentBehaviourData == final && f.Executions.SequenceEqual(new[] { 1, 3 }),
+            "额外槽之间断线，剩余额外槽停用，末槽仍执行一次");
+        Wait(11);
+        Next();
+        var other = new BattleFightContent { Key = key, Round = f.Round };
+        var reused = new HeroRoleData { Key = host.Key, BattleRecordKey = key };
+        other.Allies.Add(reused);
+        var fresh = reused.CurrentBehaviourData = new BattleActiveBehaviorData { Self = reused };
+        Draft(host, 1); Send(host, Put(host)); Draft(host, 2);
+        release = new TaskCompletionSource<bool>();
+        BattleActiveBehaviorData.HoldBuild = release.Task;
+        f.CurrentPhase = EFightPhase.ResultStage;
+        var retired = f.Execute(host);
+        CoreHelper.Fights[key] = other;
+        BattleActiveBehaviorData.HoldBuild = null;
+        release.SetResult(true); frames.Next();
+        Test(retired.IsCompletedSuccessfully && reused.CurrentBehaviourData == fresh && f.Executions.Count == 0,
+            "重建跨同键读档时不可把旧末槽写给新角色");
+        CoreHelper.Fights[key] = f;
+        Next();
+        Draft(host, 1); Send(host, Put(host)); Draft(host, 2);
+        f.AfterAction = a => CoreHelper.Fights[key] = other;
+        Test(Run(host) && reused.CurrentBehaviourData == fresh && f.Executions.SequenceEqual(new[] { 1 }),
+            "执行中换战时不跨场恢复旧行动");
+        CoreHelper.Fights[key] = f;
         Next();
         int[] Hand()
         {

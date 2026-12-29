@@ -38,7 +38,7 @@ namespace BusCoop
         internal static void Bind(BuffData buff, int[] a, Combat owner, string role)
         {
             var original = buff.Config;
-            if (!Supported || original?.Id != Id || a.Length != 21 || original.Events == null)
+            if (!Supported || original?.Id != Id || a.Length is not (Profiles.HeartValues or Profiles.VisualHeart) || original.Events == null)
                 throw new InvalidOperationException("心模板不可用");
             var cfg = (BuffTableData)Clone.Invoke(original, null);
             cfg.Des = Description(a);
@@ -88,7 +88,7 @@ namespace BusCoop
         // 客户端只换这一实例的说明，保留游戏同步来的实际数值，不在客户端挂事件。
         internal static void Explain(BuffData buff, int[] a)
         {
-            if (!Supported || buff?.Config?.Id != Id || a.Length != 21) return;
+            if (!Supported || buff?.Config?.Id != Id || a.Length is not (Profiles.HeartValues or Profiles.VisualHeart)) return;
             var cfg = (BuffTableData)Clone.Invoke(buff.Config, null);
             cfg.Des = Description(a);
             Cache.SetValue(buff, cfg);

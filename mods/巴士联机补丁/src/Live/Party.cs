@@ -21,6 +21,7 @@ namespace BusCoop
             internal string Owner;
             internal int Token, Stage, Bits, LastEnd = -1, Followed = -1, Paid = -1;
             internal bool Done, Preparing, Hunter;
+            internal int MaskRound = -1, BreakRound = -1, Waiting;
             internal bool Has(int trait) => Actor.Data.GetTraitData(trait) != null;
             internal string Scope => "party.member." + Token + ".";
         }
@@ -28,7 +29,7 @@ namespace BusCoop
         BattleRole prey, directive, spentPrey;
         int orderRound = -1, nextHunt, consumedRound = -1, partyRound = -1;
         internal bool Tracks(BattleRole actor) => team.ContainsKey(actor);
-        static int Count(BattleRole a, int id) => a?.GetBuff(id)?.CurLayer ?? 0;
+        static int Count(BattleRole a, int id) => a?.GetBuff(id) is BuffData b && !b.DisableBuff ? Math.Max(0, b.CurLayer) : 0;
         static bool Equipped(BattleRole a, int id) =>
             a.Data.Equips?.Exists(x => x != null && (x.Id == id || x.Config?.ItemId == id)) == true;
         internal static Fighter Identify(BattleRole a, Cast enabled)
@@ -100,12 +101,13 @@ namespace BusCoop
             }
             if (!CanRun || fight.Round != round) return;
             var hunters = members.Where(m => m.Hunter).ToArray();
-            // 致死 OnHit 和 ActionEnd 之间可能已经跑过一次 Update，给正在结算的处置留出清标机会。
+            // 致死 OnHit 和 ActionEnd 之间可能已经跑过一次 Update，等猎人结算击杀与清标。
             if (prey != null && prey.IsDeath && attacks.Values.Any(s =>
-                s.Id == PartyCards.Execute && s.Target == prey && s.Round == round)) return;
+                s.Member.Hunter && s.Target == prey && LiveAttack(s))) return;
             if (prey != null && (!LiveHunt || hunters.Length == 0))
             {
-                if (prey.IsDeath) nextHunt = int.MaxValue;
+                // 非处置击杀在下一个三轮周期补标，处置独立按命中或击杀计算。
+                if (prey.IsDeath) nextHunt = round + (3 - round % 3) % 3 + 1;
                 prey = null;
                 await Effects.Release(HuntScope);
             }
@@ -134,6 +136,7 @@ namespace BusCoop
             if (partyRound != round)
             {
                 partyRound = round;
+                ClearDefences();
                 attacks.Clear();
                 finished.Clear();
                 spentPrey = null;
@@ -144,6 +147,9 @@ namespace BusCoop
             {
                 if (!InBattle(actor) || !actor.IsAlly || string.IsNullOrEmpty(actor.Key)) continue;
                 var type = Identify(actor, cast);
+                if ((cast & Cast.Thumb) != 0 && (type != Fighter.None || room.HasPlayer(actor.Key)) && Owner(actor) != null)
+                    await PrepareTraits(actor, type, round);
+                if (!CanRun || fight.Round != round) return;
                 if (type == Fighter.None) continue;
                 var owner = Owner(actor);
                 int token = PartyCards.Token(actor.Key);
@@ -168,11 +174,17 @@ namespace BusCoop
             foreach (var m in team.Values.Where(Active).ToArray())
             {
                 if (!CanRun || fight.Round != round) return;
-                if (m.Cards.Round == round) continue;
+                if (m.Cards.Round == round)
+                {
+                    if (m.Type == Fighter.Rien) CheckMask(m,round);
+                    continue;
+                }
                 var actor = m.Actor;
                 int ultimate = 0;
                 if (m.Type == Fighter.Rien)
                 {
+                    await PrepareMask(m, round);
+                    if (!CanRun || fight.Round != round) return;
                     m.Done = false;
                     m.Stage = Math.Min(3, Count(actor, Guard) / 3);
                     for (int i = 0; i < 3; i++) if (Count(actor, 886163 + i) > 0) m.Stage = Math.Max(i + 1, m.Stage);

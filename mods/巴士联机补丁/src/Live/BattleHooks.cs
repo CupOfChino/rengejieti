@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Threading.Tasks;
 using Game;
 using MOD;
@@ -11,6 +12,7 @@ namespace BusCoop
     public sealed partial class Entry
     {
         bool combatHooks;
+        Func<bool> inRoleEffect;
         readonly Dictionary<Room, Combat> matches = new();
 
         void RegisterCombat()
@@ -20,11 +22,16 @@ namespace BusCoop
                 // 只在房主登记。七参 AddBuff 与六参 ChangeLayer 是实际落地的内层，避免转发重入。
                 bool Bind(string type, string method, string[] args, ModPrefixHandler before, ModPostfixHandler after) =>
                     ModHooks.Register(type, method, prefix: before, postfix: after, parameterTypeNames: args, owner: HooksOwner);
+                var depth = typeof(GameNetRoleTriggerDispatcher).GetMethod("get_IsExecuting",
+                    BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic, null, Type.EmptyTypes, null);
+                if (depth == null) throw new MissingMethodException("GameNetRoleTriggerDispatcher.get_IsExecuting");
+                inRoleEffect = (Func<bool>)depth.CreateDelegate(typeof(Func<bool>));
                 hook = Bind("BattleActiveBehaviorData", "TriggeOptionEffect",
                     new[] { "MOD.EBattleSkillTrigger", "BattleSkillEvent.ParamTransmitionData", "DiceResultData" },
                     null, ActionFinished);
                 const string role = "Game.BattleRole", apply = "System.Action`2<BuffData,System.Int32>";
-                combatHooks = hook && Bind(role, "TriggerBuffs", new[] { "EBuffTriggerType", "System.Object[]" }, null, Phase) &&
+                combatHooks = hook && Bind("GameNetRoleTriggerDispatcher", "TriggerBuffFlow",
+                    new[] { role, "EBuffTriggerType", "System.Object[]" }, null, Phase) &&
                     Bind("BuffData", "ChangeLayer", new[] { role, "System.Int32", "System.Boolean", "System.Boolean",
                         "Game.BattleSettlementContext", apply }, ObserveLayer, LayerChanged) &&
                     (!heart || (Hearts.Supported &&
@@ -32,7 +39,8 @@ namespace BusCoop
                         "DyncBuffAttrData", "System.Boolean", apply }, BindHeart, null) &&
                     Bind("BuffData", "RemoveBuff", new[] { role, "System.Boolean", "System.Boolean", "System.Action" },
                         null, RemoveHeart))) &&
-                    (cast == Cast.None || (menuHooks && RegisterStrikes()));
+                    RegisterStatusRules() &&
+                    (cast == Cast.None || (menuHooks && RegisterStrikes() && RegisterReplay() && RegisterTraits()));
                 if (!combatHooks) Warn("战斗入口不完整，仅启用可用的画面和音乐");
                 else Log("房主战斗入口已登记");
             }
@@ -59,7 +67,7 @@ namespace BusCoop
             }
             if (!matches.TryGetValue(room, out var match))
             {
-                matches.Add(room, match = new Combat(room, heart, domain, Warn, () => UpdatePresentation(room, fight), cast, multi));
+                matches.Add(room, match = new Combat(room, heart, domain, Warn, () => UpdatePresentation(room, fight), cast, multi, inRoleEffect));
             }
             _ = match.Tick();
         }
@@ -110,11 +118,45 @@ namespace BusCoop
         }
         void Phase(object self, object[] args, ref object result)
         {
-            if (self is not BattleRole role || args?[0] is not EBuffTriggerType phase || result is not Task task ||
+            if (args?[0] is not BattleRole role || args[1] is not EBuffTriggerType phase || result is not Task task ||
                 phase is not (EBuffTriggerType.BeforeRoundStart or EBuffTriggerType.RoundEnd or EBuffTriggerType.BattleEnd))
                 return;
             var match = Match(role);
-            if (match != null) result = Then(task, () => match.Pulse(role, phase));
+            if (match == null || !Sync.Rooms.TryGetValue(role.BattleRecordKey, out var room) ||
+                room.Fight is not BattleFightContent fight || !room.Online || room.Host == null) return;
+            int round = fight.Round;
+            var session = room.Host.AttackSession;
+            // TriggerBuffs 在角色队列内部。逐帧发起的加状态也会排进同一队列，只能在外层请求完成后等待补丁。
+            // 嵌套请求直接在当前效果内运行，保留原任务的异常和取消，但不能让队列等待补丁收尾。
+            bool nested = inRoleEffect() || match.InBatch;
+            result = Then(task, () =>
+            {
+                if (Match(role) != match || role.CurFightContent != fight || fight.Round != round ||
+                    !room.Online || room.Host.AttackSession != session ||
+                    (phase != EBuffTriggerType.BattleEnd && !Ordinary(fight))) return Task.CompletedTask;
+                var pending = match.Pulse(role, phase);
+                return nested ? Task.CompletedTask : phase == EBuffTriggerType.BeforeRoundStart && !pending.IsCompleted
+                    ? WaitForOpening(pending, room, fight, round, session) : pending;
+            });
+        }
+        // 原生队列已经成功出队才到这里。只给补丁的入场任务计时，不能吞掉原版失败或取消。
+        async Task WaitForOpening(Task pending, Room room, BattleFightContent fight, int round, Guid session)
+        {
+            float deadline = UnityEngine.Time.realtimeSinceStartup + 10f;
+            while (!pending.IsCompleted)
+            {
+                if (!running || !room.Online || !Ordinary(fight) || fight.Round != round ||
+                    room.Host.AttackSession != session || !Sync.Rooms.TryGetValue(fight.Key, out var now) || now != room) return;
+                if (UnityEngine.Time.realtimeSinceStartup >= deadline)
+                {
+                    room.WaitingForPhase = pending;
+                    PauseRoom(room);
+                    Warn("开场状态等待超时，已放行原版回合。状态任务结束后重新核对，轮次 " + round);
+                    return;
+                }
+                await Task.Yield();
+            }
+            await pending;
         }
         void ActionFinished(object self, object[] args, ref object result)
         {
@@ -128,33 +170,40 @@ namespace BusCoop
                     !Sync.Rooms.TryGetValue(role.BattleRecordKey, out var room) || !room.Online || room.Host?.Ready != true ||
                     room.Fight is not BattleFightContent fight || !Ordinary(fight)) return;
                 var combat = Match(role);
+                int originRound = fight.Round;
+                var originSession = room.Host.AttackSession;
+                int skill = a.BattleSkillData?.Id ?? 0, magic = a.MagicData?.Id ?? 0;
+                bool Current() => running && server && CoreHelper.IsInNetworkWorld && Ordinary(fight) &&
+                    fight.Round == originRound && room.Host.AttackSession == originSession && room.Online &&
+                    room.Host.Ready && Sync.Rooms.TryGetValue(fight.Key, out var current) && current == room &&
+                    a.Self == role && Find(fight, role.Key) == role && Match(role) == combat &&
+                    (a.BattleSkillData?.Id ?? 0) == skill && (a.MagicData?.Id ?? 0) == magic;
                 if (cast != Cast.None && combat != null && combat.Tracks(role) &&
                     (trigger == EBattleSkillTrigger.ActionEnd || a.IsAttackAction))
                 {
                     int round = fight.Round;
-                    result = task = Then(task, () => fight.Round == round && Match(role) == combat && a.Self == role ?
+                    Guid session = room.Host.AttackSession;
+                    result = task = Then(task, () => fight.Round == round && Match(role) == combat &&
+                        a.Self == role && room.Host.AttackSession == session ?
                         combat.Action(a, trigger) : Task.CompletedTask);
                 }
                 if (!room.HasPlayer(role.Key) || Find(fight, role.Key) != role) return;
                 if (trigger == EBattleSkillTrigger.ActionEnd)
                 {
                     if (heart && combat != null && a.BattleSkillData?.Id == Hearts.Skill)
-                        result = Then(task, () => combat.Activate(role));
+                        result = Then(task, () => Current() ? combat.Activate(role, Current) : Task.CompletedTask);
                     return;
                 }
                 if (!domain || role.Data.GetTraitData(Combat.DomainTrait) == null ||
                     !DomainSchedule.Matches(room.Host.Plan.Definition(role.Key, Profiles.Domain),
                         a.BattleSkillData?.Id ?? 0, a.MagicData?.Id ?? 0)) return;
                 // 在原任务成功后提交。撤回、失败和跨场完成的旧动作不展开、不扣费。
-                var plan = room.Host.Plan;
                 result = Then(task, () =>
                 {
-                    if (!running || !server || !CoreHelper.IsInNetworkWorld || !Ordinary(fight) ||
-                        !Sync.Rooms.TryGetValue(fight.Key, out var current) || current != room ||
-                        !room.Online || !room.Host.Ready || room.Host.Plan != plan || Find(fight, role.Key) != role)
-                        return Task.CompletedTask;
+                    if (!Current() || role.Data.GetTraitData(Combat.DomainTrait) == null) return Task.CompletedTask;
+                    if (combat != null) return combat.OpenDomain(role, Current);
                     room.Schedule.Begin(room.Host, role.Key, false);
-                    return combat?.Changed() ?? Task.CompletedTask;
+                    return Task.CompletedTask;
                 });
             }
             catch (Exception e) { Warn("行动结算未接入 " + e.GetType().Name); }

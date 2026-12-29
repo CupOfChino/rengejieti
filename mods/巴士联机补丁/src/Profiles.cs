@@ -11,13 +11,15 @@ namespace BusCoop
     internal static class Profiles
     {
         internal const byte Heart = 1, Domain = 2;
+        internal const int HeartValues = 21, VisualHeart = 25, Units = 10000;
+        internal const int Dialog = 1, Sound = 2, WithDomain = 4;
         internal static Schema Create(string root, bool heart, bool domain, Func<int, bool> hasTrait, byte characters = 0)
         {
             var rules = new List<Rule>();
             if (heart) rules.Add(new Rule(Heart, k => hasTrait(880901)
-                ? ReadHeart(Find(root, "XinEditor", "hearts.cfg", "heart_", k)) : Array.Empty<int>(), CheckHeart));
+                ? ReadHeart(root, k) : Array.Empty<int>(), CheckHeart));
             if (domain) rules.Add(new Rule(Domain, k => hasTrait(881001)
-                ? ReadDomain(Find(root, "CustomBattleBg", "profiles.cfg", "domain_", k)) : Array.Empty<int>(), CheckDomain));
+                ? ReadDomain(root, Find(root, "CustomBattleBg", "profiles.cfg", "domain_", k)) : Array.Empty<int>(), CheckDomain));
             return new Schema(rules, characters);
         }
         sealed class Section : Dictionary<string, string>
@@ -29,8 +31,9 @@ namespace BusCoop
         }
         static int Number(string raw) => int.Parse(raw, NumberStyles.Integer, CultureInfo.InvariantCulture);
 
-        static Section Find(string root, string dir, string name, string prefix, string key)
+        static Section Find(string root, string dir, string name, string prefix, string key, bool bySection = false)
         {
+            if (string.IsNullOrWhiteSpace(key)) return null;
             string path = Path.Combine(root, dir, name);
             if (!File.Exists(path)) return null;
             using var f = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
@@ -50,8 +53,10 @@ namespace BusCoop
                 if (line[0] == '[' && line[line.Length - 1] == ']')
                 {
                     Finish();
-                    current = line.Substring(1, line.Length - 2).Trim().StartsWith(prefix, StringComparison.Ordinal)
-                        ? new Section() : null;
+                    string section = line.Substring(1, line.Length - 2).Trim();
+                    current = bySection
+                        ? (section == prefix + key ? new Section { ["RoleKey"] = key } : null)
+                        : (section.StartsWith(prefix, StringComparison.Ordinal) ? new Section() : null);
                 }
                 else if (current != null)
                 {
@@ -62,10 +67,30 @@ namespace BusCoop
             Finish();
             return found;
         }
-        static int[] ReadHeart(Section s)
+        internal static int[] HeartPlacement(string root, string key)
         {
+            // 外观是可选的，配置有误时仍可用原有心数值。只同步四个定点数。
+            try
+            {
+                var s = Find(root, "XinEditor", "visuals.cfg", "role_", key, true);
+                if (s == null) return null;
+                int Read(string field, float fallback, float min)
+                {
+                    float v = s.ContainsKey(field) ? float.Parse(s.Text(field), NumberStyles.Float,
+                        CultureInfo.InvariantCulture) : fallback;
+                    Wire.Check(v >= min && v <= 10);
+                    return (int)Math.Round(v * Units);
+                }
+                return new[] { Read("X", 0f, -10), Read("Y", 0f, -10),
+                    Read("ScaleX", .30f, .01f), Read("ScaleY", .30f, .01f) };
+            }
+            catch (Exception) { return null; }
+        }
+        static int[] ReadHeart(string root, string key)
+        {
+            var s = Find(root, "XinEditor", "hearts.cfg", "heart_", key);
             if (s == null) return Array.Empty<int>();
-            var a = new int[21];
+            var a = new int[HeartValues];
             a[0] = s.Int("Speed", 20);
             foreach (var part in s.Text("Stats").Split(new[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries))
             {
@@ -84,7 +109,8 @@ namespace BusCoop
                 a[k + 2] = s.Int(p + "Type");
                 a[k + 3] = s.Int(p + "Layers");
             }
-            return a;
+            var visual = HeartPlacement(root, key);
+            return visual == null ? a : a.Concat(visual).ToArray();
         }
 
         internal static bool Preset(int type) => type == 2 || type == 3 || type == 5 || type == 6 || (type >= 11 && type <= 14);
@@ -98,7 +124,9 @@ namespace BusCoop
         static int CheckHeart(int[] a)
         {
             if (a.Length == 0) return 0;
-            Wire.Check(a.Length == 21 && a[0] >= 1 && a[0] <= 100);
+            Wire.Check((a.Length == HeartValues || a.Length == VisualHeart) && a[0] >= 1 && a[0] <= 100);
+            for (int i = HeartValues; i < a.Length; i++)
+                Wire.Check(a[i] >= (i < 23 ? -10 * Units : Units / 100) && a[i] <= 10 * Units);
             int count = 0, slots = 1;
             for (int i = 0; i < 12; i++)
             {
@@ -124,22 +152,41 @@ namespace BusCoop
                 s.Flag("HalfScreen") != 0, !s.ContainsKey("BgmLoop") || s.Flag("BgmLoop") != 0);
         }
 
-        static int[] ReadDomain(Section s)
+        internal static (string line, string sound) Opening(string root, string ownKey, int flags)
+        {
+            string line = (flags & Dialog) != 0 ? "领域展开" : null;
+            if (flags == 0 || string.IsNullOrEmpty(ownKey)) return (line, null);
+            var s = Find(root, "CustomBattleBg", "profiles.cfg", "domain_", ownKey);
+            if (s == null) return (line, null);
+            string suffix = s.Text("Suffix").Trim();
+            if (line != null && suffix.Length > 0)
+            {
+                if (suffix.Length > 60) suffix = suffix.Substring(0, char.IsHighSurrogate(suffix[59]) ? 59 : 60);
+                line += "\n" + suffix;
+            }
+            return (line, (flags & Sound) != 0 ? LocalMedia.OpenSound(root, s.Text("SfxFile")) : null);
+        }
+        static int[] ReadDomain(string root, Section s)
         {
             if (s == null) return Array.Empty<int>();
             int ally = s.Int("AllyTarget"), enemy = s.Flag("EnemyTarget"), cost = s.Int("CostType");
             int a = s.Int("AllyEffectType"), b = s.Int("EnemyEffectType");
-            if (ally == 0 && enemy == 0 && cost == 0 && a == 0 && b == 0 &&
-                s.Text("BgFile") == "" && s.Text("BgmFile") == "" &&
-                s.Flag("ShowOpenDialog") == 0 && s.Flag("PlayOpenSound") == 0) return Array.Empty<int>();
-            return new[] { s.Int("MountType"), s.Int("MountId"), ally, enemy,
+            var values = new[] { s.Int("MountType"), s.Int("MountId"), ally, enemy,
                 a, a == 0 ? 0 : s.Int("AllyEffectValue"), b, b == 0 ? 0 : s.Int("EnemyEffectValue"),
                 cost, cost == 0 ? 0 : s.Int("CostValue") };
+            CheckDomain(values);
+            bool content = s.Text("BgFile") != "" || s.Text("BgmFile") != "" ||
+                ally != 0 && values[5] > 0 || enemy != 0 && values[7] > 0 || values[9] > 0;
+            int flags = s.Flag("ShowOpenDialog") != 0 ? Dialog : 0;
+            if (s.Flag("PlayOpenSound") != 0 && LocalMedia.OpenSound(root, s.Text("SfxFile")) != null) flags |= Sound;
+            if (flags == 0) return content ? values : Array.Empty<int>();
+            return values.Concat(new[] { content ? flags | WithDomain : flags }).ToArray();
         }
         static int CheckDomain(int[] a)
         {
             if (a.Length == 0) return 0;
-            Wire.Check(a.Length == 10 && a.All(v => v >= 0) && a[0] <= 3 && a[2] <= 2 && a[3] <= 1 && a[8] <= 3);
+            Wire.Check((a.Length == 10 || a.Length == 11 && a[10] is 1 or 2 or 3 or 5 or 6 or 7)
+                && a.All(v => v >= 0) && a[0] <= 3 && a[2] <= 2 && a[3] <= 1 && a[8] <= 3);
             Wire.Check(a[5] <= 99999 && a[7] <= 99999 && a[9] <= 99999);
             int slots = 1;
             for (int i = 4; i <= 6; i += 2)

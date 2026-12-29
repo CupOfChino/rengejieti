@@ -90,6 +90,7 @@ namespace BusCoop
         byte[] frozen;
         int revision;
         Guid session;
+        internal Guid AttackSession => session;
         double nextSend, nextNotice;
         bool dirty;
         internal BattlePlan Plan { get; private set; }
@@ -153,6 +154,27 @@ namespace BusCoop
                 seat.LastAction = p.Serial;
                 dirty = true;
                 ActionRequested?.Invoke(p.Seat, command.Item2, command.Item3);
+                return true;
+            }
+            // 玩家只能补齐本席位原来为空的功能。沿用原有战斗、手牌和扣费记录。
+            if (p.Type == Kind.Submit && Ready && Plan != null && p.Serial > 0 && p.Serial <= seat.Sent)
+            {
+                var prior = schema.Parse(offers[p.Seat]);
+                var next = schema.Parse(p.Body);
+                bool added = false;
+                for (int i = 0; i < prior.Length; i++)
+                {
+                    if (prior[i].Length != 0 && !prior[i].SequenceEqual(next[i])) return false;
+                    if (prior[i].Length == 0 && next[i].Length != 0) added = true;
+                }
+                if (!added) return false;
+                var update = new Dictionary<string, byte[]>(offers) { [p.Seat] = (byte[])p.Body.Clone() };
+                var packed = BattlePlan.Pack(update);
+                var extended = new BattlePlan(schema, packed);
+                offers[p.Seat] = update[p.Seat];
+                frozen = packed;
+                Plan = extended;
+                Renew("特质就绪，补充核对");
                 return true;
             }
             if (p.Serial <= seat.Answer || p.Serial > seat.Sent) return false;
@@ -237,9 +259,33 @@ namespace BusCoop
         readonly HashSet<Guid> retired = new();
         Guid session;
         byte[] captured;
+        byte[] extension;
+        int checkedTraits;
+        double retryExtension;
+        internal void RefreshMissing(int traits, double now)
+        {
+            if (Current == null || captured == null) return;
+            if ((traits & ~checkedTraits) != 0 && extension == null)
+            {
+                var original = schema.Parse(captured);
+                var next = local();
+                var values = schema.Parse(next);
+                checkedTraits |= traits;
+                bool added = false;
+                for (int i = 0; i < values.Length; i++)
+                {
+                    if (original[i].Length != 0 && !original[i].SequenceEqual(values[i])) return;
+                    if (original[i].Length == 0 && values[i].Length != 0) added = true;
+                }
+                if (added) extension = next;
+            }
+            if (extension == null || now < retryExtension) return;
+            retryExtension = now + 1;
+            reply(new Packet(Kind.Submit, session, battle, role, serial, extension));
+        }
         int serial, request;
         internal int LastSubmitted => request;
-        double lastSnapshot, retry;
+        double lastSnapshot, retry, pendingUntil;
         Packet pending;
         BattlePlan plan;
         internal View Current { get; private set; }
@@ -262,6 +308,13 @@ namespace BusCoop
             return false;
         }
         internal void Invalidate() { Current = null; pending = null; }
+        // 界面只可释放自己提交的那一笔，不能取消随后提交的手牌或新会话中的同号请求。
+        internal void LimitPending(Guid owner, int serial, double until)
+        {
+            if (session != owner || pending?.Serial != serial) return;
+            if (until <= 0) pending = null;
+            else pendingUntil = until;
+        }
         internal void Tick(double now)
         {
             if (Current != null && now - lastSnapshot > Authority.Lease)
@@ -269,6 +322,7 @@ namespace BusCoop
                 Invalidate();
                 log("房主确认超时，暂停同步");
             }
+            if (pending != null && now >= pendingUntil) pending = null;
             if (pending != null && now >= retry)
             {
                 retry = now + 1;
@@ -280,6 +334,7 @@ namespace BusCoop
             if (Current == null || feature == 0 || pending != null) return false;
             var body = Wire.Write(w => { w.Write(Current.Round); w.Write(feature); Wire.Values(w, values); });
             pending = new Packet(Kind.Input, session, battle, role, ++request, body);
+            pendingUntil = double.PositiveInfinity;
             retry = lastSnapshot + 1;
             reply(pending);
             return true;
@@ -306,8 +361,30 @@ namespace BusCoop
                 accepted = new BattlePlan(schema, p.Body);
                 if (!accepted.Roles.SequenceEqual(roster) || !accepted.Roles.Contains(role))
                     return Refuse("战斗参与者名单不一致");
-                if (plan != null && plan.Digest != accepted.Digest) return Refuse("本场规则已发生变化");
+                if (plan != null && plan.Digest != accepted.Digest)
+                {
+                    if (!fresh) return Refuse("本场规则已发生变化");
+                    bool added = false;
+                    foreach (var name in roster)
+                    foreach (var rule in schema.Rules)
+                    {
+                        var old = plan.Definition(name, rule.Id);
+                        var value = accepted.Definition(name, rule.Id);
+                        if (old.Length > 0 && !old.SequenceEqual(value)) return Refuse("本场规则已发生变化");
+                        if (old.Length == 0 && value.Length > 0) added = true;
+                    }
+                    if (!added) return Refuse("本场规则已发生变化");
+                }
                 captured ??= local();
+                if (extension != null)
+                {
+                    var extra = schema.Parse(extension);
+                    if (extra.Select((value, i) => value.SequenceEqual(accepted.Definition(role, schema.Rules[i].Id))).All(x => x))
+                    {
+                        captured = extension;
+                        extension = null;
+                    }
+                }
                 var submitted = schema.Parse(captured);
                 for (int i = 0; i < submitted.Length; i++)
                     if (!submitted[i].SequenceEqual(accepted.Definition(role, schema.Rules[i].Id)))

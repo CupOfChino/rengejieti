@@ -28,16 +28,27 @@ namespace BusCoop
         static readonly SemaphoreSlim disk = new(1, 1);
         static string Folder(string root, bool music) =>
             Path.Combine(root, "CustomBattleBg", music ? "Bgm" : "Background");
-        static bool Safe(string root, string file, bool music)
+        static bool Safe(string root, string file, bool music, bool sound = false)
         {
             if (string.IsNullOrWhiteSpace(file) || file.IndexOfAny(new[] { '/', '\\', ':', '\0' }) >= 0 ||
                 file != Path.GetFileName(file)) return false;
             string ext = Path.GetExtension(file).ToLowerInvariant();
             if (music ? ext != ".mp3" && ext != ".ogg" && ext != ".wav" :
                 ext != ".png" && ext != ".jpg" && ext != ".jpeg" && ext != ".mp4") return false;
-            string dir = Folder(root, music);
+            string dir = sound ? Path.Combine(root, "CustomBattleBg", "Sfx") : Folder(root, music);
             string path = Path.Combine(dir, file);
             return File.Exists(path) && !Linked(Path.Combine(root, "CustomBattleBg")) && !Linked(dir) && !Linked(path);
+        }
+        internal static string OpenSound(string root, string file)
+        {
+            try
+            {
+                if (!Safe(root, file, true, true)) return null;
+                string path = Path.Combine(root, "CustomBattleBg", "Sfx", file);
+                return new FileInfo(path).Length > 0 ? path : null;
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is ArgumentException)
+                { return null; }
         }
         static bool Linked(string path) => (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0;
         static long Size(int[] data, int offset) => ((long)data[offset + 1] << 32) | (uint)data[offset];
@@ -162,18 +173,25 @@ namespace BusCoop
         bool waiting;
         internal static bool Matches(int[] rule, int skill, int magic)
         {
-            if (rule.Length != 10) return false;
+            if (rule.Length is not (10 or 11)) return false;
             return skill == 881005 || (rule[0] == 1 && skill > 0 && rule[1] == skill) ||
                 (rule[0] == 2 && magic > 0) || (rule[0] == 3 && magic > 0 && rule[1] == magic);
         }
+        internal static int OpeningFlags(int[] rule) => rule.Length == 11 ? rule[10] : 0;
+        static bool CueOnly(int[] rule) => rule.Length == 11 && (rule[10] & Profiles.WithDomain) == 0;
         internal static string Slowest(IEnumerable<(string key, int speed, bool awake)> team, BattlePlan plan)
         {
             string result = null;
             int best = int.MaxValue;
+            bool bestCue = false;
             foreach (var item in team)
             {
-                if (!item.awake || (result != null && item.speed >= best) ||
-                    plan.Definition(item.key, Profiles.Domain).Length == 0) continue;
+                if (!item.awake) continue;
+                var rule = plan.Definition(item.key, Profiles.Domain);
+                if (rule.Length == 0) continue;
+                bool cue = CueOnly(rule);
+                if (result != null && (cue != bestCue ? cue : item.speed >= best)) continue;
+                bestCue = cue;
                 best = item.speed;
                 result = item.key;
             }
@@ -181,9 +199,11 @@ namespace BusCoop
         }
         internal void Begin(Authority host, string role, bool onEntry = true)
         {
+            if (role == null || role == Owner || !host.Ready) return;
+            var rule = host.Plan.Definition(role, Profiles.Domain);
+            if (rule.Length == 0 || Owner != null && CueOnly(rule) && !CueOnly(host.Plan.Definition(Owner, Profiles.Domain))) return;
             bool initial = onEntry && !Started;
             Started = true;
-            if (role == null || role == Owner || !host.Ready || host.Plan.Definition(role, Profiles.Domain).Length == 0) return;
             index = Array.IndexOf(host.Plan.Roles, role);
             Opening = initial;
             Owner = role;

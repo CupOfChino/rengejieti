@@ -28,7 +28,9 @@ pwsh -NoProfile -File ./mods/自定义心/tools/test_visuals.ps1 -Items $items
 ### 原版心光
 
 - [预览](实验/原版心光/index.html)可切换人物、背景、前后层和旧版心光。首轮 180 帧，常驻时用额外 10 帧叠化尾段再接第 0067 帧。取消持续心光可核对完整起势。
-- 缺少本机数据时，用 PowerShell 7.4 以上运行 `pwsh -NoProfile -File ./mods/自定义心/实验/原版心光/build.ps1 -Items $items -KeepBytes`，传入包含里恩与瓦伦希娜两项调查员模型的目录。先核对 `E:/lim/战斗特效试点/Shin/原版提取/Unity实测/README.md` 及对应的双层工程。[封装器](实验/原版心光/ShinPack.cs)从浮点序列写入半浮点帧，逐帧比对原版合成轨。原点 (192,312)，48 像素/单位，预乘混合用 One / OneMinusSrcAlpha。采集为 Gamma，线性项目按黑底亮度换算。
+- 正式构建直接使用 Git 中的 [ShinNative.bytes](实验/原版心光/ShinNative.bytes)。单机和联机共用同一份数据。丢失时从当前提交还原该文件，常规打包无需本机采集工程。
+- 网页预览用的 `本机数据.js` 与预览图不入库。生成预览时，用 PowerShell 7.4 以上运行 `pwsh -NoProfile -File ./mods/自定义心/实验/原版心光/build.ps1 -Items $items`。传入包含里恩与瓦伦希娜两项调查员模型的目录，并准备本机采集工程和对照旧帧。旧帧可从提交 `d87310cb` 的 `mods/自定义心/Project_Depersonal/Assets/Resources/Texture/ExtraAnim/` 恢复到 `归档/旧版心焰/ExtraAnim/`。
+- 仅在更新正式采集数据时加 `-KeepBytes`，它会覆盖仓库中的正式文件。先核对 `E:/lim/战斗特效试点/Shin/原版提取/Unity实测/README.md` 及双层工程。[封装器](实验/原版心光/ShinPack.cs)从浮点序列写入半浮点帧，逐帧比对原版合成轨。原点 (192,312)，48 像素/单位，预乘混合用 One / OneMinusSrcAlpha。采集为 Gamma，线性项目按黑底亮度换算。
 - [打包](../巴士战斗框架/IL2CPP/Workshop/New-Workshop.ps1)仅分发 `ShinNative.bytes` 和游戏工程中的透明挂点，数据摘要见[结构检查](../巴士战斗框架/IL2CPP/Workshop/Test-Workshop.ps1)。原始资源、预览及[旧版 20 帧与配置](归档/旧版心焰/)不随自定义心上传。里恩独立构建和编辑器部分旧分镜仍引用归档。共享心光源码有变化时须一并检查联机补丁。
 - 离线验收后，实机重点复核编辑窗重开、角色移动和转向、首次激活与再次挂载、移除状态、双端遮挡及场景调色。热更后验证技能 880904 的初次与重复初始化。
 

@@ -6,13 +6,13 @@
 
 ## 一、当前唯一生效基线
 
-- **游戏版本**　《人格解体》Windows 单机 **4.0.2 · 资源 455 / 代码 526**。两项编号以 `HotfixUpdate/hotfix_state.json` 的 `buildId` 和 `codeAssetBuildId` 为准。框架、多行动槽、攻击目标可视化及两场接待战的运行件须配套。独立调查员 SD 模型可单装。线上版本以发布记录为准。
+- **游戏版本**　《人格解体》Windows 单机 **4.0.2 · 资源 592 / 代码 597**。两项编号以 `HotfixUpdate/hotfix_state.json` 的 `buildId` 和 `codeAssetBuildId` 为准。框架、多行动槽、攻击目标可视化及两场接待战的运行件须配套。独立调查员 SD 模型可单装。线上版本以发布记录为准。
 - **加载机制**：游戏官方内置加载器 `ProjectX.Modding.RuntimeModLoader` 读取各条目根目录 `mod.json`（`IProjectXMod`）。
   - 框架（`3854908953`）入口：`Bus/BusCombat.Loader.dll` → 校验并加载 `Bus/BusCombat.GameEvents.dll.bytes`（`BusGameHost`）。
   - 其余已发布子模组入口：`Bus/BusEnable.<Id>.dll`（空标记），由框架在 `OnModsLoaded` 收齐后按 `LoadedMods.SourcePath` 定位并统一校验、加载。
   - **排错日志**　按 `Player.log` 里热更初始化、入口加载、更新应用的先后顺序判断运行版本。查 `[BusWorkshop]`、`[BusInterlude]`、`[BusFlow]`、`[BusHand]`。若堆栈为 `DepModEntry+WaitForBoot`，对照游戏根目录的 `DepMods/DepModLoader.log` 查旧入口。旧入口与官方 `BusNativeEntry` 使用不同的宿主校验值，不能把旧入口的报错当成新包损坏。
 - **程序集与规则规模（4.0.2）**
-  - 校验引擎 `GameAssembly.dll` 和当前生效的全部程序集。代码 526 使用 `HotfixUpdate/code/pc` 的七库，含 `Project.ModPatcher.Runtime` 和 `Mono.Cecil`。仅代码编号为零时使用 `StreamingAssets/HotfixBaseline/pc` 中的五库。由 [Resolve-GameCode.ps1](IL2CPP/Resolve-GameCode.ps1) 统一选取，禁止混用或补回旧库。
+  - 校验引擎 `GameAssembly.dll` 和当前生效的全部程序集。代码 597 使用 `HotfixUpdate/code/pc` 的七库，含 `Project.ModPatcher.Runtime` 和 `Mono.Cecil`。仅代码编号为零时使用 `StreamingAssets/HotfixBaseline/pc` 中的五库。由 [Resolve-GameCode.ps1](IL2CPP/Resolve-GameCode.ps1) 统一选取，禁止混用或补回旧库。
   - 当前七项有 299 个绑定目标、315 种规则组合，24 处 IL 转换涉及 15 个方法体和 28 个回调。带入投影按队伍快照隐藏。带 `Bus.NoMythicalSettlement` 的装备在神话编号去重前排除，同编号的正常战利品照算。七项构建统一使用 `-PublishedOnly`（跑团伙伴不发布，严禁碰第三方 `2919360679`）。
 - **业务层版本**　`src/BusApi.cs` 标注 `0.3.2`。源码提供 32 个独立状态（`97264001–97264032`、`bus97264_`、`bus97264.`），包括坚守。战斗演出保护由框架和自定义背景共同提供。
 
@@ -42,7 +42,7 @@
 1. 优先使用 [Invoke-HotfixCheck.ps1](IL2CPP/Workshop/README.md#本地热更检查) 对照上次快照。默认只检查，`-Build` 串行重建，`-InstallAndTest` 才写本机并验证标题画面。手动核对 `GameAssembly.dll` 与当前生效的程序集哈希（`Resolve-GameCode.ps1`）。本机若无法自动定位 Unity 引用，在仓库根目录执行 `$env:DEP_UNITY_API=(Resolve-Path -LiteralPath 'tools-external/Depersonalization/UnityApi').Path`。
 2. 检查仓库 `tools/人解新版加载验证/IL2CPP/Inspect-Transforms.cs` 与 `IL2CPP/Gameplay/Build-CallSites.cs`：
    - 按本批生效目录核对全部程序集白名单（`New-Workshop.ps1` 的 `runtime.txt` 校验）。
-   - **4.0.2 适配**　`Inspect-Transforms.cs` 分别核对安装基线与热更版本，不能用安装基线的编号 0 跳过校验。通过 `AsyncStateMachineAttribute` 定位回合开始、HUD 状态展示与结算生成和展示。伤害、属性变化、骰子结算及目标确认后的状态机须按实际程序集复核。HUDBuffElement.UpdateBuffLayerShow 新增两参重载，NextRoundBuffs.ShadePending 只接无参入口。特质悬停卡 SetElement 的第四参为 RoleLibraryData，编译副本在 tools/Test-CurrentMod.ps1 中适配。可视化、三款独立模型及维吉尔都需精确绑定 RoleGrowthHelper.BuildRole(RoleLibraryData)。原始 #78 日志保留作历史转换输入。
+   - **4.0.2 适配**　`Inspect-Transforms.cs` 分别核对安装基线与热更版本，不能用安装基线的编号 0 跳过校验。通过 `AsyncStateMachineAttribute` 定位回合开始、HUD 状态展示与结算生成和展示。伤害、属性变化、骰子结算及目标确认后的状态机须按实际程序集复核。HUDBuffElement.UpdateBuffLayerShow 新增两参重载，NextRoundBuffs.ShadePending 只接无参入口。特质悬停卡 SetElement 的第四参为 RoleLibraryData。热更后须在 tools/Test-CurrentMod.ps1 核准主库并生成四参编译副本。可视化、三款独立模型及维吉尔都需精确绑定 RoleGrowthHelper.BuildRole(RoleLibraryData)。原始 #78 日志保留作历史转换输入。
    - 重新采集回调并生成规则及 `Catalog`。用已发布组合的完整签名、转换回调和 `bind.tsv` 逐条比对。疯狂特质筛选须同步检查 `Build-CallSites.cs` 与 `SecretTraitAvailability.cs`，确认条件成员仍为 `Type` 和 `IsCrazyTrait`。更名映射在 [Hotfix.Runtime.ps1](IL2CPP/Workshop/Hotfix.Runtime.ps1) 按官方主库哈希限定。伤害状态机变更需同时检查动态入口和方法体转换，另查 `SetDamageCore`、`OnHitCore` 与结算页新增的原生分支。
 3. IL2CPP 登记统一用声明类型的 `Module`，避免 `Assembly.ManifestModule`。
 4. 构建入口 `IL2CPP/Workshop/Build-Workshop.ps1 -Overlay $overlay -PublishedOnly` 已包含 `tools/Test-CurrentSuite.ps1`（8 项、IL 与反射、行为检查）和 `Test-Workshop.ps1`。另跑 `tests/Test-HotfixCheck.ps1`、`tests/Test-Interlude.ps1`、`tests/Test-SharedHooks.ps1`。

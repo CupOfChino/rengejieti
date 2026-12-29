@@ -132,7 +132,13 @@ function Compare-BusTargets($targets,$codeRoot) {
         # 只对已核验的代码库做完整签名迁移，仍检查唯一性、静态性与候选覆盖。
         $migrations=@{}
         $runtimeHash=(Get-FileHash -LiteralPath "$codeRoot/Project.Scripts.Runtime.dll.bytes").Hash
-        if($runtimeHash -in '57643E9B08C9F3BECCE3B38C6A40706797393BEAD84C4559A1E5019D012662F4','9649E6DF409A1859918DE3C8913CB107EA2D80ACAB2B5C4700B1DEB5F488781D'){
+        if($runtimeHash -eq 'CC7BBB0908E864E7B620085C0F1C1A89674DFFF9BF0C284D6C9A4ABF6115E5C3'){
+            # #526 到 #597。两个特质判断分别检查 IsCrazyTrait 与 TraitData.Type，后者仍排除忽略列表。
+            $migrations=@{
+                'System.Boolean RoleData/<>c::<CheckCrazyTraitState>b__351_0(MOD_Dynamic_Trait)'='System.Boolean RoleData/<>c::<CheckCrazyTraitState>b__353_0(MOD_Dynamic_Trait)'
+                'System.Boolean RoleData/<>c__DisplayClass351_0::<CheckCrazyTraitState>b__2(MOD.TraitData)'='System.Boolean RoleData/<>c__DisplayClass353_0::<CheckCrazyTraitState>b__2(MOD.TraitData)'
+            }
+        }elseif($runtimeHash -in '57643E9B08C9F3BECCE3B38C6A40706797393BEAD84C4559A1E5019D012662F4','9649E6DF409A1859918DE3C8913CB107EA2D80ACAB2B5C4700B1DEB5F488781D'){
             # 4.0.2 安装基线到 #510 或 #526。两个谓词仍分别读取 IsCrazyTrait 和 Type。
             $migrations=@{
                 'System.Boolean RoleData/<>c::<CheckCrazyTraitState>b__350_0(MOD_Dynamic_Trait)'='System.Boolean RoleData/<>c::<CheckCrazyTraitState>b__351_0(MOD_Dynamic_Trait)'

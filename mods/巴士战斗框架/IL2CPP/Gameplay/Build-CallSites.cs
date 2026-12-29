@@ -17,6 +17,7 @@ internal static class BuildCallSites
     const string DamageStep = "System.Void CoreHelper/<CalculationDamage>d__478::MoveNext()";
     const string DamageStep88 = "System.Void CoreHelper/<CalculationDamage>d__479::MoveNext()";
     const string DamageStep391 = "System.Void CoreHelper/<CalculationDamage>d__483::MoveNext()";
+    const string DamageStep597 = "System.Void CoreHelper/<CalculationDamage>d__489::MoveNext()";
     const string DamageStep510 = "System.Void CoreHelper/<CalculationDamage>d__485::MoveNext()";
     const string DamageStep369 = "System.Void CoreHelper/<CalculationDamage>d__482::MoveNext()";
     const string DamageStep292 = "System.Void CoreHelper/<CalculationDamage>d__481::MoveNext()";
@@ -112,13 +113,14 @@ internal static class BuildCallSites
     static IEnumerable<string> DynamicRows(ModuleDefinition module, List<string> skipped)
     {
         // 只有同一批已验证的两个筛选谓词可以成对登记。下方还会检查筛选条件。
-        var index = module.Name != Runtime ? null : new[] { "351", "350", "341", "340", "338", "337" }.Single(i =>
+        var index = module.Name != Runtime ? null : new[] { "353", "351", "350", "341", "340", "338", "337" }.Single(i =>
             module.GetType("RoleData/<>c")?.Methods.Any(m =>
                 m.FullName == $"System.Boolean RoleData/<>c::<CheckCrazyTraitState>b__{i}_0(MOD_Dynamic_Trait)") == true);
         foreach (string expected in Extra[module.Name])
         {
             // 编译器为状态机生成的编号会随热更改变，仍须核对完整 MoveNext 签名与两个角色字段。
             string signature = expected != DamageStep ? expected
+                : module.GetType("CoreHelper/<CalculationDamage>d__489") != null ? DamageStep597
                 : module.GetType("CoreHelper/<CalculationDamage>d__485") != null ? DamageStep510
                 : module.GetType("CoreHelper/<CalculationDamage>d__483") != null ? DamageStep391
                 : module.GetType("CoreHelper/<CalculationDamage>d__482") != null ? DamageStep369
@@ -304,7 +306,7 @@ internal static class BuildCallSites
             m.CallingConvention != MethodCallingConvention.Default) return "无普通托管方法体";
         if (m.HasGenericParameters || m.DeclaringType.HasGenericParameters)
             return "泛型或值类型声明";
-        if (m.DeclaringType.IsValueType && (m.Module.Name != Runtime || (m.FullName != DamageStep && m.FullName != DamageStep88 && m.FullName != DamageStep154 && m.FullName != DamageStep292 && m.FullName != DamageStep369 && m.FullName != DamageStep391 && m.FullName != DamageStep510) ||
+        if (m.DeclaringType.IsValueType && (m.Module.Name != Runtime || (m.FullName != DamageStep && m.FullName != DamageStep88 && m.FullName != DamageStep154 && m.FullName != DamageStep292 && m.FullName != DamageStep369 && m.FullName != DamageStep391 && m.FullName != DamageStep510 && m.FullName != DamageStep597) ||
             m.IsStatic || !new[] { "source", "target" }.All(name => m.DeclaringType.Fields.Any(f =>
                 !f.IsStatic && f.Name == name && f.FieldType.FullName == "Game.BattleRole"))))
             return "不支持此值类型或伤害结算字段已变化";

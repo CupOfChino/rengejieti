@@ -1,8 +1,9 @@
 #Requires -Version 7.2
 param([string]$Game='E:\SteamLibrary\steamapps\common\Depersonalization',
- [string]$Code="$env:USERPROFILE\AppData\LocalLow\MeowNature\Depersonalization-Release\HotfixUpdate\code\pc",
+ [string]$Code,
  [string]$Output=(Join-Path $PSScriptRoot 'temp\build'),[switch]$CodeOnly,[switch]$Preview)
 $ErrorActionPreference='Stop'
+if(!$Code){$Code=& "$PSScriptRoot/../巴士战斗框架/IL2CPP/Resolve-GameCode.ps1" -Game $Game}
 $repo=[IO.Path]::GetFullPath("$PSScriptRoot\..\..")
 $sdk="$repo\tools-external\dotnet"
 $api="$repo\tools-external\Depersonalization\UnityApi"

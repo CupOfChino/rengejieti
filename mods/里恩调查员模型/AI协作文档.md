@@ -15,7 +15,7 @@
 | 用途 | 文件 |
 | --- | --- |
 | 加载、模型、图片、起步收步、基础反应 | [RienInvestigator.cs](RienInvestigator.cs)、[mod.json](mod.json)。建卡索引 886501，图像资源前缀 ri_inv_886501_。 |
-| 建卡与技能上限 | [Reception.cs](Reception.cs)。职业 886502，遭遇标记 886503。GetEncounterTraits 按模型补入，换模型时清掉已选值。UICharGenSkillElement.FreshElemens 前由 ValueChange.Target 找到所属面板，只改 MaxValue。 |
+| 建卡与技能上限 | [Reception.cs](Reception.cs)。职业 886502，遭遇标记 886503。GetEncounterTraits 按模型补入，换模型时清掉已选值。UICharGenSkillElement.FreshElemens 前由 ValueChange.Target 找到所属面板，只改 MaxValue。`RegisterOptions` 按当前语言填写中英文说明，职业与遭遇保留按钮原名。 |
 | 特质与入本保底 | 同文件 StoreCard 在 HallWorld.AddLibraryRole(RoleLibraryData) 和 RoleGrowthHelper.BuildRole 前检查 BaseData。EnsureActor 在 GameNetRoleTrigger.EnterModule 和 GameWorld.Install 完成后补漏，由 SupplyKit 核对行装。 |
 | 角色识别与装备 | [RienGear.cs](../里恩/src/RienGear.cs) 的 IsRienInvestigator、EquipInvestigator，[RienDamage.cs](../里恩/src/RienDamage.cs) 的 IndexRole。只在入本及读档恢复时复用接待战的换装逻辑，原有同类装备走游戏卸装流程，已有对应装备优先复用。 |
 | 原画与时间表 | [第五版骨架](../里恩/特效预览/里恩步态-第五版/源工程/Rien.json)、[基础动作](../里恩/resource/sd/左脸/基础动作)、[战斗分镜](../里恩/resource/战斗/演出/sequence.json)。[frames.cjs](frames.cjs) 调用 [spine-reader.cjs](spine-reader.cjs) 导出双形态。 |
@@ -45,5 +45,5 @@ pwsh -NoProfile -File .\verify-equipment.ps1
 - 帧时值按 30 fps 写入。游戏 Play 会重置间隔为 0.1 秒，ShowCount 需除以 3。左脸原片在 frames.cjs 的 save 中翻成游戏所需的朝右帧，裁切后的支点为 (r-x, y-t)。头像保持原图。剑刃允许低于脚底。修改骨架后要重新导出。
 - 886141–886146 与 886149 在角色库标记 IsInitGet，新增记录采用 Wake 状态。七项配置就绪并补齐后才移除 886503，模板选项可保留该编号。886147、886148 是旧档占位。战斗技能为 886121–886133。原生 FreshBattleSkill 初始化前保留空列表。不要改擅长列表、全局上限、初始值和总点数。
 - 副本物品记录缺键时先调用 RoleData.AddItemRecord。按 ItemId 查 886111–886118，复用双蛇杖及其变体，额外六件只入包。新增的 886118 给 1 次充能。额外物品入包成功后按副本与卡片逐件记账，避免转交后读档重发。查 Player.log 中的「调查员行装现有」和两件穿戴结果，勿在大厅发装备或改伙伴神话槽。
-- 自建调查员保留原始 ConfigId。代码 270 配套候选由接待战调用 [BusProfile.BindHand](../巴士战斗框架/接口手册.md#调查员与伙伴复用牌组)，按 IsRienInvestigator 复用伙伴 886101 的三张手牌规则。同队两人独立抽牌、标记、消耗，普通调查员保留原菜单。独立模型无需引用框架，单装时不发牌。
+- 自建调查员保留原始 ConfigId。接待战调用 [BusProfile.BindHand](../巴士战斗框架/接口手册.md#调查员与伙伴复用牌组)，按 IsRienInvestigator 复用伙伴 886101 的三张手牌规则。同队里恩共用指令对象，抽牌、手牌标记、消耗和进度相互独立，普通调查员保留原菜单。独立模型无需引用框架，单装时不发牌。
 - 参考顺序为用户确认规则、本机对应版本的热更代码和原表、本模块验证、[生命树模型的加载参考](../生命树奥萝菈人物模型/AI协作文档.md)。框架构建与发布遵循[项目规则](../../AGENTS.md)。

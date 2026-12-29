@@ -12,7 +12,7 @@
 | 用途 | 入口 |
 | --- | --- |
 | 注册和卸载 | [mod.json](mod.json)、[ValennaInvestigator.cs](ValennaInvestigator.cs)。只走原生 ModHooks，头像同时处理 HasRes 预检和 GetRes。模型过渡检查当前动作与票号，避免异步回调打断后续动作。 |
-| 可选联动 | [Reception.cs](Reception.cs) 检查 [接待战入口](../boss战%20瓦伦希娜/src/ValennaPlugin.cs) 的 InvestigatorAvailable。职业、遭遇与存档转换在模型侧，装备与战斗身份在接待战侧。只复制伙伴模型的 valenna_* 专属动作，保留独立步态。 |
+| 可选联动 | [Reception.cs](Reception.cs) 检查 [接待战入口](../boss战%20瓦伦希娜/src/ValennaPlugin.cs) 的 InvestigatorAvailable。职业、遭遇与存档转换在模型侧，装备与战斗身份在接待战侧。只复制伙伴模型的 valenna_* 专属动作，保留独立步态。`RegisterOptions` 按当前语言填写中英文说明，职业与遭遇保留按钮原名。 |
 | 源素材 | [原画](原画) 取自作者本机瓦伦希娜接待战。冲步用 [mov.png](原画/mov.png)，待机行走图集在 [thumb_father](原画/thumb_father)。战斗姿势支点参考接待战的 src/ValennaPoses.cs，本包已独立保存需要的素材。 |
 | 走路 | [行走工程](行走/源工程/Valencina.spine)、[步态](行走/步态.cjs)、[单独试走](行走/瓦伦希娜试走.html)。脚底定位和膝盖由 plant 求解，头部竖直缓冲需投影到倾斜的胸骨局部轴。 |
 | 跑步 | [冲刺工程](跑步/源工程/ValencinaRun.spine)、[分件与腿形](跑步/造型.cjs)、[骨架和节奏](跑步/步态.cjs)、[长发披风对照](本地包/长发披风对照.mp4)。两腿独立换姿。长发 mane 在手臂后单独成层，用 hair、tips、wisp 逐段带动，帽檐与雪茄保持稳定。金边前襟由 coat、edge 控制，里衬 tail 按离腰部的距离分配权重，向后扬起时检查网格翻折。 |

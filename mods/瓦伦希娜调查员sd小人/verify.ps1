@@ -3,8 +3,9 @@
 param([string]$Package=(Join-Path $PSScriptRoot '本地包\瓦伦希娜调查员sd小人'),
  [string]$ReceptionItems,
  [string]$Game='E:\SteamLibrary\steamapps\common\Depersonalization',
- [string]$Code="$env:USERPROFILE\AppData\LocalLow\MeowNature\Depersonalization-Release\HotfixUpdate\code\pc")
+ [string]$Code)
 $ErrorActionPreference='Stop'
+if(!$Code){$Code=& "$PSScriptRoot/../巴士战斗框架/IL2CPP/Resolve-GameCode.ps1" -Game $Game}
 trap{[Console]::Error.WriteLine($_.Exception.ToString());exit 1}
 $pkg=(Resolve-Path -LiteralPath $Package).Path
 $aot="$Game\Depersonalization-Release_Data\StreamingAssets\HotfixBaseline\pc\aot_meta"
@@ -75,6 +76,9 @@ $dat=[LocalLoader]::Load("$Code\Project.Data.Runtime.dll.bytes")
 $runtime=[LocalLoader]::Load("$Code\Project.Scripts.Runtime.dll.bytes")
 $type=$runtime.GetType('ProjectX.Modding.RuntimeModLoader',$true)
 $static=[Reflection.BindingFlags]'Public,NonPublic,Static'
+# 模拟 Windows 单机环境。FactoryData.GetAll 查询平台时，避免离线进程进入 Unity 原生 PlayerPrefs。
+$platform=[Reflection.Assembly]::Load('Project.Plugins').GetType('LauncherState',$true)
+$platform.GetField('_cachedIsMobile',$static).SetValue($null,$false)
 $inst=[Reflection.BindingFlags]'Public,NonPublic,Instance'
 function Assert-Valenna($c,[string]$text){if(!$c){throw $text}}
 $collect=$type.GetMethod('CollectModPackageDirectory',$static)
@@ -175,7 +179,7 @@ $registered=[Collections.Generic.Dictionary[int,string]]::new()
 foreach($class in $expectedHooks.Keys){
     $owner=$runtime.GetType($class) ?? $dat.GetType($class,$true)
     foreach($method in $expectedHooks[$class]){
-        if($method -eq 'AddLibraryRole'){
+        if($method -in 'AddLibraryRole','BuildRole'){
             $target=$owner.GetMethod($method,[type[]]@($runtime.GetType('RoleLibraryData')))
         }else{$target=$owner.GetMethod($method,($static -bor $inst -bor [Reflection.BindingFlags]::DeclaredOnly))}
         Assert-Valenna ($null -ne $target) "缺少 $class.$method"

@@ -59,7 +59,8 @@ public sealed partial class LucioInvestigator {
         Bind("UICharGenPanel","CompleteCharacterCreationAsync",Check);
         if(!ModHooks.Register("HallWorld","AddLibraryRole",prefix:StoreCard,parameterTypeNames:new[]{"RoleLibraryData"},owner:Owner))
             throw new MissingMethodException("HallWorld","AddLibraryRole(RoleLibraryData)");
-        Bind("RoleGrowthHelper","BuildRole",StoreCard);
+        if(!ModHooks.Register("RoleGrowthHelper","BuildRole",prefix:StoreCard,parameterTypeNames:new[]{"RoleLibraryData"},owner:Owner))
+            throw new MissingMethodException("RoleGrowthHelper","BuildRole(RoleLibraryData)");
         Bind("UICharGenSkillElement","FreshElemens",RaiseLimit);
         Bind("GameNetRoleTrigger","EnterModule",post:Entry);
         Bind("GameWorld","Install",post:Resume);
@@ -77,14 +78,24 @@ public sealed partial class LucioInvestigator {
             if(occupation==null){
                 occupation=new CareerData{Id=Career,CachePath=System.IO.Path.Combine(root,"career.886522"),
                     Name=new LocalizationCareerKeyData{InputText="拇指子辈"},
-                    Des=new LocalizationCareerKeyData{InputText="建卡时所有调查技能的分配上限为90。选择卢西奥模型与遭遇「拇指子辈」时，建卡完成后获得卢西奥的永久特质。"}};
+                    Des=new LocalizationCareerKeyData()};
                 marker=new TraitData{Id=Encounter,Type=(ETraitType)1,IsCanCreateGet=false,IsCloseInherit=true,CanRepeate=false,CanCollect=false,
                     CachePath=System.IO.Path.Combine(root,"encounter.886523"),
                     Localization_Name=new LocalizationTraitKeyData{InputText="拇指子辈"},
-                    Localization_Des=new LocalizationTraitKeyData{InputText="卢西奥的专属遭遇。职业也选「拇指子辈」时，建卡获得卢西奥的五项永久特质。入本自动装备巴勒莫剑、切斩刀、胸章、红领带和巴勒莫教材，战斗中可用卢西奥的技能手牌。"}};
+                    Localization_Des=new LocalizationTraitKeyData()};
             }
             if(c.GetAll().Any(o=>o!=null&&o.Id==Career&&!ReferenceEquals(o,occupation))||
                t.GetAll().Any(o=>o!=null&&o.Id==Encounter&&!ReferenceEquals(o,marker)))return;
+            // 选项名称用于接待战识别，说明中的选项名与实际按钮保持一致。
+            var lang=Singleton<LocalizationHandler>.HasInstance?Singleton<LocalizationHandler>.Instance:null;
+            bool english=lang!=null&&(lang.CurrentLanguage=="English"||
+                string.Equals(lang.CurrentLanguageCode,"en",StringComparison.OrdinalIgnoreCase));
+            occupation.Des.InputText=english
+                ?"During character creation, you can allocate up to 90 points to each investigation skill. Choose the Lucio model and the “拇指子辈” encounter to start with Lucio’s combat traits and skills."
+                :"建卡时，每项调查技能的分配上限为90。与「卢西奥」模型及专属遭遇「拇指子辈」一同选择时，建卡后获得卢西奥的战斗特质与技能。";
+            marker.Localization_Des.InputText=english
+                ?"Lucio’s exclusive encounter. Choose the Lucio model and the “拇指子辈” career to start with Lucio’s combat traits and skills. On entering a scenario, you receive Lucio’s full kit and automatically equip both blades, the accessories and the textbook."
+                :"卢西奥的专属遭遇。与「卢西奥」模型及「拇指子辈」职业一同选择时，建卡后获得卢西奥的战斗特质与技能。进入剧本时获得全套行装，自动装备双刀、配饰与教材。";
             if(!c.UGC.Contains(occupation)){c.UGC.Insert(0,occupation);c.Invalidate();}
             if(!t.UGC.Contains(marker)){t.UGC.Add(marker);t.Invalidate();}
             occupations=c;traits=t;

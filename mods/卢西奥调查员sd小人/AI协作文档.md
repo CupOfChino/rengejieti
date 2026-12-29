@@ -23,7 +23,7 @@
 | 内容 | 入口 |
 | --- | --- |
 | 独立包 | [入口](LucioInvestigator.cs)处理建卡、头像、模型请求和动作衔接。[帧表](frames.cjs)以 120 Hz 写入 animation.bytes，原始锚点依据接待战 resource/lucio-shows.json 的 poses。只打包 mod.json、LucioInvestigator.dll、animation.bytes 与 frames。 |
-| 伙伴联动 | [Reception.cs](Reception.cs) 负责建卡、换模型清理、初始特质与专属动作。以接待战 PartnerData/885300.txt 的 Specialist.Ids 为准。[ValennaPlugin](../boss战%20瓦伦希娜/src/ValennaPlugin.cs) 提供 LucioInvestigatorAvailable 与 PrepareLucioInvestigator，[LucioKit](../boss战%20瓦伦希娜/src/LucioKit.cs) 负责装备，[LucioShows](../boss战%20瓦伦希娜/src/LucioShows.cs) 识别战斗身份并绑定 885301–885306。 |
+| 伙伴联动 | [Reception.cs](Reception.cs) 负责建卡、换模型清理、初始特质与专属动作。以接待战 PartnerData/885300.txt 的 Specialist.Ids 为准。[ValennaPlugin](../boss战%20瓦伦希娜/src/ValennaPlugin.cs) 提供 LucioInvestigatorAvailable 与 PrepareLucioInvestigator，[LucioKit](../boss战%20瓦伦希娜/src/LucioKit.cs) 负责装备，[LucioShows](../boss战%20瓦伦希娜/src/LucioShows.cs) 识别战斗身份并绑定 885301–885306。`RegisterOptions` 按当前语言填写中英文说明，职业与遭遇保留按钮原名。 |
 | 工坊 | [中文](工坊/model.zh.txt)和[英文](工坊/model.en.txt)简介与标题、更新说明同目录。封面用[解鹿准备帧](../boss战%20瓦伦希娜/Project_Depersonal/Assets/Resources/Texture/Charator/lucio_partner_model/lucio_pose_ready_breath_00.png)，在上传时单独指定。接待战代码变动须与巴士框架同步核验清单。模型不绑定强制前置。 |
 | 头像和战斗 | [头像](原画/portrait.png)取自接待战 HeadIcon/lucio_partner_portrait.png。[呼吸](原画/待机)和[战斗](原画/战斗)取自 Charator/lucio_partner_model。待机第 0 格沿用原画/idle.png。 |
 | 独立素材 | [原画](原画)中的 thumb_disciple 图集、骨架和贴图来自瓦伦希娜接待战的 valencina_ref/spine/1306_* 和 resource/卢西奥。先看伙伴 idle.png 核对比例与站姿。重建无需读取其他模组。 |

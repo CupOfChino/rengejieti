@@ -39,7 +39,8 @@ public sealed partial class RienInvestigator {
         Bind("UICharGenPanel","CompleteCharacterCreationAsync",Check);
         if(!ModHooks.Register("HallWorld","AddLibraryRole",prefix:StoreCard,parameterTypeNames:new[]{"RoleLibraryData"},owner:Owner))
             throw new MissingMethodException("HallWorld","AddLibraryRole(RoleLibraryData)");
-        Bind("RoleGrowthHelper","BuildRole",StoreCard);
+        if(!ModHooks.Register("RoleGrowthHelper","BuildRole",prefix:StoreCard,parameterTypeNames:new[]{"RoleLibraryData"},owner:Owner))
+            throw new MissingMethodException("RoleGrowthHelper","BuildRole(RoleLibraryData)");
         Bind("UICharGenSkillElement","FreshElemens",RaiseLimit);
         Bind("GameNetRoleTrigger","EnterModule",post:Entry);
         Bind("GameWorld","Install",post:Resume);
@@ -58,14 +59,24 @@ public sealed partial class RienInvestigator {
             if(occupation==null){
                 occupation=new CareerData{Id=Career,CachePath=System.IO.Path.Combine(root,"career.886502"),
                     Name=new LocalizationCareerKeyData{InputText="神谕代行者"},
-                    Des=new LocalizationCareerKeyData{InputText="建卡时所有调查技能的分配上限为90。选择里恩模型与遭遇「食指父辈」时，建卡完成后获得里恩的永久特质。"}};
+                    Des=new LocalizationCareerKeyData()};
                 marker=new TraitData{Id=Encounter,Type=(ETraitType)1,IsCanCreateGet=false,IsCloseInherit=true,CanRepeate=false,CanCollect=false,
                     CachePath=System.IO.Path.Combine(root,"encounter.886503"),
                     Localization_Name=new LocalizationTraitKeyData{InputText="食指父辈"},
-                    Localization_Des=new LocalizationTraitKeyData{InputText="里恩的专属遭遇。职业为「神谕代行者」时，建卡后获得里恩的特质和技能。入本获得伙伴的全套行装，自动装备假面与双蛇杖。"}};
+                    Localization_Des=new LocalizationTraitKeyData()};
             }
             if(c.GetAll().Any(o=>o!=null&&o.Id==Career&&!ReferenceEquals(o,occupation))||
                t.GetAll().Any(o=>o!=null&&o.Id==Encounter&&!ReferenceEquals(o,marker)))return;
+            // 选项名称用于接待战识别，说明中的选项名与实际按钮保持一致。
+            var lang=Singleton<LocalizationHandler>.HasInstance?Singleton<LocalizationHandler>.Instance:null;
+            bool english=lang!=null&&(lang.CurrentLanguage=="English"||
+                string.Equals(lang.CurrentLanguageCode,"en",StringComparison.OrdinalIgnoreCase));
+            occupation.Des.InputText=english
+                ?"During character creation, you can allocate up to 90 points to each investigation skill. Choose the Rien model and the “食指父辈” encounter to start with Rien’s combat traits and skills."
+                :"建卡时，每项调查技能的分配上限为90。与「里恩」模型及专属遭遇「食指父辈」一同选择时，建卡后获得里恩的战斗特质与技能。";
+            marker.Localization_Des.InputText=english
+                ?"Rien’s exclusive encounter. Choose the Rien model and the “神谕代行者” career to start with Rien’s combat traits and skills. On entering a scenario, you receive Rien’s full kit and automatically equip the Caduceus and mask."
+                :"里恩的专属遭遇。与「里恩」模型及「神谕代行者」职业一同选择时，建卡后获得里恩的战斗特质与技能。进入剧本时获得全套行装，自动装备双蛇杖与假面。";
             if(!c.UGC.Contains(occupation)){c.UGC.Insert(0,occupation);c.Invalidate();}
             if(!t.UGC.Contains(marker)){t.UGC.Add(marker);t.Invalidate();}
             occupations=c;traits=t;

@@ -31,7 +31,7 @@ $pc=& "$t/New-LocalBattleBuild.ps1" -Overlay $Overlay -Game $Game -Gameplay "$jo
 [IO.File]::WriteAllText("$job/pc.txt",$pc)
 $rules=& "$PSScriptRoot/Build-Rules.ps1" -Game $Game -Overlay $Overlay -Gameplay "$job/game" -Bridge $bridge -Pc $pc -Work "$job/rules"
 & "$PSScriptRoot/New-Workshop.ps1" -Game $Game -Gameplay "$job/game" -Pc $pc -Rules $rules -Work "$job/pack" -PublishedOnly:$PublishedOnly -WithVergil945:$WithVergil945 |Out-Host
-& "$PSScriptRoot/Test-Workshop.ps1" -Items "$job/pack/items" -Staging -PublishedOnly:$PublishedOnly -WithVergil945:$WithVergil945 |Out-Host
+& "$PSScriptRoot/Test-Workshop.ps1" -Items "$job/pack/items" -CecilPath "$Overlay/BepInEx/core/Mono.Cecil.dll" -Staging -PublishedOnly:$PublishedOnly -WithVergil945:$WithVergil945 |Out-Host
 if($WithVergil945){
     & pwsh -NoProfile -File "$framework/tests/Test-Vergil945.ps1" -Candidate $job -Game $Game |Out-Host
     if($LASTEXITCODE){throw '维吉尔开发候选验收未通过'}

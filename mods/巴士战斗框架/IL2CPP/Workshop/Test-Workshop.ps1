@@ -1,6 +1,6 @@
 #requires -Version 7.2
 # 只读检查上传根目录或已安装的条目，允许游戏在运行时重建 manifest.MPT。
-param([Parameter(Mandatory)][string]$Items,[switch]$Staging,[switch]$PublishedOnly,[switch]$WithVergil945)
+param([Parameter(Mandatory)][string]$Items,[switch]$Staging,[switch]$PublishedOnly,[switch]$WithVergil945,[string]$CecilPath)
 $ErrorActionPreference='Stop'
 if($WithVergil945 -and (!$Staging -or $PublishedOnly)){throw '维吉尔仅限本地开发候选'}
 $index=[ordered]@{
@@ -50,6 +50,7 @@ foreach($item in $index.Keys){
 $framework="$Items/3854908953/Bus"
 if($Staging){
     $xin="$Items/3801085814"
+    & "$PSScriptRoot/../../../自定义心/tools/test_preview.ps1" -Items $Items -CecilPath $CecilPath
     $shin="$xin/Bus/ShinNative.bytes"
     Confirm-WorkshopFile $shin
     if((Get-FileHash -LiteralPath $shin).Hash -ne '108388C70DDEB7C30C4485D2ED69E6A1AB832615BB24F905DA5A31C1AC6552D8'){throw '自定义心双层数据与验证过的采集不符'}

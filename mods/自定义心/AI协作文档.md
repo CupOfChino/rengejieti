@@ -20,10 +20,13 @@
 在仓库根目录按[框架打包流程](../巴士战斗框架/IL2CPP/Workshop/README.md#打包)生成七项候选。用 PowerShell 7 指定同批次的 `pack/items` 运行外观配置测试。
 
 ```powershell
+pwsh -NoProfile -File ./mods/自定义心/tools/test_preview.ps1 -Items $items
 pwsh -NoProfile -File ./mods/自定义心/tools/test_visuals.ps1 -Items $items
 ```
 
-测试使用实际工坊 DLL、当前生效的游戏程序集及临时配置。不开游戏，不读取玩家的心配置。该检查覆盖外观草稿、存读和角色键回退，画面需另测。可用 X 0.05、Y 0、宽高各 0.25 对照角色遮挡和透明边缘，再单独调整宽高、调大偏移使画面超出边界，再关闭重开。
+[预览检查](tools/test_preview.ps1)由框架的 `Test-Workshop.ps1 -Staging` 自动执行。它读取最终候选里的心插件，检查两层位置、UGUI 纹理上传与战斗材质调用。手动运行时可用 `-CecilPath` 指定构建引用中的 Mono.Cecil.dll。热更沿用正式包时，若出现绿色矩形，先比对实装 `XinEditor.dll.bytes` 与候选的哈希，重建配套宿主并验证最后选用的七项组合。普通主菜单验收不打开编辑窗。
+
+外观配置测试使用实际工坊 DLL、当前生效的游戏程序集及临时配置。不开游戏，不读取玩家的心配置。该检查覆盖外观草稿、存读和角色键回退，画面需另测。可用 X 0.05、Y 0、宽高各 0.25 和 0.35 对照角色遮挡、透明边缘和金色高光，再单独调整宽高、调大偏移使画面超出边界，再关闭重开。
 
 ### 原版心光
 

@@ -2,7 +2,7 @@
 
 # 工坊接入与打包维护
 
-源码适配 **《人格解体》4.0.2 · 资源 592 / 代码 597（Windows 单机，官方内置加载器）**。线上版本以工坊发布记录为准。发布仅使用七项正式候选及独立模型包，维吉尔开发候选只供本机验证。独立调查员 SD 模型和联机补丁使用各自入口，不加入七项框架清单。重建流程见[框架适配清单](../../AI协作文档.md#1-官方-401-代码热更适配)。
+源码适配 **《人格解体》4.0.2 · 资源 611 / 代码 621（Windows 单机，官方内置加载器）**。线上版本以工坊发布记录为准。发布仅使用七项正式候选及独立模型包，维吉尔开发候选只供本机验证。独立调查员 SD 模型和联机补丁使用各自入口，不加入七项框架清单。重建流程见[框架适配清单](../../AI协作文档.md#1-官方-401-代码热更适配)。
 
 ---
 
@@ -31,7 +31,7 @@
    - `BusCombat.Loader.dll` 校验 `Bus/BusCombat.GameEvents.dll.bytes` 哈希无误后加载 `BusGameHost.Start()`，退出时经 `OnUnload` 清理。
    - 宿主读取打包时生成的 `Catalog` 清单，依次核对：
      - 引擎 `GameAssembly.dll` 哈希；
-     - 本次实际加载的全部游戏程序集哈希。4.0.2 初始编号 0/0 有效，使用安装目录 `StreamingAssets/HotfixBaseline/pc` 的五库。代码编号为正时改用 `HotfixUpdate/code/pc`。代码 526 包含七库，须连同 `Mono.Cecil` 和 `Project.ModPatcher.Runtime` 一起校验。
+     - 本次实际加载的全部游戏程序集哈希。4.0.2 初始编号 0/0 有效，使用安装目录 `StreamingAssets/HotfixBaseline/pc` 的五库。代码编号为正时改用 `HotfixUpdate/code/pc`。代码 621 包含七库，须连同 `Mono.Cecil` 和 `Project.ModPatcher.Runtime` 一起校验。
      - 规则文件（`rules.bytes`、`applied.tsv`、`bind.tsv`、`transformed.tsv`、`transforms.tsv`）；
      - 各已启用子模组的 `<Id>.dll.bytes`、调用点表 `<Id>.tsv` 与 `<Id>.assets` 长度。
    - **重要**：即使没有新增回调，只要任意子模组 DLL 有改动，`Catalog` 中的模块哈希也会变，必须用 `-PublishedOnly` 统一重建框架与涉及条目，绝不可绕过哈希检查。
@@ -60,7 +60,7 @@ pwsh -NoProfile -File $check -Candidate '<已检查的 pack/items 目录>' -Inst
 
 - `-Watch` 等待本机官方更新写入稳定、游戏退出后检查一次。可与构建或验收开关合用。官方更新仍由游戏完成，不轮询官方服务器，不常驻或代点下载。
 - 检查引擎、全部生效程序集、资源与代码编号、清单摘要。结果在框架 `temp/热更监测/`。保留 `verified.json`、`observed.json` 和 `previous.json`，后续按程序集、绑定和转换表校验值复用接口签名。重新订阅后若回到上一版，会自动对照旧快照。首次检测已经更新且没有快照时，可用 `-Before` 指向含旧 `hotfix_state.json` 和旧 `pc/` 的目录，必须与已安装 Catalog 一致。
-- `check.json` 区分引擎、代码、仅编号、资源变化及相同版本。`methods.tsv` 比较重载、静态性和异步外层方法，列出编号迁移、状态机更名和缺失。`Migrated` 只标记已按当前官方代码库哈希核实的完整签名迁移。其余接口缺失或有歧义时仍需人工复核。签名相同仍可能有行为变化，未知代码版本仍需更新转换器及验证规则。
+- `check.json` 区分引擎、代码、仅编号、资源变化及相同版本。`methods.tsv` 比较重载、静态性和异步外层方法，列出编号迁移、状态机更名和缺失。`Migrated` 只标记已按当前官方代码库哈希核实的完整签名迁移。其余接口缺失或有歧义时仍需人工复核。签名相同仍可能有行为变化，未知代码版本仍需更新转换器及验证规则。伤害结算要同时核对 `Inspect-Transforms.cs` 的异步目标和 `Build-CallSites.cs` 的值类型限制，战斗阶段入口按 `ServerEnterPhase(EFightPhase)` 的异步标记定位。
 - `-Build` 强制运行原有 `Build-Workshop.ps1 -PublishedOnly`，沿用下方引用参数。`-InstallAndTest` 在代码不匹配时自动构建，匹配时直接复验本机运行件。可显式指定候选或加 `-Build`。只对当前七项回调不减少的热更使用，刻意变更回调需另行审查。
 - 验收会备份差异、只复制七个已订阅目录内同名的 `Bus/` 运行文件。保留本地配置、外置资源与上传信息。自定义心的 `Bus/ShinNative.bytes` 只核对哈希，缺失或不匹配时先同步自定义心，热更脚本不会覆盖素材。`Test-MenuReady` 等待框架启动、总加载时间和标题采样同时出现。空日志或仅有 BootGuard 大厅就绪时继续等。随后核对版本、七项来源、回调错误与待处理数、实际调用及正常退出。通过后保留本机运行件。失败且进程已退出时还原本次替换，若游戏仍运行或文件另有改动，先按 `changes.json` 和 `backup/` 核对。不会上传、读入冒险或创建联机房间。
 - 主菜单日志不能证明战斗或多人同步正常。独立联机补丁另跑 `mods/巴士联机补丁/verify.ps1`。监测脚本自身的离线回归见 [Test-HotfixCheck.ps1](../../tests/Test-HotfixCheck.ps1)。

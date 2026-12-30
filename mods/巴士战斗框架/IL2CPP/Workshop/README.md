@@ -2,7 +2,7 @@
 
 # 工坊接入与打包维护
 
-源码适配 **《人格解体》4.0.2 · 资源 611 / 代码 621（Windows 单机，官方内置加载器）**。线上版本以工坊发布记录为准。发布仅使用七项正式候选及独立模型包，维吉尔开发候选只供本机验证。独立调查员 SD 模型和联机补丁使用各自入口，不加入七项框架清单。重建流程见[框架适配清单](../../AI协作文档.md#1-官方-401-代码热更适配)。
+源码适配 **《人格解体》4.0.2 · 资源 643 / 代码 660（Windows 单机，官方内置加载器）**。线上版本以工坊发布记录为准。发布仅使用七项正式候选及独立模型包，维吉尔开发候选只供本机验证。独立调查员 SD 模型和联机补丁使用各自入口，不加入七项框架清单。重建流程见[框架适配清单](../../AI协作文档.md#1-官方-401-代码热更适配)。
 
 ---
 
@@ -31,7 +31,7 @@
    - `BusCombat.Loader.dll` 校验 `Bus/BusCombat.GameEvents.dll.bytes` 哈希无误后加载 `BusGameHost.Start()`，退出时经 `OnUnload` 清理。
    - 宿主读取打包时生成的 `Catalog` 清单，依次核对：
      - 引擎 `GameAssembly.dll` 哈希；
-     - 本次实际加载的全部游戏程序集哈希。4.0.2 初始编号 0/0 有效，使用安装目录 `StreamingAssets/HotfixBaseline/pc` 的五库。代码编号为正时改用 `HotfixUpdate/code/pc`。代码 621 包含七库，须连同 `Mono.Cecil` 和 `Project.ModPatcher.Runtime` 一起校验。
+     - 本次实际加载的全部游戏程序集哈希。4.0.2 初始编号 0/0 有效，使用安装目录 `StreamingAssets/HotfixBaseline/pc` 的五库。代码编号为正时改用 `HotfixUpdate/code/pc`。代码 660 包含七库，须连同 `Mono.Cecil` 和 `Project.ModPatcher.Runtime` 一起校验。
      - 规则文件（`rules.bytes`、`applied.tsv`、`bind.tsv`、`transformed.tsv`、`transforms.tsv`）；
      - 各已启用子模组的 `<Id>.dll.bytes`、调用点表 `<Id>.tsv` 与 `<Id>.assets` 长度。
    - **重要**：即使没有新增回调，只要任意子模组 DLL 有改动，`Catalog` 中的模块哈希也会变，必须用 `-PublishedOnly` 统一重建框架与涉及条目，绝不可绕过哈希检查。

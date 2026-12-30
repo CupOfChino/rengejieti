@@ -132,8 +132,9 @@ function Compare-BusTargets($targets,$codeRoot) {
         # 只对已核验的代码库做完整签名迁移，仍检查唯一性、静态性与候选覆盖。
         $migrations=@{}
         $runtimeHash=(Get-FileHash -LiteralPath "$codeRoot/Project.Scripts.Runtime.dll.bytes").Hash
-        if($runtimeHash -in 'CC7BBB0908E864E7B620085C0F1C1A89674DFFF9BF0C284D6C9A4ABF6115E5C3','750CABF48233737B06F91C394A1B570A2EDEDEAF1AEB0F08421FC16224472C59'){
-            # #526 到 #597 或 #621。两个特质判断分别检查 IsCrazyTrait 与 TraitData.Type，后者仍排除忽略列表。
+        if($runtimeHash -in 'CC7BBB0908E864E7B620085C0F1C1A89674DFFF9BF0C284D6C9A4ABF6115E5C3','750CABF48233737B06F91C394A1B570A2EDEDEAF1AEB0F08421FC16224472C59',
+            '49447835A0885E16800B9947A409747750078F1E304584BD12DC39783B22FB28'){
+            # #526 到 #597、#621 或 #660。两个特质判断分别检查 IsCrazyTrait 与 TraitData.Type，后者仍排除忽略列表。
             $migrations=@{
                 'System.Boolean RoleData/<>c::<CheckCrazyTraitState>b__351_0(MOD_Dynamic_Trait)'='System.Boolean RoleData/<>c::<CheckCrazyTraitState>b__353_0(MOD_Dynamic_Trait)'
                 'System.Boolean RoleData/<>c__DisplayClass351_0::<CheckCrazyTraitState>b__2(MOD.TraitData)'='System.Boolean RoleData/<>c__DisplayClass353_0::<CheckCrazyTraitState>b__2(MOD.TraitData)'

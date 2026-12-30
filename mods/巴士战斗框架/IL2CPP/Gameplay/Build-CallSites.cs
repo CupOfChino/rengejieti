@@ -17,6 +17,7 @@ internal static class BuildCallSites
     const string DamageStep = "System.Void CoreHelper/<CalculationDamage>d__478::MoveNext()";
     const string DamageStep88 = "System.Void CoreHelper/<CalculationDamage>d__479::MoveNext()";
     const string DamageStep391 = "System.Void CoreHelper/<CalculationDamage>d__483::MoveNext()";
+    const string DamageStep660 = "System.Void CoreHelper/<CalculationDamage>d__491::MoveNext()";
     const string DamageStep621 = "System.Void CoreHelper/<CalculationDamage>d__490::MoveNext()";
     const string DamageStep597 = "System.Void CoreHelper/<CalculationDamage>d__489::MoveNext()";
     const string DamageStep510 = "System.Void CoreHelper/<CalculationDamage>d__485::MoveNext()";
@@ -121,6 +122,7 @@ internal static class BuildCallSites
         {
             // 编译器为状态机生成的编号会随热更改变，仍须核对完整 MoveNext 签名与两个角色字段。
             string signature = expected != DamageStep ? expected
+                : module.GetType("CoreHelper/<CalculationDamage>d__491") != null ? DamageStep660
                 : module.GetType("CoreHelper/<CalculationDamage>d__490") != null ? DamageStep621
                 : module.GetType("CoreHelper/<CalculationDamage>d__489") != null ? DamageStep597
                 : module.GetType("CoreHelper/<CalculationDamage>d__485") != null ? DamageStep510
@@ -308,7 +310,7 @@ internal static class BuildCallSites
             m.CallingConvention != MethodCallingConvention.Default) return "无普通托管方法体";
         if (m.HasGenericParameters || m.DeclaringType.HasGenericParameters)
             return "泛型或值类型声明";
-        if (m.DeclaringType.IsValueType && (m.Module.Name != Runtime || (m.FullName != DamageStep && m.FullName != DamageStep88 && m.FullName != DamageStep154 && m.FullName != DamageStep292 && m.FullName != DamageStep369 && m.FullName != DamageStep391 && m.FullName != DamageStep510 && m.FullName != DamageStep597 && m.FullName != DamageStep621) ||
+        if (m.DeclaringType.IsValueType && (m.Module.Name != Runtime || (m.FullName != DamageStep && m.FullName != DamageStep88 && m.FullName != DamageStep154 && m.FullName != DamageStep292 && m.FullName != DamageStep369 && m.FullName != DamageStep391 && m.FullName != DamageStep510 && m.FullName != DamageStep597 && m.FullName != DamageStep621 && m.FullName != DamageStep660) ||
             m.IsStatic || !new[] { "source", "target" }.All(name => m.DeclaringType.Fields.Any(f =>
                 !f.IsStatic && f.Name == name && f.FieldType.FullName == "Game.BattleRole"))))
             return "不支持此值类型或伤害结算字段已变化";

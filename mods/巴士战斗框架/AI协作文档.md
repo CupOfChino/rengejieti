@@ -6,13 +6,13 @@
 
 ## 一、当前唯一生效基线
 
-- **游戏版本**　《人格解体》Windows 单机 **4.0.2 · 资源 611 / 代码 621**。两项编号以 `HotfixUpdate/hotfix_state.json` 的 `buildId` 和 `codeAssetBuildId` 为准。框架、多行动槽、攻击目标可视化及两场接待战的运行件须配套。独立调查员 SD 模型可单装。线上版本以发布记录为准。
+- **游戏版本**　《人格解体》Windows 单机 **4.0.2 · 资源 643 / 代码 660**。两项编号以 `HotfixUpdate/hotfix_state.json` 的 `buildId` 和 `codeAssetBuildId` 为准。框架、多行动槽、攻击目标可视化及两场接待战的运行件须配套。独立调查员 SD 模型可单装。线上版本以发布记录为准。
 - **加载机制**：游戏官方内置加载器 `ProjectX.Modding.RuntimeModLoader` 读取各条目根目录 `mod.json`（`IProjectXMod`）。
   - 框架（`3854908953`）入口：`Bus/BusCombat.Loader.dll` → 校验并加载 `Bus/BusCombat.GameEvents.dll.bytes`（`BusGameHost`）。
   - 其余已发布子模组入口：`Bus/BusEnable.<Id>.dll`（空标记），由框架在 `OnModsLoaded` 收齐后按 `LoadedMods.SourcePath` 定位并统一校验、加载。
   - **排错日志**　按 `Player.log` 里热更初始化、入口加载、更新应用的先后顺序判断运行版本。查 `[BusWorkshop]`、`[BusInterlude]`、`[BusFlow]`、`[BusHand]`。若堆栈为 `DepModEntry+WaitForBoot`，对照游戏根目录的 `DepMods/DepModLoader.log` 查旧入口。旧入口与官方 `BusNativeEntry` 使用不同的宿主校验值，不能把旧入口的报错当成新包损坏。
 - **程序集与规则规模（4.0.2）**
-  - 校验引擎 `GameAssembly.dll` 和当前生效的全部程序集。代码 621 使用 `HotfixUpdate/code/pc` 的七库，含 `Project.ModPatcher.Runtime` 和 `Mono.Cecil`。仅代码编号为零时使用 `StreamingAssets/HotfixBaseline/pc` 中的五库。由 [Resolve-GameCode.ps1](IL2CPP/Resolve-GameCode.ps1) 统一选取，禁止混用或补回旧库。
+  - 校验引擎 `GameAssembly.dll` 和当前生效的全部程序集。代码 660 使用 `HotfixUpdate/code/pc` 的七库，含 `Project.ModPatcher.Runtime` 和 `Mono.Cecil`。仅代码编号为零时使用 `StreamingAssets/HotfixBaseline/pc` 中的五库。由 [Resolve-GameCode.ps1](IL2CPP/Resolve-GameCode.ps1) 统一选取，禁止混用或补回旧库。
   - 当前七项有 299 个绑定目标、315 种规则组合，24 处 IL 转换涉及 15 个方法体和 28 个回调。带入投影按队伍快照隐藏。带 `Bus.NoMythicalSettlement` 的装备在神话编号去重前排除，同编号的正常战利品照算。七项构建统一使用 `-PublishedOnly`（跑团伙伴不发布，严禁碰第三方 `2919360679`）。
 - **业务层版本**　`src/BusApi.cs` 标注 `0.3.2`。源码提供 32 个独立状态（`97264001–97264032`、`bus97264_`、`bus97264.`），包括坚守。战斗演出保护由框架和自定义背景共同提供。
 
